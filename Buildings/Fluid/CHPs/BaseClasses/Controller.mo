@@ -137,12 +137,12 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Timer timer(
     final t=per.timeDelayCool)
     "Check if the time of  plant in cool-down mode has been longer than the specified delay time"
-    annotation (Placement(transformation(extent={{152,-190},{172,-170}})));
+    annotation (Placement(transformation(extent={{160,-190},{180,-170}})));
   Buildings.Controls.OBC.CDL.Logical.Not noGo "Plant should not run"
     annotation (Placement(transformation(extent={{40,90},{60,110}})));
   Buildings.Controls.OBC.CDL.Logical.Not notOptGo
     "True when immediate restart from cool-down is not active"
-    annotation (Placement(transformation(extent={{152,-160},{172,-140}})));
+    annotation (Placement(transformation(extent={{160,-218},{180,-198}})));
 
 equation
   if plaOff.active then
@@ -247,7 +247,7 @@ equation
   connect(cooDow.outPort[2], transition7.inPort) annotation (Line(points={{180.5,
           -80.25},{182,-80.25},{182,-80},{216,-80}}, color={0,0,0}));
   connect(cooDow.active, timer.u) annotation (Line(points={{170,-91},{170,-140},
-          {140,-140},{140,-180},{150,-180}}, color={255,0,255}));
+          {140,-140},{140,-180},{158,-180}}, color={255,0,255}));
   connect(PEleNet, warUpCtr.PEleNet) annotation (Line(points={{-280,-40},{80,
           -40},{80,-42},{88,-42}}, color={0,0,127}));
   connect(PEle, warUpCtr.PEle) annotation (Line(points={{-280,-80},{-40,-80},{
@@ -259,13 +259,13 @@ equation
   connect(noGo.y, transition8.condition)
     annotation (Line(points={{62,100},{220,100},{220,12}}, color={255,0,255}));
   connect(and3.y, notOptGo.u)
-    annotation (Line(points={{122,-160},{136,-160},{136,-150},{150,-150}}, color={255,0,255}));
+    annotation (Line(points={{122,-160},{132,-160},{132,-208},{158,-208}}, color={255,0,255}));
   connect(notOptGo.y, and4.u2)
-    annotation (Line(points={{174,-150},{190,-150},{190,-208},{206,-208}}, color={255,0,255}));
+    annotation (Line(points={{182,-208},{206,-208}},                       color={255,0,255}));
   connect(noGo.y, transition9.condition) annotation (Line(points={{62,100},{80,100},
           {80,60},{-144,60},{-144,-140},{90,-140},{90,-92}}, color={255,0,255}));
-  connect(timer.passed, and4.u1) annotation (Line(points={{174,-188},{200,-188},
-          {200,-200},{206,-200}}, color={255,0,255}));
+  connect(timer.passed, and4.u1) annotation (Line(points={{182,-188},{192,-188},
+          {192,-200},{206,-200}}, color={255,0,255}));
   connect(max.y, sub1.u2) annotation (Line(points={{-138,180},{-128,180},{-128,174},
           {-102,174}}, color={0,0,127}));
   connect(mWat_flow, sub1.u1) annotation (Line(points={{-280,40},{-120,40},{-120,
