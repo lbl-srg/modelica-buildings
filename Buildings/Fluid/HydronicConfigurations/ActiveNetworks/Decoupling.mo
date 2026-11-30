@@ -5,7 +5,7 @@ model Decoupling "Decoupling circuit with self-acting Delta-p control valve"
       then 1e4 else 0,
     dpValve_nominal=dp1_nominal/2,
     m1_flow_nominal(min=(1+1e-2)*m2_flow_nominal)=1.05 * m2_flow_nominal,
-    k=5,
+    k=2.5,
     final controllerType=Buildings.Controls.OBC.CDL.Types.SimpleController.P,
     final typVal=Buildings.Fluid.HydronicConfigurations.Types.Valve.TwoWay,
     final have_set=false,
@@ -38,7 +38,7 @@ model Decoupling "Decoupling circuit with self-acting Delta-p control valve"
     final portFlowDirection_2=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
          else Modelica.Fluid.Types.PortFlowDirection.Leaving,
     final portFlowDirection_3=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
-         else Modelica.Fluid.Types.PortFlowDirection.Leaving,
+         else Modelica.Fluid.Types.PortFlowDirection.Entering,
     final m_flow_nominal=m1_flow_nominal .* {1,-1,1},
     final dp_nominal=fill(0, 3))
     "Junction"
@@ -55,7 +55,7 @@ model Decoupling "Decoupling circuit with self-acting Delta-p control valve"
     final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=m1_flow_nominal,
     final dpValve_nominal=dpValve_nominal,
-    final dpFixed_nominal=if use_lumFloRes then dpBal1_nominal else 0,
+    final dpFixed_nominal=if lumFloRes then dpBal1_nominal else 0,
     final flowCharacteristics=flowCharacteristics)
     "Control valve"
     annotation (
@@ -70,7 +70,7 @@ model Decoupling "Decoupling circuit with self-acting Delta-p control valve"
     final n=n,
     final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=m1_flow_nominal,
-    final dp_nominal=if use_lumFloRes then 0 else dpBal1_nominal)
+    final dp_nominal=if lumFloRes then 0 else dpBal1_nominal)
     "Primary balancing valve"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -153,8 +153,8 @@ model Decoupling "Decoupling circuit with self-acting Delta-p control valve"
     annotation (Placement(transformation(extent={{-10,-30},{10,-10}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant dp3Set(
     y(final unit="Pa"),
-    final k=dpBal3_nominal)
-    "Pressure differential set point"
+    final k=1.2*dpBal3_nominal)
+    "Upper proportional band pressure differential for zero-bias P controller"
     annotation (Placement(transformation(extent={{-50,-70},{-30,-50}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger enaCtl
     "Enable signal for control loop"
@@ -377,6 +377,12 @@ Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Examples.DecouplingMixing<
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected <code>junBypRet.portFlowDirection_3</code> to <code>Entering</code> when <code>allowFlowReversal=false</code>, centered the self-acting P-controller proportional band around <code>dpBal3_nominal</code>, and disabled quadratic resistance lumping when <code>n &lt;&gt; 2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

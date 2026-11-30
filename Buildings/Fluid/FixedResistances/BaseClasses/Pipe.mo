@@ -30,6 +30,7 @@ model Pipe
     final m_flow_nominal=m_flow_nominal,
     final dp_nominal=dp_nominal,
     final allowFlowReversal=allowFlowReversal,
+    final deltaM=deltaM,
     final linearized=linearizeFlowResistance,
     final homotopyInitialization=homotopyInitialization) "Flow resistance"
     annotation (Placement(transformation(extent={{-30,-10},{-10,10}})));
@@ -117,6 +118,12 @@ Buildings.Fluid.MixingVolumes.MixingVolume</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Propagated <code>deltaM</code> to <code>preDro</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

@@ -16,10 +16,10 @@ record HeatingCoolingData "Record for performance data that are used for heating
   parameter Real coeP[5]
    "Power ratio coefficients"
     annotation (Dialog(group="Electrical power performance coefficients"));
-  parameter Modelica.Units.SI.Temperature TRefLoa
+  parameter Modelica.Units.SI.Temperature TRefLoa = 283.15
    "Reference temperature used to normalize the load heat exchanger inlet water temperature"
     annotation (Dialog(group="Reference conditions"));
-  parameter Modelica.Units.SI.Temperature TRefSou
+  parameter Modelica.Units.SI.Temperature TRefSou = 283.15
    "Reference temperature used to normalize the source heat exchanger inlet water temperature"
     annotation (Dialog(group="Reference conditions"));
   annotation (
@@ -33,6 +33,12 @@ Buildings.Fluid.HeatPumps.EquationFitReversible</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Added default value of <i>283.15</i>&nbsp;K to <code>TRefLoa</code> and <code>TRefSou</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 May 16, 2022, by Michael Wetter:<br/>
 First implementation.<br/>

@@ -75,6 +75,7 @@ block EquationFitReversible
 
 protected
   Real xNor[5] "Normalized inlet variables";
+  Real onFlo(min=0, max=1, unit="1") "Smooth indicator for positive load and source flow";
 
 initial equation
   assert(per.hea.Q_flow > 0,
@@ -85,44 +86,69 @@ initial equation
    "Parameter Q_flow_small must be larger than zero.");
 
 equation
+  onFlo = Buildings.Utilities.Math.Functions.smoothHeaviside(
+    x=mLoa_flow/(per.hea.mLoa_flow*scaling_factor) - 5E-5,
+    delta=5E-5) *
+    Buildings.Utilities.Math.Functions.smoothHeaviside(
+    x=mSou_flow/(per.hea.mSou_flow*scaling_factor) - 5E-5,
+    delta=5E-5);
+
   if (uMod == 0) then
     xNor=fill(0, 5);
   elseif (uMod == -1) then
     xNor={ 1,
            TLoaEnt/per.coo.TRefLoa,
            TSouEnt/per.coo.TRefSou,
-           mLoa_flow/(per.coo.mLoa_flow*scaling_factor),
-           mSou_flow/(per.coo.mSou_flow*scaling_factor)};
+           max(0, mLoa_flow)/(per.coo.mLoa_flow*scaling_factor),
+           max(0, mSou_flow)/(per.coo.mSou_flow*scaling_factor)};
   else // uMod == +1
       xNor={ 1,
            TLoaEnt/per.hea.TRefLoa,
            TSouEnt/per.hea.TRefSou,
-           mLoa_flow/(per.hea.mLoa_flow*scaling_factor),
-           mSou_flow/(per.hea.mSou_flow*scaling_factor)};
+           max(0, mLoa_flow)/(per.hea.mLoa_flow*scaling_factor),
+           max(0, mSou_flow)/(per.hea.mSou_flow*scaling_factor)};
 
   end if;
 
   if (uMod==1) then
-    QRel_flow = sum(per.hea.coeQ .* xNor);
+    QRel_flow = Buildings.Utilities.Math.Functions.smoothMax(
+      x1=sum(per.hea.coeQ .* xNor),
+      x2=1E-6,
+      deltaX=1E-7);
     Q_flow_ava = QRel_flow*per.hea.Q_flow*scaling_factor;
-    QLoa_flow   =Buildings.Utilities.Math.Functions.smoothMin(
-      x1=Q_flow_set,
-      x2=Q_flow_ava,
+    QLoa_flow = onFlo*Buildings.Utilities.Math.Functions.smoothMax(
+      x1=0,
+      x2=Buildings.Utilities.Math.Functions.smoothMin(
+        x1=Q_flow_set,
+        x2=Q_flow_ava,
+        deltaX=Q_flow_small),
       deltaX=Q_flow_small);
     PLR = QLoa_flow / Q_flow_ava;
-    PRel =  sum(per.hea.coeP .* xNor);
+    PRel = Buildings.Utilities.Math.Functions.smoothMax(
+      x1=sum(per.hea.coeP .* xNor),
+      x2=1E-6,
+      deltaX=1E-7);
     P = PLR*PRel*per.hea.P*scaling_factor;
     QSou_flow = -(QLoa_flow -P);
     COP = QLoa_flow/(P+Q_flow_small);
   elseif (uMod==-1) then
-    QRel_flow  = sum(per.coo.coeQ .* xNor);
+    QRel_flow = Buildings.Utilities.Math.Functions.smoothMax(
+      x1=sum(per.coo.coeQ .* xNor),
+      x2=1E-6,
+      deltaX=1E-7);
     Q_flow_ava = QRel_flow*per.coo.Q_flow*scaling_factor;
-    QLoa_flow =Buildings.Utilities.Math.Functions.smoothMax(
-      x1=Q_flow_set,
-      x2=Q_flow_ava,
+    QLoa_flow = onFlo*Buildings.Utilities.Math.Functions.smoothMin(
+      x1=0,
+      x2=Buildings.Utilities.Math.Functions.smoothMax(
+        x1=Q_flow_set,
+        x2=Q_flow_ava,
+        deltaX=Q_flow_small),
       deltaX=Q_flow_small);
     PLR = QLoa_flow / Q_flow_ava;
-    PRel  = sum(per.coo.coeP .* xNor);
+    PRel = Buildings.Utilities.Math.Functions.smoothMax(
+      x1=sum(per.coo.coeP .* xNor),
+      x2=1E-6,
+      deltaX=1E-7);
     P = PLR*PRel*per.coo.P*scaling_factor;
     QSou_flow = -QLoa_flow + P;
     COP = -QLoa_flow/(P+Q_flow_small);
@@ -148,6 +174,12 @@ Buildings.Fluid.HeatPumps.EquationFitReversible</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Bounded <code>QRel_flow</code> and <code>PRel</code> above zero, preserved the sign of <code>QLoa_flow</code> in each operating mode, and gated capacity to zero when either fluid stream has zero or reverse flow.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 September 16, 2019 by Michael Wetter:<br/>
 Refactored implementation.

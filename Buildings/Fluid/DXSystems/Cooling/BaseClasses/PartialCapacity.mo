@@ -39,8 +39,7 @@ partial block PartialCapacity
     "Air flow fraction: ratio of actual air flow rate by rated mass flow rate";
 
   Modelica.Blocks.Interfaces.RealOutput Q_flow[nSta](
-    each max=0,
-    each unit="W") "Total cooling capacity"
+    each unit="W") "Total capacity"
     annotation (Placement(transformation(extent={{100,-50},{120,-30}})));
 
   Modelica.Blocks.Interfaces.RealOutput EIR[nSta](each min=0)
@@ -195,8 +194,8 @@ equation
         "Cooling capacity modification factor as function of flow fraction";
     //------------ Correction factor for flow rate outside of validity of data ---//
     corFac[iSta] =Buildings.Utilities.Math.Functions.smoothHeaviside(
-       x=ff[iSta] - sta[iSta].perCur.ffMin/4,
-       delta=max(Modelica.Constants.eps, sta[iSta].perCur.ffMin/8));
+       x=m_flow/sta[iSta].nomVal.m_flow_nominal - max(1E-3, sta[iSta].perCur.ffMin/4),
+       delta=max(5E-4, sta[iSta].perCur.ffMin/8));
 
     end for;
   else //cooling coil off
@@ -394,6 +393,14 @@ so that both are zero if <i>ff &lt; ff<sub>min</sub>/4</i>, where
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Removed <code>max=0</code> attribute on <code>Q_flow</code> for compatibility
+with heating coils, and evaluated <code>corFac</code> using actual mass flow
+fraction so capacity reaches zero at zero flow even when <code>ffMin=0</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 30, 2026, by Michael Wetter:<br/>
 Avoided unsafe array access that relied on short-circuiting.<br/>

@@ -82,8 +82,8 @@ protected
       T=TSet,
       X=cat(
         1,
-        port_b1.Xi_outflow,
-        {1 - sum(port_b1.Xi_outflow)})) "Enthalpy corresponding to set point";
+        inStream(port_a1.Xi_outflow),
+        {1 - sum(inStream(port_a1.Xi_outflow))})) "Enthalpy corresponding to set point";
   Modelica.Blocks.Sources.RealExpression TSouEnt(
     final y=Medium2.temperature(
       Medium2.setState_phX(port_a2.p,
@@ -99,15 +99,19 @@ protected
    "Load side entering fluid temperature"
     annotation (Placement(transformation(extent={{-80,-2},{-60,18}})));
   Modelica.Blocks.Sources.RealExpression Q_flow_set(
-    final y=if uMod == 1 then Buildings.Utilities.Math.Functions.smoothMax(
-              x1=m1_flow * (hSet - inStream(port_a1.h_outflow)),
-              x2=Q_flow_small,
-              deltaX=Q_flow_small/100)
-            elseif uMod == -1 then Buildings.Utilities.Math.Functions.smoothMin(
-              x1=m1_flow * (hSet - inStream(port_a1.h_outflow)),
-              x2=-Q_flow_small,
-              deltaX=Q_flow_small/100)
-            else 0)
+    final y=Buildings.Utilities.Math.Functions.regStep(
+      x=m1_flow,
+      y1=if uMod == 1 then Buildings.Utilities.Math.Functions.smoothMax(
+           x1=m1_flow * (hSet - inStream(port_a1.h_outflow)),
+           x2=0,
+           deltaX=Q_flow_small)
+         elseif uMod == -1 then Buildings.Utilities.Math.Functions.smoothMin(
+           x1=m1_flow * (hSet - inStream(port_a1.h_outflow)),
+           x2=0,
+           deltaX=Q_flow_small)
+         else 0,
+      y2=0,
+      x_small=m1_flow_small))
     "Required heat flow rate to meet set point"
     annotation (Placement(transformation(extent={{-80,30},{-60,50}})));
 
@@ -372,6 +376,12 @@ Master Thesis. Oklahoma State University, Oklahoma, USA. 2005.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Evaluated <code>hSet</code> at inlet fluid composition and set <code>Q_flow_set</code> to zero at zero or reverse load flow.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 4, 2024, by Antoine Gautier:<br/>
 Added load limit depending on operating mode.<br/>

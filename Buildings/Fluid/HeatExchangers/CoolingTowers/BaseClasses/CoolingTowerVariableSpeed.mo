@@ -55,8 +55,8 @@ protected
 initial equation
   // Check validity of relative fan power consumption at y=yMin and y=1
   assert(cha.normalizedPower(per=fanRelPow, r_V=yMin, d=fanRelPowDer) > -1E-4,
-    "The fan relative power consumption must be non-negative for y=0."
-  + "\n   Obtained fanRelPow(0) = "
+    "The fan relative power consumption must be non-negative for y=yMin."
+  + "\n   Obtained fanRelPow(yMin) = "
   + String(cha.normalizedPower(per=fanRelPow, r_V=yMin, d=fanRelPowDer))
   + "\n   You need to choose different values for the parameter fanRelPow.");
   assert(abs(1-cha.normalizedPower(per=fanRelPow, r_V=1, d=fanRelPowDer))<1E-4,
@@ -127,6 +127,12 @@ This base model is used for both the Merkel and York calculation.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected assertion message for <code>fanRelPow</code> at <code>yMin</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 18, 2026, by Michael Wetter:<br/>
 Moved <code>TAirInWB_nominal</code> to parent classes to allow this model to also

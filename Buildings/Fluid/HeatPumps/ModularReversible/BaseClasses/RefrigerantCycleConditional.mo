@@ -25,8 +25,10 @@ model RefrigerantCycleConditional
     if use_rev
     "Refrigerant cycle instance for cooling"
     annotation (Placement(transformation(extent={{-60,40},{-19,80}},rotation=0)));
+  parameter String devIdeCoo=""
+    "Optional cooling device identifier for consistency check";
 protected
-  parameter String devIde=refCycHeaPumHea.devIde
+  parameter String devIde=if use_rev and devIdeCoo <> "" then devIdeCoo else refCycHeaPumHea.devIde
     "Data source for refrigerant cycle";
 public
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer(
@@ -149,6 +151,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Added optional parameter <code>devIdeCoo</code> so reversible device identifier checks compare cooling and heating identifiers.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 21, 2025, by Antoine Gautier:<br/>
 First implementation.

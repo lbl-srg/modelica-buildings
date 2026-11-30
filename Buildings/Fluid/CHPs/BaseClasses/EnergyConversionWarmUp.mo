@@ -55,6 +55,20 @@ protected
     final deltaX=0.5)
     "Prevent zero in denominator"
     annotation (Placement(transformation(extent={{80,-10},{100,10}})));
+  Buildings.Utilities.Math.SmoothMax dTEngNonNeg(
+    final deltaX=0.05)
+    "Non-negative temperature rise of engine above room"
+    annotation (Placement(transformation(extent={{80,80},{100,100}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer(final k=0)
+    "Zero lower bound"
+    annotation (Placement(transformation(extent={{20,90},{40,110}})));
+  Buildings.Controls.OBC.CDL.Reals.Min limPEleNet
+    "Cap warm-up electrical power at maximum power"
+    annotation (Placement(transformation(extent={{320,330},{340,350}})));
+  Buildings.Utilities.Math.SmoothMax nonNegAir(
+    final deltaX=1E-6)
+    "Ensure combustion air mass flow rate is non-negative"
+    annotation (Placement(transformation(extent={{526,230},{538,250}})));
   Buildings.Controls.OBC.CDL.Reals.Hysteresis temChe(
     final uLow=4.8,
     final uHigh=5.2)
@@ -163,19 +177,28 @@ equation
           360,146},{378,146}}, color={0,0,127}));
   connect(unlFueFloWarUp.y, fueFlo.u2) annotation (Line(points={{342,40},{360,40},
           {360,134},{378,134}}, color={0,0,127}));
-  connect(division1.u1,powCoe. y) annotation (Line(points={{198,96},{180,96},
-          {180,120},{162,120}}, color={0,0,127}));
-  connect(division1.u2, division.y) annotation (Line(points={{198,84},{180,84},{
-          180,40},{162,40}},  color={0,0,127}));
-  connect(PEleNet1.u1, PEleMax.y) annotation (Line(points={{258,346},{-40,346},{
-          -40,300},{-58,300}}, color={0,0,127}));
-  connect(PEleNet1.y, PEleNet) annotation (Line(points={{282,340},{560,340}},
+  connect(division1.u1, dTEngNonNeg.y) annotation (Line(points={{198,96},{101,90}}, color={0,0,127}));
+  connect(division1.u2, smoothMax.y) annotation (Line(points={{198,84},{140,84},{
+          140,60},{101,60}}, color={0,0,127}));
+  connect(sub2.y, dTEngNonNeg.u1) annotation (Line(points={{2,0},{50,0},{50,86},{78,86}}, color={0,0,127}));
+  connect(zer.y, dTEngNonNeg.u2) annotation (Line(points={{42,100},{60,100},{60,94},{78,94}}, color={0,0,127}));
+  connect(PEleNet1.u1, powCoe.y) annotation (Line(points={{258,346},{230,346},{
+          230,120},{162,120}}, color={0,0,127}));
+  connect(PEleNet1.y, limPEleNet.u2) annotation (Line(points={{282,340},{300,340},{300,334},{318,334}},
+          color={0,0,127}));
+  connect(PEleMax.y, limPEleNet.u1) annotation (Line(points={{-58,300},{-40,300},{-40,346},{318,346}},
+          color={0,0,127}));
+  connect(limPEleNet.y, PEleNet) annotation (Line(points={{342,340},{560,340}},
           color={0,0,127}));
   connect(heaGen.y, QGen_flow)
     annotation (Line(points={{522,160},{560,160}}, color={0,0,127}));
   connect(fueFlo.y, mFue_flow) annotation (Line(points={{402,140},{420,140},{420,
           300},{560,300}}, color={0,0,127}));
-  connect(masFloAir.y, mAir_flow) annotation (Line(points={{521,240},{560,240}},
+  connect(masFloAir.y, nonNegAir.u1) annotation (Line(points={{521,240},{525,244}},
+          color={0,0,127}));
+  connect(zer.y, nonNegAir.u2) annotation (Line(points={{42,100},{520,100},{520,236},{525,236}},
+          color={0,0,127}));
+  connect(nonNegAir.y, mAir_flow) annotation (Line(points={{539,240},{560,240}},
           color={0,0,127}));
   connect(min1.y, smoothMax.u2) annotation (Line(points={{42,40},{60,40},{60,54},
           {78,54}}, color={0,0,127}));
@@ -235,6 +258,12 @@ the fuel flow rate.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Computed warm-up electrical power using non-negative engine temperature rise above room temperature capped at <code>PEleMax</code>, and bounded combustion air mass flow rate to be non-negative.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 1, 2019, by Tea Zakula:<br/>
 First implementation.

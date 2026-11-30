@@ -140,6 +140,9 @@ protected
     annotation (Placement(transformation(extent={{152,-190},{172,-170}})));
   Buildings.Controls.OBC.CDL.Logical.Not noGo "Plant should not run"
     annotation (Placement(transformation(extent={{40,90},{60,110}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notOptGo
+    "True when immediate restart from cool-down is not active"
+    annotation (Placement(transformation(extent={{152,-160},{172,-140}})));
 
 equation
   if plaOff.active then
@@ -255,8 +258,10 @@ equation
           100}}, color={255,0,255}));
   connect(noGo.y, transition8.condition)
     annotation (Line(points={{62,100},{220,100},{220,12}}, color={255,0,255}));
-  connect(noGo.y, and4.u2) annotation (Line(points={{62,100},{80,100},{80,60},{-144,
-          60},{-144,-208},{206,-208}}, color={255,0,255}));
+  connect(and3.y, notOptGo.u)
+    annotation (Line(points={{122,-160},{136,-160},{136,-150},{150,-150}}, color={255,0,255}));
+  connect(notOptGo.y, and4.u2)
+    annotation (Line(points={{174,-150},{190,-150},{190,-208},{206,-208}}, color={255,0,255}));
   connect(noGo.y, transition9.condition) annotation (Line(points={{62,100},{80,100},
           {80,60},{-144,60},{-144,-140},{90,-140},{90,-92}}, color={255,0,255}));
   connect(timer.passed, and4.u1) annotation (Line(points={{174,-188},{200,-188},
@@ -410,6 +415,12 @@ is true), the plant may imediatelly change to the warm-up mode if it gets reacti
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Prevented deadlock in <code>cooDow</code> when <code>coolDownOptional=false</code> and <code>goSig</code> becomes true before cool-down completes.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 8, 2020, by Antoine Gautier:<br/>
 Refactored implementation.

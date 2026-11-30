@@ -410,7 +410,7 @@ model TableData2DLoadDepSHC1Only
     final energyDynamics=energyDynamics,
     dat(
       m_flow_nominal=fill(hp.mCon_flow_nominal/pumHwPri.nPum, pumHwPri.nPum),
-      dp_nominal=fill(dpHwLocSet_max + valHwIso.dpFixed_nominal + valHwIso.dpFixed_nominal,
+      dp_nominal=fill(dpHwLocSet_max + valHwIso.dpFixed_nominal + valHwIso.dpValve_nominal,
           pumHwPri.nPum) .+ pumHwPri.dpValChe_nominal,
       rho_default=Medium.d_const),
     final nPum=hp.nUni) "Primary HW pumps"
@@ -863,6 +863,12 @@ linearly with the number of enabled modules on each loop.
 </html>",
       revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Replaced duplicate <code>valHwIso.dpFixed_nominal</code> with <code>valHwIso.dpValve_nominal</code> in <code>pumHwPri.dat.dp_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 23, 2026, by Antoine Gautier:<br/>
 Refactored with two separate connectors 

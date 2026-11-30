@@ -18,7 +18,8 @@ model HexElementLatent "Element of a heat exchanger with humidity condensation o
     annotation (HideResult=true);
 
   MassExchange masExc(
-     redeclare final package Medium=Medium2) "Model for mass exchange"
+     redeclare final package Medium=Medium2,
+     final use_p_in=true) "Model for mass exchange"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 
   Modelica.Blocks.Math.Gain gain(final k=-1) "Change sign" annotation (Placement(
@@ -27,6 +28,9 @@ model HexElementLatent "Element of a heat exchanger with humidity condensation o
         rotation=-90,
         origin={80,20})));
 protected
+  Modelica.Blocks.Sources.RealExpression pMed2(final y=vol2.p)
+    "Pressure of fluid 2"
+    annotation (Placement(transformation(extent={{-60,-26},{-40,-6}})));
   Modelica.Thermal.HeatTransfer.Sensors.TemperatureSensor temSen(
     T(final quantity="ThermodynamicTemperature",
       final unit = "K", displayUnit = "degC", min=0))
@@ -47,6 +51,8 @@ protected
     "Heat conductor for latent heat flow rate, accounting for latent heat deposited with vapor on the coil"
     annotation (Placement(transformation(extent={{70,30},{50,50}})));
 equation
+  connect(pMed2.y, masExc.p) annotation (Line(points={{-39,-16},{-28,-16},{-28,4},
+          {-12,4}}, color={0,0,127}));
   connect(temSen.T, masExc.TSur) annotation (Line(points={{-39,8},{-12,8}},
                                         color={0,0,127}));
   connect(vol2.X_w, masExc.XInf) annotation (Line(points={{-10,-64},{-24,-64},{
@@ -100,6 +106,12 @@ This is an approximation as it neglects the thermal resistance of the water film
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Connected control volume pressure <code>vol2.p</code> to <code>masExc.p</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 July 5, 2022, by Antoine Gautier:<br/>
 Restored the addition of heat to <code>mas.T</code>.<br/>

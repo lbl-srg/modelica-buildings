@@ -65,9 +65,19 @@ protected
     annotation (Placement(transformation(extent={{-10,-70},{10,-50}})));
   Buildings.Controls.OBC.CDL.Logical.Or or2 if not warmUpByTimeDelay "OR evaluation"
     annotation (Placement(transformation(extent={{30,-30},{50,-10}})));
+  Buildings.Controls.OBC.CDL.Logical.And andWarUp if not warmUpByTimeDelay
+    "Gate transition signal by active warm-up state"
+    annotation (Placement(transformation(extent={{54,-30},{74,-10}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiPow if not warmUpByTimeDelay
+    "Reset power hysteresis when warm-up is inactive"
+    annotation (Placement(transformation(extent={{-32,-80},{-16,-64}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant negLow(
+    final k=-PEleMax - 1) if not warmUpByTimeDelay
+    "Negative value below hysteresis lower threshold when warm-up is inactive"
+    annotation (Placement(transformation(extent={{-70,-106},{-54,-90}})));
   Buildings.Controls.OBC.CDL.Logical.Pre pre if not warmUpByTimeDelay
     "Infinitesimal time delay to break algebraic loop related to power output computation"
-    annotation (Placement(transformation(extent={{60,-30},{80,-10}})));
+    annotation (Placement(transformation(extent={{80,-30},{96,-10}})));
 
 equation
   connect(sub.y, hysTem.u)
@@ -78,17 +88,27 @@ equation
     annotation (Line(points={{-66,-20},{-60,-20},{-60, -6},{-52,-6}}, color={0,0,127}));
   connect(actWarUp, timer.u)
     annotation (Line(points={{-120,60},{-2,60}},    color={255,0,255}));
-  connect(sub1.y, hysPow.u)
-    annotation (Line(points={{-28,-60},{-12,-60}}, color={0,0,127}));
+  connect(sub1.y, swiPow.u1)
+    annotation (Line(points={{-28,-60},{-34,-60},{-34,-66}}, color={0,0,127}));
+  connect(actWarUp, swiPow.u2)
+    annotation (Line(points={{-120,60},{-38,60},{-38,-72},{-34,-72}}, color={255,0,255}));
+  connect(negLow.y, swiPow.u3)
+    annotation (Line(points={{-52,-98},{-38,-98},{-38,-78},{-34,-78}}, color={0,0,127}));
+  connect(swiPow.y, hysPow.u)
+    annotation (Line(points={{-14,-72},{-12,-72},{-12,-60}}, color={0,0,127}));
   connect(PEle, sub1.u2) annotation (Line(points={{-120,-80},{-80,-80},{-80,-66},
           {-52,-66}}, color={0,0,127}));
   connect(hysTem.y, or2.u1) annotation (Line(points={{12,0},{20,0},{20,-20},{28,
           -20}}, color={255,0,255}));
   connect(hysPow.y, or2.u2) annotation (Line(points={{12,-60},{20,-60},{20,-28},
           {28,-28}}, color={255,0,255}));
-  connect(or2.y, pre.u)
-    annotation (Line(points={{52,-20},{58,-20}}, color={255,0,255}));
-  connect(pre.y, y) annotation (Line(points={{82,-20},{90,-20},{90,0},{120,0}},
+  connect(or2.y, andWarUp.u1)
+    annotation (Line(points={{52,-20},{52,-16}}, color={255,0,255}));
+  connect(actWarUp, andWarUp.u2)
+    annotation (Line(points={{-120,60},{50,60},{50,-28},{52,-28}}, color={255,0,255}));
+  connect(andWarUp.y, pre.u)
+    annotation (Line(points={{76,-20},{78,-20}}, color={255,0,255}));
+  connect(pre.y, y) annotation (Line(points={{98,-20},{104,-20},{104,0},{120,0}},
         color={255,0,255}));
   connect(PEleNet, sub1.u1) annotation (Line(points={{-120,-40},{-80,-40},{-80,
           -54},{-52,-54}}, color={0,0,127}));
@@ -112,6 +132,12 @@ exceeds that requested by the controller if <code>warmUpByTimeDelay</code> is fa
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Gated temperature-based warm-up exit signal and power hysteresis by <code>actWarUp</code> so subsequent warm-up cycles are not skipped.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 8, 2020, by Antoine Gautier:<br/>
 Add condition on power output.

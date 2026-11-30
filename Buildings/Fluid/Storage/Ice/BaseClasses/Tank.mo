@@ -66,6 +66,12 @@ protected
   Modelica.Blocks.Logical.Switch QThe_flow
     "Heat flow rate extracted from fluid, not taking into account state of charge"
     annotation (Placement(transformation(extent={{0,-80},{20,-60}})));
+  Modelica.Blocks.Logical.Switch QDis_flow
+    "Heat flow rate during discharging or zero in deadband"
+    annotation (Placement(transformation(extent={{-24,-96},{-4,-76}})));
+  Modelica.Blocks.Sources.Constant QZer_flow(final k=0)
+    "Zero heat flow rate in deadband"
+    annotation (Placement(transformation(extent={{-48,-122},{-28,-102}})));
   Modelica.Blocks.Math.Gain masIce(
     final k=per.mIce_max,
     y(final unit="kg"))
@@ -99,8 +105,14 @@ equation
   connect(SOCCalc.SOC, SOC) annotation (Line(points={{51,-70},{64,-70},{64,0},{
           110,0}},
                color={0,0,127}));
-  connect(QMax_flow.y, QThe_flow.u3) annotation (Line(points={{-27,-86},{-8,-86},
-          {-8,-78},{-2,-78}}, color={0,0,127}));
+  connect(QMax_flow.y, QDis_flow.u1) annotation (Line(points={{-27,-86},{-25,-86},
+          {-25,-78}}, color={0,0,127}));
+  connect(canMelt.y, QDis_flow.u2) annotation (Line(points={{-28,40},{-20,40},{
+          -20,-86},{-25,-86}}, color={255,0,255}));
+  connect(QZer_flow.y, QDis_flow.u3) annotation (Line(points={{-27,-112},{-25,-112},
+          {-25,-94}}, color={0,0,127}));
+  connect(QDis_flow.y, QThe_flow.u3) annotation (Line(points={{-3,-86},{-2,-86},
+          {-2,-78}}, color={0,0,127}));
   connect(lmtdSta.lmtdSta, norQSta.lmtdSta) annotation (Line(points={{-27,70},{6,
           70}},                          color={0,0,127}));
   connect(SOCCalc.SOC, norQSta.SOC) annotation (Line(points={{51,-70},{64,-70},
@@ -143,6 +155,12 @@ for the implemented equations.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Gated discharging heat flow rate on <code>canMelt.y</code> so heat transfer is zero inside the freezing-point deadband.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 January 26, 2022, by Michael Wetter:<br/>
 First implementation based on original model, but refactored to simplify model architecture.

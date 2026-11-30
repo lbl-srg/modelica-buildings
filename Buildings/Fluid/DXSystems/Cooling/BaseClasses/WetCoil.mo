@@ -10,7 +10,7 @@ model WetCoil "Calculates wet coil condition "
     unit="K",
     start=288.15,
     nominal=300,
-    min=273.15,
+    min=233.15,
     max=373.15) "Dry bulb temperature of air at ADP"
     annotation (Placement(transformation(extent={{100,-50},{120,-30}})));
   Modelica.Blocks.Interfaces.RealOutput SHR(
@@ -174,6 +174,12 @@ for an explanation of the model.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Aligned <code>TADP.min</code> with <code>ApparatusDewPoint.TADP</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 5, 2023, by Xing Lu:<br/>
 Connect statements with references to <code>cooCap</code> changed to <code>coiCap</code>.

@@ -23,8 +23,17 @@ model BoilerTable
     annotation (Placement(transformation(extent={{-70,64},{-50,84}})));
 
   Modelica.Blocks.Sources.RealExpression TIn(
-    y=Medium.temperature(state=Medium.setState_phX(
-        p=port_a.p, h=inStream(port_a.h_outflow), X=inStream(port_a.Xi_outflow))))
+    y=if allowFlowReversal then
+      Buildings.Utilities.Math.Functions.regStep(
+        x=port_a.m_flow,
+        y1=Medium.temperature(state=Medium.setState_phX(
+          p=port_a.p, h=inStream(port_a.h_outflow), X=inStream(port_a.Xi_outflow))),
+        y2=Medium.temperature(state=Medium.setState_phX(
+          p=port_b.p, h=inStream(port_b.h_outflow), X=inStream(port_b.Xi_outflow))),
+        x_small=m_flow_small)
+      else
+        Medium.temperature(state=Medium.setState_phX(
+          p=port_a.p, h=inStream(port_a.h_outflow), X=inStream(port_a.Xi_outflow))))
     "Water inlet temperature"
     annotation (Placement(transformation(extent={{-98,58},{-78,78}})));
 
@@ -51,6 +60,12 @@ Buildings.Fluid.Boilers.Data</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Selected actual entering fluid temperature in <code>TIn</code> when flow reverses.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 October 11, 2026, by Michael Wetter:<br/>
 Corrected bug in base class that led to heat loss of boiler to be accounted twice in the energy balance.

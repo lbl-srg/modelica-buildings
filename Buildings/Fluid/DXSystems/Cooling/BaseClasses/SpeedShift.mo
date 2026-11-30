@@ -3,6 +3,8 @@ block SpeedShift "Interpolates values between speeds"
   parameter Integer nSta "Number of standard compressor speeds";
   parameter Modelica.Units.SI.AngularVelocity speSet[nSta](each displayUnit=
         "1/min") "Compressor speeds";
+  parameter Boolean includeOrigin=true
+    "Set to false to omit (0, 0) from speed interpolation";
   constant Boolean variableSpeedCoil "Flag, set to true to interpolate data";
 
   Modelica.Blocks.Interfaces.RealInput speRat "Speed ratio"
@@ -16,13 +18,16 @@ block SpeedShift "Interpolates values between speeds"
     annotation (Placement(transformation(extent={{-140,70},{-100,110}}),
         iconTransformation(extent={{-140,60},{-100,100}})));
 equation
-  if variableSpeedCoil then
-    y=Buildings.Fluid.DXSystems.Cooling.BaseClasses.Functions.speedShift(
+  if stage == 0 then
+    y = 0;
+  elseif variableSpeedCoil then
+    y = Buildings.Fluid.DXSystems.Cooling.BaseClasses.Functions.speedShift(
       spe=speRat*speSet[nSta],
       speSet=speSet,
-      u=u);
+      u=u,
+      includeOrigin=includeOrigin);
   else
-    y = if stage == 0 then 0  else u[stage];
+    y = u[stage];
   end if;
   annotation (defaultComponentName="speSh",
   Documentation(info="<html>
@@ -36,6 +41,13 @@ Depending on input speed ratio and speed set array the input array <i>u</i> is i
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Set output <code>y=0</code> when <code>stage==0</code> for variable-speed coils
+and added parameter <code>includeOrigin</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 August 24, 2012, by Michael Wetter:<br/>
 Moved function from

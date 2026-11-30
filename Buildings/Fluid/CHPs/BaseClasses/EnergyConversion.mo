@@ -86,6 +86,9 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Switch switch4
     "Switch between warm-up and normal value"
     annotation (Placement(transformation(extent={{80,-50},{100,-30}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiAirAct
+    "Zero combustion air flow when engine is inactive"
+    annotation (Placement(transformation(extent={{112,-50},{132,-30}})));
   Buildings.Controls.OBC.CDL.Reals.Switch switch5
     "Switch between warm-up and normal value"
     annotation (Placement(transformation(extent={{80,-110},{100,-90}})));
@@ -151,7 +154,13 @@ equation
           color={0,0,127}));
   connect(switch3.y, mFue_flow) annotation (Line(points={{102,20},{160,20}},
           color={0,0,127}));
-  connect(switch4.y, mAir_flow) annotation (Line(points={{102,-40},{160,-40}},
+  connect(switch4.y, swiAirAct.u1) annotation (Line(points={{102,-40},{110,-32}},
+          color={0,0,127}));
+  connect(booExp.y, swiAirAct.u2) annotation (Line(points={{-79,100},{106,100},{106,-40},{110,-40}},
+          color={255,0,255}));
+  connect(const.y, swiAirAct.u3) annotation (Line(points={{-78,70},{104,70},{104,-48},{110,-48}},
+          color={0,0,127}));
+  connect(swiAirAct.y, mAir_flow) annotation (Line(points={{134,-40},{160,-40}},
           color={0,0,127}));
   connect(switch5.y, QGen_flow)
     annotation (Line(points={{102,-100},{160,-100}}, color={0,0,127}));
@@ -221,6 +230,12 @@ combustion engines).
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Set combustion air mass flow rate <code>mAir_flow</code> to zero when the engine is not in warm-up or normal mode.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 31, 2026, by Michael Wetter:<br/>
 Corrected unit propagation error that causes Dymola 2026x to not show certain units.<br/>
