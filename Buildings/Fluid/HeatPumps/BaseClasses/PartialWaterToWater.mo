@@ -324,7 +324,9 @@ PhD Thesis. Oklahoma State University. Stillwater, Oklahoma, USA. 2002.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Propagated flow exponents <code>n1</code> and <code>n2</code> to condenser <code>con</code> and evaporator <code>eva</code>.
+Propagated flow exponents <code>n1</code> and <code>n2</code> to condenser <code>con</code> and evaporator <code>eva</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>

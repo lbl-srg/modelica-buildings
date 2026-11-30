@@ -85,7 +85,9 @@ WAMAK Product Sheets Application</a>.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Added the <code>[318.15, 353.15]</code> endpoint to <code>tabUppBou</code> so the evaporator inlet envelope extends to <code>45</code> &deg;C.
+Added the <code>[318.15, 353.15]</code> endpoint to <code>tabUppBou</code> so the evaporator inlet envelope extends to <code>45</code> &deg;C.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li><li>
 <i>November 10, 2023</i> by Fabian Wuellhorst:<br/>
   First implementation (see issue <a href=

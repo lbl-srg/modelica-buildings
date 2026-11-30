@@ -243,7 +243,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Aligned pump controller <code>pumCon</code> collector data with <code>solCol</code> (<a href=\"modelica://Buildings.Fluid.SolarCollectors.Data.GlazedFlatPlate.FP_SolahartKf\">FP_SolahartKf</a>).
+Aligned pump controller <code>pumCon</code> collector data with <code>solCol</code> (<a href=\"modelica://Buildings.Fluid.SolarCollectors.Data.GlazedFlatPlate.FP_SolahartKf\">FP_SolahartKf</a>).<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 15, 2024, by Jelger Jansen:<br/>

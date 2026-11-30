@@ -31,7 +31,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected diffuse incidence angle modifier <code>IAMDiff</code> from <code>0.133</code> (<code>1 - K_d</code>) to <code>0.867</code> (<code>K_d</code>).
+Corrected diffuse incidence angle modifier <code>IAMDiff</code> from <code>0.133</code> (<code>1 - K_d</code>) to <code>0.867</code> (<code>K_d</code>).<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 </ul>
 </html>"));

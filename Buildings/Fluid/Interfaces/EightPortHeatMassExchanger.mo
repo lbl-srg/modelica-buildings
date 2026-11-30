@@ -375,7 +375,9 @@ equation
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the reversed port connections on <code>vol2</code> and propagated <code>allowFlowReversal1</code> through <code>allowFlowReversal4</code> to <code>vol1</code> through <code>vol4</code>.
+Corrected the reversed port connections on <code>vol2</code> and propagated <code>allowFlowReversal1</code> through <code>allowFlowReversal4</code> to <code>vol1</code> through <code>vol4</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>

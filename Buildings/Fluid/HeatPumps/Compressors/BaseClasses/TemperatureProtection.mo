@@ -139,7 +139,9 @@ equation
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Set <code>pre_y_start = true</code> on the protection hysteresis blocks so valid startup temperatures within the hysteresis band <code>dTHys</code> do not lock out the compressor.
+Set <code>pre_y_start = true</code> on the protection hysteresis blocks so valid startup temperatures within the hysteresis band <code>dTHys</code> do not lock out the compressor.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 May 30, 2017, by Filip Jorissen:<br/>

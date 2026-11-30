@@ -261,7 +261,9 @@ equation
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Propagated <code>m_flow_start</code> to pipe segments <code>pipSeg</code>.
+Propagated <code>m_flow_start</code> to pipe segments <code>pipSeg</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>

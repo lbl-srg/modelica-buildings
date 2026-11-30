@@ -106,7 +106,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Replaced <a href=\"modelica://Buildings.Utilities.Math.Functions.smoothMin\">smoothMin</a> with <a href=\"modelica://Buildings.Utilities.Math.Functions.smoothMax\">smoothMax</a> when regularizing <code>Z</code> near zero in cross-flow inverse NTU relations and used regularized <code>a</code> consistently.
+Replaced <a href=\"modelica://Buildings.Utilities.Math.Functions.smoothMin\">smoothMin</a> with <a href=\"modelica://Buildings.Utilities.Math.Functions.smoothMax\">smoothMax</a> when regularizing <code>Z</code> near zero in cross-flow inverse NTU relations and used regularized <code>a</code> consistently.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 7, 2025, by Jelger Jansen:<br/>

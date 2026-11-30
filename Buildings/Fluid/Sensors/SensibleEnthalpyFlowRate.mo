@@ -143,7 +143,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Included the dry-air mass fraction factor <code>1 - Medium.X_default[i_x]</code> in <code>h_out_start</code>.
+Included the dry-air mass fraction factor <code>1 - Medium.X_default[i_x]</code> in <code>h_out_start</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 25, 2026, by Michael Wetter:<br/>

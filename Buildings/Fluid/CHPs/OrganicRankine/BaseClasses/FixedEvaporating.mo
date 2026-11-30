@@ -198,7 +198,9 @@ for more details.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Changed the conditional branch guard from <code>ena</code> to <code>on_actual</code> to avoid singular zero-flow temperature equations when <code>ena = true</code> and mass flow rate is zero.
+Changed the conditional branch guard from <code>ena</code> to <code>on_actual</code> to avoid singular zero-flow temperature equations when <code>ena = true</code> and mass flow rate is zero.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 January 29, 2024, by Hongxiang Fu:<br/>

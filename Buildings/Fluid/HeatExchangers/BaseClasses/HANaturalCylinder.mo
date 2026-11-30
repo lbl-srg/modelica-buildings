@@ -172,7 +172,9 @@ equation
             <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Used <code>abs(Ra)</code> so downward natural convection (<code>TSur &lt; TFlu</code>) is handled correctly.
+Used <code>abs(Ra)</code> so downward natural convection (<code>TSur &lt; TFlu</code>) is handled correctly.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 August 29, 2014 by Michael Wetter:<br/>

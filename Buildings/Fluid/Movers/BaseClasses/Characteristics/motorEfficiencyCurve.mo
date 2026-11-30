@@ -63,7 +63,9 @@ https://www.energy.gov/sites/prod/files/2014/04/f15/10097517.pdf</a>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Repeated column <code>6</code> in padding columns <code>7</code> and <code>8</code> of <code>tab</code> instead of setting them to <code>1</code>.
+Repeated column <code>6</code> in padding columns <code>7</code> and <code>8</code> of <code>tab</code> instead of setting them to <code>1</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>April 5, by Hongxiang Fu:<br/>
 First implementation. This is for

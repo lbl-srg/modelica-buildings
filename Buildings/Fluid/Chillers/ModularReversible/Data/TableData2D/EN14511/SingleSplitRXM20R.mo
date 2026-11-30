@@ -48,7 +48,9 @@ https://www.heizman24.de/media/pdf/fa/50/2c/Daikin-RXM-R-Produktdatenbuch.pdf</a
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Added the missing <code>293.15</code> K and <code>305.15</code> K header columns to make the 2D table matrices rectangular and corrected the sign of the <code>-1910</code> W cooling capacity entry.
+Added the missing <code>293.15</code> K and <code>305.15</code> K header columns to make the 2D table matrices rectangular and corrected the sign of the <code>-1910</code> W cooling capacity entry.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
   <i>October 2, 2022</i> by Fabian Wuellhorst:<br/>

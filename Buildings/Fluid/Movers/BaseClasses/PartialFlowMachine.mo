@@ -647,7 +647,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Propagated <code>WMot_nominal</code> and <code>etaMot_max</code> to <code>eff.per</code> and normalized the start value of dimensionless <code>eff.r_V</code>.
+Propagated <code>WMot_nominal</code> and <code>etaMot_max</code> to <code>eff.per</code> and normalized the start value of dimensionless <code>eff.r_V</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 July 17, 2026, by Antoine Gautier:<br/>

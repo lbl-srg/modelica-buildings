@@ -40,7 +40,9 @@ time of the 6th cell, and the 6th cell must therefore be truncated from a size o
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Changed the type of dimensionless normalized cell widths <code>rCel</code> and <code>rCel_error</code> from <a href=\"modelica://Modelica.Units.SI.Time\">Time</a> to <code>Real(unit=\"1\")</code>.
+Changed the type of dimensionless normalized cell widths <code>rCel</code> and <code>rCel_error</code> from <a href=\"modelica://Modelica.Units.SI.Time\">Time</a> to <code>Real(unit=\"1\")</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 July 18, 2018, by Alex Laferri&egrave;re:<br/>

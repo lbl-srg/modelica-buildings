@@ -37,7 +37,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Included the missing factor of <code>1/2</code> when computing U-tube wall thickness <code>eTub</code> from inner and outer diameters.
+Included the missing factor of <code>1/2</code> when computing U-tube wall thickness <code>eTub</code> from inner and outer diameters.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 July 15, 2018, by Michael Wetter:<br/>

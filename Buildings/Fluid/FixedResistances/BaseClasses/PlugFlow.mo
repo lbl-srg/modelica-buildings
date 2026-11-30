@@ -128,7 +128,9 @@ equation
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Initialized <code>spatialDistribution</code> for <code>Xi</code> with <code>Medium.X_default[i]</code> instead of hardcoded <code>0.01</code>.
+Initialized <code>spatialDistribution</code> for <code>Xi</code> with <code>Medium.X_default[i]</code> instead of hardcoded <code>0.01</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 October 20, 2017, by Michael Wetter:<br/>

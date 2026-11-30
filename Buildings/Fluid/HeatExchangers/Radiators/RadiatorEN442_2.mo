@@ -382,6 +382,8 @@ Added parentheses in <code>k*(TWat_nominal[i] - TRad_nominal)</code> and <code>k
 Removed the binding of radiator thermal exponent <code>n</code> to hydraulic resistance exponent <code>res.n</code>.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>

@@ -59,7 +59,9 @@ two options is less than <i>0.4%</i>.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Subtracted <code>293.15</code> K instead of <code>20</code> in <code>relErr</code> and computed the true relative temperature-difference error.
+Subtracted <code>293.15</code> K instead of <code>20</code> in <code>relErr</code> and computed the true relative temperature-difference error.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 May 2, 2019, by Jianjun Hu:<br/>

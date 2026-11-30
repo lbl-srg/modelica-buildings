@@ -128,7 +128,9 @@ equation
   <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Swapped specific heat capacities <code>cpCon</code> and <code>cpEva</code> in <code>RefrigerantCycleHeatPumpCooling</code> to match the reversed fluid streams during cooling mode.
+Swapped specific heat capacities <code>cpCon</code> and <code>cpEva</code> in <code>RefrigerantCycleHeatPumpCooling</code> to match the reversed fluid streams during cooling mode.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
   <li>
   May 23, 2025, by Michael Wetter:<br/>

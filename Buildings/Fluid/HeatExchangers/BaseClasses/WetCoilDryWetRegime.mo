@@ -371,7 +371,9 @@ equation
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Removed the duplicate <code>Qfac</code> factor in <code>mCon_flow</code> so condensation scales linearly with <code>Qfac</code>.
+Removed the duplicate <code>Qfac</code> factor in <code>mCon_flow</code> so condensation scales linearly with <code>Qfac</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 Jan 21, 2021, by Donghun Kim:<br/>First implementation.

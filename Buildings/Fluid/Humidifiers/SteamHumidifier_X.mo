@@ -260,7 +260,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Constrained <code>Medium</code> to <a href=\"modelica://Modelica.Media.Interfaces.PartialCondensingGases\">PartialCondensingGases</a>, used <code>Medium.setState_phX</code> in <code>TLea</code>, and corrected the formula for <code>tau_eff</code> in the documentation.
+Constrained <code>Medium</code> to <a href=\"modelica://Modelica.Media.Interfaces.PartialCondensingGases\">PartialCondensingGases</a>, used <code>Medium.setState_phX</code> in <code>TLea</code>, and corrected the formula for <code>tau_eff</code> in the documentation.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 8, 2022, by Michael Wetter:<br/>

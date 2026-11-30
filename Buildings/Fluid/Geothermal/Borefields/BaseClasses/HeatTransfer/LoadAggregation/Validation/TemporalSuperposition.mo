@@ -27,7 +27,9 @@ the large load in the <code>QAgg_flow</code> vector mustn't affect the final res
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Changed index argument <code>i</code> passed to <a href=\"modelica://Buildings.Fluid.Geothermal.Borefields.BaseClasses.HeatTransfer.LoadAggregation.temporalSuperposition\">temporalSuperposition</a> from <code>6</code> to <code>5</code> to match the size of <code>QAgg_flow</code> and <code>kappa</code>.
+Changed index argument <code>i</code> passed to <a href=\"modelica://Buildings.Fluid.Geothermal.Borefields.BaseClasses.HeatTransfer.LoadAggregation.temporalSuperposition\">temporalSuperposition</a> from <code>6</code> to <code>5</code> to match the size of <code>QAgg_flow</code> and <code>kappa</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 July 18, 2018, by Alex Laferri&egrave;re:<br/>

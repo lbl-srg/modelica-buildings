@@ -78,7 +78,9 @@ borehole.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Increased half-shank spacing <code>sha</code> so that pipes do not geometrically overlap (<code>sqrt(2)*sha &gt; 2*rTub</code>).
+Increased half-shank spacing <code>sha</code> so that pipes do not geometrically overlap (<code>sqrt(2)*sha &gt; 2*rTub</code>).<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 November 22, 2023, by Michael Wetter:<br/>

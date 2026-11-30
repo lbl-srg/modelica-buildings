@@ -51,7 +51,9 @@ Following the associated publication by Wuellhorst et al. (2021),
 </html>", revisions="<html><ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Propagated parameter <code>yRefIne_start</code> to <code>criDam.y_start</code>.
+Propagated parameter <code>yRefIne_start</code> to <code>criDam.y_start</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
   <li>
     <i>October 2, 2022</i> by Fabian Wuellhorst:<br/>

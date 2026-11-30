@@ -302,7 +302,9 @@ temperature after calculating and/or read (from a previous calculation) the bore
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Added borehole buried depth <code>borFieDat.conDat.dBor</code> to segment depth <code>z</code>.
+Added borehole buried depth <code>borFieDat.conDat.dBor</code> to segment depth <code>z</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 April 9, 2021, by Michael Wetter:<br/>

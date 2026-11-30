@@ -61,6 +61,8 @@ Corrected nominal evaporator air mass flow rate <code>mEva_flow_nominal</code> t
 Corrected the maximum supply temperature in <code>tabUppBou</code> from <code>363.15</code> K to <code>343.15</code> K.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 </ul>
 </html>"));

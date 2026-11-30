@@ -100,6 +100,8 @@ Included the <code>1/(2*Modelica.Constants.pi)</code> factor in cutoff frequency
 Swapped nominal approach temperatures <code>TAppCon_nominal</code> and <code>TAppEva_nominal</code> in <code>RefrigerantCycleHeatPumpCooling</code> for reversed cooling-mode operation.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
   May 2, 2024, by Michael Wetter:<br/>

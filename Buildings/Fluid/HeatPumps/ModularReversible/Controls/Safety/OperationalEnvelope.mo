@@ -50,7 +50,9 @@ equation
     Documentation(revisions="<html><ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Connected <code>bouMapCoo.TAmbSid</code> to <code>sigBus.TConOutMea</code>/<code>sigBus.TConInMea</code> and <code>bouMapCoo.TUseSid</code> to <code>sigBus.TEvaOutMea</code>/<code>sigBus.TEvaInMea</code> to match the reversed heat exchangers in cooling mode.
+Connected <code>bouMapCoo.TAmbSid</code> to <code>sigBus.TConOutMea</code>/<code>sigBus.TConInMea</code> and <code>bouMapCoo.TUseSid</code> to <code>sigBus.TEvaOutMea</code>/<code>sigBus.TEvaInMea</code> to match the reversed heat exchangers in cooling mode.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
   <li>
     <i>May 27, 2025</i> by Fabian Wuellhorst:<br/>

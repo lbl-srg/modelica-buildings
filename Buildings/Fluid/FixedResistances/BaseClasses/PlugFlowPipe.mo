@@ -352,7 +352,9 @@ equation
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Initialized inlet mixing volume <code>vol_a</code> to <code>T_start_in</code> instead of <code>T_start_out</code>.
+Initialized inlet mixing volume <code>vol_a</code> to <code>T_start_in</code> instead of <code>T_start_out</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>

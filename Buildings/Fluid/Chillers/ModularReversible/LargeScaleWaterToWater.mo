@@ -96,7 +96,9 @@ model LargeScaleWaterToWater "Large scale water to water chiller"
 </html>", revisions="<html><ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Propagated <code>mCon_flow_nominal</code> and <code>mEva_flow_nominal</code> to <a href=\"modelica://Buildings.Fluid.Chillers.ModularReversible.RefrigerantCycle.TableData2D\">TableData2D</a>.
+Propagated <code>mCon_flow_nominal</code> and <code>mEva_flow_nominal</code> to <a href=\"modelica://Buildings.Fluid.Chillers.ModularReversible.RefrigerantCycle.TableData2D\">TableData2D</a>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
   <li>
     <i>Novemeber 11, 2022</i> by Fabian Wuellhorst:<br/>

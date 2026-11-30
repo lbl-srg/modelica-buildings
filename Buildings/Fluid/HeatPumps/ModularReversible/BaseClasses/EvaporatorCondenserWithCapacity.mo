@@ -285,7 +285,9 @@ equation
           textString="Q_flow")}),Documentation(revisions="<html><ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Conditionally disabled <a href=\"modelica://Modelica.Thermal.HeatTransfer.Components.HeatCapacitor\">HeatCapacitor</a> <code>heaCap</code> when <code>C &lt;= C_small</code> or in steady-state mode and replaced it with equivalent series conductance <code>conNoCap</code>.
+Conditionally disabled <a href=\"modelica://Modelica.Thermal.HeatTransfer.Components.HeatCapacitor\">HeatCapacitor</a> <code>heaCap</code> when <code>C &lt;= C_small</code> or in steady-state mode and replaced it with equivalent series conductance <code>conNoCap</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
   <li>
     <i>November 26, 2018,</i> by Fabian Wuellhorst:<br/>

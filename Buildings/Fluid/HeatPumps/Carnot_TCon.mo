@@ -163,7 +163,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Propagated flow exponents <code>n1</code> and <code>n2</code> to condenser <code>con</code> and evaporator <code>eva</code>.
+Propagated flow exponents <code>n1</code> and <code>n2</code> to condenser <code>con</code> and evaporator <code>eva</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 3, 2023, by Michael Wetter:<br/>

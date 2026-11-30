@@ -9,7 +9,9 @@ model ConstantEffectivenessZeroFlow
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Adjusted boundary pressures so only one stream reaches zero flow rather than both streams simultaneously.
+Adjusted boundary pressures so only one stream reaches zero flow rather than both streams simultaneously.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 April 30, 2018, by Filip Jorissen:<br/>

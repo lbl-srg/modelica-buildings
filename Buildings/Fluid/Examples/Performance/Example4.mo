@@ -122,7 +122,9 @@ equation
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Added the enthalpy flow rate of condensed liquid water at <code>vol.heatPort</code> when <code>m_condens &lt; 0</code> to conserve total energy during dehumidification.
+Added the enthalpy flow rate of condensed liquid water at <code>vol.heatPort</code> when <code>m_condens &lt; 0</code> to conserve total energy during dehumidification.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 April 12, 2017, by Michael Wetter:<br/>

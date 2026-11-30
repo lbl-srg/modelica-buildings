@@ -496,7 +496,9 @@ Pure and pseudo-pure fluid thermophysical property evaluation and the open-sourc
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Removed the duplicate <code>mWor_flow_min</code> offset from the default binding of <code>mWor_flow_hysteresis</code>, as <code>mWor_flow_min</code> is already added in <a href=\"modelica://Buildings.Fluid.CHPs.OrganicRankine.BaseClasses.FixedEvaporating\">FixedEvaporating</a>.
+Removed the duplicate <code>mWor_flow_min</code> offset from the default binding of <code>mWor_flow_hysteresis</code>, as <code>mWor_flow_min</code> is already added in <a href=\"modelica://Buildings.Fluid.CHPs.OrganicRankine.BaseClasses.FixedEvaporating\">FixedEvaporating</a>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 January 29, 2024, by Hongxiang Fu:<br/>

@@ -129,7 +129,9 @@ Buildings.Fluid.Sensors.UsersGuide</a> for an explanation.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Constructed the full composition vector <code>X</code> from <code>Xi</code> when <code>Medium.reducedX</code> is true before calling <code>Medium.temperature_phX</code>.
+Constructed the full composition vector <code>X</code> from <code>Xi</code> when <code>Medium.reducedX</code> is true before calling <code>Medium.temperature_phX</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 25, 2026, by Michael Wetter:<br/>

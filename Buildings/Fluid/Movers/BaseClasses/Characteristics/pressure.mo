@@ -90,7 +90,9 @@ The function allows <i>r<sub>N</sub></i> to be zero.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the sign on <code>V_flow</code> and speed scaling in the <code>r_N &lt; 0</code> branch so hydraulic impedance remains passive.
+Corrected the sign on <code>V_flow</code> and speed scaling in the <code>r_N &lt; 0</code> branch so hydraulic impedance remains passive.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 September 8, 2016, by Michael Wetter and Filip Jorissen:<br/>

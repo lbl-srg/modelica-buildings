@@ -340,6 +340,8 @@ Prevented out-of-bounds array access <code>kSupSpl[0]</code> in protected functi
 Clamped <code>phi = l + y_internal*(1 - l)</code> to remain non-negative when <code>y &lt; -l/(1 - l)</code> so that Hermite regularization bounds stay ordered and passive.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 July 30, 2026, by Michael Wetter:<br/>

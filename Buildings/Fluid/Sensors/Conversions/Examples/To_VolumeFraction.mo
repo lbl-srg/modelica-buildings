@@ -159,7 +159,9 @@ the setpoint, which does not comply with ASHRAE regulations.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Reduced <code>senTraSubPeo.m_flow_nominal</code> to match the mass flow rate of the <code>souCO2</code> injection branch so the sensor operates above its zero-flow regularization threshold.
+Reduced <code>senTraSubPeo.m_flow_nominal</code> to match the mass flow rate of the <code>souCO2</code> injection branch so the sensor operates above its zero-flow regularization threshold.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 September 27, 2026, by Michael Wetter:<br/>

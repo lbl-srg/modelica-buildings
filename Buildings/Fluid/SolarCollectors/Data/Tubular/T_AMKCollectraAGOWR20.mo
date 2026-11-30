@@ -31,7 +31,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Replaced unphysical extrapolated high-angle incidence angle modifier entries in <code>IAMDat</code> so optical efficiency satisfies the First Law of Thermodynamics.
+Replaced unphysical extrapolated high-angle incidence angle modifier entries in <code>IAMDat</code> so optical efficiency satisfies the First Law of Thermodynamics.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 </ul>
 </html>"));

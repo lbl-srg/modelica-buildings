@@ -54,7 +54,9 @@ EnergyPlus 23.2.0 Engineering Reference</a>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Removed the upper bound <code>max = 1</code> on <code>incAngModDat</code> to support evacuated tubular collectors with incidence angle modifiers greater than unity.
+Removed the upper bound <code>max = 1</code> on <code>incAngModDat</code> to support evacuated tubular collectors with incidence angle modifiers greater than unity.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 28, 2024, by Jelger Jansen:<br/>

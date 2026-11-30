@@ -694,7 +694,9 @@ equation
     Documentation(revisions="<html><ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Propagated parameter <code>linearized</code> to <code>con.linearizeFlowResistance</code> and <code>eva.linearizeFlowResistance</code>.
+Propagated parameter <code>linearized</code> to <code>con.linearizeFlowResistance</code> and <code>eva.linearizeFlowResistance</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>

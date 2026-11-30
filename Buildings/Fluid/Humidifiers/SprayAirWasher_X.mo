@@ -196,7 +196,9 @@ This is for
 </li>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Used <code>Medium.setState_phX</code> in <code>TLea</code>, and corrected the formula for <code>tau_eff</code> in the documentation.
+Used <code>Medium.setState_phX</code> in <code>TLea</code>, and corrected the formula for <code>tau_eff</code> in the documentation.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 8, 2022, by Michael Wetter:<br/>

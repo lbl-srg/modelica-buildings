@@ -324,6 +324,8 @@ Connected closed-volume (<code>nPorts == 0</code>) fluid pressure <code>p</code>
 Restricted the flow-reversal assertion on <code>ports[1].m_flow</code> to two-port volumes (<code>nPorts == 2</code>).
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 18, 2024, by Michael Wetter:<br/>

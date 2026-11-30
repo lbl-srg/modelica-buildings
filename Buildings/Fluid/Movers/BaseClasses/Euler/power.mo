@@ -102,7 +102,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Included the missing <code>max(pressure.V_flow)</code> factor and <code>unit=\"m6.Pa/s2\"</code> attribute in regularization threshold <code>V_flow_dp_small</code>.
+Included the missing <code>max(pressure.V_flow)</code> factor and <code>unit=\"m6.Pa/s2\"</code> attribute in regularization threshold <code>V_flow_dp_small</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 December 13, 2022, by Hongxiang Fu:<br/>

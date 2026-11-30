@@ -166,7 +166,9 @@ In heating mode, the heat is removed from the water stream.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Updated entering water temperature sensor <code>senTem</code> to account for reverse water flow and added a sign-consistency assertion between <code>per.dT_nominal</code> and <code>per.Q_flow_nominal</code>.
+Updated entering water temperature sensor <code>senTem</code> to account for reverse water flow and added a sign-consistency assertion between <code>per.dT_nominal</code> and <code>per.Q_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 3, 2022, by Michael Wetter:<br/>

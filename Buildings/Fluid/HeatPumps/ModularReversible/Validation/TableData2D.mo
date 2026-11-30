@@ -51,7 +51,9 @@ model TableData2D
 </html>", revisions="<html><ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Converted operational envelope table <code>tabUppBou</code> from degrees Celsius to Kelvin.
+Converted operational envelope table <code>tabUppBou</code> from degrees Celsius to Kelvin.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
   <li>
     <i>October 2, 2022</i> by Fabian Wuellhorst:<br/>

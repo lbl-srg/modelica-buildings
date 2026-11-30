@@ -173,7 +173,9 @@ annotation (Icon(graphics={
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Used regularized air mass flow rate <code>mAirNonZer_flow</code> instead of unguarded <code>mAir_flow</code> in <code>NTUAirSta</code> to prevent division by zero at zero air flow.
+Used regularized air mass flow rate <code>mAirNonZer_flow</code> instead of unguarded <code>mAir_flow</code> in <code>NTUAirSta</code> to prevent division by zero at zero air flow.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 April 18, 2023, by Michael Wetter:<br/>

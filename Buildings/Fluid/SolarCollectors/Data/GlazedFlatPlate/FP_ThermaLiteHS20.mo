@@ -26,7 +26,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected <code>mperA_flow_nominal</code> from <code>0.35/1.97</code> to <code>0.035/1.97</code>.
+Corrected <code>mperA_flow_nominal</code> from <code>0.35/1.97</code> to <code>0.035/1.97</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 </ul>
 </html>"));

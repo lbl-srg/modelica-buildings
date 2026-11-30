@@ -453,6 +453,8 @@ Used <code>_simplify_mWat_flow</code> instead of <code>simplify_mWat_flow</code>
 Added pressure output <code>pOut</code> and set <code>medium.p = p_start</code> when <code>nPorts == 0</code> and either <code>Medium.singleState</code> is true or <code>massDynamics == Modelica.Fluid.Types.Dynamics.SteadyState</code>.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 October 21, 2026, by Michael Wetter:<br/>
