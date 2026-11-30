@@ -125,10 +125,7 @@ model CDU_epsNTU "Example model of a CDU with varying load on the IT side"
     tau=0) "Rack outlet temperature"
     annotation (Placement(transformation(extent={{80,10},{60,30}})));
   Controls.OBC.CDL.Reals.Sources.Constant dpSet(k=dpRac_nominal) "Set point for head"
-    annotation (Placement(transformation(extent={{-60,30},{-40,50}})));
-  Controls.OBC.CDL.Reals.Sources.Constant TSetRacIn(k=TRac_a)
-    "Set point for rack inlet temperature"
-    annotation (Placement(transformation(extent={{-60,72},{-40,92}})));
+    annotation (Placement(transformation(extent={{-100,40},{-80,60}})));
 
 
   Modelica.Blocks.Math.Gain PITAir(
@@ -140,10 +137,10 @@ model CDU_epsNTU "Example model of a CDU with varying load on the IT side"
     annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
 equation
   connect(dpSet.y, cdu.dpSet)
-    annotation(Line(points={{-78,50},{-26,50},{-26,24},{-12,24}}, color={0,0,127}));
-  connect(TSetRacIn.y, cdu.TSet)
-    annotation(Line(points={{-78,80},{-24,80},{-24,28},{-12,28}}, color={0,0,127}));
+    annotation(Line(points={{-78,50},{-40,50},{-40,24},{-12,24}}, color={0,0,127}));
 
+  connect(TSetRacIn.y, cdu.TSet) annotation (Line(points={{-78,80},{-32,80},{
+          -32,28},{-12,28}}, color={0,0,127}));
   annotation(
     experiment(
       StopTime=7200,
