@@ -24,17 +24,26 @@ protected
     "Minimum apparatus saturation temperature";
   parameter Modelica.Units.SI.MassFraction XSatMin=0.004667
     "Mass fraction at saturation of coil inlet conditions";
-  Modelica.Units.SI.SpecificEnthalpy hMin
+  parameter Modelica.Units.SI.SpecificEnthalpy hMin(fixed=false)
     "Minimum enthalpy of apparatus dew point";
 
-equation
+initial equation
+/*  XSatMin = Medium.Xsaturation(
+        Medium.setState_pTX(p=p,
+                            T=273.15+3,
+                            X=cat(1,{XSatMin},{1-sum({XSatMin})})));
+*/
   hMin = Medium.specificEnthalpy_pTX(
-    p=p,
-    T=TSatMin,
-    X=cat(1, {XSatMin}, {1 - sum({XSatMin})}));
-  hADP = Buildings.Utilities.Math.Functions.smoothMax(
-    x1=hEvaIn - delta_h,
-    x2=hMin,
+           p =  Medium.p_default,
+           T =  TSatMin,
+           X =  cat(1,{XSatMin},{1-sum({XSatMin})}));
+equation
+  hADP = Buildings.Utilities.Math.Functions.smoothMin(
+    x1 = Buildings.Utilities.Math.Functions.smoothMax(
+      x1=hEvaIn - delta_h,
+      x2=hMin,
+      deltaX=10),
+    x2 = hEvaIn+100,
     deltaX=10);
   XADP = Buildings.Utilities.Psychrometrics.Functions.X_pW(p_w=Medium.saturationPressure(TADP), p=p);
   TADP= Medium.temperature(Medium.setState_phX(p=p, h=hADP, X=cat(1,{XADP},{1-sum({XADP})})));
@@ -84,13 +93,6 @@ Buildings.Fluid.DXSystems.Cooling.BaseClasses.PartialSurfaceCondition</a>.
 </html>",
 revisions="<html>
 <ul>
-<li>
-November 25, 2026, by Michael Wetter:<br/>
-Evaluated <code>hMin</code> at actual inlet pressure <code>p</code> and removed
-the upper clamp <code>hEvaIn + 100</code> on <code>hADP</code>.<br/>
-This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
-</li>
 <li>
 September 21, 2012 by Michael Wetter:<br/>
 Revised implementation and documentation.

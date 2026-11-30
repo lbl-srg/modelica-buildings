@@ -64,27 +64,24 @@ protected
 
   Modelica.Blocks.Sources.RealExpression QEva_flow_set(
     final y=Buildings.Utilities.Math.Functions.smoothMin(
-        x1=Buildings.Utilities.Math.Functions.regStep(
-          x=m1_flow - m1_flow_small,
-          y1=1,
-          y2=0,
-          x_small=m1_flow_small)*m2_flow*(hEvaSet - inStream(port_a2.h_outflow)),
+        x1=m2_flow*(hEvaSet - inStream(port_a2.h_outflow)),
         x2=-Q_flow_small,
         deltaX=Q_flow_small/10)) "Setpoint heat flow rate of the evaporator"
     annotation (Placement(transformation(extent={{-92,-28},{-72,-8}})));
 
-  Modelica.Units.SI.SpecificEnthalpy hEvaSet=Medium2.specificEnthalpy(
-      Medium2.setState_pTX(
-        p=port_b2.p,
-        T=TSet,
-        X=inStream(port_a2.Xi_outflow))) "Chilled water setpoint enthalpy";
+  Modelica.Units.SI.SpecificEnthalpy hEvaSet=Medium2.specificEnthalpy_pTX(
+      p=port_b2.p,
+      T=TSet,
+      X=cat(
+        1,
+        port_b2.Xi_outflow,
+        {1 - sum(port_b2.Xi_outflow)})) "Chilled water setpoint enthalpy";
 
   Modelica.Blocks.Sources.RealExpression TConEnt(
-    y=Medium1.temperature(
-      Medium1.setState_phX(
-        p=port_a1.p,
-        h=inStream(port_a1.h_outflow),
-        X=inStream(port_a1.Xi_outflow))))
+        y=Medium1.temperature(
+        Medium1.setState_phX(
+          p = port_a1.p,
+          h = inStream(port_a1.h_outflow))))
    "Condenser entering water temperature"
      annotation (Placement(transformation(extent={{-92,-8},{-72,10}})));
 
@@ -336,12 +333,6 @@ Component Models. <i>ASHRAE Transactions</i>, AC-02-9-1.
 </ul>
 </html>", revisions="<html>
 <ul>
-<li>
-November 25, 2026, by Michael Wetter:<br/>
-Passed entering fluid mass fractions to <code>TConEnt</code> and <code>hEvaSet</code>, and gated evaporator cooling load when condenser flow is zero.<br/>
-This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
-</li>
 <li>
 November 26, 2019, by Michael Wetter:<br/>
 Revised implementation and documentation.
