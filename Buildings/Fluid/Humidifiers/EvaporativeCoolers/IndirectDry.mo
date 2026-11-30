@@ -2,9 +2,9 @@ within Buildings.Fluid.Humidifiers.EvaporativeCoolers;
 model IndirectDry "Indirect dry evaporative cooler"
   //extends Buildings.Fluid.Interfaces.PartialFourPortParallel;
 
-  replaceable package Medium1 =
+  replaceable package Medium =
     Modelica.Media.Interfaces.PartialMedium
-    "Medium to be cooled"
+    "Medium of the process fluid to be cooled"
     annotation (choices(
       choice(redeclare package Medium = Buildings.Media.Air "Moist air"),
       choice(redeclare package Medium = Buildings.Media.Water "Water"),
@@ -13,9 +13,9 @@ model IndirectDry "Indirect dry evaporative cooler"
         property_T=293.15,
         X_a=0.40)
         "Propylene glycol water, 40% mass fraction")));
-  replaceable package Medium2 =
-    Modelica.Media.Interfaces.PartialMedium
-    "Medium rejected to outdoor air"
+  final package MediumA =
+    Buildings.Media.Air
+    "Medium of air"
     annotation (choices(
       choice(redeclare package Medium = Buildings.Media.Air "Moist air")));
   parameter Modelica.Units.SI.Pressure dp1_nominal
@@ -29,7 +29,7 @@ model IndirectDry "Indirect dry evaporative cooler"
   parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal
     "Nominal heat exchanger mass flow rate of medium to be cooled";
   final parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=perPad.v_nominal
-      *padAre*Medium2.dStp
+      *padAre*MediumA.dStp
     "Nominal heat exchanger mass flow rate of medium rejected to outdoor air";
   parameter Modelica.Units.SI.Area padAre
     "Area of the rigid media pad";
@@ -38,15 +38,7 @@ model IndirectDry "Indirect dry evaporative cooler"
     constrainedby
     Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic
     "Record with performance data for rigid media pads" annotation (
-      choicesAllMatching=true, Placement(transformation(extent={{-20,-40},{0,-20}})));
-  parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.DryCoil.Data.Generic
-    dat(
-    Q_flow_nominal=-m1_flow_nominal*4200*(35 - 30),
-    TCooIn_nominal=308.15,
-    TCooOut_nominal=303.15,
-    dp_nominal=dp1_nominal,
-    TAirIn_nominal=298.15) "Performance data for dry cooler"
-    annotation (Placement(transformation(extent={{80,80},{100,100}})));
+      choicesAllMatching=true, Placement(transformation(extent={{-40,40},{-20,60}})));
   parameter Modelica.Units.SI.Height height "Height of the tank";
   parameter Modelica.Units.SI.Area crossArea "Cross-sectional area of the tank";
   parameter Modelica.Units.SI.Height level_target(min=0, max=height) "Target water level in the tank";
@@ -58,81 +50,76 @@ model IndirectDry "Indirect dry evaporative cooler"
     Buildings.Media.Water "Recirculation water medium";
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
-    annotation (Placement(transformation(extent={{-140,-20},{-100,20}}),
-        iconTransformation(extent={{-110,-20},{-70,20}})));
+    annotation (Placement(transformation(extent={{-140,0},{-100,40}}),
+        iconTransformation(extent={{-110,20},{-70,60}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput dmWat_flow(
     final unit="kg/s",
     final quantity="MassFlowRate")
     "Water vapor mass flow rate difference between inlet and outlet of secondary air"
-    annotation (Placement(transformation(origin={260,-30},
-                                                         extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={90,-20},
-                                        extent={{-20,-20},{20,20}})));
+    annotation (Placement(transformation(origin={260,20},extent={{-20,-20},{20,20}}),
+      iconTransformation(origin={90,40},extent={{-20,-20},{20,20}})));
   Modelica.Fluid.Interfaces.FluidPort_a port_a(redeclare package Medium =
-        Medium1) annotation (Placement(transformation(extent={{-110,50},{-90,70}}),
-        iconTransformation(extent={{-110,50},{-90,70}})));
+        Medium) annotation (Placement(transformation(extent={{-110,70},{-90,90}}),
+        iconTransformation(extent={{-110,-10},{-90,10}})));
   Modelica.Fluid.Interfaces.FluidPort_b port_b(redeclare package Medium =
-        Medium1) annotation (Placement(transformation(extent={{230,50},{250,70}}),
-        iconTransformation(extent={{90,50},{110,70}})));
-  Controls.OBC.CDL.Interfaces.RealOutput           TLvg annotation (Placement(
-        transformation(extent={{240,-10},{280,30}}), iconTransformation(extent={{70,0},{
-            110,40}})));
+        Medium) annotation (Placement(transformation(extent={{230,70},{250,90}}),
+        iconTransformation(extent={{90,-10},{110,10}})));
   Controls.OBC.CDL.Interfaces.RealInput uFan annotation (Placement(
         transformation(
         extent={{-20,-20},{20,20}},
-        rotation=90,
-        origin={-80,-120}), iconTransformation(
+        rotation=0,
+        origin={-120,-80}), iconTransformation(
         extent={{-20,-20},{20,20}},
-        rotation=90,
-        origin={60,-100})));
-  Sources.Outside sou(redeclare final package Medium = Medium2, final nPorts=1)
+        rotation=0,
+        origin={-90,-40})));
+  Sources.Outside sou(redeclare final package Medium = MediumA, final nPorts=1)
     "Source for secondary airflow" annotation (Placement(transformation(
-        origin={-90,-60},
+        origin={-30,-20},
         extent={{10,-10},{-10,10}},
         rotation=180)));
-  Sources.Outside sin(redeclare final package Medium = Medium2, final nPorts=1)
+  Sources.Outside sin(redeclare final package Medium = MediumA, final nPorts=1)
     "Sink for secondary airflow" annotation (Placement(transformation(
-        origin={170,-80},
+        origin={210,-80},
         extent={{10,-10},{-10,10}},
         rotation=0)));
   BoundaryConditions.WeatherData.Bus weaBus annotation (Placement(
-        transformation(extent={{-170,-80},{-130,-40}}), iconTransformation(
-          extent={{-120,-70},{-100,-50}})));
+        transformation(extent={{-130,-40},{-90,0}}),    iconTransformation(
+          extent={{20,-60},{40,-40}})));
   Movers.SpeedControlled_y fan(
-    redeclare package Medium = Medium2,
+    redeclare package Medium = MediumA,
     per=perFan,
     addPowerToMedium=false)
-    annotation (Placement(transformation(extent={{120,-90},{140,-70}})));
+    annotation (Placement(transformation(extent={{160,-90},{180,-70}})));
   replaceable parameter Buildings.Fluid.Movers.Data.Generic perFan
     constrainedby Buildings.Fluid.Movers.Data.Generic
     annotation (choicesAllMatching=true,
-      Placement(transformation(extent={{120,-60},{140,-40}})));
-  FixedResistances.PressureDrop inlFil(redeclare package Medium = Medium2,
+      Placement(transformation(extent={{0,40},{20,60}})));
+  FixedResistances.PressureDrop inlFil(redeclare package Medium = MediumA,
       m_flow_nominal=m2_flow_nominal,
     n=1.8,
     dp_nominal=dpInlFil_nominal) "Inlet filter"
-    annotation (Placement(transformation(extent={{-60,-70},{-40,-50}})));
+    annotation (Placement(transformation(extent={{0,-30},{20,-10}})));
   FixedResistances.PressureDrop moiEli(
-    redeclare package Medium = Medium2,
+    redeclare package Medium = MediumA,
     m_flow_nominal=m2_flow_nominal,
     n=1.8,
     dp_nominal=dpMoiEli_nominal) "Moisture eliminator"
-    annotation (Placement(transformation(extent={{20,-70},{40,-50}})));
+    annotation (Placement(transformation(extent={{140,-30},{160,-10}})));
   FixedResistances.PressureDrop ple(
-    redeclare package Medium = Medium2,
+    redeclare package Medium = MediumA,
     m_flow_nominal=m2_flow_nominal,
     n=1.7,
-    dp_nominal=dpPle_nominal)    "Plenum"
-    annotation (Placement(transformation(extent={{60,-70},{80,-50}})));
+    dp_nominal=dpPle_nominal) "Plenum"
+    annotation (Placement(transformation(extent={{180,-30},{200,-10}})));
   replaceable parameter Buildings.Fluid.Movers.Data.Generic perRecPum
   constrainedby
     Buildings.Fluid.Movers.Data.Generic
     "Performance record for the recirculation pump"
     annotation (choicesAllMatching=true,
-      Placement(transformation(extent={{-20,0},{0,20}})));
+      Placement(transformation(extent={{-80,40},{-60,60}})));
 protected
   RigidMediaPad.PadWithBasin padWitBas(
-    redeclare final package Medium = Medium2,
+    redeclare final package Medium = MediumA,
     final padAre=padAre,
     perPad(
       final efficiency=perPad.efficiency,
@@ -147,51 +134,60 @@ protected
     redeclare package MediumRecWat = MediumRecWat,
     perRecPum=perRecPum)
     "Direct evaporative cooler for representing the cooling effect on the secondary air"
-    annotation (Placement(transformation(origin={-10,-60}, extent={{-10,-10},{10,
+    annotation (Placement(transformation(origin={90,-20},  extent={{-10,-10},{10,
             10}})));
-  DryCoil.DryCoil                                      dryCoil(
-    redeclare package Medium1 = Medium1,
-    redeclare package Medium2 = Medium2,
-                                dat=dat)
+  HeatExchangers.DryCoilEffectivenessNTU               hex(
+    redeclare package Medium1 = Medium,
+    redeclare package Medium2 = MediumA,
+    m1_flow_nominal=m1_flow_nominal,
+    m2_flow_nominal=m2_flow_nominal,
+    dp1_nominal=dp1_nominal,
+    dp2_nominal=200,
+    configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.CrossFlowUnmixed,
+    Q_flow_nominal=m1_flow_nominal*4200*(35 - 30),
+    T_a1_nominal=308.15,
+    T_a2_nominal=298.15)
     "Heat exchanger for heat transfer between primary and secondary air"
-    annotation (Placement(transformation(origin={70,60},
+    annotation (Placement(transformation(origin={70,80},
                                                        extent = {{-10, -10}, {10, 10}})));
 equation
   connect(padWitBas.dmWat_flow, dmWat_flow)
-    annotation (Line(points={{2,-54},{10,-54},{10,-30},{260,-30}},
+    annotation (Line(points={{102,-14},{120,-14},{120,20},{260,20}},
                                                                  color={0,0,127}));
-  connect(wetMod, padWitBas.wetMod) annotation (Line(points={{-120,0},{-30,0},{-30,
-          -54},{-22,-54}}, color={255,0,255}));
-  connect(dryCoil.TLvg, TLvg) annotation (Line(points={{78,60},{140,60},{140,10},
-          {260,10}},     color={0,0,127}));
+  connect(wetMod, padWitBas.wetMod) annotation (Line(points={{-120,20},{60,20},{
+          60,-14},{78,-14}},
+                           color={255,0,255}));
   connect(weaBus, sin.weaBus) annotation (Line(
-      points={{-150,-60},{-120,-60},{-120,-160},{200,-160},{200,-79.8},{180,-79.8}},
+      points={{-110,-20},{-90,-20},{-90,-50},{230,-50},{230,-80},{220,-80},{220,
+          -79.8}},
       color={255,204,51},
       thickness=0.5));
   connect(weaBus, sou.weaBus) annotation (Line(
-      points={{-150,-60},{-125,-60},{-125,-60.2},{-100,-60.2}},
+      points={{-110,-20},{-89,-20},{-89,-20.2},{-40,-20.2}},
       color={255,204,51},
       thickness=0.5));
   connect(fan.port_b, sin.ports[1])
-    annotation (Line(points={{140,-80},{160,-80}}, color={0,127,255}));
-  connect(uFan, fan.y) annotation (Line(points={{-80,-120},{110,-120},{110,-68},
-          {130,-68}}, color={0,0,127}));
-  connect(port_a, dryCoil.port_a1) annotation (Line(points={{-100,60},{0,60},{0,
-          66},{60,66}},  color={0,127,255}));
-  connect(dryCoil.port_b1, port_b) annotation (Line(points={{80,66},{220,66},{220,
-          60},{240,60}},     color={0,127,255}));
-  connect(dryCoil.port_b2, fan.port_a) annotation (Line(points={{60,54},{50,54},
-          {50,-80},{120,-80}},                     color={0,127,255}));
+    annotation (Line(points={{180,-80},{200,-80}}, color={0,127,255}));
+  connect(uFan, fan.y) annotation (Line(points={{-120,-80},{-80,-80},{-80,-68},{
+          170,-68}},  color={0,0,127}));
+  connect(port_a, hex.port_a1) annotation (Line(points={{-100,80},{0,80},{0,86},
+          {60,86}}, color={0,127,255}));
+  connect(hex.port_b1, port_b) annotation (Line(points={{80,86},{220,86},{220,80},
+          {240,80}}, color={0,127,255}));
+  connect(hex.port_b2, fan.port_a) annotation (Line(points={{60,74},{40,74},{40,
+          -80},{160,-80}}, color={0,127,255}));
   connect(sou.ports[1], inlFil.port_a)
-    annotation (Line(points={{-80,-60},{-60,-60}}, color={0,127,255}));
+    annotation (Line(points={{-20,-20},{0,-20}},   color={0,127,255}));
   connect(moiEli.port_b, ple.port_a)
-    annotation (Line(points={{40,-60},{60,-60}}, color={0,127,255}));
-  connect(ple.port_b, dryCoil.port_a2) annotation (Line(points={{80,-60},{100,-60},
-          {100,54},{80,54}}, color={0,127,255}));
+    annotation (Line(points={{160,-20},{180,-20}},
+                                                 color={0,127,255}));
+  connect(ple.port_b, hex.port_a2) annotation (Line(points={{200,-20},{220,-20},
+          {220,74},{80,74}},color={0,127,255}));
   connect(inlFil.port_b, padWitBas.port_a)
-    annotation (Line(points={{-40,-60},{-20,-60}}, color={0,127,255}));
+    annotation (Line(points={{20,-20},{80,-20}},   color={0,127,255}));
   connect(padWitBas.port_b, moiEli.port_a)
-    annotation (Line(points={{0,-60},{20,-60}}, color={0,127,255}));
+    annotation (Line(points={{100,-20},{140,-20}},
+                                                color={0,127,255}));
 annotation (defaultComponentName="indDryEva",
 Documentation(info="<html>
 <p>
@@ -241,7 +237,7 @@ Icon(coordinateSystem(extent={{-100,-100},{100,100}}),
      graphics={Rectangle(lineColor = {0, 0, 255}, fillColor = {95, 95, 95}, pattern = LinePattern.None,
             fillPattern = FillPattern.Solid, extent={{-70,60},{70,-60}}),
   Rectangle(lineColor = {0, 0, 255}, pattern = LinePattern.None,
-            fillPattern = FillPattern.Solid, extent={{-102,65},{98,56}}),
+            fillPattern = FillPattern.Solid, extent={{-102,5},{98,-4}}),
   Polygon(lineColor = {255, 255, 255}, fillColor = {255, 255, 255},
           fillPattern = FillPattern.Solid,
           points={{42,42},{54,34},{54,34},{42,28},{42,30},{50,34},{50,34},{42,40},{42,42}}),
@@ -253,8 +249,6 @@ Icon(coordinateSystem(extent={{-100,-100},{100,100}}),
   Polygon(lineColor = {255, 255, 255}, fillColor = {255, 255, 255},
           fillPattern = FillPattern.Solid,
           points={{42,-26},{54,-34},{54,-34},{42,-40},{42,-38},{50,-34},{50,-34},{42,-28},{42,-26}}),
-  Rectangle(lineColor = {0, 0, 255}, pattern = LinePattern.None,
-            fillPattern = FillPattern.Solid, extent={{-100,-55},{100,-64}}),
   Rectangle(lineColor = {0, 0, 255}, fillColor = {0, 62, 0}, pattern = LinePattern.None,
             fillPattern = FillPattern.Solid, extent={{-70,68},{70,-66}}),
   Rectangle(extent={{10,40},{20,-40}},
