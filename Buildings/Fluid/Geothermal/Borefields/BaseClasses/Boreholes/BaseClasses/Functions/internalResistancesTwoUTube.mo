@@ -139,6 +139,8 @@ Corrected double U-tube internal thermal resistance <code>Ra</code> to use oppos
 Subtracted convective pipe resistance <code>RConv</code> when computing <code>Rar1</code> from <code>Ra</code> so pipe convection is not double-counted.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 July 9, 2025, by Jianjun Hu:<br/>

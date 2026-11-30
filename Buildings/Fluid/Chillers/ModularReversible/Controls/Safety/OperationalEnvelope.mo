@@ -58,7 +58,9 @@ equation
     Documentation(revisions="<html><ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Swapped boolean flags <code>use_TEvaOutHea</code> and <code>use_TConOutHea</code> in the heating-mode envelope check so that each flag controls its corresponding physical heat exchanger.
+Swapped boolean flags <code>use_TEvaOutHea</code> and <code>use_TConOutHea</code> in the heating-mode envelope check so that each flag controls its corresponding physical heat exchanger.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
   <li>
     <i>November 26, 2018</i> by Fabian Wuellhorst:<br/>

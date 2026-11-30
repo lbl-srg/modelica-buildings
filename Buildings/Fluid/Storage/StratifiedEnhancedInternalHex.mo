@@ -251,7 +251,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Clamped <code>segHex_a</code> and <code>segHex_b</code> to <code>[1, nSeg]</code> when <code>hHex_a == hTan</code> or <code>hHex_b == hTan</code>, computed coil length <code>lHex</code> from physical port height difference <code>dHHex</code> rather than mesh count <code>nSeg</code>, and ensured at least two heat-exchanger segments when <code>nSegHexTan == 1</code>.
+Clamped <code>segHex_a</code> and <code>segHex_b</code> to <code>[1, nSeg]</code> when <code>hHex_a == hTan</code> or <code>hHex_b == hTan</code>, computed coil length <code>lHex</code> from physical port height difference <code>dHHex</code> rather than mesh count <code>nSeg</code>, and ensured at least two heat-exchanger segments when <code>nSegHexTan == 1</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>

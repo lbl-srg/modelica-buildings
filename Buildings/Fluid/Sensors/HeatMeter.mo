@@ -122,7 +122,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Replaced undeclared <code>Medium.cp_const</code> with <code>Medium.specificHeatCapacityCp</code> evaluated at the default medium state.
+Replaced undeclared <code>Medium.cp_const</code> with <code>Medium.specificHeatCapacityCp</code> evaluated at the default medium state.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 1, 2024, by Michael Wetter:<br/>

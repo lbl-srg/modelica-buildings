@@ -70,7 +70,9 @@ for the rationale.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Propagated <code>final use_p_in=use_p_in</code> to boundary instances <code>bouIn</code> and <code>bouOut</code>.
+Propagated <code>final use_p_in=use_p_in</code> to boundary instances <code>bouIn</code> and <code>bouOut</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 November 21, 2014 by Michael Wetter:<br/>

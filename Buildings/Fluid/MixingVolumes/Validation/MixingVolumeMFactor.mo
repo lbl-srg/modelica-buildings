@@ -73,7 +73,9 @@ for the rational of the selected initial conditions for the volumes.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Set <code>massDynamics = Modelica.Fluid.Types.Dynamics.DynamicFreeInitial</code> on <code>vol</code>, <code>volMFactor</code>, and <code>vol1</code> to avoid overspecifying initial pressure against <a href=\"modelica://Buildings.Fluid.Sources.Boundary_pT\">Boundary_pT</a>.
+Set <code>massDynamics = Modelica.Fluid.Types.Dynamics.DynamicFreeInitial</code> on <code>vol</code>, <code>volMFactor</code>, and <code>vol1</code> to avoid overspecifying initial pressure against <a href=\"modelica://Buildings.Fluid.Sources.Boundary_pT\">Boundary_pT</a>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 27, 2015 by Michael Wetter:<br/>

@@ -151,7 +151,9 @@ HVAC&amp;R Research,
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the multipole iteration convergence error norm to use absolute differences and guarded against division by zero when <code>diff0 == 0</code>.
+Corrected the multipole iteration convergence error norm to use absolute differences and guarded against division by zero when <code>diff0 == 0</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 12, 2018, by Massimo Cimmino:<br/>

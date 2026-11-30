@@ -17,7 +17,9 @@ Buildings.Fluid.FMI.FlowSplitter_u</a>.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Changed <code>allowFlowReversal(start=false)</code> to <code>allowFlowReversal=false</code> so the parameter value is properly overridden.
+Changed <code>allowFlowReversal(start=false)</code> to <code>allowFlowReversal=false</code> so the parameter value is properly overridden.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 November 20, 2014 by Michael Wetter:<br/>

@@ -264,6 +264,8 @@ Evaluated pipe 4 convective thermal resistance <code>RVol4</code> using <code>m4
 Strengthened the double U-tube shank-spacing assertion to enforce the non-overlap condition <code>xC &gt; sqrt(2)*rTub</code>.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 August 3, 2026, by Michael Wetter:<br/>

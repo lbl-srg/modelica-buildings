@@ -62,7 +62,9 @@ If <code>t_max &lt; nTim*dt</code>, then a linearly expanding vector is built as
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Handled the single-point case <code>nTim == 1</code> directly to prevent divergence of the geometric ratio iteration.
+Handled the single-point case <code>nTim == 1</code> directly to prevent divergence of the geometric ratio iteration.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 28, 2018 by Massimo Cimmino:<br/>

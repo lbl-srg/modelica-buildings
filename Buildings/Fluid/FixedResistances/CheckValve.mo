@@ -197,7 +197,9 @@ by default.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Subtracted the fixed series pressure drop from <code>dp</code> before comparing against <code>dpValve_closing</code> when <code>dpFixed_nominal &gt; 0</code>.
+Subtracted the fixed series pressure drop from <code>dp</code> before comparing against <code>dpValve_closing</code> when <code>dpFixed_nominal &gt; 0</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 October 14, 2024, by Antoine Gautier:<br/>

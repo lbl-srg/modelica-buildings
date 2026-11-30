@@ -34,6 +34,15 @@ to <b style=\"color:blue\">existing</b> libraries:
                        This is for <a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2217\">IBPSA, issue 2217</a>.
     </td>
 </tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.DataCenters.CDUs.LiquidToLiquid.Examples.CDU_epsNTU_externalControl
+    </td>
+    <td valign=\"top\">Added an example of a CDU for which the pump speed and the valve position are provided by an external controller.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4905\">Buildings, #4905</a>.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.BaseClasses.FlowModels</b>
     </td>
 </tr>
@@ -166,17 +175,22 @@ have been <b style=\"color:blue\">improved</b> in a
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4798\">Buildings, #4798</a>.
     </td>
 </tr>
+<<<<<<< HEAD
 <tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters.CDUs.LiquidToLiquid.Data</b>
+=======
+<tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters</b>
+>>>>>>> master
     </td>
 </tr>
-<tr><td valign=\"top\">Buildings.Fluid.DataCenters.CDUs.LiquidToLiquid.Data.Generic_2MW
+<tr><td valign=\"top\">Buildings.Fluid.DataCenters.CDUs.BaseClasses.PartialCDU
     </td>
-    <td valign=\"top\">Added default values for <code>TApp_nominal</code>, <code>mPla_flow_nominal</code>,
-                       <code>mRac_flow_nominal</code>, <code>medPla</code>, <code>medRac</code>, and
-                       <code>phiGlyRac</code>, and updated <code>pumpExtHead</code> so that the total pump
-                       head decreases monotonically with flow rate.
+    <td valign=\"top\">Added the options <code>use_yPum_in</code> and <code>use_yVal_in</code> to drive the
+                       pump speed and the valve position from an input instead of the internal controllers.
+                       The default values keep the existing behavior.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4905\">Buildings, #4905</a>.
     </td>
 </tr>
+<<<<<<< HEAD
 <tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters.Racks.Air</b>
     </td>
 </tr>
@@ -225,6 +239,8 @@ have been <b style=\"color:blue\">improved</b> in a
                        This is for <a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2168\">IBPSA, #2168</a>.
     </td>
 </tr>
+=======
+>>>>>>> master
 <tr><td colspan=\"2\"><b>Buildings.Fluid.Geothermal</b>
     </td>
 </tr>
@@ -309,6 +325,21 @@ have been <b style=\"color:blue\">improved</b> in a
     <td valign=\"top\">Removed the inherited unused parameters <code>computeFlowResistancePla</code> and
                        <code>computeFlowResistanceRac</code>.
                        This change is not backward compatible, and a conversion script is provided.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters.Racks.Hybrid.Data.AirRearDoorHexActive</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.DataCenters.Racks.Hybrid.Data.AirRearDoorHexActive.Generic
+    </td>
+    <td valign=\"top\">Corrected <code>constrainedby</code> clause for <code>reaDooHex</code>
+                       from <code>Data.Passive.Generic</code> to <code>Data.Active.Generic</code>
+                       so that access to <code>PFan_nominal</code> and <code>eta_nominal</code>
+                       is covered by the constraining type.
+                       Models that redeclared <code>reaDooHex</code> with a type extending only
+                       <code>Passive.Generic</code> need to update the redeclaration.
+                       This is for
+                       <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4926\">Buildings, #4926</a>.
     </td>
 </tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters.Racks.RearDoorHeatExchangers.Data.Active</b>

@@ -77,7 +77,9 @@ If the data <i>d</i> define a monotone decreasing sequence, then
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Used non-negative speed scaling and clamped extrapolated power so mover shaft/electrical power <code>P</code> cannot become negative.
+Used non-negative speed scaling and clamped extrapolated power so mover shaft/electrical power <code>P</code> cannot become negative.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 26, 2014, by Filip Jorissen:<br/>

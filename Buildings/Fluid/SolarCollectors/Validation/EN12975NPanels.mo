@@ -128,7 +128,9 @@ The output of these blocks should be zero, except for rounding errors.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Set <code>sysConfig = Buildings.Fluid.SolarCollectors.Types.SystemConfiguration.Parallel</code> on <code>solCol1</code> to match the parallel-bank mass flow rate.
+Set <code>sysConfig = Buildings.Fluid.SolarCollectors.Types.SystemConfiguration.Parallel</code> on <code>solCol1</code> to match the parallel-bank mass flow rate.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>

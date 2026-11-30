@@ -36,7 +36,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the density and liter-to-cubic-meter conversion factors in the nominal borehole mass flow rate <code>mBor_flow_nominal</code>.
+Corrected the density and liter-to-cubic-meter conversion factors in the nominal borehole mass flow rate <code>mBor_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 July 15, 2018, by Michael Wetter:<br/>

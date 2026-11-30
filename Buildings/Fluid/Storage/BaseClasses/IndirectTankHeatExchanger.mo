@@ -312,6 +312,8 @@ Applied <code>computeFlowResistance</code> and <code>deltaM</code> to <code>res<
 Corrected the nominal conductance ratio factor in <code>TSur_nominal</code> from <code>r_nominal/(1 + r_nominal)</code> to <code>1/(1 + r_nominal)</code>.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>

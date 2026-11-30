@@ -125,7 +125,9 @@ Buildings.Fluid.Sensors.UsersGuide</a> for an explanation.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Converted cleanly between trace-substance mass fraction <code>C</code> and volume concentration <code>ppm</code> in initialization and <code>nominal</code> attributes, and ensured positive <code>CMed.nominal</code>.
+Converted cleanly between trace-substance mass fraction <code>C</code> and volume concentration <code>ppm</code> in initialization and <code>nominal</code> attributes, and ensured positive <code>CMed.nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 25, 2026, by Michael Wetter:<br/>

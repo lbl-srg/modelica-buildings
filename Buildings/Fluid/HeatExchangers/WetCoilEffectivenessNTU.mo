@@ -696,6 +696,8 @@ Propagated hydraulic resistance parameters (<code>n1</code>, <code>n2</code>, <c
 Redeclared <code>MediumW = Medium1</code> and <code>MediumA = Medium2</code> on <code>UAFroRated</code> (<a href=\"modelica://Buildings.Fluid.HeatExchangers.BaseClasses.WetCoilUARated\">WetCoilUARated</a>) and computed nominal <code>UA_nominal</code> consistently with <code>configuration</code>.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 22, 2026, by Michael Wetter:<br/>

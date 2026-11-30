@@ -169,7 +169,9 @@ for how to use this model.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Passed <code>Medium.X_default</code> instead of <code>zeros(Medium.nX)</code> to <code>Medium.specificEnthalpy_pTX</code> when <code>Medium.nXi == 0</code>.
+Passed <code>Medium.X_default</code> instead of <code>zeros(Medium.nX)</code> to <code>Medium.specificEnthalpy_pTX</code> when <code>Medium.nXi == 0</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 18, 2024, by Michael Wetter:<br/>

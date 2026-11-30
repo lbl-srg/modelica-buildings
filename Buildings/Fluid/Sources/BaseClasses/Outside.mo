@@ -128,7 +128,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Connected <code>x_pTphi.p_in</code> to atmospheric pressure <code>weaBus.pAtm</code> instead of wind-modified facade pressure <code>p_in_internal</code>.
+Connected <code>x_pTphi.p_in</code> to atmospheric pressure <code>weaBus.pAtm</code> instead of wind-modified facade pressure <code>p_in_internal</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 11, 2024, by Michael Wetter:<br/>

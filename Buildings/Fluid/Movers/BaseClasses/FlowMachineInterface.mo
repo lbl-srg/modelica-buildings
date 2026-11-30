@@ -881,6 +881,8 @@ Computed <code>PEle</code> and <code>WHyd</code> via regularized motor efficienc
 Extended <code>powEu_internal</code> and internal resistance compensation <code>V_flow_max*kRes</code> consistently to <code>V_flow_max</code> when <code>nOri == 2</code>.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 7, 2025, by Jelger Jansen:<br/>

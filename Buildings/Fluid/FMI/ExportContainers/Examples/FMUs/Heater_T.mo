@@ -45,7 +45,9 @@ Buildings.Fluid.HeatExchangers.PrescribedOutlet</a>.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Replaced <code>com</code> (<a href=\"modelica://Buildings.Fluid.HeatExchangers.Heater_T\">Heater_T</a>) with <a href=\"modelica://Buildings.Fluid.HeatExchangers.PrescribedOutlet\">PrescribedOutlet</a> and propagated <code>QMin_flow</code> so cooling capacity limits take effect.
+Replaced <code>com</code> (<a href=\"modelica://Buildings.Fluid.HeatExchangers.Heater_T\">Heater_T</a>) with <a href=\"modelica://Buildings.Fluid.HeatExchangers.PrescribedOutlet\">PrescribedOutlet</a> and propagated <code>QMin_flow</code> so cooling capacity limits take effect.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 May 8, 2017, by Michael Wetter:<br/>

@@ -46,7 +46,9 @@ aggregation <code>tLoaAgg</code>.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Prevented out-of-bounds indexing <code>nu[0]</code> when <code>i == 1</code> and avoided fractional truncated cell widths <code>rCel[i] &lt; 1</code> that destabilize <a href=\"modelica://Buildings.Fluid.Geothermal.Borefields.BaseClasses.HeatTransfer.LoadAggregation.shiftAggregationCells\">shiftAggregationCells</a>.
+Prevented out-of-bounds indexing <code>nu[0]</code> when <code>i == 1</code> and avoided fractional truncated cell widths <code>rCel[i] &lt; 1</code> that destabilize <a href=\"modelica://Buildings.Fluid.Geothermal.Borefields.BaseClasses.HeatTransfer.LoadAggregation.shiftAggregationCells\">shiftAggregationCells</a>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 July 15, 2018, by Michael Wetter:<br/>

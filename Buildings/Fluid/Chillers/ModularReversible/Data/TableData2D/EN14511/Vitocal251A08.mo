@@ -47,7 +47,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the nominal condenser air mass flow rate <code>mCon_flow_nominal</code> to multiply volumetric air flow rate by air density rather than dividing by it.
+Corrected the nominal condenser air mass flow rate <code>mCon_flow_nominal</code> to multiply volumetric air flow rate by air density rather than dividing by it.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 </ul>
 </html>"));

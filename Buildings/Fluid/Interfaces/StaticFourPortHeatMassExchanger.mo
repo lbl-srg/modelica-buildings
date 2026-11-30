@@ -124,7 +124,9 @@ or instantiates this model sets <code>mWat<i>N</i>_flow = 0</code>.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Propagated flow exponents <code>n1</code> and <code>n2</code> to <code>bal1</code> and <code>bal2</code>.
+Propagated flow exponents <code>n1</code> and <code>n2</code> to <code>bal1</code> and <code>bal2</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>

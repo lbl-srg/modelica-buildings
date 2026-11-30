@@ -98,7 +98,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Removed the dimensionally inconsistent <code>1E-10*deltaCMin</code> offset from dimensionless heat capacity rate ratio <code>Z</code> and clamped <code>Z</code> to <code>[0, 1]</code>.
+Removed the dimensionally inconsistent <code>1E-10*deltaCMin</code> offset from dimensionless heat capacity rate ratio <code>Z</code> and clamped <code>Z</code> to <code>[0, 1]</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 January 10, 2018, by Michael Wetter:<br/>

@@ -46,7 +46,9 @@ Buildings.Fluid.Movers.FlowControlled_m_flow</a>.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Propagated top-level parameter <code>dp_nominal</code> to <code>com</code> (<a href=\"modelica://Buildings.Fluid.Movers.FlowControlled_dp\">FlowControlled_dp</a>).
+Propagated top-level parameter <code>dp_nominal</code> to <code>com</code> (<a href=\"modelica://Buildings.Fluid.Movers.FlowControlled_dp\">FlowControlled_dp</a>).<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 April 9, 2024, by Hongxiang Fu:<br/>

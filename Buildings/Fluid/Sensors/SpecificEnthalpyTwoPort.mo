@@ -74,7 +74,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Removed the extraneous <code>m_flow_nominal</code> factor from <code>h_out.nominal</code> so its scaling matches specific enthalpy in J/kg.
+Removed the extraneous <code>m_flow_nominal</code> factor from <code>h_out.nominal</code> so its scaling matches specific enthalpy in J/kg.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 25, 2026, by Michael Wetter:<br/>

@@ -111,7 +111,9 @@ into account. The vertical heat flow is assumed to be zero.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Guarded nominal pressure drop with <code>computeFlowResistance</code> so that setting <code>computeFlowResistance = false</code> disables hydraulic friction.
+Guarded nominal pressure drop with <code>computeFlowResistance</code> so that setting <code>computeFlowResistance = false</code> disables hydraulic friction.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 May 17, 2024, by Michael Wetter:<br/>

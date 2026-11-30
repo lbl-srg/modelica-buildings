@@ -241,7 +241,9 @@ EnergyPlus 23.2.0 Engineering Reference</a>.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Weighted the net incidence angle modifier using shaded beam irradiance <code>(1 - shaCoe)*HDirTil</code> instead of unshaded <code>HDirTil</code>.
+Weighted the net incidence angle modifier using shaded beam irradiance <code>(1 - shaCoe)*HDirTil</code> instead of unshaded <code>HDirTil</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 28, 2024, by Jelger Jansen:<br/>

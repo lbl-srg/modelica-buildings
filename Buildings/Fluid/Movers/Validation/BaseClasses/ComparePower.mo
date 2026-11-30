@@ -122,7 +122,9 @@ power computation of different mover model configurations.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Computed the nominal system-curve operating point via <a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Euler.getPeak\">getPeak</a> instead of using the fallback midpoint <code>per.peak</code>.
+Computed the nominal system-curve operating point via <a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Euler.getPeak\">getPeak</a> instead of using the fallback midpoint <code>per.peak</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 May 15, 2024, by Hongxiang Fu:<br/>

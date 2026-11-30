@@ -82,7 +82,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Set <code>sysConfig = Buildings.Fluid.SolarCollectors.Types.SystemConfiguration.Parallel</code> on <code>solCol1</code> and aligned <code>m_flow_nominal</code> on <code>solCol2</code>.
+Set <code>sysConfig = Buildings.Fluid.SolarCollectors.Types.SystemConfiguration.Parallel</code> on <code>solCol1</code> and aligned <code>m_flow_nominal</code> on <code>solCol2</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>

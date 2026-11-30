@@ -145,7 +145,9 @@ This is for
 </li>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Regularized the motor efficiency denominator near <code>uSpe = 0</code>, clamped electrical power <code>P</code> to be non-negative, and corrected the unit of dimensionless spline derivative <code>dP</code>.
+Regularized the motor efficiency denominator near <code>uSpe = 0</code>, clamped electrical power <code>P</code> to be non-negative, and corrected the unit of dimensionless spline derivative <code>dP</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 July 9, 2025, by Michael Wetter:<br/>

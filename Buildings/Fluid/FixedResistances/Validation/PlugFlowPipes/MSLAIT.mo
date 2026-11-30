@@ -509,7 +509,9 @@ Where the thermal conductivity of the ground <code>lambda_g</code> = 2.4 W/(m K)
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the units and nodal segment-length scaling of pipe thermal resistances <code>R</code> and <code>R80</code> across <code>res0</code> through <code>res5</code>.
+Corrected the units and nodal segment-length scaling of pipe thermal resistances <code>R</code> and <code>R80</code> across <code>res0</code> through <code>res5</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 April 29, 2026, by Michael Wetter:<br/>

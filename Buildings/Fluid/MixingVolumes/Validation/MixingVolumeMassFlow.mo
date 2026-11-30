@@ -60,7 +60,9 @@ initial value problem for the pressure of the medium.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Set <code>massDynamics = Modelica.Fluid.Types.Dynamics.DynamicFreeInitial</code> on <code>vol</code> to avoid overspecifying initial pressure against <a href=\"modelica://Buildings.Fluid.Sources.Boundary_pT\">Boundary_pT</a>.
+Set <code>massDynamics = Modelica.Fluid.Types.Dynamics.DynamicFreeInitial</code> on <code>vol</code> to avoid overspecifying initial pressure against <a href=\"modelica://Buildings.Fluid.Sources.Boundary_pT\">Boundary_pT</a>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 January 22, 2016, by Michael Wetter:<br/>

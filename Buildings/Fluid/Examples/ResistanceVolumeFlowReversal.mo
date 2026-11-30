@@ -174,7 +174,9 @@ Sizes after manipulation of the nonlinear systems: {1, 9, <b>1</b>}
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Added a dedicated Kelvin temperature pulse source <code>pulseT</code> for <code>hea.TSet</code> on <a href=\"modelica://Buildings.Fluid.HeatExchangers.Heater_T\">Heater_T</a> instead of connecting the dimensionless <code>[0, 1]</code> pump flow signal <code>pulse.y</code>.
+Added a dedicated Kelvin temperature pulse source <code>pulseT</code> for <code>hea.TSet</code> on <a href=\"modelica://Buildings.Fluid.HeatExchangers.Heater_T\">Heater_T</a> instead of connecting the dimensionless <code>[0, 1]</code> pump flow signal <code>pulse.y</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 31, 2026, by Michael Wetter:<br/>

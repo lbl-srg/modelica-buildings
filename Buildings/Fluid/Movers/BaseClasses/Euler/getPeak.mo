@@ -226,7 +226,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Normalized the Vandermonde regression abscissa, supported <code>n == 4</code> data points, and ensured <code>peak</code> selects the global maximum over the valid flow interval.
+Normalized the Vandermonde regression abscissa, supported <code>n == 4</code> data points, and ensured <code>peak</code> selects the global maximum over the valid flow interval.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 August 18, 2022, by Hongxiang Fu:<br/>

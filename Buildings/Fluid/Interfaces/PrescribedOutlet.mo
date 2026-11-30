@@ -458,7 +458,9 @@ This is for
 </li>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Changed <code>energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState</code> to <code>energyDynamics &lt;&gt; Modelica.Fluid.Types.Dynamics.SteadyState</code> when computing dynamic flow-scaling gain <code>k</code>, added parameter <code>use_TDynamics</code>, and corrected the formula for <code>tau_eff</code> in the documentation.
+Changed <code>energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState</code> to <code>energyDynamics &lt;&gt; Modelica.Fluid.Types.Dynamics.SteadyState</code> when computing dynamic flow-scaling gain <code>k</code>, added parameter <code>use_TDynamics</code>, and corrected the formula for <code>tau_eff</code> in the documentation.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 3, 2022, by Michael Wetter:<br/>

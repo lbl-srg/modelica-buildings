@@ -32,7 +32,9 @@ integral of the error function.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Checked <code>abs(err) &lt; 1E-3</code> instead of signed <code>err &lt; 1E-3</code>.
+Checked <code>abs(err) &lt; 1E-3</code> instead of signed <code>err &lt; 1E-3</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 July 17, 2025, by Hongxiang Fu:<br/>

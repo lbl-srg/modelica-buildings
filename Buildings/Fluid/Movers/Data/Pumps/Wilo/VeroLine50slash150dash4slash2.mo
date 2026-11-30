@@ -23,7 +23,9 @@ Documentation(info="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Set <code>motorCooledByFluid = false</code> for this external air-cooled dry-rotor inline pump.
+Set <code>motorCooledByFluid = false</code> for this external air-cooled dry-rotor inline pump.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 29, 2023, by Hongxiang Fu:<br/>

@@ -60,6 +60,8 @@ Swapped nominal approach temperatures <code>TAppCon_nominal</code> and <code>TAp
 Corrected the refrigerant cycle inertia cutoff frequency <code>refIneFreConst</code> to include the <code>1/(2*Modelica.Constants.pi)</code> factor, and propagated <code>nthOrd</code> and <code>initType</code> to <a href=\"modelica://Buildings.Fluid.HeatPumps.ModularReversible.RefrigerantCycle.Inertias.VariableOrder\">VariableOrder</a>.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
   <i>October 2, 2022</i> by Fabian Wuellhorst:<br/>

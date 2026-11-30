@@ -176,7 +176,9 @@ stabilizes.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the sign on <code>add</code> to subtract outlet from inlet latent enthalpy flow rate, set <code>m_flow = m_flow_nominal</code> on <code>sou</code>, and updated the description of <code>QSen</code>.
+Corrected the sign on <code>add</code> to subtract outlet from inlet latent enthalpy flow rate, set <code>m_flow = m_flow_nominal</code> on <code>sou</code>, and updated the description of <code>QSen</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 January 11, 2019 by Michael Wetter:<br/>

@@ -109,7 +109,9 @@ equation
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Swapped nominal mass flow rates <code>mCon_flow_nominal</code> and <code>mEva_flow_nominal</code> passed to <code>RefrigerantCycleHeatPumpCooling</code> (<a href=\"modelica://Buildings.Fluid.Chillers.ModularReversible.RefrigerantCycle.TableData2D\">TableData2D</a>) to match reversed cooling-mode operation.
+Swapped nominal mass flow rates <code>mCon_flow_nominal</code> and <code>mEva_flow_nominal</code> passed to <code>RefrigerantCycleHeatPumpCooling</code> (<a href=\"modelica://Buildings.Fluid.Chillers.ModularReversible.RefrigerantCycle.TableData2D\">TableData2D</a>) to match reversed cooling-mode operation.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 May 23, 2025, by Michael Wetter:<br/>

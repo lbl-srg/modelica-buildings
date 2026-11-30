@@ -321,7 +321,9 @@ Englander, S. L., and L. K. Norford.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Multiplied volumetric flow rate <code>V_flow_nominal</code> by air density instead of dividing when computing nominal mass flow rate.
+Multiplied volumetric flow rate <code>V_flow_nominal</code> by air density instead of dividing when computing nominal mass flow rate.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 January 24, 2022, by Hongxiang Fu and David Blum:<br/>

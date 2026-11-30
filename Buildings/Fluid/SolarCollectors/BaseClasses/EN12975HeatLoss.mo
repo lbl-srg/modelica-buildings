@@ -68,7 +68,9 @@ CEN 2006, European Standard 12975-1:2006, European Committee for Standardization
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Used <code>abs(TFlu[i] - TEnv)</code> in the quadratic heat-loss term so thermal conductance remains positive when <code>TEnv &gt; TFlu[i]</code>.
+Used <code>abs(TFlu[i] - TEnv)</code> in the quadratic heat-loss term so thermal conductance remains positive when <code>TEnv &gt; TFlu[i]</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 15, 2024, by Jelger Jansen:<br/>

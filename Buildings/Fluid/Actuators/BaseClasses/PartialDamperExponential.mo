@@ -206,7 +206,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Set <code>final n=2</code> on the inherited flow exponent <code>n</code> so that non-quadratic exponents cannot be specified and silently ignored by the damper equations.
+Set <code>final n=2</code> on the inherited flow exponent <code>n</code> so that non-quadratic exponents cannot be specified and silently ignored by the damper equations.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 September 21, 2021, by Michael Wetter:<br/>

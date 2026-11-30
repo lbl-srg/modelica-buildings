@@ -77,7 +77,9 @@ equation
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the <code>mergeDp.k</code> condition in <code>res.dp_nominal</code> so that the lumped series pressure drop is included when <code>mergeDp.k = true</code> rather than when <code>mergeDp.k = false</code>.
+Corrected the <code>mergeDp.k</code> condition in <code>res.dp_nominal</code> so that the lumped series pressure drop is included when <code>mergeDp.k = true</code> rather than when <code>mergeDp.k = false</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 January 22, 2016, by Michael Wetter:<br/>

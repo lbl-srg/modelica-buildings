@@ -306,7 +306,9 @@ for more details.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the wet-cycle expander inlet enthalpy calculation to use the expander isentropic efficiency definition, eliminating the discontinuity at <code>h_reg = 0</code> and spurious <code>dTSup</code> in dry cycles.
+Corrected the wet-cycle expander inlet enthalpy calculation to use the expander isentropic efficiency definition, eliminating the discontinuity at <code>h_reg = 0</code> and spurious <code>dTSup</code> in dry cycles.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 13, 2023, by Hongxiang Fu:<br/>

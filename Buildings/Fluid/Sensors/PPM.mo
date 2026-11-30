@@ -101,7 +101,9 @@ wrong.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Removed <code>max = 1</code> and <code>quantity = \"MassFraction\"</code> from molar mass ratio <code>MMBul/MM</code> so trace gases lighter than air are supported.
+Removed <code>max = 1</code> and <code>quantity = \"MassFraction\"</code> from molar mass ratio <code>MMBul/MM</code> so trace gases lighter than air are supported.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 September 21, 2020, by Michael Wetter:<br/>

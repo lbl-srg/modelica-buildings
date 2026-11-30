@@ -85,7 +85,9 @@ Buildings.Fluid.Sensors.UsersGuide</a> for an explanation.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Removed the extraneous <code>m_flow_nominal</code> factor from <code>C.nominal</code> so its scaling matches intensive trace-substance concentration.
+Removed the extraneous <code>m_flow_nominal</code> factor from <code>C.nominal</code> so its scaling matches intensive trace-substance concentration.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 25, 2026, by Michael Wetter:<br/>

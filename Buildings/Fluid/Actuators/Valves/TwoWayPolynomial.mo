@@ -52,7 +52,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the monotonicity assertion loop bound so that the valve stroke <code>y</code> is checked over the full interval <code>[0, 1]</code> rather than only <code>[0, 0.5]</code>.
+Corrected the monotonicity assertion loop bound so that the valve stroke <code>y</code> is checked over the full interval <code>[0, 1]</code> rather than only <code>[0, 0.5]</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 10, 2021, by Michael Wetter:<br/>

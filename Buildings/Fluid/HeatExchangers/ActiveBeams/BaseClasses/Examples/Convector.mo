@@ -59,7 +59,9 @@ The room air temperature and the water mass flow rate are constant while the air
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected the sign of <code>per.Q_flow_nominal</code> in cooling mode to <code>-1092</code> W to match <code>dT_nominal = -10</code> K.
+Corrected the sign of <code>per.Q_flow_nominal</code> in cooling mode to <code>-1092</code> W to match <code>dT_nominal = -10</code> K.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 May 15, 2019, by Jianjun Hu:<br/>

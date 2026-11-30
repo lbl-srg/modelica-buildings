@@ -117,7 +117,9 @@ Otherwise the parameter value is used.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Added the missing <code>connect(medium.Xi, Xi_in_internal)</code> equation when <code>verifyInputs</code> is true.
+Added the missing <code>connect(medium.Xi, Xi_in_internal)</code> equation when <code>verifyInputs</code> is true.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 11, 2024, by Michael Wetter:<br/>

@@ -107,7 +107,9 @@ conductivity of the soil.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Included soil thermal conductivity <code>kSoi</code> in the cached matrix hash key so cached step responses are invalidated when <code>kSoi</code> changes at constant <code>aSoi</code>.
+Included soil thermal conductivity <code>kSoi</code> in the cached matrix hash key so cached step responses are invalidated when <code>kSoi</code> changes at constant <code>aSoi</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 20, 2026, by Michael Wetter:<br/>

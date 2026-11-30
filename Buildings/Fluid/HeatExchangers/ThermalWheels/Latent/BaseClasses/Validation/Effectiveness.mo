@@ -67,7 +67,9 @@ increases in the whole simulation period.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Updated nominal and part-load effectiveness test values so part-load effectiveness exceeds nominal effectiveness in accordance with effectiveness-NTU physics.
+Updated nominal and part-load effectiveness test values so part-load effectiveness exceeds nominal effectiveness in accordance with effectiveness-NTU physics.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 September 29, 2022, by Sen Huang:<br/>

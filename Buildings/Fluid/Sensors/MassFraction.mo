@@ -68,7 +68,9 @@ in a system model.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Extended species lookup across <code>1:Medium.nX</code> so dependent substances such as dry air can be measured when <code>Medium.reducedX</code> is true.
+Extended species lookup across <code>1:Medium.nX</code> so dependent substances such as dry air can be measured when <code>Medium.reducedX</code> is true.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 September 21, 2020, by Michael Wetter:<br/>

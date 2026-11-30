@@ -339,11 +339,15 @@ Revised the radial discretization so that the grid proposed by Eskilson is used 
 heat capacity of the material, which removes the previously separate grid for
 <code>soiDat.steadyState = true</code>. Furthermore, added the parameter <code>tMinEsk</code>, and
 assertions on the positivity of <code>k</code> and <code>h</code>, on the monotonicity of the grid,
-and on the sum of the thermal resistances being equal to the analytical steady-state resistance.
+and on the sum of the thermal resistances being equal to the analytical steady-state resistance.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Guarded the radial grid calculation for steady-state conduction (<code>c == 0</code>), small domain thickness <code>r_b - r_a</code>, and <code>nSta &lt; 4</code>.
+Guarded the radial grid calculation for steady-state conduction (<code>c == 0</code>), small domain thickness <code>r_b - r_a</code>, and <code>nSta &lt; 4</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 January, 2014, by Damien Picard:<br/>

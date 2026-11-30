@@ -36,7 +36,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Added <code>273.15</code> K to the <code>offset</code> parameters of sine temperature sources <code>TEnv</code> and <code>TIn</code>.
+Added <code>273.15</code> K to the <code>offset</code> parameters of sine temperature sources <code>TEnv</code> and <code>TIn</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
   Mar 27, 2013 by Peter Grant:<br/>

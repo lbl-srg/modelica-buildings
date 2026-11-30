@@ -76,7 +76,9 @@ Buildings.Fluid.Geothermal.Borefields.BaseClasses.HeatTransfer.ThermalResponseFa
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Replaced the fixed upper integration cutoff <code>b = 100</code> with a transformed full-range quadrature and asymptotic tail correction to eliminate short-time truncation error and negative <code>G</code> values.
+Replaced the fixed upper integration cutoff <code>b = 100</code> with a transformed full-range quadrature and asymptotic tail correction to eliminate short-time truncation error and negative <code>G</code> values.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 March 22, 2018 by Massimo Cimmino:<br/>

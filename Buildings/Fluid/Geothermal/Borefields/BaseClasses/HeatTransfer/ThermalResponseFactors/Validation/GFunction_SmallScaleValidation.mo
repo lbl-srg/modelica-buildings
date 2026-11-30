@@ -118,7 +118,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Corrected upper index clamp on <code>k</code> from <code>nTimTot</code> to <code>nTimTot - 1</code> to prevent out-of-bounds access to <code>tGFun[k + 1]</code>, <code>gFun[k + 1]</code>, and <code>dspline[k + 1]</code>.
+Corrected upper index clamp on <code>k</code> from <code>nTimTot</code> to <code>nTimTot - 1</code> to prevent out-of-bounds access to <code>tGFun[k + 1]</code>, <code>gFun[k + 1]</code>, and <code>dspline[k + 1]</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 June 9, 2022, by Massimo Cimmino:<br/>

@@ -182,7 +182,9 @@ revisions="<html>
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Included the final data point at index <code>n</code> in <code>incAngExt</code> and <code>CpExt</code> when constructing the periodic cubic spline.
+Included the final data point at index <code>n</code> in <code>incAngExt</code> and <code>CpExt</code> when constructing the periodic cubic spline.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 February 2, 2022, by Michael Wetter:<br/>

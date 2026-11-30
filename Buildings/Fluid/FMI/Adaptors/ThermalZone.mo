@@ -122,7 +122,9 @@ easy definition of vector-valued Real expressions in a block diagram.
 <ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
-Indexed <code>ports[i]</code> instead of hardcoding <code>ports[1]</code> in <code>XiSup</code> and <code>CSup</code> so each port receives its own supply species and trace-substance concentrations.
+Indexed <code>ports[i]</code> instead of hardcoding <code>ports[1]</code> in <code>XiSup</code> and <code>CSup</code> so each port receives its own supply species and trace-substance concentrations.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 April 27, 2016, by Thierry S. Nouidui:<br/>
