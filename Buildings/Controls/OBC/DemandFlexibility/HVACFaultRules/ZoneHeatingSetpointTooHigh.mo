@@ -92,10 +92,5 @@ The zone is not exempt from this check, indicated by
 from this fault rule, for example zones with special temperature requirements.
 </li>
 </ul>
-<h4>Unit conversion</h4>
-<p>
-The threshold of <i>72 &deg;F</i> is converted to Kelvin as
-<i>(72 &deg;F &minus; 32 &deg;F) &times; 5&#8260;9 + 273.15 K = 295.3722 K</i>.
-</p>
 </html>"));
 end ZoneHeatingSetpointTooHigh;

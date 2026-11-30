@@ -5,10 +5,10 @@ model NoHeating "Validation model for the no heating detection"
     final nZon=2,
     final dTApp=1,
     final dTHys=0.5,
-    final yValOpe=0.9,
-    final yValHys=0.01)
+    final uValOpe=0.9,
+    final uValHys=0.01)
     "No heating detection"
-    annotation (Placement(transformation(extent={{40,-20},{80,20}})));
+    annotation (Placement(transformation(extent={{60,0},{80,20}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Sin TDisAir[2](
     each final amplitude=2,
     each final freqHz=1/86400,
@@ -19,7 +19,7 @@ model NoHeating "Validation model for the no heating detection"
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TSupAir(final k=273.15 + 13)
     "AHU supply air temperature"
     annotation (Placement(transformation(extent={{-100,-40},{-80,-20}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Pulse yVal[2](
+  Buildings.Controls.OBC.CDL.Reals.Sources.Pulse uVal[2](
     each final amplitude=0.9,
     each final offset=0.05,
     each final width=0.5,
@@ -29,12 +29,13 @@ model NoHeating "Validation model for the no heating detection"
     annotation (Placement(transformation(extent={{-100,-90},{-80,-70}})));
 
 equation
-  connect(TDisAir.y, noHea.TDisAir) annotation (Line(points={{-78,40},{0,40},{
-          0,10},{38,10}}, color={0,0,127}));
+  connect(TDisAir.y, noHea.TDisAir) annotation (Line(points={{-78,40},{0,40},{0,
+          16},{58,16}},   color={0,0,127}));
   connect(TSupAir.y, noHea.TSupAir) annotation (Line(points={{-78,-30},{-20,-30},
-          {-20,0},{38,0}}, color={0,0,127}));
-  connect(yVal.y, noHea.yVal) annotation (Line(points={{-78,-80},{0,-80},{0,-10},
-          {38,-10}}, color={0,0,127}));
+          {-20,10},{58,10}},
+                           color={0,0,127}));
+  connect(uVal.y, noHea.uVal) annotation (Line(points={{-78,-80},{0,-80},{0,4},
+          {58,4}},   color={0,0,127}));
 
   annotation (experiment(StopTime=86400, Interval=1, Tolerance=1e-06),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Controls/OBC/DemandFlexibility/HVACFaultRules/Validation/NoHeating.mos"
@@ -59,7 +60,7 @@ temperature and the AHU supply air temperature crosses the threshold
 Each zone is flagged with no heating (<code>noHea.yNoHea[i] = true</code>)
 only when its discharge air temperature is approximately equal to the AHU
 supply air temperature, with hysteresis <code>dTHys</code>, and its reheat
-valve is open at <i>90%</i> or more, with hysteresis <code>yValHys</code>.
+valve is open at <i>90%</i> or more, with hysteresis <code>uValHys</code>.
 </p>
 </html>", revisions="<html>
 <ul>

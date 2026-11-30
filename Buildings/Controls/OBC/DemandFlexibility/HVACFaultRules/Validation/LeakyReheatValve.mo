@@ -6,10 +6,10 @@ model LeakyReheatValve "Validation model for the leaky reheat valve detection"
     final nZon=2,
     final dTLik=2.77778,
     final dTHys=0.5,
-    final yValClo=0.05,
-    final yValHys=0.01)
+    final uValClo=0.05,
+    final uValHys=0.01)
     "Leaky reheat valve detection"
-    annotation (Placement(transformation(extent={{40,-20},{80,20}})));
+    annotation (Placement(transformation(extent={{60,0},{80,20}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Sin TDisAir[2](
     each final amplitude=3,
     each final freqHz=1/86400,
@@ -20,7 +20,7 @@ model LeakyReheatValve "Validation model for the leaky reheat valve detection"
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TSupAir(final k=273.15 + 13)
     "AHU supply air temperature"
     annotation (Placement(transformation(extent={{-100,-40},{-80,-20}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Pulse yVal[2](
+  Buildings.Controls.OBC.CDL.Reals.Sources.Pulse uVal[2](
     each final amplitude=0.9,
     each final offset=0.05,
     each final width=0.5,
@@ -31,11 +31,11 @@ model LeakyReheatValve "Validation model for the leaky reheat valve detection"
 
 equation
   connect(TDisAir.y, leaReaVal.TDisAir) annotation (Line(points={{-78,40},{0,40},
-          {0,10},{38,10}}, color={0,0,127}));
-  connect(TSupAir.y, leaReaVal.TSupAir) annotation (Line(points={{-78,-30},{
-          -20,-30},{-20,0},{38,0}}, color={0,0,127}));
-  connect(yVal.y, leaReaVal.yVal) annotation (Line(points={{-78,-80},{0,-80},{
-          0,-10},{38,-10}}, color={0,0,127}));
+          {0,16},{58,16}}, color={0,0,127}));
+  connect(TSupAir.y, leaReaVal.TSupAir) annotation (Line(points={{-78,-30},{-20,
+          -30},{-20,10},{58,10}},   color={0,0,127}));
+  connect(uVal.y, leaReaVal.uVal) annotation (Line(points={{-78,-80},{0,-80},{0,
+          4},{58,4}},       color={0,0,127}));
 
   annotation (experiment(StopTime=86400, Interval=1, Tolerance=1e-06),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Controls/OBC/DemandFlexibility/HVACFaultRules/Validation/LeakyReheatValve.mos"
@@ -59,7 +59,7 @@ Each zone is flagged with a leaky reheat valve
 (<code>leaReaVal.yLeaVal[i] = true</code>) only when its discharge air
 temperature is higher than the AHU supply air temperature by more than
 <i>2.77778 K (5 &deg;F)</i>, with hysteresis <code>dTHys</code>, and its reheat
-valve is closed, with hysteresis <code>yValHys</code>.
+valve is closed, with hysteresis <code>uValHys</code>.
 </p>
 </html>", revisions="<html>
 <ul>

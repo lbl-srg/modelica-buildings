@@ -153,10 +153,5 @@ The absolute difference condition avoids flagging a fault for small VAV boxes
 or low cooling loads, where the measured airflow is close to the setpoint in
 absolute terms even though the relative deviation exceeds the ratio thresholds.
 </p>
-<h4>Unit conversion</h4>
-<p>
-The threshold of <i>50 cfm</i> is converted to SI units as
-<i>50 cfm &times; 0.0004719474432 m3&#8260;(s &middot; cfm) = 0.0235974 m3/s</i>.
-</p>
 </html>"));
 end SupplyAirflowDeviation;

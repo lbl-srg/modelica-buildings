@@ -13,12 +13,12 @@ block LeakyReheatValve "Detection of a leaky reheat valve of a VAV box"
     final unit="K",
     final quantity="TemperatureDifference")=0.5
     "Hysteresis for the temperature difference comparison";
-  parameter Real yValClo(
+  parameter Real uValClo(
     final min=0,
     final max=1,
     final unit="1")=0.05
     "Reheat valve position below which the valve is considered closed";
-  parameter Real yValHys(
+  parameter Real uValHys(
     final min=0,
     final max=0.5,
     final unit="1")=0.01
@@ -38,7 +38,7 @@ block LeakyReheatValve "Detection of a leaky reheat valve of a VAV box"
     "AHU supply air temperature"
     annotation (Placement(transformation(extent={{-140,-20},{-100,20}}),
         iconTransformation(extent={{-140,-20},{-100,20}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput yVal[nZon](
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput uVal[nZon](
     each final min=0,
     each final max=1,
     each final unit="1")
@@ -63,8 +63,8 @@ protected
     "Check if the discharge air temperature is sufficiently higher than the AHU supply air temperature"
     annotation (Placement(transformation(extent={{0,30},{20,50}})));
   Buildings.Controls.OBC.CDL.Reals.LessThreshold lesValClo[nZon](
-    final t=fill(yValClo, nZon),
-    final h=fill(yValHys, nZon))
+    final t=fill(uValClo, nZon),
+    final h=fill(uValHys, nZon))
     "Check if the reheat valve is closed"
     annotation (Placement(transformation(extent={{-40,-50},{-20,-30}})));
   Buildings.Controls.OBC.CDL.Logical.And andLea[nZon]
@@ -80,7 +80,7 @@ equation
           {-42,34}},             color={0,0,127}));
   connect(dT.y, greDT.u)
     annotation (Line(points={{-18,40},{-2,40}},    color={0,0,127}));
-  connect(yVal, lesValClo.u) annotation (Line(points={{-120,-40},{-42,-40}},
+  connect(uVal, lesValClo.u) annotation (Line(points={{-120,-40},{-42,-40}},
                                color={0,0,127}));
   connect(greDT.y, andLea.u1) annotation (Line(points={{22,40},{40,40},{40,0},{
           58,0}},   color={255,0,255}));
@@ -119,7 +119,7 @@ AHU supply air temperature <code>TSupAir</code> by more than
 <code>dTLik</code>, which defaults to <i>5 &deg;F = 2.77778 K</i>.
 </li>
 <li>
-The reheat valve position <code>yVal</code> is lower than <code>yValClo</code>,
+The reheat valve position <code>uVal</code> is lower than <code>uValClo</code>,
 which indicates that the reheat valve is closed.
 </li>
 </ul>
@@ -127,11 +127,6 @@ which indicates that the reheat valve is closed.
 If the reheat valve is closed, the discharge air temperature should not be much
 higher than the AHU supply air temperature. A persistently higher discharge air
 temperature indicates that hot air leaks through the reheat valve.
-</p>
-<h4>Unit conversion</h4>
-<p>
-The threshold of <i>5 &deg;F</i> is converted to Kelvin as
-<i>5 &deg;F &times; 5&#8260;9 = 2.77778 K</i>.
 </p>
 </html>"));
 end LeakyReheatValve;

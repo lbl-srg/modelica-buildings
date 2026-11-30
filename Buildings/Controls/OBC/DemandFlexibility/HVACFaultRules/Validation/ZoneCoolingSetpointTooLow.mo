@@ -8,7 +8,7 @@ model ZoneCoolingSetpointTooLow
     final TCooSetLim=295.3722,
     final dTHys=0.5)
     "Zone cooling setpoint too low detection"
-    annotation (Placement(transformation(extent={{40,-20},{80,20}})));
+    annotation (Placement(transformation(extent={{60,0},{80,20}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Sin TCooSet[2](
     each final amplitude=2,
     each final freqHz=1/86400,
@@ -25,9 +25,9 @@ model ZoneCoolingSetpointTooLow
 
 equation
   connect(TCooSet.y, cooSetLow.TCooSet) annotation (Line(points={{-78,40},{0,40},
-          {0,10},{38,10}}, color={0,0,127}));
+          {0,16},{58,16}}, color={0,0,127}));
   connect(uExc.y, cooSetLow.uExc) annotation (Line(points={{-78,-30},{-20,-30},
-          {-20,-10},{38,-10}}, color={255,0,255}));
+          {-20,4},{58,4}},     color={255,0,255}));
 
   annotation (experiment(StopTime=86400, Interval=1, Tolerance=1e-06),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Controls/OBC/DemandFlexibility/HVACFaultRules/Validation/ZoneCoolingSetpointTooLow.mos"

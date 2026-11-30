@@ -13,12 +13,12 @@ block NoHeating "Detection of no heating output of a VAV box"
     final unit="K",
     final quantity="TemperatureDifference")=0.5
     "Hysteresis for the temperature difference comparison";
-  parameter Real yValOpe(
+  parameter Real uValOpe(
     final min=0,
     final max=1,
     final unit="1")=0.9
     "Reheat valve position above which the valve is considered sufficiently open (90% open)";
-  parameter Real yValHys(
+  parameter Real uValHys(
     final min=0,
     final max=0.5,
     final unit="1")=0.01
@@ -38,7 +38,7 @@ block NoHeating "Detection of no heating output of a VAV box"
     "AHU supply air temperature"
     annotation (Placement(transformation(extent={{-160,-20},{-120,20}}),
         iconTransformation(extent={{-140,-20},{-100,20}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput yVal[nZon](
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput uVal[nZon](
     each final min=0,
     each final max=1,
     each final unit="1")
@@ -66,8 +66,8 @@ protected
     "Check if the discharge air temperature is approximately equal to the AHU supply air temperature"
     annotation (Placement(transformation(extent={{40,78},{60,98}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greValOpe[nZon](
-    final t=fill(yValOpe, nZon),
-    final h=fill(yValHys, nZon))
+    final t=fill(uValOpe, nZon),
+    final h=fill(uValHys, nZon))
     "Check if the reheat valve is open at 90% or more"
     annotation (Placement(transformation(extent={{-20,-100},{0,-80}})));
   Buildings.Controls.OBC.CDL.Logical.And andNoHea[nZon]
@@ -85,7 +85,7 @@ equation
     annotation (Line(points={{-18,88},{-2,88}},    color={0,0,127}));
   connect(absDT.y, lesDTApp.u)
     annotation (Line(points={{22,88},{38,88}},    color={0,0,127}));
-  connect(yVal, greValOpe.u) annotation (Line(points={{-140,-90},{-22,-90}},
+  connect(uVal, greValOpe.u) annotation (Line(points={{-140,-90},{-22,-90}},
         color={0,0,127}));
   connect(lesDTApp.y, andNoHea.u1) annotation (Line(points={{62,88},{80,88},{80,
           0},{98,0}},       color={255,0,255}));
@@ -127,8 +127,8 @@ absolute difference between the two temperatures is less than
 <code>dTApp</code>, which defaults to <i>1 K</i>.
 </li>
 <li>
-The reheat valve position <code>yVal</code> is <i>90%</i> or more open,
-configured by the parameter <code>yValOpe</code>.
+The reheat valve position <code>uVal</code> is <i>90%</i> or more open,
+configured by the parameter <code>uValOpe</code>.
 </li>
 </ul>
 <p>
