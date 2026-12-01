@@ -45,43 +45,79 @@ model Guideline36
     period=86400)
     "A table of demand flexibility modes that repeat every day"
     annotation (Placement(transformation(extent={{-340,-80},{-320,-60}})));
-  Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller           setChaConCooVar2(
+  Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller setChaConCoo(
     dTPre=0.5,
     dTShe=0.5,
     dTReb=0.5,
     dTSheThr=0.5,
-    setChaWaiTim=150,
-    TPreTarSet=fill(295.65, nZon),
-    TSheTarSet=fill(301.15, nZon),
-    TDefSet=fill(297.15, nZon),
+    setChaWaiTim=300,
+    TPreTarSet=fill(295.65, numZon),
+    TSheTarSet=fill(301.15, numZon),
+    TDefSet=fill(297.15, numZon),
     occStaInt=true,
     airConMod=Buildings.Controls.OBC.DemandFlexibility.Types.AirConditioningMode.Cooling,
-    nZon=nZon,
+    nZon=numZon,
     nSel=1,
     zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_2)
-    "A zone temperature setpoint change controller for cooling under Variant 2 of zone control"
+    "A zone temperature setpoint change controller for cooling"
+    annotation (Placement(transformation(extent={{-220,-188},{-200,-152}})));
+  Controls.OBC.CDL.Discrete.UnitDelay delTZonSetCoo[numZon](samplePeriod=fill(
+        10, numZon), y_start=fill(273.15 + 20, numZon))
+    "Emulates an external zone temperature setpoint controller that has a small delay of setpoint change after a new setpoint is received; used for cooling"
+    annotation (Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=0,
+        origin={-150,-170})));
+  Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller setChaConHea(
+    dTPre=0.5,
+    dTShe=0.5,
+    dTReb=0.5,
+    dTSheThr=0.5,
+    setChaWaiTim=300,
+    TPreTarSet=fill(294.65, numZon),
+    TSheTarSet=fill(289.15, numZon),
+    TDefSet=fill(293.15, numZon),
+    occStaInt=true,
+    airConMod=Buildings.Controls.OBC.DemandFlexibility.Types.AirConditioningMode.Heating,
+    nZon=numZon,
+    nSel=1,
+    zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_2)
+    "A zone temperature setpoint change controller for heating"
     annotation (Placement(transformation(extent={{-220,-108},{-200,-72}})));
-  Controls.OBC.CDL.Discrete.UnitDelay           delTZonSetVar2[nZon](
-      samplePeriod=fill(10, nZon), y_start=fill(273.15 + 20, nZon))
-    "Emulates an external zone temperature setpoint controller that has a small delay of setpoint change after a new setpoint is received; used for Variant 2 of zone control"
-    annotation (Placement(transformation(extent={{-10,-10},{10,10}}, rotation=0,
-      origin={-150,-90})));
+  Controls.OBC.CDL.Discrete.UnitDelay delTZonSetHea[numZon](samplePeriod=fill(
+        10, numZon), y_start=fill(273.15 + 20, numZon))
+    "Emulates an external zone temperature setpoint controller that has a small delay of setpoint change after a new setpoint is received; used for heating"
+    annotation (Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=0,
+        origin={-150,-90})));
 equation
   connect(TUnoHeaSet.y, hvac.TUnoHeaSet) annotation (Line(points={{-158,0},{
           -140,0},{-140,-0.222222},{-51.5,-0.222222}}, color={0,0,127}));
   connect(TUnoCooSet.y, hvac.TUnoCooSet) annotation (Line(points={{-158,-30},{
           -140,-30},{-140,-8.55556},{-51.5,-8.55556}}, color={0,0,127}));
-  connect(tabDemFleMod.y[1],setChaConCooVar2. demFleMod)
-    annotation (Line(points={{-318,-70},{-250,-70},{-250,-105.429},{-222,
-          -105.429}},
-      color={255,127,0}));
-  connect(delTZonSetVar2.y,setChaConCooVar2. TCurZonSet) annotation (Line(
-        points={{-138,-90},{-120,-90},{-120,-120},{-230,-120},{-230,-100.286},{
-          -222,-100.286}},
-        color={0,0,127}));
-  connect(setChaConCooVar2.TComZonSet,delTZonSetVar2. u)
-    annotation (Line(points={{-198,-90},{-162,-90}},
-                                                   color={0,0,127}));
+  connect(tabDemFleMod.y[1], setChaConCoo.demFleMod) annotation (Line(points={{
+          -318,-70},{-260,-70},{-260,-185.429},{-222,-185.429}}, color={255,127,
+          0}));
+  connect(delTZonSetCoo.y, setChaConCoo.TCurZonSet) annotation (Line(points={{
+          -138,-170},{-120,-170},{-120,-200},{-240,-200},{-240,-180.286},{-222,
+          -180.286}}, color={0,0,127}));
+  connect(setChaConCoo.TComZonSet, delTZonSetCoo.u)
+    annotation (Line(points={{-198,-170},{-162,-170}}, color={0,0,127}));
+  connect(delTZonSetHea.y, setChaConHea.TCurZonSet) annotation (Line(points={{
+          -138,-90},{-120,-90},{-120,-120},{-240,-120},{-240,-100.286},{-222,
+          -100.286}}, color={0,0,127}));
+  connect(setChaConHea.TComZonSet, delTZonSetHea.u)
+    annotation (Line(points={{-198,-90},{-162,-90}}, color={0,0,127}));
+  connect(setChaConHea.TComZonSet, hvac.TOccHeaSet) annotation (Line(points={{
+          -198,-90},{-180,-90},{-180,-60},{-120,-60},{-120,-17.1667},{-51.5,
+          -17.1667}}, color={0,0,127}));
+  connect(setChaConCoo.TComZonSet, hvac.TOccCooSet) annotation (Line(points={{
+          -198,-170},{-180,-170},{-180,-140},{-100,-140},{-100,-25.2222},{-51.5,
+          -25.2222}}, color={0,0,127}));
+  connect(tabDemFleMod.y[1], setChaConHea.demFleMod) annotation (Line(points={{
+          -318,-70},{-260,-70},{-260,-105.429},{-222,-105.429}}, color={255,127,
+          0}));
   annotation (
     Documentation(info="<html>
 <p>

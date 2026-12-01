@@ -308,14 +308,14 @@ equation
   connect(TCurZon, zonPri.TZon) annotation (Line(points={{-360,-140},{-320,-140},
           {-320,-128},{178,-128}},
                              color={0,0,127}));
-  connect(TCurZonSet, zonPri.TZonSet) annotation (Line(points={{-360,-180},{-70,
-          -180},{-70,-132},{178,-132}},
+  connect(TCurZonSet, zonPri.TZonSet) annotation (Line(points={{-360,-180},{-80,
+          -180},{-80,-132},{178,-132}},
                               color={0,0,127}));
-  connect(TCurZonSet, lowUppBou.TZonSet) annotation (Line(points={{-360,-180},{-70,
-          -180},{-70,-110.8},{-22,-110.8}},
+  connect(TCurZonSet, lowUppBou.TZonSet) annotation (Line(points={{-360,-180},{
+          -80,-180},{-80,-110.8},{-22,-110.8}},
                                         color={0,0,127}));
   connect(TCurZonSet, zonSetAdj.TCurZonSet) annotation (Line(points={{-360,-180},
-          {-70,-180},{-70,-176},{238,-176}},
+          {-80,-180},{-80,-176},{238,-176}},
                                            color={0,0,127}));
   connect(repDemFleMod.y, zonSetAdj.demFleMod) annotation (Line(points={{-218,-220},
           {140,-220},{140,-170},{238,-170}},
