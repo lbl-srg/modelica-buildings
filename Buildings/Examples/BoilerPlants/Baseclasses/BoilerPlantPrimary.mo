@@ -259,7 +259,7 @@ model BoilerPlantPrimary
     "Hot water primary pump-1"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
       rotation=90,
-      origin={-40,-50})));
+      origin={-40,-80})));
 
   Buildings.Fluid.FixedResistances.Junction spl1(
     redeclare package Medium = MediumW,
@@ -337,11 +337,11 @@ model BoilerPlantPrimary
     final uLow=fill(0.05, 2),
     final uHigh=fill(0.09, 2))
     "Check if pumps are on"
-    annotation (Placement(transformation(extent={{100,-40},{120,-20}})));
+    annotation (Placement(transformation(extent={{100,-70},{120,-50}})));
 
   Buildings.Controls.OBC.CDL.Logical.Timer timPumSta[2](final t=fill(10, 2))
     "Output pump proven on signal when pump status is enabled for two minutes"
-    annotation (Placement(transformation(extent={{140,-40},{160,-20}})));
+    annotation (Placement(transformation(extent={{140,-70},{160,-50}})));
 
   Buildings.Controls.OBC.CDL.Reals.PIDWithReset conPIDBoi[2](
     final controllerType={controllerTypeBoi1,controllerTypeBoi2},
@@ -423,7 +423,7 @@ model BoilerPlantPrimary
     "Hot water primary pump-2"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
       rotation=90,
-      origin={0,-50})));
+      origin={0,-80})));
 
   Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator reaScaRep(
     final nout=2)
@@ -460,7 +460,7 @@ model BoilerPlantPrimary
     "Check valve for primary pump-1"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
       rotation=90,
-      origin={-40,-80})));
+      origin={-40,-40})));
 
   Buildings.Fluid.FixedResistances.CheckValve cheVal2(
     redeclare package Medium = MediumW,
@@ -470,7 +470,7 @@ model BoilerPlantPrimary
     "Check valve for primary pump-2"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
       rotation=90,
-      origin={0,-80})));
+      origin={0,-40})));
 
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea2[2]
     "Boolean to Real conversion"
@@ -519,7 +519,7 @@ equation
   connect(senTem.T, ySupTem) annotation (Line(points={{-51,90},{-60,90},{-60,110},
           {340,110}}, color={0,0,127}));
   connect(hys2.y, timPumSta.u)
-    annotation (Line(points={{122,-30},{138,-30}}, color={255,0,255}));
+    annotation (Line(points={{122,-60},{138,-60}}, color={255,0,255}));
   connect(boi1.port_a, spl6.port_1)
     annotation (Line(points={{110,-160},{140,-160}}, color={0,127,255}));
   connect(boi2.port_a, spl6.port_3) annotation (Line(points={{110,-220},{150,-220},
@@ -567,27 +567,25 @@ equation
   connect(mul.y, conPIDBoi.u_s) annotation (Line(points={{-158,140},{-140,140}},
           color={0,0,127}));
   connect(pum1.y_actual, hys2[1].u)
-    annotation (Line(points={{-47,-39},{-47,-30},{98,-30}}, color={0,0,127}));
+    annotation (Line(points={{-47,-69},{-47,-60},{98,-60}}, color={0,0,127}));
   connect(pum2.y_actual, hys2[2].u)
-    annotation (Line(points={{-7,-39},{-7,-30},{98,-30}}, color={0,0,127}));
-  connect(timPumSta.passed, yPumSta) annotation (Line(points={{162,-38},{340,-38}},
+    annotation (Line(points={{-7,-69},{-7,-60},{98,-60}}, color={0,0,127}));
+  connect(timPumSta.passed, yPumSta) annotation (Line(points={{162,-68},{252,
+          -68},{252,-38},{340,-38}},
           color={255,0,255}));
   connect(uPumSpe, reaScaRep.u)
     annotation (Line(points={{-340,-48},{-302,-48}}, color={0,0,127}));
-  connect(pum1.y_actual, yPriPumSpe[1]) annotation (Line(points={{-47,-39},{-47,
-          -30},{60,-30},{60,-87},{340,-87}}, color={0,0,127}));
-  connect(pum2.y_actual, yPriPumSpe[2]) annotation (Line(points={{-7,-39},{-7,-30},
-          {60,-30},{60,-77},{340,-77}}, color={0,0,127}));
+  connect(pum1.y_actual, yPriPumSpe[1]) annotation (Line(points={{-47,-69},{-47,
+          -60},{60,-60},{60,-87},{340,-87}}, color={0,0,127}));
+  connect(pum2.y_actual, yPriPumSpe[2]) annotation (Line(points={{-7,-69},{-7,
+          -60},{60,-60},{60,-77},{340,-77}},
+                                        color={0,0,127}));
   connect(senVolFlo1.V_flow, VDec_flow) annotation (Line(points={{30,151},{30,170},
           {340,170}}, color={0,0,127}));
   connect(senTem4.T, TRetSec) annotation (Line(points={{190,211},{190,220},{340,
           220}}, color={0,0,127}));
   connect(preSou.ports[1], spl6.port_2) annotation (Line(points={{240,-160},{160,
           -160}}, color={0,127,255}));
-  connect(cheVal1.port_b, pum1.port_a)
-    annotation (Line(points={{-40,-70},{-40,-60}}, color={0,127,255}));
-  connect(cheVal2.port_b,pum2. port_a)
-    annotation (Line(points={{0,-70},{0,-60}}, color={0,127,255}));
   connect(uHotIsoVal, booToRea2.u)
     annotation (Line(points={{-340,60},{-302,60}}, color={255,0,255}));
   connect(booToRea2[1].y, val1.y) annotation (Line(points={{-278,60},{-160,60},{
@@ -609,19 +607,11 @@ equation
   connect(reaScaRep.y, mul1.u2) annotation (Line(points={{-278,-48},{-260,-48},{
           -260,-26},{-242,-26}}, color={0,0,127}));
   connect(mul1[1].y, pum1.y) annotation (Line(points={{-218,-20},{-80,-20},{-80,
-          -50},{-52,-50}}, color={0,0,127}));
+          -80},{-52,-80}}, color={0,0,127}));
   connect(mul1[2].y, pum2.y) annotation (Line(points={{-218,-20},{-20,-20},{-20,
-          -50},{-12,-50}}, color={0,0,127}));
+          -80},{-12,-80}}, color={0,0,127}));
   connect(spl1.port_2, spl2.port_1)
     annotation (Line(points={{-40,-150},{-40,-120}}, color={0,127,255}));
-  connect(spl2.port_2, cheVal1.port_a)
-    annotation (Line(points={{-40,-100},{-40,-90}}, color={0,127,255}));
-  connect(spl2.port_3, cheVal2.port_a)
-    annotation (Line(points={{-30,-110},{0,-110},{0,-90}}, color={0,127,255}));
-  connect(spl3.port_1, pum1.port_b)
-    annotation (Line(points={{-40,-10},{-40,-40}}, color={0,127,255}));
-  connect(spl3.port_3, pum2.port_b)
-    annotation (Line(points={{-30,0},{0,0},{0,-40}}, color={0,127,255}));
   connect(spl3.port_2, senVolFlo.port_a)
     annotation (Line(points={{-40,10},{-40,40}},   color={0,127,255}));
   connect(val2.port_b, spl1.port_1) annotation (Line(points={{38,-220},{-40,-220},
@@ -640,6 +630,18 @@ equation
     annotation (Line(points={{-40,100},{-40,130}}, color={0,127,255}));
   connect(spl4.port_2, port_b) annotation (Line(points={{-40,150},{-40,240}},
          color={0,127,255}));
+  connect(spl2.port_2, pum1.port_a)
+    annotation (Line(points={{-40,-100},{-40,-90}}, color={0,127,255}));
+  connect(spl2.port_3, pum2.port_a)
+    annotation (Line(points={{-30,-110},{0,-110},{0,-90}}, color={0,127,255}));
+  connect(pum1.port_b, cheVal1.port_a)
+    annotation (Line(points={{-40,-70},{-40,-50}}, color={0,127,255}));
+  connect(pum2.port_b, cheVal2.port_a)
+    annotation (Line(points={{0,-70},{0,-50}}, color={0,127,255}));
+  connect(cheVal1.port_b, spl3.port_1)
+    annotation (Line(points={{-40,-30},{-40,-10}}, color={0,127,255}));
+  connect(cheVal2.port_b, spl3.port_3)
+    annotation (Line(points={{0,-30},{0,0},{-30,0}}, color={0,127,255}));
   annotation (defaultComponentName="boiPlaPri",
 Documentation(info="<html>
 <p>
