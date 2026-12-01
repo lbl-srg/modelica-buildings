@@ -10,8 +10,9 @@ model Guideline36
     mWes_flow_nominal=ACHWes*VRooWes*conv,
     redeclare BaseClasses.Guideline36                              hvac,
     redeclare Buildings.Examples.VAVReheat.BaseClasses.Floor flo(sampleModel=
-          true));
+      true));
 
+  constant Integer numZon(min=2)=5 "Total number of served VAV boxes";
   parameter Real ACHCor(final unit="1/h")=6
     "Design air change per hour core";
   parameter Real ACHSou(final unit="1/h")=6
@@ -22,6 +23,65 @@ model Guideline36
     "Design air change per hour north";
   parameter Real ACHWes(final unit="1/h")=7
     "Design air change per hour west";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TOccCooSet[numZon](each k(
+      unit="K",
+      displayUnit="degC") = 297.15) "Occupied cooling setpoint for zone air"
+    annotation (Placement(transformation(extent={{-260,-40},{-240,-20}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TOccHeaSet[numZon](each k(
+      unit="K",
+      displayUnit="degC") = 293.15) "Occupied heating setpoint for zone air"
+    annotation (Placement(transformation(extent={{-260,0},{-240,20}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TUnoCooSet[numZon](each k(
+      unit="K",
+      displayUnit="degC") = 303.15) "Unoccupied cooling setpoint for zone air"
+    annotation (Placement(transformation(extent={{-180,-40},{-160,-20}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TUnoHeaSet[numZon](each k(
+      unit="K",
+      displayUnit="degC") = 285.15) "Unoccupied heating setpoint for zone air"
+    annotation (Placement(transformation(extent={{-180,-10},{-160,10}})));
+  Controls.OBC.CDL.Integers.Sources.TimeTable           tabDemFleMod(
+    table=[0,1; 14,0; 16,2; 21,3; 23,1; 24,1],
+    timeScale=3600,
+    period=86400)
+    "A table of demand flexibility modes that repeat every day"
+    annotation (Placement(transformation(extent={{-340,-80},{-320,-60}})));
+  Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller           setChaConCooVar2(
+    dTPre=0.5,
+    dTShe=0.5,
+    dTReb=0.5,
+    dTSheThr=0.5,
+    setChaWaiTim=150,
+    TPreTarSet=fill(295.65, nZon),
+    TSheTarSet=fill(301.15, nZon),
+    TDefSet=fill(297.15, nZon),
+    occStaInt=true,
+    airConMod=Buildings.Controls.OBC.DemandFlexibility.Types.AirConditioningMode.Cooling,
+    nZon=nZon,
+    nSel=1,
+    zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_2)
+    "A zone temperature setpoint change controller for cooling under Variant 2 of zone control"
+    annotation (Placement(transformation(extent={{-220,-108},{-200,-72}})));
+  Controls.OBC.CDL.Discrete.UnitDelay           delTZonSetVar2[nZon](
+      samplePeriod=fill(10, nZon), y_start=fill(273.15 + 20, nZon))
+    "Emulates an external zone temperature setpoint controller that has a small delay of setpoint change after a new setpoint is received; used for Variant 2 of zone control"
+    annotation (Placement(transformation(extent={{-10,-10},{10,10}}, rotation=0,
+      origin={-150,-90})));
+equation
+  connect(TUnoHeaSet.y, hvac.TUnoHeaSet) annotation (Line(points={{-158,0},{
+          -140,0},{-140,-0.222222},{-51.5,-0.222222}}, color={0,0,127}));
+  connect(TUnoCooSet.y, hvac.TUnoCooSet) annotation (Line(points={{-158,-30},{
+          -140,-30},{-140,-8.55556},{-51.5,-8.55556}}, color={0,0,127}));
+  connect(tabDemFleMod.y[1],setChaConCooVar2. demFleMod)
+    annotation (Line(points={{-318,-70},{-250,-70},{-250,-105.429},{-222,
+          -105.429}},
+      color={255,127,0}));
+  connect(delTZonSetVar2.y,setChaConCooVar2. TCurZonSet) annotation (Line(
+        points={{-138,-90},{-120,-90},{-120,-120},{-230,-120},{-230,-100.286},{
+          -222,-100.286}},
+        color={0,0,127}));
+  connect(setChaConCooVar2.TComZonSet,delTZonSetVar2. u)
+    annotation (Line(points={{-198,-90},{-162,-90}},
+                                                   color={0,0,127}));
   annotation (
     Documentation(info="<html>
 <p>
