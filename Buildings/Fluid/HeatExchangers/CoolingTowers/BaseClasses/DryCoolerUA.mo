@@ -177,7 +177,7 @@ equation
   // Reduction of UA value when free convection is disabled
   corUAFreCon = Buildings.Utilities.Math.Functions.spliceFunction(
     pos=1,
-    neg=dat.fraFreCon,
+    neg=if dat.fraFreCon > 0 then 1 else 0,
     x=y - yMin + yMin/20,
     deltax=yMin/20);
   // UA value, for correction, simplified to be dominated by convection
@@ -276,7 +276,8 @@ Buildings.Fluid.HeatExchangers.CoolingTowers.DryCooler</a>.
 <ul>
 <li>
 November 25, 2026, by Michael Wetter:<br/>
-Corrected
+Avoided double-scaling <code>UA</code> by <code>dat.fraFreCon</code> when
+air-side conductance already scales with free-convection airflow, and corrected
 the assertion message formula.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
