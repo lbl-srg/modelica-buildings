@@ -337,7 +337,7 @@ partial model PartialChillerGroup
   parameter Boolean allowFlowReversalSou = true
     "Source side flow reversal: false to simplify equations, assuming, but not enforcing, no flow reversal"
     annotation(Dialog(tab="Assumptions",
-      enable=Buildings.Templates.Components.Types.Chiller.WaterCooled),
+      enable=typ == Buildings.Templates.Components.Types.Chiller.WaterCooled),
       Evaluate=true);
   parameter Boolean use_strokeTime = energyDynamics <>
     Modelica.Fluid.Types.Dynamics.SteadyState
@@ -419,7 +419,7 @@ partial model PartialChillerGroup
     noEvent(actualStream(ports_aCon.h_outflow)),
     noEvent(actualStream(ports_aCon.Xi_outflow)))
     if show_T
-    "Condenser cooling fluid properties in porta_bCon";
+    "Condenser cooling fluid properties in ports_aCon";
   MediumCon.ThermodynamicState sta_bCon[nChi] = MediumCon.setState_phX(
     ports_bCon.p,
     noEvent(actualStream(ports_bCon.h_outflow)),
@@ -693,8 +693,10 @@ annotation(Diagram(coordinateSystem(extent={{-200,-240},{200,200}})),
         and nChi >= 3),
     Line(points={{300,-60},{300,-120}},
       color={0,0,0},
-      visible=typArrPumChiWatPri ==
-        Buildings.Templates.Components.Types.PumpArrangement.Headered
+      visible=typArrChi ==
+        Buildings.Templates.Plants.Chillers.Types.ChillerArrangement.Parallel
+        and typValChiWatChiIso <>
+          Buildings.Templates.Components.Types.Valve.None
         and nChi >= 4),
     Line(visible=nChi >= 5,
       points={{180,-480},{400,-480}},
