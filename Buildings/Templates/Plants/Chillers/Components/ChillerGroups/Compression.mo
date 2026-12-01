@@ -209,7 +209,7 @@ annotation(defaultComponentName="chi",
 <ul>
   <li>
     November 30, 2026, by Jianjun Hu:<br />
-    Corrected CHW isolation valve type for series chillers.<br />
+    Corrected CHW isolation valve parameter record for series chillers.<br />
     This is for
     <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4933\">#4933</a>.
   </li>
