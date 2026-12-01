@@ -33,12 +33,6 @@ model IndirectDry "Indirect dry evaporative cooler"
     "Nominal heat exchanger mass flow rate of medium rejected to outdoor air";
   parameter Modelica.Units.SI.Area padAre
     "Area of the rigid media pad";
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic perPad
-    constrainedby
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic
-    "Record with performance data for rigid media pads" annotation (
-      choicesAllMatching=true, Placement(transformation(extent={{-40,40},{-20,60}})));
   parameter Modelica.Units.SI.Height height "Height of the tank";
   parameter Modelica.Units.SI.Area crossArea "Cross-sectional area of the tank";
   parameter Modelica.Units.SI.Height level_target(min=0, max=height) "Target water level in the tank";
@@ -48,6 +42,23 @@ model IndirectDry "Indirect dry evaporative cooler"
     "Cycle of concentration for blowdown";
   replaceable package MediumRecWat =
     Buildings.Media.Water "Recirculation water medium";
+  replaceable parameter Buildings.Fluid.Movers.Data.Generic perFan
+    constrainedby Buildings.Fluid.Movers.Data.Generic
+    annotation (choicesAllMatching=true,
+      Placement(transformation(extent={{0,40},{20,60}})));
+  replaceable parameter Buildings.Fluid.Movers.Data.Generic perRecPum
+    constrainedby
+    Buildings.Fluid.Movers.Data.Generic
+    "Performance record for the recirculation pump"
+    annotation (choicesAllMatching=true,
+      Placement(transformation(extent={{-80,40},{-60,60}})));
+  replaceable parameter
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic perPad
+    constrainedby
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic
+    "Record with performance data for rigid media pads" annotation (
+      choicesAllMatching=true, Placement(transformation(extent={{-40,40},{-20,60}})));
+
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
     annotation (Placement(transformation(extent={{-140,0},{-100,40}}),
@@ -58,67 +69,57 @@ model IndirectDry "Indirect dry evaporative cooler"
     "Water vapor mass flow rate difference between inlet and outlet of secondary air"
     annotation (Placement(transformation(origin={260,20},extent={{-20,-20},{20,20}}),
       iconTransformation(origin={90,40},extent={{-20,-20},{20,20}})));
-  Modelica.Fluid.Interfaces.FluidPort_a port_a(redeclare package Medium =
-        Medium) annotation (Placement(transformation(extent={{-110,70},{-90,90}}),
-        iconTransformation(extent={{-110,-10},{-90,10}})));
-  Modelica.Fluid.Interfaces.FluidPort_b port_b(redeclare package Medium =
-        Medium) annotation (Placement(transformation(extent={{230,70},{250,90}}),
-        iconTransformation(extent={{90,-10},{110,10}})));
-  Controls.OBC.CDL.Interfaces.RealInput uFan annotation (Placement(
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput uFan annotation (Placement(
         transformation(
         extent={{-20,-20},{20,20}},
         rotation=0,
         origin={-120,-80}), iconTransformation(
         extent={{-20,-20},{20,20}},
         rotation=0,
-        origin={-90,-40})));
-  Sources.Outside sou(redeclare final package Medium = MediumA, final nPorts=1)
+      origin={-90,-40})));
+  Modelica.Fluid.Interfaces.FluidPort_a port_a(redeclare package Medium =
+        Medium) annotation (Placement(transformation(extent={{-110,70},{-90,90}}),
+        iconTransformation(extent={{-110,-10},{-90,10}})));
+  Modelica.Fluid.Interfaces.FluidPort_b port_b(redeclare package Medium =
+        Medium) annotation (Placement(transformation(extent={{230,70},{250,90}}),
+        iconTransformation(extent={{90,-10},{110,10}})));
+  Buildings.BoundaryConditions.WeatherData.Bus weaBus annotation (Placement(
+        transformation(extent={{-130,-40},{-90,0}}),    iconTransformation(
+      extent={{20,-60},{40,-40}})));
+protected
+  Buildings.Fluid.Sources.Outside sou(redeclare final package Medium = MediumA, final nPorts=1)
     "Source for secondary airflow" annotation (Placement(transformation(
         origin={-30,-20},
         extent={{10,-10},{-10,10}},
         rotation=180)));
-  Sources.Outside sin(redeclare final package Medium = MediumA, final nPorts=1)
+  Buildings.Fluid.Sources.Outside sin(redeclare final package Medium = MediumA, final nPorts=1)
     "Sink for secondary airflow" annotation (Placement(transformation(
         origin={210,-80},
         extent={{10,-10},{-10,10}},
         rotation=0)));
-  BoundaryConditions.WeatherData.Bus weaBus annotation (Placement(
-        transformation(extent={{-130,-40},{-90,0}}),    iconTransformation(
-          extent={{20,-60},{40,-40}})));
-  Movers.SpeedControlled_y fan(
+  Buildings.Fluid.Movers.SpeedControlled_y fan(
     redeclare package Medium = MediumA,
     per=perFan,
     addPowerToMedium=false)
     annotation (Placement(transformation(extent={{160,-90},{180,-70}})));
-  replaceable parameter Buildings.Fluid.Movers.Data.Generic perFan
-    constrainedby Buildings.Fluid.Movers.Data.Generic
-    annotation (choicesAllMatching=true,
-      Placement(transformation(extent={{0,40},{20,60}})));
-  FixedResistances.PressureDrop inlFil(redeclare package Medium = MediumA,
+  Buildings.Fluid.FixedResistances.PressureDrop inlFil(redeclare package Medium = MediumA,
       m_flow_nominal=m2_flow_nominal,
     n=1.8,
     dp_nominal=dpInlFil_nominal) "Inlet filter"
     annotation (Placement(transformation(extent={{0,-30},{20,-10}})));
-  FixedResistances.PressureDrop moiEli(
+  Buildings.Fluid.FixedResistances.PressureDrop moiEli(
     redeclare package Medium = MediumA,
     m_flow_nominal=m2_flow_nominal,
     n=1.8,
     dp_nominal=dpMoiEli_nominal) "Moisture eliminator"
     annotation (Placement(transformation(extent={{140,-30},{160,-10}})));
-  FixedResistances.PressureDrop ple(
+  Buildings.Fluid.FixedResistances.PressureDrop ple(
     redeclare package Medium = MediumA,
     m_flow_nominal=m2_flow_nominal,
     n=1.7,
     dp_nominal=dpPle_nominal) "Plenum"
     annotation (Placement(transformation(extent={{180,-30},{200,-10}})));
-  replaceable parameter Buildings.Fluid.Movers.Data.Generic perRecPum
-  constrainedby
-    Buildings.Fluid.Movers.Data.Generic
-    "Performance record for the recirculation pump"
-    annotation (choicesAllMatching=true,
-      Placement(transformation(extent={{-80,40},{-60,60}})));
-protected
-  RigidMediaPad.PadWithBasin padWitBas(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin padWitBas(
     redeclare final package Medium = MediumA,
     final padAre=padAre,
     perPad(
@@ -136,7 +137,7 @@ protected
     "Direct evaporative cooler for representing the cooling effect on the secondary air"
     annotation (Placement(transformation(origin={90,-20},  extent={{-10,-10},{10,
             10}})));
-  HeatExchangers.DryCoilEffectivenessNTU               hex(
+  Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU hex(
     redeclare package Medium1 = Medium,
     redeclare package Medium2 = MediumA,
     m1_flow_nominal=m1_flow_nominal,
