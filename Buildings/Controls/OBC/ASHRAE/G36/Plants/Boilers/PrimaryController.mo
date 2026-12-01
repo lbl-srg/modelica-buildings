@@ -1395,21 +1395,22 @@ protected
 
   Buildings.Controls.OBC.CDL.Utilities.Assert assMes2(
     final message="Invalid inputs for boiler design volume flowrates array")
+    if have_priOnl
     "Error message for non-compliant boiler design flowrate input"
     annotation (Placement(transformation(extent={{300,-470},{320,-450}})));
 
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant boiDesFloSig[nBoi](
-    final k=boiDesFlo)
+    final k=boiDesFlo) if have_priOnl
     "Constant source for boiler design flowrates"
     annotation (Placement(transformation(extent={{180,-470},{200,-450}})));
 
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr[nBoi](
-    final t=fill(1e-6, nBoi))
+    final t=fill(1e-6, nBoi)) if have_priOnl
     "Check if the design volume flowrate values are positive numbers"
     annotation (Placement(transformation(extent={{220,-470},{240,-450}})));
 
   Buildings.Controls.OBC.CDL.Logical.MultiAnd mulAnd(
-    final nin=nBoi)
+    final nin=nBoi) if have_priOnl
     "Output true only if all flowrate values are positive"
     annotation (Placement(transformation(extent={{260,-470},{280,-450}})));
 
