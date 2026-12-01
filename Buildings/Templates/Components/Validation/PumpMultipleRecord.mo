@@ -64,6 +64,10 @@ model PumpMultipleRecord "Validation model for parameter propagation with the mu
     "Parameter record - Assignment of pressure inside the subrecord per"
     annotation (Placement(transformation(extent={{-10,-70},{10,-50}})));
 
+  parameter Data.PumpMultiple datNon(
+    final typ=Buildings.Templates.Components.Types.Pump.None)
+    "Parameter record - No pump"
+    annotation (Placement(transformation(extent={{60,-60},{80,-40}})));
   annotation (
   experiment(
     StopTime=1,
