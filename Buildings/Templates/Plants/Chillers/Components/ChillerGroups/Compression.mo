@@ -55,7 +55,7 @@ model Compression
     redeclare each final package Medium=MediumChiWat,
     each final typ=typValChiWatChiIso,
     each final allowFlowReversal=allowFlowReversal,
-    each final dat=datValChiWatChiIsoSer,
+    final dat=datValChiWatChiIsoSer,
     each chaTwo=Buildings.Templates.Components.Types.ValveCharacteristicTwoWay.Linear,
     each final use_strokeTime=use_strokeTime,
     each final strokeTime=strokeTime,
