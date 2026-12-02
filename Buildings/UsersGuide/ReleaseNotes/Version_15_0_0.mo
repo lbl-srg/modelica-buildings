@@ -91,6 +91,12 @@ have been <b style=\"color:blue\">improved</b> in a
 <tr><td colspan=\"2\"><b>Buildings.Controls.OBC.ASHRAE.G36</b>
     </td>
 </tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.CondenserWater.Controller
+    </td>
+    <td valign=\"top\">Added missing chiller number assignment.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4934\">Buildings, #4934</a>.
+    </td>
+</tr>
 <tr><td valign=\"top\">Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Controller<br/>
                        Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller<br/>
                        Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.ModeAndSetPoints<br/>
@@ -153,6 +159,12 @@ have been <b style=\"color:blue\">improved</b> in a
     </td>
 </tr>
 <tr><td colspan=\"2\"><b>Buildings.Examples.VAVReheat</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Examples.VAVReheat.BaseClasses.Guideline36
+    </td>
+    <td valign=\"top\">Used parameters for the zone temperature setpoints assignment.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4939\">Buildings, #4939</a>.
     </td>
 </tr>
 <tr><td valign=\"top\">Buildings.Examples.VAVReheat.BaseClasses.ASHRAE2006
