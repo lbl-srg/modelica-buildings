@@ -32,6 +32,7 @@ env:
   global:
     - DOCKER_REPONAME=lbnlblum
     - BUILDINGSPY_VERSION=BuildingsPy@v5.2.2
+    - FUNNEL_VERSION=master
     - OMC_VERSION=ubuntu-2604-omc:1.27.2-1_rev-1
     - OPTIMICA_VERSION=travis-ubuntu-2404-optimica:1.66
     - DYMOLA_VERSION=travis_ubuntu-2404_dymola:2026x-x86_64
@@ -163,6 +164,14 @@ install:
   - git lfs pull
   - pip3 install --upgrade pip wheel
   - pip3 install git+https://github.com/lbl-srg/${BUILDINGSPY_VERSION}
+# Override the pyfunnel release pinned by BuildingsPy with a build from source.
+# The binaries are not tracked in the funnel repository, so they are compiled
+# with CMake into pyfunnel/lib/<platform> before installing the package.
+  - git clone --depth 1 --branch ${FUNNEL_VERSION} https://github.com/lbl-srg/funnel.git ${HOME}/funnel
+  - cmake -S ${HOME}/funnel -B ${HOME}/funnel/build -DCMAKE_BUILD_TYPE=Release
+  - cmake --build ${HOME}/funnel/build --target install
+  - pip3 install --no-deps --force-reinstall ${HOME}/funnel
+  - python3 -c "import pyfunnel; print('pyfunnel', pyfunnel.__version__, pyfunnel.__file__)"
   - if [[ "$TEST_ARG" == *test-energyplus* ]] || [[ "$TEST_ARG" == *test-templates* ]]; then
       export ENERGYPLUS_23_1_0=${ENERGYPLUS_23_1_0};
       pip3 install -r Buildings/Resources/Scripts/EnergyPlus/requirements.txt;
