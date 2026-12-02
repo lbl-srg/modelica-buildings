@@ -16,7 +16,7 @@ model ZoneHeatingSetpointTooHigh
     each final offset=295.3722)
     "Zone heating temperature setpoint"
     annotation (Placement(transformation(extent={{-100,30},{-80,50}})));
-  Buildings.Controls.OBC.CDL.Logical.Sources.Pulse uExc[2](
+  Buildings.Controls.OBC.CDL.Logical.Sources.Pulse uExe[2](
     each final width=0.5,
     each final period=43200,
     final shift={0,10800})
@@ -26,7 +26,7 @@ model ZoneHeatingSetpointTooHigh
 equation
   connect(THeaSet.y, heaSetHig.THeaSet) annotation (Line(points={{-78,40},{0,40},
           {0,16},{58,16}}, color={0,0,127}));
-  connect(uExc.y, heaSetHig.uExc) annotation (Line(points={{-78,-30},{-20,-30},
+  connect(uExe.y, heaSetHig.uExe) annotation (Line(points={{-78,-30},{-20,-30},
           {-20,4},{58,4}},     color={255,0,255}));
 
   annotation (experiment(StopTime=86400, Interval=1, Tolerance=1e-06),

@@ -22,7 +22,7 @@ block ZoneCoolingSetpointTooLow
     "Zone cooling temperature setpoint"
     annotation (Placement(transformation(extent={{-140,40},{-100,80}}),
         iconTransformation(extent={{-140,40},{-100,80}})));
-  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uExc[nZon]
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uExe[nZon]
     "True: the zone is exempt from the cooling setpoint lower limit check"
     annotation (Placement(transformation(extent={{-140,-80},{-100,-40}}),
         iconTransformation(extent={{-140,-80},{-100,-40}})));
@@ -37,7 +37,7 @@ protected
     final h=fill(dTHys, nZon))
     "Check if the zone cooling setpoint is below the threshold"
     annotation (Placement(transformation(extent={{-40,40},{-20,60}})));
-  Buildings.Controls.OBC.CDL.Logical.Not notExc[nZon]
+  Buildings.Controls.OBC.CDL.Logical.Not notExe[nZon]
     "Check if the zone is not exempt"
     annotation (Placement(transformation(extent={{-40,-60},{-20,-40}})));
   Buildings.Controls.OBC.CDL.Logical.And andCooSet[nZon]
@@ -48,12 +48,12 @@ equation
   connect(TCooSet, lesTCooSet.u)
     annotation (Line(points={{-120,60},{-60,60},{-60,50},{-42,50}},
                                                   color={0,0,127}));
-  connect(uExc, notExc.u)
+  connect(uExe, notExe.u)
     annotation (Line(points={{-120,-60},{-60,-60},{-60,-50},{-42,-50}},
                                                     color={255,0,255}));
   connect(lesTCooSet.y, andCooSet.u1) annotation (Line(points={{-18,50},{0,50},
           {0,0},{58,0}},         color={255,0,255}));
-  connect(notExc.y, andCooSet.u2) annotation (Line(points={{-18,-50},{0,-50},{0,
+  connect(notExe.y, andCooSet.u2) annotation (Line(points={{-18,-50},{0,-50},{0,
           -8},{58,-8}},    color={255,0,255}));
   connect(andCooSet.y, yLowCooSet) annotation (Line(points={{82,0},{120,0}},
                           color={255,0,255}));
@@ -87,7 +87,7 @@ The zone cooling setpoint <code>TCooSet</code> is lower than
 </li>
 <li>
 The zone is not exempt from this check, indicated by
-<code>uExc = false</code>. The exemption input allows zones to be excluded
+<code>uExe = false</code>. The exemption input allows zones to be excluded
 from this fault rule, for example zones with special temperature requirements.
 </li>
 </ul>
