@@ -186,6 +186,11 @@ install:
       export NPROC=10;
     fi;
 
+# Check which pyfunnel is used by the test interpreters
+before_script:
+  - for py in python3 python; do $py -c "import pyfunnel, os, glob, sys; d = os.path.dirname(pyfunnel.__file__); print(sys.executable, d, glob.glob(os.path.join(d, 'lib', '*', '*')))"; done
+  - pip3 freeze | grep -i pyfunnel
+
 # Execute tests
 script:
   - |
