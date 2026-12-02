@@ -10,6 +10,9 @@ block CaseTemperature "Block to compute the case temperature"
   parameter Modelica.Units.SI.VolumeFlowRate V_flow_nominal
     "Nominal volume flow rate for one cold plate" annotation (Dialog(group="Nominal condition"));
 
+  final parameter Real relErrR[:]={(RFit[i] - dat.R[i])/dat.R[i] for i in 1:nSup}
+    "Relative error of fitted resistance at each support point dat.V_flow";
+
   Modelica.Blocks.Interfaces.RealInput V_flow(
      final unit="m3/s")
      "Volume flow rate for one cold plate" annotation (
@@ -40,8 +43,7 @@ block CaseTemperature "Block to compute the case temperature"
 
   Modelica.Units.SI.ThermalResistance R
     "Case-to-inlet thermal resistance";
-  final parameter Real relErrR[:]={(RFit[i] - dat.R[i])/dat.R[i] for i in 1:nSup}
-    "Relative error of fitted resistance at each support point dat.V_flow";
+
 protected
   final parameter Integer nSup=size(dat.V_flow, 1)
     "Number of support points";
