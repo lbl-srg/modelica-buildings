@@ -78,5 +78,5 @@ equation
         fillPattern=FillPattern.Solid,
         points={{-36,60},{64,0},{-36,-60},{-36,60}})}),
     Diagram(coordinateSystem(preserveAspectRatio=false,
-      extent={{-120,-220},{120,100}}))));
+      extent={{-120,-220},{120,100}})));
 end RogueZoneCooling;
