@@ -176,6 +176,10 @@ model Guideline36
     "All windows are closed"
     annotation (Placement(transformation(extent={{-300,290},{-280,310}})));
 
+  Controls.OBC.CDL.Interfaces.BooleanOutput           yGroOcc
+    "True when the zone group is in occupied mode"
+    annotation (Placement(transformation(extent={{1420,640},{1460,680}}),
+      iconTransformation(extent={{440,-120},{520,-40}})));
 equation
   connect(yFreHeaCoi.y, swiFreStaPum.u1) annotation (Line(points={{-18,-90},{10,
           -90},{10,-102},{18,-102}}, color={0,0,127}));
@@ -406,6 +410,8 @@ equation
           -152,560},{-152,397},{-122,397}}, color={0,0,127}));
   connect(truSta.y, groSta.u1Win) annotation (Line(points={{-278,300},{-132,300},
           {-132,381},{-122,381}}, color={255,0,255}));
+  connect(groSta.uGroOcc, yGroOcc) annotation (Line(points={{-98,419},{-60,419},
+          {-60,660},{1440,660}}, color={255,0,255}));
   annotation (
   defaultComponentName="hvac",
     Diagram(coordinateSystem(preserveAspectRatio=false,extent={{-380,-320},{1420,
