@@ -20,7 +20,7 @@ block Adjustment "Adjustment"
     "True: enable setpoint change" annotation (Placement(transformation(extent={
             {-140,60},{-100,100}}), iconTransformation(extent={{-140,20},{-100,60}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
-    "Demand flexibility mode; 0 = pre-cool or pre-heat, 1 = default, 2 = load-shed, 3 = load-rebound"
+    "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound"
     annotation (Placement(transformation(extent={{-140,20},{-100,60}}),
       iconTransformation(extent={{-140,60},{-100,100}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimCur(

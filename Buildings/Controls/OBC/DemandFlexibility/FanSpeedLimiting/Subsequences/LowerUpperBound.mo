@@ -9,7 +9,7 @@ block LowerUpperBound "Lower upper bound"
     "A small fan speed delta, used to reduce the effects of rounding errors when comparing the current fan speed command to the target fan speed"
     annotation (Dialog(group="Temperature setpoint parameters"));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
-    "Demand flexibility mode; 0 = pre-cool or pre-heat, 1 = default, 2 = load-shed, 3 = load-rebound"
+    "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound"
     annotation (Placement(transformation(extent={{-240,60},{-200,100}}),
       iconTransformation(extent={{-140,58},{-100,98}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimCur[nAHU](unit="1")
