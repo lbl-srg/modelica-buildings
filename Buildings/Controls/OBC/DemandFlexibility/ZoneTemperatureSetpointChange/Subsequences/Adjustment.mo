@@ -59,7 +59,7 @@ block Adjustment "Zone setpoint adjustment"
     annotation (Placement(transformation(extent={{-240,40},{-200,80}}),
       iconTransformation(extent={{-140,40},{-100,80}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
-    "Demand flexibility mode; 0 = pre-cool or pre-heat, 1 = default, 2 = load-shed, 3 = load-rebound"
+    "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound, 4 = pre-cool, 5 = pre-heat"
     annotation (Placement(transformation(extent={{-240,-20},{-200,20}}),
       iconTransformation(extent={{-140,-20},{-100,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput TComZonSet(
@@ -125,7 +125,7 @@ protected
     "Setpoint change logic for the load-rebound mode"
     annotation (Placement(transformation(extent={{40,-120},{60,-100}})));
   Buildings.Controls.OBC.DemandFlexibility.Generic.RealValueSelectionByMode zonSetSelByMod(
-    final use_pre=true)
+    final use_pre=true, airConMod=airConMod)
     "Output the corresponding commanded zone temperature setpoint value based on the demand flexibility mode"
     annotation (Placement(transformation(extent={{140,-30},{160,-10}})));
   Buildings.Controls.OBC.DemandFlexibility.Generic.DoubleSwitch TSetBouSwiPre(u1=
@@ -163,7 +163,7 @@ equation
           -60},{-140,-108},{38,-108}},
                                     color={0,0,127}));
   connect(zonSetSelByMod.y, TComZonSet)
-    annotation (Line(points={{162,-20},{192,-20},{192,-100},{220,-100}},
+    annotation (Line(points={{162,-20},{180,-20},{180,-100},{220,-100}},
                                                                  color={0,0,127}));
   connect(demFleMod,zonSetSelByMod. demFleMod)
     annotation (Line(points={{-220,0},{120,0},{120,-12},{138,-12}},
@@ -241,9 +241,9 @@ If the sequence is used for the cooling mode (<code>airConMod = Cooling</code>),
 <code>TCurZonSet</code> and <code>TComZonSet</code> must be the cooling setpoints.
 </p>
 <p>
-The demand flexibility mode input <code>demFleMod</code> can be: <i>0</i>
-(pre-cool or pre-heat mode), <i>1</i> (default mode), <i>2</i> (load-shed mode), or
-<i>3</i> (load-rebound mode).
+The demand flexibility mode input <code>demFleMod</code> can be: <i>1</i> (default
+mode), <i>2</i> (load-shed mode), <i>3</i> (load-rebound mode), <i>4</i> (pre-cool
+mode), or <i>5</i> (pre-heat mode).
 </p>
 <p>
 This block conducts a setpoint change to output the commanded zone temperature
@@ -256,18 +256,6 @@ setpoint <code>TComZonSet</code> as follows if the multiple-step setpoint change
 <th>airConMod</th>
 <th>TComZonSet if uEna=true</th>
 <th>TComZonSet if uEna=false</th>
-</tr>
-<tr>
-<td>0</td>
-<td>Heating</td>
-<td>min(TPreTarSet, max(TDefSet, TCurZonSet+dTPre))</td>
-<td>min(TPreTarSet, max(TDefSet, TCurZonSet))</td>
-</tr>
-<tr>
-<td>0</td>
-<td>Cooling</td>
-<td>min(TDefSet, max(TPreTarSet, TCurZonSet-dTPre))</td>
-<td>min(TDefSet, max(TPreTarSet, TCurZonSet))</td>
 </tr>
 <tr>
 <td>1</td>
@@ -305,6 +293,30 @@ setpoint <code>TComZonSet</code> as follows if the multiple-step setpoint change
 <td>min(TSheTarSet, max(TDefSet, TCurZonSet - dTReb))</td>
 <td>min(TSheTarSet, max(TDefSet, TCurZonSet))</td>
 </tr>
+<tr>
+<td>4</td>
+<td>Heating</td>
+<td>TDefSet</td>
+<td>TDefSet</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cooling</td>
+<td>min(TDefSet, max(TPreTarSet, TCurZonSet-dTPre))</td>
+<td>min(TDefSet, max(TPreTarSet, TCurZonSet))</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Heating</td>
+<td>min(TPreTarSet, max(TDefSet, TCurZonSet+dTPre))</td>
+<td>min(TPreTarSet, max(TDefSet, TCurZonSet))</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cooling</td>
+<td>TDefSet</td>
+<td>TDefSet</td>
+</tr>
 </table>
 <p>
 This block conducts a setpoint change to output the commanded zone
@@ -319,52 +331,64 @@ setpoint change flag <code>use_mulSteSetCha = false</code>:
 <th>TComZonSet if uEna=false</th>
 </tr>
 <tr>
-<td>0</td>
+<td>1</td>
 <td>Heating</td>
-<td>TPreTarSet</td>
-<td>min(TPreTarSet, max(TDefSet, TCurZonSet))</td>
+<td>TDefSet</td>
+<td>TDefSet</td>
 </tr>
 <tr>
-<td>0</td>
+<td>1</td>
+<td>Cooling</td>
+<td>TDefSet</td>
+<td>TDefSet</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Heating</td>
+<td>TSheTarSet</td>
+<td>min(TDefSet, max(TSheTarSet, TCurZonSet))</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cooling</td>
+<td>TSheTarSet</td>
+<td>min(TSheTarSet, max(TDefSet, TCurZonSet))</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Heating</td>
+<td>TDefSet</td>
+<td>min(TDefSet, max(TSheTarSet, TCurZonSet))</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cooling</td>
+<td>TDefSet</td>
+<td>min(TSheTarSet, max(TDefSet, TCurZonSet))</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Heating</td>
+<td>TDefSet</td>
+<td>TDefSet</td>
+</tr>
+<tr>
+<td>4</td>
 <td>Cooling</td>
 <td>TPreTarSet</td>
 <td>min(TDefSet, max(TPreTarSet, TCurZonSet))</td>
 </tr>
 <tr>
-<td>1</td>
+<td>5</td>
 <td>Heating</td>
-<td>TDefSet</td>
-<td>TDefSet</td>
+<td>TPreTarSet</td>
+<td>min(TPreTarSet, max(TDefSet, TCurZonSet))</td>
 </tr>
 <tr>
-<td>1</td>
+<td>5</td>
 <td>Cooling</td>
 <td>TDefSet</td>
 <td>TDefSet</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Heating</td>
-<td>TSheTarSet</td>
-<td>min(TDefSet, max(TSheTarSet, TCurZonSet))</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Cooling</td>
-<td>TSheTarSet</td>
-<td>min(TSheTarSet, max(TDefSet, TCurZonSet))</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Heating</td>
-<td>TDefSet</td>
-<td>min(TDefSet, max(TSheTarSet, TCurZonSet))</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Cooling</td>
-<td>TDefSet</td>
-<td>min(TSheTarSet, max(TDefSet, TCurZonSet))</td>
 </tr>
 </table>
 <p>

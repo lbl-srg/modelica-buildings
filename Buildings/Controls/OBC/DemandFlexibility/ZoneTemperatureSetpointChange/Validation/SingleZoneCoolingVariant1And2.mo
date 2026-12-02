@@ -11,7 +11,7 @@ model SingleZoneCoolingVariant1And2
   Buildings.Controls.OBC.CDL.Logical.Sources.Pulse rouZonFla(period=172800) "Rogue zone flag"
     annotation (Placement(transformation(extent={{-120,80},{-100,100}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable tabDemFleMod(
-    table=[0,1; 14,0; 16,2; 21,3; 23,1; 24,1],
+    table=[0,1; 14,4; 16,2; 21,3; 23,1; 24,1],
     timeScale=3600,
     period=86400)
     "A table of demand flexibility modes that repeat every day"

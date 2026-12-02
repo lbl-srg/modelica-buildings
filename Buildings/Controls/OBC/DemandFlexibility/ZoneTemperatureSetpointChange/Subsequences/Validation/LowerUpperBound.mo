@@ -15,7 +15,7 @@ model LowerUpperBound "Zone setpoint lower or upper bound"
     "Zone temperature setpoint values for Zone 1 through 5"
     annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable tabDemFleMod(
-    table=[0,1; 14,0; 16,2; 21,3; 23,1; 24,1],
+    table=[0,1; 14,5; 16,2; 21,3; 23,1; 24,1],
     timeScale=3600,
     period=86400)
     "A table of demand flexibility modes that repeat every day"

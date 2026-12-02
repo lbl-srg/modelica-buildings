@@ -25,7 +25,7 @@ model Adjustment "Zone setpoint adjustment"
     "Boolean variable to enable setpoint change when true"
     annotation (Placement(transformation(extent={{-140,60},{-120,80}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable tabDemFleMod(
-    table=[0,1; 14,0; 16,2; 21,3; 23,1; 24,1],
+    table=[0,1; 14,4; 16,2; 21,3; 23,1; 24,1],
     timeScale=3600,
     period=86400)
     "A table of demand flexibility modes that repeat every day"

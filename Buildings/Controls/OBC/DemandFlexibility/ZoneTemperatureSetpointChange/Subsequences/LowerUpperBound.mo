@@ -42,7 +42,7 @@ block LowerUpperBound
     annotation (Placement(transformation(extent={{-300,-60},{-260,-20}}),
       iconTransformation(extent={{-140,-80},{-100,-40}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
-    "Demand flexibility mode; 0 = pre-cool or pre-heat, 1 = default, 2 = load-shed, 3 = load-rebound"
+    "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound, 4 = pre-cool, 5 = pre-heat"
     annotation (Placement(transformation(extent={{-300,100},{-260,140}}),
       iconTransformation(extent={{-140,40},{-100,80}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput reach_lowUppBou[nZon]
@@ -285,9 +285,9 @@ by the current demand flexibility mode. It can be used for either the heating mo
 (<code>airConMod = Heating</code>) or the cooling mode (<code>airConMod = Cooling</code>).
 </p>
 <p>
-The demand flexibility mode input <code>demFleMod</code> can be: <i>0</i> (pre-cool or
-pre-heat mode), <i>1</i> (default mode), <i>2</i> (load-shed mode), or <i>3</i>
-(load-rebound mode).
+The demand flexibility mode input <code>demFleMod</code> can be: <i>1</i> (default
+mode), <i>2</i> (load-shed mode), <i>3</i> (load-rebound mode), <i>4</i> (pre-cool
+mode), or <i>5</i> (pre-heat mode).
 </p>
 <p>
 The zone temperature setpoint input <code>TZonSet</code> must be a heating setpoint
@@ -313,14 +313,6 @@ no setpoint limit applies and thus <code>reach_lowUppBou</code> is always
 </p>
 <ul>
 <li>
-<code>demFleMod = 0</code>, <code>airConMod = Heating</code>, and
-<code>TZonSet &gt; TPreTarSet - dT_small</code>
-</li>
-<li>
-or: <code>demFleMod = 0</code>, <code>airConMod = Cooling</code>, and
-<code>TZonSet &lt; TPreTarSet + dT_small</code>
-</li>
-<li>
 or: <code>demFleMod = 2</code>, <code>airConMod = Heating</code>, and
 <code>TZonSet &lt; TSheTarSet + dT_small</code>
 </li>
@@ -335,6 +327,14 @@ or: <code>demFleMod = 3</code>, <code>airConMod = Heating</code>, and
 <li>
 or: <code>demFleMod = 3</code>, <code>airConMod = Cooling</code>, and
 <code>TZonSet &lt; TDefSet + dT_small</code>
+</li>
+<li>
+or: <code>demFleMod = 4</code>, <code>airConMod = Cooling</code>, and
+<code>TZonSet &lt; TPreTarSet + dT_small</code>
+</li>
+<li>
+<code>demFleMod = 5</code>, <code>airConMod = Heating</code>, and
+<code>TZonSet &gt; TPreTarSet - dT_small</code>
 </li>
 </ul>
 <p>

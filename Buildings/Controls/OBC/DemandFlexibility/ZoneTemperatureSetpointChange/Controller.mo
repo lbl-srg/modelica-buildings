@@ -138,7 +138,7 @@ block Controller
         transformation(extent={{-380,180},{-340,220}}), iconTransformation(
           extent={{-140,100},{-100,140}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
-    "Demand flexibility mode; 0 = pre-cool or pre-heat, 1 = default, 2 = load-shed, 3 = load-rebound"
+    "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound, 4 = pre-cool, 5 = pre-heat"
     annotation (Placement(transformation(extent={{-380,-240},{-340,-200}}),
       iconTransformation(extent={{-140,-140},{-100,-100}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput TComZonSet[nZon](
@@ -422,9 +422,9 @@ Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant</a>
 for more information on these <i>4</i> variants.
 </p>
 <p>
-The demand flexibility mode input <code>demFleMod</code> can be: <i>0</i> (pre-cool
-or pre-heat mode), <i>1</i> (default mode), <i>2</i> (load-shed mode), or <i>3</i>
-(load-rebound mode).
+The demand flexibility mode input <code>demFleMod</code> can be: <i>1</i> (default
+mode), <i>2</i> (load-shed mode), <i>3</i> (load-rebound mode), <i>4</i> (pre-cool
+mode), or <i>5</i> (pre-heat mode).
 </p>
 <p>
 The input current setpoint <code>TCurZonSet</code> and the commanded setpoint
@@ -533,13 +533,6 @@ implications:
 <th>Implications of zone temperature difference</th>
 </tr>
 <tr>
-<td>0</td>
-<td>Setpoint adjustment makes <code>dTZon</code> more negative, so the controller
-continues selecting the same zone until its setpoint reaches the pre-heat or pre-cool
-limit. This selects zones with the largest pre-heat or pre-cool energy consumption
-potential first and flattens the total electricity demand across zones.</td>
-</tr>
-<tr>
 <td>2</td>
 <td>Setpoint adjustment makes <code>dTZon</code> more positive, so the controller
 selects other zones for setpoint change. This results in <code>dTZon</code> having
@@ -553,6 +546,13 @@ peak electricity demand of the building.
 continues selecting the same zone until its setpoint reaches the load-rebound limit.
 This selects zones with the largest load-rebound energy consumption potential first
 and flattens the total electricity demand across zones.</td>
+</tr>
+<tr>
+<td>4 or 5</td>
+<td>Setpoint adjustment makes <code>dTZon</code> more negative, so the controller
+continues selecting the same zone until its setpoint reaches the pre-heat or pre-cool
+limit. This selects zones with the largest pre-heat or pre-cool energy consumption
+potential first and flattens the total electricity demand across zones.</td>
 </tr>
 </table>
 </html>"));
