@@ -9,9 +9,19 @@ block LowerUpperBound "Lower upper bound"
     displayUnit="K")=0.1
     "A small temperature delta, used to reduce the effects of rounding errors when comparing the current temperature setpoint to the temperature setpoint limit"
     annotation (Dialog(group="Temperature setpoint parameters"));
+  parameter Real TChiSetDef[nChi](
+    final unit="K",
+    displayUnit="degC",
+    final quantity="ThermodynamicTemperature")
+    "Default chilled water temperature setpoint";
+  parameter Real TChiSetTarShe[nChi](
+    final unit="K",
+    displayUnit="degC",
+    final quantity="ThermodynamicTemperature")
+    "Target chilled water temperature setpoint for the load-shed mode";
 
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
-    "Demand flexibility mode; 0 = pre-cool or pre-heat, 1 = default, 2 = load-shed, 3 = load-rebound"
+    "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound"
     annotation (Placement(transformation(extent={{-240,60},{-200,100}}),
       iconTransformation(extent={{-140,58},{-100,98}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TChiSetCur[nChi](
@@ -21,26 +31,10 @@ block LowerUpperBound "Lower upper bound"
     "Current chilled water temperature setpoint"
                               annotation (Placement(transformation(extent={{-240,0},
             {-200,40}}),    iconTransformation(extent={{-140,0},{-100,40}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput TChiSetDef[nChi](
-    final unit="K",
-    displayUnit="degC",
-    final quantity="ThermodynamicTemperature")
-    "Default chilled water temperature setpoint"
-                              annotation (Placement(transformation(extent={{-240,
-            -40},{-200,0}}), iconTransformation(extent={{-140,-40},{-100,0}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput TChiSetTarShe[nChi](
-    final unit="K",
-    displayUnit="degC",
-    final quantity="ThermodynamicTemperature")
-    "Target chilled water temperature setpoint for the load-shed mode"
-                                                    annotation (Placement(
-        transformation(extent={{-240,-80},{-200,-40}}), iconTransformation(
-          extent={{-140,-80},{-100,-40}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput reach_lowUppBou[nChi]
     "Reach the lower or upper bound" annotation (Placement(transformation(
           extent={{200,-20},{240,20}}), iconTransformation(extent={{100,-20},{
             140,20}})));
-
 protected
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant conIntShe(
     final k=Buildings.Controls.OBC.DemandFlexibility.Types.DemandFlexibilityModes.loadShed)
@@ -64,19 +58,13 @@ protected
     final k=Buildings.Controls.OBC.DemandFlexibility.Types.DemandFlexibilityModes.loadRebound)
     "Integer constant for the load-rebound mode"
     annotation (Placement(transformation(extent={{-100,40},{-80,60}})));
-  Buildings.Controls.OBC.CDL.Reals.AddParameter addDTReb[nChi](final p=fill(
-        dT_small, nChi))
-    "Add a small temperature delta during the load-rebound mode"
-    annotation (Placement(transformation(extent={{-120,-40},{-100,-20}})));
-  Buildings.Controls.OBC.CDL.Reals.Less lesTChiSetDefReb[nChi](final h=fill(0.5*
+  Buildings.Controls.OBC.CDL.Reals.LessThreshold               lesTChiSetDefReb[nChi](final t=
+        TChiSetDef + fill(dT_small, nChi),                     final h=fill(0.5*
         dT_small, nChi))
     "The current chilled water temperature setpoint is less than the default chilled water temperature setpoint during the load-rebound mode"
     annotation (Placement(transformation(extent={{-40,-20},{-20,0}})));
-  Buildings.Controls.OBC.CDL.Reals.AddParameter subDTShe[nChi](final p=fill(-
-        dT_small, nChi))
-    "Subtract a small temperature delta during the load-shed mode"
-    annotation (Placement(transformation(extent={{-120,-80},{-100,-60}})));
-  Buildings.Controls.OBC.CDL.Reals.Greater greTChiSetTarShe[nChi](final h=fill(0.5
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold               greTChiSetTarShe[nChi](final t=
+        TChiSetTarShe - fill(dT_small, nChi),                     final h=fill(0.5
         *dT_small, nChi))
     "The current chilled water temperature setpoint is greater than the target chilled water temperature setpoint during the load-shed mode"
     annotation (Placement(transformation(extent={{-40,-60},{-20,-40}})));
@@ -106,14 +94,6 @@ equation
     annotation (Line(points={{-18,30},{-2,30}}, color={255,0,255}));
   connect(intEquReb.y, booScaRepReb.u)
     annotation (Line(points={{-18,70},{18,70}}, color={255,0,255}));
-  connect(TChiSetCur, greTChiSetTarShe.u1) annotation (Line(points={{-220,20},{-160,
-          20},{-160,-50},{-42,-50}}, color={0,0,127}));
-  connect(subDTShe.y, greTChiSetTarShe.u2) annotation (Line(points={{-98,-70},{-68,
-          -70},{-68,-58},{-42,-58}}, color={0,0,127}));
-  connect(TChiSetCur, lesTChiSetDefReb.u1) annotation (Line(points={{-220,20},{-160,
-          20},{-160,-10},{-42,-10}}, color={0,0,127}));
-  connect(addDTReb.y, lesTChiSetDefReb.u2) annotation (Line(points={{-98,-30},{-68,
-          -30},{-68,-18},{-42,-18}}, color={0,0,127}));
   connect(booScaRepReb.y, reaTChiSetDef.u1) annotation (Line(points={{42,70},{60,
           70},{60,10},{78,10}}, color={255,0,255}));
   connect(booScaRepShe.y, reaTChiSetTarShe.u1) annotation (Line(points={{22,30},
@@ -124,14 +104,14 @@ equation
           {120,-70},{120,-38},{138,-38}}, color={255,0,255}));
   connect(orReaLimSheReb.y, reach_lowUppBou) annotation (Line(points={{162,-30},
           {180,-30},{180,0},{220,0}}, color={255,0,255}));
-  connect(TChiSetDef, addDTReb.u) annotation (Line(points={{-220,-20},{-140,-20},
-          {-140,-30},{-122,-30}}, color={0,0,127}));
-  connect(TChiSetTarShe, subDTShe.u) annotation (Line(points={{-220,-60},{-180,-60},
-          {-180,-70},{-122,-70}}, color={0,0,127}));
   connect(lesTChiSetDefReb.y, reaTChiSetDef.u2) annotation (Line(points={{-18,-10},
           {20,-10},{20,2},{78,2}}, color={255,0,255}));
   connect(greTChiSetTarShe.y, reaTChiSetTarShe.u2) annotation (Line(points={{-18,
           -50},{20,-50},{20,-78},{78,-78}}, color={255,0,255}));
+  connect(TChiSetCur, lesTChiSetDefReb.u) annotation (Line(points={{-220,20},{
+          -160,20},{-160,-10},{-42,-10}}, color={0,0,127}));
+  connect(TChiSetCur, greTChiSetTarShe.u) annotation (Line(points={{-220,20},{
+          -160,20},{-160,-50},{-42,-50}}, color={0,0,127}));
   annotation (defaultComponentName="lowUppBou",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}},
     grid={2,2}), graphics={Rectangle(
@@ -158,8 +138,8 @@ This block checks whether the current chilled water temperature setpoint
 <code>TChiSetCur</code> has reached a lower bound or an upper bound.
 </p>
 <p>
-Input variable <code>TChiSetDef</code> is the default chilled water temperature
-setpoint. Input variable <code>TChiSetTarShe</code> is the target chilled water
+Parameter <code>TChiSetDef</code> is the default chilled water temperature
+setpoint. Parameter <code>TChiSetTarShe</code> is the target chilled water
 temperature setpoint for the load-shed mode. Input variable <code>demFleMod</code>
 is the demand flexibility mode. Parameter <code>dT_small</code> is a small
 temperature delta that is used to reduce the effects of rounding errors.

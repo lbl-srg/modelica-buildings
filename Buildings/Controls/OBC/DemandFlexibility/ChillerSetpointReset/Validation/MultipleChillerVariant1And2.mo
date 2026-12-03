@@ -7,7 +7,9 @@ model MultipleChillerVariant1And2
     final zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_1,
     final setChaWaiTim=900,
     final dTChiSetShe=0.278,
-    final dTChiSetReb=0.278)
+    final dTChiSetReb=0.278,
+    final TChiSetDef=fill(279.82, 2),
+    final TChiSetTarShe={281.48,280.93})
     "Controller in Variant 1 (single-step setpoint change)"
     annotation (Placement(transformation(extent={{40,40},{60,68}})));
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Controller conVar2(
@@ -15,7 +17,9 @@ model MultipleChillerVariant1And2
     final zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_2,
     final setChaWaiTim=900,
     final dTChiSetShe=0.278,
-    final dTChiSetReb=0.278)
+    final dTChiSetReb=0.278,
+    final TChiSetDef=fill(279.82, 2),
+    final TChiSetTarShe={281.48,280.93})
     "Controller in Variant 2 (multiple-step setpoint change)"
     annotation (Placement(transformation(extent={{40,-68},{60,-40}})));
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Qualification qua(
@@ -51,14 +55,6 @@ model MultipleChillerVariant1And2
     final period=86400)
     "Demand flexibility mode"
     annotation (Placement(transformation(extent={{-160,-10},{-140,10}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TChiSetDef[2](
-    each final k=279.82)
-    "Default chilled water temperature setpoint (44 degF)"
-    annotation (Placement(transformation(extent={{-160,-60},{-140,-40}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TChiSetTarShe[2](
-    final k={281.48,280.93})
-    "Target chilled water temperature setpoint for the load-shed mode (47 degF and 46 degF)"
-    annotation (Placement(transformation(extent={{-160,-110},{-140,-90}})));
   Buildings.Controls.OBC.CDL.Discrete.UnitDelay uniDelVar1[2](
     each final samplePeriod=10,
     each final y_start=279.82)
@@ -85,14 +81,6 @@ equation
           {-40,0},{-40,53.8},{38,53.8}}, color={255,127,0}));
   connect(demFleMod.y[1], conVar2.demFleMod) annotation (Line(points={{-138,0},
           {-40,0},{-40,-54.2},{38,-54.2}}, color={255,127,0}));
-  connect(TChiSetDef.y, conVar1.TChiSetDef) annotation (Line(points={{-138,-50},
-          {-20,-50},{-20,46},{38,46}}, color={0,0,127}));
-  connect(TChiSetDef.y, conVar2.TChiSetDef) annotation (Line(points={{-138,-50},
-          {-20,-50},{-20,-62},{38,-62}}, color={0,0,127}));
-  connect(TChiSetTarShe.y, conVar1.TChiSetTarShe) annotation (Line(points={{-138,-100},
-          {0,-100},{0,42},{38,42}}, color={0,0,127}));
-  connect(TChiSetTarShe.y, conVar2.TChiSetTarShe) annotation (Line(points={{-138,-100},
-          {0,-100},{0,-66},{38,-66}}, color={0,0,127}));
   connect(conVar1.TChiSetCom, uniDelVar1.u)
     annotation (Line(points={{62,54},{88,54}}, color={0,0,127}));
   connect(uniDelVar1.y, conVar1.TChiSetCur) annotation (Line(points={{112,54},

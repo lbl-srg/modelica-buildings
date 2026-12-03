@@ -66,6 +66,16 @@ block Controller "Controller"
     "Chilled water temperature setpoint change amount for the load-rebound mode (positive value)"
     annotation (Dialog(enable=zonConVar <> Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_1,
       group="Temperature setpoint parameters"));
+  parameter Real TChiSetDef[nChi](
+    each final unit="K",
+    each displayUnit="degC",
+    each final quantity="ThermodynamicTemperature")
+    "Default chilled water temperature setpoint";
+  parameter Real TChiSetTarShe[nChi](
+    each final unit="K",
+    each displayUnit="degC",
+    each final quantity="ThermodynamicTemperature")
+    "Target chilled water temperature setpoint for the load-shed mode";
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput PBuiRed(
     final unit="W",
@@ -89,20 +99,6 @@ block Controller "Controller"
     "Current chilled water temperature setpoint"
     annotation (Placement(transformation(extent={{-200,-80},{-160,-40}}),
       iconTransformation(extent={{-140,-60},{-100,-20}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput TChiSetDef[nChi](
-    each final unit="K",
-    each displayUnit="degC",
-    each final quantity="ThermodynamicTemperature")
-    "Default chilled water temperature setpoint"
-    annotation (Placement(transformation(extent={{-200,-120},{-160,-80}}),
-      iconTransformation(extent={{-140,-100},{-100,-60}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput TChiSetTarShe[nChi](
-    each final unit="K",
-    each displayUnit="degC",
-    each final quantity="ThermodynamicTemperature")
-    "Target chilled water temperature setpoint for the load-shed mode"
-    annotation (Placement(transformation(extent={{-200,-160},{-160,-120}}),
-      iconTransformation(extent={{-140,-140},{-100,-100}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput TChiSetCom[nChi](
     each final unit="K",
     each displayUnit="degC")
@@ -114,10 +110,9 @@ block Controller "Controller"
     annotation (Placement(transformation(extent={{-200,120},{-160,160}}),
         iconTransformation(extent={{-140,100},{-100,140}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
-    "Demand flexibility mode; 0 = pre-cool or pre-heat, 1 = default, 2 = load-shed, 3 = load-rebound"
+    "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound"
     annotation (Placement(transformation(extent={{-200,-40},{-160,0}}),
       iconTransformation(extent={{-140,-22},{-100,18}})));
-
 protected
   Buildings.Controls.OBC.DemandFlexibility.Generic.ElectricityDemand eleDem(
     final PBuiRedDifMin=PBuiRedDifMin,
@@ -128,13 +123,17 @@ protected
     annotation (Placement(transformation(extent={{-100,60},{-80,80}})));
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.LowerUpperBound lowUppBou(
     final nChi=nChi,
-    final dT_small=dT_small)
+    final dT_small=dT_small,
+    final TChiSetDef=TChiSetDef,
+    final TChiSetTarShe=TChiSetTarShe)
     "Check if the current chilled water temperature setpoint has reached a lower bournd or an upper bound"
     annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Adjustment adj[nChi](
     final dTChiSetShe=fill(dTChiSetShe, nChi),
     final dTChiSetReb=fill(dTChiSetReb, nChi),
-    final use_mulSteSetCha=fill(zonConVar <> Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_1,nChi))
+    final use_mulSteSetCha=fill(zonConVar <> Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_1,nChi),
+    TChiSetDef={TChiSetDef[i] for i in 1:nChi},
+    TChiSetTarShe={TChiSetTarShe[i] for i in 1:nChi})
     "Chiller  setpoint adjustment"
     annotation (Placement(transformation(extent={{80,-80},{100,-60}})));
   Buildings.Controls.OBC.CDL.Discrete.Sampler samSetCha[nChi](
@@ -180,10 +179,6 @@ equation
           -20},{-140,17.8},{-62,17.8}},    color={255,127,0}));
   connect(TChiSetCur, lowUppBou.TChiSetCur) annotation (Line(points={{-180,-60},
           {-120,-60},{-120,12},{-62,12}},    color={0,0,127}));
-  connect(TChiSetDef, lowUppBou.TChiSetDef) annotation (Line(points={{-180,-100},
-          {-100,-100},{-100,8},{-62,8}},      color={0,0,127}));
-  connect(TChiSetTarShe, lowUppBou.TChiSetTarShe) annotation (Line(points={{-180,
-          -140},{-80,-140},{-80,4},{-62,4}},        color={0,0,127}));
   connect(samSetCha.y, TChiSetCom)
     annotation (Line(points={{142,20},{180,20}}, color={0,0,127}));
   connect(demFleMod, repDemFleMod.u) annotation (Line(points={{-180,-20},{-140,-20},
@@ -192,10 +187,6 @@ equation
           -30},{40,-62},{78,-62}}, color={255,127,0}));
   connect(TChiSetCur, adj.TChiSetCur) annotation (Line(points={{-180,-60},{-120,
           -60},{-120,-70},{78,-70}}, color={0,0,127}));
-  connect(TChiSetDef, adj.TChiSetDef) annotation (Line(points={{-180,-100},{-100,
-          -100},{-100,-74},{78,-74}}, color={0,0,127}));
-  connect(TChiSetTarShe, adj.TChiSetTarShe) annotation (Line(points={{-180,-140},
-          {-80,-140},{-80,-78},{78,-78}}, color={0,0,127}));
   connect(eleDem.need_PBuiShe, repPBuiShe.u)
     annotation (Line(points={{-78,70},{-62,70}}, color={255,0,255}));
   connect(lowUppBou.reach_lowUppBou, notLowUppBou.u)

@@ -3,25 +3,23 @@ block LowerUpperBound "Lower upper bound"
 
   parameter Integer nAHU(min=1)
     "Number of air handling units";
+  parameter Real fanSpeLimDef[nAHU](each unit="1")
+    "Default fan speed limit";
+  parameter Real fanSpeLimTarShe[nAHU](each unit="1")
+    "Target fan speed limit for the load-shed mode";
   parameter Real fanSpeDel_small(
     min=0,
     unit="1")=0.005
     "A small fan speed delta, used to reduce the effects of rounding errors when comparing the current fan speed command to the target fan speed"
     annotation (Dialog(group="Temperature setpoint parameters"));
+
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
-    "Demand flexibility mode; 0 = pre-cool or pre-heat, 1 = default, 2 = load-shed, 3 = load-rebound"
+    "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound"
     annotation (Placement(transformation(extent={{-240,60},{-200,100}}),
       iconTransformation(extent={{-140,58},{-100,98}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimCur[nAHU](unit="1")
     "Current fan speed limit" annotation (Placement(transformation(extent={{-240,0},
             {-200,40}}),    iconTransformation(extent={{-140,0},{-100,40}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimDef[nAHU](unit="1")
-    "Default fan speed limit" annotation (Placement(transformation(extent={{-240,
-            -40},{-200,0}}), iconTransformation(extent={{-140,-40},{-100,0}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimTarShe[nAHU](unit="1")
-    "Target fan speed limit for the load-shed mode" annotation (Placement(
-        transformation(extent={{-240,-80},{-200,-40}}), iconTransformation(
-          extent={{-140,-80},{-100,-40}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput reach_lowUppBou[nAHU]
     "Reach the lower or upper bound" annotation (Placement(transformation(
           extent={{200,-20},{240,20}}), iconTransformation(extent={{100,-20},{
@@ -49,19 +47,13 @@ protected
     final k=Buildings.Controls.OBC.DemandFlexibility.Types.DemandFlexibilityModes.loadRebound)
     "Integer constant for the load-rebound mode"
     annotation (Placement(transformation(extent={{-100,40},{-80,60}})));
-  Buildings.Controls.OBC.CDL.Reals.AddParameter addFanSpeDelShe[nAHU](final p=
-        fill(fanSpeDel_small, nAHU))
-    "Add a small fan speed delta during the load-shed mode"
-    annotation (Placement(transformation(extent={{-120,-80},{-100,-60}})));
-  Buildings.Controls.OBC.CDL.Reals.Less lesFanSpeLimTarShe[nAHU](final h=fill(
+  Buildings.Controls.OBC.CDL.Reals.LessThreshold               lesFanSpeLimTarShe[nAHU](t=
+        fanSpeLimTarShe + fill(fanSpeDel_small, nAHU),           final h=fill(
         0.5*fanSpeDel_small, nAHU))
     "The fan speed command is less than the load-shed target fan speed limit during the load-shed mode"
     annotation (Placement(transformation(extent={{-40,-60},{-20,-40}})));
-  Buildings.Controls.OBC.CDL.Reals.AddParameter subFanSpeDelReb[nAHU](final p=
-        fill(-fanSpeDel_small, nAHU))
-    "Subtract a small fan speed delta during the load-rebound mode"
-    annotation (Placement(transformation(extent={{-120,-40},{-100,-20}})));
-  Buildings.Controls.OBC.CDL.Reals.Greater greFanSpeLimDefReb[nAHU](final h=
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold               greFanSpeLimDefReb[nAHU](t=
+        fanSpeLimDef - fill(fanSpeDel_small, nAHU),                 final h=
         fill(0.5*fanSpeDel_small, nAHU))
     "The fan speed command is greater than the default fan speed limit during the load-rebound mode"
     annotation (Placement(transformation(extent={{-40,-20},{-20,0}})));
@@ -91,18 +83,6 @@ equation
     annotation (Line(points={{-18,30},{-2,30}}, color={255,0,255}));
   connect(intEquReb.y, booScaRepReb.u)
     annotation (Line(points={{-18,70},{18,70}}, color={255,0,255}));
-  connect(fanSpeLimCur, greFanSpeLimDefReb.u1) annotation (Line(points={{-220,
-          20},{-160,20},{-160,-10},{-42,-10}}, color={0,0,127}));
-  connect(fanSpeLimDef, subFanSpeDelReb.u) annotation (Line(points={{-220,-20},{
-          -180,-20},{-180,-30},{-122,-30}}, color={0,0,127}));
-  connect(subFanSpeDelReb.y, greFanSpeLimDefReb.u2) annotation (Line(points={{-98,
-          -30},{-68,-30},{-68,-18},{-42,-18}}, color={0,0,127}));
-  connect(fanSpeLimCur, lesFanSpeLimTarShe.u1) annotation (Line(points={{-220,
-          20},{-160,20},{-160,-50},{-42,-50}}, color={0,0,127}));
-  connect(fanSpeLimTarShe, addFanSpeDelShe.u) annotation (Line(points={{-220,-60},
-          {-180,-60},{-180,-70},{-122,-70}}, color={0,0,127}));
-  connect(addFanSpeDelShe.y, lesFanSpeLimTarShe.u2) annotation (Line(points={{-98,
-          -70},{-68,-70},{-68,-58},{-42,-58}}, color={0,0,127}));
   connect(booScaRepReb.y, reaFanSpeLimDef.u1) annotation (Line(points={{42,70},
           {60,70},{60,10},{78,10}}, color={255,0,255}));
   connect(greFanSpeLimDefReb.y, reaFanSpeLimDef.u2) annotation (Line(points={{-18,
@@ -117,6 +97,10 @@ equation
           102,-70},{120,-70},{120,-38},{138,-38}}, color={255,0,255}));
   connect(orReaLimSheReb.y, reach_lowUppBou) annotation (Line(points={{162,-30},
           {180,-30},{180,0},{220,0}}, color={255,0,255}));
+  connect(fanSpeLimCur, greFanSpeLimDefReb.u) annotation (Line(points={{-220,20},
+          {-160,20},{-160,-10},{-42,-10}}, color={0,0,127}));
+  connect(fanSpeLimCur, lesFanSpeLimTarShe.u) annotation (Line(points={{-220,20},
+          {-160,20},{-160,-50},{-42,-50}}, color={0,0,127}));
   annotation (defaultComponentName="lowUppBou",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}},
     grid={2,2}), graphics={Rectangle(
@@ -143,9 +127,9 @@ This block checks whether the current fan speed limit <code>fanSpeLimCur</code> 
 reached a lower bound or an upper bound.
 </p>
 <p>
-Input variable <code>fanSpeLimDef</code> is the default fan speed limit. Input
-variable <code>fanSpeLimTarShe</code> is the target fan speed limit for the
-load-shed mode. Input variable <code>demFleMod</code> is the demand flexibility mode.
+Parameter <code>fanSpeLimDef</code> is the default fan speed limit. Parameter
+<code>fanSpeLimTarShe</code> is the target fan speed limit for the load-shed mode.
+Input variable <code>demFleMod</code> is the demand flexibility mode.
 Parameter <code>fanSpeDel_small</code> is a small fan speed delta that is used to
 reduce the effects of rounding errors.
 </p>

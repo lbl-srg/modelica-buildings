@@ -56,16 +56,14 @@ model Guideline36
   Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator tZonNexOcc(nout=
         numZon) "Next occupancy for each zone"
     annotation (Placement(transformation(extent={{-340,372},{-320,392}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TOccHeaSet[numZon](
-    each k(
-      unit="K",
-      displayUnit="degC") = 293.15) "Occupied heating setpoint for zone air"
-    annotation (Placement(transformation(extent={{-340,470},{-320,490}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TOccCooSet[numZon](
-    each k(
-      unit="K",
-      displayUnit="degC") = 297.15) "Occupied cooling setpoint for zone air"
-    annotation (Placement(transformation(extent={{-340,430},{-320,450}})));
+  Controls.OBC.CDL.Interfaces.RealInput             TOccHeaSet[numZon]
+                                    "Occupied heating setpoint for zone air"
+    annotation (Placement(transformation(extent={{-420,460},{-380,500}}),
+        iconTransformation(extent={{-280,-102},{-200,-22}})));
+  Controls.OBC.CDL.Interfaces.RealInput             TOccCooSet[numZon]
+                                    "Occupied cooling setpoint for zone air"
+    annotation (Placement(transformation(extent={{-420,420},{-380,460}}),
+        iconTransformation(extent={{-280,-160},{-200,-80}})));
   Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Controller conAHU(
     final eneStd=Buildings.Controls.OBC.ASHRAE.G36.Types.EnergyStandard.ASHRAE90_1,
 
@@ -109,16 +107,14 @@ model Guideline36
     final have_winSen=fill(false, numZon),
     final have_locAdj=fill(false, numZon)) "Zone setpoint temperature"
     annotation (Placement(transformation(extent={{80,240},{100,280}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TUnoHeaSet[numZon](
-      each k(
-      unit="K",
-      displayUnit="degC") = 285.15) "Unoccupied heating setpoint for zone air"
-    annotation (Placement(transformation(extent={{-340,560},{-320,580}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TUnoCooSet[numZon](
-      each k(
-      unit="K",
-      displayUnit="degC") = 303.15) "Unoccupied cooling setpoint for zone air"
-    annotation (Placement(transformation(extent={{-340,520},{-320,540}})));
+  Controls.OBC.CDL.Interfaces.RealInput             TUnoHeaSet[numZon]
+                                    "Unoccupied heating setpoint for zone air"
+    annotation (Placement(transformation(extent={{-420,540},{-380,580}}),
+        iconTransformation(extent={{-280,20},{-200,100}})));
+  Controls.OBC.CDL.Interfaces.RealInput             TUnoCooSet[numZon]
+                                    "Unoccupied cooling setpoint for zone air"
+    annotation (Placement(transformation(extent={{-420,500},{-380,540}}),
+        iconTransformation(extent={{-280,-40},{-200,40}})));
   Buildings.Controls.OBC.CDL.Routing.IntegerScalarReplicator intRep(
     final nout=numZon)
     "All zones in same operation mode"
@@ -180,6 +176,10 @@ model Guideline36
     "All windows are closed"
     annotation (Placement(transformation(extent={{-300,290},{-280,310}})));
 
+  Controls.OBC.CDL.Interfaces.BooleanOutput           yGroOcc
+    "True when the zone group is in occupied mode"
+    annotation (Placement(transformation(extent={{1420,640},{1460,680}}),
+      iconTransformation(extent={{440,-120},{520,-40}})));
 equation
   connect(yFreHeaCoi.y, swiFreStaPum.u1) annotation (Line(points={{-18,-90},{10,
           -90},{10,-102},{18,-102}}, color={0,0,127}));
@@ -215,10 +215,10 @@ equation
           -280,-204},{-280,-140},{-360,-140},{-360,382},{-342,382}}, color={0,0,127}));
   connect(tZonNexOcc.y, optSta.tNexOcc) annotation (Line(points={{-318,382},{-310,
           382},{-310,402},{-302,402}}, color={0,0,127}));
-  connect(optSta.TSetZonCoo,TOccCooSet. y) annotation (Line(points={{-302,414},
-          {-314,414},{-314,440},{-318,440}}, color={0,0,127}));
-  connect(optSta.TSetZonHea,TOccHeaSet. y) annotation (Line(points={{-302,418},
-          {-310,418},{-310,480},{-318,480}}, color={0,0,127}));
+  connect(optSta.TSetZonCoo,TOccCooSet) annotation (Line(points={{-302,414},{
+          -314,414},{-314,440},{-400,440}},  color={0,0,127}));
+  connect(optSta.TSetZonHea,TOccHeaSet) annotation (Line(points={{-302,418},{
+          -310,418},{-310,480},{-400,480}},  color={0,0,127}));
   connect(zonSta.yCooTim, groSta.uCooTim) annotation (Line(points={{-198,407},{
           -180,407},{-180,411},{-122,411}}, color={0,0,127}));
   connect(zonSta.yWarTim, groSta.uWarTim) annotation (Line(points={{-198,405},{
@@ -241,14 +241,14 @@ equation
           -260,414},{-260,405},{-222,405}}, color={0,0,127}));
   connect(optSta.tOpt, zonSta.warUpTim) annotation (Line(points={{-278,414},{
           -260,414},{-260,402},{-222,402}}, color={0,0,127}));
-  connect(TOccHeaSet.y, zonSta.TOccHeaSet) annotation (Line(points={{-318,480},
-          {-244,480},{-244,392},{-222,392}}, color={0,0,127}));
-  connect(TOccCooSet.y, zonSta.TOccCooSet) annotation (Line(points={{-318,440},
-          {-248,440},{-248,389},{-222,389}}, color={0,0,127}));
-  connect(TUnoHeaSet.y, zonSta.TUnoHeaSet) annotation (Line(points={{-318,570},
-          {-252,570},{-252,386},{-222,386}}, color={0,0,127}));
-  connect(TUnoCooSet.y, zonSta.TUnoCooSet) annotation (Line(points={{-318,530},
-          {-256,530},{-256,383},{-222,383}}, color={0,0,127}));
+  connect(TOccHeaSet, zonSta.TOccHeaSet) annotation (Line(points={{-400,480},{
+          -244,480},{-244,392},{-222,392}},  color={0,0,127}));
+  connect(TOccCooSet, zonSta.TOccCooSet) annotation (Line(points={{-400,440},{
+          -248,440},{-248,389},{-222,389}},  color={0,0,127}));
+  connect(TUnoHeaSet, zonSta.TUnoHeaSet) annotation (Line(points={{-400,560},{
+          -252,560},{-252,386},{-222,386}},  color={0,0,127}));
+  connect(TUnoCooSet, zonSta.TUnoCooSet) annotation (Line(points={{-400,520},{
+          -256,520},{-256,383},{-222,383}},  color={0,0,127}));
   connect(TRoo, zonSta.TZon) annotation (Line(points={{-400,320},{-240,320},{
           -240,396.2},{-222,396.2}}, color={0,0,127}));
   connect(TRoo, groSta.TZon) annotation (Line(points={{-400,320},{-136,320},{
@@ -289,14 +289,14 @@ equation
           400},{0,310},{18,310}}, color={255,127,0}));
   connect(intRep.y, TZonSet.uOpeMod) annotation (Line(points={{42,310},{60,310},
           {60,278},{78,278}}, color={255,127,0}));
-  connect(TOccCooSet.y, TZonSet.TOccCooSet) annotation (Line(points={{-318,440},
-          {-248,440},{-248,274},{78,274}}, color={0,0,127}));
-  connect(TUnoCooSet.y, TZonSet.TUnoCooSet) annotation (Line(points={{-318,530},
-          {-256,530},{-256,271},{78,271}}, color={0,0,127}));
-  connect(TOccHeaSet.y, TZonSet.TOccHeaSet) annotation (Line(points={{-318,480},
-          {-244,480},{-244,266},{78,266}}, color={0,0,127}));
-  connect(TUnoHeaSet.y, TZonSet.TUnoHeaSet) annotation (Line(points={{-318,570},
-          {-252,570},{-252,263},{78,263}}, color={0,0,127}));
+  connect(TOccCooSet, TZonSet.TOccCooSet) annotation (Line(points={{-400,440},{
+          -248,440},{-248,274},{78,274}},  color={0,0,127}));
+  connect(TUnoCooSet, TZonSet.TUnoCooSet) annotation (Line(points={{-400,520},{
+          -256,520},{-256,271},{78,271}},  color={0,0,127}));
+  connect(TOccHeaSet, TZonSet.TOccHeaSet) annotation (Line(points={{-400,480},{
+          -244,480},{-244,266},{78,266}},  color={0,0,127}));
+  connect(TUnoHeaSet, TZonSet.TUnoHeaSet) annotation (Line(points={{-400,560},{
+          -252,560},{-252,263},{78,263}},  color={0,0,127}));
   connect(demLimLev.y, TZonSet.uCooDemLimLev) annotation (Line(points={{-278,
           240},{0,240},{0,252},{78,252}}, color={255,127,0}));
   connect(demLimLev.y, TZonSet.uHeaDemLimLev) annotation (Line(points={{-278,
@@ -404,12 +404,14 @@ equation
           {180,400},{180,640},{238,640}}, color={255,127,0}));
   connect(ahuMod.yAhuOpeMod, conAHU.uAhuOpeMod) annotation (Line(points={{262,640},
           {420,640},{420,634},{456,634}}, color={255,127,0}));
-  connect(TUnoCooSet.y, groSta.TCooSetOff) annotation (Line(points={{-318,530},{
-          -160,530},{-160,389},{-122,389}}, color={0,0,127}));
-  connect(TUnoHeaSet.y, groSta.THeaSetOff) annotation (Line(points={{-318,570},{
-          -152,570},{-152,397},{-122,397}}, color={0,0,127}));
+  connect(TUnoCooSet, groSta.TCooSetOff) annotation (Line(points={{-400,520},{
+          -160,520},{-160,389},{-122,389}}, color={0,0,127}));
+  connect(TUnoHeaSet, groSta.THeaSetOff) annotation (Line(points={{-400,560},{
+          -152,560},{-152,397},{-122,397}}, color={0,0,127}));
   connect(truSta.y, groSta.u1Win) annotation (Line(points={{-278,300},{-132,300},
           {-132,381},{-122,381}}, color={255,0,255}));
+  connect(groSta.uGroOcc, yGroOcc) annotation (Line(points={{-98,419},{-60,419},
+          {-60,660},{1440,660}}, color={255,0,255}));
   annotation (
   defaultComponentName="hvac",
     Diagram(coordinateSystem(preserveAspectRatio=false,extent={{-380,-320},{1420,

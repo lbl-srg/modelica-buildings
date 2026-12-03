@@ -1,0 +1,3 @@
+simulateModel("Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.Validation.RogueZoneHeating", stopTime=100, method="Cvode", tolerance=1e-06, resultFile="RogueZoneHeating");
+createPlot(id=1, position={15, 15, 742, 472}, y={"rogZonHea.yRogZon[1]", "rogZonHea.yRogZon[2]", "rogZonHea.yRogZon[3]", "rogZonHea.yRogZon[4]", "rogZonHea.yRogZon[5]"}, range={0.0, 100.0, -0.5, 1.5}, grid=true, subPlot=101, colors={{28,108,200}, {238,46,47}, {0,140,72}, {217,67,180}, {255,127,14}});
+createPlot(id=1, position={15, 15, 742, 472}, y={"nHeaReq.y[1]", "nHeaReq.y[2]", "nHeaReq.y[3]", "nHeaReq.y[4]", "nHeaReq.y[5]"}, range={0.0, 100.0, -0.5, 3.5}, grid=true, subPlot=102, colors={{28,108,200}, {238,46,47}, {0,140,72}, {217,67,180}, {255,127,14}});

@@ -3,6 +3,10 @@ block Controller "Controller"
 
   parameter Integer nAHU(min=1)
     "Number of air handling units";
+  parameter Real fanSpeLimDef[nAHU](each unit="1")
+    "Default fan speed limit";
+  parameter Real fanSpeLimTarShe[nAHU](each unit="1")
+    "Target fan speed limit for the load-shed mode";
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput V_flow[nAHU]
     "Volumetric air flow for the variable air volume served by the air handling unit"
@@ -36,16 +40,9 @@ block Controller "Controller"
     annotation (Placement(transformation(extent={{-140,0},{-100,40}}),
         iconTransformation(extent={{-140,0},{-100,40}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
-    "Demand flexibility mode; 0 = pre-cool or pre-heat, 1 = default, 2 = load-shed, 3 = load-rebound"
+    "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound"
     annotation (Placement(transformation(extent={{-140,-80},{-100,-40}}),
       iconTransformation(extent={{-140,-80},{-100,-40}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimDef[nAHU](unit="1")
-    "Default fan speed limit" annotation (Placement(transformation(extent={{-140,
-            -120},{-100,-80}}), iconTransformation(extent={{-140,-120},{-100,-80}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimTarShe[nAHU](unit="1")
-    "Target fan speed limit for the load-shed mode" annotation (Placement(
-        transformation(extent={{-140,-160},{-100,-120}}), iconTransformation(
-          extent={{-140,-160},{-100,-120}})));
   annotation (defaultComponentName="con",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-200},{100,200}},
     grid={2,2}), graphics={Rectangle(

@@ -5,7 +5,9 @@ model LowerUpperBound
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.LowerUpperBound
     lowUppBou(
     final nChi=2,
-    final dT_small=0.1)
+    final dT_small=0.1,
+    final TChiSetDef=fill(279.82, 2),
+    final TChiSetTarShe=fill(281.48, 2))
     "Check whether the setpoint has reached its bound"
     annotation (Placement(transformation(extent={{40,-20},{80,20}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable demFleMod(
@@ -26,14 +28,6 @@ model LowerUpperBound
     final extrapolation=Buildings.Controls.OBC.CDL.Types.Extrapolation.HoldLastPoint)
     "Current chilled water temperature setpoint of the two chillers"
     annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TChiSetDef[2](
-    each final k=279.82)
-    "Default chilled water temperature setpoint (44 degF)"
-    annotation (Placement(transformation(extent={{-80,-30},{-60,-10}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TChiSetTarShe[2](
-    each final k=281.48)
-    "Target chilled water temperature setpoint for the load-shed mode (47 degF)"
-    annotation (Placement(transformation(extent={{-80,-70},{-60,-50}})));
 
 equation
   connect(demFleMod.y[1], lowUppBou.demFleMod)
@@ -41,12 +35,6 @@ equation
       color={255,127,0}));
   connect(TChiSetCur.y, lowUppBou.TChiSetCur)
     annotation (Line(points={{-58,20},{10,20},{10,4},{36,4}},
-      color={0,0,127}));
-  connect(TChiSetDef.y, lowUppBou.TChiSetDef)
-    annotation (Line(points={{-58,-20},{10,-20},{10,-4},{36,-4}},
-      color={0,0,127}));
-  connect(TChiSetTarShe.y, lowUppBou.TChiSetTarShe)
-    annotation (Line(points={{-58,-60},{20,-60},{20,-12},{36,-12}},
       color={0,0,127}));
 
 annotation (experiment(StopTime=4200, Interval=1, Tolerance=1e-06),

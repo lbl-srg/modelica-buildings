@@ -1,0 +1,132 @@
+within Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules;
+block LeakyReheatValve "Detection of a leaky reheat valve of a VAV box"
+
+  parameter Integer nZon(final min=1)
+    "Number of zones";
+  parameter Real dTLik(
+    final min=0,
+    final unit="K",
+    final quantity="TemperatureDifference")=2.77778
+    "Threshold of the VAV box discharge air temperature above the AHU supply air temperature, above which the reheat valve is considered to leak (5 degF = 2.77778 K)";
+  parameter Real dTHys(
+    final min=0,
+    final unit="K",
+    final quantity="TemperatureDifference")=0.5
+    "Hysteresis for the temperature difference comparison";
+  parameter Real uValClo(
+    final min=0,
+    final max=1,
+    final unit="1")=0.05
+    "Reheat valve position below which the valve is considered closed";
+  parameter Real uValHys(
+    final min=0,
+    final max=0.5,
+    final unit="1")=0.01
+    "Hysteresis for the reheat valve position comparison";
+
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput TDisAir[nZon](
+    each final unit="K",
+    each displayUnit="degC",
+    each final quantity="ThermodynamicTemperature")
+    "VAV box discharge air temperature"
+    annotation (Placement(transformation(extent={{-140,20},{-100,60}}),
+        iconTransformation(extent={{-140,40},{-100,80}})));
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput TSupAir(
+    final unit="K",
+    displayUnit="degC",
+    final quantity="ThermodynamicTemperature")
+    "AHU supply air temperature"
+    annotation (Placement(transformation(extent={{-140,-20},{-100,20}}),
+        iconTransformation(extent={{-140,-20},{-100,20}})));
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput uVal[nZon](
+    each final min=0,
+    each final max=1,
+    each final unit="1")
+    "Reheat valve position"
+    annotation (Placement(transformation(extent={{-140,-60},{-100,-20}}),
+        iconTransformation(extent={{-140,-80},{-100,-40}})));
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput yLeaVal[nZon]
+    "True: the reheat valve leaks"
+    annotation (Placement(transformation(extent={{100,-20},{140,20}}),
+        iconTransformation(extent={{100,-20},{140,20}})));
+
+protected
+  Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator reaScaRep(final nout=
+        nZon) "Replicate the AHU supply air temperature for all zones"
+    annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
+  Buildings.Controls.OBC.CDL.Reals.Subtract dT[nZon]
+    "VAV box discharge air temperature minus the AHU supply air temperature"
+    annotation (Placement(transformation(extent={{-40,30},{-20,50}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greDT[nZon](
+    final t=fill(dTLik, nZon),
+    final h=fill(dTHys, nZon))
+    "Check if the discharge air temperature is sufficiently higher than the AHU supply air temperature"
+    annotation (Placement(transformation(extent={{0,30},{20,50}})));
+  Buildings.Controls.OBC.CDL.Reals.LessThreshold lesValClo[nZon](
+    final t=fill(uValClo, nZon),
+    final h=fill(uValHys, nZon))
+    "Check if the reheat valve is closed"
+    annotation (Placement(transformation(extent={{-40,-50},{-20,-30}})));
+  Buildings.Controls.OBC.CDL.Logical.And andLea[nZon]
+    "Check if both conditions for a leaky reheat valve are met"
+    annotation (Placement(transformation(extent={{60,-10},{80,10}})));
+
+equation
+  connect(TSupAir, reaScaRep.u)
+    annotation (Line(points={{-120,0},{-82,0}},    color={0,0,127}));
+  connect(TDisAir, dT.u1) annotation (Line(points={{-120,40},{-80,40},{-80,46},
+          {-42,46}},        color={0,0,127}));
+  connect(reaScaRep.y, dT.u2) annotation (Line(points={{-58,0},{-50,0},{-50,34},
+          {-42,34}},             color={0,0,127}));
+  connect(dT.y, greDT.u)
+    annotation (Line(points={{-18,40},{-2,40}},    color={0,0,127}));
+  connect(uVal, lesValClo.u) annotation (Line(points={{-120,-40},{-42,-40}},
+                               color={0,0,127}));
+  connect(greDT.y, andLea.u1) annotation (Line(points={{22,40},{40,40},{40,0},{
+          58,0}},   color={255,0,255}));
+  connect(lesValClo.y, andLea.u2) annotation (Line(points={{-18,-40},{40,-40},{
+          40,-8},{58,-8}}, color={255,0,255}));
+  connect(andLea.y, yLeaVal) annotation (Line(points={{82,0},{120,0}},
+                    color={255,0,255}));
+  annotation (defaultComponentName="leaReaVal",
+    Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
+            100}},
+        grid={2,2}),graphics={Rectangle(
+          extent={{-100,100},{100,-100}},
+          lineColor={0,0,0},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid), Text(
+          extent={{-100,140},{100,100}},
+          textColor={0,0,255},
+          textString="%name")}),
+    Diagram(coordinateSystem(preserveAspectRatio=false, grid={2,2})),
+    Documentation(revisions="<html>
+<ul>
+<li>
+November 25, 2026, by Weiping Huang:<br/>
+First implementation.
+</li>
+</ul>
+</html>", info="<html>
+<p>
+This block detects a leaky reheat valve of a VAV box.
+The fault is detected when both of the following conditions are true:
+</p>
+<ul>
+<li>
+The VAV box discharge air temperature <code>TDisAir</code> is higher than the
+AHU supply air temperature <code>TSupAir</code> by more than
+<code>dTLik</code>, which defaults to <i>5 &deg;F = 2.77778 K</i>.
+</li>
+<li>
+The reheat valve position <code>uVal</code> is lower than <code>uValClo</code>,
+which indicates that the reheat valve is closed.
+</li>
+</ul>
+<p>
+If the reheat valve is closed, the discharge air temperature should not be much
+higher than the AHU supply air temperature. A persistently higher discharge air
+temperature indicates that hot air leaks through the reheat valve.
+</p>
+</html>"));
+end LeakyReheatValve;
