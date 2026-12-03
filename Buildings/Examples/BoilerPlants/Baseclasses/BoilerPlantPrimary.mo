@@ -296,6 +296,7 @@ model BoilerPlantPrimary
   Buildings.Fluid.Actuators.Valves.TwoWayLinear val2(
     redeclare package Medium = MediumW,
     final m_flow_nominal=mBoi2_flow_nominal,
+    from_dp=true,
     final dpValve_nominal=dpValve_nominal_value,
     strokeTime=60,
     final init=Modelica.Blocks.Types.Init.InitialState,
@@ -306,6 +307,7 @@ model BoilerPlantPrimary
   Buildings.Fluid.Actuators.Valves.TwoWayLinear val1(
     redeclare package Medium = MediumW,
     final m_flow_nominal=mBoi1_flow_nominal,
+    from_dp=true,
     final dpValve_nominal=dpValve_nominal_value,
     strokeTime=60,
     final init=Modelica.Blocks.Types.Init.InitialState,
