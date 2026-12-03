@@ -1,5 +1,5 @@
 #1
-double EnergyPlus(8761,9)
+double EnergyPlus(73,9)
 #This file contains the results from the EnergyPlus simulation
 #Column 0: Time in seconds
 #Column 1: HHW return temperature
