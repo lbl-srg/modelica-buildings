@@ -17,6 +17,16 @@ block Adjustment "Adjustment"
     annotation (Dialog(enable = use_mulSteSetCha));
   parameter Boolean use_mulSteSetCha
     "If true, there are multiple smaller and incremental setpoint change steps for the load-shed mode and the load-rebound mode; if false, there is a single setpoint change step";
+  parameter Real TChiSetDef(
+    final unit="K",
+    displayUnit="degC",
+    final quantity="ThermodynamicTemperature")
+    "Default chilled water temperature setpoint";
+  parameter Real TChiSetTarShe(
+    final unit="K",
+    displayUnit="degC",
+    final quantity="ThermodynamicTemperature")
+    "Target chilled water temperature setpoint for the load-shed mode";
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uEna
     "True: enable setpoint change" annotation (Placement(transformation(extent={
@@ -35,19 +45,13 @@ block Adjustment "Adjustment"
     displayUnit="degC") "Commanded chilled water temperature setpoint"
                                                    annotation (Placement(transformation(extent={{100,-20},
             {140,20}}),         iconTransformation(extent={{100,-20},{140,20}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput TChiSetDef(
-    final unit="K",
-    displayUnit="degC")
-    "Default chilled water temperature setpoint" annotation (Placement(transformation(extent={{
-            -140,-60},{-100,-20}}), iconTransformation(extent={{-140,-60},{-100,
-            -20}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput TChiSetTarShe(
-    final unit="K",
-    displayUnit="degC")
-    "Target chilled water temperature setpoint for the load-shed mode" annotation (Placement(
-        transformation(extent={{-140,-100},{-100,-60}}), iconTransformation(
-          extent={{-140,-100},{-100,-60}})));
 protected
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conTChiSetDef(k=TChiSetDef)
+    "Constant for the default chilled water temperature setpoint"
+    annotation (Placement(transformation(extent={{-80,-80},{-60,-60}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conTChiSetTarShe(k=TChiSetTarShe)
+    "Constant for the target chilled water temperature setpoint for the load-shed mode"
+    annotation (Placement(transformation(extent={{-80,-120},{-60,-100}})));
   Buildings.Controls.OBC.DemandFlexibility.Generic.SetpointChange setChaShe(
     final setChaDel=dTChiSetShe,
     final ascSet=true,
@@ -64,7 +68,7 @@ protected
     final use_pre=false)
     "Output the corresponding commanded chilled water temperature setpoint value based on the demand flexibility mode"
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
-  CDL.Reals.Less lesTChiSetDef
+  Buildings.Controls.OBC.CDL.Reals.Less lesTChiSetDef
     "Check if the target chilled water temperature setpoint during the load-shed mode is less than the default chilled water temperature setpoint"
     annotation (Placement(transformation(extent={{-20,-120},{0,-100}})));
   Buildings.Controls.OBC.CDL.Logical.Not notLesTChiSetDef
@@ -74,8 +78,8 @@ protected
     "Error message for the default chilled water temperature setpoint"
     annotation (Placement(transformation(extent={{60,-120},{80,-100}})));
 equation
-  connect(TChiSetDef, TChiSetSelByMod.uDef) annotation (Line(points={{-120,-40},
-          {-30,-40},{-30,0},{58,0}}, color={0,0,127}));
+  connect(conTChiSetDef.y, TChiSetSelByMod.uDef) annotation (Line(points={{-58,-70},
+          {-30,-70},{-30,0},{58,0}}, color={0,0,127}));
   connect(uEna, setChaShe.uEna) annotation (Line(points={{-120,80},{-80,80},{-80,
           76},{-2,76}}, color={255,0,255}));
   connect(uEna, setChaReb.uEna) annotation (Line(points={{-120,80},{-80,80},{-80,
@@ -96,18 +100,21 @@ equation
     annotation (Line(points={{2,-110},{18,-110}}, color={255,0,255}));
   connect(notLesTChiSetDef.y, assMesTChiSetDef.u)
     annotation (Line(points={{42,-110},{58,-110}}, color={255,0,255}));
-  connect(TChiSetDef, setChaReb.uAllMinSet) annotation (Line(points={{-120,-40},
-          {-30,-40},{-30,-56},{-2,-56}}, color={0,0,127}));
-  connect(TChiSetDef, setChaShe.uAllMinSet) annotation (Line(points={{-120,-40},
-          {-30,-40},{-30,64},{-2,64}}, color={0,0,127}));
-  connect(TChiSetTarShe, setChaShe.uAllMaxSet) annotation (Line(points={{-120,-80},
-          {-40,-80},{-40,68.2},{-2,68.2}}, color={0,0,127}));
-  connect(TChiSetTarShe, setChaReb.uAllMaxSet) annotation (Line(points={{-120,-80},
-          {-40,-80},{-40,-51.8},{-2,-51.8}}, color={0,0,127}));
-  connect(TChiSetTarShe, lesTChiSetDef.u1) annotation (Line(points={{-120,-80},{
-          -40,-80},{-40,-110},{-22,-110}}, color={0,0,127}));
-  connect(TChiSetDef, lesTChiSetDef.u2) annotation (Line(points={{-120,-40},{-30,
-          -40},{-30,-118},{-22,-118}}, color={0,0,127}));
+  connect(conTChiSetDef.y, setChaReb.uAllMinSet) annotation (Line(points={{-58,-70},
+          {-30,-70},{-30,-56},{-2,-56}}, color={0,0,127}));
+  connect(conTChiSetDef.y, setChaShe.uAllMinSet) annotation (Line(points={{-58,-70},
+          {-30,-70},{-30,64},{-2,64}}, color={0,0,127}));
+  connect(conTChiSetTarShe.y, setChaShe.uAllMaxSet) annotation (Line(points={{-58,
+          -110},{-40,-110},{-40,68.2},{-2,68.2}},
+                                           color={0,0,127}));
+  connect(conTChiSetTarShe.y, setChaReb.uAllMaxSet) annotation (Line(points={{-58,
+          -110},{-40,-110},{-40,-51.8},{-2,-51.8}},
+                                             color={0,0,127}));
+  connect(conTChiSetTarShe.y, lesTChiSetDef.u1) annotation (Line(points={{-58,
+          -110},{-22,-110}},               color={0,0,127}));
+  connect(conTChiSetDef.y, lesTChiSetDef.u2) annotation (Line(points={{-58,-70},
+          {-30,-70},{-30,-118},{-22,-118}},
+                                       color={0,0,127}));
   annotation (defaultComponentName="adj",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}},
     grid={2,2}), graphics={Rectangle(

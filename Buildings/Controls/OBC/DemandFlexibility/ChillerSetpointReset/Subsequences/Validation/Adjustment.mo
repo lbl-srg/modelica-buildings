@@ -5,13 +5,17 @@ model Adjustment
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Adjustment adjMul(
     final dTChiSetShe=0.278,
     final dTChiSetReb=0.278,
-    final use_mulSteSetCha=true)
+    final use_mulSteSetCha=true,
+    final TChiSetDef=279.82,
+    final TChiSetTarShe=281.48)
     "Setpoint adjustment with multiple incremental steps"
     annotation (Placement(transformation(extent={{-20,40},{0,60}})));
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Adjustment adjSin(
     final dTChiSetShe=0.278,
     final dTChiSetReb=0.278,
-    final use_mulSteSetCha=false)
+    final use_mulSteSetCha=false,
+    final TChiSetDef=279.82,
+    final TChiSetTarShe=281.48)
     "Setpoint adjustment with a single step"
     annotation (Placement(transformation(extent={{-20,-60},{0,-40}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable demFleMod(
@@ -24,14 +28,6 @@ model Adjustment
     final period=7200)
     "Signal to enable setpoint change"
     annotation (Placement(transformation(extent={{-120,30},{-100,50}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TChiSetDef(
-    final k(final unit="K", displayUnit="degC")=279.82)
-    "Default chilled water temperature setpoint"
-    annotation (Placement(transformation(extent={{-120,-30},{-100,-10}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TChiSetTarShe(
-    final k(final unit="K", displayUnit="degC")=281.48)
-    "Target chilled water temperature setpoint for the load-shed mode"
-    annotation (Placement(transformation(extent={{-120,-70},{-100,-50}})));
   Buildings.Controls.OBC.CDL.Discrete.Sampler samMul(
     final samplePeriod=300)
     "Setpoint change period for multiple-step adjustment"
@@ -60,14 +56,6 @@ equation
           {-80,54},{-22,54}}, color={255,0,255}));
   connect(uEna.y[1], adjSin.uEna) annotation (Line(points={{-98,40},{-80,40},
           {-80,-46},{-22,-46}}, color={255,0,255}));
-  connect(TChiSetDef.y, adjMul.TChiSetDef) annotation (Line(points={{-98,-20},
-          {-70,-20},{-70,46},{-22,46}}, color={0,0,127}));
-  connect(TChiSetDef.y, adjSin.TChiSetDef) annotation (Line(points={{-98,-20},
-          {-70,-20},{-70,-54},{-22,-54}}, color={0,0,127}));
-  connect(TChiSetTarShe.y, adjMul.TChiSetTarShe) annotation (Line(points={{-98,-60},
-          {-60,-60},{-60,42},{-22,42}}, color={0,0,127}));
-  connect(TChiSetTarShe.y, adjSin.TChiSetTarShe) annotation (Line(points={{-98,-60},
-          {-60,-60},{-60,-58},{-22,-58}}, color={0,0,127}));
   connect(adjMul.TChiSetCom, samMul.u)
     annotation (Line(points={{2,50},{18,50}}, color={0,0,127}));
   connect(samMul.y, uniDelMul.u)

@@ -13,6 +13,10 @@ block Adjustment "Adjustment"
     unit="1")
     "Fan speed limit change amount for the load-rebound mode (positive value)"
     annotation (Dialog(enable = use_mulSteSetCha));
+  parameter Real fanSpeLimDef(unit="1")
+    "Default fan speed limit";
+  parameter Real fanSpeLimTarShe(unit="1")
+    "Target fan speed limit for the load-shed mode";
   parameter Boolean use_mulSteSetCha
     "If true, there are multiple smaller and incremental setpoint change steps for the load-shed mode and the load-rebound mode; if false, there is a single setpoint change step";
 
@@ -31,17 +35,13 @@ block Adjustment "Adjustment"
     unit="1")
     "Commanded fan speed limit" annotation (Placement(transformation(extent={{100,-20},
             {140,20}}),         iconTransformation(extent={{100,-20},{140,20}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimDef(
-    unit="1")
-    "Default fan speed limit" annotation (Placement(transformation(extent={{
-            -140,-60},{-100,-20}}), iconTransformation(extent={{-140,-60},{-100,
-            -20}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimTarShe(
-    unit="1")
-    "Target fan speed limit for the load-shed mode" annotation (Placement(
-        transformation(extent={{-140,-100},{-100,-60}}), iconTransformation(
-          extent={{-140,-100},{-100,-60}})));
 protected
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conFanSpeLimDef(k=fanSpeLimDef)
+    "Constant for the default fan speed limit"
+    annotation (Placement(transformation(extent={{-80,-80},{-60,-60}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conFanSpeLimTarShe(k=fanSpeLimTarShe)
+    "Constant for the target fan speed limit for the load-shed mode"
+    annotation (Placement(transformation(extent={{-80,-120},{-60,-100}})));
   Buildings.Controls.OBC.DemandFlexibility.Generic.SetpointChange setChaShe(
     final setChaDel=delFanSpeLimShe,
     final ascSet=false,
@@ -58,7 +58,7 @@ protected
     final use_pre=false)
     "Output the corresponding commanded zone temperature setpoint value based on the demand flexibility mode"
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
-  CDL.Reals.Greater greFanSpeLimDef
+  Buildings.Controls.OBC.CDL.Reals.Greater greFanSpeLimDef
     "Check if the target fan speed limit for the load-shed mode is greater than the default fan speed limit"
     annotation (Placement(transformation(extent={{-20,-120},{0,-100}})));
   Buildings.Controls.OBC.CDL.Logical.Not notGreFanSpeLimDef
@@ -68,8 +68,8 @@ protected
     "Error message for the default fan speed limit"
     annotation (Placement(transformation(extent={{60,-120},{80,-100}})));
 equation
-  connect(fanSpeLimDef, fanSpeLimSelByMod.uDef) annotation (Line(points={{-120,-40},
-          {-40,-40},{-40,0},{58,0}}, color={0,0,127}));
+  connect(conFanSpeLimDef.y, fanSpeLimSelByMod.uDef) annotation (Line(points={{-58,-70},
+          {-40,-70},{-40,0},{58,0}}, color={0,0,127}));
   connect(uEna, setChaShe.uEna) annotation (Line(points={{-120,80},{-80,80},{-80,
           76},{-2,76}}, color={255,0,255}));
   connect(uEna, setChaReb.uEna) annotation (Line(points={{-120,80},{-80,80},{-80,
@@ -86,22 +86,24 @@ equation
           0},{-60,72},{-2,72}}, color={0,0,127}));
   connect(fanSpeLimCur, setChaReb.uCurSet) annotation (Line(points={{-120,0},{-60,
           0},{-60,-48},{-2,-48}}, color={0,0,127}));
-  connect(fanSpeLimDef, setChaReb.uAllMaxSet) annotation (Line(points={{-120,-40},
-          {-40,-40},{-40,-51.8},{-2,-51.8}}, color={0,0,127}));
-  connect(fanSpeLimDef, setChaShe.uAllMaxSet) annotation (Line(points={{-120,-40},
-          {-40,-40},{-40,68.2},{-2,68.2}}, color={0,0,127}));
-  connect(fanSpeLimTarShe, setChaReb.uAllMinSet) annotation (Line(points={{-120,
-          -80},{-30,-80},{-30,-56},{-2,-56}}, color={0,0,127}));
-  connect(fanSpeLimTarShe, setChaShe.uAllMinSet) annotation (Line(points={{-120,
-          -80},{-30,-80},{-30,64},{-2,64}}, color={0,0,127}));
+  connect(conFanSpeLimDef.y, setChaReb.uAllMaxSet) annotation (Line(points={{-58,-70},
+          {-40,-70},{-40,-51.8},{-2,-51.8}}, color={0,0,127}));
+  connect(conFanSpeLimDef.y, setChaShe.uAllMaxSet) annotation (Line(points={{-58,-70},
+          {-40,-70},{-40,68.2},{-2,68.2}}, color={0,0,127}));
+  connect(conFanSpeLimTarShe.y, setChaReb.uAllMinSet) annotation (Line(points={{-58,
+          -110},{-30,-110},{-30,-56},{-2,-56}},
+                                              color={0,0,127}));
+  connect(conFanSpeLimTarShe.y, setChaShe.uAllMinSet) annotation (Line(points={{-58,
+          -110},{-30,-110},{-30,64},{-2,64}},
+                                            color={0,0,127}));
   connect(greFanSpeLimDef.y, notGreFanSpeLimDef.u)
     annotation (Line(points={{2,-110},{18,-110}}, color={255,0,255}));
   connect(notGreFanSpeLimDef.y, assMesFanSpeLimDef.u)
     annotation (Line(points={{42,-110},{58,-110}}, color={255,0,255}));
-  connect(fanSpeLimTarShe, greFanSpeLimDef.u1) annotation (Line(points={{-120,-80},
-          {-30,-80},{-30,-110},{-22,-110}}, color={0,0,127}));
-  connect(fanSpeLimDef, greFanSpeLimDef.u2) annotation (Line(points={{-120,-40},
-          {-40,-40},{-40,-118},{-22,-118}}, color={0,0,127}));
+  connect(conFanSpeLimTarShe.y, greFanSpeLimDef.u1) annotation (Line(points={{-58,
+          -110},{-22,-110}},                color={0,0,127}));
+  connect(conFanSpeLimDef.y, greFanSpeLimDef.u2) annotation (Line(points={{-58,-70},
+          {-40,-70},{-40,-118},{-22,-118}}, color={0,0,127}));
   annotation (defaultComponentName="adj",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}},
     grid={2,2}), graphics={Rectangle(

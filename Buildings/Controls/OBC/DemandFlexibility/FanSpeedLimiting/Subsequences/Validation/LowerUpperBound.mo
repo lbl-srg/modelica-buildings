@@ -5,7 +5,9 @@ model LowerUpperBound
 
   Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.LowerUpperBound lowUppBou(
     final nAHU=2,
-    final fanSpeDel_small=0.005)
+    final fanSpeDel_small=0.005,
+    final fanSpeLimDef=fill(1, 2),
+    final fanSpeLimTarShe=fill(0.7, 2))
     "Check whether the fan speed limit has reached the lower or upper bound"
     annotation (Placement(transformation(extent={{40,-10},{60,10}})));
 
@@ -28,26 +30,12 @@ model LowerUpperBound
     "Current fan speed limit for each unit"
     annotation (Placement(transformation(extent={{-60,10},{-40,30}})));
 
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant fanSpeLimDef[2](
-    each k=1)
-    "Default fan speed limit"
-    annotation (Placement(transformation(extent={{-60,-30},{-40,-10}})));
-
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant fanSpeLimTarShe[2](
-    each k=0.7)
-    "Shed target fan speed limit"
-    annotation (Placement(transformation(extent={{-60,-70},{-40,-50}})));
-
 equation
   connect(demFleMod.y[1], lowUppBou.demFleMod)
     annotation (Line(points={{-38,60},{0,60},{0,7.8},{38,7.8}},
                                                             color={255,127,0}));
   connect(fanSpeLimCur.y, lowUppBou.fanSpeLimCur)
     annotation (Line(points={{-38,20},{-10,20},{-10,2},{38,2}}, color={0,0,127}));
-  connect(fanSpeLimDef.y, lowUppBou.fanSpeLimDef)
-    annotation (Line(points={{-38,-20},{-10,-20},{-10,-2},{38,-2}}, color={0,0,127}));
-  connect(fanSpeLimTarShe.y, lowUppBou.fanSpeLimTarShe)
-    annotation (Line(points={{-38,-60},{0,-60},{0,-6},{38,-6}}, color={0,0,127}));
 
   annotation (
     experiment(StopTime=4200, Tolerance=1e-06),
