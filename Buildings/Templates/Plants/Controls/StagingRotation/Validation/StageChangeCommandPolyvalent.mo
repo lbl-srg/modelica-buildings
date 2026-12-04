@@ -102,7 +102,7 @@ annotation(__Dymola_Commands(
   file="modelica://Buildings/Resources/Scripts/Dymola/Templates/Plants/Controls/StagingRotation/Validation/StageChangeCommandPolyvalent.mos"
     "Simulate and plot"),
   experiment(StopTime=20000.0,
-    Tolerance=1e-06),
+    Tolerance=1e-08),
   Diagram(coordinateSystem(extent={{-140,-140},{140,140}})),
   Documentation(
     revisions="<html>
