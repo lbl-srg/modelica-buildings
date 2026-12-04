@@ -440,7 +440,8 @@ setpoint <code>TCurZonSet</code> in the heating mode, and as
 <h4>Zone Enablement</h4>
 <p>
 Several conditions are used to determine whether a zone is enabled for zone prioritization
-and zone setpoint adjustment:
+and zone setpoint adjustment. Only if all the following conditions are met for a zone, this
+zone will be enabled for zone prioritization and zone setpoint adjustment:
 </p>
 <ol>
 <li>
