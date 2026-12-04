@@ -259,6 +259,10 @@ protected
     "Element-wise product"
     annotation (Placement(transformation(extent={{60,-280},{80,-260}})));
 
+  Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.ZeroIndexCorrection zerIndCor
+    "Index corrector to ensure bounded index value input"
+    annotation (Placement(transformation(extent={{-80,-120},{-60,-100}})));
+
 equation
   connect(uHotWatPumSta, mulOr.u[1:nPum]) annotation (Line(points={{-160,90},{-122,
           90}}, color={255,0,255}));
@@ -274,14 +278,10 @@ equation
           {-130,-38},{-130,-20},{-160,-20}}, color={255,127,0}));
   connect(triRes1.uDevSta, mulOr.y) annotation (Line(points={{-42,-22},{-60,-22},
           {-60,90},{-98,90}},  color={255,0,255}));
-  connect(uCurStaSet, extIndSig.index) annotation (Line(points={{-160,-120},{-70,
-          -120},{-70,-82}}, color={255,127,0}));
   connect(extIndSig.u, intToRea.y)
     annotation (Line(points={{-82,-70},{-98,-70}}, color={0,0,127}));
   connect(intToRea.u, uTyp)
     annotation (Line(points={{-122,-70},{-160,-70}}, color={255,127,0}));
-  connect(extIndSig.y, greThr.u)
-    annotation (Line(points={{-58,-70},{-42,-70}}, color={0,0,127}));
   connect(greThr.y, swi1.u2) annotation (Line(points={{-18,-70},{-10,-70},{-10,0},
           {58,0}}, color={255,0,255}));
   connect(boiTypVec.y, greThr1.u)
@@ -327,6 +327,14 @@ equation
           -130,-130},{-130,-190},{-122,-190}}, color={0,0,127}));
   connect(swi1.y, reaRep1.u) annotation (Line(points={{82,0},{90,0},{90,-130},{
           -130,-130},{-130,-300},{8,-300}}, color={0,0,127}));
+  connect(uCurStaSet, zerIndCor.uInd) annotation (Line(points={{-160,-120},{-92,
+          -120},{-92,-106},{-82,-106}}, color={255,127,0}));
+  connect(zerIndCor.yIndMod, extIndSig.index) annotation (Line(points={{-58,-106},
+          {-48,-106},{-48,-92},{-70,-92},{-70,-82}}, color={255,127,0}));
+  connect(extIndSig.y, zerIndCor.uVal) annotation (Line(points={{-58,-70},{-50,-70},
+          {-50,-94},{-90,-94},{-90,-114},{-82,-114}}, color={0,0,127}));
+  connect(zerIndCor.yValMod, greThr.u) annotation (Line(points={{-58,-114},{-46,
+          -114},{-46,-70},{-42,-70}}, color={0,0,127}));
 annotation(defaultComponentName="hotWatSupTemRes",
   Diagram(coordinateSystem(preserveAspectRatio=false,
       extent={{-140,-320},{140,120}})),

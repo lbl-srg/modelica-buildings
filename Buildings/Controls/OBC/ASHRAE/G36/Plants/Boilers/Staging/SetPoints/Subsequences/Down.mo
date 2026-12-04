@@ -141,7 +141,7 @@ block Down
     annotation (Placement(transformation(
         extent={{-220,130},{-180,170}},
         rotation=90,
-        origin={80,-20}),
+        origin={80,-80}),
       iconTransformation(extent={{-140,130},{-100,170}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput uCur
@@ -149,7 +149,7 @@ block Down
     annotation (Placement(transformation(
         extent={{-220,90},{-180,130}},
         rotation=90,
-        origin={80,-20}),
+        origin={80,-80}),
       iconTransformation(extent={{-140,100},{-100,140}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput THotWatSupSet(
@@ -216,7 +216,7 @@ block Down
     final quantity="ThermodynamicTemperature")
     if not have_priOnl and not have_allNonCon
     "Measured primary hot water return temperature"
-    annotation (Placement(transformation(extent={{-220,-180},{-180,-140}}),
+    annotation (Placement(transformation(extent={{-220,-140},{-180,-100}}),
       iconTransformation(extent={{-140,-140},{-100,-100}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TSecHotWatRet(
@@ -225,7 +225,7 @@ block Down
     final quantity="ThermodynamicTemperature")
     if not have_priOnl and not have_allNonCon
     "Measured secondary hot water return temperature"
-    annotation (Placement(transformation(extent={{-220,-210},{-180,-170}}),
+    annotation (Placement(transformation(extent={{-220,-170},{-180,-130}}),
       iconTransformation(extent={{-140,-170},{-100,-130}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput yStaDow
@@ -291,13 +291,13 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Subtract sub4
     if not have_priOnl and not have_allNonCon
     "Compare primary and secondary circuit return temperature"
-    annotation (Placement(transformation(extent={{-162,-190},{-142,-170}})));
+    annotation (Placement(transformation(extent={{-162,-150},{-142,-130}})));
 
   Buildings.Controls.OBC.CDL.Reals.Hysteresis hys3(
     final uLow=dTCir - dTHys,
     final uHigh=dTCir) if not have_priOnl and not have_allNonCon
     "Hysteresis loop"
-    annotation (Placement(transformation(extent={{-132,-190},{-112,-170}})));
+    annotation (Placement(transformation(extent={{-132,-150},{-112,-130}})));
 
   Buildings.Controls.OBC.CDL.Logical.And and2
     if not have_priOnl and not have_allNonCon
@@ -389,12 +389,12 @@ protected
   Buildings.Controls.OBC.CDL.Routing.RealExtractor extIndSig1(
     final nin=nSta) if not have_priOnl and not have_allNonCon
     "Identify stage type of current stage"
-    annotation (Placement(transformation(extent={{-140,-140},{-120,-120}})));
+    annotation (Placement(transformation(extent={{-140,-200},{-120,-180}})));
 
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant con2[nSta](
     final k=boiMinPriPumSpeSta) if not have_priOnl and not have_allNonCon
     "Signal source for minimum primary pump speed for boiler plant stage"
-    annotation (Placement(transformation(extent={{-170,-140},{-150,-120}})));
+    annotation (Placement(transformation(extent={{-170,-200},{-150,-180}})));
 
   Buildings.Controls.OBC.CDL.Reals.Subtract sub2
     if not have_priOnl and not have_allNonCon
@@ -431,6 +431,15 @@ protected
     "Time since condition has been met"
     annotation (Placement(transformation(extent={{50,-70},{70,-50}})));
 
+  Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.ZeroIndexCorrection zerIndCor
+    if not have_priOnl and not have_allNonCon
+    "Index corrector to ensure bounded index value input"
+    annotation (Placement(transformation(extent={{-140,-240},{-120,-220}})));
+
+  Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.ZeroIndexCorrection zerIndCor1
+    "Index corrector to ensure bounded index value input"
+    annotation (Placement(transformation(extent={{-20,-220},{0,-200}})));
+
 equation
   connect(faiSafCon.TSupSet, THotWatSupSet) annotation (Line(points={{-162,135},
           {-170,135},{-170,150},{-200,150}}, color={0,0,127}));
@@ -441,18 +450,16 @@ equation
     annotation (Line(points={{-92,60},{-98,60}}, color={0,0,127}));
   connect(hys1.u, div1.y)
     annotation (Line(points={{-92,-40},{-98,-40}}, color={0,0,127}));
-  connect(sub4.u1, TPriHotWatRet) annotation (Line(points={{-164,-174},{-170,
-          -174},{-170,-160},{-200,-160}}, color={0,0,127}));
-  connect(sub4.u2, TSecHotWatRet) annotation (Line(points={{-164,-186},{-170,
-          -186},{-170,-190},{-200,-190}}, color={0,0,127}));
+  connect(sub4.u1, TPriHotWatRet) annotation (Line(points={{-164,-134},{-170,-134},
+          {-170,-120},{-200,-120}},       color={0,0,127}));
+  connect(sub4.u2, TSecHotWatRet) annotation (Line(points={{-164,-146},{-170,-146},
+          {-170,-150},{-200,-150}},       color={0,0,127}));
   connect(hys3.u,sub4. y)
-    annotation (Line(points={{-134,-180},{-140,-180}}, color={0,0,127}));
+    annotation (Line(points={{-134,-140},{-140,-140}}, color={0,0,127}));
   connect(intToRea.u, uTyp) annotation (Line(points={{-62,-170},{-70,-170},{-70,
-          -220}}, color={255,127,0}));
+          -280}}, color={255,127,0}));
   connect(intToRea.y, extIndSig.u)
     annotation (Line(points={{-38,-170},{-22,-170}},   color={0,0,127}));
-  connect(uCur, extIndSig.index) annotation (Line(points={{-30,-220},{-30,-190},
-          {-10,-190},{-10,-182}}, color={255,127,0}));
   connect(div.u1, uCapReq) annotation (Line(points={{-122,66},{-172,66},{-172,
           60},{-200,60}}, color={0,0,127}));
   connect(div1.u1, uCapReq) annotation (Line(points={{-122,-34},{-130,-34},{
@@ -465,8 +472,6 @@ equation
     annotation (Line(points={{-92,0},{-200,0}},  color={0,0,127}));
   connect(hys2.y, not4.u)
     annotation (Line(points={{-124,-80},{-122,-80}}, color={255,0,255}));
-  connect(extIndSig.y, reaToInt.u)
-    annotation (Line(points={{2,-170},{18,-170}}, color={0,0,127}));
   connect(intGreThr.u, reaToInt.y)
     annotation (Line(points={{58,-170},{42,-170}}, color={255,127,0}));
   connect(intGreThr.y, logSwi.u2) annotation (Line(points={{82,-170},{94,-170},{
@@ -478,20 +483,16 @@ equation
          color={255,0,255}));
   connect(not4.y, and2.u1) annotation (Line(points={{-98,-80},{-96,-80},{-96,-100},
           {-92,-100}}, color={255,0,255}));
-  connect(hys3.y, and2.u2) annotation (Line(points={{-110,-180},{-98,-180},{-98,
+  connect(hys3.y, and2.u2) annotation (Line(points={{-110,-140},{-98,-140},{-98,
           -108},{-92,-108}}, color={255,0,255}));
   connect(uStaChaProEnd, faiSafCon.uStaChaProEnd) annotation (Line(points={{-200,
           90},{-166,90},{-166,125},{-162,125}}, color={255,0,255}));
   connect(con2.y, extIndSig1.u)
-    annotation (Line(points={{-148,-130},{-142,-130}}, color={0,0,127}));
-  connect(uCur, extIndSig1.index) annotation (Line(points={{-30,-220},{-30,-190},
-          {-80,-190},{-80,-160},{-130,-160},{-130,-142}}, color={255,127,0}));
+    annotation (Line(points={{-148,-190},{-142,-190}}, color={0,0,127}));
   connect(hys2.u,sub2. y)
     annotation (Line(points={{-148,-80},{-152,-80}}, color={0,0,127}));
   connect(uPumSpe,sub2. u1) annotation (Line(points={{-200,-60},{-176,-60},{
           -176,-74}}, color={0,0,127}));
-  connect(extIndSig1.y,sub2. u2) annotation (Line(points={{-118,-130},{-112,-130},
-          {-112,-110},{-178,-110},{-178,-86},{-176,-86}}, color={0,0,127}));
   connect(tim3.u, and1.y)
     annotation (Line(points={{8,50},{2,50}}, color={255,0,255}));
   connect(and1.u1, not2.y)
@@ -556,6 +557,22 @@ equation
     annotation (Line(points={{72,-100},{138,-100}}, color={255,0,255}));
   connect(con1.y, and7.u2) annotation (Line(points={{162,-30},{170,-30},{170,-8},
           {178,-8}}, color={255,0,255}));
+  connect(uCur, zerIndCor.uInd) annotation (Line(points={{-30,-280},{-30,-250},{
+          -150,-250},{-150,-226},{-142,-226}}, color={255,127,0}));
+  connect(zerIndCor.yIndMod, extIndSig1.index) annotation (Line(points={{-118,-226},
+          {-110,-226},{-110,-212},{-130,-212},{-130,-202}}, color={255,127,0}));
+  connect(extIndSig1.y, zerIndCor.uVal) annotation (Line(points={{-118,-190},{-110,
+          -190},{-110,-210},{-152,-210},{-152,-234},{-142,-234}}, color={0,0,127}));
+  connect(zerIndCor.yValMod, sub2.u2) annotation (Line(points={{-118,-234},{-100,
+          -234},{-100,-100},{-178,-100},{-178,-86},{-176,-86}}, color={0,0,127}));
+  connect(uCur, zerIndCor1.uInd) annotation (Line(points={{-30,-280},{-30,-206},
+          {-22,-206}}, color={255,127,0}));
+  connect(zerIndCor1.yIndMod, extIndSig.index) annotation (Line(points={{2,-206},
+          {10,-206},{10,-192},{-10,-192},{-10,-182}}, color={255,127,0}));
+  connect(extIndSig.y, zerIndCor1.uVal) annotation (Line(points={{2,-170},{10,-170},
+          {10,-190},{-32,-190},{-32,-214},{-22,-214}}, color={0,0,127}));
+  connect(zerIndCor1.yValMod, reaToInt.u) annotation (Line(points={{2,-214},{14,
+          -214},{14,-170},{18,-170}}, color={0,0,127}));
 annotation(defaultComponentName = "staDow",
   Icon(coordinateSystem(extent={{-100,-160},{100,190}}),
       graphics={
@@ -605,7 +622,7 @@ annotation(defaultComponentName = "staDow",
           extent={{-28,18},{-24,12}},
           lineColor={0,0,127})}),
   Diagram(coordinateSystem(preserveAspectRatio=false,
-        extent={{-180,-200},{220,180}})),
+        extent={{-180,-260},{220,180}})),
   Documentation(info="<html>
 <ol>
 <li>

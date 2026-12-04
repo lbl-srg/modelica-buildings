@@ -303,6 +303,10 @@ equation
 This model couples the boiler plant model for a primary-secondary, condensing boiler
 plant with variable speed primary and secondary pumps with controllers for the
 primary loop and the secondary loops.
+The system schematic is as shown below.
+</p>
+<p align=\"center\">
+<img alt=\"image\" src=\"modelica://Buildings/Resources/Images/Examples/BoilerPlants/BoilerPlantSchematics.png\" border=\"0\"/>
 </p>
 <p>
 The primary loop is modeled by the
