@@ -1,6 +1,6 @@
 simulateModel("Buildings.Templates.Plants.Controls.StagingRotation.Validation.StageChangeCommandPolyvalent",
     method="cvode",
-    tolerance=1e-6,
+    tolerance=1e-8,
     stopTime=20000.0,
     resultFile="StageChangeCommandPolyvalent");
 createPlot(
