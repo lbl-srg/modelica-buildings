@@ -76,6 +76,8 @@ block EquationFitReversible
 protected
   Real xNor[5] "Normalized inlet variables";
   Real onFlo(min=0, max=1, unit="1") "Smooth indicator for positive load and source flow";
+  Modelica.Units.SI.HeatFlowRate QLoa_flow_lim
+    "Capacity-limited load heat flow rate";
 
 initial equation
   assert(per.hea.Q_flow > 0,
@@ -116,34 +118,36 @@ equation
       x2=1E-6,
       deltaX=1E-7);
     Q_flow_ava = QRel_flow*per.hea.Q_flow*scaling_factor;
-    QLoa_flow = onFlo*Buildings.Utilities.Math.Functions.smoothMax(
-      x1=0,
-      x2=Buildings.Utilities.Math.Functions.smoothMin(
-        x1=Q_flow_set,
-        x2=Q_flow_ava,
-        deltaX=Q_flow_small),
+    QLoa_flow_lim = Buildings.Utilities.Math.Functions.smoothMin(
+      x1=Q_flow_set,
+      x2=Q_flow_ava,
       deltaX=Q_flow_small);
+    QLoa_flow = onFlo*QLoa_flow_lim*
+      Buildings.Utilities.Math.Functions.smoothHeaviside(
+        x=QLoa_flow_lim/Q_flow_small - 0.5,
+        delta=0.5);
     PLR = QLoa_flow / Q_flow_ava;
     PRel = Buildings.Utilities.Math.Functions.smoothMax(
       x1=sum(per.hea.coeP .* xNor),
       x2=1E-6,
       deltaX=1E-7);
     P = PLR*PRel*per.hea.P*scaling_factor;
-    QSou_flow = -(QLoa_flow -P);
-    COP = QLoa_flow/(P+Q_flow_small);
+    QSou_flow = -(QLoa_flow - P);
+    COP = QLoa_flow/(P + Q_flow_small);
   elseif (uMod==-1) then
     QRel_flow = Buildings.Utilities.Math.Functions.smoothMax(
       x1=sum(per.coo.coeQ .* xNor),
       x2=1E-6,
       deltaX=1E-7);
     Q_flow_ava = QRel_flow*per.coo.Q_flow*scaling_factor;
-    QLoa_flow = onFlo*Buildings.Utilities.Math.Functions.smoothMin(
-      x1=0,
-      x2=Buildings.Utilities.Math.Functions.smoothMax(
-        x1=Q_flow_set,
-        x2=Q_flow_ava,
-        deltaX=Q_flow_small),
+    QLoa_flow_lim = Buildings.Utilities.Math.Functions.smoothMax(
+      x1=Q_flow_set,
+      x2=Q_flow_ava,
       deltaX=Q_flow_small);
+    QLoa_flow = onFlo*QLoa_flow_lim*
+      Buildings.Utilities.Math.Functions.smoothHeaviside(
+        x=-QLoa_flow_lim/Q_flow_small - 0.5,
+        delta=0.5);
     PLR = QLoa_flow / Q_flow_ava;
     PRel = Buildings.Utilities.Math.Functions.smoothMax(
       x1=sum(per.coo.coeP .* xNor),
@@ -151,15 +155,16 @@ equation
       deltaX=1E-7);
     P = PLR*PRel*per.coo.P*scaling_factor;
     QSou_flow = -QLoa_flow + P;
-    COP = -QLoa_flow/(P+Q_flow_small);
+    COP = -QLoa_flow/(P + Q_flow_small);
   else
-    QRel_flow=0;
+    QRel_flow = 0;
     PRel = 0;
     P = 0;
     Q_flow_ava = 0;
+    QLoa_flow_lim = 0;
     QLoa_flow = 0;
     QSou_flow = 0;
-    PLR=0;
+    PLR = 0;
     COP = 0;
   end if;
 annotation (Icon(coordinateSystem(preserveAspectRatio=false)),

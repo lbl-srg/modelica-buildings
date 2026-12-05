@@ -82,8 +82,8 @@ protected
       T=TSet,
       X=cat(
         1,
-        inStream(port_a1.Xi_outflow),
-        {1 - sum(inStream(port_a1.Xi_outflow))})) "Enthalpy corresponding to set point";
+        port_b1.Xi_outflow,
+        {1 - sum(port_b1.Xi_outflow)})) "Enthalpy corresponding to set point";
   Modelica.Blocks.Sources.RealExpression TSouEnt(
     final y=Medium2.temperature(
       Medium2.setState_phX(port_a2.p,
@@ -378,7 +378,7 @@ Master Thesis. Oklahoma State University, Oklahoma, USA. 2005.
 <ul>
 <li>
 November 25, 2026, by Michael Wetter:<br/>
-Evaluated <code>hSet</code> at inlet fluid composition and set <code>Q_flow_set</code> to zero at zero or reverse load flow.<br/>
+Set <code>Q_flow_set</code> to zero at zero or reverse load flow.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
 </li>

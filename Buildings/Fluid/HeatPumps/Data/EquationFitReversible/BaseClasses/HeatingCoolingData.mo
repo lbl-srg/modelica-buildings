@@ -30,12 +30,30 @@ Performance data for the heating or cooling mode of the reverse heat pump
 <a href=\"modelica://Buildings.Fluid.HeatPumps.EquationFitReversible\">
 Buildings.Fluid.HeatPumps.EquationFitReversible</a>.
 </p>
+<p>
+The parameters <code>TRefLoa</code> and <code>TRefSou</code> must match the reference
+temperatures used to normalize the absolute inlet temperatures when fitting the coefficients
+<code>coeQ</code> and <code>coeP</code>.
+In the formulation of Tang (2005) and EnergyPlus, both reference temperatures equal
+<i>283.15</i>&nbsp;K (<i>10</i>&nbsp;&deg;C).
+They must not be set to the catalog rated inlet temperatures unless <code>coeQ</code>
+and <code>coeP</code> were specifically regressed using those temperatures.
+</p>
+<h4>References</h4>
+<p>
+C. Tang.
+<i>
+Equation fit based models of water source heat pumps.
+</i>
+Master Thesis. Oklahoma State University, Oklahoma, USA. 2005.
+</p>
 </html>",
 revisions="<html>
 <ul>
 <li>
 November 25, 2026, by Michael Wetter:<br/>
-Added default value of <i>283.15</i>&nbsp;K to <code>TRefLoa</code> and <code>TRefSou</code>.<br/>
+Added default value of <i>283.15</i>&nbsp;K to <code>TRefLoa</code> and <code>TRefSou</code>,
+and clarified their meaning in the documentation.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
 </li>
