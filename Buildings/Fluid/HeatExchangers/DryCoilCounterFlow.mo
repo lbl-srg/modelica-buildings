@@ -3,8 +3,8 @@ model DryCoilCounterFlow
   "Counterflow coil with discretization along the flow paths and without humidity condensation"
   extends Buildings.Fluid.Interfaces.PartialFourPortInterface(show_T=false);
   extends Buildings.Fluid.Interfaces.FourPortFlowResistanceParameters(
-    final computeFlowResistance1=false,
-    final computeFlowResistance2=false,
+    final computeFlowResistance1=(abs(dp1_nominal) > Modelica.Constants.eps),
+    final computeFlowResistance2=(abs(dp2_nominal) > Modelica.Constants.eps),
     from_dp1=false,
     from_dp2=false);
 
@@ -135,19 +135,23 @@ protected
     each allowFlowReversal2=allowFlowReversal2,
     each tau1=tau1/nEle,
     each m1_flow_nominal=m1_flow_nominal,
+    each m1_flow_small=m1_flow_small,
     each n1=n1,
-    each tau2=tau2,
+    each tau2=tau2/nEle,
     each m2_flow_nominal=m2_flow_nominal,
+    each m2_flow_small=m2_flow_small,
     each n2=n2,
-    each tau_m=tau_m/nEle,
+    each tau_m=tau_m,
     each UA_nominal=UA_nominal/nEle,
     each energyDynamics=energyDynamics,
     initialize_p1 = {(i == 1 and (not Medium1.singleState)) for i in 1:nEle},
-    initialize_p2 = {(i == 1 and (not Medium2.singleState)) for i in 1:nEle},
+    initialize_p2 = {(i == nEle and (not Medium2.singleState)) for i in 1:nEle},
     each deltaM1=deltaM1,
     each deltaM2=deltaM2,
     each from_dp1=from_dp1,
     each from_dp2=from_dp2,
+    each linearizeFlowResistance1=linearizeFlowResistance1,
+    each linearizeFlowResistance2=linearizeFlowResistance2,
     dp1_nominal={if i == 1 then dp1_nominal else 0 for i in 1:nEle},
     dp2_nominal={if i == nEle then dp2_nominal else 0 for i in 1:nEle})
     "Heat exchanger element"
@@ -175,7 +179,7 @@ protected
 
   Modelica.Blocks.Sources.RealExpression THA2(
     y=if airSideTemperatureDependent then
-        if allowFlowReversal1 then
+        if allowFlowReversal2 then
           if energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState then
             temSen_2.T
           else
@@ -328,6 +332,15 @@ rather may be considered as approximated by these heat conductors.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Divided <code>tau2</code> by <code>nEle</code>, removed duplicate division of
+<code>tau_m</code> by <code>nEle</code>, propagated flow resistance parameters
+to <code>ele</code>, and used <code>allowFlowReversal2</code> in
+<code>THA2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 22, 2026, by Michael Wetter:<br/>
 Updated Dialog annotations, and revised heat exchanger models to consistently expose parameters

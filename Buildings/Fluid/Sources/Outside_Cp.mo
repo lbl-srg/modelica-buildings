@@ -33,7 +33,7 @@ equation
     *Medium.density(Medium.setState_pTX(
       p=pWea,
       T=T_in_internal,
-      X=Medium.X_default));
+      X=X_in_internal));
   pTot = pWea + pWin;
 
   connect(weaBus.winSpe, vWin);
@@ -71,6 +71,12 @@ wind pressure coefficient is obtained from the input connector
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Used outdoor air composition <code>X_in_internal</code> instead of <code>Medium.X_default</code> when computing wind pressure air density.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 January 24, 2019, by Michael Wetter:<br/>
 Changed model to use new base class.

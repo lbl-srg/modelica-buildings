@@ -24,8 +24,7 @@ partial block PartialCoilInterface "Partial block for DX coil"
   Modelica.Blocks.Interfaces.RealOutput EIR "Energy Input Ratio"
      annotation (Placement(transformation(extent={{100,70},{120,90}})));
   Modelica.Blocks.Interfaces.RealOutput Q_flow(
-    max=0,
-    unit="W") "Total cooling capacity"
+    unit="W") "Total capacity"
      annotation (Placement(transformation(extent={{100,30},{120,50}})));
 
 
@@ -43,6 +42,13 @@ Buildings.Fluid.DXSystems.Cooling.BaseClasses.DXCooling</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Removed <code>max=0</code> attribute on <code>Q_flow</code> for compatibility
+with DX heating coils.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 13, 2017, by Michael Wetter:<br/>
 Removed connectors that are no longer needed.

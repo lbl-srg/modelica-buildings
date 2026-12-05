@@ -68,7 +68,7 @@ protected
     Falling=-1/strokeTime,
     Td=0.001*strokeTime,
     initType=init,
-    y_start=y_start,
+    y_start=yOutMin_start,
     strict=true) if use_strokeTime
     "Actuator position for minimum outdoor air flow"
     annotation (Placement(transformation(extent={{-56,81},{-42,95}})));
@@ -134,6 +134,12 @@ equation
 defaultComponentName="eco",
 Documentation(revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Propagated <code>yOutMin_start</code> to <code>actPosOutMin.y_start</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 September 11, 2024, by Michael Wetter:<br/>
 Renamed parameters to <code>use_strokeTime</code> and <code>strokeTime</code>,

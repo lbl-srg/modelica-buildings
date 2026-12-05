@@ -198,6 +198,43 @@ have been <b style=\"color:blue\">improved</b> in a
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4905\">Buildings, #4905</a>.
     </td>
 </tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters.Racks.Air</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.DataCenters.Racks.Air.Rack_P
+    </td>
+    <td valign=\"top\">Added minimum fan speed parameter <code>yMin</code> for outlet temperature control.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters.Racks.FanControllers</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.DataCenters.Racks.FanControllers.OutletTemperature
+    </td>
+    <td valign=\"top\">Exposed parameters <code>yMin</code> and <code>xi_start</code> for the PI controller.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters.Racks.Hybrid.BaseClasses</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.DataCenters.Racks.Hybrid.BaseClasses.Air<br/>
+                       Buildings.Fluid.DataCenters.Racks.Hybrid.BaseClasses.AirLiquid
+    </td>
+    <td valign=\"top\">Exposed minimum fan speed parameter <code>yMin</code> for outlet temperature control.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters.Racks.Liquid.Data</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.DataCenters.Racks.Liquid.Data.Generic<br/>
+                       Buildings.Fluid.DataCenters.Racks.Liquid.Data.OCP_1kW_OAM_PG25<br/>
+                       Buildings.Fluid.DataCenters.Racks.Liquid.Data.OCP_1kW_OAM_Water
+    </td>
+    <td valign=\"top\">Added optional parameter <code>PColPla_nominal</code> to specify the nominal heat
+                       flow rate of a single cold plate, and set <code>PColPla_nominal=1000</code> in the
+                       1 kW Open Accelerator Module data records.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.Geothermal</b>
     </td>
 </tr>
@@ -205,6 +242,16 @@ have been <b style=\"color:blue\">improved</b> in a
     </td>
     <td valign=\"top\">Improved the python interface code to avoid permission error.<br/>
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4783\">issue 4783</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.HeatPumps.Data.EquationFitReversible.BaseClasses</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.HeatPumps.Data.EquationFitReversible.BaseClasses.HeatingCoolingData
+    </td>
+    <td valign=\"top\">Added default value of <i>283.15</i>&nbsp;K to <code>TRefLoa</code> and <code>TRefSou</code>,
+                       and clarified their meaning in the documentation.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
     </td>
 </tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.HeatPumps.ModularReversible.RefrigerantCycle.BaseClasses</b>
@@ -459,6 +506,36 @@ that can lead to wrong simulation results):
                        This is for <a href=\"https://www.github.com/lbl-srg/modelica-buildings/issues/4800\">issue #4800</a>.
     </td>
 </tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.HeatPumps</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.HeatPumps.EquationFitReversible
+    </td>
+    <td valign=\"top\">Set <code>Q_flow_set</code> to zero at zero or reverse load flow.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.HeatPumps.BaseClasses</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.HeatPumps.BaseClasses.EquationFitReversible
+    </td>
+    <td valign=\"top\">Bounded <code>QRel_flow</code> and <code>PRel</code> above zero, preserved the sign of
+                       <code>QLoa_flow</code> in each operating mode, and gated capacity to zero when either
+                       fluid stream has zero or reverse flow.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.HeatPumps.Data.EquationFitReversible</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.HeatPumps.Data.EquationFitReversible.Trane_Axiom_EXW240
+    </td>
+    <td valign=\"top\">Corrected normalization reference temperatures <code>TRefLoa</code> and <code>TRefSou</code>
+                       to <i>283.15</i>&nbsp;K to match the Tang (2005) equation-fit coefficients.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.ThermalZones.Detailed.BaseClasses</b>
     </td>
 </tr>
@@ -520,6 +597,15 @@ units are wrong or errors in documentation):
 <tr><td valign=\"top\">Buildings.Fluid.DataCenters.Racks.Liquid.Data.OCP_1kW_OAM_Water
     </td>
     <td valign=\"top\">Corrected <code>defaultComponentName</code> from <code>datTheRes</code> to <code>dat</code>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.HeatPumps.Validation</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.HeatPumps.Validation.EquationFitReversible_EnergyPlus
+    </td>
+    <td valign=\"top\">Corrected swapped column indices and signs in <code>QSou_flow_EP</code> and <code>QLoa_flow_EP</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
     </td>
 </tr>
 </table>

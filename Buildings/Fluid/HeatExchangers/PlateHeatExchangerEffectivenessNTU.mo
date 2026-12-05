@@ -37,14 +37,18 @@ model PlateHeatExchangerEffectivenessNTU
 
 equation
   // Convective heat transfer coefficients
- hA1 = hA1_nominal * Buildings.Utilities.Math.Functions.regNonZeroPower(
-   x = m1_flow/m1_flow_nominal,
-   n = nCon1,
-   delta = 0.1);
- hA2 = hA2_nominal * Buildings.Utilities.Math.Functions.regNonZeroPower(
-   x = m2_flow/m2_flow_nominal,
-   n = nCon2,
-   delta = 0.1);
+  hA1 = if nCon1 > 1E-6 then
+    hA1_nominal * Buildings.Utilities.Math.Functions.regNonZeroPower(
+      x = m1_flow/m1_flow_nominal,
+      n = nCon1,
+      delta = 0.1)
+    else hA1_nominal;
+  hA2 = if nCon2 > 1E-6 then
+    hA2_nominal * Buildings.Utilities.Math.Functions.regNonZeroPower(
+      x = m2_flow/m2_flow_nominal,
+      n = nCon2,
+      delta = 0.1)
+    else hA2_nominal;
   annotation (
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
             100}}), graphics={
@@ -173,6 +177,13 @@ Buildings.Fluid.MassExchangers.ConstantEffectiveness</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Handled <code>nCon1 == 0</code> and <code>nCon2 == 0</code> without calling
+<code>regNonZeroPower</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 19, 2026, by Michael Wetter:<br/>
 Renamed exponents for convective heat transfer coefficients from <code>n1</code> and <code>n2</code> to <code>nCon1</code> and <code>nCon2</code>.<br/>

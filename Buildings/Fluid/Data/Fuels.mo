@@ -5,7 +5,7 @@ package Fuels "Package with properties of fuels"
   record NaturalGasLowerHeatingValue = Buildings.Fluid.Data.Fuels.Generic (
       h=50E6,
       d=0.84,
-      mCO2=2.23) "Natural gas, lower heating value"
+      mCO2=2.75) "Natural gas, lower heating value"
     annotation (
       defaultComponentPrefixes="parameter",
       defaultComponentName="datFue");
@@ -88,6 +88,12 @@ that are released per kilogram fuel that is burnt.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected <code>mCO2</code> in <code>NaturalGasLowerHeatingValue</code> from volumetric value <code>2.23</code> to mass-based value <code>2.75</code> kg/kg.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 22, 2011, by Michael Wetter:<br/>
 First implementation.

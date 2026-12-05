@@ -1,7 +1,7 @@
-last-generated=2023-05-02
+last-generated=2026-11-30
 statistics-initialization=
 {
-  "nonlinear": "1",
+  "nonlinear": "1, 1",
   "numerical Jacobians": "0"
 }
 statistics-simulation=
@@ -11,5 +11,5 @@ statistics-simulation=
   "numerical Jacobians": "0"
 }
 time=[0e+00, 6e+01]
-uacp.UAcp=[2.395015239715576e+00, 2.395015239715576e+00]
-uacp.bypass_nominal=[2.025685757398605e-01, 2.025685757398605e-01]
+uacp.UAcp=[2.68747878074646e+00, 2.68747878074646e+00]
+uacp.bypass_nominal=[1.66684478521347e-01, 1.66684478521347e-01]

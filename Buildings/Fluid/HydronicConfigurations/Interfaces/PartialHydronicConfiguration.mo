@@ -23,19 +23,19 @@ model PartialHydronicConfiguration
     annotation (Dialog(group="Nominal condition"));
 
   parameter Modelica.Units.SI.PressureDifference dp1_nominal(
-    displayUnit="Pa",
-    start=0)
+    min=0,
+    displayUnit="Pa") = 0
     "Primary circuit pressure differential at design conditions"
     annotation (Dialog(group="Nominal condition", enable=use_dp1));
 
   parameter Modelica.Units.SI.PressureDifference dp2_nominal(
-    displayUnit="Pa",
-    start=0)
+    min=0,
+    displayUnit="Pa") = 0
     "Consumer circuit pressure differential at design conditions"
     annotation (Dialog(group="Nominal condition", enable=use_dp2));
 
   parameter Real n(min=1, max=2) = 2
-    "Flow exponent, n1=1 for laminar, n1=2 for turbulent"
+    "Flow exponent, n=1 for laminar, n=2 for turbulent"
     annotation(Evaluate=true);
 
   parameter Buildings.Fluid.HydronicConfigurations.Types.ValveCharacteristic typCha=
@@ -119,7 +119,7 @@ model PartialHydronicConfiguration
     choicesAllMatching=true);
 
   parameter Modelica.Units.SI.MassFlowRate mPum_flow_nominal=m2_flow_nominal
-    "Pump head at design conditions"
+    "Pump mass flow rate at design conditions"
     annotation (Dialog(group="Pump",
       enable=not use_siz and typPum<>Buildings.Fluid.HydronicConfigurations.Types.Pump.None));
 
@@ -336,19 +336,10 @@ protected
     or typPum<>Buildings.Fluid.HydronicConfigurations.Types.Pump.None
     "Set to true if an analog input is used as a control mode selector"
     annotation(Dialog(group="Configuration"), Evaluate=true);
-
-  Medium.ThermodynamicState state_a1_inflow=
-    Medium.setState_phX(port_a1.p, inStream(port_a1.h_outflow), inStream(port_a1.Xi_outflow))
-    "state for medium inflowing through port_a1";
-  Medium.ThermodynamicState state_b1_inflow=
-    Medium.setState_phX(port_b1.p, inStream(port_b1.h_outflow), inStream(port_b1.Xi_outflow))
-    "state for medium inflowing through port_b1";
-  Medium.ThermodynamicState state_a2_inflow=
-    Medium.setState_phX(port_a2.p, inStream(port_a2.h_outflow), inStream(port_a2.Xi_outflow))
-    "state for medium inflowing through port_a2";
-  Medium.ThermodynamicState state_b2_inflow=
-    Medium.setState_phX(port_b2.p, inStream(port_b2.h_outflow), inStream(port_b2.Xi_outflow))
-    "state for medium inflowing through port_b2";
+  final parameter Boolean lumFloRes=
+    use_lumFloRes and abs(n - 2) < 1E-5
+    "True if quadratic flow resistances can be lumped into control valve"
+    annotation(Evaluate=true);
 
   final parameter Modelica.Units.SI.Density rho_default=Medium.density_pTX(
       p=Medium.p_default,
@@ -387,6 +378,12 @@ class.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Added default values for <code>dp1_nominal</code> and <code>dp2_nominal</code>, disabled quadratic resistance lumping into valves when <code>n &lt;&gt; 2</code>, removed unused outflow stream states, and corrected parameter descriptions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

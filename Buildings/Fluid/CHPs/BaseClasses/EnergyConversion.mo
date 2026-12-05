@@ -76,7 +76,7 @@ protected
     final y=opeMod ==CHPs.BaseClasses.Types.Mode.WarmUp or
             opeMod ==CHPs.BaseClasses.Types.Mode.Normal)
     "True if active mode is (warm-up or normal)"
-    annotation (Placement(transformation(extent={{-100,90},{-80,110}})));
+    annotation (Placement(transformation(extent={{-100,12},{-80,32}})));
   Buildings.Controls.OBC.CDL.Reals.Switch switch2
     "Switch between warm-up and normal value"
     annotation (Placement(transformation(extent={{80,82},{100,102}})));
@@ -85,7 +85,10 @@ protected
     annotation (Placement(transformation(extent={{80,10},{100,30}})));
   Buildings.Controls.OBC.CDL.Reals.Switch switch4
     "Switch between warm-up and normal value"
-    annotation (Placement(transformation(extent={{80,-50},{100,-30}})));
+    annotation (Placement(transformation(extent={{80,-42},{100,-22}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiAirAct
+    "Zero combustion air flow when engine is inactive"
+    annotation (Placement(transformation(extent={{114,-50},{134,-30}})));
   Buildings.Controls.OBC.CDL.Reals.Switch switch5
     "Switch between warm-up and normal value"
     annotation (Placement(transformation(extent={{80,-110},{100,-90}})));
@@ -138,7 +141,8 @@ equation
   connect(PEle, switch.u1) annotation (Line(points={{-160,120},{-70,120},{-70,
           108},{-62,108}},
                      color={0,0,127}));
-  connect(booExp.y, switch.u2) annotation (Line(points={{-79,100},{-62,100}},
+  connect(booExp.y, switch.u2) annotation (Line(points={{-79,22},{-74,22},{-74,
+          100},{-62,100}},
           color={255,0,255}));
   connect(switch.y, opeModBas.PEle) annotation (Line(points={{-38,100},{-30,100},
           {-30,-24},{-22,-24}},
@@ -151,18 +155,27 @@ equation
           color={0,0,127}));
   connect(switch3.y, mFue_flow) annotation (Line(points={{102,20},{160,20}},
           color={0,0,127}));
-  connect(switch4.y, mAir_flow) annotation (Line(points={{102,-40},{160,-40}},
+  connect(switch4.y, swiAirAct.u1) annotation (Line(points={{102,-32},{112,-32}},
+          color={0,0,127}));
+  connect(booExp.y, swiAirAct.u2) annotation (Line(points={{-79,22},{-46,22},{
+          -46,8},{106,8},{106,-40},{112,-40}},
+          color={255,0,255}));
+  connect(const.y, swiAirAct.u3) annotation (Line(points={{-78,70},{104,70},{
+          104,-48},{112,-48}},
+          color={0,0,127}));
+  connect(swiAirAct.y, mAir_flow) annotation (Line(points={{136,-40},{160,-40}},
           color={0,0,127}));
   connect(switch5.y, QGen_flow)
     annotation (Line(points={{102,-100},{160,-100}}, color={0,0,127}));
-  connect(opeModBas.mFue_flow, switch3.u3) annotation (Line(points={{2,-24},{60,
-          -24},{60,12},{78,12}},color={0,0,127}));
+  connect(opeModBas.mFue_flow, switch3.u3) annotation (Line(points={{2,-24},{14,
+          -24},{14,-18},{60,-18},{60,12},{78,12}},
+                                color={0,0,127}));
   connect(opeModWarUpEngTem.mFue_flow, switch3.u1) annotation (Line(points={{2,-67},
           {26,-67},{26,28},{78,28}}, color={0,0,127}));
   connect(opeModBas.mAir_flow, switch4.u3) annotation (Line(points={{2,-30},{60,
-          -30},{60,-48},{78,-48}}, color={0,0,127}));
+          -30},{60,-40},{78,-40}}, color={0,0,127}));
   connect(opeModWarUpEngTem.mAir_flow, switch4.u1) annotation (Line(points={{2,-73},
-          {40,-73},{40,-32},{78,-32}},  color={0,0,127}));
+          {40,-73},{40,-24},{78,-24}},  color={0,0,127}));
   connect(opeModWarUpEngTem.QGen_flow, switch5.u1) annotation (Line(points={{2,-78},
           {32,-78},{32,-92},{78,-92}},      color={0,0,127}));
   connect(opeModBas.QGen_flow, switch5.u3) annotation (Line(points={{2.2,-36},{54,
@@ -187,16 +200,18 @@ equation
                       color={255,0,255}));
   connect(and1.y, switch3.u2) annotation (Line(points={{2,-112},{70,-112},{70,20},
           {78,20}}, color={255,0,255}));
-  connect(and1.y, switch4.u2) annotation (Line(points={{2,-112},{70,-112},{70,-40},
-          {78,-40}}, color={255,0,255}));
+  connect(and1.y, switch4.u2) annotation (Line(points={{2,-112},{70,-112},{70,
+          -32},{78,-32}},
+                     color={255,0,255}));
   connect(and1.y, switch5.u2) annotation (Line(points={{2,-112},{70,-112},{70,-100},
           {78,-100}}, color={255,0,255}));
-  connect(wamUpMod.y, switch2.u2) annotation (Line(points={{-79,40},{-60,40},{-60,
-          92},{78,92}}, color={255,0,255}));
+  connect(wamUpMod.y, switch2.u2) annotation (Line(points={{-79,40},{-34,40},{
+          -34,92},{78,92}},
+                        color={255,0,255}));
   connect(dumTimDelFue.y, switch3.u1) annotation (Line(points={{2,62},{26,62},{26,
           28},{78,28}}, color={0,0,127}));
 
-  connect(switch4.u1, dumTimDelAir.y) annotation (Line(points={{78,-32},{40,-32},
+  connect(switch4.u1, dumTimDelAir.y) annotation (Line(points={{78,-24},{40,-24},
           {40,30},{2,30}}, color={0,0,127}));
   connect(switch5.u1, dumTimDelGen.y) annotation (Line(points={{78,-92},{32,-92},
           {32,0},{2,0}}, color={0,0,127}));
@@ -221,6 +236,12 @@ combustion engines).
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Set combustion air mass flow rate <code>mAir_flow</code> to zero when the engine is not in warm-up or normal mode.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 31, 2026, by Michael Wetter:<br/>
 Corrected unit propagation error that causes Dymola 2026x to not show certain units.<br/>

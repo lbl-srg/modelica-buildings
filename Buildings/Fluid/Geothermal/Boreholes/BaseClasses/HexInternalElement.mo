@@ -10,12 +10,12 @@ model HexInternalElement "Internal part of a borehole"
     vol1(final energyDynamics=energyDynamics,
          final massDynamics=energyDynamics,
          final prescribedHeatFlowRate=false,
-         final V=m2_flow_nominal*tau2/rho2_nominal,
+         final V=m1_flow_nominal*tau1/rho1_nominal,
          final m_flow_small=m1_flow_small),
     final vol2(final energyDynamics=energyDynamics,
          final massDynamics=energyDynamics,
          final prescribedHeatFlowRate=false,
-         final V=m1_flow_nominal*tau1/rho1_nominal,
+         final V=m2_flow_nominal*tau2/rho2_nominal,
          final m_flow_small=m2_flow_small));
 
   replaceable package Medium = Modelica.Media.Interfaces.PartialMedium
@@ -36,7 +36,7 @@ model HexInternalElement "Internal part of a borehole"
     "Thermal conductivity of the tubes" annotation (Dialog(group="Pipes"));
   parameter Modelica.Units.SI.Length eTub=0.002 "Thickness of the tubes"
     annotation (Dialog(group="Pipes"));
-  parameter Modelica.Units.SI.ThermalConductivity kSoi
+  parameter Modelica.Units.SI.ThermalConductivity kSoi=matSoi.k
     "Thermal conductivity of the soil used for the calculation of the internal interference resistance";
 
   parameter Modelica.Units.SI.Temperature TFil_start=283.15
@@ -58,6 +58,7 @@ model HexInternalElement "Internal part of a borehole"
     T(final start=TFil_start,
       fixed=(energyDynamics == Modelica.Fluid.Types.Dynamics.FixedInitial)),
     der_T(fixed=(energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyStateInitial)))
+    if not (energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState)
     "Heat capacity of the filling material"  annotation (
       Placement(transformation(
         extent={{-90,36},{-70,16}},
@@ -67,6 +68,7 @@ model HexInternalElement "Internal part of a borehole"
     T(final start=TFil_start,
       fixed=(energyDynamics == Modelica.Fluid.Types.Dynamics.FixedInitial)),
     der_T(fixed=(energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyStateInitial)))
+    if not (energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState)
     "Heat capacity of the filling material" annotation (
       Placement(transformation(
         extent={{-90,-36},{-70,-16}},
@@ -157,7 +159,7 @@ initial equation
     rTub=rTub,
     eTub=eTub,
     xC=xC,
-    kSoi=matSoi.k,
+    kSoi=kSoi,
     kFil=matFil.k,
     kTub=kTub);
 
@@ -174,12 +176,12 @@ equation
       points={{-26,28},{-20,28},{-20,38},{-8,38}},
       color={191,0,0},
       smooth=Smooth.None));
-  connect(capFil1.port, Rgb1.port_a) annotation (Line(
-      points={{-8,38},{52,38}},
+  connect(Rpg1.port_b, Rgb1.port_a) annotation (Line(
+      points={{-26,28},{-20,28},{-20,38},{52,38}},
       color={191,0,0},
       smooth=Smooth.None));
-  connect(capFil1.port, Rgg.port_a) annotation (Line(
-      points={{-8,38},{20,38},{20,14}},
+  connect(Rpg1.port_b, Rgg.port_a) annotation (Line(
+      points={{-26,28},{-20,28},{-20,38},{20,38},{20,14}},
       color={191,0,0},
       smooth=Smooth.None));
   connect(Rgb1.port_b, port) annotation (Line(
@@ -198,12 +200,12 @@ equation
       points={{-80,-28},{-86,-28},{-86,-46},{20,-46},{20,-60},{12,-60}},
       color={191,0,0},
       smooth=Smooth.None));
-  connect(capFil2.port, Rgb2.port_a) annotation (Line(
-      points={{-8,-28},{52,-28}},
+  connect(Rpg2.port_b, Rgb2.port_a) annotation (Line(
+      points={{-24,-28},{52,-28}},
       color={191,0,0},
       smooth=Smooth.None));
-  connect(Rgg.port_b, capFil2.port) annotation (Line(
-      points={{20,-10},{20,-28},{-8,-28}},
+  connect(Rgg.port_b, Rpg2.port_b) annotation (Line(
+      points={{20,-10},{20,-28},{-24,-28}},
       color={191,0,0},
       smooth=Smooth.None));
   connect(Rgb2.port_b, port) annotation (Line(
@@ -277,6 +279,15 @@ International Journal Of Energy Research, 35:312&ndash;320, 2011.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected swapped fluid volume parameters on <code>vol1</code> and
+<code>vol2</code>, passed parameter <code>kSoi</code> to
+<code>singleUTubeResistances</code>, and removed grout capacitors when
+<code>energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 May 6, 2015, by Michael Wetter:<br/>
 Removed assignement of <code>vol.allowFlowReversal</code> as this is
