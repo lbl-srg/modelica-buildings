@@ -164,7 +164,7 @@ equation
         "Simulate and plot"),
     experiment(
       StopTime=20000.0,
-      Tolerance=1e-08),
+      Tolerance=1e-06),
     Icon(
       graphics={
         Ellipse(
