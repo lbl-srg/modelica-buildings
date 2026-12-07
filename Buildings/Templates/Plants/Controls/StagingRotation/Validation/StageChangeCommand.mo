@@ -84,11 +84,11 @@ model StageChangeCommand "Validation model for stage change logic"
     "Stage available signal"
     annotation (Placement(transformation(extent={{-130,-90},{-110,-70}})));
   Buildings.Controls.OBC.CDL.Logical.TrueFalseHold y1UpHol(
-    final falseHoldDuration=0, trueHoldDuration=100)
+    final falseHoldDuration=0, trueHoldDuration=10)
     "Hold stage up command for plotting"
     annotation (Placement(transformation(extent={{0,-42},{20,-22}})));
   Buildings.Controls.OBC.CDL.Logical.TrueFalseHold y1DowHol(
-    final falseHoldDuration=0, trueHoldDuration=100)
+    final falseHoldDuration=0, trueHoldDuration=10)
     "Hold stage down command for plotting"
     annotation (Placement(transformation(extent={{0,-70},{20,-50}})));
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter V_flow(

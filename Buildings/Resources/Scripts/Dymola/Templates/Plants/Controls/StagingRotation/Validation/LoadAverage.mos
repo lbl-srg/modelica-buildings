@@ -1,6 +1,6 @@
 simulateModel("Buildings.Templates.Plants.Controls.StagingRotation.Validation.LoadAverage",
     method="cvode",
-    tolerance=1e-8,
+    tolerance=1e-6,
     stopTime=2000.0,
     resultFile="LoadAverage");
 createPlot(
