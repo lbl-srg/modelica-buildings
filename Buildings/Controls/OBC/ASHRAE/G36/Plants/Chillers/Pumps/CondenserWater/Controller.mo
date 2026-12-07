@@ -227,7 +227,7 @@ the setpoint.
 revisions="<html>
 <ul>
 <li>
-November30, 2026, by Jianjun Hu:<br/>
+November 30, 2026, by Jianjun Hu:<br/>
 Added missing chiller number assignment.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4934\">issue 4934</a>.
