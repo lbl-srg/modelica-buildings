@@ -1,7 +1,6 @@
 within Buildings.Controls.OBC.Utilities;
 block PIDWithEnable
   "PID controller with enable signal"
-  extends Modelica.Blocks.Icons.Block;
   parameter Buildings.Controls.OBC.CDL.Types.SimpleController controllerType=
     Buildings.Controls.OBC.CDL.Types.SimpleController.PI
     "Type of controller";
@@ -133,6 +132,11 @@ equation
         extent={{-100,-100},{100,100}}),
       graphics={
         Rectangle(
+          extent={{-100,-100},{100,100}},
+          lineColor={0,0,127},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+        Rectangle(
           extent={{-6,40},{66,-6}},
           lineColor={255,255,255},
           fillColor={255,255,255},
@@ -141,30 +145,22 @@ equation
           visible=(controllerType==Buildings.Controls.OBC.CDL.Types.SimpleController.P),
           extent={{-30,64},{70,24}},
           textColor={0,0,0},
-          textString="P",
-          fillPattern=FillPattern.Solid,
-          fillColor={175,175,175}),
+          textString="P"),
         Text(
           visible=(controllerType==Buildings.Controls.OBC.CDL.Types.SimpleController.PI),
           extent={{-30,64},{70,24}},
           textColor={0,0,0},
-          textString="PI",
-          fillPattern=FillPattern.Solid,
-          fillColor={175,175,175}),
+          textString="PI"),
         Text(
           visible=(controllerType==Buildings.Controls.OBC.CDL.Types.SimpleController.PD),
           extent={{-30,64},{70,24}},
           textColor={0,0,0},
-          fillPattern=FillPattern.Solid,
-          fillColor={175,175,175},
           textString="P D"),
         Text(
           visible=(controllerType==Buildings.Controls.OBC.CDL.Types.SimpleController.PID),
           extent={{-30,64},{70,24}},
           textColor={0,0,0},
-          textString="PID",
-          fillPattern=FillPattern.Solid,
-          fillColor={175,175,175}),
+          textString="PID"),
         Polygon(
           points={{-80,74},{-88,52},{-72,52},{-80,74}},
           lineColor={192,192,192},
