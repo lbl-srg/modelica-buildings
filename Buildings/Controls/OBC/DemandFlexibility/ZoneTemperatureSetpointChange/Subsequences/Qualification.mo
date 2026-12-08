@@ -49,7 +49,7 @@ protected
     final t=TZonMax,
     final h=fill(TZonHys, nZon))
     if airConMod == Buildings.Controls.OBC.DemandFlexibility.Types.AirConditioningMode.Cooling
-    "Check if the zone temperature is less than the maximum zone temperature threshold"
+    "Check if the zone temperature is less than the maximum zone temperature threshold for cooling"
     annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
   Buildings.Controls.OBC.CDL.Logical.Not notStaZon[nZon]
     "Check if the zone is not starved"
@@ -67,7 +67,7 @@ protected
     final t=TZonMin,
     final h=fill(TZonHys, nZon))
     if airConMod == Buildings.Controls.OBC.DemandFlexibility.Types.AirConditioningMode.Heating
-    "Check if the zone temperature is less than the maximum zone temperature threshold"
+    "Check if the zone temperature is greater than the minimum zone temperature threshold for heating"
     annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
 
 equation
