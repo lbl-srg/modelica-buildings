@@ -144,6 +144,9 @@ protected
     "True when immediate restart from cool-down is not active"
     annotation (Placement(transformation(extent={{160,-218},{180,-198}})));
 
+public
+  inner Modelica.StateGraph.StateGraphRoot stateGraphRoot
+    annotation (Placement(transformation(extent={{180,20},{200,40}})));
 equation
   if plaOff.active then
     actMod = CHPs.BaseClasses.Types.Mode.Off;

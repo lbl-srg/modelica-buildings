@@ -59,16 +59,23 @@ protected
   Buildings.Fluid.CHPs.BaseClasses.AssertFuelFlow assFue(
     final dmFueMax_flow=per.dmFueMax_flow) if per.use_fuelRateLimit
     "Assert if fuel flow rate is outside boundaries"
-    annotation (Placement(transformation(extent={{110,30},{130,50}})));
+    annotation (Placement(transformation(extent={{116,30},{136,50}})));
   Buildings.Fluid.CHPs.BaseClasses.EnergyConversionNormal opeModBas(final per=
         per) "Typical energy conversion mode"
     annotation (Placement(transformation(extent={{-20,-40},{0,-20}})));
   Buildings.Fluid.CHPs.BaseClasses.EnergyConversionWarmUp opeModWarUpEngTem(
       final per=per) if not per.warmUpByTimeDelay "Warm-up by engine temperature"
     annotation (Placement(transformation(extent={{-20,-80},{0,-60}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant const(final k=0)
-    "Zero constant"
-    annotation (Placement(transformation(extent={{-100,60},{-80,80}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zeroP(
+    final k=0,
+    y(final unit="W"))
+    "Zero constant for power"
+    annotation (Placement(transformation(extent={{-100,82},{-80,102}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zero_m_flow(
+    final k=0,
+    y(final unit="kg/s"))
+    "Zero constant for mass flow rate"
+    annotation (Placement(transformation(extent={{80,-80},{100,-60}})));
   Buildings.Controls.OBC.CDL.Reals.Switch switch
     "Switch to zero power output if not in (normal or warm-up mode)"
     annotation (Placement(transformation(extent={{-60,90},{-40,110}})));
@@ -135,8 +142,7 @@ equation
   connect(opeModWarUpEngTem.TWatIn, TWatIn) annotation (Line(points={{-22,-67},{
           -100,-67},{-100,-20},{-160,-20}},
                                          color={0,0,127}));
-  connect(const.y, switch.u3) annotation (Line(points={{-78,70},{-70,70},{-70,
-          92},{-62,92}},
+  connect(zeroP.y, switch.u3) annotation (Line(points={{-78,92},{-62,92}},
                      color={0,0,127}));
   connect(PEle, switch.u1) annotation (Line(points={{-160,120},{-70,120},{-70,
           108},{-62,108}},
@@ -160,9 +166,6 @@ equation
   connect(booExp.y, swiAirAct.u2) annotation (Line(points={{-79,22},{-46,22},{
           -46,8},{106,8},{106,-40},{112,-40}},
           color={255,0,255}));
-  connect(const.y, swiAirAct.u3) annotation (Line(points={{-78,70},{104,70},{
-          104,-48},{112,-48}},
-          color={0,0,127}));
   connect(swiAirAct.y, mAir_flow) annotation (Line(points={{136,-40},{160,-40}},
           color={0,0,127}));
   connect(switch5.y, QGen_flow)
@@ -182,8 +185,8 @@ equation
           -36},{54,-108},{78,-108}},    color={0,0,127}));
   connect(mWat_flow, opeModWarUpEngTem.mWat_flow) annotation (Line(points={{-160,20},
           {-110,20},{-110,-62},{-22,-62}},     color={0,0,127}));
-  connect(switch3.y, assFue.mFue_flow) annotation (Line(points={{102,20},{104,20},
-          {104,40},{108,40}}, color={0,0,127}));
+  connect(switch3.y, assFue.mFue_flow) annotation (Line(points={{102,20},{108,20},
+          {108,40},{114,40}}, color={0,0,127}));
   connect(PEleTimeDel.y, switch2.u1) annotation (Line(points={{2,120},{60,120},{
           60,100},{78,100}},
                            color={0,0,127}));
@@ -215,6 +218,8 @@ equation
           {40,30},{2,30}}, color={0,0,127}));
   connect(switch5.u1, dumTimDelGen.y) annotation (Line(points={{78,-92},{32,-92},
           {32,0},{2,0}}, color={0,0,127}));
+  connect(zero_m_flow.y, swiAirAct.u3) annotation (Line(points={{102,-70},{110,
+          -70},{110,-48},{112,-48}}, color={0,0,127}));
 annotation (
   defaultComponentName="eneCon",
   Diagram(coordinateSystem(extent={{-140,-140},{140,140}})),
