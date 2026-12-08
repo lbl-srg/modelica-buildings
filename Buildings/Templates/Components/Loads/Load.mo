@@ -108,6 +108,7 @@ model Load
       iconTransformation(extent={{100,-90},{140,-50}})));
   Buildings.Fluid.Sources.Boundary_pT outAir(
     redeclare final package Medium=MediumAir,
+    final X={XAirEnt_nominal, 1 - XAirEnt_nominal},
     nPorts=1)
     "Pressure boundary condition at coil outlet"
     annotation(Placement(transformation(extent={{-10,-10},{10,10}},
@@ -124,6 +125,7 @@ model Load
   Buildings.Fluid.HeatExchangers.WetCoilEffectivenessNTU coi(
     redeclare final package Medium1=MediumLiq,
     redeclare final package Medium2=MediumAir,
+    final allowFlowReversal2=false,
     final energyDynamics=energyDynamics,
     final m1_flow_nominal=mLiq_flow_nominal,
     final m2_flow_nominal=mAir_flow_nominal,
@@ -369,6 +371,13 @@ signal <code>u</code>, with a minimum value of <code>u_min</code>.
 </html>",
     revisions="<html>
 <ul>
+<li>
+December 8, 2026, by Antoine Gautier:<br/>
+Disabled flow reversal on the air side of the coil and set the outlet air boundary
+to the entering air composition.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4952\">#4952</a>.
+</li>
 <li>
 December 8, 2025, by Antoine Gautier:<br/>
 First implementation.

@@ -219,6 +219,16 @@ have been <b style=\"color:blue\">improved</b> in a
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4836\">Buildings, #4836</a>.
     </td>
 </tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Examples.BaseClasses</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Examples.BaseClasses.Load
+    </td>
+    <td valign=\"top\">Disabled flow reversal on the air side of the coil and set the outlet air boundary
+                       to the entering air composition, to avoid a solver failure at initialization.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4952\">Buildings, #4952</a>.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.Interfaces</b>
     </td>
 </tr>
@@ -241,6 +251,16 @@ have been <b style=\"color:blue\">improved</b> in a
                        <code>T</code>. Fixed enthalpy initialization and trace substance
                        balance.<br/>
                        This is for <a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2220\">IBPSA, issue 2220</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Templates.Components.Loads</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Templates.Components.Loads.Load
+    </td>
+    <td valign=\"top\">Disabled flow reversal on the air side of the coil and set the outlet air boundary
+                       to the entering air composition, to avoid a solver failure at initialization.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4952\">Buildings, #4952</a>.
     </td>
 </tr>
 </table>

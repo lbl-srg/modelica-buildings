@@ -111,6 +111,7 @@ model Load "Model of a load on a hydronic circuit"
             140,-50}})));
   Sources.Boundary_pT outAir(
     redeclare final package Medium = MediumAir,
+    final X={XAirEnt_nominal,1 - XAirEnt_nominal},
     nPorts=2)
     "Pressure boundary condition at coil outlet"
     annotation (Placement(
@@ -131,6 +132,7 @@ model Load "Model of a load on a hydronic circuit"
   HeatExchangers.WetCoilEffectivenessNTU coi(
     redeclare final package Medium1 = MediumLiq,
     redeclare final package Medium2 = MediumAir,
+    final allowFlowReversal2=false,
     final energyDynamics=energyDynamics,
     final m1_flow_nominal=mLiq_flow_nominal,
     final m2_flow_nominal=mAir_flow_nominal,
@@ -175,6 +177,7 @@ model Load "Model of a load on a hydronic circuit"
   HeatExchangers.WetCoilEffectivenessNTU coiNom(
     redeclare final package Medium1 = MediumLiq,
     redeclare final package Medium2 = MediumAir,
+    final allowFlowReversal2=false,
     final m1_flow_nominal=mLiq_flow_nominal,
     final m2_flow_nominal=mAir_flow_nominal,
     show_T=true,
@@ -517,6 +520,13 @@ The load is modulated by varying the supply temperature set point.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 8, 2026, by Antoine Gautier:<br/>
+Disabled flow reversal on the air side of the coil and set the outlet air boundary
+to the entering air composition.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4952\">#4952</a>.
+</li>
 <li>
 June 30, 2022, by Antoine Gautier:<br/>
 First implementation.
