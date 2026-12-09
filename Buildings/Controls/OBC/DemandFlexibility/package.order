@@ -1,4 +1,5 @@
 ChillerSetpointReset
+CoolingValveLimiting
 FanSpeedLimiting
 Generic
 HVACFaultRules

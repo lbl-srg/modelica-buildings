@@ -1,0 +1,5 @@
+simulateModel("Buildings.Controls.OBC.DemandFlexibility.CoolingValveLimiting.Subsequences.Validation.Qualification", method="Cvode", tolerance=1e-06, stopTime=86400, resultFile="Qualification");
+createPlot(id=1, position={441, -19, 336, 382}, y={"qua.yQua[1]", "qua.yQua[2]", "qua.yQua[3]", "qua.yQua[4]", "qua.yQua[5]"}, range={0.0, 24.0, -0.1, 1.1}, grid=true, colors={{28,108,200}, {28,108,200}, {28,108,200}, {28,108,200}, {28,108,200}}, timeUnit="h");
+createPlot(id=2, position={-6, -17, 440, 379}, y={"qua.TZon[3]", "qua.TZonMax[3]"}, range={0.0, 26.0, 28.0, 30.5}, grid=true, subPlot=101, colors={{28,108,200}, {238,46,47}}, timeUnit="h", displayUnits={"degC", "degC"});
+createPlot(id=2, position={-6, -17, 440, 379}, y={"qua.RHum[4]", "qua.RHumMax[4]"}, range={0.0, 26.0, 0.5, 0.8}, grid=true, subPlot=102, colors={{28,108,200}, {238,46,47}}, timeUnit="h", displayUnits={"1", "1"});
+createPlot(id=2, position={-6, -17, 440, 379}, y={"qua.uAhuFau[5]", "qua.uAhuFau[2]"}, range={0.0, 26.0, -0.1, 1.1}, grid=true, subPlot=103, colors={{28,108,200}, {238,46,47}}, timeUnit="h");
