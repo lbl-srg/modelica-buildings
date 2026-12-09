@@ -143,6 +143,10 @@ protected
     required temperature for non-condensing boilers"
     annotation (Placement(transformation(extent={{-140,20},{-120,40}})));
 
+  Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.ZeroIndexCorrection zerIndCor
+    "Index corrector to ensure bounded index value input"
+    annotation (Placement(transformation(extent={{-100,12},{-80,32}})));
+
 equation
   connect(intRep.u, uStaSet)
     annotation (Line(points={{-122,-80},{-180,-80}}, color={255,127,0}));
@@ -156,10 +160,6 @@ equation
     annotation (Line(points={{-180,-20},{-142,-20}}, color={255,127,0}));
   connect(intToRea1.y, extIndSig.u)
     annotation (Line(points={{-118,-20},{-102,-20}}, color={0,0,127}));
-  connect(extIndSig.index, uStaSet) annotation (Line(points={{-90,-32},{-90,-34},
-          {-130,-34},{-130,-80},{-180,-80}}, color={255,127,0}));
-  connect(extIndSig.y, greThr1.u)
-    annotation (Line(points={{-78,-20},{-62,-20}}, color={0,0,127}));
   connect(greThr1.y, and2.u1) annotation (Line(points={{-38,-20},{110,-20},{110,
           -30},{118,-30}}, color={255,0,255}));
   connect(logSwi.y, yHotWatSupTemRes)
@@ -196,6 +196,14 @@ equation
     annotation (Line(points={{42,-60},{48,-60}}, color={0,0,127}));
   connect(reaToInt.y, intLesThr.u)
     annotation (Line(points={{72,-60},{78,-60}}, color={255,127,0}));
+  connect(uStaSet, zerIndCor.uInd) annotation (Line(points={{-180,-80},{-130,-80},
+          {-130,-56},{-110,-56},{-110,26},{-102,26}}, color={255,127,0}));
+  connect(zerIndCor.yIndMod, extIndSig.index) annotation (Line(points={{-78,26},
+          {-70,26},{-70,-42},{-90,-42},{-90,-32}}, color={255,127,0}));
+  connect(extIndSig.y, zerIndCor.uVal) annotation (Line(points={{-78,-20},{-72,-20},
+          {-72,-2},{-112,-2},{-112,18},{-102,18}}, color={0,0,127}));
+  connect(zerIndCor.yValMod, greThr1.u) annotation (Line(points={{-78,18},{-68,18},
+          {-68,-20},{-62,-20}}, color={0,0,127}));
 annotation (
   defaultComponentName="hotWatSupTemRes",
   Icon(graphics={
