@@ -68,8 +68,12 @@ protected
     "Convective heat transfer correction for flow rate and temperatures"
     annotation (Placement(transformation(extent={{0,-40},{20,-20}})));
 
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter mAirFlo(
-    final k=mAir_flow_nominal)
+  Modelica.Blocks.Sources.RealExpression mAirFlo(
+    final y=Buildings.Utilities.Math.Functions.spliceFunction(
+      pos=max(0, y)*mAir_flow_nominal,
+      neg=dat.fraFreCon*mAir_flow_nominal,
+      x=y - yMin + yMin/20,
+      deltax=yMin/20))
     "Air mass flow rate"
     annotation (Placement(transformation(extent={{-60,70},{-40,90}})));
 
@@ -88,12 +92,10 @@ equation
           {-120,-40}}, color={0,0,127}));
   connect(hA.T_2, TDryBul) annotation (Line(points={{-1,-33},{-88,-33},{-88,40},
           {-120,40}}, color={0,0,127}));
-  connect(mAirFlo.u, y)
-    annotation (Line(points={{-62,80},{-120,80}},                    color={0,0,127}));
   connect(hA.m2_flow, mAirFlo.y)
-    annotation (Line(points={{-1,-37},{-20,-37},{-20,80},{-38,80}},  color={0,0,127}));
+    annotation (Line(points={{-1,-37},{-20,-37},{-20,80},{-39,80}},  color={0,0,127}));
   connect(UA.mAir_flow, mAirFlo.y) annotation (Line(points={{59,7},{-20,7},{-20,
-          80},{-38,80}}, color={0,0,127}));
+          80},{-39,80}}, color={0,0,127}));
   connect(UA.y, y) annotation (Line(points={{59,10},{-80,10},{-80,80},{-120,80}},
         color={0,0,127}));
   connect(UA.mCoo_flow, m_flow) annotation (Line(points={{59,4},{48,4},{48,-80},
@@ -160,6 +162,13 @@ Buildings.Fluid.HeatExchangers.CoolingTowers.DryCooler</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Spliced air mass flow rate between forced-convection flow and free-convection
+flow <code>dat.fraFreCon*mAir_flow_nominal</code> around <code>yMin</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 27, 2026, by Michael Wetter:<br/>
 First implementation.

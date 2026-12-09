@@ -421,6 +421,8 @@ protected
     "CHW temperature used for load calculation (Delta-T with setpoint)";
   Real sigLoa=if use_TLoaLvgForCtl then 1 else - 1
     "Sign of Delta-T used for load calculation";
+  Modelica.Units.SI.Power PMod_min
+    "Standby power per module when system is enabled";
   Real ratCycShc(start=1)
     "Cycling ratio between SHC and single mode for load balancing";
   Integer nUniHeaShcRaw(start=0, fixed=true)
@@ -668,10 +670,13 @@ equation
       cat(1, {0}, QHeaInt_flow),
       cat(1, {0}, PLRHeaSor),
       QHeaSetRes_flow / nUniHea)));
+  else
+    PLRHea=0;
+  end if;
+  if nUniHea > 0 or nUniShc > 0 then
     PHeaInt=scaFacHea * Modelica.Blocks.Tables.Internal.getTable2DValueNoDer2(
       tabPHea, fill(THwTab, nPLRHea), fill(TAmbTab, nPLRHea));
   else
-    PLRHea=0;
     PHeaInt=fill(0, nPLRHea);
   end if;
   if nUniCoo > 0 then
@@ -679,10 +684,13 @@ equation
       abs(cat(1, {0}, QCooInt_flow)),
       cat(1, {0}, PLRCooSor),
       abs(QCooSetRes_flow / nUniCoo))));
+  else
+    PLRCoo = 0;
+  end if;
+  if nUniCoo > 0 or nUniShc > 0 then
     PCooInt=scaFacCoo * Modelica.Blocks.Tables.Internal.getTable2DValueNoDer2(
       tabPCoo, fill(TChwTab, nPLRCoo), fill(TAmbTab, nPLRCoo));
   else
-    PLRCoo = 0;
     PCooInt = fill(0, nPLRCoo);
   end if;
   // Calculate total heating and cooling flow rate and power
@@ -694,17 +702,21 @@ equation
   QCoo_flow = nUniCoo * Modelica.Math.Vectors.interpolate(
     cat(1, {0}, PLRCooSor), cat(1, {0}, QCooInt_flow), PLRCoo) +
     QCooShc_flow + QCooShcCyc_flow;
-  P = nUniHea * Modelica.Math.Vectors.interpolate(
-      cat(1, {0}, PLRHeaSor), cat(1, {0}, PHeaInt), PLRHea) +
+  PMod_min = if onHea or onCoo then P_min / nUni else 0;
+  P = (if onHea or onCoo then P_min else 0) +
+    nUniHea * Modelica.Math.Vectors.interpolate(
+      cat(1, {0}, PLRHeaSor), cat(1, {0}, PHeaInt .- PMod_min), PLRHea) +
     nUniCoo * Modelica.Math.Vectors.interpolate(
-      cat(1, {0}, PLRCooSor), cat(1, {0}, PCooInt), PLRCoo) +
-    nUniShc * (ratCycShc * Modelica.Math.Vectors.interpolate(
-      cat(1, {0}, PLRShcSor), cat(1, {0}, PShcInt), PLRShc) +
+      cat(1, {0}, PLRCooSor), cat(1, {0}, PCooInt .- PMod_min), PLRCoo) +
+    (if nUniShc > 0 then
+      (nUniShc - 1 + ratCycShc) * Modelica.Math.Vectors.interpolate(
+        cat(1, {0}, PLRShcSor), cat(1, {0}, PShcInt .- PMod_min), PLRShc) +
       (1 - ratCycShc) * (
         Modelica.Math.Vectors.interpolate(
-          cat(1, {0}, PLRHeaSor), cat(1, {0}, PHeaInt), PLRHeaShcCyc) +
+          cat(1, {0}, PLRHeaSor), cat(1, {0}, PHeaInt .- PMod_min), PLRHeaShcCyc) +
         Modelica.Math.Vectors.interpolate(
-          cat(1, {0}, PLRCooSor), cat(1, {0}, PCooInt), PLRCooShcCyc)));
+          cat(1, {0}, PLRCooSor), cat(1, {0}, PCooInt .- PMod_min), PLRCooShcCyc))
+    else 0);
 annotation (Dialog(tab="Advanced"),
 Documentation(
 info="<html>
@@ -1017,6 +1029,12 @@ YORK.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Evaluated <code>PHeaInt</code> and <code>PCooInt</code> when <code>nUniShc &gt; 0</code>, weighted SHC module power by <code>nUniShc - 1 + ratCycShc</code> so only a single module cycles into single mode, and included standby power <code>P_min</code> when compressors cycle off.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 November 2, 2026, by Michael Wetter:<br/>
 Introduced helper variable <code>timeTrigger</code> to avoid evaluating the same

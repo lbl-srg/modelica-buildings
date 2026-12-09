@@ -65,7 +65,7 @@ model Cycle "Organic Rankine cycle as a bottoming cycle"
     "Lower bound of working fluid flow rate"
     annotation(Dialog(group="Cycle"));
   parameter Modelica.Units.SI.MassFlowRate mWor_flow_hysteresis
-    = mWor_flow_min + (mWor_flow_max - mWor_flow_min) * 0.1
+    = (mWor_flow_max - mWor_flow_min) * 0.1
     "Hysteresis for turning off the cycle when flow too low"
     annotation(Dialog(group="Cycle"));
   parameter Modelica.Units.SI.Efficiency etaExp
@@ -100,7 +100,7 @@ model Cycle "Organic Rankine cycle as a bottoming cycle"
         iconTransformation(extent={{-10,-10},{10,10}},
         rotation=0,
         origin={110,-90})));
-  Modelica.Blocks.Interfaces.BooleanOutput on_actual
+  Modelica.Blocks.Interfaces.BooleanOutput on_actual(start=false)
     "Actual on off status of the cycle" annotation (Placement(transformation(
           extent={{100,-20},{140,20}}), iconTransformation(extent={{100,-10},{
             120,10}})));
@@ -484,6 +484,12 @@ Pure and pseudo-pure fluid thermophysical property evaluation and the open-sourc
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Removed duplicate <code>mWor_flow_min</code> offset in default value of <code>mWor_flow_hysteresis</code> and added <code>start=false</code> to <code>on_actual</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 January 29, 2024, by Hongxiang Fu:<br/>
 First implementation. This is for

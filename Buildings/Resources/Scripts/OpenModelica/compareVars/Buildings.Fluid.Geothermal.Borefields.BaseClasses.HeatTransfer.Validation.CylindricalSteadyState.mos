@@ -1,0 +1,6 @@
+compareVars :=
+  {
+    "soiSma.port_a.Q_flow",
+    "soiLar.port_a.Q_flow",
+    "QAna_flow"
+  };

@@ -16,7 +16,7 @@ model OneUTube "Single U-tube borehole heat exchanger"
     each final n1=n,
     each final n2=n,
     each final mSenFac=mSenFac,
-    final dp1_nominal={if i == 1 then dp_nominal else 0 for i in 1:nSeg},
+    final dp1_nominal={if i == 1 and computeFlowResistance then dp_nominal else 0 for i in 1:nSeg},
     each final dp2_nominal=0,
     each final m1_flow_nominal=m_flow_nominal,
     each final m2_flow_nominal=m_flow_nominal,
@@ -115,6 +115,13 @@ except that different borefield data record is used.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Set <code>dp1_nominal</code> to zero when <code>computeFlowResistance</code>
+is false.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 22, 2026, by Jianjun Hu:<br/>
 First implementation.

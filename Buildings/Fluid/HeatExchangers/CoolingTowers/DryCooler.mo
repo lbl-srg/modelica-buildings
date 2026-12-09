@@ -2,7 +2,12 @@ within Buildings.Fluid.HeatExchangers.CoolingTowers;
 model DryCooler "Cooling tower model based on epsilon-NTU relation"
   extends Buildings.Fluid.HeatExchangers.CoolingTowers.BaseClasses.CoolingTowerVariableSpeed(
     final PFan_nominal=dat.PFan_nominal,
-    final m_flow_nominal = dat.Q_flow_nominal / cp_default / (dat.TCooOut_nominal - dat.TCooIn_nominal),
+    final m_flow_nominal = dat.Q_flow_nominal /
+      Medium.specificHeatCapacityCp(
+        Medium.setState_pTX(
+          p=Medium.p_default,
+          T=dat.TCooIn_nominal,
+          X=Medium.X_default)) / (dat.TCooOut_nominal - dat.TCooIn_nominal),
     final dp_nominal = dat.dp_nominal,
     final fanRelPow = dat.fanRelPow);
   parameter Buildings.Fluid.HeatExchangers.CoolingTowers.Data.DryCooler.Generic
@@ -91,6 +96,12 @@ Buildings.Fluid.HeatExchangers.CoolingTowers.Data.DryCooler.Generic</a>.
 </p>
 </html>", revisions = "<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Evaluated specific heat capacity in <code>m_flow_nominal</code> at <code>dat.TCooIn_nominal</code> for consistency with <code>DryCoolerUA</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 21, 2026, by Michael Wetter:<br/>
 First implementation.

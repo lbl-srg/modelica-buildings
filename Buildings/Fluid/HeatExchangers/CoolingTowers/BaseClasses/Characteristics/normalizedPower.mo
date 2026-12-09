@@ -4,14 +4,14 @@ function normalizedPower "Normalized flow vs. normalized power characteristics f
   input Characteristics.fan per "Fan relative power consumption";
   input Real r_V(unit="1") "Volumetric flow rate divided by nominal flow rate";
   input Real d[:] "Derivatives at support points for spline interpolation";
-  output Modelica.Units.SI.Efficiency r_P(max=1) "Normalized power consumption";
+  output Modelica.Units.SI.Efficiency r_P "Normalized power consumption";
 protected
 Integer n = size(per.r_V, 1) "Number of data points";
 Integer i "Integer to select data interval";
 
 algorithm
   if n == 1 then
-    r_P := per.r_V[1];
+    r_P := per.r_P[1];
   else
     // Compute index for power consumption
     i := 1;
@@ -57,6 +57,12 @@ If the data <i>d</i> define a monotone decreasing sequence, then
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Assigned <code>per.r_P[1]</code> when <code>n == 1</code> and removed upper bound <code>max=1</code> on <code>r_P</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 August 3, 2026, by Michael Wetter:<br/>
 Removed duplicate annotation.

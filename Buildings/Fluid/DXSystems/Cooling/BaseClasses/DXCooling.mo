@@ -40,6 +40,11 @@ model DXCooling "DX cooling coil operation "
   Modelica.Blocks.Interfaces.RealInput hEvaIn
     "Specific enthalpy of air entering the coil"
             annotation (Placement(transformation(extent={{-120,-87},{-100,-67}})));
+protected
+  Buildings.Utilities.Psychrometrics.TWetBul_TDryBulXi wetBulDry(
+    redeclare final package Medium = Medium)
+    "Wet-bulb temperature at incipient condensation for dry coil"
+    annotation (Placement(transformation(extent={{-66,-24},{-54,-12}})));
 equation
 
   connect(TConIn, wetCoi.TConIn)  annotation (Line(
@@ -62,8 +67,20 @@ equation
       points={{-110,5.55112e-16},{-68,5.55112e-16},{-68,50},{-51,50}},
       color={0,0,127},
       smooth=Smooth.None));
-  connect(TEvaIn, dryCoi.TEvaIn)  annotation (Line(
-      points={{-110,5.55112e-16},{-68,5.55112e-16},{-68,-70},{-51,-70}},
+  connect(TEvaIn, wetBulDry.TDryBul) annotation (Line(
+      points={{-110,0},{-68,0},{-68,-13.2},{-66.6,-13.2}},
+      color={0,0,127},
+      smooth=Smooth.None));
+  connect(p, wetBulDry.p) annotation (Line(
+      points={{-110,-24},{-68,-24},{-68,-22.8},{-66.6,-22.8}},
+      color={0,0,127},
+      smooth=Smooth.None));
+  connect(wetCoi.XADP, wetBulDry.Xi[1]) annotation (Line(
+      points={{-40,39},{-40,4},{-70,4},{-70,-18},{-66.6,-18}},
+      color={0,0,127},
+      smooth=Smooth.None));
+  connect(wetBulDry.TWetBul, dryCoi.TEvaIn) annotation (Line(
+      points={{-53.4,-18},{-52,-18},{-52,-70},{-51,-70}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(p, wetCoi.p)  annotation (Line(
@@ -159,6 +176,14 @@ may be from the dry coil, the wet coil, or a weighted average of the two.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Evaluated dry coil capacity and EIR curves at the incipient condensation
+wet-bulb temperature corresponding to <code>TEvaIn</code> and
+<code>wetCoi.XADP</code> instead of dry-bulb temperature.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 September 20, 2012 by Michael Wetter:<br/>
 Revised implementation.

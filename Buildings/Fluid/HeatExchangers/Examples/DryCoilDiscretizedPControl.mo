@@ -87,12 +87,13 @@ model DryCoilDiscretizedPControl
             80,36}})));
   Buildings.Fluid.Actuators.Motors.IdealMotor mot(tOpe=60) "Motor model"
     annotation (Placement(transformation(extent={{12,90},{32,110}})));
-  Buildings.Controls.Continuous.LimPID con(
-    k=1,
+  Buildings.Controls.OBC.CDL.Reals.PID con(
+    k=0.5,
     Ti=60,
-    controllerType=Modelica.Blocks.Types.SimpleController.P,
-    Td=60) "Controller"               annotation (Placement(transformation(
-          extent={{-20,90},{0,110}})));
+    controllerType=Buildings.Controls.OBC.CDL.Types.SimpleController.P,
+    Td=60)
+    "Controller"
+    annotation (Placement(transformation(extent={{-20,90},{0,110}})));
 equation
   connect(PSin_1.y, sin_1.p_in) annotation (Line(points={{161,100},{180,100},{
           180,68},{142,68}},
@@ -158,8 +159,14 @@ significantly higher computing time. In most applications, this level
 of modeling detail is not justified.
 </p>
 </html>",
-revisions="<html>
+revisions= "<html>
 <ul>
+<li>
+December 2, 2026, by Michael Wetter:<br/>
+Replaced controller with <code>Buildings.Controls.OBC.CDL.Reals.PID</code> and tuned proportional gain.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 22, 2014 by Michael Wetter:<br/>
 Removed <code>Modelica.Fluid.System</code>
