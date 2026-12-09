@@ -296,6 +296,10 @@
   optimica:
     comment: High solver tolerance required to avoid time out.
     rtol: 1.0e-07
+- model_name: Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Examples.InjectionTwoWayCheckValve
+  openmodelica:
+    comment: Timeout after 300 s.
+    simulate: false
 - model_name: Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Examples.DecouplingMixing
   openmodelica:
     comment: Timeout after 300 s. See also OpenModelica, issue 13341
