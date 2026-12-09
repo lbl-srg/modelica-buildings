@@ -314,10 +314,10 @@ the controller performs the following actions:
 </p>
 <ol>
 <li>
-All the enabled boilers are disabled, ie, <code>yBoi[nBoi]=false</code>.
+All the enabled boilers are disabled, i.e., <code>yBoi[nBoi]=false</code>.
 </li>
 <li>
-A time period <code>delBoiDis</code> after the boilers have been disabled,any
+A time period <code>delBoiDis</code> after the boilers have been disabled, any
 open hot water isolation valves are closed (if present) and any enabled pumps are disabled.
 </li>
 </ol>

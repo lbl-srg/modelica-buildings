@@ -56,7 +56,7 @@ block Configurator "Configures boiler staging"
 
   Buildings.Controls.OBC.CDL.Utilities.Assert assMes1(
     final message="The boilers must be tagged in order of design capacity if unequally sized")
-    "Asserts whether boilers are tagged in ascending order with regards to capacity"
+    "Asserts whether boilers are tagged in ascending order with regard to capacity"
     annotation (Placement(transformation(extent={{60,150},{80,170}})));
 
   Buildings.Controls.OBC.CDL.Reals.Subtract sub1[nBoi]

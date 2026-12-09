@@ -27,12 +27,12 @@ block EnableBoiler
        iconTransformation(extent={{-140,-40},{-100,0}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uOnOff
-    "Indicate if the stage require one boiler to be enabled while another is disabled"
+    "Indicate if the stage requires one boiler to be enabled while another is disabled"
     annotation (Placement(transformation(extent={{-240,-70},{-200,-30}}),
       iconTransformation(extent={{-140,-80},{-100,-40}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput nexDisBoi
-    "Next disabling boiler when there is any stage up that need one boiler on and another off"
+    "Next disabling boiler when there is any stage up that needs one boiler on and another off"
     annotation (Placement(transformation(extent={{-240,-170},{-200,-130}}),
       iconTransformation(extent={{-140,-110},{-100,-70}})));
 
@@ -454,7 +454,7 @@ This implementation is based on ASHRAE Guideline 36, 2021, sections 5.21.3.10,
 should be enabled and when the running smaller boiler should be disabled.
 </p>
 <p>
-When the stage-up process does not requires a smaller boiler being staged off and
+When the stage-up process does not require a smaller boiler being staged off and
 a larger boiler being staged on (<code>uOnOff=false</code>):
 </p>
 <ul>

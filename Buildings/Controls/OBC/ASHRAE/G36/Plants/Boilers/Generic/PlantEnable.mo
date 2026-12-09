@@ -259,7 +259,7 @@ of requests to be ignored <code>nIgnReq</code> for a time
 </li>
 <li>
 Outdoor air temperature <code>TOut</code> is greater than boiler lockout
-temperature <code>TOutLoc</code> by <code>locDt</code> or more,ie,
+temperature <code>TOutLoc</code> by <code>locDt</code> or more, i.e.,
 <code>TOut</code> &gt; <code>TOutLoc</code> + <code>locDt</code>, or,
 </li>
 <li>

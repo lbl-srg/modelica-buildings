@@ -4,7 +4,7 @@ model ResetMinBypass
 
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Staging.Processes.Subsequences.ResetMinBypass
     minBypRes
-    "Check if the setpoint has achieved"
+    "Check if the setpoint has been achieved"
     annotation (Placement(transformation(extent={{40,-10},{60,10}})));
 
 protected

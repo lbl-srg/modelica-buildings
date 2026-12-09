@@ -73,7 +73,7 @@ block Down
         enable=have_priOnl));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uStaDowPro
-    "Rising edge indicating start of stage up process"
+    "Rising edge indicating start of stage down process"
     annotation (Placement(
         transformation(extent={{-280,-20},{-240,20}}), iconTransformation(
           extent={{-140,-60},{-100,-20}})));
@@ -217,7 +217,7 @@ protected
     annotation (Placement(transformation(extent={{200,30},{220,50}})));
 
   Buildings.Controls.OBC.CDL.Logical.Latch lat
-    "Latch to retain stage-up edge signal till the stage change process is completed"
+    "Latch to retain stage-down edge signal till the stage change process is completed"
     annotation (Placement(transformation(extent={{-222,-10},{-202,10}})));
 
   Buildings.Controls.OBC.CDL.Logical.TrueDelay truDel(
@@ -616,8 +616,8 @@ Slowly change the minimum hot water flow
 setpoint to the one that includes both boilers being enabled. After new setpoint is
 achieved, wait <code>delEnaMinFloSet</code> to allow loop to stabilize.
 The minimum flow setpoint is reset in sequence
-(<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.MinimumFlowBypass.FlowSetpoint\">
-Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.MinimumFlowBypass.Subsequences.FlowSetpoint</a>).
+(<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.SetPoints.MinimumFlowSetPoint\">
+Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.SetPoints.MinimumFlowSetPoint</a>).
 Block <code>minBypRes</code> checks if the new setpoint is achieved
 (<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Staging.Processes.Subsequences.ResetMinBypass\">
 Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Staging.Processes.Subsequences.ResetMinBypass</a>).

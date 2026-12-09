@@ -1,12 +1,12 @@
 within Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers;
-package Pumps "Sequences for condenser water and boiler water pumps control"
+package Pumps "Sequences for primary and secondary hot water pumps control"
 
 
 annotation (
 preferredView="info", Documentation(info="<html>
 <p>
 This package contains control sequences for primary and secondary hot water pumps.
-The implementations are based on sections 5.3.6 and 5.3.7 in ASHRAE RP-1711,
+The implementations are based on sections 5.21.6 and 5.21.7 in ASHRAE Guideline 36,
 March 2020 draft.
 </p>
 </html>"),

@@ -83,7 +83,7 @@ annotation (
   Diagram(coordinateSystem(preserveAspectRatio=false)),
   Documentation(info="<html>
 <p>
-Block that enable and disable leading primary hot water pump, for plants
+Block that enables and disables lead primary hot water pump, for plants
 with dedicated primary hot water pumps, according to ASHRAE Guideline 36, 2021
 section 5.21.6.3.
 </p>

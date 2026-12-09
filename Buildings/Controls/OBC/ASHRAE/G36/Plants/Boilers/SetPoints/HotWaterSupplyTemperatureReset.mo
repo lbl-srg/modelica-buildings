@@ -404,7 +404,7 @@ minimum setpoint <code>minSet</code> in the Trim-and-Respond logic is reset to <
 condensing boiler setpoints in <code>TBoiHotWatSupSet</code> shall be
 lesser of condensing boiler design supply temperature <code>TConBoiHotWatSetMax</code>,
 and <code>TPlaHotWatSupSet</code> less an offset of <code>TConBoiHotWatSetOff</code>,
-ie, <code>TPlaHotWatSupSet</code> - <code>TConBoiHotWatSetOff</code>.
+i.e., <code>TPlaHotWatSupSet</code> - <code>TConBoiHotWatSetOff</code>.
 </li>
 </ul>
 </li>

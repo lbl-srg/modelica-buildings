@@ -27,7 +27,7 @@ block Controller
       enable= speConTyp == Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Types.PrimaryPumpSpeedControl.Flowrate));
 
   parameter Boolean use_priTemSen = true
-    "True: Use Temperature sensors in primary loop for speed control;
+    "True: Use temperature sensors in primary loop for speed control;
     False: Use temperature sensors in boiler supply for speed control"
     annotation (Dialog(group="Plant parameters",
       enable= speConTyp == Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Types.PrimaryPumpSpeedControl.Temperature));
@@ -636,7 +636,7 @@ protected
 
   Buildings.Controls.OBC.CDL.Integers.Less intLes if have_heaPriPum and (not
     have_priOnl)
-    "Check if less boilers than pumps are enabled"
+    "Check if fewer boilers than pumps are enabled"
     annotation (Placement(transformation(extent={{-38,-250},{-18,-230}})));
 
   Buildings.Controls.OBC.CDL.Logical.Latch lat

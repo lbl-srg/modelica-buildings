@@ -74,7 +74,7 @@ section 5.21.6.2.
 </p>
 <ul>
 <li>
-The lead primary hot water pump shall be enabled when any boilers
+The lead primary hot water pump shall be enabled when any boiler's
 hot water isolation valve is commanded open <code>uHotWatIsoVal &gt; 0.975</code>,
 and shall be disabled when all boilers' hot water isolation valves are commanded closed
 <code>uHotWatIsoVal &le; 0.975</code>.

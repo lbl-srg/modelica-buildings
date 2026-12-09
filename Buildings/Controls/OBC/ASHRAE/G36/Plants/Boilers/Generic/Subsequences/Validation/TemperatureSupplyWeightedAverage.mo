@@ -4,7 +4,7 @@ model TemperatureSupplyWeightedAverage
 
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.Subsequences.TemperatureSupplyWeightedAverage
     TWeiAve(final nBoi=2, final boiDesFlo={0.25,0.5})
-    "Supply air weighted average temperature"
+    "Weighted average supply temperature"
     annotation (Placement(transformation(extent={{40,-10},{60,10}})));
 
 protected

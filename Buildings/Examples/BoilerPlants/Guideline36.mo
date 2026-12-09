@@ -177,7 +177,7 @@ protected
     annotation (Placement(transformation(extent={{-160,170},{-140,190}})));
 
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai(final k=boiCapRat)
-    "Normalize and sS"
+    "Load fraction for secondary loop-1"
     annotation (Placement(transformation(extent={{-100,170},{-80,190}})));
 
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai1(final k=1 -

@@ -354,7 +354,7 @@ model BoilerPlantPrimary
     final yMax=fill(1, 2),
     final yMin=fill(0, 2),
     final xi_start=fill(0.2, 2))
-    "PI controller for operating boilers to regulating hot water supply temperature"
+    "PI controller for operating boilers to regulate hot water supply temperature"
     annotation (Placement(transformation(extent={{-138,130},{-118,150}})));
 
   Buildings.Fluid.FixedResistances.Junction spl6(
