@@ -296,16 +296,16 @@
   optimica:
     comment: High solver tolerance required to avoid time out.
     rtol: 1.0e-07
-- model_name: Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Examples.InjectionTwoWayCheckValve
-  openmodelica:
-    comment: Timeout after 300 s.
-    simulate: false
 - model_name: Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Examples.DecouplingMixing
   openmodelica:
     comment: Timeout after 300 s. See also OpenModelica, issue 13341
     simulate: false
   optimica:
     comment: 'CVodeError: ''The rootfinding function failed in an unrecoverable manner. At time 32392.196613.'''
+    simulate: false
+- model_name: Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Examples.InjectionTwoWayCheckValve
+  openmodelica:
+    comment: Timeout after 300 s.
     simulate: false
 - model_name: Buildings.Obsolete.Utilities.IO.Python_3_8.Examples.KalmanFilter
   dymola:
