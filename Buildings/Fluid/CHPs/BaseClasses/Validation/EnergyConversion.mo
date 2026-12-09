@@ -50,9 +50,6 @@ model EnergyConversion "Validate model EnergyConversion"
     final k=273.15 + 15)
     "Room temperature"
     annotation (Placement(transformation(extent={{-30,-60},{-10,-40}})));
-protected
-  inner Modelica.StateGraph.StateGraphRoot stateGraphRoot
-    annotation (Placement(transformation(extent={{-80,-80},{-60,-60}})));
 
 equation
   connect(con.opeMod, eneConEngTem.opeMod) annotation (Line(points={{21,80},{40,

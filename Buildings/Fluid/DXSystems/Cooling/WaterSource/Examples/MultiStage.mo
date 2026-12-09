@@ -49,7 +49,7 @@ model MultiStage "Test model for multi speed water source DX coil"
           SHR_nominal=0.8,
           m_flow_nominal=0.9,
           mCon_flow_nominal=0.57143,
-          TEvaIn_nominal=273.15 + 26.67,
+          TEvaIn_nominal=273.15 + 19.44,
           TConIn_nominal=273.15 + 29.4),
         perCur=
           Buildings.Fluid.DXSystems.Cooling.WaterSource.Examples.PerformanceCurves.Curve_I()),
@@ -62,7 +62,7 @@ model MultiStage "Test model for multi speed water source DX coil"
           SHR_nominal=0.8,
           m_flow_nominal=1.2,
           mCon_flow_nominal=0.85714,
-          TEvaIn_nominal=273.15 + 26.67,
+          TEvaIn_nominal=273.15 + 19.44,
           TConIn_nominal=273.15 + 29.4),
         perCur=
           Buildings.Fluid.DXSystems.Cooling.WaterSource.Examples.PerformanceCurves.Curve_I()),
@@ -75,7 +75,7 @@ model MultiStage "Test model for multi speed water source DX coil"
           SHR_nominal=0.8,
           m_flow_nominal=1.5,
           mCon_flow_nominal=1,
-          TEvaIn_nominal=273.15 + 26.67,
+          TEvaIn_nominal=273.15 + 19.44,
           TConIn_nominal=273.15 + 29.4),
         perCur=
           Buildings.Fluid.DXSystems.Cooling.WaterSource.Examples.PerformanceCurves.Curve_I()),
@@ -88,7 +88,7 @@ model MultiStage "Test model for multi speed water source DX coil"
           SHR_nominal=0.8,
           m_flow_nominal=1.8,
           mCon_flow_nominal=1.42857,
-          TEvaIn_nominal=273.15 + 26.67,
+          TEvaIn_nominal=273.15 + 19.44,
           TConIn_nominal=273.15 + 29.4),
         perCur=
           Buildings.Fluid.DXSystems.Cooling.WaterSource.Examples.PerformanceCurves.Curve_I())})
@@ -149,6 +149,13 @@ The model has open-loop control and time-varying input conditions.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected <code>TEvaIn_nominal</code> from rated dry-bulb temperature
+<code>26.67</code> degC to rated wet-bulb temperature <code>19.44</code> degC.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 February 16, 2017 by Yangyang Fu:<br/>
 First implementation.

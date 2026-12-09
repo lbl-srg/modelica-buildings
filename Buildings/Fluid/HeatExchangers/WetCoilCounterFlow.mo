@@ -17,12 +17,9 @@ model WetCoilCounterFlow
   Modelica.Units.SI.HeatFlowRate QLat2_flow=Buildings.Utilities.Psychrometrics.Constants.h_fg
       *mWat_flow "Latent heat input into air (negative if air is dehumidified)";
 
-  Real SHR(
-    min=0,
-    max=1,
-    unit="1") = QSen2_flow /
-      noEvent(if (Q2_flow > 1E-6 or Q2_flow < -1E-6) then Q2_flow else 1)
-       "Sensible to total heat ratio";
+  Real SHR(unit="1") =
+    noEvent(if (Q2_flow > 1E-6 or Q2_flow < -1E-6) then QSen2_flow / Q2_flow else 0)
+    "Sensible to total heat ratio";
 
   Modelica.Units.SI.MassFlowRate mWat_flow=sum(ele[i].vol2.mWat_flow for i in 1
       :nEle) "Water flow rate";
@@ -76,6 +73,14 @@ Buildings.Fluid.HeatExchangers.DryCoilCounterFlow</a> instead of this model.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Set <code>SHR=0</code> when <code>|Q2_flow| &lt;= 1E-6</code> and removed
+<code>min=0</code> and <code>max=1</code> bounds that can be exceeded when
+sensible and latent heat transfer have opposite signs.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 22, 2026, by Michael Wetter:<br/>
 Updated Dialog annotations, and revised heat exchanger models to consistently expose parameters

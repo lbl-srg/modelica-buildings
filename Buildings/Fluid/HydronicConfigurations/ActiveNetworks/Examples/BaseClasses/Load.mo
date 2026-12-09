@@ -28,7 +28,7 @@ model Load "Model of a load on a hydronic circuit"
     "Air entering temperature in change-over mode"
     annotation(Dialog(
       enable=typ == Buildings.Fluid.HydronicConfigurations.Types.Control.ChangeOver));
-  parameter Modelica.Units.SI.MassFraction phiAirEnt_nominal = 0.5
+  parameter Real phiAirEnt_nominal(min=0, max=1, unit="1") = 0.5
     "Air entering relative humidity at design conditions"
     annotation(Dialog(
       enable=typ <> Buildings.Fluid.HydronicConfigurations.Types.Control.Heating));
@@ -60,8 +60,8 @@ model Load "Model of a load on a hydronic circuit"
     "Transmitted heat flow rate at design conditions";
 
   final parameter Modelica.Units.SI.HeatFlowRate QChg_flow_nominal=
-    eps_nominal
-    * min({mLiq_flow_nominal * cpLiq_nominal, mAir_flow_nominal * cpAirChg_nominal})
+    epsChg_nominal
+    * min({mLiq_flow_nominal * cpLiqChg_nominal, mAir_flow_nominal * cpAirChg_nominal})
     * (TLiqEntChg_nominal - TAirEntChg_nominal)
     "Transmitted heat flow rate in change-over mode";
 
@@ -324,26 +324,39 @@ protected
       p=MediumLiq.p_default,
       T=TLiqEnt_nominal))
     "Liquid specific heat capacity at design conditions";
+  final parameter Modelica.Units.SI.SpecificHeatCapacity cpLiqChg_nominal=
+    MediumLiq.specificHeatCapacityCp(MediumLiq.setState_pTX(
+      p=MediumLiq.p_default,
+      T=TLiqEntChg_nominal))
+    "Liquid specific heat capacity in change-over mode";
   final parameter Modelica.Units.SI.SpecificHeatCapacity cpAir_nominal=
     MediumAir.specificHeatCapacityCp(MediumAir.setState_pTX(
       p=MediumAir.p_default,
-      T=TLiqEnt_nominal,
+      T=TAirEnt_nominal,
       X={XAirEnt_nominal,1 - XAirEnt_nominal}))
     "Air specific heat capacity at design conditions";
   final parameter Modelica.Units.SI.SpecificHeatCapacity cpAirChg_nominal=
     MediumAir.specificHeatCapacityCp(MediumAir.setState_pTX(
       p=MediumAir.p_default,
-      T=TLiqEntChg_nominal,
+      T=TAirEntChg_nominal,
       X={XAirEnt_nominal,1 - XAirEnt_nominal}))
     "Air specific heat capacity in change-over mode";
-   parameter Real eps_nominal=
-     Buildings.Fluid.HeatExchangers.BaseClasses.epsilon_C(
-       UA=coiNom.UA_nominal,
-       C1_flow=mLiq_flow_nominal * cpLiq_nominal,
-       C2_flow=mAir_flow_nominal * cpAir_nominal,
-       flowRegime=Integer(Buildings.Fluid.Types.HeatExchangerConfiguration.CounterFlow),
-       CMin_flow_nominal=min({mLiq_flow_nominal * cpLiq_nominal, mAir_flow_nominal * cpAir_nominal}),
-       CMax_flow_nominal=max({mLiq_flow_nominal * cpLiq_nominal, mAir_flow_nominal * cpAir_nominal}));
+  parameter Real eps_nominal=
+    Buildings.Fluid.HeatExchangers.BaseClasses.epsilon_C(
+      UA=coiNom.UA_nominal,
+      C1_flow=mLiq_flow_nominal * cpLiq_nominal,
+      C2_flow=mAir_flow_nominal * cpAir_nominal,
+      flowRegime=Integer(Buildings.Fluid.Types.HeatExchangerConfiguration.CounterFlow),
+      CMin_flow_nominal=min({mLiq_flow_nominal * cpLiq_nominal, mAir_flow_nominal * cpAir_nominal}),
+      CMax_flow_nominal=max({mLiq_flow_nominal * cpLiq_nominal, mAir_flow_nominal * cpAir_nominal}));
+  parameter Real epsChg_nominal=
+    Buildings.Fluid.HeatExchangers.BaseClasses.epsilon_C(
+      UA=coiNom.UA_nominal,
+      C1_flow=mLiq_flow_nominal * cpLiqChg_nominal,
+      C2_flow=mAir_flow_nominal * cpAirChg_nominal,
+      flowRegime=Integer(Buildings.Fluid.Types.HeatExchangerConfiguration.CounterFlow),
+      CMin_flow_nominal=min({mLiq_flow_nominal * cpLiqChg_nominal, mAir_flow_nominal * cpAirChg_nominal}),
+      CMax_flow_nominal=max({mLiq_flow_nominal * cpLiqChg_nominal, mAir_flow_nominal * cpAirChg_nominal}));
 
 initial equation
   assert(typ<>Buildings.Fluid.HydronicConfigurations.Types.Control.None,
@@ -492,24 +505,24 @@ equation
 This model represents a thermal load on a hydronic circuit,
 typically a terminal unit with recirculating air such as
 a fan coil unit.
-It takes the fraction of the design load  <code>u</code> as input 
+It takes the fraction of the design load  <code>u</code> as input
 and returns the control valve demand signal <code>yVal</code> as output.
-In steady-state conditions, the model provides zero load 
+In steady-state conditions, the model provides zero load
 for <code>u=0</code> and the design load for <code>u=1</code>.
-However, for a cooling load with condensation, the relationship between 
+However, for a cooling load with condensation, the relationship between
 <code>u</code> and the load is not linear.
 The main modeling assumptions are described below.
 </p>
 <ul>
 <li>
 The heat exchanger is modeled in steady-state by default
-(dynamics may be reintroduced with the parameter 
+(dynamics may be reintroduced with the parameter
 <code>energyDynamics</code>).
 </li>
 <li>
 No pressure drop is considered, neither on the load side, nor
 on the source side
-(the design pressure drop on the source side may be 
+(the design pressure drop on the source side may be
 reset with the parameter <code>dpLiq_nominal</code>).
 </li>
 <li>
@@ -526,6 +539,12 @@ Disabled flow reversal on the air side of the coil and set the outlet air bounda
 to the entering air composition.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4952\">#4952</a>.
+</li>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Evaluated <code>cpAir_nominal</code> and <code>cpAirChg_nominal</code> at air temperatures instead of liquid temperatures, evaluated change-over liquid heat capacity and effectiveness at change-over conditions, and changed <code>phiAirEnt_nominal</code> from <code>MassFraction</code> to <code>Real</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
 </li>
 <li>
 June 30, 2022, by Antoine Gautier:<br/>
