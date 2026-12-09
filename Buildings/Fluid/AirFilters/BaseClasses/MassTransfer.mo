@@ -18,37 +18,40 @@ model MassTransfer
 protected
   parameter Integer nConSub=size(namCon,1)
     "Total types of contaminant substances";
-  parameter Real s[:,:]={
+  parameter Real s[Medium.nC, nConSub]={
     {if (Modelica.Utilities.Strings.isEqual(string1=Medium.extraPropertiesNames[i],
                                             string2=namCon[j],
                                             caseSensitive=false))
-    then 1 else 0 for i in 1:nConSub}
-    for j in 1:Medium.nC}
-    "Vector to check if the trace substances in the medium are included in the performance dataset"
+    then 1 else 0 for j in 1:nConSub}
+    for i in 1:Medium.nC}
+    "Matrix to map trace substances in the medium to the filter performance dataset"
     annotation(Evaluate=true);
 initial equation
-  assert(abs(sum(s) - nConSub) < 0.1,
-         "In " + getInstanceName() + ": Some specified trace substances are
-         not present in medium '" + Medium.mediumName + "'.\n"
-         + "Check filter parameter and medium model.",
-         level = AssertionLevel.error)
-         "Check if all the specified substances are included in the medium";
+  for j in 1:nConSub loop
+    assert(abs(sum(s[:, j]) - 1) < 0.1,
+           "In " + getInstanceName() + ": Specified trace substance '" + namCon[j] +
+           "' is not uniquely present in medium '" + Medium.mediumName + "'.\n"
+           + "Check filter parameter and medium model.",
+           level = AssertionLevel.error);
+  end for;
 
 equation
   // Modify the substances individually.
   for i in 1:Medium.nC loop
-      if max(s[i]) > 0.9 then
-        for j in 1:nConSub loop
-           if s[i,j]>0.9 then
-              port_b.C_outflow[i]=inStream(port_a.C_outflow[i])*(1 - eps[j] * s[i,j]);
-              port_a.C_outflow[i]=inStream(port_a.C_outflow[i]);
-              mCon_flow[j]=inStream(port_a.C_outflow[j])* eps[j];
-           end if;
-        end for;
-      else
-        port_b.C_outflow[i]=inStream(port_a.C_outflow[i]);
-        port_a.C_outflow[i]=inStream(port_b.C_outflow[i]);
-      end if;
+    if max(s[i, :]) > 0.9 then
+      for j in 1:nConSub loop
+        if s[i, j] > 0.9 then
+          port_b.C_outflow[i] = inStream(port_a.C_outflow[i])*(1 - eps[j]);
+          port_a.C_outflow[i] = if allowFlowReversal then inStream(port_b.C_outflow[i])*(1 - eps[j]) else 0;
+          mCon_flow[j] = (if allowFlowReversal then
+            semiLinear(port_a.m_flow, inStream(port_a.C_outflow[i]), -inStream(port_b.C_outflow[i]))
+            else port_a.m_flow*inStream(port_a.C_outflow[i]))*eps[j];
+        end if;
+      end for;
+    else
+      port_b.C_outflow[i] = inStream(port_a.C_outflow[i]);
+      port_a.C_outflow[i] = if allowFlowReversal then inStream(port_b.C_outflow[i]) else 0;
+    end if;
   end for;
   // Mass balance (no storage).
   port_a.Xi_outflow=inStream(port_b.Xi_outflow);
@@ -155,6 +158,12 @@ This model has no pressure drop.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected transposed loop bounds in indicator matrix <code>s</code>, multiplied captured contaminant rate <code>mCon_flow</code> by air mass flow rate, indexed medium concentration by medium index <code>i</code>, and corrected reverse-flow outlet concentration.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 22, 2023, by Sen Huang:<br/>
 First implementation.

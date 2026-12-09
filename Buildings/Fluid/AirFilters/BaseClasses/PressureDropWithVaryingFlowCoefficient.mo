@@ -4,7 +4,7 @@ model PressureDropWithVaryingFlowCoefficient
   extends Buildings.Airflow.Multizone.BaseClasses.PartialOneWayFlowElement(
     m_flow=
       if Modelica.Math.isEqual(m, 0.5, 1E-10) then
-        rho_default/(dpCor^m)*Buildings.Airflow.Multizone.BaseClasses.powerLaw05(
+        rho/(dpCor^m)*Buildings.Airflow.Multizone.BaseClasses.powerLaw05(
           C=C,
           dp=dp,
           a=a,
@@ -14,7 +14,7 @@ model PressureDropWithVaryingFlowCoefficient
           dp_turbulent=dp_turbulent,
           sqrt_dp_turbulent=sqrt_dp_turbulent)
       else
-        rho_default/(dpCor^m)*Buildings.Airflow.Multizone.BaseClasses.powerLawFixedM(
+        rho/(dpCor^m)*Buildings.Airflow.Multizone.BaseClasses.powerLawFixedM(
           C=C,
           dp=dp,
           m=m,
@@ -67,6 +67,12 @@ than <code>dp_nominal</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Replaced <code>rho_default</code> with <code>rho</code> in mass flow rate equations so actual medium density is used when <code>useDefaultProperties=false</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 10, 2025, by Michael Wetter:<br/>
 Deleted old implementation as it assumed the pressure drop to be quadratic to the flow rate, which

@@ -163,6 +163,8 @@ equation
           {-34,17},{-22,17}}, color={255,0,255}));
   connect(preTem.port, theFol.TRoo) annotation (Line(points={{-50,-50},{-30,-50},
           {-30,3},{-20,3}}, color={191,0,0}));
+  connect(preTem.port, theFolNeg.TRoo) annotation (Line(points={{-50,-50},{-30,-50},
+          {-30,-87},{-20,-87}}, color={191,0,0}));
   connect(QLos.y,dQLos. u1) annotation (Line(points={{121,-80},{128,-80},{128,-74},
           {138,-74}}, color={0,0,127}));
   connect(QGen.y,dQGen. u1) annotation (Line(points={{121,-20},{128,-20},{128,-14},
@@ -248,6 +250,12 @@ for the CHP unit simulation with the thermal demand priority.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Connected ambient temperature port <code>preTem.port</code> to <code>theFolNeg.TRoo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 04, 2019, by Jianjun Hu:<br/>
 Refactored implementation. 

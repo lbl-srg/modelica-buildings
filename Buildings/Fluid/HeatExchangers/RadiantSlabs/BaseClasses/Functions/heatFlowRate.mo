@@ -21,7 +21,7 @@ protected
 
 algorithm
   m_abs_flow :=noEvent(abs(m_flow));
-  T_in :=smooth(1, noEvent(if m_flow >= 0 then T_a else T_b));
+  T_in :=noEvent(if m_flow >= 0 then T_a else T_b);
   if m_abs_flow > 0.15*m_flow_nominal then
     // High flow rate. Use epsilon-NTU formula.
     eps := 1-Modelica.Math.exp(-UA/m_abs_flow/c_p);
@@ -49,6 +49,12 @@ This function computes the heat flow rate for the radiant slab.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Removed invalid <code>smooth(1, ...)</code> operator from discontinuous inlet temperature selection <code>T_in</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 October 7, 2014, by Michael Wetter:<br/>
 First implementation.

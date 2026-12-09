@@ -28,7 +28,7 @@ partial model PartialDecoupling
 
   parameter Modelica.Units.SI.PressureDifference dp1_nominal(displayUnit="Pa")=
     dpPum_nominal - dpPip_nominal
-    "Control valve pressure drop at design conditions";
+    "Primary circuit pressure differential at design conditions";
 
   Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Decoupling con(
     typPum=Buildings.Fluid.HydronicConfigurations.Types.Pump.VariableInput,
@@ -101,7 +101,7 @@ partial model PartialDecoupling
   FixedResistances.PressureDrop resEnd1(
     redeclare final package Medium = MediumLiq,
     final m_flow_nominal=0.1*mPum_flow_nominal,
-    final dp_nominal=dpPum_nominal)
+    final dp_nominal=dp1_nominal)
     "Pipe pressure drop"
     annotation (Placement(
         transformation(
@@ -259,6 +259,12 @@ Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Examples</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected <code>resEnd1.dp_nominal</code> to <code>dp1_nominal</code> downstream of <code>res1</code> and updated <code>dp1_nominal</code> description.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 30, 2022, by Antoine Gautier:<br/>
 First implementation.

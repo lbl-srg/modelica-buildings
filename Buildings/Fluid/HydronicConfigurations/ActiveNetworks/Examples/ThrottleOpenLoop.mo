@@ -40,7 +40,7 @@ model ThrottleOpenLoop
     final m2_flow_nominal=mTer_flow_nominal,
     final dpValve_nominal=dpValve_nominal,
     final dpBal1_nominal=if is_bal then
-      dpPum_nominal - dpPip_nominal - dpTer_nominal - dpValve_nominal
+      dp1Set + dpPip1_nominal - dpTer_nominal - dpValve_nominal
       else 0)
     "Hydronic connection"
     annotation (Placement(transformation(extent={{0,10},{20,30}})));
@@ -318,6 +318,12 @@ and a circuit either balanced (right plot) or not (left plot).
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Computed <code>con.dpBal1_nominal</code> from controlled remote differential <code>dp1Set + dpPip1_nominal</code> so balancing holds for any pump sizing factor.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 30, 2022, by Antoine Gautier:<br/>
 First implementation.

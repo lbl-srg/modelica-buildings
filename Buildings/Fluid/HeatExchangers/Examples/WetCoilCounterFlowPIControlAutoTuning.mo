@@ -8,11 +8,11 @@ model WetCoilCounterFlowPIControlAutoTuning
 
   Buildings.Controls.OBC.Utilities.PIDWithAutotuning.FirstOrderAMIGO
     con(
-    r=5,
-    yHig=0.92,
-    yLow=0.1,
-    deaBan=0.1,
-    yRef=0.5,
+    k_start = 0.15, Ti_start = 30,r=5,
+    yHig=0.95,
+    yLow=0.3,
+    deaBan=0.05,
+    yRef=0.55,
     reverseActing=false)
     "Controller"
     annotation (Placement(transformation(extent={{0,90},{20,110}})));
@@ -36,25 +36,28 @@ equation
     annotation (Line(points={{10,31},{10,88}}, color={0,0,127}));
   connect(con.y, val.y)
     annotation (Line(points={{22,100},{40,100},{40,72}}, color={0,0,127}));
-  annotation (Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,
-            -100},{200,200}})),
-experiment(Tolerance=1e-6, StopTime=3600),
-__Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/HeatExchangers/Examples/WetCoilCounterFlowPIControlAutoTuning.mos"
-        "Simulate and plot"),
-Documentation(info="<html>
+  annotation (Diagram(coordinateSystem(preserveAspectRatio = true, extent = {{-100, -100}, {200, 200}})),
+  experiment(Tolerance = 1e-6, StopTime = 3600),
+  __Dymola_Commands(file = "modelica://Buildings/Resources/Scripts/Dymola/Fluid/HeatExchangers/Examples/WetCoilCounterFlowPIControlAutoTuning.mos" "Simulate and plot"),
+  Documentation(info = "<html>
 <p>
-This example is identical to 
+This example is identical to
 <a href=\"modelica://Buildings.Fluid.HeatExchangers.Examples.WetCoilCounterFlowPControl\">
 Buildings.Fluid.HeatExchangers.Examples.WetCoilCounterFlowPControl</a> except that the PI controller
 is replaced with an autotuning PI controller.
 </p>
 <p>
 The autotuning is triggered at <i>2100</i> seconds and the autotuning is successfully completed
-at around <i>2169</i> seconds.
+at around <i>2164</i> seconds.
 </p>
-</html>",
-revisions="<html>
+</html>", revisions = "<html>
 <ul>
+<li>
+December 2, 2026, by Michael Wetter:<br/>
+Tuned parameters of autotuning controller and updated documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 8, 2024, by Michael Wetter:<br/>
 Removed wrong normalization.

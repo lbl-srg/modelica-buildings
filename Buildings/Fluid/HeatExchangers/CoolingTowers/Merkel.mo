@@ -2,7 +2,12 @@ within Buildings.Fluid.HeatExchangers.CoolingTowers;
 model Merkel "Cooling tower model based on Merkel's theory"
   extends Buildings.Fluid.HeatExchangers.CoolingTowers.BaseClasses.CoolingTowerVariableSpeed(
     final PFan_nominal = dat.PFan_nominal,
-    final m_flow_nominal = dat.Q_flow_nominal / cp_default / (dat.TCooOut_nominal - dat.TCooIn_nominal),
+    final m_flow_nominal = dat.Q_flow_nominal /
+      Medium.specificHeatCapacityCp(
+        Medium.setState_pTX(
+          p=Medium.p_default,
+          T=dat.TCooIn_nominal,
+          X=Medium.X_default)) / (dat.TCooOut_nominal - dat.TCooIn_nominal),
     final dp_nominal = dat.dp_nominal,
     final fanRelPow=dat.fanRelPow);
 
@@ -228,6 +233,12 @@ EnergyPlus 8.9.0 Engineering Reference</a>, March 23, 2018. </p>
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Evaluated specific heat capacity in <code>m_flow_nominal</code> at <code>dat.TCooIn_nominal</code> for consistency with <code>per.mCoo_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 22, 2026, by Michael Wetter:<br/>
 Removed parameter <code>fraPFan_nominal</code> and introduced instead the non-dimensional

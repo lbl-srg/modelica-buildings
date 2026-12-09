@@ -91,12 +91,13 @@ model DryCoilCounterFlowPControl
     annotation (Placement(transformation(extent={{150,-40},{170,-20}})));
   Modelica.Blocks.Sources.Constant const1(k=T_a2_nominal)
     annotation (Placement(transformation(extent={{100,-38},{120,-18}})));
-  Buildings.Controls.Continuous.LimPID con(
+  Buildings.Controls.OBC.CDL.Reals.PID con(
     Td=1,
     reverseActing=false,
     yMin=0,
-    k=0.1,
-    Ti=60) "Controller"
+    k=0.05,
+    Ti=30)
+    "Controller"
     annotation (Placement(transformation(extent={{0,90},{20,110}})));
   Modelica.Blocks.Sources.Ramp TWat(
     height=30,
@@ -179,8 +180,14 @@ The valve on the water-side is regulated to track a setpoint temperature
 for the air outlet.
 </p>
 </html>",
-revisions="<html>
+revisions= "<html>
 <ul>
+<li>
+December 2, 2026, by Michael Wetter:<br/>
+Replaced controller with <code>Buildings.Controls.OBC.CDL.Reals.PID</code> and tuned control gains.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 22, 2014 by Michael Wetter:<br/>
 Removed <code>Modelica.Fluid.System</code>

@@ -39,7 +39,7 @@ partial model PartialLoadValveControl
     "Air entering temperature in change-over mode"
     annotation(Dialog(
       enable=typ == Buildings.Fluid.HydronicConfigurations.Types.Control.ChangeOver));
-  parameter Modelica.Units.SI.MassFraction phiAirEnt_nominal = 0.5
+  parameter Real phiAirEnt_nominal(min=0, max=1, unit="1") = 0.5
     "Air entering relative humidity at design conditions"
     annotation(Dialog(
       enable=typ <> Buildings.Fluid.HydronicConfigurations.Types.Control.Heating));
@@ -96,7 +96,7 @@ partial model PartialLoadValveControl
     redeclare final package MediumLiq = MediumLiq,
     final typ=typ,
     final mLiq_flow_nominal=mLiq_flow_nominal,
-    final dpLiq_nominal=0,
+    final dpLiq_nominal=if con.use_lumFloRes then 0 else dpTer_nominal,
     final mAir_flow_nominal=mAir_flow_nominal,
     final TAirEnt_nominal=TAirEnt_nominal,
     final phiAirEnt_nominal=phiAirEnt_nominal,
@@ -253,6 +253,12 @@ that is used to modulate the flow rate through the load component.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Assigned <code>dpTer_nominal</code> to <code>loa.dpLiq_nominal</code> when <code>con.use_lumFloRes</code> is false, and changed <code>phiAirEnt_nominal</code> from <code>MassFraction</code> to <code>Real</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 30, 2022, by Antoine Gautier:<br/>
 First implementation.

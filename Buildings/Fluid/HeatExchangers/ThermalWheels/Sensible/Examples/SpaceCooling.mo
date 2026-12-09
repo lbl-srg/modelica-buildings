@@ -168,7 +168,8 @@ model SpaceCooling "Space cooling system"
     "Heat recovery controller"
     annotation(Placement(transformation(extent={{-10, 30}, {10, 50}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TMixSetPoi(
-    k=TMixSet)
+    k=TMixSet,
+    y(final unit="K", displayUnit="degC"))
     "Mixed air temperature set point"
     annotation(Placement(transformation(extent={{-60, 30}, {-40, 50}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTemRetAir(
@@ -343,7 +344,7 @@ and from <i>0.646</i> to <i>0</i> at around 17:00.
 </li>
 <li>
 The bypass damper positions are controlled to maintain the temperature of the air leaving the thermal wheel,
-<code>senTemHXOut.T</code>, at 298.15 K.
+<code>senTemHXOut.T</code>, at 25&deg;C.
 </li>
 </ul>
 <p>
@@ -351,7 +352,7 @@ The expected output is:
 </p>
 <ul>
 <li>
-<code>senTemHXOut.T</code> is less or equal to 298.15 K.
+<code>senTemHXOut.T</code> is less or equal to 25&deg;C.
 </li>
 </ul>
 </html>",

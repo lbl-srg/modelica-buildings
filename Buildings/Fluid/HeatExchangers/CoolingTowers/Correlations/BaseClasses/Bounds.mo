@@ -5,10 +5,10 @@ record Bounds "Coefficient data record for properties of cooling tower model"
     "Minimum air inlet wet bulb temperature";
   Modelica.Units.SI.Temperature TAirInWB_max
     "Maximum air inlet wet bulb temperature";
-  Modelica.Units.SI.Temperature TRan_min "Minimum range temperature";
-  Modelica.Units.SI.Temperature TRan_max "Minimum range temperature";
-  Modelica.Units.SI.Temperature TApp_min "Minimum approach temperature";
-  Modelica.Units.SI.Temperature TApp_max "Minimum approach temperature";
+  Modelica.Units.SI.TemperatureDifference TRan_min "Minimum range temperature";
+  Modelica.Units.SI.TemperatureDifference TRan_max "Maximum range temperature";
+  Modelica.Units.SI.TemperatureDifference TApp_min "Minimum approach temperature";
+  Modelica.Units.SI.TemperatureDifference TApp_max "Maximum approach temperature";
   Real FRWat_min(final min=0, final max=1) "Minimum water flow ratio";
   Real FRWat_max(final min=0) "Maximum water flow ratio";
   Real liqGasRat_max(final min=0) "Maximum liquid to gas ratio";
@@ -20,6 +20,12 @@ This data record contains the bounds for the cooling tower correlations.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Changed range and approach temperature bounds from <code>Temperature</code> to <code>TemperatureDifference</code> and corrected description strings.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 26, 2013 by Michael Wetter:<br/>
 Corrected wrong type for <code>FRWat_min</code>, <code>FRWat_max</code>
