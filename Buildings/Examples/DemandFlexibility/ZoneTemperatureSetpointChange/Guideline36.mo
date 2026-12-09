@@ -32,7 +32,7 @@ model Guideline36
       displayUnit="degC") = 285.15) "Unoccupied heating setpoint for zone air"
     annotation (Placement(transformation(extent={{-180,60},{-160,80}})));
   Controls.OBC.CDL.Integers.Sources.TimeTable           tabDemFleMod(
-    table=[0,1; 14,5; 16,2; 21,3; 23,1; 24,1],
+    table=[0,1; 5,5; 6,2; 8,3; 9.5,1; 15,5; 16,2; 18,3; 19.5,1; 24,1],
     timeScale=3600,
     period=86400)
     "A table of demand flexibility modes that repeat every day"
@@ -86,11 +86,50 @@ model Guideline36
   Controls.OBC.CDL.Logical.Sources.Constant zonQuaFla[numZon](k=fill(true,
         numZon)) "Zone qualification flag"
     annotation (Placement(transformation(extent={{-340,-20},{-320,0}})));
-  Modelica.Blocks.Sources.RealExpression totThePowHea(y=hvac.heaCoi.Q2_flow +
-        hvac.VAVBox[1].terHea.Q2_flow + hvac.VAVBox[2].terHea.Q2_flow + hvac.VAVBox[
-        3].terHea.Q2_flow + hvac.VAVBox[4].terHea.Q2_flow + hvac.VAVBox[5].terHea.Q2_flow)
-    "Total heating thermal power"
-    annotation (Placement(transformation(extent={{-60,-120},{-40,-100}})));
+  Modelica.Blocks.Sources.RealExpression QHeaTot_flow(y=QHeaCoi_flow.y +
+        QHeaTer_flow.y) "Total heat flow"
+    annotation (Placement(transformation(extent={{80,-120},{100,-100}})));
+  Modelica.Blocks.Sources.RealExpression QHeaCoi_flow(y=hvac.heaCoi.Q2_flow)
+    "Heat flow at the heating coil (positive during normal heating when heat leaves the heating coil and enters the air stream)"
+    annotation (Placement(transformation(extent={{-80,-120},{-60,-100}})));
+  Modelica.Blocks.Sources.RealExpression QCooCoi_flow(y=hvac.cooCoi.Q2_flow)
+    "Heat flow at the cooling coil (negative during normal cooling when heat leaves the air stream and enters the cooling coil)"
+    annotation (Placement(transformation(extent={{-20,-120},{0,-100}})));
+  Modelica.Blocks.Sources.RealExpression QHeaTer_flow(y=hvac.VAVBox[1].terHea.Q2_flow
+         + hvac.VAVBox[2].terHea.Q2_flow + hvac.VAVBox[3].terHea.Q2_flow + hvac.VAVBox[
+        4].terHea.Q2_flow + hvac.VAVBox[5].terHea.Q2_flow)
+    "Heat flow at the heating units of all terminal boxes combined (positive during normal heating when heat leaves the heating units of terminal boxes and enters the air stream)"
+    annotation (Placement(transformation(extent={{40,-120},{60,-100}})));
+  Modelica.Blocks.Sources.RealExpression COPHeaCoi(y=(weaDat.weaBus.TDryBul - 273.15)
+        *0.05 + 3)
+    "The coefficient of performance of the heating equipment, such as a heat pump, that serves the heating coil "
+    annotation (Placement(transformation(extent={{-80,-140},{-60,-120}})));
+  Modelica.Blocks.Sources.RealExpression COPCooCoi(y=-(weaDat.weaBus.TDryBul - 273.15)
+        *0.05 + 4.5)
+    "The coefficient of performance of the cooling equipment, such as a chiller, that serves the cooling coil "
+    annotation (Placement(transformation(extent={{-20,-140},{0,-120}})));
+  Modelica.Blocks.Sources.RealExpression COPHeaTer(y=(weaDat.weaBus.TDryBul - 273.15)
+        *0.05 + 2.5)
+    "The coefficient of performance of the heating equipment, such as a heat pump, that serves the heating units inside the terminal boxes"
+    annotation (Placement(transformation(extent={{40,-140},{60,-120}})));
+  Modelica.Blocks.Sources.RealExpression PEleHeaCoi(y=max(QHeaCoi_flow.y/
+        COPHeaCoi.y, 0))
+    "The electricity consumption of the heating equipment, such as a heat pump, that serves the heating coil "
+    annotation (Placement(transformation(extent={{-80,-160},{-60,-140}})));
+  Modelica.Blocks.Sources.RealExpression PEleCooCoi(y=max(-COPCooCoi.y/
+        COPCooCoi.y, 0))
+    "The electricity consumption of the cooling equipment, such as a chiller, that serves the cooling coil "
+    annotation (Placement(transformation(extent={{-20,-160},{0,-140}})));
+  Modelica.Blocks.Sources.RealExpression PEleHeaTer(y=max(QHeaTer_flow.y/
+        COPHeaTer.y, 0))
+    "The electricity consumption of the heating equipment, such as a heat pump, that serves the heating units inside the terminal boxes"
+    annotation (Placement(transformation(extent={{40,-160},{60,-140}})));
+  Modelica.Blocks.Sources.RealExpression PEleHeaTot(y=PEleHeaCoi.y + PEleHeaTer.y)
+    "Total heating electricity consumption"
+    annotation (Placement(transformation(extent={{80,-140},{100,-120}})));
+  Modelica.Blocks.Sources.RealExpression PEleTot(y=PEleHeaTot.y + PEleCooCoi.y)
+    "Total electricity consumption from both heating and cooling"
+    annotation (Placement(transformation(extent={{80,-160},{100,-140}})));
 equation
   connect(TUnoHeaSet.y, hvac.TUnoHeaSet) annotation (Line(points={{-158,70},{-100,
           70},{-100,-0.222222},{-51.5,-0.222222}},     color={0,0,127}));
@@ -137,52 +176,29 @@ equation
   annotation (
     Documentation(info="<html>
 <p>
-This model consist of an HVAC system, a building envelope model and a model
-for air flow through building leakage and through open doors.
+This model applies two zone temperature setpoint change controllers to an HVAC
+system that serves a building, in order to validate the close-loop zone temperature
+setpoint control for demand flexibility.
 </p>
 <p>
-The HVAC system is a variable air volume (VAV) flow system with economizer
-and a heating and cooling coil in the air handler unit. There is also a
-reheat coil and an air damper in each of the five zone inlet branches.
+The two zone temperature setpoint change controllers control the occupied zone
+heating temperature setpoint and the occupied zone cooling temperature setpoint,
+respectively. The HVAC system opereates through the ASHRAE Guideline 36 control
+sequences.
 </p>
 <p>
-See the model
-<a href=\"modelica://Buildings.Examples.VAVReheat.BaseClasses.PartialHVAC\">
-Buildings.Examples.VAVReheat.BaseClasses.PartialHVAC</a>
-for a description of the HVAC system,
-and see the model
-<a href=\"modelica://Buildings.Examples.VAVReheat.BaseClasses.Floor\">
-Buildings.Examples.VAVReheat.BaseClasses.Floor</a>
-for a description of the building envelope.
-</p>
-<p>
-The control is based on ASHRAE Guideline 36, and implemented
-using the sequences from the library
-<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36\">
-Buildings.Controls.OBC.ASHRAE.G36</a> for
-multi-zone VAV systems with economizer. The schematic diagram of the HVAC and control
-sequence is shown in the figure below.
-</p>
-<p align=\"center\">
-<img alt=\"image\" src=\"modelica://Buildings/Resources/Images/Examples/VAVReheat/vavControlSchematics.png\" border=\"1\"/>
-</p>
-<p>
-A similar model but with a different control sequence can be found in
-<a href=\"modelica://Buildings.Examples.VAVReheat.ASHRAE2006\">
-Buildings.Examples.VAVReheat.ASHRAE2006</a>.
-Note that this model, because of the frequent time sampling,
-has longer computing time than
-<a href=\"modelica://Buildings.Examples.VAVReheat.ASHRAE2006\">
-Buildings.Examples.VAVReheat.ASHRAE2006</a>.
-The reason is that the time integrator cannot make large steps
-because it needs to set a time step each time the control samples
-its input.
+Note that even though the zone temperature setpoint change controllers call for
+pre-heating between 5 am - 6 am, the occupied zone heating setpoint does not
+increase because the occupied period of the building only starts at 6 am. 
 </p>
 </html>", revisions="<html>
 <ul>
 <li>
-May 31, 2022, by Jianjun Hu:<br/>
-First implementation.
+December 09, 2026, by Weiping Huang:<br/>
+Copied the model from
+<a href=\"modelica://Buildings.Examples.VAVReheat.Guideline36\">
+Buildings.Examples.VAVReheat.Guideline36</a> and added two zone temperature setpoint
+change controllers for the closed-loop simulation.
 </li>
 </ul>
 </html>"),
@@ -195,5 +211,5 @@ First implementation.
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
     Icon(coordinateSystem(extent={{-100,-100},{100,100}})),
-    Diagram(coordinateSystem(extent={{-360,-140},{120,120}})));
+    Diagram(coordinateSystem(extent={{-360,-160},{120,120}})));
 end Guideline36;
