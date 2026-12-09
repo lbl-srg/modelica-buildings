@@ -84,10 +84,6 @@ protected
     "Block to resolve errors caused by zero index"
     annotation (Placement(transformation(extent={{-110,-288},{-90,-268}})));
 
-  Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.ZeroIndexCorrection zerStaIndCor2
-    "Block to resolve errors caused by zero index"
-    annotation (Placement(transformation(extent={{-40,-310},{-20,-290}})));
-
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.ZeroIndexCorrection zerStaIndCor3
     "Block to resolve errors caused by zero index"
     annotation (Placement(transformation(extent={{-8,70},{12,90}})));
@@ -188,7 +184,7 @@ protected
   Buildings.Controls.OBC.CDL.Routing.RealExtractor extIndSig(
     final nin=nSta)
     "Extract flow ratio of current setpoint during stage-up or stage-down"
-    annotation (Placement(transformation(extent={{60,-60},{80,-40}})));
+    annotation (Placement(transformation(extent={{60,-26},{80,-6}})));
 
   Buildings.Controls.OBC.CDL.Routing.RealExtractor extIndSig1(
     final nin=nSta)
@@ -315,6 +311,28 @@ protected
     "Pass new minimum flow setpoint based on whether the plant is being staged-up or staged-down"
     annotation (Placement(transformation(extent={{190,-210},{210,-190}})));
 
+  Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.ZeroIndexCorrection zerStaIndCor4
+    "Block to resolve errors caused by zero index"
+    annotation (Placement(transformation(extent={{0,-260},{20,-240}})));
+
+  Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.ZeroIndexCorrection zerStaIndCor2
+    "Block to resolve errors caused by zero index"
+    annotation (Placement(transformation(extent={{20,-60},{40,-40}})));
+
+  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold intGreThr(
+    final t=nSta)
+    "Check if the index value is greater than the number of plant stages"
+    annotation (Placement(transformation(extent={{-40,-340},{-20,-320}})));
+
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger booToInt3(
+    final integerTrue=-1)
+    "Subtract 1 from the index value when it exceeds number of stages"
+    annotation (Placement(transformation(extent={{0,-340},{20,-320}})));
+
+  Buildings.Controls.OBC.CDL.Integers.Add addInt2
+    "Adjust the index value if it exceeds number of stages"
+    annotation (Placement(transformation(extent={{40,-330},{60,-310}})));
+
 equation
   connect(uStaSet, cha.u)
     annotation (Line(points={{-160,-90},{-128,-90},{-128,-70},{-122,-70}}, color={255,127,0}));
@@ -346,9 +364,7 @@ equation
   connect(div.y, matMax.u)
     annotation (Line(points={{2,-150},{18,-150}}, color={0,0,127}));
   connect(matMax.y, extIndSig.u)
-    annotation (Line(points={{42,-150},{52,-150},{52,-50},{58,-50}}, color={0,0,127}));
-  connect(uStaSet, extIndSig.index) annotation (Line(points={{-160,-90},{70,-90},
-          {70,-62}}, color={255,127,0}));
+    annotation (Line(points={{42,-150},{52,-150},{52,-16},{58,-16}}, color={0,0,127}));
   connect(matMax.y, extIndSig1.u) annotation (Line(points={{42,-150},{52,-150},{
           52,80},{58,80}}, color={0,0,127}));
   connect(conInt.y,subInt. u2) annotation (Line(points={{-98,70},{-72,70},{-72,
@@ -357,8 +373,6 @@ equation
           -128,100},{-72,100},{-72,86},{-62,86}}, color={255,127,0}));
   connect(matGai.y, extIndSig2.u)
     annotation (Line(points={{-18,-220},{-2,-220}}, color={0,0,127}));
-  connect(uStaSet, extIndSig2.index) annotation (Line(points={{-160,-90},{-128,-90},
-          {-128,-240},{10,-240},{10,-232}}, color={255,127,0}));
   connect(con3.y, extIndSig3.u) annotation (Line(points={{-58,-220},{-54,-220},{
           -54,50},{-14,50}}, color={0,0,127}));
   connect(max.y, pro2.u1) annotation (Line(points={{122,100},{130,100},{130,76},
@@ -369,8 +383,6 @@ equation
           138,2}}, color={0,0,127}));
   connect(pro2.y, swi.u1) annotation (Line(points={{162,70},{170,70},{170,30},{130,
           30},{130,18},{138,18}}, color={0,0,127}));
-  connect(extIndSig.y, pro3.u1) annotation (Line(points={{82,-50},{88,-50},{88,-84},
-          {90,-84}}, color={0,0,127}));
   connect(extIndSig2.y, pro3.u2) annotation (Line(points={{22,-220},{46,-220},{46,
           -96},{90,-96}}, color={0,0,127}));
   connect(lat.y, swi.u2) annotation (Line(points={{-18,-30},{126,-30},{126,10},{
@@ -397,20 +409,14 @@ equation
           {138,-158}}, color={0,0,127}));
   connect(extIndSig2.y, add2.u2) annotation (Line(points={{22,-220},{46,-220},{46,
           34},{58,34}}, color={0,0,127}));
-  connect(extIndSig.y, max.u2) annotation (Line(points={{82,-50},{88,-50},{88,94},
-          {98,94}}, color={0,0,127}));
   connect(conInt1.y, addInt1.u2) annotation (Line(points={{-108,-320},{-100,-320},
           {-100,-306},{-82,-306}}, color={255,127,0}));
   connect(uStaSet, addInt1.u1) annotation (Line(points={{-160,-90},{-128,-90},{-128,
           -294},{-82,-294}}, color={255,127,0}));
   connect(matMax.y, extIndSig4.u) annotation (Line(points={{42,-150},{52,-150},{
           52,-270},{58,-270}}, color={0,0,127}));
-  connect(extIndSig.y, max1.u1) annotation (Line(points={{82,-50},{88,-50},{88,-244},
-          {98,-244}}, color={0,0,127}));
   connect(con3.y, extIndSig5.u) annotation (Line(points={{-58,-220},{-54,-220},{
           -54,-260},{-42,-260}}, color={0,0,127}));
-  connect(extIndSig2.y, add1.u1) annotation (Line(points={{22,-220},{46,-220},{46,
-          -294},{98,-294}}, color={0,0,127}));
   connect(max1.y, pro4.u1) annotation (Line(points={{122,-250},{130,-250},{130,-264},
           {138,-264}}, color={0,0,127}));
   connect(add1.y, pro4.u2) annotation (Line(points={{122,-300},{130,-300},{130,-276},
@@ -479,39 +485,71 @@ equation
           172,-136},{258,-136}}, color={0,0,127}));
   connect(intWitRes.y, sub3.u2) annotation (Line(points={{162,-100},{172,-100},{
           172,-136},{220,-136},{220,-206},{228,-206}}, color={0,0,127}));
-  connect(uLasDisBoi, zerStaIndCor.uInd) annotation (Line(points={{-160,30},{-86,
-          30},{-86,34},{-82,34}}, color={255,127,0}));
+  connect(uLasDisBoi, zerStaIndCor.uInd) annotation (Line(points={{-160,30},{
+          -86,30},{-86,34},{-82,34}},
+                                  color={255,127,0}));
   connect(zerStaIndCor.yIndMod, extIndSig3.index)
     annotation (Line(points={{-58,34},{-2,34},{-2,38}}, color={255,127,0}));
-  connect(zerStaIndCor.yValMod, add2.u1) annotation (Line(points={{-58,26},{38,26},
-          {38,46},{58,46}}, color={0,0,127}));
+  connect(zerStaIndCor.yValMod, add2.u1) annotation (Line(points={{-58,26},{38,
+          26},{38,46},{58,46}},
+                            color={0,0,127}));
   connect(extIndSig3.y,zerStaIndCor.uVal)  annotation (Line(points={{10,50},{20,
           50},{20,66},{-90,66},{-90,26},{-82,26}}, color={0,0,127}));
-  connect(uLasDisBoi, zerStaIndCor1.uInd) annotation (Line(points={{-160,30},{-132,
-          30},{-132,-274},{-112,-274}}, color={255,127,0}));
+  connect(uLasDisBoi, zerStaIndCor1.uInd) annotation (Line(points={{-160,30},{
+          -132,30},{-132,-274},{-112,-274}},
+                                        color={255,127,0}));
   connect(zerStaIndCor1.yIndMod, extIndSig5.index) annotation (Line(points={{-88,
           -274},{-30,-274},{-30,-272}}, color={255,127,0}));
-  connect(zerStaIndCor1.yValMod, add1.u2) annotation (Line(points={{-88,-282},{0,
-          -282},{0,-306},{98,-306}}, color={0,0,127}));
+  connect(zerStaIndCor1.yValMod, add1.u2) annotation (Line(points={{-88,-282},{
+          0,-282},{0,-306},{98,-306}},
+                                     color={0,0,127}));
   connect(extIndSig5.y,zerStaIndCor1.uVal)  annotation (Line(points={{-18,-260},
           {-10,-260},{-10,-244},{-120,-244},{-120,-282},{-112,-282}}, color={0,0,
           127}));
-  connect(addInt1.y, zerStaIndCor2.uInd) annotation (Line(points={{-58,-300},{-50,
-          -300},{-50,-296},{-42,-296}}, color={255,127,0}));
-  connect(zerStaIndCor2.yIndMod, extIndSig4.index) annotation (Line(points={{-18,
-          -296},{70,-296},{70,-282}}, color={255,127,0}));
-  connect(zerStaIndCor2.yValMod, max1.u2) annotation (Line(points={{-18,-304},{90,
-          -304},{90,-256},{98,-256}}, color={0,0,127}));
-  connect(extIndSig4.y,zerStaIndCor2.uVal)  annotation (Line(points={{82,-270},{
-          86,-270},{86,-320},{-50,-320},{-50,-304},{-42,-304}}, color={0,0,127}));
-  connect(subInt.y, zerStaIndCor3.uInd) annotation (Line(points={{-38,80},{-20,80},
-          {-20,84},{-10,84}}, color={255,127,0}));
-  connect(zerStaIndCor3.yIndMod, extIndSig1.index) annotation (Line(points={{14,
-          84},{30,84},{30,60},{70,60},{70,68}}, color={255,127,0}));
-  connect(zerStaIndCor3.yValMod, max.u1) annotation (Line(points={{14,76},{20,76},
-          {20,106},{98,106}}, color={0,0,127}));
-  connect(extIndSig1.y,zerStaIndCor3.uVal)  annotation (Line(points={{82,80},{84,
-          80},{84,100},{-14,100},{-14,76},{-10,76}}, color={0,0,127}));
+  connect(subInt.y, zerStaIndCor3.uInd) annotation (Line(points={{-38,80},{-20,
+          80},{-20,84},{-10,84}},
+                              color={255,127,0}));
+  connect(zerStaIndCor3.yIndMod, extIndSig1.index) annotation (Line(points={{14,84},
+          {30,84},{30,60},{70,60},{70,68}},     color={255,127,0}));
+  connect(zerStaIndCor3.yValMod, max.u1) annotation (Line(points={{14,76},{20,
+          76},{20,106},{98,106}},
+                              color={0,0,127}));
+  connect(extIndSig1.y,zerStaIndCor3.uVal)  annotation (Line(points={{82,80},{
+          84,80},{84,100},{-14,100},{-14,76},{-10,76}},
+                                                     color={0,0,127}));
+  connect(uStaSet, zerStaIndCor4.uInd) annotation (Line(points={{-160,-90},{
+          -128,-90},{-128,-242},{-8,-242},{-8,-246},{-2,-246}}, color={255,127,
+          0}));
+  connect(zerStaIndCor4.yIndMod, extIndSig2.index) annotation (Line(points={{22,
+          -246},{30,-246},{30,-232},{10,-232}}, color={255,127,0}));
+  connect(extIndSig2.y, zerStaIndCor4.uVal) annotation (Line(points={{22,-220},
+          {34,-220},{34,-266},{-6,-266},{-6,-254},{-2,-254}}, color={0,0,127}));
+  connect(zerStaIndCor4.yValMod, add1.u1) annotation (Line(points={{22,-254},{
+          40,-254},{40,-294},{98,-294}}, color={0,0,127}));
+  connect(extIndSig4.y, max1.u2) annotation (Line(points={{82,-270},{90,-270},{
+          90,-256},{98,-256}}, color={0,0,127}));
+  connect(uStaSet, zerStaIndCor2.uInd) annotation (Line(points={{-160,-90},{
+          -128,-90},{-128,-46},{18,-46}}, color={255,127,0}));
+  connect(zerStaIndCor2.yIndMod, extIndSig.index)
+    annotation (Line(points={{42,-46},{70,-46},{70,-28}}, color={255,127,0}));
+  connect(extIndSig.y, zerStaIndCor2.uVal) annotation (Line(points={{82,-16},{
+          88,-16},{88,10},{8,10},{8,-54},{18,-54}}, color={0,0,127}));
+  connect(zerStaIndCor2.yValMod, max.u2) annotation (Line(points={{42,-54},{90,
+          -54},{90,94},{98,94}}, color={0,0,127}));
+  connect(zerStaIndCor2.yValMod, pro3.u1) annotation (Line(points={{42,-54},{82,
+          -54},{82,-84},{90,-84}}, color={0,0,127}));
+  connect(zerStaIndCor2.yValMod, max1.u1) annotation (Line(points={{42,-54},{82,
+          -54},{82,-244},{98,-244}}, color={0,0,127}));
+  connect(intGreThr.y, booToInt3.u)
+    annotation (Line(points={{-18,-330},{-2,-330}}, color={255,0,255}));
+  connect(booToInt3.y, addInt2.u2) annotation (Line(points={{22,-330},{30,-330},
+          {30,-326},{38,-326}}, color={255,127,0}));
+  connect(addInt1.y, addInt2.u1) annotation (Line(points={{-58,-300},{-50,-300},
+          {-50,-314},{38,-314}}, color={255,127,0}));
+  connect(addInt1.y, intGreThr.u) annotation (Line(points={{-58,-300},{-50,-300},
+          {-50,-330},{-42,-330}}, color={255,127,0}));
+  connect(addInt2.y, extIndSig4.index) annotation (Line(points={{62,-320},{70,-320},
+          {70,-282}}, color={255,127,0}));
 annotation (
   defaultComponentName="minBoiFloSet",
   Icon(coordinateSystem(extent={{-100,-100},{100,100}}),

@@ -363,11 +363,6 @@ protected
     annotation (Placement(transformation(extent={{-192,236},{-172,256}})));
 
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.ZeroIndexCorrection
-    zerStaIndCor
-    "Block to resolve zero index errors"
-    annotation (Placement(transformation(extent={{-102,-84},{-82,-64}})));
-
-  Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Generic.ZeroIndexCorrection
     zerStaIndCor1
     "Block to resolve zero index errors"
     annotation (Placement(transformation(extent={{-114,-134},{-94,-114}})));
@@ -410,7 +405,7 @@ protected
   Buildings.Controls.OBC.CDL.Routing.RealExtractor nexLagPum(
     final nin=nPum)
     "Next lag pump"
-    annotation (Placement(transformation(extent={{-80,-60},{-60,-40}})));
+    annotation (Placement(transformation(extent={{-80,-30},{-60,-10}})));
 
   Buildings.Controls.OBC.CDL.Conversions.RealToInteger reaToInt1
     "Convert real input to integer output"
@@ -436,7 +431,7 @@ protected
 
   Buildings.Controls.OBC.CDL.Integers.Add addInt
     "Integer add"
-    annotation (Placement(transformation(extent={{-132,-80},{-112,-60}})));
+    annotation (Placement(transformation(extent={{-238,-78},{-218,-58}})));
 
   Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger booToInt1[nPumPri] if not have_varSecPum
     "Convert boolean to integer"
@@ -532,6 +527,20 @@ protected
     "Pre block for secondary pump enable signals"
     annotation (Placement(transformation(extent={{140,-264},{120,-244}})));
 
+  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold intGreThr(
+    final t=nPum)
+    "Check if the index value is greater than the number of pumps"
+    annotation (Placement(transformation(extent={{-194,-78},{-174,-58}})));
+
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger booToInt2(
+    final integerTrue=-1)
+    "Subtract 1 from the index value when it exceeds number of pumps"
+    annotation (Placement(transformation(extent={{-154,-78},{-134,-58}})));
+
+  Buildings.Controls.OBC.CDL.Integers.Add addInt1
+    "Adjust the index value if it exceeds number of pumps"
+    annotation (Placement(transformation(extent={{-106,-60},{-86,-40}})));
+
 equation
   connect(uPumLeaLag, intToRea.u)
     annotation (Line(points={{-300,230},{-222,230}}, color={255,127,0}));
@@ -546,7 +555,7 @@ equation
     annotation (Line(points={{-58,230},{-42,230}},color={0,0,127}));
 
   connect(intToRea.y, nexLagPum.u)
-    annotation (Line(points={{-198,230},{-160,230},{-160,-50},{-82,-50}},
+    annotation (Line(points={{-198,230},{-160,230},{-160,-20},{-82,-20}},
       color={0,0,127}));
 
   connect(enaLagHotPum.VHotWat_flow,VHotWat_flow)
@@ -581,11 +590,12 @@ equation
     annotation (Line(points={{-228,-120},{-202,-120}}, color={255,127,0}));
 
   connect(mulSumInt.y, addInt.u2)
-    annotation (Line(points={{-178,-120},{-166,-120},{-166,-76},{-134,-76}},
+    annotation (Line(points={{-178,-120},{-172,-120},{-172,-100},{-244,-100},{
+          -244,-74},{-240,-74}},
       color={255,127,0}));
 
   connect(conInt.y, addInt.u1)
-    annotation (Line(points={{-252,200},{-140,200},{-140,-64},{-134,-64}},
+    annotation (Line(points={{-252,200},{-244,200},{-244,-62},{-240,-62}},
       color={255,127,0}));
 
   connect(reaToInt.y, chaPumSta1.uNexLagPum) annotation (Line(points={{-18,230},
@@ -735,14 +745,6 @@ equation
           -216,-156},{-216,-156},{-202,-156}},     color={255,127,0}));
   connect(min.y, yPumSpe)
     annotation (Line(points={{182,-400},{300,-400}}, color={0,0,127}));
-  connect(addInt.y, zerStaIndCor.uInd)
-    annotation (Line(points={{-110,-70},{-104,-70}}, color={255,127,0}));
-  connect(zerStaIndCor.yIndMod, nexLagPum.index) annotation (Line(points={{-80,-70},
-          {-70,-70},{-70,-62}}, color={255,127,0}));
-  connect(zerStaIndCor.yValMod, reaToInt1.u) annotation (Line(points={{-80,-78},
-          {-46,-78},{-46,-50},{-10,-50}}, color={0,0,127}));
-  connect(nexLagPum.y,zerStaIndCor.uVal)  annotation (Line(points={{-58,-50},{-52,
-          -50},{-52,-32},{-108,-32},{-108,-78},{-104,-78}}, color={0,0,127}));
   connect(mulSumInt.y, zerStaIndCor1.uInd)
     annotation (Line(points={{-178,-120},{-116,-120}}, color={255,127,0}));
   connect(zerStaIndCor1.yIndMod, lasLagPum.index) annotation (Line(points={{-92,
@@ -754,7 +756,7 @@ equation
   connect(con.y, leaPum.u) annotation (Line(points={{-170,246},{-100,246},{-100,
           230},{-82,230}}, color={0,0,127}));
   connect(con.y, nexLagPum.u) annotation (Line(points={{-170,246},{-160,246},{
-          -160,-50},{-82,-50}}, color={0,0,127}));
+          -160,-20},{-82,-20}}, color={0,0,127}));
   connect(con.y, lasLagPum.u) annotation (Line(points={{-170,246},{-160,246},{
           -160,-100},{-82,-100}}, color={0,0,127}));
   connect(con2.y, min.u1) annotation (Line(points={{124,-414},{124,-416},{144,-416},
@@ -775,6 +777,18 @@ equation
           -66,-254},{-66,-362},{-62,-362}}, color={255,0,255}));
   connect(pre1.y, pumSpeLocDp.uHotWatPum) annotation (Line(points={{118,-254},{
           -66,-254},{-66,-326},{-62,-326}}, color={255,0,255}));
+  connect(nexLagPum.y, reaToInt1.u) annotation (Line(points={{-58,-20},{-34,-20},
+          {-34,-50},{-10,-50}}, color={0,0,127}));
+  connect(addInt.y, intGreThr.u)
+    annotation (Line(points={{-216,-68},{-196,-68}}, color={255,127,0}));
+  connect(intGreThr.y, booToInt2.u)
+    annotation (Line(points={{-172,-68},{-156,-68}}, color={255,0,255}));
+  connect(booToInt2.y, addInt1.u2) annotation (Line(points={{-132,-68},{-108,
+          -68},{-108,-56}}, color={255,127,0}));
+  connect(addInt.y, addInt1.u1) annotation (Line(points={{-216,-68},{-204,-68},
+          {-204,-44},{-108,-44}}, color={255,127,0}));
+  connect(addInt1.y, nexLagPum.index) annotation (Line(points={{-84,-50},{-70,
+          -50},{-70,-32}}, color={255,127,0}));
 annotation (defaultComponentName="conPumSec",
   Diagram(coordinateSystem(preserveAspectRatio=false,
           extent={{-280,-440},{280,260}}),

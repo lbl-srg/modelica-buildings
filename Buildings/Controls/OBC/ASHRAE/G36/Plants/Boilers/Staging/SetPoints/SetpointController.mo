@@ -464,10 +464,12 @@ equation
           290},{-184,290},{-184,-106},{-142,-106}}, color={0,0,127}));
   connect(VHotWatPri_flow, staUp.VHotWat_flow) annotation (Line(points={{-420,210},
           {-194,210},{-194,-94},{-142,-94}}, color={0,0,127}));
-  connect(staDow.THotWatSupSet, THotWatSupSet) annotation (Line(points={{-142,-231},
-          {-184,-231},{-184,290},{-420,290}}, color={0,0,127}));
-  connect(staDow.THotWatSup, THotWatSup) annotation (Line(points={{-142,-234},{-188,
-          -234},{-188,150},{-420,150}}, color={0,0,127}));
+  connect(staDow.THotWatSupSet, THotWatSupSet) annotation (Line(points={{-142,
+          -231},{-184,-231},{-184,290},{-420,290}},
+                                              color={0,0,127}));
+  connect(staDow.THotWatSup, THotWatSup) annotation (Line(points={{-142,-234},{
+          -188,-234},{-188,150},{-420,150}},
+                                        color={0,0,127}));
   connect(staDow.uCapReq, capReq1.y) annotation (Line(points={{-142,-237},{-180,
           -237},{-180,250},{-338,250}}, color={0,0,127}));
   connect(extIndSig.y, staUp.VUpMinSet_flow) annotation (Line(points={{-218,
@@ -476,36 +478,41 @@ equation
           -110},{-250,110},{-420,110}}, color={0,0,127}));
   connect(extIndSig.index, sta.yAvaUp) annotation (Line(points={{-230,-122},{-230,
           -154},{-280,-154},{-280,-203},{-288,-203}}, color={255,127,0}));
-  connect(cap.yMin, staDow.uCapMin) annotation (Line(points={{-248,-174},{-190,-174},
-          {-190,-240},{-142,-240}}, color={0,0,127}));
-  connect(cap.yDowDes, staDow.uCapDowDes) annotation (Line(points={{-248,-170},{
-          -192,-170},{-192,-243},{-142,-243}},  color={0,0,127}));
-  connect(staDow.uBypValPos, uBypValPos) annotation (Line(points={{-142,-246},{-172,
-          -246},{-172,70},{-420,70}},   color={0,0,127}));
+  connect(cap.yMin, staDow.uCapMin) annotation (Line(points={{-248,-174},{-190,
+          -174},{-190,-240},{-142,-240}},
+                                    color={0,0,127}));
+  connect(cap.yDowDes, staDow.uCapDowDes) annotation (Line(points={{-248,-170},
+          {-192,-170},{-192,-243},{-142,-243}}, color={0,0,127}));
+  connect(staDow.uBypValPos, uBypValPos) annotation (Line(points={{-142,-246},{
+          -172,-246},{-172,70},{-420,70}},
+                                        color={0,0,127}));
   connect(THotWatRetPri, staDow.TPriHotWatRet) annotation (Line(points={{-420,30},
           {-170,30},{-170,-252},{-142,-252}},  color={0,0,127}));
-  connect(THotWatRetSec, staDow.TSecHotWatRet) annotation (Line(points={{-420,-10},
-          {-168,-10},{-168,-255},{-142,-255}}, color={0,0,127}));
-  connect(capReq1.y, staUp.uCapReq) annotation (Line(points={{-338,250},{-180,
-          250},{-180,-85},{-142,-85}},   color={0,0,127}));
+  connect(THotWatRetSec, staDow.TSecHotWatRet) annotation (Line(points={{-420,
+          -10},{-168,-10},{-168,-255},{-142,-255}},
+                                               color={0,0,127}));
+  connect(capReq1.y, staUp.uCapReq) annotation (Line(points={{-338,250},{-182,
+          250},{-182,-85},{-142,-85}},   color={0,0,127}));
   connect(sta.yAvaUp, staUp.uAvaUp) annotation (Line(points={{-288,-203},{-280,
     -203},{-280,-154},{-202,-154},{-202,-103},{-142,-103}}, color={255,127,0}));
-  connect(u, staDow.uCur) annotation (Line(points={{-420,-130},{-328,-130},{-328,
-          -228},{-142,-228}},       color={255,127,0}));
+  connect(u, staDow.uCur) annotation (Line(points={{-420,-130},{-328,-130},{
+          -328,-228},{-142,-228}},  color={255,127,0}));
   connect(cha.uAvaUp, sta.yAvaUp) annotation (Line(points={{-22,-168},{-60,-168},
           {-60,-203},{-288,-203}}, color={255,127,0}));
   connect(cha.uAvaDow, sta.yAvaDow) annotation (Line(points={{-22,-172},{-56,-172},
           {-56,-206},{-288,-206}},       color={255,127,0}));
   connect(staUp.yStaUp, cha.uUp) annotation (Line(points={{-118,-100},{-64,-100},
           {-64,-175},{-22,-175}}, color={255,0,255}));
-  connect(staDow.yStaDow, cha.uDow) annotation (Line(points={{-118,-240},{-64,-240},
-          {-64,-178},{-22,-178}}, color={255,0,255}));
-  connect(uPumSpe, staDow.uPumSpe) annotation (Line(points={{-420,-50},{-198,-50},
-          {-198,-249},{-142,-249}}, color={0,0,127}));
+  connect(staDow.yStaDow, cha.uDow) annotation (Line(points={{-118,-240},{-64,
+          -240},{-64,-178},{-22,-178}},
+                                  color={255,0,255}));
+  connect(uPumSpe, staDow.uPumSpe) annotation (Line(points={{-420,-50},{-198,
+          -50},{-198,-249},{-142,-249}},
+                                    color={0,0,127}));
   connect(conf.yTyp, staDow.uTyp) annotation (Line(points={{-358,-172},{-336,
           -172},{-336,-226},{-142,-226},{-142,-225}},     color={255,127,0}));
-  connect(uStaChaProEnd, staDow.uStaChaProEnd) annotation (Line(points={{-420,-280},
-          {-150,-280},{-150,-222},{-142,-222}},               color={255,0,255}));
+  connect(uStaChaProEnd, staDow.uStaChaProEnd) annotation (Line(points={{-420,
+          -280},{-150,-280},{-150,-222},{-142,-222}},         color={255,0,255}));
   connect(uStaChaProEnd, cha.uStaChaProEnd) annotation (Line(points={{-420,-280},
           {-19,-280},{-19,-182}}, color={255,0,255}));
   connect(cha.yChaEdg, yChaEdg) annotation (Line(points={{2,-172},{110,-172},{110,
@@ -528,8 +535,9 @@ equation
           -10},{-332,270},{-322,270}}, color={0,0,127}));
   connect(capReq2.y, staUp.uCapReq) annotation (Line(points={{-298,270},{-164,270},
           {-164,-85},{-142,-85}}, color={0,0,127}));
-  connect(capReq2.y, staDow.uCapReq) annotation (Line(points={{-298,270},{-164,270},
-          {-164,-237},{-142,-237}}, color={0,0,127}));
+  connect(capReq2.y, staDow.uCapReq) annotation (Line(points={{-298,270},{-164,
+          270},{-164,-237},{-142,-237}},
+                                    color={0,0,127}));
   connect(VHotWatPri_flow, capReq1.VHotWat_flow) annotation (Line(points={{-420,
           210},{-370,210},{-370,243},{-362,243}}, color={0,0,127}));
   connect(THotWatRetPri, capReq1.TRet) annotation (Line(points={{-420,30},{-380,
