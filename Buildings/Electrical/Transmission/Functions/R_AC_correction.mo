@@ -6,6 +6,13 @@ function R_AC_correction
     "Material of the cable";
   output Real correction "Correction factor";
 algorithm
+  assert(material == Buildings.Electrical.Transmission.Types.Material.Al or
+         material == Buildings.Electrical.Transmission.Types.Material.Cu,
+    "In function Buildings.Electrical.Transmission.Functions.R_AC_correction,
+  material " + String(material) + " is not supported.
+  The selected cable has the R_AC_correction of Copper.",
+    level=AssertionLevel.warning);
+
   if material == Buildings.Electrical.Transmission.Types.Material.Al then
     if size == "1/0" then
       correction := 1.0;
@@ -48,8 +55,7 @@ algorithm
     else
       correction := 1.0;
     end if;
-
-  elseif material == Buildings.Electrical.Transmission.Types.Material.Cu then
+  else
     if size == "1/0" then
       correction := 1.0;
     elseif size == "2/0" then
@@ -91,18 +97,17 @@ algorithm
     else
       correction := 1.0;
     end if;
-  else
-    assert(material <> Buildings.Electrical.Transmission.Types.Material.Al and
-           material <> Buildings.Electrical.Transmission.Types.Material.Cu,
-    "In function Buildings.Electrical.Transmission.Functions.R_AC_Correction,
-    does not support material " + String(material) + ".
-    The selected cable has the R_AC_Correction of the Copper.",
-    level = AssertionLevel.warning);
-
-    correction := 1.0;
   end if;
 annotation(Inline = true, Documentation(revisions="<html>
 <ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Evaluated the copper correction table when <code>material</code> is neither
+<code>Al</code> nor <code>Cu</code> so that the fallback matches the warning
+message.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4889\">Buildings, #4889</a>.
+</li>
 <li>
 Sept 19, 2014, by Marco Bonvini:<br/>
 Added warning instead of print.

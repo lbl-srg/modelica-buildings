@@ -15,7 +15,20 @@ model SelectCable_low
   parameter Buildings.Electrical.Transmission.LowVoltageCables.Generic[:] cab = Buildings.Electrical.Transmission.Functions.selectCable_low(
     P_nominal = P_nominal,
     V_nominal = V_nominal)
-    "Selected cable";
+    "Selected copper cable";
+
+  parameter Modelica.Units.SI.Current[:] I_nominal_Al={59, 73, 90, 110, 140, 146, 170, 197, 227}
+    .- 5 "Nominal current for aluminum cables";
+
+  parameter Modelica.Units.SI.Power[:] P_nominal_Al=I_nominal_Al*V_nominal/
+    safety_factor "Rated power for aluminum cables";
+
+  parameter Buildings.Electrical.Transmission.LowVoltageCables.Generic[:] cabAl =
+    Buildings.Electrical.Transmission.Functions.selectCable_low(
+      P_nominal = P_nominal_Al,
+      V_nominal = V_nominal,
+      material = fill(Buildings.Electrical.Transmission.Types.Material.Al, size(P_nominal_Al, 1)))
+    "Selected aluminum cable";
 
 annotation (
 experiment(Tolerance=1e-6, StopTime=1.0),
@@ -27,10 +40,16 @@ Documentation(info="<html>
 This model validates
 <a href=\"modelica://Buildings.Electrical.Transmission.Functions.selectCable_low\">
 Buildings.Electrical.Transmission.Functions.selectCable_low</a>
-for a different range of currents.
+for copper and aluminum cables across a range of currents.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Added validation of low-voltage aluminum cable selection.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4889\">Buildings, #4889</a>.
+</li>
 <li>
 August 25, 2020, by Michael Wetter:<br/>
 First implementation.

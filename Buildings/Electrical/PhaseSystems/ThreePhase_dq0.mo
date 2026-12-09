@@ -54,11 +54,11 @@ package ThreePhase_dq0 "AC system in dqo representation"
   end phase;
 
 
-  redeclare function extends phaseVoltages "Return phase to neutral voltages"
+  redeclare function extends phaseVoltages "Return phase voltages"
   protected
     Voltage neutral_v = 0;
   algorithm
-    v := {V*cos(phi), V*sin(phi), sqrt(3)*neutral_v}/sqrt(3);
+    v := {V*cos(phi), V*sin(phi), sqrt(3)*neutral_v};
     annotation(Inline=true);
   end phaseVoltages;
 
@@ -79,7 +79,7 @@ package ThreePhase_dq0 "AC system in dqo representation"
 
   redeclare function extends phasePowers_vi "Return phase powers"
   algorithm
-    p := {v[1:2]*i[1:2], -j(v[1:2])*i[1:2], v[3]*i[3]};
+    p := {v[1:2]*i[1:2], -j(v)*i, v[3]*i[3]};
     annotation(Inline=true);
   end phasePowers_vi;
 
@@ -101,9 +101,9 @@ package ThreePhase_dq0 "AC system in dqo representation"
 
 
   redeclare function extends activePower
-  "Return total power as function of phase powers"
+  "Return total power as function of phase voltages and currents"
   algorithm
-    P := v[1]*i[1];
+    P := v*i;
     annotation(Inline=true);
   end activePower;
 
@@ -128,7 +128,25 @@ package ThreePhase_dq0 "AC system in dqo representation"
           smooth=Smooth.None)}), Documentation(info="<html>
 <p>
 This package declares the functions that are used to implement
-the AC three-phase balanced models using the DQ0 representation.
+the AC three-phase models using the DQ0 representation.
 </p>
+<p>
+This package uses the power-invariant (unitary) Park transformation convention,
+in which the norm of the voltage vector <i>v</i> equals the RMS line-to-line
+system voltage <i>V</i> for zero neutral voltage, and the total three-phase
+active power is
+<i>P = v<sub>d</sub> i<sub>d</sub> + v<sub>q</sub> i<sub>q</sub> + v<sub>0</sub> i<sub>0</sub></i>.
+</p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Aligned <code>phaseVoltages</code> and <code>activePower</code> with the
+power-invariant Park convention, and passed the full three-element vector
+<code>v</code> to <code>j</code> in <code>phasePowers_vi</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4891\">Buildings, #4891</a>.
+</li>
+</ul>
 </html>"));
 end ThreePhase_dq0;

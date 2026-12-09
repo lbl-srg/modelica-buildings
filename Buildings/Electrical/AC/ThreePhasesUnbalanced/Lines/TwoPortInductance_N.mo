@@ -14,7 +14,7 @@ model TwoPortInductance_N
     final L=L/3) "Inductance line 3"
     annotation (Placement(transformation(extent={{-10,-28},{10,-8}})));
   OnePhase.Lines.TwoPortInductance phase4(
-    final L=L/3) "Inductance line 3"
+    final L=Ln) "Inductance neutral cable"
     annotation (Placement(transformation(extent={{-10,-58},{10,-38}})));
 equation
   connect(terminal_n.phase[1], phase1.terminal_n) annotation (Line(
@@ -122,6 +122,12 @@ The inductance of the neutral cable is defined separately using the parameter
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Assigned <code>Ln</code> instead of <code>L/3</code> to the neutral line inductance <code>phase4</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4890\">Buildings, #4890</a>.
+</li>
 <li>
 January 14, 2015, by Marco Bonvini:<br/>
 Added model and user guide
