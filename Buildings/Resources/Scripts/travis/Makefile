@@ -41,7 +41,7 @@ test-cdl-conformance:
 	 echo "*********************************************************" && \
 	 echo "*** Running modelica-json" && \
 	 export MODELICAPATH=`pwd` && \
-	 node $(MODELICA_JSON_HOME)/app.js -f Buildings/Controls/OBC -o json -m cdl -d out && \
+	 node $(MODELICA_JSON_HOME)/app.js -i Buildings/Controls/OBC -o json --validate cdl-mbl --exclude '**.Validation' -d out && \
 	 rm -rf out)
 	@echo "    Target $@ successful."
 

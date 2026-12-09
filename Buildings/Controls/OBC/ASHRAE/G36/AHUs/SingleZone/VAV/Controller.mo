@@ -1042,8 +1042,6 @@ equation
           {-54,-10},{-280,-10}}, color={0,0,127}));
   connect(TOut, setPoiVAV.TOut) annotation (Line(points={{-280,490},{-50,490},{-50,
           404},{-22,404}},   color={0,0,127}));
-  connect(conEco.TOut, setPoiVAV.TOut) annotation (Line(points={{58,179},{-50,179},
-          {-50,404},{-22,404}},    color={0,0,127}));
   connect(zonSta.yZonSta, conEco.uZonSta) annotation (Line(points={{2,330},{14,330},
           {14,143},{58,143}},       color={255,127,0}));
   connect(conInt.y, intEqu.u2) annotation (Line(points={{-198,-60},{-180,-60},{-180,
@@ -1266,6 +1264,8 @@ equation
           {12,-207},{58,-207}}, color={0,0,127}));
   connect(relFanCon.yDam, yRelDam) annotation (Line(points={{82,-207},{122,-207},
           {122,-270},{280,-270}}, color={0,0,127}));
+  connect(TOut, conEco.TOut) annotation (Line(points={{-280,490},{-50,490},{-50,
+          179},{58,179}}, color={0,0,127}));
     annotation (Dialog(enable=have_frePro),
             defaultComponentName="conVAV",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-400},{200,400}}),

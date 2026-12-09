@@ -171,8 +171,6 @@ equation
                                                                 color={0,0,127}));
   connect(outDamMinLimSig.y, retDamPos.x1)
     annotation (Line(points={{-38,-78},{-8,-78},{-8,8},{20,8}}, color={0,0,127}));
-  connect(HeaCoi.u, retDamPos.u)
-    annotation (Line(points={{20,40},{4,40},{4,0},{20,0}},   color={0,0,127}));
   connect(TSupHeaEcoSet, uTSup.u_s)
     annotation (Line(points={{-140,80},{-102,80}}, color={0,0,127}));
   connect(TSup, uTSup.u_m) annotation (Line(points={{-140,110},{-108,110},{-108,
@@ -207,7 +205,8 @@ equation
     annotation (Line(points={{46,-40},{130,-40}}, color={0,0,127}));
   connect(u1SupFan, uTSup.trigger) annotation (Line(points={{-140,-110},{-96,-110},
           {-96,68}}, color={255,0,255}));
-
+  connect(uTSup.y, HeaCoi.u) annotation (Line(points={{-78,80},{4,80},{4,40},{20,
+          40}}, color={0,0,127}));
 annotation (
     defaultComponentName = "mod",
     Icon(graphics={
