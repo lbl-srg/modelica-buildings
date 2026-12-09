@@ -222,7 +222,10 @@ model PartialWaterCooledDXCoil "Base class for water source DX coils"
 
   // Variables
   Modelica.Units.SI.Temperature TConEnt=MediumCon.temperature(
-      MediumCon.setState_phX(portCon_a.p, inStream(portCon_a.h_outflow)))
+      MediumCon.setState_phX(
+        portCon_a.p,
+        inStream(portCon_a.h_outflow),
+        inStream(portCon_a.Xi_outflow)))
     "Temperature of fluid entering the condenser";
 
   MediumEva.ThermodynamicState sta_a1=MediumEva.setState_phX(
@@ -469,6 +472,13 @@ for an explanation of the model.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Passed <code>inStream(portCon_a.Xi_outflow)</code> when computing
+<code>TConEnt</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

@@ -108,7 +108,8 @@ model SingleMixing "Model illustrating the operation of single mixing circuits"
         extent={{-10,10},{10,-10}},
         rotation=0,
         origin={-80,-120})));
-  Modelica.Blocks.Sources.RealExpression uPum(y=(dp2Set + con1.val.dp3)/con1.pum.dp_nominal)
+  Modelica.Blocks.Sources.RealExpression uPum(
+    y=min(1, max(0, (dp2Set + con1.val.dp3)/con1.pum.dp_nominal)))
     "Pump control signal"
     annotation (Placement(transformation(extent={{30,-36},{50,-16}})));
   Buildings.Controls.OBC.CDL.Integers.AddParameter addPar(final p=1)
@@ -201,6 +202,12 @@ of the terminal unit.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Bounded normalized pump control signal <code>uPum.y</code> to <code>[0, 1]</code> during mid-stroke three-way valve operation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 30, 2022, by Antoine Gautier:<br/>
 First implementation.

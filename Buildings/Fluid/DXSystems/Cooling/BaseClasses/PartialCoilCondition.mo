@@ -18,6 +18,7 @@ partial block PartialCoilCondition
 protected
   DXSystems.Cooling.BaseClasses.SpeedShift speShiEIR(
     final variableSpeedCoil=variableSpeedCoil,
+    final includeOrigin=false,
     final nSta=nSta,
     final speSet=datCoi.sta.spe) "Interpolates EIR"
     annotation (Placement(transformation(extent={{32,64},{46,78}})));
@@ -88,6 +89,13 @@ Buildings.Fluid.DXSystems.Cooling.BaseClasses.WetCoil</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Set <code>includeOrigin=false</code> on <code>speShiEIR</code> so
+<code>EIR</code> does not approach zero at low compressor speed.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 5, 2023, by Xing Lu and Karthik Devaprasad:<br/>
 Changed instance <code>cooCap</code> with class <code>CoolingCapacityAirCooled</code>

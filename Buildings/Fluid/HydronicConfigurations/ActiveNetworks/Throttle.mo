@@ -20,7 +20,8 @@ model Throttle "Throttle circuit"
     final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=m2_flow_nominal,
     final dpValve_nominal=dpValve_nominal,
-    final dpFixed_nominal=if use_lumFloRes then dpBal1_nominal + dp2_nominal else 0,
+    final dpFixed_nominal=(if lumFloRes then dpBal1_nominal else 0) +
+      (if use_lumFloRes then dp2_nominal else 0),
     final flowCharacteristics=flowCharacteristics)
     "Control valve"
     annotation (
@@ -34,7 +35,7 @@ model Throttle "Throttle circuit"
     final n=n,
     final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=m1_flow_nominal,
-    final dp_nominal=if use_lumFloRes then 0 else dpBal1_nominal)
+    final dp_nominal=if lumFloRes then 0 else dpBal1_nominal)
     "Primary balancing valve"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -162,7 +163,7 @@ The following table presents the main characteristics of this configuration.
 Primary circuit
 </td>
 <td valign=\"top\">
-Constant flow
+Variable flow
 </td>
 </tr>
 <tr>
@@ -268,6 +269,12 @@ https://tayloreng.egnyte.com/dl/W8sfOOuoni/ASHRAE_Journal_-_Doubling-Down_on_NOT
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Disabled lumping of <code>res1</code> into <code>val.dpFixed_nominal</code> when <code>n &lt;&gt; 2</code> and corrected primary circuit flow description.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

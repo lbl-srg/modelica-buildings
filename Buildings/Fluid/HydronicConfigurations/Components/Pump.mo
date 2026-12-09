@@ -120,12 +120,14 @@ model Pump "Container class for circulating pumps"
   Movers.FlowControlled_dp pumDp(
     redeclare final package Medium = Medium,
     final energyDynamics=energyDynamics,
+    final allowFlowReversal=allowFlowReversal,
     final p_start=p_start,
     final T_start=T_start,
     final X_start=X_start,
     final C_start=C_start,
     final C_nominal=C_nominal,
     final m_flow_nominal=m_flow_nominal,
+    final dp_nominal=dp_nominal,
     final m_flow_small=m_flow_small,
     final show_T=show_T,
     final inputType=Buildings.Fluid.Types.InputType.Continuous,
@@ -141,6 +143,7 @@ model Pump "Container class for circulating pumps"
   Movers.SpeedControlled_y pumSpe(
     redeclare final package Medium = Medium,
     final energyDynamics=energyDynamics,
+    final allowFlowReversal=allowFlowReversal,
     final p_start=p_start,
     final T_start=T_start,
     final X_start=X_start,
@@ -161,7 +164,9 @@ model Pump "Container class for circulating pumps"
   Movers.FlowControlled_m_flow pumFlo(
     redeclare final package Medium = Medium,
     final m_flow_nominal=m_flow_nominal,
+    final dp_nominal=dp_nominal,
     final energyDynamics=energyDynamics,
+    final allowFlowReversal=allowFlowReversal,
     final p_start=p_start,
     final T_start=T_start,
     final X_start=X_start,
@@ -180,6 +185,7 @@ model Pump "Container class for circulating pumps"
     annotation (Placement(transformation(extent={{50,-50},{70,-30}})));
   Sensors.VolumeFlowRate V_flow(
     redeclare final package Medium = Medium,
+    final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=m_flow_nominal)
     "Volume flow rate"
     annotation (Placement(transformation(extent={{-90,-10},{-70,10}})));
@@ -220,6 +226,7 @@ model Pump "Container class for circulating pumps"
     annotation (Placement(transformation(extent={{60,70},{40,90}})));
   FixedResistances.LosslessPipe noPum(
     redeclare final package Medium = Medium,
+    final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=m_flow_nominal)
     if typ==Buildings.Fluid.HydronicConfigurations.Types.Pump.None
     "Direct fluid pass-through in case of no pump" annotation (Placement(
@@ -425,6 +432,12 @@ to the parameter <code>typ</code>.</p>
 </table>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Propagated <code>dp_nominal</code> to <code>pumDp</code> and <code>pumFlo</code>, and propagated <code>allowFlowReversal</code> to all fluid subcomponents.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 4, 2023, by Hongxiang Fu:<br/>
 Deleted the mover with <code>Nrpm</code> signal.

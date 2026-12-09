@@ -3,10 +3,10 @@ model ControlledTank
   "Ice tank with performance based on performance curves and built-in control for outlet temperature"
   extends Buildings.Fluid.Storage.Ice.Tank(
     limQ_flow(y=if tanHeaTra.canMelt.y
-                then m_flow*cp*(max(per.TFre, TSet) - TIn.y)
+                then m_flow*cp*(min(TIn.y, max(per.TFre, TSet)) - TIn.y)
                 elseif tanHeaTra.canFreeze.y
                 then m_flow*cp*(max(TIn.y, min(per.TFre, TSet)) - TIn.y)
-                else m_flow*cp*(per.TFre - TIn.y)));
+                else 0));
 
   Modelica.Blocks.Interfaces.RealInput TSet(
     final unit="K",
@@ -58,6 +58,12 @@ Otherwise, the simulation stops with an error.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Bounded discharging outlet temperature limit by <code>TIn.y</code> in <code>limQ_flow</code> so melting ice cannot heat warm fluid or freeze new ice when <code>TSet &gt; TIn.y</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 January 26, 2022, by Michael Wetter:<br/>
 Refactored model to new architecture.

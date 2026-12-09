@@ -53,7 +53,13 @@ protected
     annotation (Placement(transformation(extent={{60,-50},{80,-30}})));
   Buildings.Utilities.Math.Polynomial masFloAir(final a=per.coeMasAir)
     "Air mass flow rate computation"
-    annotation (Placement(transformation(extent={{100,-10},{120,10}})));
+    annotation (Placement(transformation(extent={{80,-4},{100,16}})));
+  Buildings.Utilities.Math.SmoothMax nonNegAir(final deltaX=1E-6)
+    "Ensure combustion air mass flow rate is non-negative"
+    annotation (Placement(transformation(extent={{114,-10},{134,10}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zerAir(final k=0)
+    "Zero lower bound"
+    annotation (Placement(transformation(extent={{40,-20},{60,0}})));
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter masFloFue(
     final k=1/per.LHVFue) "Fuel mass flow rate computation"
     annotation (Placement(transformation(extent={{40,30},{60,50}})));
@@ -62,8 +68,13 @@ equation
           {-160,40}},  color={0,0,127}));
   connect(heaGen.y, QGen_flow)
     annotation (Line(points={{82,-40},{160,-40}}, color={0,0,127}));
-  connect(masFloAir.y, mAir_flow)
-    annotation (Line(points={{121,0},{160,0}}, color={0,0,127}));
+  connect(masFloAir.y, nonNegAir.u1)
+    annotation (Line(points={{101,6},{112,6}}, color={0,0,127}));
+  connect(zerAir.y, nonNegAir.u2)
+    annotation (Line(points={{62,-10},{106,-10},{106,-6},{112,-6}},
+                                                  color={0,0,127}));
+  connect(nonNegAir.y, mAir_flow)
+    annotation (Line(points={{135,0},{160,0}}, color={0,0,127}));
   connect(etaE.TWatIn, TWatIn) annotation (Line(points={{-82,-6},{-100,-6},{-100,
           -76},{-160,-76}}, color={0,0,127}));
   connect(etaE.PNet, PEle) annotation (Line(points={{-82,6},{-110,6},{-110,40},{
@@ -87,7 +98,7 @@ equation
   connect(groHea.y, masFloFue.u) annotation (Line(points={{2,20},{20,20},{20,40},
           {38,40}}, color={0,0,127}));
   connect(masFloFue.y, masFloAir.u)
-    annotation (Line(points={{62,40},{80,40},{80,0},{98,0}}, color={0,0,127}));
+    annotation (Line(points={{62,40},{70,40},{70,6},{78,6}}, color={0,0,127}));
 annotation (
   defaultComponentName="opeModBas",
   Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}})),
@@ -106,6 +117,12 @@ the fuel flow rate.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Bounded combustion air mass flow rate <code>mAir_flow</code> to be non-negative.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 30, 2021, by Michael Wetter:<br/>
 Reformulated replaceable class to avoid access of components that are not in the constraining type.<br/>

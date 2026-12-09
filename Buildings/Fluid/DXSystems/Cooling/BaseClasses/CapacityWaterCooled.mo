@@ -7,6 +7,9 @@ block CapacityWaterCooled
   redeclare Buildings.Fluid.DXSystems.Cooling.WaterSource.Data.Generic.BaseClasses.Stage sta[nSta]);
 
 protected
+  final parameter Modelica.Units.SI.MassFlowRate mCon_flow_small=
+    1E-4*abs(sta[nSta].nomVal.mCon_flow_nominal)
+    "Small condenser water mass flow rate for regularization";
   Real[nSta] ffCon(each min=0)
     "Water flow fraction: ratio of actual water flow rate by rated mass flow rate at the condenser";
 
@@ -35,7 +38,7 @@ initial algorithm
      Buildings.Fluid.DXSystems.Cooling.BaseClasses.Functions.warnIfPerformanceOutOfBounds(
        Buildings.Fluid.Utilities.extendedPolynomial(
          x=1,
-         c=sta[iSta].perCur.EIRFunFF,
+         c=sta[iSta].perCur.EIRFunFFCon,
          xMin=sta[iSta].perCur.ffConMin,
          xMax=sta[iSta].perCur.ffConMax),
          msg="EIR as a function of normalized water mass flow rate at the condenser",
@@ -60,8 +63,8 @@ if stage > 0 then
     // Compute performance
     ffCon[iSta]=Buildings.Utilities.Math.Functions.smoothMax(
       x1=mCon_flow_internal,
-      x2=m_flow_small,
-      deltaX=m_flow_small/10)/sta[iSta].nomVal.mCon_flow_nominal;
+      x2=mCon_flow_small,
+      deltaX=mCon_flow_small/10)/sta[iSta].nomVal.mCon_flow_nominal;
   //-------------------------Cooling capacity modifiers----------------------------//
 
     cap_FFCon[iSta] = Buildings.Fluid.Utilities.extendedPolynomial(
@@ -78,8 +81,8 @@ if stage > 0 then
         "Cooling capacity modification factor as function of flow fraction";
     //------------ Correction factor for flow rate outside of validity of data ---//
     corFacCon[iSta] =Buildings.Utilities.Math.Functions.smoothHeaviside(
-       x=ffCon[iSta] - sta[iSta].perCur.ffConMin/4,
-       delta=max(Modelica.Constants.eps, sta[iSta].perCur.ffConMin/8));
+       x=mCon_flow_internal/sta[iSta].nomVal.mCon_flow_nominal - max(1E-3, sta[iSta].perCur.ffConMin/4),
+       delta=max(5E-4, sta[iSta].perCur.ffConMin/8));
 
     Q_flow[iSta] = corFac[iSta]*corFacCon[iSta]*cap_T[iSta]*cap_FF[iSta]*cap_FFCon[iSta]*sta[iSta].nomVal.Q_flow_nominal;
     EIR[iSta]    = corFac[iSta]*corFacCon[iSta]*EIR_T[iSta]*EIR_FF[iSta]*EIR_FFCon[iSta]/sta[iSta].nomVal.COP_nominal;
@@ -147,6 +150,15 @@ if stage > 0 then
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Checked <code>EIRFunFFCon</code> instead of <code>EIRFunFF</code> during
+initialization, scaled condenser zero-flow regularization using
+<code>mCon_flow_nominal</code>, and evaluated <code>corFacCon</code> from
+unclamped condenser flow.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 5, 2023, by Xing Lu:<br/>
 Updated class being extended from <code>PartialCoolingCapacity</code> to

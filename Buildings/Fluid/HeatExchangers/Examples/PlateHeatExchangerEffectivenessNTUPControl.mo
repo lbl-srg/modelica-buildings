@@ -62,9 +62,9 @@ model PlateHeatExchangerEffectivenessNTUPControl
     dpFixed_nominal=2000 + 3000,
     dpValve_nominal=6000) "Valve"
     annotation (Placement(transformation(extent={{30,50},{50,70}})));
-  Buildings.Controls.Continuous.LimPID P(
-    Ti=30,
-    k=0.1,
+  Buildings.Controls.OBC.CDL.Reals.PID P(
+    Ti=15,
+    k=0.03,
     Td=1)
     "Controller"
     annotation (Placement(transformation(extent={{-24,80},{-4,100}})));
@@ -136,8 +136,14 @@ The valve on the water-side is regulated to track a setpoint temperature
 for the water outlet.
 </p>
 </html>",
-revisions="<html>
+revisions= "<html>
 <ul>
+<li>
+December 2, 2026, by Michael Wetter:<br/>
+Replaced controller with <code>Buildings.Controls.OBC.CDL.Reals.PID</code> and tuned control gains.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 September 25, 2018 by Michael Wetter:<br/>
 First implementation.

@@ -43,16 +43,16 @@ equation
     annotation (Line(points={{12,30},{120,30}}, color={0,0,127}));
   connect(intTim.Ti, Ti) annotation (Line(points={{12,-30},{94,-30},{94,-30},{120,
           -30}}, color={0,0,127}));
-  connect(intTim.T, gai.T) annotation (Line(points={{-12,-24},{-40,-24},{-40,30},
-          {-12,30}}, color={0,0,127}));
-  connect(intTim.L, gai.L) annotation (Line(points={{-12,-36},{-20,-36},{-20,24},
-          {-12,24}}, color={0,0,127}));
   connect(T, gai.T) annotation (Line(points={{-120,0},{-40,0},{-40,30},{-12,30}},
         color={0,0,127}));
   connect(L, gai.L) annotation (Line(points={{-120,-60},{-20,-60},{-20,24},{-12,
           24}}, color={0,0,127}));
   connect(gai.kp, kp) annotation (Line(points={{-12,36},{-40,36},{-40,60},{-120,
           60}}, color={0,0,127}));
+  connect(L, intTim.L) annotation (Line(points={{-120,-60},{-20,-60},{-20,-36},
+          {-12,-36}}, color={0,0,127}));
+  connect(T, intTim.T) annotation (Line(points={{-120,0},{-40,0},{-40,-24},{-12,
+          -24}}, color={0,0,127}));
   annotation (defaultComponentName = "PI",
         Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Rectangle(

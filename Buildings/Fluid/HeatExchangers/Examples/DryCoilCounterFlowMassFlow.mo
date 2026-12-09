@@ -24,7 +24,7 @@ model DryCoilCounterFlowMassFlow
         T_b1_nominal,
         T_a2_nominal,
         T_b2_nominal),
-    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial)
+    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial) "Heat exchanger"
                              annotation (Placement(transformation(extent={{70,20},
             {90,40}})));
 

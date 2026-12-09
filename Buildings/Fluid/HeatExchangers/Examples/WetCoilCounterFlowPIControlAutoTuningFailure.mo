@@ -8,11 +8,11 @@ model WetCoilCounterFlowPIControlAutoTuningFailure
 
   Buildings.Controls.OBC.Utilities.PIDWithAutotuning.FirstOrderAMIGO
     con(
-    r=5,
-    yHig=0.92,
-    yLow=0.1,
-    deaBan=0.1,
-    yRef=0.5,
+    k_start = 0.25, Ti_start = 20,r=5,
+    yHig=0.85,
+    yLow= 0.3,
+    deaBan=0.05,
+    yRef=0.6,
     reverseActing=false)
     "Controller"
     annotation (Placement(transformation(extent={{0,90},{20,110}})));
@@ -36,33 +36,39 @@ equation
     annotation (Line(points={{10,31},{10,88}}, color={0,0,127}));
   connect(con.y, val.y)
     annotation (Line(points={{22,100},{40,100},{40,72}}, color={0,0,127}));
-  annotation (Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-100,
-            -100},{200,200}})),
-experiment(Tolerance=1e-6, StopTime=3600),
-__Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/HeatExchangers/Examples/WetCoilCounterFlowPIControlAutoTuningFailure.mos"
-        "Simulate and plot"),
-Documentation(info="<html>
+  annotation (Diagram(coordinateSystem(preserveAspectRatio = true, extent = {{-100, -100}, {200, 200}})),
+  experiment(Tolerance = 1e-6, StopTime = 3600),
+  __Dymola_Commands(file = "modelica://Buildings/Resources/Scripts/Dymola/Fluid/HeatExchangers/Examples/WetCoilCounterFlowPIControlAutoTuningFailure.mos" "Simulate and plot"),
+  Documentation(info = "<html>
 <p>
-This example is identical to 
+This example is identical to
 <a href=\"modelica://Buildings.Fluid.HeatExchangers.Examples.WetCoilCounterFlowPIControlAutoTuning\">
 Buildings.Fluid.HeatExchangers.Examples.WetCoilCounterFlowPIControlAutoTuning</a> except that the
 configuration is intentionally designed to cause a failure, used to test error-handling mechanisms.
 </p>
+<p>
 The autotuning is triggered twice.
+</p>
 <ul>
 <li>
-The first one occurs at <i>100</i> seconds and it completes successfully,
-with the tuned PI parameters taking effect at <i>157</i> seconds.
+The first tuning starts at <i>100</i> seconds and completes successfully,
+with the tuned PI parameters taking effect at around <i>227</i> seconds.
 </li>
 <li>
-The second one occurs at <i>2100</i> seconds. However, the tuning process yields
-negative control gains, thus the autotuning fails and a warning is issued.
-The PI gains remain unchanged from the previous tuning.
+The second tuning starts at <i>2100</i> seconds. Because the relay asymmetry level
+is lower than the half-period ratio, the identification yields a negative time delay
+and a negative proportional gain. Therefore, the autotuning fails and issues a warning,
+and the PI gains remain unchanged from the previous tuning.
 </li>
 </ul>
-</html>",
-revisions="<html>
+</html>", revisions = "<html>
 <ul>
+<li>
+December 2, 2026, by Michael Wetter:<br/>
+Tuned parameters of autotuning controller and updated documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 October 21, 2025, by Sen Huang:<br/>
 First implementation.

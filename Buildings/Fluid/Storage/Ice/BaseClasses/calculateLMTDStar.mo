@@ -14,35 +14,30 @@ function calculateLMTDStar
     "Normalized LMTD";
 
 protected
-  constant Modelica.Units.SI.TemperatureDifference dTif_min=0.02
+  constant Modelica.Units.SI.TemperatureDifference dT_min=0.01
     "Small temperature difference, used for regularization";
-  constant Modelica.Units.SI.TemperatureDifference dTof_min=0.01
-    "Small temperature difference, used for regularization";
-  //Modelica.Units.SI.Temperature TOutEps
-  //  "Outlet temperature, bounded away from TIn";
-  Real dTio "Inlet to outlet temperature difference";
   Real dTif "Inlet to freezing temperature difference";
-  Real dTof "Outlet to frezzing temperature difference";
-  Real lndT "log of the temperature difference";
-  Real eps = 1E-09 "Small tolerance";
+  Real dTof "Outlet to freezing temperature difference";
+  Real z "Normalized difference for Padé-Taylor expansion near dTif = dTof";
+  Real z2 "Square of z";
+  Real eps = 1E-04 "Small tolerance";
 algorithm
-
-  dTio := abs(TIn-TOut);
-
   dTif := Buildings.Utilities.Math.Functions.smoothMax(
-    x1 = abs(TIn-TFre),
-    x2 = dTif_min,
+    x1 = abs(TIn - TFre),
+    x2 = dT_min,
     deltaX = eps);
   dTof := Buildings.Utilities.Math.Functions.smoothMax(
-    x1 = abs(TOut-TFre),
-    x2 = dTof_min,
+    x1 = abs(TOut - TFre),
+    x2 = dT_min,
     deltaX = eps);
 
-//  lmtd := Buildings.Utilities.Math.Functions.smoothMax(
-//    x1 = 0,
-//    x2 = (dTio/log(dTif/dTof))/dT_nominal,
-//    deltaX = 1E-09);
-  lmtd := (dTio/max(eps, log(dTif/dTof)))/dT_nominal;
+  z := (dTif - dTof)/(dTif + dTof);
+  z2 := z*z;
+  if z2 < 1E-4 then
+    lmtd := (0.5*(dTif + dTof)/(1 + z2*(1/3 + z2*(1/5 + z2/7))))/dT_nominal;
+  else
+    lmtd := ((dTif - dTof)/Modelica.Math.log(dTif/dTof))/dT_nominal;
+  end if;
 
   annotation (
   smoothOrder=1, Documentation(info="<html>
@@ -67,6 +62,12 @@ and <i>T<sub>nom</sub></i> is a nominal temperature difference of 10 Kelvin.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Replaced singular logarithm clamping with a smooth symmetric series expansion around <code>dTif = dTof</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 8, 2021, by Yangyang Fu:<br/>
 First implementation.

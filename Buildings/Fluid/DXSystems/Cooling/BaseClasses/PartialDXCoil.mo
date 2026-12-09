@@ -5,7 +5,7 @@ partial model PartialDXCoil
   extends Buildings.Fluid.Interfaces.TwoPortHeatMassExchanger(
     redeclare replaceable package Medium =
         Modelica.Media.Interfaces.PartialCondensingGases,
-    final m_flow_nominal = datCoi.sta[nSta].nomVal.m_flow_nominal);
+    final m_flow_nominal = datCoi.sta[nSta].nomVal.m_flow_nominal, m_flow_small = datCoi.m_flow_small);
 
   constant Boolean use_mCon_flow
     "Set to true to enable connector for the condenser mass flow rate";
@@ -139,6 +139,13 @@ Buildings.Fluid.DXSystems.Cooling.BaseClasses.PartialDXCoolingCoil</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Propagated <code>datCoi.m_flow_small</code> to the two-port heat and mass
+exchanger base class.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 19, 2023, by Xing Lu and Karthik Devaprasad:<br/>
 Changed baseclass to create common version for both heating and cooling coils.<br/>

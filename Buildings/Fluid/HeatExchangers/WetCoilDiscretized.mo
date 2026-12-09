@@ -7,9 +7,14 @@ model WetCoilDiscretized
     redeclare replaceable package Medium2 =
       Modelica.Media.Interfaces.PartialCondensingGases,
     hexReg(
-      redeclare final Buildings.Fluid.HeatExchangers.BaseClasses.HexElementLatent ele[nPipPar, nPipSeg]),
+      redeclare final Buildings.Fluid.HeatExchangers.BaseClasses.HexElementLatent ele[nPipPar, nPipSeg](
+        each simplify_mWat_flow=simplify_mWat_flow)),
     temSen_1(m_flow_nominal=m1_flow_nominal),
     temSen_2(m_flow_nominal=m2_flow_nominal));
+
+  constant Boolean simplify_mWat_flow = true
+    "Set to true to cause port_a.m_flow + port_b.m_flow = 0 even if mWat_flow is non-zero. Used only if Medium.nX > 1"
+    annotation(HideResult=true);
 
   Modelica.Units.SI.HeatFlowRate QSen2_flow=Q2_flow - QLat2_flow
     "Sensible heat input into air stream (negative if air is cooled)";
@@ -17,12 +22,9 @@ model WetCoilDiscretized
   Modelica.Units.SI.HeatFlowRate QLat2_flow=Buildings.Utilities.Psychrometrics.Constants.h_fg
       *mWat_flow "Latent heat input into air (negative if air is dehumidified)";
 
-  Real SHR(
-    min=0,
-    max=1,
-    unit="1") = QSen2_flow /
-      noEvent(if (Q2_flow > 1E-6 or Q2_flow < -1E-6) then Q2_flow else 1)
-       "Sensible to total heat ratio";
+  Real SHR(unit="1") =
+    noEvent(if (Q2_flow > 1E-6 or Q2_flow < -1E-6) then QSen2_flow / Q2_flow else 0)
+    "Sensible to total heat ratio";
 
   Modelica.Units.SI.MassFlowRate mWat_flow=sum(hexReg[:].ele[:, :].vol2.mWat_flow)
     "Water flow rate";
@@ -55,6 +57,14 @@ Modelica.Media.Air.MoistAir</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Propagated <code>simplify_mWat_flow</code>, set <code>SHR=0</code> when
+<code>|Q2_flow| &lt;= 1E-6</code>, and removed <code>min=0</code> and
+<code>max=1</code> bounds on <code>SHR</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 22, 2026, by Michael Wetter:<br/>
 Updated Dialog annotations, and revised heat exchanger models to consistently expose parameters

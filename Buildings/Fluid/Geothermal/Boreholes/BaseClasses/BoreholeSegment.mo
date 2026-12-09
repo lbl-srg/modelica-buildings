@@ -74,10 +74,12 @@ model BoreholeSegment "Vertical segment of a borehole"
     final TFil_start=TFil_start,
     final m1_flow_nominal=m_flow_nominal,
     final m2_flow_nominal=m_flow_nominal,
-    final dp1_nominal=dp_nominal,
+    final dp1_nominal=if computeFlowResistance then dp_nominal else 0,
     final dp2_nominal=0,
     final from_dp1=from_dp,
     final from_dp2=from_dp,
+    final n1=n,
+    final n2=n,
     final linearizeFlowResistance1=linearizeFlowResistance,
     final linearizeFlowResistance2=linearizeFlowResistance,
     final deltaM1=deltaM,
@@ -225,6 +227,13 @@ Buildings.Fluid.Geothermal.Boreholes.BaseClasses.SingleUTubeBoundaryCondition</a
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Propagated flow exponent <code>n</code> to <code>pipFil</code> and gated
+<code>dp1_nominal</code> by <code>computeFlowResistance</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>
 Changed <code>homotopyInitialization</code> to a constant.<br/>
