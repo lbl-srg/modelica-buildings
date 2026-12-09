@@ -71,8 +71,9 @@ block Controller "Condenser water pump controller"
       iconTransformation(extent={{100,-80},{140,-40}})));
 
 protected
-  Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.CondenserWater.Subsequences.EnableLead_headered
-    enaLeaHeaPum(final have_WSE=have_WSE) if have_heaPum
+  Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.CondenserWater.Subsequences.EnableLead_headered enaLeaHeaPum(
+    final have_WSE=have_WSE,
+    final nChi=nChi) if have_heaPum
     "Enable lead pumps for plants with headered condenser water pump"
     annotation (Placement(transformation(extent={{20,70},{40,90}})));
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.CondenserWater.Subsequences.EnableLead_dedicated
@@ -225,6 +226,12 @@ the setpoint.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November30, 2026, by Jianjun Hu:<br/>
+Added missing chiller number assignment.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4934\">issue 4934</a>.
+</li>
 <li>
 February 4, 2019, by Jianjun Hu:<br/>
 First implementation.

@@ -13,31 +13,21 @@ model PartialCDU "Partial model for a CDU"
     annotation(Dialog(tab="Advanced", group="Diagnostics"));
 
   // Flow resistance parameters
-  parameter Boolean computeFlowResistancePla=true
-    "=true, compute flow resistance. Set to false to assume no friction"
-    annotation (Evaluate=true, Dialog(tab="Flow resistance", group="Medium 1"));
   parameter Boolean from_dpPla=false
     "= true, use m_flow = f(dp) else dp = f(m_flow)"
-    annotation (Evaluate=true, Dialog(enable=computeFlowResistancePla,
-                tab="Flow resistance", group="Medium 1"));
+    annotation (Evaluate=true, Dialog(tab="Flow resistance", group="Medium 1"));
 
   parameter Boolean linearizeFlowResistancePla=false
     "= true, use linear relation between m_flow and dp for any flow rate"
-    annotation(Dialog(enable=computeFlowResistancePla,
-               tab="Flow resistance", group="Medium 1"));
-  parameter Boolean computeFlowResistanceRac=true
-    "=true, compute flow resistance. Set to false to assume no friction"
-    annotation (Evaluate=true, Dialog(tab="Flow resistance", group="Medium 2"));
+    annotation (Dialog(tab="Flow resistance", group="Medium 1"));
 
   parameter Boolean from_dpRac=false
     "= true, use m_flow = f(dp) else dp = f(m_flow)"
-    annotation (Evaluate=true, Dialog(enable=computeFlowResistanceRac,
-                tab="Flow resistance", group="Medium 2"));
+    annotation (Evaluate=true, Dialog(tab="Flow resistance", group="Medium 2"));
 
   parameter Boolean linearizeFlowResistanceRac=false
     "= true, use linear relation between m_flow and dp for any flow rate"
-    annotation(Dialog(enable=computeFlowResistanceRac,
-      tab="Flow resistance", group="Medium 2"));
+    annotation (Dialog(tab="Flow resistance", group="Medium 2"));
 
   // Valve
   parameter Boolean use_strokeTime=true
@@ -57,53 +47,71 @@ model PartialCDU "Partial model for a CDU"
     "Time constant of fluid volume for nominal flow, used if energy or mass balance is dynamic"
     annotation (Dialog(tab="Dynamics", group="Pump"));
   parameter Boolean use_riseTime=true
-    "Set to true to continuously change motor speed using risetime from instance dat"
+    "Set to true to continuously change motor speed using riseTime from instance dat"
     annotation (Dialog(tab="Dynamics", group="Pump"));
   parameter Real yPum_start=0 "Initial value of speed"
     annotation (Dialog(tab="Dynamics", group="Pump"));
   parameter Boolean addPowerToMedium=true
     "Set to false to avoid any power from the pump (=heat and flow work) being added to medium (may give simpler equations)";
 
+  parameter Boolean use_yPum_in=false
+    "Set to true to enable an input connector for the pump speed, which replaces the internal pump controller"
+    annotation(Evaluate=true, Dialog(group="Pump controller"));
+  parameter Boolean use_yVal_in=false
+    "Set to true to enable an input connector for the valve position, which replaces the internal valve controller"
+    annotation(Evaluate=true, Dialog(group="Valve controller"));
+
   // Valve controller parameters
   parameter Controls.OBC.CDL.Types.SimpleController controllerTypeVal=Buildings.Controls.OBC.CDL.Types.SimpleController.PI
     "Type of controller for valve"
-    annotation(Dialog(group="Valve controller"));
+    annotation(Dialog(group="Valve controller", enable=not use_yVal_in));
   parameter Real kVal=1 "Gain of controller for valve"
-    annotation(Dialog(group="Valve controller"));
+    annotation(Dialog(group="Valve controller", enable=not use_yVal_in));
   parameter Real TiVal=120
     "Time constant of integrator block of valve controller"
     annotation(Dialog(group="Valve controller",
-      enable=controllerTypeVal<>Buildings.Controls.OBC.CDL.Types.SimpleController.P));
+      enable=not use_yVal_in and controllerTypeVal<>Buildings.Controls.OBC.CDL.Types.SimpleController.P));
   parameter Real TdVal=0.1
     "Time constant of derivative block for valve controller"
     annotation(Dialog(group="Valve controller",
-      enable=controllerTypeVal==Buildings.Controls.OBC.CDL.Types.SimpleController.PID));
+      enable=not use_yVal_in and controllerTypeVal==Buildings.Controls.OBC.CDL.Types.SimpleController.PID));
 
   // Pump controller parameters
   parameter Controls.OBC.CDL.Types.SimpleController controllerTypePum=Buildings.Controls.OBC.CDL.Types.SimpleController.PI
     "Type of controller for pump"
-    annotation(Dialog(group="Pump controller"));
+    annotation(Dialog(group="Pump controller", enable=not use_yPum_in));
   parameter Real kPum=1 "Gain of controller for pump"
-    annotation(Dialog(group="Pump controller"));
+    annotation(Dialog(group="Pump controller", enable=not use_yPum_in));
   parameter Real TiPum=120
     "Time constant of integrator block of pump controller"
     annotation(Dialog(group="Pump controller",
-      enable=controllerTypePum<>Buildings.Controls.OBC.CDL.Types.SimpleController.P));
+      enable=not use_yPum_in and controllerTypePum<>Buildings.Controls.OBC.CDL.Types.SimpleController.P));
   parameter Real TdPum=0.1
     "Time constant of derivative block for pump controller"
     annotation(Dialog(group="Pump controller",
-      enable=controllerTypePum==Buildings.Controls.OBC.CDL.Types.SimpleController.PID));
+      enable=not use_yPum_in and controllerTypePum==Buildings.Controls.OBC.CDL.Types.SimpleController.PID));
 
   // Connectors
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TSet(
     final unit="K",
-    displayUnit="degC")
-    "Set point temperature for water leaving to the IT rack"
+    displayUnit="degC") if not use_yVal_in
+    "Set point temperature for water leaving to the IT rack (removed if use_yVal_in = true)"
    annotation (Placement(transformation(
-      extent={{-140,80},{-100,120}}),
+      extent={{-140,100},{-100,140}}),
      iconTransformation(extent={{-140,0},{-100,40}})));
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput yVal_in(
+    min=0, max=1, final unit="1") if use_yVal_in
+    "Valve position command (enabled if use_yVal_in = true)"
+    annotation (Placement(transformation(extent={{-140,60},{-100,100}}),
+      iconTransformation(extent={{-140,20},{-100,60}})));
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput yPum_in(
+    min=0, max=1, final unit="1") if use_yPum_in
+    "Pump speed command (enabled if use_yPum_in = true)"
+    annotation (Placement(transformation(extent={{-140,-160},{-100,-120}}),
+      iconTransformation(extent={{-140,-60},{-100,-20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput dpSet(min=0, final unit="Pa")
-    "Set point for static pressure provided by CDU" annotation (Placement(
+    if not use_yPum_in
+    "Set point for static pressure provided by CDU (removed if use_yPum_in = true)" annotation (Placement(
         transformation(extent={{-140,-120},{-100,-80}}), iconTransformation(
           extent={{-140,-40},{-100,0}})));
   Modelica.Blocks.Interfaces.RealOutput P(
@@ -122,9 +130,9 @@ model PartialCDU "Partial model for a CDU"
     final Td=TdVal,
     final reverseActing=false,
     r=10,
-    xi_start=1)
+    xi_start=yVal_start) if not use_yVal_in
     "Controller for valve"
-    annotation (Placement(transformation(extent={{-80,90},{-60,110}})));
+    annotation (Placement(transformation(extent={{-80,110},{-60,130}})));
   Controls.OBC.CDL.Reals.PID conPum(
     u_s(final unit="Pa"),
     u_m(final unit="Pa"),
@@ -134,7 +142,7 @@ model PartialCDU "Partial model for a CDU"
     final Td=TdPum,
     final reverseActing=true,
     r=dat.dpPumpExt_nominal,
-    xi_start=1)
+    xi_start=yPum_start) if not use_yPum_in
     "Controller for pump"
     annotation (Placement(transformation(extent={{-10,-110},{10,-90}})));
   replaceable Buildings.Fluid.Interfaces.PartialFourPortInterface hex
@@ -145,6 +153,8 @@ model PartialCDU "Partial model for a CDU"
       final allowFlowReversal2=allowFlowReversalRac,
       final m1_flow_nominal=mPla_flow_nominal,
       final m2_flow_nominal=mRac_flow_nominal,
+      final m1_flow_small=mPla_flow_small,
+      final m2_flow_small=mRac_flow_small,
       final show_T=show_T) "Heat exchanger"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 
@@ -166,7 +176,7 @@ model PartialCDU "Partial model for a CDU"
         origin={-50,60})));
 
   // Use sqrt for efficiency because input is the total efficiency, but this is split up into a
-  // motor and a hyraulic efficiency which are then multiplied with each other.
+  // motor and a hydraulic efficiency which are then multiplied with each other.
   Fluid.Movers.SpeedControlled_y pum(
     redeclare final package Medium = MediumRac,
     energyDynamics=energyDynamics,
@@ -200,6 +210,9 @@ model PartialCDU "Partial model for a CDU"
     final allowFlowReversal=allowFlowReversalRac,
     final m_flow_nominal=mRac_flow_nominal,
     final dp_nominal=dat.dpFilRac_nominal,
+    final from_dp=from_dpRac,
+    final linearized=linearizeFlowResistanceRac,
+    final deltaM=dat.deltaMRac,
     final n=dat.nFilRac)
     "Filter"
     annotation (Placement(transformation(
@@ -219,7 +232,8 @@ model PartialCDU "Partial model for a CDU"
   Fluid.Sensors.TemperatureTwoPort senTemRacSup(
     redeclare final package Medium = MediumRac,
     final allowFlowReversal=allowFlowReversalRac,
-    final m_flow_nominal=mRac_flow_nominal)
+    final m_flow_nominal=mRac_flow_nominal,
+    final tau=0)
     "Temperature sensor for medium leaving towards IT racks"
     annotation (Placement(transformation(extent={{-60,-70},{-80,-50}})));
 
@@ -234,13 +248,13 @@ model PartialCDU "Partial model for a CDU"
 
 protected
   final parameter Integer nPumpDat = size(dat.pumpHead.dp, 1)
-    "Number of support point for pump data";
+    "Number of support points for pump data";
 
   final parameter Boolean pumpDP_isMonotonicDecreasing = (dat.pumpHead.dp[1] > dat.pumpHead.dp[end]) and
     Buildings.Utilities.Math.Functions.isMonotonic(
       x=dat.pumpHead.dp,
-      strict=false)
-    "Flag, true if the pump pressure drop is monotonic";
+      strict=true)
+    "Flag, true if the pump pressure rise is monotonically decreasing";
 initial equation
   if checkMedia then
     // Assert that the media are consistent with the medium types declared in the parameter record
@@ -268,11 +282,11 @@ initial equation
       + "\nSet the parameter checkMedia=false to avoid this check.");
   end if;
   assert(pumpDP_isMonotonicDecreasing,
-    "In " + getInstanceName() + ": Parameter dat.pumpHead is not monotonic decreasing.
-This is usually if dat.dpHexRac_nominal + dat.dpFilRac_nominal are too large compared to the decrease in dat.pumpExtHead.
+    "In " + getInstanceName() + ": Parameter dat.pumpHead is not monotonically decreasing.
+This usually occurs if dat.dpHexRac_nominal + dat.dpFilRac_nominal is too large compared to the decrease in dat.pumpExtHead.
 The model will use pumpHeadMonotone instead of dat.pumpHead. Please check your data to avoid this warning.
 Model has the following parameters:
-  dat.dpHexRac_nominal + dpFilRac_nominal = " + String(dat.dpHexRac_nominal) + " + " + String(dat.dpFilRac_nominal) + " = " + String(dat.dpHexRac_nominal + dat.dpFilRac_nominal) + " Pa
+  dat.dpHexRac_nominal + dat.dpFilRac_nominal = " + String(dat.dpHexRac_nominal) + " + " + String(dat.dpFilRac_nominal) + " = " + String(dat.dpHexRac_nominal + dat.dpFilRac_nominal) + " Pa
   dat.pumpExtHead.dp[1] - dat.pumpExtHead.dp[end] =          " + String(dat.pumpExtHead.dp[1] - dat.pumpExtHead.dp[end]) + " Pa.",
     level=AssertionLevel.warning);
 equation
@@ -299,11 +313,13 @@ equation
   connect(senRelPre.p_rel, conPum.u_m) annotation (Line(points={{0,-131},{0,-112}},
                                   color={0,0,127}));
   connect(TSet, conVal.u_s)
-    annotation (Line(points={{-120,100},{-82,100}}, color={0,0,127}));
+    annotation (Line(points={{-120,120},{-82,120}}, color={0,0,127}));
   connect(senTemRacSup.T, conVal.u_m)
-    annotation (Line(points={{-70,-49},{-70,88}}, color={0,0,127}));
+    annotation (Line(points={{-70,-49},{-70,108}},color={0,0,127}));
+  connect(yVal_in, val.y);
+  connect(yPum_in, pum.y);
   connect(conVal.y, val.y)
-    annotation (Line(points={{-58,100},{-50,100},{-50,72}}, color={0,0,127}));
+    annotation (Line(points={{-58,120},{-50,120},{-50,72}}, color={0,0,127}));
   connect(conPum.y, pum.y) annotation (Line(points={{12,-100},{20,-100},{20,-40},
           {-8,-40}}, color={0,0,127}));
   connect(senTemRacSup.port_b, port_bRac)
@@ -342,16 +358,16 @@ equation
           fillColor={0,0,0},
           fillPattern=FillPattern.Solid),
         Line(
-          points={{-14,0},{0,0}},
+          points={{-10,0},{0,0}},
           color={0,0,0},
           thickness=0.5,
-          origin={-60,46},
+          origin={-60,50},
           rotation=270),
         Rectangle(
           extent={{-10,10},{10,-10}},
           lineColor={0,0,0},
           lineThickness=0.5,
-          origin={-60,36},
+          origin={-60,40},
           rotation=90),
         Polygon(
           points={{-20,10},{-20,-10},{0,0},{20,-10},{20,10},{0,0},{-20,10}},
@@ -390,7 +406,7 @@ equation
           origin={-26,47},
           rotation=90),
         Ellipse(
-          extent={{-80,-40},{-40,-80}},
+          extent={{-76,-46},{-40,-80}},
           lineColor={0,0,0},
           lineThickness=0.5,
           fillColor={255,255,255},
@@ -398,7 +414,7 @@ equation
           startAngle=0,
           endAngle=360),
         Polygon(
-          points={{-80,-60},{-60,-40},{-60,-80},{-80,-60}},
+          points={{-76,-62},{-56,-46},{-56,-80},{-76,-62}},
           fillColor={0,0,0},
           fillPattern=FillPattern.Solid,
           pattern=LinePattern.None),
@@ -425,34 +441,59 @@ equation
           fillColor={0,0,0},
           fillPattern=FillPattern.Solid),
         Line(
+          visible=not use_yVal_in,
           points={{-40,0},{0,0}},
           color={0,0,0},
           thickness=0.5,
           origin={-60,20},
           rotation=360),
         Line(
-          points={{-40,0},{0,0}},
+          visible=not use_yPum_in,
+          points={{-44,0},{0,0}},
           color={0,0,0},
           thickness=0.5,
-          origin={-60,-20},
+          origin={-56,-20},
           rotation=360),
         Line(
-          points={{-20,0},{0,0}},
+          visible=not use_yPum_in,
+          points={{-26,0},{0,0}},
           color={0,0,0},
           thickness=0.5,
-          origin={-60,-40},
+          origin={-56,-46},
           rotation=270),
         Line(
+          visible=not use_yVal_in,
+          points={{-10,0},{0,0}},
+          color={0,0,0},
+          thickness=0.5,
+          origin={-60,20},
+          rotation=270),
+        Line(
+          visible=use_yVal_in,
+          points={{-30,0},{0,0}},
+          color={0,0,0},
+          thickness=0.5,
+          origin={-70,40},
+          rotation=360),
+        Line(
+          visible=use_yPum_in,
+          points={{-44,0},{0,0}},
+          color={0,0,0},
+          thickness=0.5,
+          origin={-56,-40},
+          rotation=360),
+        Line(
+          visible=use_yPum_in,
           points={{-6,0},{0,0}},
           color={0,0,0},
           thickness=0.5,
-          origin={-60,20},
+          origin={-56,-46},
           rotation=270)}),
   defaultComponentName="cdu",
   Documentation(
     info="<html>
 <p>
-Model of a coolant distribution unit (CDU) with built in two-way valve on the chilled
+Model of a coolant distribution unit (CDU) with built-in two-way valve on the chilled
 water side and pump on the IT side as shown in the figure below.
 </p>
 <p align=\"center\">
@@ -465,10 +506,10 @@ The two fluid streams are separated by a heat exchanger.
 </p>
 <p>
 On the chilled water side is a two-way valve that controls the mass flow rate
-to track to set point for the leaving fluid temperature that goes to the IT racks.
-By default, the controller is configured as a PI-controller.
+to track the set point for the leaving fluid temperature that goes to the IT racks.
+By default, the controller is configured as a PI controller.
 The valve has an equal-percentage
-opening characteristics. By default, the valve pressure drop is set to the same value
+opening characteristic. By default, the valve pressure drop is set to the same value
 as the heat exchanger pressure drop, achieving a valve authority of <i>0.5</i>.
 The valve is modeled using an instance of
 <a href=\"modelica://Buildings.Fluid.Actuators.Valves.TwoWayEqualPercentage\">
@@ -479,19 +520,29 @@ On the IT side is a circulation pump that is controlled to track a set point for
 the head between the two fluid ports.
 Note that this head is not the pump head, but rather the head between the fluid ports
 of the CDU, and hence it takes into account the flow resistance of the heat exchanger.
-The controller for the pump is configured by default as a PI-controller.
+The controller for the pump is configured by default as a PI controller.
 </p>
 <p>
-Note that the head, specified through the parameter <code>dpPum_nominal</code>,
-is the head of the CDU.
-To properly size the pump, set <code>dpPum_nominal</code> to the flow resistance that is
-external to the CDU, plus the flow resistance of the heat exchanger <code>dpHex_nominal</code>
-and the filter.
+If <code>use_yVal_in = true</code>, the valve controller is removed, the input
+<code>yVal_in</code> sets the valve position and the input <code>TSet</code> is removed.
+If <code>use_yPum_in = true</code>, the pump controller is removed, the input
+<code>yPum_in</code> sets the pump speed and the input <code>dpSet</code> is removed.
+This allows, for example, the valve or the pump of several CDUs to be controlled
+by a common controller.
+The parameters of a removed controller have no effect.
+By default, both parameters are <code>false</code> and the CDU uses its own controllers.
+</p>
+<p>
+Note that the head, specified through the parameter <code>dat.dpPumpExt_nominal</code>,
+is the external head available at the fluid ports of the CDU.
+To compute the pump head <code>dat.pumpHead</code>, the data record adds the flow resistance
+of the heat exchanger <code>dat.dpHexRac_nominal</code> and the filter
+<code>dat.dpFilRac_nominal</code> to the external head curve <code>dat.pumpExtHead</code>.
 </p>
 <p>
 The pump is modeled using an instance of
-<a href=\"modelica://Buildings.Fluid.Movers.Preconfigured.SpeedControlled_y\">
-Buildings.Fluid.Movers.Preconfigured.SpeedControlled_y</a>.
+<a href=\"modelica://Buildings.Fluid.Movers.SpeedControlled_y\">
+Buildings.Fluid.Movers.SpeedControlled_y</a>.
 </p>
 <p>
 On the IT side, there is also an expansion vessel, modeled using an instance of
@@ -500,13 +551,32 @@ Buildings.Fluid.Storage.ExpansionVessel</a>.
 This component sets a reference static pressure, and if the medium model computes
 density as a function of temperature during the simulation, it provides a volume for the
 medium's thermal expansion.
-Note however that to improve computing performance, the medium
+Note, however, that to improve computing performance, the medium
 <a href=\"modelica://Buildings.Media.Antifreeze.PropyleneGlycolWater\">
 Buildings.Media.Antifreeze.PropyleneGlycolWater</a>
 assumes density as constant during the simulation.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 18, 2026, by Nauman Rafique:<br/>
+Added the parameters <code>use_yPum_in</code> and <code>use_yVal_in</code> and the
+corresponding inputs <code>yPum_in</code> and <code>yVal_in</code> to drive the
+pump speed and the valve position from an input instead of the internal controllers.
+This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4905\">Buildings, #4905</a>.
+</li>
+<li>
+November 13, 2026, by Michael Wetter:<br/>
+Removed unused parameters <code>computeFlowResistancePla</code> and
+<code>computeFlowResistanceRac</code>. This change is not backward compatible.<br/>
+Propagated <code>mPla_flow_small</code> and <code>mRac_flow_small</code> to <code>hex</code>,
+and <code>from_dpRac</code>, <code>linearizeFlowResistanceRac</code>, and
+<code>dat.deltaMRac</code> to <code>fil</code>.<br/>
+Aligned controller integrator initial values with <code>yVal_start</code> and
+<code>yPum_start</code>, set <code>senTemRacSup.tau=0</code>, and enforced strict
+monotonicity in <code>pumpDP_isMonotonicDecreasing</code>.<br/>
+This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4926\">Buildings, #4926</a>.
+</li>
 <li>
 December 23, 2025, by Michael Wetter:<br/>
 First implementation.

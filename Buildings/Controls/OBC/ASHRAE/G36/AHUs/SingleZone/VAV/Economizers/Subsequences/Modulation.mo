@@ -111,7 +111,7 @@ block Modulation "Outdoor and return air damper position modulation sequence for
     final Td=Td,
     final yMax=1,
     final yMin=0)
-    "Contoller that outputs a signal based on the error between the measured SAT and SAT heating setpoint"
+    "Controller that outputs a signal based on the error between the measured SAT and SAT heating setpoint"
     annotation (Placement(transformation(extent={{-100,70},{-80,90}})));
 
 protected
@@ -171,8 +171,6 @@ equation
                                                                 color={0,0,127}));
   connect(outDamMinLimSig.y, retDamPos.x1)
     annotation (Line(points={{-38,-78},{-8,-78},{-8,8},{20,8}}, color={0,0,127}));
-  connect(HeaCoi.u, retDamPos.u)
-    annotation (Line(points={{20,40},{4,40},{4,0},{20,0}},   color={0,0,127}));
   connect(TSupHeaEcoSet, uTSup.u_s)
     annotation (Line(points={{-140,80},{-102,80}}, color={0,0,127}));
   connect(TSup, uTSup.u_m) annotation (Line(points={{-140,110},{-108,110},{-108,
@@ -207,7 +205,8 @@ equation
     annotation (Line(points={{46,-40},{130,-40}}, color={0,0,127}));
   connect(u1SupFan, uTSup.trigger) annotation (Line(points={{-140,-110},{-96,-110},
           {-96,68}}, color={255,0,255}));
-
+  connect(uTSup.y, HeaCoi.u) annotation (Line(points={{-78,80},{4,80},{4,40},{20,
+          40}}, color={0,0,127}));
 annotation (
     defaultComponentName = "mod",
     Icon(graphics={
@@ -278,7 +277,7 @@ the outdoor and return air damper positions based on the single zone VAV AHU
 supply air temperature control loop signal. Economizer dampers are modulated
 based on the calculated heating supply air temperature setpoint.
 The implementation is in line with Section 5.18.5.1 and 5.18.5.2 of ASHRAE
-Guidline 36, May 2020. 
+Guideline 36, May 2020.
 Damper positions are linearly mapped to
 the supply air control loop signal. This is a final sequence in the
 composite single zone VAV AHU economizer control sequence. Damper position
