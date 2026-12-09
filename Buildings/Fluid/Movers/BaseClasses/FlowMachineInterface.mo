@@ -467,7 +467,7 @@ equation
   // pCur1, pCur2 or pCur3, and preDer1, preDer2 or preDer3
   if (curve == 1) then
     if homotopyInitialization then
-       (m_flow/rho_default)*kRes + dp_internal = homotopy(actual=(rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(
+       (rho/rho_default)*V_flow*kRes + dp_internal = homotopy(actual=(rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(
                                                      V_flow=V_flow,
                                                      r_N=r_N,
                                                      dpMax=dpMax,
@@ -497,7 +497,7 @@ equation
                                                     /(2*delta*V_flow_nominal)));
 
     else
-       (m_flow/rho_default)*kRes + dp_internal= (rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(V_flow=V_flow,
+       (rho/rho_default)*V_flow*kRes + dp_internal= (rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(V_flow=V_flow,
                                                r_N=r_N,
                                                dpMax=dpMax,
                                                      V_flow_max=V_flow_max,
@@ -506,7 +506,7 @@ equation
     end if;     // end of computation for this branch
    elseif (curve == 2) then
     if homotopyInitialization then
-       (m_flow/rho_default)*kRes + dp_internal = homotopy(actual=(rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(
+       (rho/rho_default)*V_flow*kRes + dp_internal = homotopy(actual=(rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(
                                                      V_flow=V_flow,
                                                      r_N=r_N,
                                                      dpMax=dpMax,
@@ -536,7 +536,7 @@ equation
                                                     /(2*delta*V_flow_nominal)));
 
     else
-       (m_flow/rho_default)*kRes + dp_internal= (rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(V_flow=V_flow,
+       (rho/rho_default)*V_flow*kRes + dp_internal= (rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(V_flow=V_flow,
                                                       r_N=r_N,
                                                       dpMax=dpMax,
                                                       V_flow_max=V_flow_max,
@@ -545,7 +545,7 @@ equation
     end if;     // end of computation for this branch
   else
     if homotopyInitialization then
-       (m_flow/rho_default)*kRes + dp_internal = homotopy(actual=(rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(
+       (rho/rho_default)*V_flow*kRes + dp_internal = homotopy(actual=(rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(
                                                      V_flow=V_flow,
                                                      r_N=r_N,
                                                      dpMax=dpMax,
@@ -575,7 +575,7 @@ equation
                                                     /(2*delta*V_flow_nominal)));
 
     else
-       (m_flow/rho_default)*kRes + dp_internal= (rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(V_flow=V_flow,
+       (rho/rho_default)*V_flow*kRes + dp_internal= (rho/rho_default)*Buildings.Fluid.Movers.BaseClasses.Characteristics.pressure(V_flow=V_flow,
                                                       r_N=r_N,
                                                       dpMax=dpMax,
                                                       V_flow_max=V_flow_max,
@@ -860,15 +860,6 @@ See discussions and an example of this situation in
 </html>",
 revisions="<html>
 <ul>
-<li>
-December 8, 2026, by Michael Wetter:<br/>
-Replaced <code>(rho/rho_default)*V_flow*kRes</code> with the algebraically identical
-<code>(m_flow/rho_default)*kRes</code> in the pressure curve equations to improve tearing in OpenModelica.
-This is for
-<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>
-and
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
-</li>
 <li>
 November 20, 2026, by Michael Wetter:<br/>
 Implemented affinity-law density scaling <code>(rho/rho_default)</code> for both
