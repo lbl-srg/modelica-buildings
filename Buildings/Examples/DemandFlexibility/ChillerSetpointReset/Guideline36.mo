@@ -2,7 +2,7 @@ within Buildings.Examples.DemandFlexibility.ChillerSetpointReset;
 model Guideline36
   "Variable air volume flow system with terminal reheat and five thermal zones"
   extends Modelica.Icons.Example;
-  extends Buildings.Examples.VAVReheat.BaseClasses.HVACBuilding(
+  extends Buildings.Examples.DemandFlexibility.ChillerSetpointReset.BaseClasses.HVACBuilding(
     mCor_flow_nominal=ACHCor*VRooCor*conv,
     mSou_flow_nominal=ACHSou*VRooSou*conv,
     mEas_flow_nominal=ACHEas*VRooEas*conv,
@@ -22,6 +22,36 @@ model Guideline36
     "Design air change per hour north";
   parameter Real ACHWes(final unit="1/h")=7
     "Design air change per hour west";
+  Fluid.HeatExchangers.HeaterCooler_u hea(redeclare package Medium = MediumW,
+      Q_flow_nominal=10000)
+    annotation (Placement(transformation(extent={{-84,-132},{-64,-112}})));
+  Fluid.MixingVolumes.MixingVolume vol(
+    V=0.1,
+    nPorts=1,
+    redeclare package Medium = MediumW)
+    annotation (Placement(transformation(extent={{-120,-60},{-100,-40}})));
+  Fluid.Sources.Boundary_pT bou(nPorts=2, redeclare package Medium = MediumW)
+    annotation (Placement(transformation(extent={{-140,-100},{-120,-80}})));
+  Controls.Continuous.LimPID conPID(k=0.3, Ti=300)
+    annotation (Placement(transformation(extent={{-170,-76},{-150,-56}})));
+  Modelica.Thermal.HeatTransfer.Sensors.TemperatureSensor temperatureSensor
+    annotation (Placement(transformation(extent={{-160,-40},{-180,-20}})));
+  Controls.OBC.CDL.Reals.Sources.Constant con(k=THeaWatInl_nominal)
+    annotation (Placement(transformation(extent={{-240,-80},{-220,-60}})));
+equation
+  connect(vol.ports[1], bou.ports[1]) annotation (Line(points={{-110,-60},{-116,
+          -60},{-116,-91},{-120,-91}}, color={0,127,255}));
+  connect(bou.ports[2], hea.port_a) annotation (Line(points={{-120,-89},{-100,
+          -89},{-100,-122},{-84,-122}}, color={0,127,255}));
+  connect(conPID.y, hea.u) annotation (Line(points={{-149,-66},{-116,-66},{-116,
+          -116},{-86,-116}}, color={0,0,127}));
+  connect(temperatureSensor.port, vol.heatPort) annotation (Line(points={{-160,
+          -30},{-142,-30},{-142,-50},{-120,-50}}, color={191,0,0}));
+  connect(temperatureSensor.T, conPID.u_m) annotation (Line(points={{-181,-30},
+          {-192,-30},{-192,-32},{-200,-32},{-200,-78},{-160,-78}}, color={0,0,
+          127}));
+  connect(con.y, conPID.u_s) annotation (Line(points={{-218,-70},{-198,-70},{
+          -198,-66},{-172,-66}}, color={0,0,127}));
   annotation (
     Documentation(info="<html>
 <p>
