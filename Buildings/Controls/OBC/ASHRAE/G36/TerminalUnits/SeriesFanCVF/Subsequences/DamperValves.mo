@@ -384,6 +384,18 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Or or4
     "Check if it is in heating, cooling state, or it is in occupied mode"
     annotation (Placement(transformation(extent={{-20,-280},{0,-260}})));
+  Buildings.Controls.OBC.CDL.Logical.Pre preFan
+    "Break algebraic loop on terminal fan command"
+    annotation (Placement(transformation(extent={{140,-360},{160,-340}})));
+  Buildings.Controls.OBC.CDL.Logical.And and1
+    "Check if terminal fan is commanded and proven on"
+    annotation (Placement(transformation(extent={{-300,-300},{-280,-280}})));
+  Buildings.Controls.OBC.CDL.Logical.Not not1
+    "Check if fan demand is inactive"
+    annotation (Placement(transformation(extent={{20,-310},{40,-290}})));
+  Buildings.Controls.OBC.CDL.Logical.Or or3
+    "Clear damper closure latch after fan proof delay or when fan demand ends"
+    annotation (Placement(transformation(extent={{65,-305},{85,-285}})));
 
 equation
   connect(uCoo, lin.u)
@@ -495,10 +507,20 @@ equation
           -258},{-62,-258}}, color={255,0,255}));
   connect(edg.y, lat.u)
     annotation (Line(points={{62,-270},{98,-270}}, color={255,0,255}));
-  connect(u1TerFan, tim.u)
-    annotation (Line(points={{-340,-290},{-262,-290}}, color={255,0,255}));
-  connect(tim.passed, lat.clr) annotation (Line(points={{-238,-298},{80,-298},{80,
-          -276},{98,-276}}, color={255,0,255}));
+  connect(u1TerFan, and1.u1)
+    annotation (Line(points={{-340,-290},{-302,-290}}, color={255,0,255}));
+  connect(preFan.y, and1.u2) annotation (Line(points={{162,-350},{170,-350},{170,
+          -395},{-310,-395},{-310,-298},{-302,-298}}, color={255,0,255}));
+  connect(and1.y, tim.u)
+    annotation (Line(points={{-278,-290},{-262,-290}}, color={255,0,255}));
+  connect(tim.passed, or3.u1)
+    annotation (Line(points={{-238,-298},{63,-295}}, color={255,0,255}));
+  connect(or4.y, not1.u) annotation (Line(points={{2,-270},{10,-270},{10,-300},{
+          18,-300}}, color={255,0,255}));
+  connect(not1.y, or3.u2) annotation (Line(points={{42,-300},{55,-300},{55,-303},
+          {63,-303}}, color={255,0,255}));
+  connect(or3.y, lat.clr) annotation (Line(points={{87,-295},{92,-295},{92,-276},
+          {98,-276}}, color={255,0,255}));
   connect(lat.y, booToRea.u)
     annotation (Line(points={{122,-270},{178,-270}}, color={255,0,255}));
   connect(booToRea.y, mul.u2) annotation (Line(points={{202,-270},{240,-270},{240,
@@ -515,6 +537,8 @@ equation
           {98,-346}}, color={255,0,255}));
   connect(lat1.y, y1Fan)
     annotation (Line(points={{122,-340},{340,-340}}, color={255,0,255}));
+  connect(lat1.y, preFan.u) annotation (Line(points={{122,-340},{130,-340},{130,
+          -350},{138,-350}}, color={255,0,255}));
   connect(oveFloSet,forZerFlo. u1)
     annotation (Line(points={{-340,300},{-200,300},{-200,380},{-122,380}},
           color={255,127,0}));
@@ -822,6 +846,12 @@ when <code>oveFloSet</code> equals to 3, force the zone airflow setpoint
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated fan proof timer <code>tim</code> with commanded fan state via <code>preFan</code> and cleared damper closure latch <code>lat</code> when fan demand is inactive.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 3, 2026, by Jianjun Hu:<br/>
 Corrected wrong attributes.<br/>

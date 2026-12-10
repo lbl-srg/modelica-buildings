@@ -19,7 +19,8 @@ model Load "Partial model for a generic load"
   parameter Modelica.Units.SI.Voltage V_nominal(min=0, start=110)
     "Nominal voltage (V_nominal >= 0)" annotation (Evaluate=true, Dialog(group=
           "Nominal conditions", enable=(mode == Buildings.Electrical.Types.Load.FixedZ_dynamic
-           or linearized)));
+           or linearized
+           or initMode == Buildings.Electrical.Types.InitMode.linearized)));
   parameter Buildings.Electrical.Types.InitMode initMode(
   min=Buildings.Electrical.Types.InitMode.zero_current,
   max=Buildings.Electrical.Types.InitMode.linearized) = Buildings.Electrical.Types.InitMode.linearized
@@ -58,6 +59,9 @@ model Load "Partial model for a generic load"
         iconTransformation(extent={{-108,-8},{-92,8}})));
 
 protected
+  parameter Boolean prescribedPower = true
+    "If true, P is prescribed by P_nominal, Pow, or y; otherwise P = -activePower(v, i)"
+    annotation(Evaluate=true);
   Modelica.Blocks.Interfaces.RealInput y_internal
     "Hidden value of the input load for the conditional connector";
   Modelica.Blocks.Interfaces.RealInput P_internal
@@ -74,9 +78,15 @@ initial equation
     assert(abs(P_nominal) < 1E-10, "*** Warning: P_nominal = " + String(P_nominal) + ", but this value will be ignored.",
            AssertionLevel.warning);
   end if;
+  if prescribedPower and (linearized
+      or mode == Buildings.Electrical.Types.Load.FixedZ_dynamic
+      or initMode == Buildings.Electrical.Types.InitMode.linearized) then
+    assert(V_nominal > 0, "Nominal voltage V_nominal must be strictly positive.");
+  end if;
 
 equation
-  assert(y_internal>=0 and y_internal<=1+eps, "The power load fraction P (input of the model) must be within [0,1]");
+  assert(y_internal >= -1e-5 and y_internal <= 1 + 1e-5,
+    "The power load fraction y (input of the model) must be within [0, 1].");
 
   // Connection between the conditional and inner connector
   connect(y,y_internal);
@@ -95,13 +105,15 @@ equation
 
   // Value of the load, depending on the type: fixed or variable
   if mode==Buildings.Electrical.Types.Load.VariableZ_y_input then
-    load = eps + oneEps*y_internal;
+    load = max(eps, min(1, eps + oneEps*y_internal));
   else
     load = 1;
   end if;
 
   // Power consumption
-  if mode==Buildings.Electrical.Types.Load.FixedZ_steady_state or
+  if not prescribedPower then
+    P = -PhaseSystem.activePower(v, i);
+  elseif mode==Buildings.Electrical.Types.Load.FixedZ_steady_state or
      mode==Buildings.Electrical.Types.Load.FixedZ_dynamic then
     P = P_nominal;
   elseif mode==Buildings.Electrical.Types.Load.VariableZ_P_input then
@@ -112,6 +124,15 @@ equation
 
   annotation ( Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added protected <code>prescribedPower</code> flag so impedance loads report
+actual active power <code>P</code>, enabled <code>V_nominal</code> in the
+parameter dialog for <code>InitMode.linearized</code> with a positive voltage
+assertion, and added numerical tolerance on the lower bound of <code>y</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 14, 2024, by Michael Wetter:<br/>
 Changed default initialization method to using linearized model rather than zero current, as

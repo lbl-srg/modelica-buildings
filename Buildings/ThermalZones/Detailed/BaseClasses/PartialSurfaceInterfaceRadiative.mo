@@ -13,8 +13,14 @@ protected
       datConExtWin[i].glaSys.glass[size(datConExtWin[i].glaSys.glass, 1)].absIR_b)
       for i in 1:NConExtWin}
     "Absorptivity of unshaded part of window constructions";
-  parameter Modelica.Units.SI.Emissivity epsConExtWinSha[NConExtWin]=
-      datConExtWin.glaSys.shade.absIR_a
+  parameter Modelica.Units.SI.Emissivity epsConExtWinSha[NConExtWin]={(
+    if datConExtWin[i].glaSys.haveInteriorShade then
+      datConExtWin[i].glaSys.shade.absIR_a
+      + datConExtWin[i].glaSys.shade.tauIR_a*
+        datConExtWin[i].glaSys.glass[size(datConExtWin[i].glaSys.glass, 1)].absIR_b
+    else
+      datConExtWin[i].glaSys.glass[size(datConExtWin[i].glaSys.glass, 1)].absIR_b)
+    for i in 1:NConExtWin}
     "Absorptivity of shaded part of window constructions";
   parameter Modelica.Units.SI.Emissivity epsConExtWinFra[NConExtWin]=
       datConExtWin.glaSys.absIRFra "Absorptivity of window frame";
@@ -45,6 +51,13 @@ needed for the radiative balance.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>epsConExtWinSha</code> to account for <code>haveInteriorShade</code>
+and infrared transmission through interior shades.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 13, 2015, by Michael Wetter:<br/>
 Changed model to avoid a translation error

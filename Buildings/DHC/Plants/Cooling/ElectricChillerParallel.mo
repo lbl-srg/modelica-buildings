@@ -119,6 +119,8 @@ model ElectricChillerParallel
    iconTransformation(extent={{-340,140},{-300,180}})));
   Buildings.Applications.BaseClasses.Equipment.ElectricChillerParallel mulChiSys(
     final use_strokeTime=use_strokeTime,
+    final strokeTime=strokeTime,
+    final energyDynamics=energyDynamics,
     final per=fill(perChi, numChi),
     final m1_flow_nominal=mCW_flow_nominal,
     final m2_flow_nominal=mCHW_flow_nominal,
@@ -130,8 +132,10 @@ model ElectricChillerParallel
   Buildings.DHC.Plants.Cooling.Subsystems.CoolingTowersWithBypass cooTowWitByp(
     redeclare final package Medium=Medium,
     final num=numChi,
-    final m_flow_nominal=mCW_flow_nominal,
+    final m_flow_nominal=numChi*mCW_flow_nominal,
     final use_strokeTime=use_strokeTime,
+    final strokeTime=strokeTime,
+    final energyDynamics=energyDynamics,
     final dp_nominal=dpCW_nominal/2,
     final dpValve_nominal = dpCooTowVal_nominal,
     final TAirInWB_nominal=TAirInWB_nominal,
@@ -185,7 +189,7 @@ model ElectricChillerParallel
       rotation=0,origin={-30,-70})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTCHWSup(
     redeclare final package Medium=Medium,
-    final m_flow_nominal=mCHW_flow_nominal)
+    final m_flow_nominal=numChi*mCHW_flow_nominal)
     "Chilled water supply temperature"
     annotation (Placement(transformation(extent={{140,-30},{160,-50}})));
   Buildings.DHC.Plants.Cooling.Controls.ChillerStage chiStaCon(
@@ -196,7 +200,7 @@ model ElectricChillerParallel
     annotation (Placement(transformation(extent={{-200,200},{-180,220}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTCHWRet(
     redeclare final package Medium=Medium,
-    final m_flow_nominal=mCHW_flow_nominal)
+    final m_flow_nominal=numChi*mCHW_flow_nominal)
     "Chilled water return temperature"
     annotation (Placement(transformation(extent={{-270,-50},{-250,-30}})));
   Buildings.Fluid.Sources.Boundary_pT expTanCW(
@@ -234,7 +238,7 @@ model ElectricChillerParallel
     annotation (Placement(transformation(extent={{340,230},{360,250}})));
   Buildings.Fluid.FixedResistances.Junction joiCHWRet(
     redeclare final package Medium=Medium,
-    final m_flow_nominal=mCHW_flow_nominal .* {1,-1,1},
+    final m_flow_nominal={mCHW_flow_nominal,-numChi*mCHW_flow_nominal,numChi*mCHW_flow_nominal},
     energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
     dp_nominal={0,0,0})
     "Flow joint for the chilled water return side"
@@ -242,7 +246,7 @@ model ElectricChillerParallel
       rotation=90, origin={-80,-40})));
   Buildings.Fluid.FixedResistances.Junction splCHWSup(
     redeclare final package Medium=Medium,
-    final m_flow_nominal=mCHW_flow_nominal .* {1,-1,-1},
+    final m_flow_nominal={numChi*mCHW_flow_nominal,-mCHW_flow_nominal,-numChi*mCHW_flow_nominal},
     energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
     dp_nominal={0,0,0})
     "Flow splitter for the chilled water supply side"
@@ -405,6 +409,13 @@ the detailed control logic. </p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled <code>cooTowWitByp.m_flow_nominal</code> and plant-level chilled water sensor and junction nominal flow rates by <code>numChi</code>.<br/>
+Propagated <code>energyDynamics</code> and <code>strokeTime</code> to <code>mulChiSys</code> and <code>cooTowWitByp</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 2, 2023, by Kathryn Hinkelman:<br/>
 Revised chilled water pump control to be constant speed and running 1-and-1 with chillers.

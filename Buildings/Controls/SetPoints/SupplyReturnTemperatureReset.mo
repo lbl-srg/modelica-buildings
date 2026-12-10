@@ -3,7 +3,8 @@ block SupplyReturnTemperatureReset
   "Block to compute the supply and return set point"
   extends Modelica.Blocks.Icons.Block;
 
-  parameter Real m = 1.3 "Exponent for heat transfer";
+  parameter Real m(min=Modelica.Constants.small) = 1.3
+    "Exponent for heat transfer";
   parameter Modelica.Units.SI.Temperature TSup_nominal "Supply temperature"
     annotation (Dialog(group="Nominal conditions"));
   parameter Modelica.Units.SI.Temperature TRet_nominal "Return temperature"
@@ -40,28 +41,48 @@ block SupplyReturnTemperatureReset
     annotation (Placement(transformation(extent={{100,-70},{120,-50}})));
 
 protected
+  constant Real delta=0.01
+    "Threshold below which qRel^(1/m) is regularized";
+  parameter Modelica.Units.SI.Temperature TOutOffSet_nominal=TOut_nominal +
+      dTOutHeaBal
+    "Effective outside temperature for heat transfer at nominal conditions (takes into account room heat gains)";
+  final parameter Real nExp=1/max(m, Modelica.Constants.small)
+    "Reciprocal of heat transfer exponent";
+  final parameter Real c1=1 + 0.5*(1 - nExp)*(4 - nExp)
+    "Linear coefficient for regularized power";
+  final parameter Real c2=-(1 - nExp)*(3 - nExp)
+    "Quadratic coefficient for regularized power";
+  final parameter Real c3=0.5*(1 - nExp)*(2 - nExp)
+    "Cubic coefficient for regularized power";
   Modelica.Blocks.Interfaces.RealInput TRoo_in_internal(final quantity="ThermodynamicTemperature",
                                                         final unit = "K", displayUnit = "degC", min=0)
     "Needed to connect to conditional connector";
   Real qRel "Relative heating load = Q_flow/Q_flow_nominal";
+  Real qRel_m "Regularized value of qRel^(1/m)";
   Modelica.Units.SI.Temperature TOutOffSet
     "Effective outside temperature for heat transfer (takes into account room heat gains)";
-  parameter Modelica.Units.SI.Temperature TOutOffSet_nominal=TOut_nominal +
-      dTOutHeaBal
-    "Effective outside temperature for heat transfer at nominal conditions (takes into account room heat gains)";
+
+initial equation
+  assert(m > 0,
+    "Exponent m must be strictly positive. Received m = " + String(m));
+  assert(abs(TRoo_nominal - TOutOffSet_nominal) > Modelica.Constants.eps,
+    "Nominal room temperature TRoo_nominal must not equal TOut_nominal + dTOutHeaBal.");
 
 equation
   connect(TRoo_in, TRoo_in_internal);
   if not use_TRoo_in then
     TRoo_in_internal = TRoo;
   end if;
- TOutOffSet = TOut + dTOutHeaBal;
- // Relative heating load, compared to nominal conditions
- qRel = max(0, (TRoo_in_internal-TOutOffSet)/(TRoo_nominal-TOutOffSet_nominal));
- TSup = TRoo_in_internal
-          + ((TSup_nominal+TRet_nominal)/2-TRoo_nominal) * qRel^(1/m)
-          + (TSup_nominal-TRet_nominal)/2 * qRel;
- TRet = TSup - qRel * (TSup_nominal-TRet_nominal);
+  TOutOffSet = TOut + dTOutHeaBal;
+  // Relative heating load, compared to nominal conditions
+  qRel = max(0, (TRoo_in_internal-TOutOffSet)/(TRoo_nominal-TOutOffSet_nominal));
+  qRel_m = if (m <= 1) then qRel^nExp
+           else smooth(2, if qRel > delta then qRel^nExp
+                          else delta^(nExp - 1)*qRel*(c1 + (qRel/delta)*(c2 + c3*(qRel/delta))));
+  TSup = TRoo_in_internal
+           + ((TSup_nominal+TRet_nominal)/2-TRoo_nominal) * qRel_m
+           + (TSup_nominal-TRet_nominal)/2 * qRel;
+  TRet = TSup - qRel * (TSup_nominal-TRet_nominal);
   annotation (
 defaultComponentName="watRes",
 Documentation(info="<html>
@@ -85,6 +106,12 @@ shift the heating curve.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Regularized <code>qRel^(1/m)</code> near zero load and added parameter assertions for <code>m</code> and nominal temperature difference.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 11, 2024, by Michael Wetter:<br/>
 Corrected use of <code>HideResult</code>.<br/>

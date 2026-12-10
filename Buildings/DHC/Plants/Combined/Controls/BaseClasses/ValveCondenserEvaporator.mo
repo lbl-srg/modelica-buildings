@@ -92,10 +92,10 @@ block ValveCondenserEvaporator
   parameter Real y_neutral=0
     "Value to which the controller output is reset when the controller is disabled"
     annotation (Dialog(group="Control parameters"));
-  parameter Real yBalEvaChi = if dpEvaChiHea_nominal + dpValEvaChiHea_nominal - dpEvaChi_nominal <= 0
+  parameter Real yBalEvaChi = if dpEvaChiHea_nominal + dpValEvaChiHea_nominal <= dpEvaChi_nominal + dpValEvaChi_nominal
     then 1 else (dpValEvaChi_nominal / (dpEvaChiHea_nominal + dpValEvaChiHea_nominal - dpEvaChi_nominal))^0.5
     "Chiller evaporator isolation valve opening for flow balancing with HRC";
-  parameter Real yBalEvaChiHea = if dpEvaChi_nominal + dpValEvaChi_nominal - dpEvaChiHea_nominal <= 0
+  parameter Real yBalEvaChiHea = if dpEvaChi_nominal + dpValEvaChi_nominal <= dpEvaChiHea_nominal + dpValEvaChiHea_nominal
     then 1 else (dpValEvaChiHea_nominal / (dpEvaChi_nominal + dpValEvaChi_nominal - dpEvaChiHea_nominal))^0.5
     "HRC evaporator isolation valve opening for flow balancing with chiller";
 
@@ -920,7 +920,9 @@ block ValveCondenserEvaporator
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={140,80})));
-  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold isOpe4(t=0.1, h=5E-2)
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold isOpe4(
+    t=0.5*yMin,
+    h=0.25*max(0, yMin))
                    "Check if valve open"
     annotation (Placement(transformation(extent={{190,130},{170,150}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u1CooOrHea
@@ -950,6 +952,17 @@ block ValveCondenserEvaporator
 protected
   parameter Integer chiInd[nChiHea]={i for i in 1:nChiHea}
     "Chiller index";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant xValConWatByp[2](
+    final k={0, 1})
+    "x-value for CW bypass valve reset"
+    annotation (Placement(transformation(extent={{100,126},{116,142}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant yValConWatBypLim[2](
+    final k={yMin, 1})
+    "y-value for CW bypass valve reset"
+    annotation (Placement(transformation(extent={{100,104},{116,120}})));
+  Buildings.Controls.OBC.CDL.Reals.Line linValConWatByp
+    "Map CW return temperature loop output onto [yMin, 1] for bypass valve"
+    annotation (Placement(transformation(extent={{130,114},{148,132}})));
 
 equation
   connect(u1Chi, valConChi.uEna) annotation (Line(points={{-260,360},{-220,360},
@@ -1336,8 +1349,18 @@ equation
     annotation (Line(points={{192,100},{260,100}}, color={0,0,127}));
   connect(allCloAndChaAndEna.y, enaCtlValConWatByp.u2) annotation (Line(points={
           {18,20},{12,20},{12,100},{168,100}}, color={255,0,255}));
-  connect(ctlTConWatConRet.y, enaCtlValConWatByp.u1) annotation (Line(points={{-68,
-          180},{-60,180},{-60,140},{160,140},{160,108},{168,108}}, color={0,0,127}));
+  connect(xValConWatByp[1].y, linValConWatByp.x1)
+    annotation (Line(points={{117,134},{129,129}}, color={0,0,127}));
+  connect(xValConWatByp[2].y, linValConWatByp.x2)
+    annotation (Line(points={{117,134},{129,120}}, color={0,0,127}));
+  connect(yValConWatBypLim[1].y, linValConWatByp.f1)
+    annotation (Line(points={{117,112},{129,126}}, color={0,0,127}));
+  connect(yValConWatBypLim[2].y, linValConWatByp.f2)
+    annotation (Line(points={{117,112},{129,117}}, color={0,0,127}));
+  connect(ctlTConWatConRet.y, linValConWatByp.u) annotation (Line(points={{-68,
+          180},{-60,180},{-60,140},{124,140},{124,123},{129,123}}, color={0,0,127}));
+  connect(linValConWatByp.y, enaCtlValConWatByp.u1) annotation (Line(points={{149,
+          123},{160,123},{160,108},{168,108}}, color={0,0,127}));
   connect(isChaAss.y, allCloAndChaAndEna.u[nChi + 1]) annotation (Line(points={{
           -148,160},{50,160},{50,20},{42,20}}, color={255,0,255}));
   connect(zer2.y, enaCtlValConWatByp.u3) annotation (Line(points={{152,80},{160,
@@ -1571,6 +1594,8 @@ When the valve control is enabled the valve position is modulated
 by the same control loop used to maintain the condenser loop return
 temperature at a target setpoint equal to the highest temperature
 setpoint of the active tank cycle (see the section \"Chiller condenser flow setpoint\").
+The loop output is mapped to a valve position of <code>yMin</code> (resp. <i>100&nbsp;%</i>)
+at <i>0&nbsp;%</i> (resp. <i>100&nbsp;%</i>) output signal.
 </p>
 <p>Otherwise, the valve is commanded to a closed position.</p>
 <h4>CHW, HW, CWC, CWE lead pump</h4>
@@ -1583,6 +1608,16 @@ bypass valve is commanded open.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Mapped <code>ctlTConWatConRet.y</code> onto <code>[yMin, 1]</code> for
+<code>yValConWatByp</code> and updated <code>isOpe4</code> thresholds so
+condenser water pumps and heat pumps remain enabled during Charge Assist.
+Bounded flow-balancing valve openings <code>yBalEvaChi</code> and
+<code>yBalEvaChiHea</code> at <code>1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

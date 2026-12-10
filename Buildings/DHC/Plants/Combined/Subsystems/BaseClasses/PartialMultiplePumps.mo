@@ -96,6 +96,11 @@ partial model PartialMultiplePumps
     final show_T=show_T,
     final allowFlowReversal=allowFlowReversal,
     final energyDynamics=energyDynamics,
+    final p_start=p_start,
+    final T_start=T_start,
+    final X_start=X_start,
+    final C_start=C_start,
+    final C_nominal=C_nominal,
     final use_riseTime=use_riseTime,
     final riseTime=riseTime,
     final init=init,
@@ -144,6 +149,9 @@ partial model PartialMultiplePumps
   Buildings.Controls.OBC.CDL.Logical.Pre preY1[nPum]
     "Left limit of signal avoiding direct feedback of status to controller"
     annotation (Placement(transformation(extent={{-80,90},{-60,110}})));
+  Buildings.Controls.OBC.CDL.Logical.And andSta[nPum]
+    "Pump status for each unit"
+    annotation (Placement(transformation(extent={{74,90},{94,110}})));
 protected
   parameter Medium.ThermodynamicState sta_default=Medium.setState_pTX(
       T=Medium.T_default,
@@ -204,8 +212,14 @@ equation
                                      color={255,0,255}));
   connect(preY1.y, com.y1)
     annotation (Line(points={{-58,100},{-52,100}}, color={255,0,255}));
-  connect(rep.y, y1_actual) annotation (Line(points={{82,-60},{92,-60},{92,100},
-          {120,100}}, color={255,0,255}));
+  connect(preY1.y, andSta.u1)
+    annotation (Line(points={{-58,100},{-55,100},{-55,116},{68,116},{68,100},{72,100}},
+      color={255,0,255}));
+  connect(rep.y, andSta.u2)
+    annotation (Line(points={{82,-60},{92,-60},{92,84},{68,84},{68,92},{72,92}},
+      color={255,0,255}));
+  connect(andSta.y, y1_actual)
+    annotation (Line(points={{96,100},{120,100}}, color={255,0,255}));
   annotation (
     defaultComponentName="pum",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
@@ -256,6 +270,13 @@ Buildings.Fluid.Movers.BaseClasses.PartialFlowMachine</a>.
 Hydronics are resolved with mass flow rate multiplier components.
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Combined unit command <code>preY1.y</code> with <code>rep.y</code> via <code>andSta</code> so that <code>y1_actual</code> reports off pumps as off.<br/>
+Propagated initialization parameters <code>p_start</code>, <code>T_start</code>, <code>X_start</code>, <code>C_start</code>, and <code>C_nominal</code> to <code>pum</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

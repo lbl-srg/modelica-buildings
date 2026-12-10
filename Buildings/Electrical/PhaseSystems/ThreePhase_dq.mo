@@ -10,6 +10,31 @@ package ThreePhase_dq "AC system, symmetrically loaded three-phase"
   end j;
 
 
+  redeclare function extends rotate
+    "Rotate a vector counter-clockwise by angle theta"
+  algorithm
+    y[1] := cos(theta)*x[1] - sin(theta)*x[2];
+    y[2] := sin(theta)*x[1] + cos(theta)*x[2];
+    annotation(Inline=true);
+  end rotate;
+
+
+  redeclare function extends product
+    "Multiply two complex numbers represented by vectors x[2] and y[2]"
+  algorithm
+    z := {x[1]*y[1] - x[2]*y[2], x[1]*y[2] + x[2]*y[1]};
+    annotation(Inline=true);
+  end product;
+
+
+  redeclare function extends divide
+    "Divide two complex numbers represented by vectors x[2] and y[2]"
+  algorithm
+    z := {x[1]*y[1] + x[2]*y[2], x[2]*y[1] - x[1]*y[2]}/(y[1]^2 + y[2]^2);
+    annotation(Inline=true);
+  end divide;
+
+
   redeclare function extends thetaRel
   "Return absolute angle of rotating system as offset to thetaRef"
   algorithm
@@ -112,6 +137,13 @@ power is <i>P = v<sub>d</sub> i<sub>d</sub> + v<sub>q</sub> i<sub>q</sub></i>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Implemented <code>rotate</code>, <code>product</code>, and <code>divide</code>
+functions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 5, 2026, by Michael Wetter:<br/>
 Aligned <code>phaseVoltages</code>, <code>systemVoltage</code>, and

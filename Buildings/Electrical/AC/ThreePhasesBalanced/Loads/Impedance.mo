@@ -1,5 +1,5 @@
 within Buildings.Electrical.AC.ThreePhasesBalanced.Loads;
-model Impedance "Model of a resistive load"
+model Impedance "Model of a three-phase balanced impedance"
   extends Buildings.Electrical.Interfaces.Impedance(
     redeclare package PhaseSystem = PhaseSystems.OnePhase,
     redeclare Interfaces.Terminal_n terminal);
@@ -136,13 +136,19 @@ By default, the impedance is assumed to be connected
 with a star configuration.
 </p>
 <p>
-When the connection type changes from
-<code>star</code> to <code>triangle</code>, the value of the impedance
-is recomputed in such a way that the nominal power consumed by the impedance
-does not change.
+The parameters <code>R</code>, <code>L</code>, and <code>C</code> specify the
+impedance of each phase branch. When <code>star=false</code>, the delta-connected
+branches are represented by their equivalent wye impedance <i>Z/3</i>, which
+triples the complex power consumed at a given line-to-line voltage.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected documentation of impedance scaling for delta connection.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 26, 2016, by Michael Wetter:<br/>
 Moved function call to <code>PhaseSystem.thetaRef</code> out of

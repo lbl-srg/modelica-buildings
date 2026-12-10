@@ -134,6 +134,7 @@ model HeatPumpGroup
     final use_riseTime=use_riseTime,
     final riseTime=riseTime,
     final init=init,
+    final y_start=y_start,
     final per=datPum,
     addPowerToMedium=false) "HW pump"
     annotation (Placement(transformation(extent={{-50,-10},{-30,10}})));
@@ -362,6 +363,12 @@ This is a limitation of the model.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>y_start</code> to condenser pump <code>pum</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

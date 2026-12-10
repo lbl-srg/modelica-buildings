@@ -13,7 +13,7 @@ package TwoConductor "Two conductors for DC components"
   redeclare function extends rotate
   "Rotate a vector of an angle theta (anti-counterclock)"
   algorithm
-    y[n] := x[n];
+    y := x;
     annotation(Inline=true);
   end rotate;
 
@@ -65,7 +65,7 @@ package TwoConductor "Two conductors for DC components"
 
   redeclare function extends phasePowers_vi "Return phase powers"
   algorithm
-    p := v.*i;
+    p := {v*i, 0};
     annotation(Inline=true);
   end phasePowers_vi;
 
@@ -106,5 +106,15 @@ package TwoConductor "Two conductors for DC components"
 This package declares the functions that are used to implement
 the DC models with double conductors.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Assigned full vector <code>y := x</code> in <code>rotate</code> and returned
+<code>{v*i, 0}</code> in <code>phasePowers_vi</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end TwoConductor;

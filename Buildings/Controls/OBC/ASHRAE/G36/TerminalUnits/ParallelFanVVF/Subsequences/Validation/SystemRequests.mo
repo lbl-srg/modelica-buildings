@@ -41,8 +41,8 @@ model SystemRequests
     annotation (Placement(transformation(extent={{-20,-20},{0,0}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp damPos(
     final duration=3000,
-    final height=-0.7,
-    final offset=0.7) "Damper position"
+    final height=-1,
+    final offset=1) "Damper position"
     annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Pulse booPul(
     final width=0.1,
@@ -52,7 +52,7 @@ model SystemRequests
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp TDis(
     final duration=3600,
     final offset=273.15 + 20,
-    final height=-5)
+    final height=-8)
     "Discharge air temperature"
     annotation (Placement(transformation(extent={{-40,-100},{-20,-80}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TDisSet(
@@ -61,8 +61,8 @@ model SystemRequests
     annotation (Placement(transformation(extent={{-80,-80},{-60,-60}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp valPos(
     final duration=2000,
-    final height=-0.7,
-    final offset=0.7,
+    final height=-1,
+    final offset=1,
     final startTime=3600) "Valve position"
     annotation (Placement(transformation(extent={{-80,-130},{-60,-110}})));
   Buildings.Controls.OBC.CDL.Logical.Not not1
@@ -106,6 +106,12 @@ for generating system requests.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated ramp inputs <code>damPos</code>, <code>valPos</code>, and <code>TDis</code> to exercise static pressure, hot-water reset, and hot-water plant request thresholds.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 10, 2022, by Jianjun Hu:<br/>
 First implementation.

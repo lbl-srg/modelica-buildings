@@ -204,9 +204,9 @@ model Floor "Model of a floor of the building"
     nConExtWin=1,
     datConExtWin(
       layers={conExtWal},
-      A={wExtEas*hRoo},
+      A={wExtWes*hRoo},
       glaSys={glaSys},
-      wWin={winWalRat/hWin*wExtEas*hRoo},
+      wWin={winWalRat/hWin*wExtWes*hRoo},
       each hWin=hWin,
       fFra={0.1},
       til={Buildings.Types.Tilt.Wall},
@@ -674,6 +674,13 @@ equation
           fillPattern=FillPattern.Solid)}),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used <code>wExtWes</code> instead of <code>wExtEas</code> for the exterior wall area and window width
+in <code>wes.datConExtWin</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 4, 2021, by Michael Wetter:<br/>
 Refactored <a href=\"modelica://Buildings.Examples.VAVReheat\">Buildings.Examples.VAVReheat</a>

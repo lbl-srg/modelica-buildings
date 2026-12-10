@@ -216,8 +216,8 @@ equation
   connect(u1Ava, y1Shc)
     annotation(Line(points={{-240,-140},{240,-140}},
       color={255,0,255}));
-  connect(avaHea.y, runHea.u1)
-    annotation(Line(points={{-48,80},{0,80},{0,40},{18,40}},
+  connect(avaAllHea.y, runHea.u1)
+    annotation(Line(points={{212,40},{216,40},{216,80},{0,80},{0,40},{18,40}},
       color={255,0,255}));
   connect(reqHea.y, runHea.u2)
     annotation(Line(points={{-88,40},{-10,40},{-10,32},{18,32}},
@@ -228,8 +228,8 @@ equation
   connect(preRunHea.y, avaHea.u2)
     annotation(Line(points={{-88,80},{-84,80},{-84,72},{-72,72}},
       color={255,0,255}));
-  connect(avaCoo.y, runCoo.u1)
-    annotation(Line(points={{-6,-20},{0,-20},{0,-60},{18,-60}},
+  connect(avaAllCoo.y, runCoo.u1)
+    annotation(Line(points={{212,-80},{216,-80},{216,-20},{0,-20},{0,-60},{18,-60}},
       color={255,0,255}));
   connect(avaCoo.y, avaAllCoo.u1)
     annotation(Line(points={{-6,-20},{0,-20},{0,-80},{188,-80}},
@@ -297,6 +297,12 @@ annotation(defaultComponentName="avaHeaCoo",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Connected <code>avaAllHea.y</code> to <code>runHea.u1</code> and <code>avaAllCoo.y</code> to <code>runCoo.u1</code> so mode operation tracking accounts for equipment availability <code>u1Ava</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 2, 2026, by Antoine Gautier:<br />
     Refactored using CDL blocks in place of <code>Modelica.StateGraph</code>

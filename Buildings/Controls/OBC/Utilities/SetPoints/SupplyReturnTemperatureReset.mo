@@ -115,15 +115,13 @@ protected
     "Effective outside temperature for heat transfer (takes into account zone heat gains)"
     annotation (Placement(transformation(extent={{-80,-58},{-60,-38}})));
   CDL.Reals.Subtract qRelDen(
-    y(final quantity="ThermodynamicTemperature",
-      final unit="K",
-      displayUnit="degC"))
+    y(final quantity="TemperatureDifference",
+      final unit="K"))
     "Denominator for relative heating load calculation"
     annotation (Placement(transformation(extent={{-40,74},{-20,94}})));
   CDL.Reals.Subtract qRelNum(
-    y(final quantity="ThermodynamicTemperature",
-      final unit="K",
-      displayUnit="degC"))
+    y(final quantity="TemperatureDifference",
+      final unit="K"))
     "Numerator for relative heating load calculation"
     annotation (Placement(transformation(extent={{-40,-52},{-20,-32}})));
   CDL.Reals.Divide qRel "Relative heating load = Q_flow/Q_flow_nominal"
@@ -313,6 +311,12 @@ alt=\"Supply and return water temperatures.\"/>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed quantity of <code>qRelDen.y</code> and <code>qRelNum.y</code> to <code>TemperatureDifference</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 21, 2021, by Michael Wetter:<br/>
 Corrected icon.

@@ -16,7 +16,9 @@ constant Modelica.Units.SI.Temperature T_max_nominal=
     Modelica.Media.Water.IF97_Utilities.BaseIF97.Basic.tsat(p_nominal)
   "Maximum temperature valid for medium model";
 
-constant Modelica.Units.SI.Temperature T_nominal=273.15 + 20
+constant Modelica.Units.SI.Temperature T_nominal(
+  min=T_min,
+  max=T_max_nominal)=273.15 + 20
   "Nominal temperature for calculation of water properties";
 
 constant Modelica.Units.SI.VelocityOfSound a_nominal=
@@ -58,7 +60,8 @@ specific heat capacity. The main difference is that the constants <code>T_nomina
 and <code>p_nominal</code> allow for user-provided nominal condition of the water model. The
 constant properties will be derived for this nominal condition. The maximum
 allowed temperature is set at the saturation temperature for the given nominal
-pressure <code>p_nominal</code>.
+pressure <code>p_nominal</code>, and <code>T_nominal</code> must lie between
+<code>T_min</code> and <code>T_max_nominal</code>.
 </p>
 <h4>Assumptions and limitations</h4>
 <p>
@@ -75,6 +78,12 @@ model.
 </pre>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added liquid-phase temperature bounds <code>min=T_min</code> and <code>max=T_max_nominal</code> on <code>T_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 20, 2016, by Michael Wetter:<br/>
 Reordered constants to conform with the order in <code>package.order</code>.<br/>

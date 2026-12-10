@@ -9,6 +9,16 @@ model GlobalPerezTiltedSurface
     "Output contribution of diffuse irradiation from sky";
   parameter Boolean outGroCon=false
     "Output contribution of diffuse irradiation from ground";
+  Modelica.Blocks.Interfaces.RealOutput HSkyDifTil(
+    final quantity="RadiantEnergyFluenceRate",
+    final unit="W/m2") if outSkyCon
+    "Hemispherical diffuse solar irradiation on a tilted surface from the sky"
+    annotation (Placement(transformation(extent={{100,50},{120,70}})));
+  Modelica.Blocks.Interfaces.RealOutput HGroDifTil(
+    final quantity="RadiantEnergyFluenceRate",
+    final unit="W/m2") if outGroCon
+    "Hemispherical diffuse solar irradiation on a tilted surface from the ground"
+    annotation (Placement(transformation(extent={{100,-70},{120,-50}})));
   DiffusePerez HDifTil(
     final til=til,
     final rho=rho,
@@ -42,6 +52,10 @@ equation
   connect(HDirTil.H, HGloTil.u2) annotation (Line(points={{2,-40},{26,-40},{26,-6},
           {38,-6}}, color={0,0,127}));
   connect(HGloTil.y, H) annotation (Line(points={{61,0},{110,0}}, color={0,0,127}));
+  connect(HDifTil.HSkyDifTil, HSkyDifTil)
+    annotation (Line(points={{2,52},{52,52},{52,60},{110,60}}, color={0,0,127}));
+  connect(HDifTil.HGroDifTil, HGroDifTil)
+    annotation (Line(points={{2,28},{32,28},{32,-60},{110,-60}}, color={0,0,127}));
   annotation (
     defaultComponentName = "HGloTil",
     Icon(coordinateSystem(preserveAspectRatio=false)), Diagram(
@@ -61,6 +75,12 @@ Buildings.BoundaryConditions.UsersGuide</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added missing conditional output connectors <code>HSkyDifTil</code> and <code>HGroDifTil</code> and connected them to <code>HDifTil</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 15, 2026, by Jianjun Hu:<br/>
 Changed the class type from block to model.<br/>

@@ -22,15 +22,18 @@ equation
   port_b.p = pAtm;
 
   // Flashed steam condenses
-  port_b.h_outflow = Medium.specificEnthalpy(
-    state=Medium.setState_pTX(
-      p=pAtm,
-      T=TSat,
-      X=inStream(port_a.Xi_outflow)));
+  port_b.h_outflow = Buildings.Utilities.Math.Functions.smoothMin(
+    x1=inStream(port_a.h_outflow),
+    x2=Medium.specificEnthalpy(
+      state=Medium.setState_pTX(
+        p=pAtm,
+        T=TSat,
+        X=inStream(port_a.Xi_outflow))),
+    deltaX=100);
   dh = port_b.h_outflow - inStream(port_a.h_outflow);
 
   // Return reverse flow as the inStream value
-  port_a.h_outflow = inStream(port_a.h_outflow);
+  port_a.h_outflow = if allowFlowReversal then inStream(port_b.h_outflow) else Medium.h_default;
 
   // Steady state conservation of mass
   port_a.m_flow + port_b.m_flow = 0;
@@ -88,6 +91,12 @@ Energy Systems (OSMSES 2022)</i>, Aachen, German, April 4-5, 2022.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Capped <code>port_b.h_outflow</code> at the atmospheric saturation enthalpy so subcooled condensate is not heated, and corrected <code>port_a.h_outflow</code> for reverse flow.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 15, 2023, by Kathryn Hinkelman:<br/>
 Added publication references.

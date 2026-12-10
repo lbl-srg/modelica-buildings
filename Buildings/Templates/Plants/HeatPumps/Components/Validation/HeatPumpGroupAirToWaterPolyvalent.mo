@@ -65,15 +65,15 @@ model HeatPumpGroupAirToWaterPolyvalent
       have_valPhpInlIso=false,
       have_valPhpOutIso=false,
       have_pumChiWatPriDedHp=false),
-    THeaWatSup_nominal=datPhp.THeaWatSupHp_nominal,
-    TChiWatSup_nominal=datHpPhp.TChiWatSupHp_nominal,
+    THeaWatSup_nominal=datPhp.THeaWatSupPhp_nominal,
+    TChiWatSup_nominal=datPhp.TChiWatSupPhp_nominal,
     dpChiWatRemSet_max=fill(
       Buildings.Templates.Data.Defaults.dpChiWatRemSet_max,
       datCtlPlaPhp.cfg.nSenDpChiWatRem),
     dpHeaWatRemSet_max=fill(
       Buildings.Templates.Data.Defaults.dpHeaWatRemSet_max,
       datCtlPlaPhp.cfg.nSenDpHeaWatRem),
-    staHp={fill(1, nHp)})
+    staHp=fill(1, 1, datCtlPlaPhp.cfg.nHp))
     "Controller parameters"
     annotation(Placement(transformation(extent={{-100,160},{-80,180}})));
   parameter Data.Controller datCtlPlaHpPhp(
@@ -140,16 +140,16 @@ model HeatPumpGroupAirToWaterPolyvalent
     final cpHeaWat_default=php.cpHeaWat_default,
     final cpSou_default=php.cpSou_default,
     final typHp=php.typHp,
-    mHeaWatPhp_flow_nominal=datHpPhp.capHeaPhp_nominal / abs(
-      datHpPhp.THeaWatSupPhp_nominal -
+    mHeaWatPhp_flow_nominal=datPhp.capHeaPhp_nominal / abs(
+      datPhp.THeaWatSupPhp_nominal -
         Buildings.Templates.Data.Defaults.THeaWatRetMed) /
       Buildings.Utilities.Psychrometrics.Constants.cpWatLiq,
     dpHeaWatPhp_nominal=Buildings.Templates.Data.Defaults.dpHeaWatHp,
     capHeaPhp_nominal=500E3,
     THeaWatSupPhp_nominal=Buildings.Templates.Data.Defaults.THeaWatSupMed,
     TSouHeaPhp_nominal=Buildings.Templates.Data.Defaults.TOutHpHeaLow,
-    mChiWatPhp_flow_nominal=datHpPhp.capCooPhp_nominal / abs(
-      datHpPhp.TChiWatSupPhp_nominal -
+    mChiWatPhp_flow_nominal=datPhp.capCooPhp_nominal / abs(
+      datPhp.TChiWatSupPhp_nominal -
         Buildings.Templates.Data.Defaults.TChiWatRet) /
       Buildings.Utilities.Psychrometrics.Constants.cpWatLiq,
     capCooPhp_nominal=500E3,
@@ -473,6 +473,14 @@ annotation(Diagram(coordinateSystem(extent={{-300,-200},{300,200}},
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Updated parameter bindings in <code>datCtlPlaPhp</code> and
+    <code>datPhp</code> to reference polyvalent unit parameters from
+    <code>datPhp</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     First implementation.

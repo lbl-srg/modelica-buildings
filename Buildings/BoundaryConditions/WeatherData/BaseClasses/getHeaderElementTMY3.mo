@@ -38,7 +38,7 @@ algorithm
   assert(not EOF, "Error: Did not find '" + start + "' when scanning the weather file."
                       + "\n   Check for correct weather file syntax.");
   // Loop over the tokens until the position is reached
-  nexInd :=1;
+  nexInd :=0;
   for i in 1:position-1 loop
   nexInd :=Modelica.Utilities.Strings.find(
       string=lin,
@@ -70,6 +70,12 @@ When this line is found, the function returns the element at the position number
 A comma is used as the delimiter of the elements.
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Initialized <code>nexInd</code> to zero before scanning delimiter positions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 11, 2021, by Michael Wetter:<br/>
 Added <code>impure</code> declaration for MSL 4.0.0.

@@ -32,6 +32,10 @@ protected
     fixed=false,
     start=0)
     "Total number of Spawn objects in building";
+  final parameter Real XOutCoo(fixed=false)
+    "Humidity ratio at cooling design from EnergyPlus";
+  final parameter Real XOutHea(fixed=false)
+    "Humidity ratio at heating design from EnergyPlus";
   Buildings.ThermalZones.EnergyPlus_24_2_0.BaseClasses.SpawnExternalObject adapter=
     Buildings.ThermalZones.EnergyPlus_24_2_0.BaseClasses.SpawnExternalObject(
     objectType=4,
@@ -89,12 +93,15 @@ initial equation
   sizCoo.XSet=0;
   sizHea.TSet=0;
   sizHea.XSet=0;
-  {sizCoo.QSen_flow, sizCoo.QLat_flow, sizCoo.TOut, sizCoo.XOut, sizCoo.mOut_flow, sizCoo.t,
-    sizHea.QSen_flow,                   sizHea.TOut, sizHea.XOut, sizHea.mOut_flow, sizHea.t} =
+  {sizCoo.QSen_flow, sizCoo.QLat_flow, sizCoo.TOut, XOutCoo, sizCoo.mOut_flow, sizCoo.t,
+    sizHea.QSen_flow,                   sizHea.TOut, XOutHea, sizHea.mOut_flow, sizHea.t} =
     Buildings.ThermalZones.EnergyPlus_24_2_0.BaseClasses.getParameters(
     adapter=adapter,
     nParOut=nParOut,
     isSynchronized=nObj);
+  // Conversion from kg/kg_dry_air (EnergyPlus) to kg/kg_total_air (Modelica)
+  sizCoo.XOut=XOutCoo/(1 + XOutCoo);
+  sizHea.XOut=XOutHea/(1 + XOutHea);
 
 equation
   nObj=synBui.synchronize.done;
@@ -2045,6 +2052,12 @@ Buildings.ThermalZones.EnergyPlus_24_2_0.OutputVariable</a>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Converted outdoor humidity ratios <code>sizCoo.XOut</code> and <code>sizHea.XOut</code> from dry-air basis to total-air mass fraction.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 18, 2021, by Michael Wetter:<br/>
 Refactor synchronization of constructors.<br/>

@@ -53,6 +53,7 @@ model DifferenceEnthalpyFlowRate
   Fluid.Sensors.EnthalpyFlowRate senEntFlo1(
     redeclare final package Medium=Medium1,
     final m_flow_nominal=m_flow_nominal,
+    final m_flow_small=m_flow_small,
     final tau=tau,
     final initType=initType,
     final allowFlowReversal=allowFlowReversal,
@@ -62,6 +63,7 @@ model DifferenceEnthalpyFlowRate
   Fluid.Sensors.EnthalpyFlowRate senEntFlo2(
     redeclare final package Medium=Medium2,
     final m_flow_nominal=m_flow_nominal,
+    final m_flow_small=m_flow_small,
     final tau=tau,
     final initType=initType,
     final allowFlowReversal=allowFlowReversal,
@@ -192,6 +194,12 @@ instance the gaseous and liquid state of the same substance.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>m_flow_small</code> to <code>senEntFlo1</code> and <code>senEntFlo2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 8, 2020, by Antoine Gautier:<br/>
 First implementation.

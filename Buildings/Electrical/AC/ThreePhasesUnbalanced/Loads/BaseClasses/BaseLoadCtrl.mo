@@ -11,17 +11,20 @@ partial model BaseLoadCtrl
     min=Buildings.Electrical.Types.Load.FixedZ_steady_state,
     max=Buildings.Electrical.Types.Load.VariableZ_y_input)=
     Buildings.Electrical.Types.Load.FixedZ_steady_state "Parameters that specifies the mode of the load (e.g., steady state,
-    dynamic, prescribed power consumption, etc.)" annotation(Dialog(group="Modeling assumption"));
+    dynamic, prescribed power consumption, etc.)"
+    annotation(Evaluate=true, Dialog(group="Modeling assumption"));
 
   parameter Modelica.Units.SI.Power P_nominal=0
-    "Nominal power (negative if consumed, positive if generated)" annotation (
+    "Nominal power per phase branch (negative if consumed, positive if generated)" annotation (
       Dialog(group="Nominal conditions", enable=mode <> Buildings.Electrical.Types.Load.VariableZ_P_input));
 
   parameter Modelica.Units.SI.Voltage V_nominal(min=0, start=480)
-    "Nominal voltage (V_nominal >= 0)"
+    "Nominal line-to-line RMS voltage (V_nominal >= 0)"
     annotation (Dialog(group="Nominal conditions"));
   parameter Boolean voltageCtrl = false "This flag enables the voltage control"
-                                            annotation(Evaluate=true, Dialog(group="Voltage CTRL"));
+    annotation(Evaluate=true, Dialog(
+      group="Voltage CTRL",
+      enable=mode <> Buildings.Electrical.Types.Load.FixedZ_dynamic));
   parameter Real vThresh(min=0.0, max=1.0) = 0.1
     "Threshold that activates voltage ctrl (ratio of nominal voltage)" annotation(Dialog(group="Voltage CTRL",
         enable = voltageCtrl));
@@ -35,9 +38,9 @@ partial model BaseLoadCtrl
     redeclare package PhaseSystem = Buildings.Electrical.PhaseSystems.OnePhase,
     redeclare Buildings.Electrical.AC.OnePhase.Interfaces.Terminal_n terminal,
     final linearized=linearized,
-    final mode=mode,
+    final mode=loadMode,
     final P_nominal = P_nominal,
-    final V_nominal=V_nominal/sqrt(3),
+    final V_nominal=V_load_nominal,
     final initMode=initMode,
     v(start=if loadConn == Buildings.Electrical.Types.LoadConnection.wye_to_delta then
         Buildings.Electrical.PhaseSystems.OnePhase.phaseVoltages(
@@ -53,9 +56,9 @@ partial model BaseLoadCtrl
     redeclare package PhaseSystem = Buildings.Electrical.PhaseSystems.OnePhase,
     redeclare Buildings.Electrical.AC.OnePhase.Interfaces.Terminal_n terminal,
     final linearized=linearized,
-    final mode=mode,
+    final mode=loadMode,
     final P_nominal = P_nominal,
-    final V_nominal=V_nominal/sqrt(3),
+    final V_nominal=V_load_nominal,
     final initMode=initMode,
     v(start=if loadConn == Buildings.Electrical.Types.LoadConnection.wye_to_delta then
         Buildings.Electrical.PhaseSystems.OnePhase.phaseVoltages(
@@ -71,9 +74,9 @@ partial model BaseLoadCtrl
     redeclare package PhaseSystem = Buildings.Electrical.PhaseSystems.OnePhase,
     redeclare Buildings.Electrical.AC.OnePhase.Interfaces.Terminal_n terminal,
     final linearized=linearized,
-    final mode=mode,
+    final mode=loadMode,
     final P_nominal = P_nominal,
-    final V_nominal=V_nominal/sqrt(3),
+    final V_nominal=V_load_nominal,
     final initMode=initMode,
     v(start=if loadConn == Buildings.Electrical.Types.LoadConnection.wye_to_delta then
         Buildings.Electrical.PhaseSystems.OnePhase.phaseVoltages(
@@ -146,7 +149,7 @@ partial model BaseLoadCtrl
     redeclare Buildings.Electrical.AC.OnePhase.Interfaces.Terminal_n terminal,
     vThresh=vThresh,
     tDelay=tDelay,
-    V_nominal=V_nominal/sqrt(3))
+    V_nominal=V_load_nominal)
     if plugPhase1 and voltageCtrl "Voltage controller for load 1"
     annotation (Placement(transformation(extent={{10,80},{30,100}})));
   Modelica.Blocks.Math.Product cmd1 if plugPhase1 and voltageCtrl
@@ -157,7 +160,7 @@ partial model BaseLoadCtrl
     redeclare Buildings.Electrical.AC.OnePhase.Interfaces.Terminal_n terminal,
     vThresh=vThresh,
     tDelay=tDelay,
-    V_nominal=V_nominal/sqrt(3))
+    V_nominal=V_load_nominal)
     if plugPhase2 and voltageCtrl "Voltage controller for load 2"
     annotation (Placement(transformation(extent={{10,10},{30,30}})));
   Modelica.Blocks.Math.Product cmd2 if plugPhase2 and voltageCtrl
@@ -168,7 +171,7 @@ partial model BaseLoadCtrl
     redeclare Buildings.Electrical.AC.OnePhase.Interfaces.Terminal_n terminal,
     vThresh=vThresh,
     tDelay=tDelay,
-    V_nominal=V_nominal/sqrt(3))
+    V_nominal=V_load_nominal)
     if plugPhase3 and voltageCtrl "Voltage controller for load 3"
     annotation (Placement(transformation(extent={{10,-60},{30,-40}})));
   Modelica.Blocks.Math.Product cmd3 if plugPhase3 and voltageCtrl
@@ -183,6 +186,21 @@ partial model BaseLoadCtrl
     "Wye to wye grounded connection"
     annotation (Placement(transformation(extent={{-54,-20},{-34,0}})));
 protected
+  final parameter Buildings.Electrical.Types.Load loadMode=
+    if voltageCtrl and mode == Buildings.Electrical.Types.Load.FixedZ_steady_state then
+      Buildings.Electrical.Types.Load.VariableZ_y_input
+    else
+      mode
+    "Internal operating mode of phase loads";
+  final parameter Modelica.Units.SI.Voltage V_load_nominal=
+    if loadConn == Buildings.Electrical.Types.LoadConnection.wye_to_delta then
+      V_nominal
+    else
+      V_nominal/sqrt(3)
+    "Nominal RMS voltage across each single-phase load branch";
+  Modelica.Blocks.Sources.Constant uniLoad(final k=1)
+    if voltageCtrl and mode == Buildings.Electrical.Types.Load.FixedZ_steady_state
+    "Unit load fraction for voltage-controlled fixed steady-state loads";
   Interfaces.Adapter3to3 adaDel
     if (loadConn == Buildings.Electrical.Types.LoadConnection.wye_to_delta)
     "Adapter"
@@ -191,7 +209,25 @@ protected
     if (loadConn == Buildings.Electrical.Types.LoadConnection.wye_to_wyeg)
     "Adapter"
     annotation (Placement(transformation(extent={{-40,-80},{-60,-60}})));
+initial equation
+  assert(not (voltageCtrl and mode == Buildings.Electrical.Types.Load.FixedZ_dynamic),
+    "In BaseLoadCtrl, voltageCtrl = true is not supported when mode = FixedZ_dynamic.");
 equation
+  if mode == Buildings.Electrical.Types.Load.FixedZ_steady_state and voltageCtrl then
+    if plugPhase1 then
+      connect(uniLoad.y, cmd1.u2);
+      connect(cmd1.y, load1.y);
+    end if;
+    if plugPhase2 then
+      connect(uniLoad.y, cmd2.u2);
+      connect(cmd2.y, load2.y);
+    end if;
+    if plugPhase3 then
+      connect(uniLoad.y, cmd3.u2);
+      connect(cmd3.y, load3.y);
+    end if;
+  end if;
+
   // Connections enabled when the input provided is y (between 0 and 1)
   if mode==Buildings.Electrical.Types.Load.VariableZ_y_input then
     if plugPhase1 and voltageCtrl then
@@ -407,6 +443,16 @@ line-to-line voltage magnitude is <code>V_nominal</code> with phase angles of
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Passed line-to-line nominal voltage <code>V_nominal</code> instead of
+<code>V_nominal/sqrt(3)</code> to phase loads and voltage controllers in delta
+connections, connected voltage control multipliers in
+<code>FixedZ_steady_state</code> mode, and added <code>Evaluate=true</code> on
+<code>mode</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 22, 2026, by Michael Wetter:<br/>
 Set three-phase voltage start values on <code>load1</code>, <code>load2</code>,

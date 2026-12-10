@@ -110,7 +110,8 @@ protected
     "Time to change the return water temperature from initial value to setpoint"
     annotation (Placement(transformation(extent={{-100,-190},{-80,-170}})));
   Buildings.Controls.OBC.CDL.Logical.TrueDelay delPlaEna(
-    final delayTime=iniPlaTim)
+    final delayTime=iniPlaTim,
+    final delayOnInit=true)
     "Delay plant enabling status"
     annotation (Placement(transformation(extent={{-220,-160},{-200,-140}})));
   Buildings.Controls.OBC.CDL.Logical.Timer chaTim
@@ -306,6 +307,12 @@ over 10 minutes (<code>ramTim</code>).
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>delayOnInit=true</code> in <code>delPlaEna</code> so the initial setpoint hold applies when the plant is enabled at initial time.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>
 First implementation.

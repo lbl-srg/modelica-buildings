@@ -92,7 +92,7 @@ algorithm
   // Search for the equality sign
   (del,nexInd) := Modelica.Utilities.Strings.scanDelimiter(
     string=lin,
-    startIndex=Modelica.Utilities.Strings.length(string)+1,
+    startIndex=index + Modelica.Utilities.Strings.length(string),
     requiredDelimiters={"="},
     message="Failed to find '=' when reading peak load in '"+filNam+"'.");
   // Read the value behind it.
@@ -136,6 +136,12 @@ for how to invoke this function.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used matched substring position <code>index</code> in <code>startIndex</code> when scanning for the equality sign.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 24, 2022, by Michael Wetter:<br/>
 Reformulated function as a <code>pure</code> function.<br/>

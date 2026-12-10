@@ -20,7 +20,7 @@ model PressureDrop_massFlowRate
   parameter Real n=1.688
     "Flow coefficient n, n=1 for laminar, n=1.688 for turbulent flow";
 
-  Real ratio_m_flow(min=0, unit="1") = 0.5 + time
+  Real ratio_m_flow(min=0, unit="1") = 0.5 + conv*time
     "Ratio of mass flow rates, varies from 0.5 to 1.5 as time goes from 0 to 1";
 
   Real dpRat_m_flow(min=0, unit="1") = FloRes.pressureDrop_massFlowRate(
@@ -28,7 +28,7 @@ model PressureDrop_massFlowRate
     n=n)
     "Pressure drop ratio for turbulent flow";
 
-  Real ratio_V_flow(min=0, unit="1") = 0.5 + time
+  Real ratio_V_flow(min=0, unit="1") = 0.5 + conv*time
     "Ratio of volume flow rates, varies from 0.5 to 1.5 as time goes from 0 to 1";
 
   Real dpRat_V_flow(min=0, unit="1") = FloRes.pressureDrop_volumeFlowRate(
@@ -45,6 +45,10 @@ model PressureDrop_massFlowRate
     FloRes.flowWork_equalHeatFlowRate(
       n=n)
     "Flow work ratio for equal heat flow rate at turbulent flow";
+
+protected
+  constant Real conv(unit="1/s") = 1
+    "Conversion factor to satisfy unit check";
 
   annotation (
     experiment(
@@ -68,6 +72,12 @@ The pressure drop ratio is computed for turbulent flow, i.e., <code>n=2</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added unit conversion factor <code>conv</code> for <code>ratio_m_flow</code> and <code>ratio_V_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 11, 2026, by Michael Wetter:<br/>
 First implementation.

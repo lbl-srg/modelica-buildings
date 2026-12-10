@@ -106,7 +106,7 @@ block AHU "AHU level setpoint calculation"
     "Constant value"
     annotation (Placement(transformation(extent={{-80,-110},{-60,-90}})));
   Buildings.Controls.OBC.CDL.Reals.Line effOutAir(
-    final limitBelow=false,
+    final limitBelow=true,
     final limitAbove=true) if have_CO2Sen
     "Normalized effective outdoor air setpoint"
     annotation (Placement(transformation(extent={{20,-80},{40,-60}})));
@@ -298,6 +298,12 @@ outdoor airflow setpoint should be equal to the <code>VEffDesOutAir_flow</code>.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>limitBelow=true</code> in <code>effOutAir</code> to clamp the outdoor airflow setpoint at <code>VEffAbsOutAir_flow</code> when <code>uCO2Loo_max</code> is below <code>0.5</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 6, 2024, by Michael Wetter:<br/>
 Corrected wrong annotation.

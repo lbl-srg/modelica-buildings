@@ -52,14 +52,14 @@ block ControllerG36VAVBox "Guideline 36 controller for VAV terminal unit"
   final parameter Real VOutAre_flow(
     final unit = "m3/s")=
     dat.VOutAre_flow
-    "Outdoor air flow rate per unit area"
+    "Area component of the breathing zone outdoor airflow"
     annotation (Dialog(enable=
       stdVen==Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.ASHRAE62_1));
 
   final parameter Real VOutOcc_flow(
     final unit = "m3/s")=
     dat.VOutOcc_flow
-    "Outdoor air flow rate per occupant"
+    "Population component of the breathing zone outdoor airflow"
     annotation (Dialog(enable=
       stdVen==Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.ASHRAE62_1));
 
@@ -183,10 +183,6 @@ equation
   connect(bus.TZonHeaUnoSet, zonSta.TUnoHeaSet);
 
   connect(bus.yOpeMod, TZonSet.uOpeMod);
-  connect(bus.dTSetAdj, TZonSet.setAdj);
-  connect(bus.dTHeaSetAdj, TZonSet.heaSetAdj);
-  connect(bus.uCooDemLimLev, TZonSet.uCooDemLimLev);
-  connect(bus.uHeaDemLimLev, TZonSet.uHeaDemLimLev);
   connect(bus.TZonCooOccSet, TZonSet.TOccCooSet);
   connect(bus.TZonCooUnoSet, TZonSet.TUnoCooSet);
   connect(bus.TZonHeaOccSet, TZonSet.TOccHeaSet);
@@ -204,6 +200,8 @@ equation
 
   connect(ctlReh.yZonTemResReq, bus.yReqZonTemRes);
   connect(ctlReh.yZonPreResReq, bus.yReqZonPreRes);
+  connect(ctlReh.yHotWatPlaReq, bus.reqPlaHeaWat);
+  connect(ctlReh.yHeaValResReq, bus.reqResHeaWat);
 
   connect(ctlCoo.yDam, bus.damVAV.y);
   connect(ctlCoo.VAdjPopBreZon_flow, bus.VAdjPopBreZon_flow);
@@ -213,8 +211,8 @@ equation
   connect(ctlCoo.VZonDesMin_flow, bus.VZonDesMin_flow);
   connect(ctlCoo.yCO2, bus.yCO2);
 
-  connect(ctlCoo.yZonTemResReq, bus.yZonTemResReq);
-  connect(ctlCoo.yZonPreResReq, bus.yZonPreResReq);
+  connect(ctlCoo.yZonTemResReq, bus.yReqZonTemRes);
+  connect(ctlCoo.yZonPreResReq, bus.yReqZonPreRes);
 
   connect(zonSta.yCooTim, bus.yCooTim);
   connect(zonSta.yWarTim, bus.yWarTim);
@@ -285,6 +283,21 @@ Computation of the zone warm-up and cooldown time
 <li id=\"ASHRAE2021\">
 ASHRAE, 2021. Guideline 36-2021, High-Performance Sequences of Operation
 for HVAC Systems. Atlanta, GA.
+</li>
+</ul>
+</html>",
+      revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>ctlCoo</code> reset requests to <code>bus.yReqZonTemRes</code>
+and <code>bus.yReqZonPreRes</code>, connected <code>ctlReh</code> hot water
+plant and reset requests to <code>bus.reqPlaHeaWat</code> and
+<code>bus.reqResHeaWat</code>, removed duplicate bus connections on
+<code>TZonSet</code> inputs, and updated description strings for
+<code>VOutAre_flow</code> and <code>VOutOcc_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
 </li>
 </ul>
 </html>"));

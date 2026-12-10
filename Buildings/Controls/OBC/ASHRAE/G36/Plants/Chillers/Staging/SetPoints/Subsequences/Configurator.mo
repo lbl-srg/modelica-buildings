@@ -42,7 +42,7 @@ block Configurator "Configures chiller staging"
         iconTransformation(extent={{100,-100},{140,-60}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.IntegerOutput yTyp[nSta](
-    final max=fill(nSta, nSta)) "Chiller stage types vector"
+    final max=fill(3, nSta)) "Chiller stage types vector"
     annotation (Placement(transformation(extent={{220,-140},{260,-100}}),
         iconTransformation(extent={{100,-60},{140,-20}})));
 
@@ -307,6 +307,12 @@ subsequence to determine the stage up and down part load ratios.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected upper bound <code>max</code> of <code>yTyp</code> from <code>nSta</code> to <code>3</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 7, 2019, by Milica Grahovac:<br/>
 First implementation.

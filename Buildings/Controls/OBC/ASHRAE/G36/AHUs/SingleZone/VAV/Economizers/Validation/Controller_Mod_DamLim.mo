@@ -30,7 +30,7 @@ protected
     "Outdoor temperature high limit cutoff";
   parameter Real hOutCutoff(
     final unit="J/kg",
-    final quantity="SpecificEnergy")=65100
+    final quantity="SpecificEnergy")=47000
     "Outdoor air enthalpy high limit cutoff";
   parameter Real TSupSet(
     final unit="K",
@@ -77,7 +77,7 @@ protected
     "Outdoor air enthalpy is slightly below the cutoff"
     annotation (Placement(transformation(extent={{-120,20},{-100,40}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TOutBelowCutoff(
-    final k=TOutCutoff - 5)
+    final k=TOutCutoff - 10)
     "Outdoor air temperature is slightly below the cutoff"
     annotation (Placement(transformation(extent={{-120,110},{-100,130}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TSupSetSig(
@@ -194,6 +194,12 @@ Both control loops are enabled during the validation test.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated <code>TOutBelowCutoff</code> and <code>hOutCutoff</code> so that outdoor conditions remain below the high-limit cutoffs of both <code>economizer</code> and <code>economizer1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 12, 2017, by Milica Grahovac:<br/>
 First implementation.

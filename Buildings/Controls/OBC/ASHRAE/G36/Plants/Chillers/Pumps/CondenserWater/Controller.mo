@@ -25,7 +25,7 @@ block Controller "Condenser water pump controller"
     annotation (Dialog(group="Stage design speed"));
   parameter Integer desChiNum[nChiSta]={0,1,2}
     "Design number of chiller that should be enabled, according to current chiller stage"
-    annotation (Dialog(group="Stage design speed", enable=fixSpe));
+    annotation (Dialog(group="Stage design speed", enable=fixSpe and not have_WSE));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uChiConIsoVal[nChi]
     if have_heaPum
@@ -108,6 +108,28 @@ protected
     final k=false) if not have_WSE
     "Logical true"
     annotation (Placement(transformation(extent={{-60,50},{-40,70}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant minActChiSta(
+    final k=min(1, max(0, nChiSta - 1)))
+    "First active chiller stage when lead pump is enabled without WSE"
+    annotation (Placement(transformation(extent={{-80,-90},{-60,-70}})));
+  Buildings.Controls.OBC.CDL.Integers.Max maxChiSta
+    "Ensure active chiller stage when lead pump runs without WSE"
+    annotation (Placement(transformation(extent={{-50,-80},{-30,-60}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notWSE
+    "True when waterside economizer is off"
+    annotation (Placement(transformation(extent={{-50,-110},{-30,-90}})));
+  Buildings.Controls.OBC.CDL.Logical.And leaNoWse
+    "True when lead pump is enabled and waterside economizer is off"
+    annotation (Placement(transformation(extent={{-24,-100},{-4,-80}})));
+  Buildings.Controls.OBC.CDL.Integers.Switch chiStaSwi
+    "Effective chiller stage for condenser water pump lookup"
+    annotation (Placement(transformation(extent={{-4,-70},{14,-50}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant minPumNum(final k=1)
+    "Minimum operating pump count when lead pump is enabled"
+    annotation (Placement(transformation(extent={{20,-100},{40,-80}})));
+  Buildings.Controls.OBC.CDL.Integers.Max maxPumNum
+    "Ensure at least one operating pump when lead pump is enabled"
+    annotation (Placement(transformation(extent={{52,-70},{72,-50}})));
 
 equation
   connect(uWSE, enaLeaHeaPum.uWseConIsoVal)
@@ -120,12 +142,30 @@ equation
       color={255,0,255}));
   connect(uWSE, pumSpe.uWSE)
     annotation (Line(points={{-140,-90},{0,-90},{0,-64},{18,-64}}, color={255,0,255}));
+  connect(uWSE, notWSE.u)
+    annotation (Line(points={{-140,-90},{-52,-90},{-52,-100}}, color={255,0,255}));
   connect(enaLeaHeaPum.yLea, yLeaPum)
     annotation (Line(points={{42,80},{140,80}},   color={255,0,255}));
   connect(enaLeaDedPum.yLea, yLeaPum)
     annotation (Line(points={{42,30},{50,30},{50,80},{140,80}},   color={255,0,255}));
-  connect(uChiSta, pumSpe.uChiSta)
-    annotation (Line(points={{-140,-56},{18,-56}}, color={255,127,0}));
+  connect(enaLeaHeaPum.yLea, leaNoWse.u1)
+    annotation (Line(points={{42,80},{50,80},{50,-90},{-26,-90}}, color={255,0,255}));
+  connect(enaLeaDedPum.yLea, leaNoWse.u1)
+    annotation (Line(points={{42,30},{50,30},{50,-90},{-26,-90}}, color={255,0,255}));
+  connect(notWSE.y, leaNoWse.u2)
+    annotation (Line(points={{-28,-100},{-26,-100},{-26,-98}}, color={255,0,255}));
+  connect(uChiSta, maxChiSta.u1)
+    annotation (Line(points={{-140,-56},{-52,-56},{-52,-64}}, color={255,127,0}));
+  connect(minActChiSta.y, maxChiSta.u2)
+    annotation (Line(points={{-58,-80},{-52,-80},{-52,-76}}, color={255,127,0}));
+  connect(maxChiSta.y, chiStaSwi.u1)
+    annotation (Line(points={{-28,-70},{-6,-70},{-6,-52}}, color={255,127,0}));
+  connect(leaNoWse.y, chiStaSwi.u2)
+    annotation (Line(points={{-2,-90},{-6,-90},{-6,-60}}, color={255,0,255}));
+  connect(uChiSta, chiStaSwi.u3)
+    annotation (Line(points={{-140,-56},{-6,-56},{-6,-68}}, color={255,127,0}));
+  connect(chiStaSwi.y, pumSpe.uChiSta)
+    annotation (Line(points={{16,-60},{18,-60},{18,-56}}, color={255,127,0}));
   connect(swi.y,yDesConWatPumSpe)
     annotation (Line(points={{102,10},{140,10}}, color={0,0,127}));
   connect(enaLeaDedPum.yLea, swi.u2)
@@ -138,8 +178,12 @@ equation
     annotation (Line(points={{42,80},{50,80},{50,-30},{78,-30}}, color={255,0,255}));
   connect(enaLeaDedPum.yLea, intSwi.u2)
     annotation (Line(points={{42,30},{50,30},{50,-30},{78,-30}}, color={255,0,255}));
-  connect(pumSpe.yConWatPumNum, intSwi.u1)
-    annotation (Line(points={{42,-60},{68,-60},{68,-22},{78,-22}}, color={255,127,0}));
+  connect(pumSpe.yConWatPumNum, maxPumNum.u1)
+    annotation (Line(points={{42,-60},{50,-60},{50,-54}}, color={255,127,0}));
+  connect(minPumNum.y, maxPumNum.u2)
+    annotation (Line(points={{42,-90},{50,-90},{50,-66}}, color={255,127,0}));
+  connect(maxPumNum.y, intSwi.u1)
+    annotation (Line(points={{74,-60},{76,-60},{76,-22},{78,-22}}, color={255,127,0}));
   connect(intSwi.y, yConWatPumNum)
     annotation (Line(points={{102,-30},{140,-30}}, color={255,127,0}));
   connect(zer1.y, intSwi.u3)
@@ -151,6 +195,9 @@ equation
       color={255,0,255}));
   connect(con.y, pumSpe.uWSE)
     annotation (Line(points={{-38,60},{-20,60},{-20,-64},{18,-64}},
+      color={255,0,255}));
+  connect(con.y, notWSE.u)
+    annotation (Line(points={{-38,60},{-52,60},{-52,-100}},
       color={255,0,255}));
   connect(uLeaChiEna, enaLeaDedPum.uLeaChiEna)
     annotation (Line(points={{-140,70},{-80,70},{-80,34},{18,34}},
@@ -226,6 +273,12 @@ the setpoint.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Ensured at least one operating condenser water pump and first-stage design speed when <code>yLeaPum</code> is true while <code>uChiSta</code> is zero without waterside economizer operation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November30, 2026, by Jianjun Hu:<br/>
 Added missing chiller number assignment.<br/>

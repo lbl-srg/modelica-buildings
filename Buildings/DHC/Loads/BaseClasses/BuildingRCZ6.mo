@@ -70,8 +70,8 @@ model BuildingRCZ6
     each T_bChiWat_nominal=12+273.15,
     each T_aHeaWat_nominal=40+273.15,
     each T_aChiWat_nominal=7+273.15,
-    each mLoaHea_flow_nominal=5,
-    each mLoaCoo_flow_nominal=5)
+    final mLoaHea_flow_nominal=mLoa_flow_nominal,
+    final mLoaCoo_flow_nominal=mLoa_flow_nominal)
     "Terminal unit"
     annotation (Placement(transformation(extent={{-200,-60},{-180,-40}})));
   Buildings.DHC.Loads.BaseClasses.FlowDistribution disFloHea(
@@ -190,6 +190,12 @@ and connected to the room model by means of heat ports.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>mLoa_flow_nominal</code> to <code>terUni</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>
 First implementation.

@@ -168,8 +168,11 @@ model SingleBoiler "A generic steam plant with a single boiler that discharges
     final energyDynamics=energyDynamics,
     final massDynamics=massDynamics,
     final allowFlowReversal=allowFlowReversal,
-    final p_start=pTanFW,
-    fixed_p_start=true,
+    final p_start=pBoi_start,
+    fixed_p_start=
+      energyDynamics <> Modelica.Fluid.Types.Dynamics.SteadyStateInitial and
+      massDynamics <> Modelica.Fluid.Types.Dynamics.SteadyStateInitial and
+      massDynamics <> Modelica.Fluid.Types.Dynamics.SteadyState,
     final fue=fueBoi,
     final m_flow_nominal=m_flow_nominal,
     final dp_nominal=3000,
@@ -235,6 +238,13 @@ model SingleBoiler "A generic steam plant with a single boiler that discharges
         Medium.X_default))
     "Check valve"
     annotation (Placement(transformation(extent={{38,-10},{58,10}})));
+
+initial equation
+  assert(energyDynamics <> Modelica.Fluid.Types.Dynamics.SteadyState and
+         massDynamics <> Modelica.Fluid.Types.Dynamics.SteadyState,
+         "In " + getInstanceName() +
+         ": Steady-state energy or mass balance is not supported because closed-loop drum level and steam pressure control require dynamic conservation balances.");
+
 equation
   connect(port_aSerHea, pumFW.port_a)
     annotation (Line(points={{-380,0},{-40,0}}, color={0,127,255}));
@@ -305,6 +315,12 @@ Energy Systems (OSMSES 2022)</i>, Aachen, German, April 4-5, 2022.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>pBoi_start</code> to <code>boi</code>, disabled <code>fixed_p_start</code> for steady-state initialization, and added an assertion disallowing steady-state balances.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 27, 2026, by Michael Wetter:<br/>
 Added unit specification to avoid warning in Dymola 2025x.

@@ -30,7 +30,8 @@ block TankStatus "Returns the tank status from its temperature sensors"
 
   Buildings.Controls.OBC.CDL.Reals.Hysteresis hysCha(
     final uLow=TLow,
-    final uHigh=TLow + dTHys) "Hysteresis, tank charged"
+    final uHigh=TLow + dTHys,
+    final pre_y_start=true) "Hysteresis, tank charged"
     annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
   Buildings.Controls.OBC.CDL.Reals.Hysteresis hysEmp(
     final uHigh=THig,
@@ -38,19 +39,23 @@ block TankStatus "Returns the tank status from its temperature sensors"
     annotation (Placement(transformation(extent={{-40,40},{-20,60}})));
   Buildings.Controls.OBC.CDL.Logical.Not not1 "Not block"
     annotation (Placement(transformation(extent={{20,-10},{40,10}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notEmp "Not empty"
+    annotation (Placement(transformation(extent={{20,20},{40,40}})));
+  Buildings.Controls.OBC.CDL.Logical.And andCha "Tank charged and not empty"
+    annotation (Placement(transformation(extent={{54,-6},{74,14}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TTanTopChe(
-    final k(final unit="K", displayUnit="degC") = THig)
-    "Set point for top temperatuer of tank"
+    final k(final unit="K", displayUnit="degC") = THig - dTHys)
+    "Lower empty hysteresis threshold"
     annotation (Placement(transformation(extent={{-80,-50},{-60,-30}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TTanBotChe(
-    final k(final unit="K", displayUnit="degC") = TLow)
-    "Set point for bottom temperature of tank"
+    final k(final unit="K", displayUnit="degC") = TLow + dTHys)
+    "Upper charged hysteresis threshold"
     annotation (Placement(transformation(extent={{-80,-90},{-60,-70}})));
   Buildings.Controls.OBC.CDL.Reals.Greater gre
    "Test for temperature set points"
   annotation (Placement(transformation(extent={{-40,-70},{-20,-50}})));
   Buildings.Controls.OBC.CDL.Utilities.Assert assMes(
-    message = "THig must be greater than TLow.")
+    message = "THig - dTHys must be greater than TLow + dTHys.")
    "Assertion if temperature set points are not correct"
    annotation (Placement(transformation(extent={{0,-70},{20,-50}})));
 
@@ -68,7 +73,13 @@ equation
   connect(gre.y, assMes.u) annotation (Line(points={{-18,-60},{-2,-60}}, color = {255, 0, 255}));
   connect(hysEmp.y, y[1]) annotation (Line(points={{-18,50},{80,50},{80,-5},{120,
           -5}}, color={255,0,255}));
-  connect(not1.y, y[2]) annotation (Line(points={{42,0},{80,0},{80,5},{120,5}},
+  connect(hysEmp.y, notEmp.u)
+    annotation (Line(points={{-18,50},{10,50},{10,30},{18,30}}, color={255,0,255}));
+  connect(not1.y, andCha.u1)
+    annotation (Line(points={{42,0},{48,0},{48,4},{52,4}}, color={255,0,255}));
+  connect(notEmp.y, andCha.u2)
+    annotation (Line(points={{42,30},{48,30},{48,-4},{52,-4}}, color={255,0,255}));
+  connect(andCha.y, y[2]) annotation (Line(points={{76,4},{80,4},{80,5},{120,5}},
         color={255,0,255}));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
                                 Rectangle(
@@ -109,6 +120,12 @@ indicating an in-between state, but they can never both be true.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>hysCha.pre_y_start</code> to <code>true</code>, checked non-overlapping hysteresis thresholds in <code>assMes</code>, and guarded <code>y[2]</code> with <code>notEmp</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 10, 2023 by Hongxiang Fu:<br/>
 First implementation. This is for

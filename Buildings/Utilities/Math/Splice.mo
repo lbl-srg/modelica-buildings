@@ -10,7 +10,10 @@ block Splice "Block for splice function opertation"
     annotation (Placement(transformation(extent={{-140,-80},{-100,-40}})));
   Modelica.Blocks.Interfaces.RealOutput y "Smoothed value"
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
-parameter Real deltax "Half width of transition interval";
+  parameter Real deltax(min=Modelica.Constants.eps)
+    "Half width of transition interval";
+initial equation
+  assert(deltax > 0, "In Splice, deltax must be strictly positive.");
 equation
   y=Buildings.Utilities.Math.Functions.spliceFunction(
     pos=u1,
@@ -67,6 +70,12 @@ Buildings.Utilities.Math.Functions.spliceFunction</a>, which provides a continuo
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set lower bound on <code>deltax</code> to <code>Modelica.Constants.eps</code> and added assertion to prevent division by zero and branch inversion.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 31, 2012, by Michael Wetter:<br/>
 Revised documentation.

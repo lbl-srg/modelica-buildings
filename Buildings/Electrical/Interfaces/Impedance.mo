@@ -1,6 +1,7 @@
 within Buildings.Electrical.Interfaces;
 model Impedance "Partial model representing a generalized impedance"
   extends Buildings.Electrical.Interfaces.Load(
+    final prescribedPower=false,
     final linearized = false,
     final mode=Buildings.Electrical.Types.Load.FixedZ_steady_state,
     final P_nominal(fixed = true)=0,
@@ -39,35 +40,35 @@ model Impedance "Partial model representing a generalized impedance"
       tab="Variable load",
       group="Resistance"));
   parameter Boolean use_C_in = false "If true, C is specified by an input"
-    annotation(Evaluate=true, Dialog(tab = "Variable load", group="Capacitance"));
+    annotation(Evaluate=true, Dialog(enable=not inductive, tab="Variable load", group="Capacitance"));
   parameter Modelica.Units.SI.Capacitance CMin(
     start=C,
     min=Modelica.Constants.eps) = 1e-4 "Minimum value of the capacitance"
     annotation (Evaluate=true, Dialog(
-      enable=use_C_in,
+      enable=(not inductive) and use_C_in,
       tab="Variable load",
       group="Capacitance"));
   parameter Modelica.Units.SI.Capacitance CMax(
     start=C,
     min=Modelica.Constants.eps) = 1e2 "Maximum value of the capacitance"
     annotation (Evaluate=true, Dialog(
-      enable=use_C_in,
+      enable=(not inductive) and use_C_in,
       tab="Variable load",
       group="Capacitance"));
   parameter Boolean use_L_in = false "If true, L is specified by an input"
-     annotation(Evaluate=true, Dialog(tab = "Variable load", group="Inductance"));
+     annotation(Evaluate=true, Dialog(enable=inductive, tab="Variable load", group="Inductance"));
   parameter Modelica.Units.SI.Inductance LMin(
     start=L,
     min=Modelica.Constants.eps) = 1e-4 "Minimum value of the inductance"
     annotation (Evaluate=true, Dialog(
-      enable=use_L_in,
+      enable=inductive and use_L_in,
       tab="Variable load",
       group="Inductance"));
   parameter Modelica.Units.SI.Inductance LMax(
     start=L,
     min=Modelica.Constants.eps) = 1e2 "Maximum value of the inductance"
     annotation (Evaluate=true, Dialog(
-      enable=use_L_in,
+      enable=inductive and use_L_in,
       tab="Variable load",
       group="Inductance"));
   Modelica.Blocks.Interfaces.RealInput y_R(min=0, max=1) if use_R_in
@@ -107,6 +108,7 @@ equation
   assert((not use_R_in) or RMin < RMax, "The value of RMin has to be lower than RMax");
   assert((not use_L_in) or LMin < LMax, "The value of Lmin has to be lower than Lmax");
   assert((not use_C_in) or CMin < CMax, "The value of Cmin has to be lower than Cmax");
+  assert(inductive or C_internal > 0, "Capacitance C must be strictly positive when inductive = false.");
 
   // Connections to internal connectors
   connect(y_R, y_R_internal);
@@ -187,6 +189,14 @@ R = R<sub>min</sub> + y<sub>R</sub> (R<sub>max</sub> - R<sub>min</sub>)
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Computed active power <code>P</code> from terminal voltage and current via
+<code>prescribedPower = false</code> and asserted positive capacitance when
+<code>inductive = false</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 15, 2014, by Marco Bonvini:<br/>
 Created documentation.

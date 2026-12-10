@@ -77,6 +77,12 @@ equation
     Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected formula for control gain <code>k</code> in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 June 1, 2022, by Sen Huang:<br/>
 First implementation.<br/>
 </li>
@@ -84,7 +90,7 @@ First implementation.<br/>
 </html>", info="<html>
 <p>This block calculates the control gain of a PID model as
 <p align=\"center\" style=\"font-style:italic;\">
-k = 1/k<sub>p</sub> + (0.2 + 0.45 T/L),
+k = 1/k<sub>p</sub> (0.2 + 0.45 T/L),
 </p>
 <p>
 where <code>k<sub>p</sub></code> is the gain of the first-order plus time-delay (FOPTD) model,

@@ -249,6 +249,7 @@ model HeatRecoveryHeatPump
     final hTan=hTanChiWat,
     final dIns=dInsTanChiWat,
     final nSeg=nSegTan,
+    final dTOffSet=dTOffSetCoo,
     T_start=TEva_start) "Chilled water tank"
     annotation (Placement(transformation(extent={{140,220},{120,240}})));
 
@@ -260,6 +261,7 @@ model HeatRecoveryHeatPump
     final hTan=hTanHeaWat,
     final dIns=dInsTanHeaWat,
     final nSeg=nSegTan,
+    final dTOffSet=dTOffSetHea,
     T_start=TCon_start) "Heating hot water tank"
     annotation (Placement(transformation(extent={{-200,220},{-180,240}})));
 
@@ -353,7 +355,7 @@ model HeatRecoveryHeatPump
         origin={118,30})));
 
   Buildings.Controls.OBC.CDL.Reals.MultiSum totPPum(
-    nin=if have_hotWat then 3 else 2)
+    nin=2 + (if have_hotWat then 1 else 0) + (if have_WSE and not have_val1Hex then 1 else 0))
     "Total pump power"
     annotation (Placement(transformation(extent={{260,-50},{280,-30}})));
 
@@ -468,7 +470,7 @@ model HeatRecoveryHeatPump
     final dp_nominal={0,0,0},
     final energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     final tau=1,
-    final m_flow_nominal=datHeaPum.mCon_flow_nominal*{1,-1,-1})
+    final m_flow_nominal=datHeaPum.mEva_flow_nominal*{1,-1,-1})
     "Junction at chilled water tank" annotation (Placement(transformation(
         extent={{-10,10},{10,-10}},
         rotation=90,
@@ -547,9 +549,17 @@ model HeatRecoveryHeatPump
     annotation (Placement(transformation(extent={{200,-310},{220,-330}})));
 
 protected
-  parameter Boolean have_val1Hex=
-    conCon ==Buildings.DHC.ETS.Types.ConnectionConfiguration.TwoWayValve
-    "True in case of control valve on district side, false in case of a pump";
+  final parameter Boolean have_val1Hex=
+    conCon == Buildings.DHC.ETS.Types.ConnectionConfiguration.TwoWayValve
+    "True in case of control valve on district side, false in case of a pump"
+    annotation (Evaluate=true);
+
+  Buildings.Controls.OBC.CDL.Logical.Or anyTanCha
+    "True if any tank requests charging"
+    annotation (Placement(transformation(extent={{-46,-290},{-36,-280}})));
+  Buildings.Controls.OBC.CDL.Logical.And enaHex
+    "Enable district heat exchanger"
+    annotation (Placement(transformation(extent={{-32,-305},{-22,-295}})));
 
   Buildings.DHC.Plants.Cooling.BaseClasses.ParallelPipes parPip(
     redeclare final package Medium = MediumBui,
@@ -648,8 +658,10 @@ equation
   connect(conDivValChi.y, valDivEva.y)
     annotation (Line(points={{132,150},{138,150}},
                                                  color={0,0,127}));
-  connect(tanChiWat.port_loaTop, dHFloChiWat.port_b2) annotation (Line(points={{140,236},
-          {160,236},{160,236},{220,236}}, color={0,127,255}));
+  if not have_WSE then
+    connect(tanChiWat.port_loaTop, dHFloChiWat.port_b2) annotation (Line(points={{140,236},
+            {160,236},{160,236},{220,236}}, color={0,127,255}));
+  end if;
   connect(tanChiWat.port_loaBot, dHFloChiWat.port_a1) annotation (Line(points={{140,224},
           {160,224},{160,224},{220,224}}, color={0,127,255}));
   connect(colChiWat.port_aDisSup, valDivEva.port_2) annotation (Line(points={{128,-50},
@@ -765,8 +777,25 @@ equation
             200},{-274,200},{-274,256},{260,256},{260,236},{240,236}},
                                        color={0,127,255}));
   end for;
-    connect(opeEtsHex.on, hex.on) annotation (Line(points={{-50,-300},{-40,-300},
-          {-40,-316},{-14,-316}},   color={255,0,255}));
+  if have_WSE and not have_val1Hex then
+    if have_hotWat then
+      connect(WSE.PPum, totPPum.u[4])
+        annotation (Line(points={{202,210},{246,210},{246,-40},{258,-40}}, color={0,0,127}));
+    else
+      connect(WSE.PPum, totPPum.u[3])
+        annotation (Line(points={{202,210},{246,210},{246,-40},{258,-40}}, color={0,0,127}));
+    end if;
+  end if;
+  connect(twoTanCoo.y, anyTanCha.u1)
+    annotation (Line(points={{-118,280},{-100,280},{-100,-283},{-47,-283}}, color={255,0,255}));
+  connect(tanChiWat.charge, anyTanCha.u2)
+    annotation (Line(points={{118,227},{100,227},{100,-287},{-47,-287}}, color={255,0,255}));
+  connect(anyTanCha.y, enaHex.u1)
+    annotation (Line(points={{-35,-285},{-34,-285},{-34,-298},{-33,-298}}, color={255,0,255}));
+  connect(opeEtsHex.on, enaHex.u2)
+    annotation (Line(points={{-50,-300},{-33,-302}}, color={255,0,255}));
+  connect(enaHex.y, hex.on) annotation (Line(points={{-21,-300},{-18,-300},
+          {-18,-316},{-14,-316}}, color={255,0,255}));
   connect(heaPum.port_aHeaWat, colHeaWat.ports_bCon[2])
     annotation (Line(points={{-10,0},{-132,0},{-132,-40}}, color={0,127,255}));
   connect(heaPum.port_aChiWat, colChiWat.ports_bCon[2]) annotation (Line(points
@@ -1219,6 +1248,12 @@ Resilient cooling through geothermal district energy system</a>.<br/>
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded direct chilled water connection across <code>WSE</code> with <code>not have_WSE</code>, gated <code>hex.on</code> with tank charging demand, added <code>WSE.PPum</code> to <code>totPPum</code>, propagated <code>dTOffSetHea</code> and <code>dTOffSetCoo</code> to buffer tanks, and corrected <code>junChiWat.m_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 14, 2025, by Michael Wetter:<br/>
 First implementation.

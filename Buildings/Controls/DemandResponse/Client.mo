@@ -29,7 +29,7 @@ model Client "Demand response client"
     annotation (Placement(transformation(extent={{-120,50},{-100,30}}),
         iconTransformation(extent={{-120,50},{-100,30}})));
    Modelica.Blocks.Interfaces.RealInput ECon(unit="J")
-    "Consumed electrical power"
+    "Consumed electrical energy"
     annotation (Placement(transformation(extent={{-120,-10},{-100,10}}),
         iconTransformation(extent={{-120,-10},{-100,10}})));
 
@@ -82,6 +82,12 @@ protected
   Modelica.Blocks.Logical.Switch switch
     "Switch to select normal or shedded load"
     annotation (Placement(transformation(extent={{68,-10},{88,10}})));
+  OBC.CDL.Reals.Sources.Constant one(final k=1)
+    "Unity constant to compute remaining load fraction"
+    annotation (Placement(transformation(extent={{-32,-20},{-12,0}})));
+  OBC.CDL.Reals.Subtract remLoad
+    "Remaining fraction of baseline load during shedding"
+    annotation (Placement(transformation(extent={{0,-40},{20,-20}})));
 equation
   connect(comBasLin.ECon, ECon) annotation (Line(
       points={{-61,68},{-80,68},{-80,0},{-110,0}},
@@ -115,8 +121,12 @@ equation
       smooth=Smooth.None));
   connect(switch.u1, she.y)
     annotation (Line(points={{66,8},{60,8},{60,30},{52,30}}, color={0,0,127}));
-  connect(yShed, she.u2) annotation (Line(points={{-110,-50},{24,-50},{24,24},{28,
-          24}}, color={0,0,127}));
+  connect(one.y, remLoad.u1)
+    annotation (Line(points={{-10,-10},{-4,-10},{-4,-24},{-2,-24}}, color={0,0,127}));
+  connect(yShed, remLoad.u2)
+    annotation (Line(points={{-110,-50},{-4,-50},{-4,-36},{-2,-36}}, color={0,0,127}));
+  connect(remLoad.y, she.u2)
+    annotation (Line(points={{22,-30},{24,-30},{24,24},{28,24}}, color={0,0,127}));
   connect(shed, switch.u2) annotation (Line(points={{-110,-30},{-12,-30},{-12,0},
           {66,0}}, color={255,0,255}));
   connect(comBasLin.PPre, extIndRea.u)
@@ -162,7 +172,7 @@ for multiple time intervals. All of these predictions can be obtained from
 the output <code>PPreNoShe</code>. This output does not take into account
 <code>yShed</code>.
 The output <code>PPre</code> is
-<code>PPre = yShed * PPreNoShe[1]</code> if <code>shed=true</code>,
+<code>PPre = (1 - yShed) * PPreNoShe[1]</code> if <code>shed=true</code>,
 otherwise it is
 <code>PPre = PPreNoShe[1]</code>.
 </p>
@@ -172,6 +182,12 @@ The baseline prediction is computed in
 Buildings.Controls.Predictors.ElectricalLoad</a>.
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Multiplied baseline power by <code>1 - yShed</code> instead of <code>yShed</code> during load shedding and updated the description of <code>ECon</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 29, 2024, by Michael Wetter:<br/>
 Refactored implementation to avoid an infinite event iteration in OpenModelica.<br/>

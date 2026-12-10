@@ -87,7 +87,7 @@ block DamperValves
     annotation (__cdl(ValueInReference=false), Dialog(tab="Advanced"));
 
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput oveFloSet
-    "Index of overriding flow setpoint, 1: set to zero; 2: set to cooling maximum; 3: set to minimum flow; 4: set to heating maximum"
+    "Index of overriding flow setpoint, 1: set to zero; 2: set to cooling maximum; 3: set to minimum flow"
     annotation (Placement(transformation(extent={{-380,380},{-340,420}}),
         iconTransformation(extent={{-140,170},{-100,210}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput VPri_flow(
@@ -309,7 +309,7 @@ protected
     "Hot water valve position, close the valve when the zone is not in heating state"
     annotation (Placement(transformation(extent={{80,-10},{100,10}})));
   Buildings.Controls.OBC.CDL.Reals.Line heaFanRat
-    "Parallel fan airflow setpoint when zone is in heating state"
+    "Series fan airflow setpoint when zone is in heating state"
     annotation (Placement(transformation(extent={{40,-260},{60,-240}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant conHal1(
     final k=0.5)
@@ -322,6 +322,9 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant maxFan(
     final k=maxRat) "Maximum fan rate"
     annotation (Placement(transformation(extent={{-20,-290},{0,-270}})));
+  Buildings.Controls.OBC.CDL.Reals.Max max2
+    "Larger of maximum heating fan rate and primary discharge airflow setpoint"
+    annotation (Placement(transformation(extent={{8,-290},{28,-270}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant uno(
     final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.unoccupied)
     "Constant signal for unoccupied mode"
@@ -531,7 +534,11 @@ equation
           {38,-250}},  color={0,0,127}));
   connect(conHal2.y, heaFanRat.x2) annotation (Line(points={{-158,-280},{-120,-280},
           {-120,-254},{38,-254}}, color={0,0,127}));
-  connect(maxFan.y, heaFanRat.f2) annotation (Line(points={{2,-280},{20,-280},{20,
+  connect(maxFan.y, max2.u1)
+    annotation (Line(points={{2,-280},{6,-280}}, color={0,0,127}));
+  connect(max1.y, max2.u2) annotation (Line(points={{-138,-100},{-120,-100},{-120,
+          -286},{6,-286}}, color={0,0,127}));
+  connect(max2.y, heaFanRat.f2) annotation (Line(points={{30,-280},{34,-280},{34,
           -258},{38,-258}}, color={0,0,127}));
   connect(uno.y, isUno.u1)
     annotation (Line(points={{-58,-330},{18,-330}}, color={255,127,0}));
@@ -547,8 +554,8 @@ equation
           {78,-8}},         color={0,0,127}));
   connect(and4.y, swi4.u2) annotation (Line(points={{-58,260},{-10,260},{-10,-80},
           {38,-80}}, color={255,0,255}));
-  connect(VOAMin_flow, swi4.u1) annotation (Line(points={{-360,-140},{-300,-140},
-          {-300,-72},{38,-72}},color={0,0,127}));
+  connect(max1.y, swi4.u1) annotation (Line(points={{-138,-100},{20,-100},
+          {20,-72},{38,-72}},color={0,0,127}));
   connect(VOAMin_flow, max1.u2) annotation (Line(points={{-360,-140},{-300,-140},
           {-300,-106},{-162,-106}}, color={0,0,127}));
   connect(max1.y, swi4.u3) annotation (Line(points={{-138,-100},{20,-100},{20,-88},
@@ -567,16 +574,16 @@ equation
           {178,-160}}, color={255,0,255}));
   connect(swi7.y, swi6.u3) annotation (Line(points={{202,-160},{220,-160},{220,-128},
           {238,-128}},color={0,0,127}));
-  connect(VOAMin_flow, swi7.u1) annotation (Line(points={{-360,-140},{60,-140},{
+  connect(max1.y, swi7.u1) annotation (Line(points={{-138,-100},{60,-100},{
           60,-152},{178,-152}}, color={0,0,127}));
-  connect(VOAMin_flow, heaFanRat.f1) annotation (Line(points={{-360,-140},{-300,
-          -140},{-300,-246},{38,-246}}, color={0,0,127}));
+  connect(max1.y, heaFanRat.f1) annotation (Line(points={{-138,-100},{-120,
+          -100},{-120,-246},{38,-246}}, color={0,0,127}));
   connect(heaFanRat.y, swi8.u1) annotation (Line(points={{62,-250},{80,-250},{80,
           -292},{98,-292}}, color={0,0,127}));
   connect(greThr2.y, swi8.u2) annotation (Line(points={{-258,0},{-56,0},{-56,-300},
           {98,-300}}, color={255,0,255}));
-  connect(VOAMin_flow, swi8.u3) annotation (Line(points={{-360,-140},{-300,-140},
-          {-300,-308},{98,-308}},color={0,0,127}));
+  connect(max1.y, swi8.u3) annotation (Line(points={{-138,-100},{-120,-100},
+          {-120,-308},{98,-308}},color={0,0,127}));
   connect(swi8.y, swi7.u3) annotation (Line(points={{122,-300},{160,-300},{160,-168},
           {178,-168}}, color={0,0,127}));
   connect(occ.y, isOcc.u1)
@@ -962,21 +969,20 @@ proven on (<code>u1Fan=true</code>) for a fixed time delay (15 seconds), the dam
 override is released.
 </li>
 <li>
-When the zone stats is cooling (<code>uCoo &gt; 0</code>), the series fan airflow setpoint
-shall be the larger of <code>VOAMin_flow</code> and the <code>VPri_flow_Set</code>.
-If supply air temperature <code>TSup</code> from the AHU is greater than
-room temperature <code>TZon</code>, the series fan airflow setpoint shall be no higher
-than <code>VOAMin_flow</code>.
+When the zone state is cooling (<code>uCoo &gt; 0</code>), the series fan airflow setpoint
+shall be the larger of <code>VOAMin_flow</code> and <code>VPri_flow_Set</code>.
 </li>
 <li>
 When the zone state is Deadband (<code>uCoo=0</code> and <code>uHea=0</code>),
-the series fan airflow setpoint shall be equal to <code>VOAMin_flow</code>.
+the series fan airflow setpoint shall be the larger of <code>VOAMin_flow</code>
+and <code>VPri_flow_Set</code>.
 </li>
 <li>
 When the zone state is Heating (<code>uHea &gt; 0</code>), as the
 heating-loop output <code>uHea</code> increases from 50% to 100%, it shall reset
-the series fan airflow setpoint from <code>VOAMin_flow</code> to the maximum heating-fan
-airflow setpoint <code>maxRat</code>.
+the series fan airflow setpoint from the larger of <code>VOAMin_flow</code> and
+<code>VPri_flow_Set</code> to the larger of the maximum heating-fan
+airflow setpoint <code>maxRat</code> and <code>VPri_flow_Set</code>.
 </li>
 </ul>
 </li>
@@ -1009,6 +1015,14 @@ when <code>oveFloSet</code> equals to 3, force the zone airflow setpoint
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Bounded the series fan airflow setpoint <code>VFan_flow_Set</code> from below by
+<code>VPri_flow_Set</code> in all active states and removed the unimplemented option 4
+from the description of <code>oveFloSet</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 3, 2026, by Jianjun Hu:<br/>
 Corrected wrong attributes.<br/>

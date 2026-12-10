@@ -49,7 +49,7 @@ partial model PartialFanCoil4Pipe
     final m1_flow_nominal=mHeaWat_flow_nominal,
     final m2_flow_nominal=mLoaHea_flow_nominal,
     final dp1_nominal=0,
-    dp2_nominal=200,
+    dp2_nominal=200*(mLoaHea_flow_nominal/mLoaMax_flow_nominal)^2,
     final Q_flow_nominal=QHea_flow_nominal,
     final T_a1_nominal=T_aHeaWat_nominal,
     final T_a2_nominal=T_aLoaHea_nominal,
@@ -69,7 +69,7 @@ partial model PartialFanCoil4Pipe
     final m1_flow_nominal=mChiWat_flow_nominal,
     final m2_flow_nominal=mLoaCoo_flow_nominal,
     final dp1_nominal=0,
-    dp2_nominal=200,
+    dp2_nominal=200*(mLoaCoo_flow_nominal/mLoaMax_flow_nominal)^2,
     use_Q_flow_nominal=true,
     final Q_flow_nominal=QCoo_flow_nominal,
     final T_a1_nominal=T_aChiWat_nominal,
@@ -98,6 +98,20 @@ partial model PartialFanCoil4Pipe
     deltaX=1E-2)
     "C1 maximum"
     annotation (Placement(transformation(extent={{-10,130},{10,150}})));
+protected
+  constant Modelica.Units.SI.MassFlowRate mLoa_flow_eps=Modelica.Constants.eps
+    "Small mass flow rate to guard zero nominal air flow";
+  final parameter Modelica.Units.SI.MassFlowRate mLoaMax_flow_nominal=
+    max(max(mLoaHea_flow_nominal, mLoaCoo_flow_nominal), mLoa_flow_eps)
+    "Maximum nominal load-side air mass flow rate";
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gaiAirHea(
+    final k=mLoaHea_flow_nominal/mLoaMax_flow_nominal)
+    "Normalized air flow rate in heating mode"
+    annotation (Placement(transformation(extent={{-36,152},{-20,168}})));
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gaiAirCoo(
+    final k=mLoaCoo_flow_nominal/mLoaMax_flow_nominal)
+    "Normalized air flow rate in cooling mode"
+    annotation (Placement(transformation(extent={{-36,112},{-20,128}})));
 equation
   connect(hexWetNtu.port_b2, hexHea.port_a2)
     annotation (Line(points={{0,0},{-60,0}}, color={0,127,255}));
@@ -125,10 +139,14 @@ equation
     annotation (Line(points={{-220,220},{-60,220},{-60,220},{-12,220}},color={0,0,127}));
   connect(smoothMax.y,gaiFloNom2.u)
     annotation (Line(points={{11,140},{38,140}},color={0,0,127}));
-  connect(conHea.y,smoothMax.u1)
-    annotation (Line(points={{12,220},{20,220},{20,200},{-20,200},{-20,146},{-12,146}},color={0,0,127}));
-  connect(conCoo.y,smoothMax.u2)
-    annotation (Line(points={{12,180},{20,180},{20,120},{-20,120},{-20,134},{-12,134}},color={0,0,127}));
+  connect(conHea.y, gaiAirHea.u)
+    annotation (Line(points={{12,220},{20,220},{20,200},{-44,200},{-44,160},{-37.6,160}}, color={0,0,127}));
+  connect(gaiAirHea.y, smoothMax.u1)
+    annotation (Line(points={{-18.4,160},{-16,160},{-16,146},{-12,146}}, color={0,0,127}));
+  connect(conCoo.y, gaiAirCoo.u)
+    annotation (Line(points={{12,180},{20,180},{20,104},{-44,104},{-44,120},{-37.6,120}}, color={0,0,127}));
+  connect(gaiAirCoo.y, smoothMax.u2)
+    annotation (Line(points={{-18.4,120},{-16,120},{-16,134},{-12,134}}, color={0,0,127}));
   connect(mulChiWatFloInl.port_b, hexWetNtu.port_a1) annotation (Line(points={{-160,
           -180},{-20,-180},{-20,-12},{0,-12}}, color={0,127,255}));
   connect(hexWetNtu.port_b1, mulChiWatFloOut.port_a) annotation (Line(points={{20,
@@ -150,15 +168,16 @@ and hence it computes the water mass flow rate required to meet the temperature
 set point.
 </p>
 <p>
-For the sake of simplicity, a sensible only heat exchanger model is considered.
+The heating coil is modeled as a sensible-only heat exchanger, whereas the cooling
+coil accounts for moisture condensation.
 </p>
 <p>
-For the sake of computational performance, a PI controller is used instead of an inverse
+For computational performance, a PI controller is used instead of an inverse
 model of the heat exchanger to assess the required water mass flow rate.
-Each controller output signal is mapped linearly to the water mass flow rate,
-from zero to its nominal value.
-The maximum of the two output signals is mapped linearly to the air mass
-flow rate, from zero to its nominal value.
+Each controller output signal is mapped linearly to the water mass flow rate
+and to the mode-specific air mass flow rate, from zero to its nominal value.
+The fan air mass flow rate is computed as the smooth maximum of the heating
+and cooling air mass flow rates.
 </p>
 <p>
 The model takes the measured room air temperature as an input (as opposed to
@@ -166,12 +185,18 @@ the fan inlet temperature) to maintain a valid control loop output in case
 of zero air flow rate.
 </p>
 <p>
-The model is partial to allow various connectivity options on the load side:
+The model is partial to allow various connectivity options on the load side,
 either with fluid ports or with heat ports.
 </p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled heating and cooling controller outputs by <code>mLoaHea_flow_nominal</code> and <code>mLoaCoo_flow_nominal</code> prior to <code>smoothMax</code>, scaled coil nominal air-side pressure drops consistently, and updated documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>
 First implementation.

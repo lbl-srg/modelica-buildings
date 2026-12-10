@@ -72,7 +72,7 @@ block SortRuntime
     "Compute time elapsed since equipment is unavailable"
     annotation (Placement(transformation(extent={{-50,-90},{-30,-70}})));
   Buildings.Controls.OBC.CDL.Reals.AddParameter addWei[nEquAlt](
-    each final p=1E20)
+    each final p=1E11)
     "Add weight"
     annotation (Placement(transformation(extent={{10,-90},{30,-70}})));
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter opp[nEquAlt](
@@ -266,7 +266,7 @@ by <i>1E10</i>&nbsp;s.
 </li>
 <li>
 If a unit is unavailable, its staging runtime is replaced by
-<i>1E20</i>&nbsp;s minus the time elapsed since it became
+<i>1E11</i>&nbsp;s minus the time elapsed since it became
 unavailable.
 </li>
 <li>
@@ -299,6 +299,14 @@ to the input vectors (full set of equipment).
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Reduced runtime weight offset <code>addWei.p</code> from <i>1E20</i>&nbsp;s to
+<i>1E11</i>&nbsp;s to preserve floating-point resolution of elapsed alarm time
+<code>timUna.y</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Corrected the runtime replacement value for staged-off equipment.

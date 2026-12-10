@@ -168,9 +168,9 @@ block G36
           or cfg.typValCooOutIso ==
             Buildings.Templates.Components.Types.Valve.TwoWayTwoPosition)));
   // ---- Cooling tower: Water level control ----
-  final parameter Real watLevMin(unit="1") = dat.hLevCoo_min
+  final parameter Modelica.Units.SI.Height watLevMin = dat.hLevCoo_min
     "Minimum cooling tower water level recommended by manufacturer";
-  final parameter Real watLevMax(unit="1") = dat.hLevCoo_max
+  final parameter Modelica.Units.SI.Height watLevMax = dat.hLevCoo_max
     "Maximum cooling tower water level recommended by manufacturer";
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Controller ctl(
     final have_airCoo=cfg.typChi ==
@@ -198,8 +198,9 @@ block G36
     final have_fixSpeConWatPum=have_fixSpeConWatPum,
     final have_heaConWatPum=have_heaConWatPum,
     final have_modPosChiVal=have_modPosChiVal,
-    final have_towInlIsoVal=have_towInlIsoVal,
+    final have_towInlIsoVal=have_towInlIsoVal or have_towOutIsoVal,
     final have_towOutIsoVal=have_towOutIsoVal,
+    final have_towIsoValEndSwi=have_towIsoValEndSwi,
     final have_twoPosEndSwiChiVal=have_twoPosEndSwiChiVal,
     final have_parChi=have_parChi,
     final have_ponChi=have_ponChi,
@@ -232,10 +233,16 @@ block G36
     kCouPla=0.1,
     TiCouPla=60,
     final watLevMax=watLevMax,
-    final watLevMin=watLevMin)
+    final watLevMin=watLevMin,
+    wseSta(
+      final desSpe=if cfg.typEco ==
+        Buildings.Templates.Plants.Chillers.Types.Economizer.HeatExchangerWithPump
+        then dat.yPumChiWatEco_nominal else 1))
     "Plant controller"
     annotation(Placement(transformation(extent={{0,-40},{20,40}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant RFE_watLev(k=0.1)
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant RFE_watLev(
+    k=0.1,
+    y(final unit="m"))
     "Add tower basin model with water level and heating demand signal"
     annotation(Placement(transformation(extent={{-110,-190},{-90,-170}})));
   Buildings.Controls.OBC.CDL.Integers.MultiSum reqResChiWatAirHan(
@@ -280,6 +287,15 @@ block G36
     each final have_inpPh=true)
     "Select appropriate CHW pump status for CHW differential pressure reset"
     annotation(Placement(transformation(extent={{-188,30},{-168,50}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant u1TowInlIsoValPh[nTowCel](
+    each final k=true)
+    if cfg.typChi <> Buildings.Templates.Components.Types.Chiller.AirCooled
+      and cfg.typValCooInlIso == Buildings.Templates.Components.Types.Valve.None
+      and (have_towInlIsoVal or have_towOutIsoVal)
+      and have_towIsoValEndSwi
+    "Placeholder inlet valve end-switch status when only outlet tower isolation valves are present"
+    annotation(Placement(transformation(extent={{-188,-150},{-168,-130}})));
 equation
   /* Control point connection - start */
   connect(busChi.y1ReqFloChiWat, ctl.uChiWatReq);
@@ -313,12 +329,15 @@ equation
   connect(busValChiWatChiIso.y_actual, ctl.uChiWatIsoVal);
   connect(busValCooInlIso.y0_actual, ctl.u1TowInlIsoValClo);
   connect(busValCooInlIso.y1_actual, ctl.u1TowInlIsoValOpe);
+  connect(u1TowInlIsoValPh.y, ctl.u1TowInlIsoValClo);
+  connect(u1TowInlIsoValPh.y, ctl.u1TowInlIsoValOpe);
   connect(busValCooOutIso.y0_actual, ctl.u1TowOutIsoValClo);
   connect(busValCooOutIso.y1_actual, ctl.u1TowOutIsoValOpe);
   // Controller outputs
   connect(ctl.TChiWatSupSet, busChi.TChiWatSet);
   connect(ctl.y1WseChiWatBypVal, busValChiWatChiBypPar.y1);
   connect(ctl.yChi, busChi.y1);
+  connect(ctl.y1ChiWatIsoVal, busValChiWatChiIso.y1);
   connect(ctl.yChiWatIsoVal, busValChiWatChiIso.y);
   connect(ctl.yChiWatPum, busPumChiWatPri.y1);
   connect(ctl.y1ConWatIsoVal, busValConWatChiIso.y1);
@@ -447,6 +466,12 @@ annotation(Documentation(
 </html>",
   revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Connected <code>ctl.y1ChiWatIsoVal</code> to <code>busValChiWatChiIso.y1</code>, propagated <code>have_towIsoValEndSwi</code> and <code>dat.yPumChiWatEco_nominal</code> to <code>ctl</code>, enabled <code>ctl.yTowCelIsoVal</code> when only outlet tower isolation valves are selected, and set meter units on <code>watLevMin</code>, <code>watLevMax</code>, and <code>RFE_watLev.y</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

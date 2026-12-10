@@ -219,6 +219,19 @@ block Enable
   Buildings.Controls.OBC.CDL.Logical.Edge edg
     "Enable mode setting just before enabling the HRC"
     annotation (Placement(transformation(extent={{150,-50},{170,-30}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.And lowTChiWatLvg1AndHea
+    "First leaving CHW temperature limit exceeded while HRC enabled in heating mode"
+    annotation (Placement(transformation(extent={{-120,-142},{-100,-122}})));
+  Buildings.Controls.OBC.CDL.Logical.And lowTChiWatLvg2AndHea
+    "Second leaving CHW temperature limit exceeded while HRC enabled in heating mode"
+    annotation (Placement(transformation(extent={{-80,-170},{-60,-150}})));
+  Buildings.Controls.OBC.CDL.Logical.And higTHeaWatLvg1AndCoo
+    "First leaving HW temperature limit exceeded while HRC enabled in cooling mode"
+    annotation (Placement(transformation(extent={{-120,-202},{-100,-182}})));
+  Buildings.Controls.OBC.CDL.Logical.And higTHeaWatLvg2AndCoo
+    "Second leaving HW temperature limit exceeded while HRC enabled in cooling mode"
+    annotation (Placement(transformation(extent={{-80,-230},{-60,-210}})));
 equation
   connect(preEna.y, dis.u)
     annotation (Line(points={{-128,200},{-72,200}},color={255,0,255}));
@@ -245,16 +258,38 @@ equation
   connect(THeaWatHrcLvg, higTHeaWatLvg2.u)
     annotation (Line(points={{-220,-200},{-190,-200},{-190,-220},{-142,-220}},
       color={0,0,127}));
-  connect(higTHeaWatLvg1.y, timTHeaWatLvg1.u)
-    annotation (Line(points={{-158,-200},{-100,-200},{-100,-192},{-92,-192}},
+  connect(higTHeaWatLvg1.y, higTHeaWatLvg1AndCoo.u1)
+    annotation (Line(points={{-158,-200},{-122,-200},{-122,-192}},
       color={255,0,255}));
-  connect(higTHeaWatLvg2.y, timTHeaWatLvg2.u)
-    annotation (Line(points={{-118,-220},{-52,-220}},color={255,0,255}));
-  connect(lowTChiWatLvg1.y, timTChiWatLvg1.u)
-    annotation (Line(points={{-158,-140},{-100,-140},{-100,-132},{-92,-132}},
+  connect(enaAndCoo.y, higTHeaWatLvg1AndCoo.u2)
+    annotation (Line(points={{-88,20},{-84,20},{-84,-200},{-122,-200}},
       color={255,0,255}));
-  connect(lowTChiWatLvg2.y, timTChiWatLvg2.u)
-    annotation (Line(points={{-118,-160},{-52,-160}},color={255,0,255}));
+  connect(higTHeaWatLvg1AndCoo.y, timTHeaWatLvg1.u)
+    annotation (Line(points={{-98,-192},{-92,-192}},
+      color={255,0,255}));
+  connect(higTHeaWatLvg2.y, higTHeaWatLvg2AndCoo.u1)
+    annotation (Line(points={{-118,-220},{-82,-220}},color={255,0,255}));
+  connect(enaAndCoo.y, higTHeaWatLvg2AndCoo.u2)
+    annotation (Line(points={{-88,20},{-84,20},{-84,-228},{-82,-228}},
+      color={255,0,255}));
+  connect(higTHeaWatLvg2AndCoo.y, timTHeaWatLvg2.u)
+    annotation (Line(points={{-58,-220},{-52,-220}},color={255,0,255}));
+  connect(lowTChiWatLvg1.y, lowTChiWatLvg1AndHea.u1)
+    annotation (Line(points={{-158,-140},{-122,-140},{-122,-132}},
+      color={255,0,255}));
+  connect(enaAndHea.y, lowTChiWatLvg1AndHea.u2)
+    annotation (Line(points={{-88,-20},{-86,-20},{-86,-140},{-122,-140}},
+      color={255,0,255}));
+  connect(lowTChiWatLvg1AndHea.y, timTChiWatLvg1.u)
+    annotation (Line(points={{-98,-132},{-92,-132}},
+      color={255,0,255}));
+  connect(lowTChiWatLvg2.y, lowTChiWatLvg2AndHea.u1)
+    annotation (Line(points={{-118,-160},{-82,-160}},color={255,0,255}));
+  connect(enaAndHea.y, lowTChiWatLvg2AndHea.u2)
+    annotation (Line(points={{-88,-20},{-86,-20},{-86,-168},{-82,-168}},
+      color={255,0,255}));
+  connect(lowTChiWatLvg2AndHea.y, timTChiWatLvg2.u)
+    annotation (Line(points={{-58,-160},{-52,-160}},color={255,0,255}));
   connect(higLoaCoo.y, timLoaCoo.u)
     annotation (Line(points={{-158,-40},{-34,-40}},color={255,0,255}));
   connect(higLoaHea.y, timLoaHea.u)
@@ -279,8 +314,8 @@ equation
     annotation (Line(points={{-158,80},{58,80},{58,-101.4},{68,-101.4}},color={255,0,255}));
   connect(QChiWatReq_flow, lowLoaCoo.u)
     annotation (Line(points={{-220,-40},{-190,-40},{-190,-60},{-112,-60}},color={0,0,127}));
-  connect(QChiWatReq_flow, lowLoaHea.u)
-    annotation (Line(points={{-220,-40},{-190,-40},{-190,-100},{-112,-100}},
+  connect(QHeaWatReq_flow, lowLoaHea.u)
+    annotation (Line(points={{-220,-80},{-190,-80},{-190,-100},{-112,-100}},
       color={0,0,127}));
   connect(lowLoaCoo.y, anyLowLoa.u1)
     annotation (Line(points={{-88,-60},{-72,-60}},color={255,0,255}));
@@ -412,6 +447,12 @@ Sidestream HRC HW and CHW pumps are enabled when the heat recovery chiller is en
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>QHeaWatReq_flow</code> to <code>lowLoaHea.u</code> and gated the leaving temperature trip timers <code>timTChiWatLvg1</code>, <code>timTChiWatLvg2</code>, <code>timTHeaWatLvg1</code>, and <code>timTHeaWatLvg2</code> with <code>enaAndHea</code> and <code>enaAndCoo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Clarified documentation on the calculation of the available CHW and HW loads.

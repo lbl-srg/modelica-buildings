@@ -96,7 +96,7 @@ model Setpoints "Validate the outdoor airflow setpoint according to the ASHRAE 6
     "Convert real input to integer output"
     annotation (Placement(transformation(extent={{80,120},{100,140}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Sin parFanFlo(
-    final amplitude=0.01,
+    final amplitude=0.008,
     final freqHz=1/7200,
     final offset=0.008) "Parallel fan flow rate"
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
@@ -184,6 +184,12 @@ Buildings.Controls.OBC.ASHRAE.G36.VentilationZones.ASHRAE62_1.Setpoints</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Reduced amplitude of <code>parFanFlo</code> so that <code>VParFan_flow</code> remains non-negative.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 13, 2020, by Jianjun Hu:<br/>
 First implementation.

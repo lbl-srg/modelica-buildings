@@ -14,20 +14,22 @@ block ConvertTime
 protected
   constant Modelica.Units.SI.Time shiftSolarRad=1800
     "Number of seconds for the shift for solar radiation calculation";
+  constant Modelica.Units.SI.Time epsTimBounds=1e-3
+    "Small time tolerance for bounds check";
 
 
 equation
   calTim = calTimAux;
   modTimAux = modTim;
-  assert(canRepeatWeatherFile or noEvent((time - weaDatEndTim) < shiftSolarRad),
+  assert(canRepeatWeatherFile or noEvent((modTim - weaDatEndTim) <= shiftSolarRad + epsTimBounds),
     "In " + getInstanceName() + ": Insufficient weather data provided for the desired simulation period.
-    The simulation time " + String(time) +
+    The simulation time " + String(time) + " (modTim = " + String(modTim) + ")" +
     " exceeds the end time " + String(weaDatEndTim) + " of the weather data file.",
     AssertionLevel.error);
 
-  assert(canRepeatWeatherFile or noEvent(time >= weaDatStaTim),
+  assert(canRepeatWeatherFile or noEvent(modTim >= weaDatStaTim - epsTimBounds),
     "In " + getInstanceName() + ": Insufficient weather data provided for the desired simulation period.
-    The simulation time " + String(time) +
+    The simulation time " + String(time) + " (modTim = " + String(modTim) + ")" +
     " is less than the start time " + String(weaDatStaTim) + " of the weather data file.",
     AssertionLevel.error);
 
@@ -40,6 +42,12 @@ or a multiple of it, if this is the length of the weather file.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Checked input <code>modTim</code> instead of global <code>time</code> in weather data bounds assertions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 27, 2023, by Ettore Zanetti:<br/>
 Updated to use partial class for conversion from simulation time to calendar time.<br/>

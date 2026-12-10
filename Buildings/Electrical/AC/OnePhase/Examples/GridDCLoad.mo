@@ -35,15 +35,18 @@ equation
         "Simulate and plot"),
 Documentation(info="<html>
 <p>
-This model illustrates the use of a model for inductive load. The circuit on the left hand side
-uses an inductive load, whereas the circuit on the right hand side uses a resistor and inductance in
-series.
-The parameters of the inductor and resistor are such that the real power and the phase angle are
-identical (up to the numerical precision of the parameters) for the two systems.
+This example illustrates a DC resistive load connected to a single-phase AC
+grid through an AC/DC converter.
 </p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced unrelated copy-pasted documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 2, 2013, by Michael Wetter:<br/>
 First implementation.

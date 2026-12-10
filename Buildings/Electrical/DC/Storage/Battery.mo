@@ -2,13 +2,13 @@ within Buildings.Electrical.DC.Storage;
 model Battery "Simple model of a battery"
   parameter Modelica.Units.SI.Efficiency etaCha(max=1) = 0.9
     "Efficiency during charging";
-  parameter Modelica.Units.SI.Efficiency etaDis(max=1) = 0.9
+  parameter Modelica.Units.SI.Efficiency etaDis(min=Modelica.Constants.eps, max=1) = 0.9
     "Efficiency during discharging";
- parameter Real SOC_start(min=0, max=1, unit="1")=0.1 "Initial state of charge";
-  parameter Modelica.Units.SI.Energy EMax(min=0, displayUnit="kW.h")
+  parameter Real SOC_start(min=0, max=1, unit="1")=0.1 "Initial state of charge";
+  parameter Modelica.Units.SI.Energy EMax(min=Modelica.Constants.eps, displayUnit="kW.h")
     "Maximum available charge";
-  parameter Modelica.Units.SI.Voltage V_nominal
-    "Nominal voltage (V_nominal >= 0)";
+  parameter Modelica.Units.SI.Voltage V_nominal(min=Modelica.Constants.eps)
+    "Nominal voltage (V_nominal > 0)";
  Modelica.Blocks.Interfaces.RealInput P(unit="W")
     "Power stored in battery (if positive), or extracted from battery (if negative)"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}},
@@ -145,6 +145,13 @@ and that the state of charge remains between zero and one.
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added positive lower bounds on <code>etaDis</code>, <code>EMax</code>, and
+<code>V_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2021, by Michael Wetter:<br/>
 Corrected wrong unit string.<br/>

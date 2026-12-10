@@ -86,6 +86,8 @@ protected
     "Number of samples used for the day of adjustment";
   parameter Modelica.Units.SI.Time dt=86400/nSam
     "Length of one sampling interval";
+  final parameter Integer nDayOfBuf = max(nSam, (if use_dayOfAdj then -iDayOf_start else 0) + 1)
+    "Size of ring buffer for day-of adjustment";
   discrete Modelica.Units.SI.Power PAve "Average power over the past interval";
   Boolean sampleTrigger "True, if sample time instant";
 
@@ -120,10 +122,16 @@ protected
   discrete Modelica.Units.SI.Energy EHisAve
     "Actual load over the day off period, summed over all time intervals";
 
-  discrete Modelica.Units.SI.Power PPreHis[Buildings.Controls.Types.nDayTypes,
-    nSam] "Predicted power consumptions for all day off time intervals";
-  Boolean PPreHisSet[Buildings.Controls.Types.nDayTypes, nSam](each start=false, each fixed=true)
-    "Flag, true if a value in PPreHis has been set for that element";
+  discrete Modelica.Units.SI.Power PActDayOf[nDayOfBuf]
+    "Actual power consumptions for recent time intervals";
+  discrete Modelica.Units.SI.Power PPreDayOf[nDayOfBuf]
+    "Unadjusted predicted power consumptions for recent time intervals";
+  Boolean PPreDayOfValid[nDayOfBuf](each start=false, each fixed=true)
+    "Flag, true if PPreDayOf has been set for a non-event interval";
+  Boolean PPreDayOfSet[nDayOfBuf](each start=false, each fixed=true)
+    "Flag, true if both PPreDayOf and PActDayOf are valid for that interval";
+  Integer idxDayOf "Ring buffer index of the upcoming sampling interval";
+  Integer idxDayOfPrev "Ring buffer index of the completed sampling interval";
 
   // If predictionModel <> Types.PredictionModel.WeatherRegression,
   // then intTOut = 0 and hence we set fixed=false.
@@ -148,9 +156,13 @@ protected
   // Functions
   function isMidNight
     input Modelica.Units.SI.Time t "Simulation time";
+    input Modelica.Units.SI.Time dt=3600 "Length of one sampling interval";
     output Boolean r "True if time is midnight, false otherwise";
+  protected
+    Modelica.Units.SI.Time tMod "Time modulo one day";
   algorithm
-    r := rem(t, 86400.0) < 1;
+    tMod := mod(t, 86400.0);
+    r := min(tMod, 86400.0 - tMod) < min(1.0, 0.5*dt);
   end isMidNight;
 
   function getTypeOfDays
@@ -168,7 +180,7 @@ protected
       itod :=1;
       for i in 2:nPre loop
         // We reached mid-night. Hence, we need to take the next type of day.
-        if isMidNight(t + (i-1)*dt) then
+        if isMidNight(t=t + (i - 1)*dt, dt=dt) then
           itod := itod + 1;
         end if;
         tod[i] :=Integer(typeOfDay[itod]);
@@ -213,7 +225,8 @@ initial equation
 
   EActAve    = 0;
   EHisAve    = 0;
-  PPreHis    = zeros(Buildings.Controls.Types.nDayTypes, nSam);
+  PActDayOf  = zeros(nDayOfBuf);
+  PPreDayOf  = zeros(nDayOfBuf);
 
   ELast = 0;
   intTOutLast = 0;
@@ -239,6 +252,8 @@ Wrong values for parameters.
            dayOfAdj_end   = " + String(dayOfAdj_end));
    end if;
    idxSam = 0;
+   idxDayOf = 1;
+   idxDayOfPrev = nDayOfBuf;
    adj = 1;
    PAve = 0;
 equation
@@ -264,13 +279,14 @@ algorithm
 
   when sampleTrigger then
     // Set flag for event day.
-    // isMidnight is true if time is within 1 second of midnight.
-    _storeHistory :=if not pre(_storeHistory) and (not isMidNight(t=time)) then false else storeHistory;
+    // isMidNight is true if time is within min(1, 0.5*dt) seconds of midnight.
+    _storeHistory := if not pre(_storeHistory) and (not isMidNight(t=time, dt=dt)) then false else storeHistory;
 
     _typeOfDay := getTypeOfDays(t=time, typeOfDay=typeOfDay, dt=dt, nPre=nPre);
 
-    // Index to access iSam[1]
-    idxSam :=getIndex(iSam[1] - 1, nSam);
+    // Index to access iSam[1] and completed day-of buffer entry
+    idxSam := getIndex(iSam[1] - 1, nSam);
+    idxDayOfPrev := getIndex(idxDayOf - 1, nDayOfBuf);
 
     // Update the history terms with the average power of the time interval,
     // unless we have an event day.
@@ -289,6 +305,18 @@ algorithm
           T[pre(_typeOfDay[1]), idxSam, iHis[pre(_typeOfDay[1]), idxSam]] := (intTOut-intTOutLast)/(time - tLast);
         end if;
       end if;
+    end if;
+    if use_dayOfAdj and (time - tLast) > 1E-5 then
+      if pre(_storeHistory) then
+        PActDayOf[idxDayOfPrev] := PAve;
+        PPreDayOfSet[idxDayOfPrev] := PPreDayOfValid[idxDayOfPrev];
+      else
+        PActDayOf[idxDayOfPrev] := 0;
+        PPreDayOfSet[idxDayOfPrev] := false;
+      end if;
+    elseif not use_dayOfAdj then
+      PActDayOf[idxDayOfPrev] := 0;
+      PPreDayOfSet[idxDayOfPrev] := false;
     end if;
     // Initialize the energy consumed since the last sampling.
     ELast := ECon;
@@ -324,52 +352,52 @@ algorithm
 
     if use_dayOfAdj then
       if _storeHistory or pre(_storeHistory) then
-
-        // Store the predicted power consumption. This variable is stored
-        // to avoid having to compute the average or weather regression multiple times.
-        PPreHis[_typeOfDay[1],    getIndex(idxSam+1, nSam)] :=  PPre[1];
-
-        // If iHis == 0, then there is no history yet and hence PPre[1] is 0.
-        PPreHisSet[_typeOfDay[1], getIndex(idxSam+1, nSam)] :=  (iHis[_typeOfDay[1], iSam[1]] > 0);
-      end if;
-      // Compute average historical load.
-      // This is a running sum over the past nHis days for the time window from iDayOf_start to iDayOf_end.
-      EHisAve := 0;
-      EActAve := 0;
-      for i in iDayOf_start:iDayOf_end-1 loop
+        // Compute average historical and actual energy over the day-of window.
+        EHisAve := 0;
+        EActAve := 0;
         if Modelica.Math.BooleanVectors.allTrue(
-           {PPreHisSet[_typeOfDay[1], getIndex(iSam[1]+i, nSam)] for i in iDayOf_start:iDayOf_end-1}) then
-           EHisAve := EHisAve + dt*PPreHis[_typeOfDay[1],
-                        getIndex(idxSam+i+1, nSam)];
-           EActAve := EActAve + dt*P[_typeOfDay[1],
-                        getIndex(idxSam+i+1, nSam), iHis[_typeOfDay[1], getIndex(idxSam+i+1, nSam)]];
-        else
-          EHisAve := 0;
-          EActAve := 0;
+          {PPreDayOfSet[getIndex(idxDayOf + i, nDayOfBuf)] for i in iDayOf_start:iDayOf_end - 1}) then
+          for i in iDayOf_start:iDayOf_end - 1 loop
+            EHisAve := EHisAve + dt*PPreDayOf[getIndex(idxDayOf + i, nDayOfBuf)];
+            EActAve := EActAve + dt*PActDayOf[getIndex(idxDayOf + i, nDayOfBuf)];
+          end for;
         end if;
-      end for;
 
-      // Compute the load adjustment factor.
-      if (EHisAve > Modelica.Constants.eps or EHisAve < -Modelica.Constants.eps) then
-        adj := min(maxAdjFac, max(minAdjFac, EActAve/EHisAve));
+        // Compute the load adjustment factor.
+        if (EHisAve > Modelica.Constants.eps or EHisAve < -Modelica.Constants.eps) then
+          adj := min(maxAdjFac, max(minAdjFac, EActAve/EHisAve));
+        else
+          adj := 1;
+        end if;
       else
-        adj := 1;
+        adj := pre(adj);
       end if;
+
+      if _storeHistory then
+        // Store the unadjusted predicted power consumption.
+        PPreDayOf[idxDayOf] := PPre[1];
+        PPreDayOfValid[idxDayOf] := (iHis[_typeOfDay[1], iSam[1]] > 0);
+      else
+        PPreDayOf[idxDayOf] := 0;
+        PPreDayOfValid[idxDayOf] := false;
+      end if;
+
       // Apply the load adjustment factor to all predicted loads, not only to the
       // predicted load of the current time step.
       PPre[:] :=PPre[:]*adj;
     else
       EActAve := 0;
       EHisAve := 0;
-      PPreHis[_typeOfDay[1], getIndex(iSam[1], nSam)] := 0;
-      PPreHisSet[_typeOfDay[1], getIndex(iSam[1], nSam)] :=  false;
+      PPreDayOf[idxDayOf] := 0;
+      PPreDayOfValid[idxDayOf] := false;
       adj := 1;
     end if;
 
-    // Update iSam
+    // Update iSam and idxDayOf
     for i in 1:nPre loop
       iSam[i]   := incrementIndex(iSam[i], nSam);
     end for;
+    idxDayOf := incrementIndex(idxDayOf, nDayOfBuf);
 
   end when;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false,
@@ -419,12 +447,12 @@ current outside temperature. The two coefficients for the linear function are
 obtained using a regression of the past <i>n<sub>his</sub></i> days.
 </p>
 <p>
-If the input signal <code>storeHistory</code> is <code>true</code>, then
-the prediction is no longer carried out for this day until midnight.
-For example, if used for a demand respond client, on an event day,
-one may want to set <code>storeHistory=true</code> when the building operates
-in demand respond mode. Then any time interval after this signal
-is received is excluded from the baseline computation.
+If the input signal <code>storeHistory</code> is <code>false</code>, then
+history terms are no longer stored for the remainder of the day until midnight.
+For example, if used for a demand response client, on an event day,
+one may want to set <code>storeHistory=false</code> when the building operates
+in demand response mode. Then any time interval after this signal
+is received is excluded from the baseline history.
 Storing history terms for the baseline resumes automatically at midnight.
 </p>
 <p>
@@ -462,10 +490,16 @@ a = min(a<sub>max</sub>, max(a<sub>min</sub>, P<sub>ave</sub> &frasl; P<sub>his<
 <p>
 where <i>a<sub>min</sub></i> and <i>a<sub>max</sub></i> are the minimum
 and maximum adjustment factors as defined by the parameters
-<code>adjFacMin</code> and <code>adjFacMax</code>.
+<code>minAdjFac</code> and <code>maxAdjFac</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>isMidNight</code> for negative simulation times and floating-point rounding, fixed day-of adjustment on event days and across midnight day-type boundaries, and corrected documentation of <code>storeHistory</code>, <code>minAdjFac</code>, and <code>maxAdjFac</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 9, 2015 by Michael Wetter:<br/>
 Updated model to allow translation

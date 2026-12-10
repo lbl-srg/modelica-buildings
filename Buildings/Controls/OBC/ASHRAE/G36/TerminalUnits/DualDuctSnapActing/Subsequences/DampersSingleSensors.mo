@@ -230,8 +230,8 @@ block DampersSingleSensors
   Buildings.Controls.OBC.CDL.Reals.Switch cooDamPos "Cooling damper position"
     annotation (Placement(transformation(extent={{280,-110},{300,-90}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea(
-    final realTrue=0,
-    final realFalse=1)
+    final realTrue=1,
+    final realFalse=0)
     "Ensure cooling damper closed when the cooling air handler is not proven on"
     annotation (Placement(transformation(extent={{80,-70},{100,-50}})));
   Buildings.Controls.OBC.CDL.Reals.Multiply mul1
@@ -241,8 +241,8 @@ block DampersSingleSensors
     "Check if it is in heating state or in deadband that switched from heating state"
     annotation (Placement(transformation(extent={{80,-210},{100,-190}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea1(
-    final realTrue=0,
-    final realFalse=1)
+    final realTrue=1,
+    final realFalse=0)
     "Ensure heating damper closed when the heating air handler is not proven on"
     annotation (Placement(transformation(extent={{80,-270},{100,-250}})));
   Buildings.Controls.OBC.CDL.Reals.Multiply mul2
@@ -268,7 +268,15 @@ block DampersSingleSensors
   Buildings.Controls.OBC.CDL.Reals.Max max2
     "Nominal flow"
     annotation (Placement(transformation(extent={{-60,50},{-40,70}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.Latch latHea
+    "True in heating state or in deadband entered from heating state";
+  Buildings.Controls.OBC.CDL.Logical.Not notHea
+    "True in cooling state or in deadband entered from cooling state";
 equation
+  connect(greThr2.y, latHea.u);
+  connect(greThr1.y, latHea.clr);
+  connect(latHea.y, notHea.u);
   connect(uCoo, lin.u)
     annotation (Line(points={{-340,210},{-162,210}}, color={0,0,127}));
   connect(conZer.y, lin.x1)
@@ -350,9 +358,9 @@ equation
           180},{0,106},{18,106}}, color={0,0,127}));
   connect(VDis_flow, VDis_flowNor.u1) annotation (Line(points={{-340,-20},{-20,-20},
           {-20,46},{18,46}}, color={0,0,127}));
-  connect(u1CooAHU, or1.u1) annotation (Line(points={{-340,-60},{0,-60},{0,10},{78,
+  connect(and1.y, or1.u1) annotation (Line(points={{-340,-60},{0,-60},{0,10},{78,
           10}}, color={255,0,255}));
-  connect(u1HeaAHU, or1.u2) annotation (Line(points={{-340,-260},{40,-260},{40,2},
+  connect(and4.y, or1.u2) annotation (Line(points={{-340,-260},{40,-260},{40,2},
           {78,2}}, color={255,0,255}));
   connect(or1.y, conCooDam.trigger)
     annotation (Line(points={{102,10},{114,10},{114,88}}, color={255,0,255}));
@@ -364,7 +372,7 @@ equation
           140,2},{158,2}}, color={0,0,127}));
   connect(greThr1.y, or3.u1) annotation (Line(points={{-258,180},{-240,180},{-240,
           -100},{78,-100}}, color={255,0,255}));
-  connect(lat.y, or3.u2) annotation (Line(points={{-18,-130},{20,-130},{20,-108},
+  connect(notHea.y, or3.u2) annotation (Line(points={{-18,-130},{20,-130},{20,-108},
           {78,-108}}, color={255,0,255}));
   connect(u1CooAHU, booToRea.u)
     annotation (Line(points={{-340,-60},{78,-60}}, color={255,0,255}));
@@ -380,7 +388,7 @@ equation
           {140,-108},{278,-108}}, color={0,0,127}));
   connect(greThr2.y, or4.u1) annotation (Line(points={{-258,30},{-250,30},{-250,
           -200},{78,-200}}, color={255,0,255}));
-  connect(lat1.y, or4.u2) annotation (Line(points={{-18,-220},{20,-220},{20,-208},
+  connect(latHea.y, or4.u2) annotation (Line(points={{-18,-220},{20,-220},{20,-208},
           {78,-208}}, color={255,0,255}));
   connect(u1HeaAHU, booToRea1.u)
     annotation (Line(points={{-340,-260},{78,-260}}, color={255,0,255}));
@@ -599,6 +607,14 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/TerminalUnit
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected inverted air handler status multipliers in <code>booToRea</code> and
+<code>booToRea1</code>, reset <code>conCooDam</code> when the active deck becomes enabled,
+and tracked the last operative deck continuously in deadband.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

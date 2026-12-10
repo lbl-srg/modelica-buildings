@@ -40,6 +40,7 @@ protected
   Integer state[Modelica.Math.Random.Generators.Xorshift1024star.nState]
     "State of the random number generator";
   discrete Real ran(min=0, max=1) "Random number";
+  Boolean wasOcc "Occupancy state at previous event";
 
 initial equation
   t0 = time;
@@ -49,25 +50,31 @@ initial equation
 
   on = false;
   ran = 0.5;
+  wasOcc = false;
 
 equation
-  pArriv = AArriv + CArriv/(1+Modelica.Math.exp(-BArriv*(Modelica.Math.log10(ill)-MArriv)));
-  pInter = AInter + CInter/(1+Modelica.Math.exp(-BInter*(Modelica.Math.log10(ill)-MInter)));
+  pArriv = if noEvent(ill <= Modelica.Constants.small) then
+    max(0, min(1, if BArriv < 0 then AArriv + CArriv
+      elseif BArriv > 0 then AArriv else AArriv + 0.5*CArriv))
+    else max(0, min(1, AArriv + CArriv/(1 + Modelica.Math.exp(
+      min(500, -BArriv*(Modelica.Math.log10(max(Modelica.Constants.small, ill)) - MArriv))))));
+  pInter = if noEvent(ill <= Modelica.Constants.small) then
+    max(0, min(1, if BInter < 0 then AInter + CInter
+      elseif BInter > 0 then AInter else AInter + 0.5*CInter))
+    else max(0, min(1, AInter + CInter/(1 + Modelica.Math.exp(
+      min(500, -BInter*(Modelica.Math.log10(max(Modelica.Constants.small, ill)) - MInter))))));
   sampleTrigger = sample(t0,samplePeriod);
-  when {occ, sampleTrigger} then
+  when {occ, not occ, sampleTrigger} then
+    wasOcc = occ;
     (ran, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(pre(state));
-    if sampleTrigger then
-      if occ then
-        if not pre(on) then
-          on = ran < pInter;
-        else
-          on = true;
-        end if;
-      else
-        on = false;
-      end if;
-    else
+    if not occ then
+      on = false;
+    elseif not pre(wasOcc) then
       on = ran < pArriv;
+    elseif not pre(on) then
+      on = ran < pInter;
+    else
+      on = true;
     end if;
   end when;
 
@@ -116,6 +123,12 @@ Mar. to Dec. 2000.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded <code>log10</code> against non-positive <code>ill</code>, clamped <code>pArriv</code> and <code>pInter</code> to <code>[0, 1]</code>, and fixed arrival and departure event logic.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

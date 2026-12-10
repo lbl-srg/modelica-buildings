@@ -51,12 +51,18 @@ equation
   annotation (defaultComponentName="sen",
   Documentation(info="<html>
 <p>
-Ideal sensor that measures power, voltage and current.
-The two components of the power <i>S</i> are the active and reactive power.
-As this sensor is configured to measure DC power, the reactive power is always zero.
+Ideal sensor that measures DC active power <code>P</code>, voltage
+<code>V</code>, and current <code>I</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected documentation to refer to scalar DC outputs <code>P</code>,
+<code>V</code>, and <code>I</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2019, by Michael Wetter:<br/>
 Removed wrong use of <code>each</code>.

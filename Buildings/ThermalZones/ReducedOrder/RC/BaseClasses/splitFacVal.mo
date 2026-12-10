@@ -10,34 +10,39 @@ function splitFacVal
   input Modelica.Units.SI.Area[nCol] AWin "Vector of window areas";
   output Real[nRow,nCol] splitFacValues "Split factor values for ThermSplitter";
 protected
+  constant Modelica.Units.SI.Area ASma=Modelica.Constants.small
+    "Small area threshold to prevent division by zero";
   Modelica.Units.SI.Area ATot=sum(AArray) "Total area";
   Integer j=1 "Row counter";
   Integer k=1 "Column counter";
   Integer l=1 "AArray counter";
 algorithm
-    for A in AArray loop
-      if A > 0 then
-        k :=1;
-        if l == 1 then
-          for AWall in AExt loop
-            splitFacValues[j,k] :=(A-AWall)/(ATot-AWall-AWin[k]);
-            k := k + 1;
-          end for;
-        elseif l == 2 then
-          for AWall in AExt loop
-            splitFacValues[j,k] :=(A-AWin[k])/(ATot-AWall-AWin[k]);
-            k := k + 1;
-          end for;
-        else
-          for AWall in AExt loop
-            splitFacValues[j,k] :=A/(ATot-AWall-AWin[k]);
-            k := k + 1;
-          end for;
-        end if;
-        j :=j + 1;
+  for A in AArray loop
+    if A > 0 then
+      k := 1;
+      if l == 1 then
+        for AWall in AExt loop
+          splitFacValues[j,k] := if (ATot - AWall - AWin[k] > ASma) then
+            (A - AWall)/(ATot - AWall - AWin[k]) else A/ATot;
+          k := k + 1;
+        end for;
+      elseif l == 2 then
+        for AWall in AExt loop
+          splitFacValues[j,k] := if (ATot - AWall - AWin[k] > ASma) then
+            (A - AWin[k])/(ATot - AWall - AWin[k]) else A/ATot;
+          k := k + 1;
+        end for;
+      else
+        for AWall in AExt loop
+          splitFacValues[j,k] := if (ATot - AWall - AWin[k] > ASma) then
+            A/(ATot - AWall - AWin[k]) else A/ATot;
+          k := k + 1;
+        end for;
       end if;
-      l :=l + 1;
-    end for;
+      j := j + 1;
+    end if;
+    l := l + 1;
+  end for;
 
   annotation (Documentation(info="<html>
   <p>Calculates the ratio of the surface areas of a wall to the total wall area,
@@ -87,8 +92,19 @@ algorithm
   - AExt[k]
   - AWin[k])
   </p>
+  <p>
+  If <code>ATot - AExt[k] - AWin[k]</code> is zero, such as in a single-facade
+  zone modeled with no interior walls, the function falls back to area-weighted
+  factors <code>AArray[i]/ATot</code>.
+  </p>
   </html>", revisions="<html>
   <ul>
+  <li>
+  December 9, 2026, by Michael Wetter:<br/>
+  Guarded against division by zero in <code>splitFacValues</code> when all zone surfaces lie on one orientation.<br/>
+  This is for
+  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>December 15, 2015 by Moritz Lauster:<br/>
   First Implementation.
   </li>

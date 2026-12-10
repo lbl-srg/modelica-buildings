@@ -39,13 +39,13 @@ The WSE is enabled when
 <li>The WSE has been disabled for at least 20 minutes, and</li>
 <li>
 <i>
-  T<sub>ws</sub> &gt; 0.9 T<sub>wet</sub> + &Delta;T<sub>t</sub> + &Delta;T<sub>w</sub>
+  T<sub>ws</sub> &gt; 273.15 + 0.9 (T<sub>wet</sub> - 273.15) + &Delta;T<sub>t</sub> + &Delta;T<sub>w</sub>
 </i>
 </li>
 </ol>
 <p>
-where <i>T<sub>ws</sub></i> is the temperature of chilled water leaving the cooling coil,
-<i>T<sub>wet</sub></i> is the wet bulb temperature,
+where <i>T<sub>ws</sub></i> is the temperature in Kelvin of chilled water leaving the cooling coil,
+<i>T<sub>wet</sub></i> is the wet bulb temperature in Kelvin,
 <i>&Delta;T<sub>t</sub></i> is the temperature difference between the water leaving
 the cooling tower and the air entering the cooling tower,
 <i>&Delta;T<sub>w</sub></i> is the temperature difference between the chilled water
@@ -63,7 +63,7 @@ The WSE is disabled when
 </ol>
 <p>
 where <i>T<sub>wc</sub></i> is the temperature of condenser water leaving the cooling
-tower,  <i>&Delta;T<sub>wse,off</sub> = 0.6 K</i> is the offset temperature.
+tower, <i>&Delta;T<sub>wse,off</sub> = 1 K</i> is the offset temperature.
 </p>
 <h4>Enabling/Disabling the Chiller</h4>
 <p>
@@ -144,5 +144,14 @@ Considerations. ASHRAE Transactions, 115(2), 192-200.<br/>
 Taylor, S.T. (2007). Increasing Efficiency with VAV System Static Pressure Setpoint
 Reset. ASHRAE Journal, June, 24-32.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected waterside economizer enable equation and disable temperature offset in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end DataCenter;

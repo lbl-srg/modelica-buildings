@@ -3,7 +3,7 @@ model Case940 "Case 900, but with heating schedule"
   extends Case900(
     TSetHea(table=[      0, 273.15 + 10;
                     7*3600, 273.15 + 10;
-                    7*3600, 273.15 + 20;
+                    8*3600, 273.15 + 20;
                    23*3600, 273.15 + 20;
                    23*3600,273.15 + 10;
                    24*3600,273.15 + 10]),
@@ -24,6 +24,12 @@ model Case940 "Case 900, but with heating schedule"
       Tolerance=1e-06),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>TSetHea.table</code> to ramp linearly from 10 &deg;C at 07:00 to 20 &deg;C at 08:00, and corrected the thermostat description in the documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 12, 2023, by Jianjun Hu:<br/>
 Added test acceptance criteria limits.
@@ -50,7 +56,11 @@ Case940 is the same as Case900, but with the following modifications:
 From 2300 hours to 0700 hours, heat = on if zone temperature is below 10&deg;C
 </li>
 <li>
-From 0700 hours to 2300 hours, heat = on if zone temperature is above 20&deg;C
+From 0700 hours to 0800 hours, the thermostat setpoint varies linearly with
+time from 10&deg;C to 20&deg;C.
+</li>
+<li>
+From 0800 hours to 2300 hours, heat = on if zone temperature is below 20&deg;C
 </li>
 <li>
 All hours, cool = on if zone temperature above 27&deg;C

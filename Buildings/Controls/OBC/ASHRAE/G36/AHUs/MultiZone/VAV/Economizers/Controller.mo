@@ -66,7 +66,7 @@ block Controller
                 Dialog(tab="Limits", group="With DP",
       enable=(minOADes == Buildings.Controls.OBC.ASHRAE.G36.Types.OutdoorAirSection.DedicatedDampersPressure
            and venStd == Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.California_Title_24)));
-  parameter Real dpAbsMinOutDam=5
+  parameter Real dpAbsMinOutDam(unit="Pa")=5
     "Absolute minimum pressure difference across the minimum outdoor air damper. It provides the absolute minimum outdoor airflow"
     annotation (__cdl(ValueInReference=false),
                 Dialog(tab="Limits", group="With DP",
@@ -398,6 +398,53 @@ block Controller
     final ashCliZon=ashCliZon,
     final tit24CliZon=tit24CliZon) "High limits"
     annotation (Placement(transformation(extent={{-140,-60},{-120,-40}})));
+
+protected
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant uHeaMaxSig(
+    final k=uHeaMax)
+    if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
+     or buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanDp)
+    "Lower limit of controller input when outdoor damper opens"
+    annotation (Placement(transformation(extent={{60,-10},{80,10}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant uCooMinSig(
+    final k=uCooMin)
+    if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
+     or buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanDp)
+    "Upper limit of controller input when outdoor damper is fully open"
+    annotation (Placement(transformation(extent={{60,-34},{80,-14}})));
+  Buildings.Controls.OBC.CDL.Reals.Line outDamPosRet(
+    final limitBelow=true,
+    final limitAbove=true)
+    if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
+     or buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanDp)
+    "Outdoor air damper modulation for return fan pressure control"
+    annotation (Placement(transformation(extent={{100,-10},{120,10}})));
+  Buildings.Controls.OBC.CDL.Reals.Min minOutDamRet
+    if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
+     or buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanDp)
+    "Bound outdoor air damper position by maximum limit"
+    annotation (Placement(transformation(extent={{130,-10},{150,10}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant outDamOff(
+    final k=outDamPhy_min)
+    if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
+     or buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanDp)
+    "Outdoor air damper position when supply fan is off"
+    annotation (Placement(transformation(extent={{130,-40},{150,-20}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiOutDamRet
+    if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
+     or buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanDp)
+    "Close outdoor air damper to physical minimum when supply fan is off"
+    annotation (Placement(transformation(extent={{162,-20},{182,0}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant relDamOff(
+    final k=0)
+    if buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
+    "Relief damper closed position when supply fan is off"
+    annotation (Placement(transformation(extent={{162,4},{182,24}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiRelDamRet
+    if buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
+    "Close relief damper when supply fan is off"
+    annotation (Placement(transformation(extent={{200,-10},{220,10}})));
+
 equation
   connect(sepAFMS.VOutMinSet_flow_normalized, VOutMinSet_flow_normalized)
     annotation (Line(points={{-142,149},{-160,149},{-160,230},{-260,230}},
@@ -484,12 +531,42 @@ equation
           70},{280,70}},        color={0,0,127}));
   connect(modRel.yRetDam, yRetDam) annotation (Line(points={{122,-24},{140,-24},
           {140,70},{280,70}},   color={0,0,127}));
-  connect(modRet.yOutDam, yOutDam) annotation (Line(points={{122,24},{160,24},
-          {160,-70},{280,-70}}, color={0,0,127}));
+  connect(uHeaMaxSig.y, outDamPosRet.x1)
+    annotation (Line(points={{82,0},{98,8}}, color={0,0,127}));
+  connect(damLim.yOutDam_min, outDamPosRet.f1)
+    annotation (Line(points={{-118,39},{-80,39},{-80,4},{98,4}}, color={0,0,127}));
+  connect(sepDp.yOutDam_min, outDamPosRet.f1)
+    annotation (Line(points={{-118,85},{-40,85},{-40,4},{98,4}}, color={0,0,127}));
+  connect(sepAFMS.yOutDam_min, outDamPosRet.f1)
+    annotation (Line(points={{-118,143},{0,143},{0,4},{98,4}}, color={0,0,127}));
+  connect(uTSup, outDamPosRet.u)
+    annotation (Line(points={{-260,-30},{90,-30},{90,0},{98,0}}, color={0,0,127}));
+  connect(uCooMinSig.y, outDamPosRet.x2)
+    annotation (Line(points={{82,-24},{94,-24},{94,-4},{98,-4}}, color={0,0,127}));
+  connect(enaDis.yOutDam_max, outDamPosRet.f2)
+    annotation (Line(points={{42,-76},{96,-76},{96,-8},{98,-8}}, color={0,0,127}));
+  connect(outDamPosRet.y, minOutDamRet.u1)
+    annotation (Line(points={{122,0},{128,6}}, color={0,0,127}));
+  connect(enaDis.yOutDam_max, minOutDamRet.u2)
+    annotation (Line(points={{42,-76},{126,-76},{126,-6},{128,-6}}, color={0,0,127}));
+  connect(minOutDamRet.y, swiOutDamRet.u1)
+    annotation (Line(points={{152,0},{160,-2}}, color={0,0,127}));
+  connect(u1SupFan, swiOutDamRet.u2)
+    annotation (Line(points={{-260,-190},{156,-190},{156,-10},{160,-10}}, color={255,0,255}));
+  connect(outDamOff.y, swiOutDamRet.u3)
+    annotation (Line(points={{152,-30},{158,-30},{158,-18},{160,-18}}, color={0,0,127}));
+  connect(swiOutDamRet.y, yOutDam)
+    annotation (Line(points={{184,-10},{190,-10},{190,-70},{280,-70}}, color={0,0,127}));
   connect(modRel.yOutDam, yOutDam) annotation (Line(points={{122,-36},{160,-36},
           {160,-70},{280,-70}}, color={0,0,127}));
-  connect(modRet.yRelDam, yRelDam) annotation (Line(points={{122,30},{180,30},{180,
-          0},{280,0}},        color={0,0,127}));
+  connect(modRet.yRelDam, swiRelDamRet.u1)
+    annotation (Line(points={{122,30},{196,30},{196,8},{198,8}}, color={0,0,127}));
+  connect(u1SupFan, swiRelDamRet.u2)
+    annotation (Line(points={{-260,-190},{196,-190},{196,0},{198,0}}, color={255,0,255}));
+  connect(relDamOff.y, swiRelDamRet.u3)
+    annotation (Line(points={{184,14},{192,14},{192,-8},{198,-8}}, color={0,0,127}));
+  connect(swiRelDamRet.y, yRelDam)
+    annotation (Line(points={{222,0},{280,0}}, color={0,0,127}));
   connect(sepAFMS.yMinOutDam, yMinOutDam) annotation (Line(points={{-118,149},{100,
           149},{100,140},{280,140}},color={0,0,127}));
   connect(damLim.yOutDam_min, yOutDam_min) annotation (Line(points={{-118,39},{-80,
@@ -516,10 +593,10 @@ equation
           70},{-208,87},{-142,87}}, color={0,0,127}));
   connect(effDesOutAir_normalized, sepDp.effDesOutAir_normalized) annotation (
       Line(points={{-260,40},{-202,40},{-202,85},{-142,85}}, color={0,0,127}));
-  connect(modRet.yOutDam, sepAFMS.uOutDam) annotation (Line(points={{122,24},
-          {160,24},{160,160},{-172,160},{-172,134},{-142,134}}, color={0,0,127}));
-  connect(modRet.yOutDam, sepDp.uOutDam) annotation (Line(points={{122,24},{160,
-          24},{160,160},{-172,160},{-172,73},{-142,73}}, color={0,0,127}));
+  connect(swiOutDamRet.y, sepAFMS.uOutDam) annotation (Line(points={{184,-10},
+          {190,-10},{190,160},{-172,160},{-172,134},{-142,134}}, color={0,0,127}));
+  connect(swiOutDamRet.y, sepDp.uOutDam) annotation (Line(points={{184,-10},{190,
+          -10},{190,160},{-172,160},{-172,73},{-142,73}}, color={0,0,127}));
   connect(modRel.yOutDam, sepAFMS.uOutDam) annotation (Line(points={{122,-36},
           {160,-36},{160,160},{-172,160},{-172,134},{-142,134}}, color={0,0,127}));
   connect(modRel.yOutDam, sepDp.uOutDam) annotation (Line(points={{122,-36},{
@@ -734,6 +811,12 @@ for a description.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Modulated and bounded <code>yOutDam</code> by <code>enaDis.yOutDam_max</code> and gated <code>yOutDam</code> and <code>yRelDam</code> on <code>u1SupFan</code> for return fan pressure control, and added <code>unit=\"Pa\"</code> to <code>dpAbsMinOutDam</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 1, 2023, by Michael Wetter:<br/>
 Changed constants from <code>0</code> to <code>0.0</code> and <code>1</code> to <code>1.0</code>.<br/>

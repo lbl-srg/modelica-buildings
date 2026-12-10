@@ -21,12 +21,18 @@ Documentation(
 info="<html>
 <p>
 Model that triggers an assert if
-<i>u1 &gt; u2 - threShold</i>
+<i>u1 &le; u2 - threShold</i>
 and <i>t &gt; t<sub>0</sub></i>.
 </p>
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected inequality direction in documentation for assertion condition.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 10, 2013, by Michael Wetter:<br/>
 Reformulated model to avoid an event iteration.

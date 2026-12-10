@@ -52,8 +52,9 @@ model HeatPumpDHWTank
       rotation=180,
       origin={-100,-42})));
   Buildings.DHC.ETS.BaseClasses.Junction dcwSpl(
-      redeclare final package Medium = Medium, final m_flow_nominal=6000*{1,-1,
-        -1})                                 "Splitter for domestic cold water"
+    redeclare final package Medium = Medium,
+    final m_flow_nominal=datWatHea.mDom_flow_nominal*{1,-1,-1})
+    "Splitter for domestic cold water"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
@@ -123,6 +124,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>m_flow_nominal</code> in <code>dcwSpl</code> to use <code>datWatHea.mDom_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 28, 2023, by David Blum:<br/>
 Update for new heat pump with storage tank subsystem model.

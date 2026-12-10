@@ -3,7 +3,9 @@ model ControlVolumeEvaporation
   "Example model for heat transfer with the evaporation control volume"
   extends Modelica.Icons.Example;
 
-  package MediumSte = Buildings.Media.Steam
+  package MediumSte = Buildings.Media.Steam(
+    T_default=273.15 + 180,
+    p_default=1e6)
     "Steam medium - Medium model for port_b (outlet)";
   package MediumWat =
       Buildings.Media.Specialized.Water.TemperatureDependentDensity
@@ -44,6 +46,7 @@ model ControlVolumeEvaporation
   Modelica.Fluid.Sources.FixedBoundary bou(
     redeclare package Medium = MediumSte,
     p=p_start,
+    T=MediumSte.saturationTemperature(p_start),
     nPorts=2) "Boundary condition"
     annotation (Placement(transformation(extent={{80,-20},{60,0}})));
   Modelica.Blocks.Sources.Ramp ramp(
@@ -89,6 +92,12 @@ steady volume heat balance is only dependent on the mass flow rate.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set saturation temperature on steam boundary <code>bou</code> and updated default state in <code>MediumSte</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 22, 2021 by Kathryn Hinkelman:<br/>
 First implementation.

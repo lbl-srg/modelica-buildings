@@ -235,6 +235,7 @@ partial model PartialChillerWSE
     final reset=reset,
     final y_reset=y_reset,
     final eta=eta,
+    final dpThrWayVal_nominal=dpThrWayVal_nominal,
     final fraK_ThrWayVal=fraK_ThrWayVal,
     final l_ThrWayVal=l_ThrWayVal,
     final R=R,
@@ -480,6 +481,12 @@ inclduing chillers and integrated/non-integrated water-side economizers.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>dpThrWayVal_nominal</code> to <code>wse</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 3, 2022, by Michael Wetter:<br/>
 Moved <code>massDynamics</code> to <code>Advanced</code> tab,

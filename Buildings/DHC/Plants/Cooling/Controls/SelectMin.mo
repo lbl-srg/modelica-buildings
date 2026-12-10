@@ -2,7 +2,7 @@ within Buildings.DHC.Plants.Cooling.Controls;
 block SelectMin
   "Block that includes or excludes storage plant pressure signal for min"
 
-  parameter Integer nin
+  parameter Integer nin(min=0)=0
     "Number of input connections"
     annotation (Dialog(connectorSizing=true),HideResult=true);
   Buildings.Controls.OBC.CDL.Interfaces.RealInput dpUse[nin]
@@ -68,6 +68,12 @@ only when the plant is in remote charging mode.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added default value and minimum bound <code>0</code> to <code>nin</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 6, 2025 by Jianjun Hu:<br/>
 Reimplemented to comply CDL specification. This is for

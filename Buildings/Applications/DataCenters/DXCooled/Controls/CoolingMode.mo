@@ -188,7 +188,7 @@ The DX coil is disabled when:
 </p>
 <ul>
 <li>
-<i>T<sub>out</sub>&gt;T<sub>sup,set</sub></i>
+<i>T<sub>out</sub>&lt;T<sub>sup,set</sub></i>
 </li>
 </ul>
 <p>
@@ -201,6 +201,12 @@ avoid frequent switching.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected inequality for disabling the DX coil in the documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 16, 2017 by Yangyang Fu:<br/>
 First implementation.

@@ -94,7 +94,7 @@ block Controller "Tower fan speed control"
   parameter Real yCouPlaMin=0 "Lower limit of output"
     annotation (Dialog(tab="Return temperature control", group="Coupled plant",
                        enable=closeCoupledPlant));
-  parameter Real samplePeriod=30
+  parameter Real samplePeriod(unit="s")=30
     "Period of sampling condenser water supply and return temperature difference"
     annotation (Dialog(tab="Return temperature control", group="Less coupled plant",
                        enable=not closeCoupledPlant));
@@ -261,6 +261,7 @@ block Controller "Tower fan speed control"
     final yCouPlaMax=yCouPlaMax,
     final yCouPlaMin=yCouPlaMin,
     final TdCouPla=TdCouPla,
+    final samplePeriod=samplePeriod,
     final supWatCon=supWatCon,
     final kSupCon=kSupCon,
     final TiSupCon=TiSupCon,
@@ -467,6 +468,12 @@ for a description.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added unit <code>s</code> to <code>samplePeriod</code> and propagated <code>samplePeriod</code> to <code>fanSpeRetTem</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 14, 2019, by Jianjun Hu:<br/>
 First implementation.

@@ -26,7 +26,10 @@ model Load
     if typ == Buildings.Fluid.HydronicConfigurations.Types.Control.Heating
     then 20 + 273.15 else 26 + 273.15
     "Air entering temperature at design conditions";
-  parameter Modelica.Units.SI.MassFraction phiAirEnt_nominal = 0.5
+  parameter Real phiAirEnt_nominal(
+    min=0,
+    max=1,
+    final unit="1") = 0.5
     "Air entering relative humidity at design conditions"
     annotation(Dialog(enable=typ <>
       Buildings.Fluid.HydronicConfigurations.Types.Control.Heating));
@@ -218,7 +221,7 @@ protected
       MediumAir.specificHeatCapacityCp(
         MediumAir.setState_pTX(
           p=MediumAir.p_default,
-          T=TLiqEnt_nominal,
+          T=TAirEnt_nominal,
           X={XAirEnt_nominal, 1 - XAirEnt_nominal}))
       "Air specific heat capacity at design conditions";
 initial equation
@@ -369,6 +372,12 @@ signal <code>u</code>, with a minimum value of <code>u_min</code>.
 </html>",
     revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Evaluated <code>cpAir_nominal</code> at <code>TAirEnt_nominal</code> instead of <code>TLiqEnt_nominal</code> and declared <code>phiAirEnt_nominal</code> as a dimensionless relative humidity.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 8, 2025, by Antoine Gautier:<br/>
 First implementation.

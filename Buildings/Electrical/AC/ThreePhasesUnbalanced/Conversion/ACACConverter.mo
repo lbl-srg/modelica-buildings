@@ -17,9 +17,9 @@ model ACACConverter "AC AC converter single phase systems (YY)"
       eta=eta,
       ground_1=ground_1,
       ground_2=ground_2));
-  parameter Real conversionFactor
+  parameter Real conversionFactor(min=Modelica.Constants.eps)
     "Ratio of QS rms voltage on side 2 / QS rms voltage on side 1";
-  parameter Modelica.Units.SI.Efficiency eta(max=1)
+  parameter Modelica.Units.SI.Efficiency eta(min=Modelica.Constants.eps, max=1)
     "Converter efficiency, pLoss = (1-eta) * Ptr";
   parameter Boolean ground_1 = false "Connect side 1 of converter to ground" annotation(Dialog(tab = "Ground", group="side 1"));
   parameter Boolean ground_2 = true "Connect side 2 of converter to ground" annotation(Dialog(tab = "Ground", group="side 2"));
@@ -85,9 +85,10 @@ The loss is computed as
 P<sub>loss</sub> = (1-&eta;) P<sub>tr</sub>
 </p>
 <p>
-where <i>P<sub>tr</sub></i> is the power transmitted. The model is bi-directional
-and the power can flow from both the primary to the secondary and vice-versa.
-Furthermore, reactive power on both side are set to 0.
+where <i>P<sub>tr</sub></i> is the active power entering the converter from the
+sending side. The model is bi-directional and the power can flow from the
+primary to the secondary side and vice-versa.
+Reactive power is conserved without losses across each phase converter.
 </p>
 
 <h4>Configuration:</h4>
@@ -112,6 +113,14 @@ details on the connections.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added positive lower bounds on <code>conversionFactor</code> and
+<code>eta</code>, and corrected documentation of <code>P_tr</code> and reactive
+power conservation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 3, 2014, by Marco Bonvini:<br/>
 Revised documentation.

@@ -283,6 +283,48 @@ block DisableChillers
     "Condenser water isolation valve commended setpoint"
     annotation (Placement(transformation(extent={{140,70},{160,90}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Logical.And disMod
+    "True when all chillers are commanded off and plant is not staging"
+    annotation (Placement(transformation(extent={{-40,200},{-20,220}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator disModRep(
+    final nout=nChi)
+    "Replicate disable mode status"
+    annotation (Placement(transformation(extent={{-10,200},{10,220}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator truDelRep(
+    final nout=nChi)
+    "Replicate spin-down timer status"
+    annotation (Placement(transformation(extent={{-68,260},{-48,280}})));
+  Buildings.Controls.OBC.CDL.Logical.Not noChiReq[nChi]
+    "True when chiller does not request chilled water flow"
+    annotation (Placement(transformation(extent={{-100,220},{-80,240}})));
+  Buildings.Controls.OBC.CDL.Logical.Or chiTimOrReq[nChi]
+    "True when spin-down timer elapsed or chiller does not request chilled water"
+    annotation (Placement(transformation(extent={{-40,224},{-20,244}})));
+  Buildings.Controls.OBC.CDL.Logical.And cloChiVal[nChi]
+    "Close chilled water isolation valve for each chiller"
+    annotation (Placement(transformation(extent={{40,210},{60,230}})));
+  Buildings.Controls.OBC.CDL.Logical.MultiAnd allChiClo(
+    final nin=nChi)
+    "True when all chilled water isolation valves are closed"
+    annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
+  Buildings.Controls.OBC.CDL.Logical.Not noConReq[nChi] if not have_airCoo
+    "True when chiller does not request condenser water flow"
+    annotation (Placement(transformation(extent={{-100,70},{-80,90}})));
+  Buildings.Controls.OBC.CDL.Logical.Or conTimOrReq[nChi] if not have_airCoo
+    "True when spin-down timer elapsed or chiller does not request condenser water"
+    annotation (Placement(transformation(extent={{-40,70},{-20,90}})));
+  Buildings.Controls.OBC.CDL.Logical.And cloConVal[nChi] if not have_airCoo
+    "Close condenser water isolation valve for each chiller"
+    annotation (Placement(transformation(extent={{60,70},{80,90}})));
+  Buildings.Controls.OBC.CDL.Logical.MultiAnd allConClo(
+    final nin=nChi) if not have_airCoo
+    "True when all condenser water isolation valves are closed"
+    annotation (Placement(transformation(extent={{-10,-140},{10,-120}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notDisPla if not have_airCoo
+    "Enable cooling towers unless condenser water loop is disabled"
+    annotation (Placement(transformation(extent={{140,-260},{160,-240}})));
+
 equation
   connect(uChiWatReq, mulOr.u)
     annotation (Line(points={{-220,250},{-182,250}}, color={255,0,255}));
@@ -290,16 +332,48 @@ equation
     annotation (Line(points={{-78,280},{-2,280}}, color={255,0,255}));
   connect(noChiWatReq.y, cloChiIsoVal.u2) annotation (Line(points={{-18,250},{-10,
           250},{-10,272},{-2,272}},  color={255,0,255}));
-  connect(booScaRep1.y, logSwi.u2)
-    annotation (Line(points={{102,250},{138,250}}, color={255,0,255}));
+  connect(noChi.y, disMod.u1) annotation (Line(points={{-118,280},{-110,280},{
+          -110,210},{-42,210}}, color={255,0,255}));
+  connect(not4.y, disMod.u2) annotation (Line(points={{-58,-100},{-50,-100},{
+          -50,202},{-42,202}}, color={255,0,255}));
+  connect(uChiWatReq, noChiReq.u) annotation (Line(points={{-220,250},{-196,250},
+          {-196,230},{-102,230}}, color={255,0,255}));
+  connect(truDel.y, truDelRep.u) annotation (Line(points={{-78,280},{-70,270}},
+        color={255,0,255}));
+  connect(truDelRep.y, chiTimOrReq.u1) annotation (Line(points={{-46,270},{-44,270},
+          {-44,234},{-42,234}}, color={255,0,255}));
+  connect(noChiReq.y, chiTimOrReq.u2) annotation (Line(points={{-78,230},{-60,
+          230},{-60,226},{-42,226}}, color={255,0,255}));
+  connect(disMod.y, disModRep.u) annotation (Line(points={{-18,210},{-12,210}},
+      color={255,0,255}));
+  connect(disModRep.y, cloChiVal.u1) annotation (Line(points={{12,210},{24,210},{
+          24,220},{38,220}}, color={255,0,255}));
+  connect(chiTimOrReq.y, cloChiVal.u2) annotation (Line(points={{-18,234},{10,
+          234},{10,212},{38,212}}, color={255,0,255}));
+  connect(cloChiVal.y, allChiClo.u) annotation (Line(points={{62,220},{70,220},{
+          70,-36},{-16,-36},{-16,-50},{-12,-50}}, color={255,0,255}));
+  connect(cloChiVal.y, logSwi.u2)
+    annotation (Line(points={{62,220},{102,220},{102,250},{138,250}}, color={255,0,255}));
   connect(truDel.y, cloConIsoVal.u1) annotation (Line(points={{-78,280},{-50,280},
           {-50,140},{-22,140}}, color={255,0,255}));
   connect(uConWatReq, mulOr1.u)
     annotation (Line(points={{-220,100},{-182,100}}, color={255,0,255}));
+  connect(uConWatReq, noConReq.u) annotation (Line(points={{-220,100},{-196,100},
+          {-196,80},{-102,80}}, color={255,0,255}));
+  connect(truDelRep.y, conTimOrReq.u1) annotation (Line(points={{-46,270},{-44,270},
+          {-44,80},{-42,80}}, color={255,0,255}));
+  connect(noConReq.y, conTimOrReq.u2) annotation (Line(points={{-78,80},{-60,80},
+          {-60,72},{-42,72}}, color={255,0,255}));
+  connect(disModRep.y, cloConVal.u1) annotation (Line(points={{12,210},{24,210},{
+          24,80},{58,80}}, color={255,0,255}));
+  connect(conTimOrReq.y, cloConVal.u2) annotation (Line(points={{-18,80},{10,80},
+          {10,72},{58,72}}, color={255,0,255}));
+  connect(cloConVal.y, allConClo.u) annotation (Line(points={{82,80},{90,80},{90,
+          -116},{-16,-116},{-16,-130},{-12,-130}}, color={255,0,255}));
   connect(noConWatReq.y, cloConIsoVal.u2) annotation (Line(points={{-38,120},{-30,
           120},{-30,132},{-22,132}}, color={255,0,255}));
-  connect(booScaRep2.y, swi1.u2)
-    annotation (Line(points={{82,140},{100,140},{100,120},{138,120}},
+  connect(cloConVal.y, swi1.u2)
+    annotation (Line(points={{82,80},{100,80},{100,120},{138,120}},
           color={255,0,255}));
   connect(uConWatIsoVal, swi1.u3) annotation (Line(points={{-220,60},{60,60},{60,
           112},{138,112}}, color={0,0,127}));
@@ -360,8 +434,10 @@ equation
           -138},{58,-138}}, color={255,0,255}));
   connect(chiMod.y, disTow.u1) annotation (Line(points={{-158,280},{-150,280},{-150,
           -250},{78,-250}}, color={255,0,255}));
-  connect(disTow.y, yTowCel)
-    annotation (Line(points={{102,-250},{220,-250}}, color={255,0,255}));
+  connect(disPla.y, notDisPla.u) annotation (Line(points={{82,-130},{130,-130},{
+          130,-250},{138,-250}}, color={255,0,255}));
+  connect(notDisPla.y, yTowCel)
+    annotation (Line(points={{162,-250},{220,-250}}, color={255,0,255}));
   connect(uWSE, disTow.u2) annotation (Line(points={{-220,-270},{-180,-270},{-180,
           -258},{78,-258}}, color={255,0,255}));
   connect(con4.y, disTow.u2) annotation (Line(points={{2,-280},{60,-280},{60,-258},
@@ -396,16 +472,16 @@ equation
           {138,258}}, color={255,0,255}));
   connect(swi4.y, yChiWatIsoVal)
     annotation (Line(points={{182,210},{220,210}}, color={0,0,127}));
-  connect(booScaRep1.y, swi4.u2) annotation (Line(points={{102,250},{110,250},{110,
+  connect(cloChiVal.y, swi4.u2) annotation (Line(points={{62,220},{110,220},{110,
           210},{158,210}}, color={255,0,255}));
   connect(con.y, swi4.u1) annotation (Line(points={{122,170},{130,170},{130,218},
           {158,218}}, color={0,0,127}));
   connect(uChiWatIsoVal, swi4.u3) annotation (Line(points={{-220,170},{40,170},{
           40,202},{158,202}},   color={0,0,127}));
-  connect(noChi.y, disChi1.u1) annotation (Line(points={{-118,280},{-110,280},{-110,
-          -50},{18,-50}},      color={255,0,255}));
-  connect(noChi.y, disChi.u1) annotation (Line(points={{-118,280},{-110,280},{-110,
-          -130},{18,-130}},      color={255,0,255}));
+  connect(allChiClo.y, disChi1.u1) annotation (Line(points={{12,-50},{18,-50}},
+      color={255,0,255}));
+  connect(allConClo.y, disChi.u1) annotation (Line(points={{12,-130},{18,-130}},
+      color={255,0,255}));
   connect(mulOr.y, enaChiIsoVal.u1)
     annotation (Line(points={{-158,250},{-82,250}}, color={255,0,255}));
   connect(enaIsoVal.y, enaChiIsoVal.u2) annotation (Line(points={{-118,210},{-100,
@@ -432,7 +508,7 @@ equation
           {-150,140},{-142,140}}, color={255,0,255}));
   connect(uChiWatPum, chiWatPum1.u1) annotation (Line(points={{-220,0},{80,0},{80,
           40},{158,40}}, color={255,0,255}));
-  connect(booScaRep2.y, logSwi1.u2) annotation (Line(points={{82,140},{100,140},
+  connect(cloConVal.y, logSwi1.u2) annotation (Line(points={{82,80},{100,80},
           {100,80},{138,80}}, color={255,0,255}));
   connect(con5.y, logSwi1.u1) annotation (Line(points={{42,100},{120,100},{120,88},
           {138,88}}, color={255,0,255}));
@@ -481,6 +557,14 @@ cooling towers.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated isolation valve closing per chiller with <code>noChi</code> and <code>not4</code>,
+delayed pump and cooling tower shutdown until isolation valves close, and kept
+<code>yTowCel</code> true during staging from stage zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 20, 2022, by Jianjun Hu:<br/>
 First implementation.

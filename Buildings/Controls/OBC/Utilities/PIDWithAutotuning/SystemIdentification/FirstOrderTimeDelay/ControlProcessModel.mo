@@ -64,6 +64,8 @@ block ControlProcessModel
         iconTransformation(extent={{100,-100},{140,-60}})));
 
 protected
+  constant Real eps=2E-3
+    "Small positive number to avoid division by zero and overflow when tau approaches one";
   Buildings.Controls.OBC.CDL.Reals.AddParameter addPar(
     final p=1)
     "Block that calculates the difference between 1 and the normalized time delay"
@@ -71,6 +73,24 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Divide div
     "The output of samtau divided by that of addPar"
     annotation (Placement(transformation(extent={{0,-50},{20,-30}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conEps(
+    final k=eps)
+    "Lower bound for 1 - tau"
+    annotation (Placement(transformation(extent={{-40,-105},{-20,-85}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conOne(
+    final k=1)
+    "Upper bound for sampled normalized time delay"
+    annotation (Placement(transformation(extent={{-80,-35},{-60,-15}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxDen
+    "Guard 1 - tau against zero"
+    annotation (Placement(transformation(extent={{-15,-75},{5,-55}})));
+  Buildings.Controls.OBC.CDL.Reals.Min minTau
+    "Bound numerator when computing delay ratio"
+    annotation (Placement(transformation(extent={{-40,-35},{-20,-15}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greDen(
+    final t=eps)
+    "Check that sampled normalized time delay is strictly less than one"
+    annotation (Placement(transformation(extent={{10,-105},{30,-85}})));
   Buildings.Controls.OBC.Utilities.PIDWithAutotuning.SystemIdentification.FirstOrderTimeDelay.BaseClasses.Gain
     gain(final yHig=yHig, final yLow=yLow) "Block that calculates the gain"
     annotation (Placement(transformation(extent={{-120,10},{-100,30}})));
@@ -108,6 +128,15 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Not not1
     "Check if an error occurs during the autotuning process"
     annotation (Placement(transformation(extent={{40,-60},{60,-40}})));
+  Buildings.Controls.OBC.CDL.Logical.And andVal
+    "Check that both normalized time delay and time constant calculation are valid"
+    annotation (Placement(transformation(extent={{65,-80},{85,-60}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notVal
+    "True when identified parameters are invalid"
+    annotation (Placement(transformation(extent={{65,50},{85,70}})));
+  Buildings.Controls.OBC.CDL.Logical.Nand nandFai
+    "Trigger failure warning only when tuning ends with invalid parameters"
+    annotation (Placement(transformation(extent={{95,50},{115,70}})));
   Buildings.Controls.OBC.CDL.Logical.And and2
     "Check if the autotuning completes successfully"
     annotation (Placement(transformation(extent={{100,-80},{120,-60}})));
@@ -155,16 +184,30 @@ equation
     annotation (Line(points={{-180,-60},{-142,-60}},color={0,0,127}));
   connect(samTau.y, gai.u)
     annotation (Line(points={{-118,-60},{-82,-60}},color={0,0,127}));
-  connect(samTau.y, div.u1) annotation (Line(points={{-118,-60},{-100,-60},{-100,
-          -34},{-2,-34}}, color={0,0,127}));
+  connect(samTau.y, minTau.u1)
+    annotation (Line(points={{-118,-60},{-100,-60},{-100,-19},{-42,-19}}, color={0,0,127}));
+  connect(conOne.y, minTau.u2)
+    annotation (Line(points={{-58,-25},{-42,-31}}, color={0,0,127}));
+  connect(minTau.y, div.u1)
+    annotation (Line(points={{-18,-25},{-10,-25},{-10,-34},{-2,-34}}, color={0,0,127}));
   connect(triEnd,samTau. trigger) annotation (Line(points={{130,-120},{130,-90},
           {-130,-90},{-130,-72}}, color={255,0,255}));
-  connect(addPar.y, div.u2) annotation (Line(points={{-18,-60},{-10,-60},{-10,-46},
-          {-2,-46}},color={0,0,127}));
+  connect(addPar.y, maxDen.u1)
+    annotation (Line(points={{-18,-60},{-17,-59}}, color={0,0,127}));
+  connect(conEps.y, maxDen.u2)
+    annotation (Line(points={{-18,-95},{-18,-71},{-17,-71}}, color={0,0,127}));
+  connect(maxDen.y, div.u2)
+    annotation (Line(points={{7,-65},{10,-65},{10,-46},{-2,-46}}, color={0,0,127}));
+  connect(addPar.y, greDen.u)
+    annotation (Line(points={{-18,-60},{-18,-95},{8,-95}}, color={0,0,127}));
   connect(div.y, timConDel.rat) annotation (Line(points={{22,-40},{28,-40},{28,14},
           {38,14}}, color={0,0,127}));
-  connect(and2.u1, not1.y) annotation (Line(points={{98,-70},{90,-70},{90,-50},{
-          62,-50}}, color={255,0,255}));
+  connect(not1.y, andVal.u1)
+    annotation (Line(points={{62,-50},{63,-50},{63,-70},{63,-70}}, color={255,0,255}));
+  connect(greDen.y, andVal.u2)
+    annotation (Line(points={{32,-95},{55,-95},{55,-78},{63,-78}}, color={255,0,255}));
+  connect(andVal.y, and2.u1)
+    annotation (Line(points={{87,-70},{98,-70}}, color={255,0,255}));
   connect(and2.y, tunSta) annotation (Line(points={{122,-70},{180,-70}},
           color={255,0,255}));
   connect(and2.u2, triEnd) annotation (Line(points={{98,-78},{80,-78},{80,-90},{
@@ -173,8 +216,14 @@ equation
           0},{32,0},{32,-50},{38,-50}}, color={255,0,255}));
   connect(gain.k,samK. u)
     annotation (Line(points={{-98,20},{-62,20}}, color={0,0,127}));
-  connect(not1.y, assTunFai.u) annotation (Line(points={{62,-50},{90,-50},{90,60},
-          {118,60}},     color={255,0,255}));
+  connect(andVal.y, notVal.u)
+    annotation (Line(points={{87,-70},{90,-70},{90,60},{63,60}}, color={255,0,255}));
+  connect(notVal.y, nandFai.u1)
+    annotation (Line(points={{87,60},{93,60}}, color={255,0,255}));
+  connect(triEnd, nandFai.u2)
+    annotation (Line(points={{130,-120},{130,-90},{92,-90},{92,52},{93,52}}, color={255,0,255}));
+  connect(nandFai.y, assTunFai.u)
+    annotation (Line(points={{117,60},{118,60}}, color={255,0,255}));
 annotation (
         defaultComponentName = "conProMod",
         Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,
@@ -207,6 +256,12 @@ annotation (
   Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-160,-100},{160,100}})),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded division by zero when <code>tau</code> reaches one and gated <code>assTunFai</code> with <code>triEnd</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 8, 2024, by Michael Wetter:<br/>
 Changed deadband to be consistent within the package.

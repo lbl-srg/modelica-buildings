@@ -99,15 +99,15 @@ equation
   Isr[3,:] + terminal_p.phase[3].i = Ish_p[3,:];
 
   // Voltage drop caused by the impedance matrix
-  terminal_n.phase[1].v - terminal_p.phase[1].v = productAC1p(Z11, terminal_n.phase[1].i)
-                                                + productAC1p(Z12, terminal_n.phase[2].i)
-                                                + productAC1p(Z13, terminal_n.phase[3].i);
-  terminal_n.phase[2].v - terminal_p.phase[2].v = productAC1p(Z21, terminal_n.phase[1].i)
-                                                + productAC1p(Z22, terminal_n.phase[2].i)
-                                                + productAC1p(Z23, terminal_n.phase[3].i);
-  terminal_n.phase[3].v - terminal_p.phase[3].v = productAC1p(Z31, terminal_n.phase[1].i)
-                                                + productAC1p(Z32, terminal_n.phase[2].i)
-                                                + productAC1p(Z33, terminal_n.phase[3].i);
+  terminal_n.phase[1].v - terminal_p.phase[1].v = productAC1p(Z11, Isr[1,:])
+                                                + productAC1p(Z12, Isr[2,:])
+                                                + productAC1p(Z13, Isr[3,:]);
+  terminal_n.phase[2].v - terminal_p.phase[2].v = productAC1p(Z21, Isr[1,:])
+                                                + productAC1p(Z22, Isr[2,:])
+                                                + productAC1p(Z23, Isr[3,:]);
+  terminal_n.phase[3].v - terminal_p.phase[3].v = productAC1p(Z31, Isr[1,:])
+                                                + productAC1p(Z32, Isr[2,:])
+                                                + productAC1p(Z33, Isr[3,:]);
 
   // Current loss at the terminal n
   Ish_n[1,:] = productAC1p({0, B11/2}, v1_n)
@@ -157,6 +157,14 @@ equation
           textString="C 3x3")}),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used series branch current <code>Isr</code> instead of port current
+<code>terminal_n.phase[:].i</code> in the series impedance voltage drop
+equations.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 23, 2026, by Michael Wetter:<br/>
 Removed <code>stateSelect</code> attribute on algebraic line currents and voltages.<br/>

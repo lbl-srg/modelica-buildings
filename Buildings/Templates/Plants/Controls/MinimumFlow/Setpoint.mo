@@ -22,7 +22,8 @@ block Setpoint
     annotation (Placement(transformation(extent={{100,-20},{140,20}}),
       iconTransformation(extent={{100,-20},{140,20}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant floMin[nEqu](
-    final k=V_flow_min)
+    final k={if V_flow_nominal[i] > Buildings.Controls.OBC.CDL.Constants.small
+      then V_flow_min[i] else 0 for i in 1:nEqu})
     "Minimum flow rate"
     annotation (Placement(transformation(extent={{-90,50},{-70,70}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea[nEqu](
@@ -54,6 +55,12 @@ block Setpoint
   Buildings.Controls.OBC.CDL.Reals.Multiply floMinSet
     "Minimum flow setpoint"
     annotation (Placement(transformation(extent={{70,-10},{90,10}})));
+protected
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant floDesPos[nEqu](
+    final k={if V_flow_nominal[i] > Buildings.Controls.OBC.CDL.Constants.small
+      then V_flow_nominal[i] else 1 for i in 1:nEqu})
+    "Positive design flow rate for ratio calculation"
+    annotation (Placement(transformation(extent={{-50,-70},{-30,-50}})));
 equation
   connect(u1, booToRea.u)
     annotation (Line(points={{-120,0},{-92,0}},color={255,0,255}));
@@ -61,8 +68,8 @@ equation
     annotation (Line(points={{-68,0},{-60,0},{-60,-6},{-52,-6}},color={0,0,127}));
   connect(floMin.y, floMinEna.u1)
     annotation (Line(points={{-68,60},{-60,60},{-60,6},{-52,6}},color={0,0,127}));
-  connect(floDes.y, ratFloMinEna.u2)
-    annotation (Line(points={{-68,-60},{-20,-60},{-20,-6},{-10,-6}},color={0,0,127}));
+  connect(floDesPos.y, ratFloMinEna.u2)
+    annotation (Line(points={{-28,-60},{-20,-60},{-20,-6},{-10,-6}},color={0,0,127}));
   connect(floMinEna.y, ratFloMinEna.u1)
     annotation (Line(points={{-28,0},{-20,0},{-20,6},{-10,6}},color={0,0,127}));
   connect(ratFloMinEna.y, maxRatFloMinEna.u)
@@ -98,6 +105,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded the denominator of <code>ratFloMinEna</code> against zero values in <code>V_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 31, 2024, by Antoine Gautier:<br/>
 First implementation.

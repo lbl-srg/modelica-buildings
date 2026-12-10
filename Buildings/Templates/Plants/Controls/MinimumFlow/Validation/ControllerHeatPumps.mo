@@ -104,11 +104,17 @@ model ControllerHeatPumps
     "Valve controller enabled by isolation valve command – Heating and cooling application"
     annotation(Placement(transformation(extent={{100,0},{120,32}})));
   Buildings.Controls.OBC.CDL.Reals.Add VPriHeaCoo_flow1
-    "Primary flow rate"
+    "Primary HW flow rate"
     annotation(Placement(transformation(extent={{50,-70},{70,-50}})));
   Buildings.Controls.OBC.CDL.Reals.Add VPriHeaCoo_flow
-    "Primary flow rate"
+    "Primary HW flow rate"
     annotation(Placement(transformation(extent={{50,-10},{70,10}})));
+  Buildings.Controls.OBC.CDL.Reals.Add VPriChiWatHeaCoo_flow1
+    "Primary CHW flow rate"
+    annotation(Placement(transformation(extent={{50,-96},{70,-76}})));
+  Buildings.Controls.OBC.CDL.Reals.Add VPriChiWatHeaCoo_flow
+    "Primary CHW flow rate"
+    annotation(Placement(transformation(extent={{50,-36},{70,-16}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable u1HeaEqu(
     table=[0, 0, 0; 1.5, 1, 0; 2.5, 0, 1],
     timeScale=200,
@@ -216,11 +222,23 @@ equation
   connect(dVPri_flow.y, VPriHeaCoo_flow1.u2)
     annotation(Line(points={{-168,-20},{40,-20},{40,-66},{48,-66}},
       color={0,0,127}));
-  connect(VPriHeaCoo_flow.y, ctlFloMinValHeaCoo.VChiWatPri_flow)
-    annotation(Line(points={{72,0},{90,0},{90,4.2},{98,4.2}},
+  connect(ctlFloMinValHeaCoo.VChiWatPriSet_flow, VPriChiWatHeaCoo_flow.u1)
+    annotation(Line(points={{122,22},{126,22},{126,44},{38,44},{38,-20},{48,-20}},
       color={0,0,127}));
-  connect(VPriHeaCoo_flow1.y, ctlFloMinPumHeaCoo.VChiWatPri_flow)
-    annotation(Line(points={{72,-60},{90,-60},{90,-75.8},{98,-75.8}},
+  connect(dVPri_flow.y, VPriChiWatHeaCoo_flow.u2)
+    annotation(Line(points={{-168,-20},{40,-20},{40,-32},{48,-32}},
+      color={0,0,127}));
+  connect(VPriChiWatHeaCoo_flow.y, ctlFloMinValHeaCoo.VChiWatPri_flow)
+    annotation(Line(points={{72,-26},{90,-26},{90,4.2},{98,4.2}},
+      color={0,0,127}));
+  connect(ctlFloMinPumHeaCoo.VChiWatPriSet_flow, VPriChiWatHeaCoo_flow1.u1)
+    annotation(Line(points={{122,-58},{126,-58},{126,-40},{42,-40},{42,-80},{48,-80}},
+      color={0,0,127}));
+  connect(dVPri_flow.y, VPriChiWatHeaCoo_flow1.u2)
+    annotation(Line(points={{-168,-20},{40,-20},{40,-92},{48,-92}},
+      color={0,0,127}));
+  connect(VPriChiWatHeaCoo_flow1.y, ctlFloMinPumHeaCoo.VChiWatPri_flow)
+    annotation(Line(points={{72,-86},{90,-86},{90,-75.8},{98,-75.8}},
       color={0,0,127}));
   connect(u1HeaEqu.y[1:2], ctlFloMinValHeaCoo.u1HeaHp[1:2])
     annotation(Line(points={{168,-20},{90,-20},{90,28.2},{98,28.2}},
@@ -280,6 +298,12 @@ annotation(__Dymola_Commands(
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Connected chilled water primary flow inputs <code>VChiWatPri_flow</code> of <code>ctlFloMinValHeaCoo</code> and <code>ctlFloMinPumHeaCoo</code> to their chilled water flow setpoints <code>VChiWatPriSet_flow</code> plus variation <code>dVPri_flow</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     May 31, 2024, by Antoine Gautier:<br />
     First implementation.

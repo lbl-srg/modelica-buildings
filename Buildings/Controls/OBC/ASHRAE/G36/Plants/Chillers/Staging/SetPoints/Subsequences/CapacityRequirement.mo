@@ -52,7 +52,7 @@ protected
 
   constant Real cpWat(
     final unit="J/(kg.K)",
-    final quantity="SpecificEntropy",
+    final quantity="SpecificHeatCapacity",
     displayUnit="J/(kg.K)")=4184
     "Specific heat capacity of water";
 
@@ -174,6 +174,12 @@ The calculation is according to Guideline 36-2021, section 5.20.4.9.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>quantity</code> of <code>cpWat</code> from <code>SpecificEntropy</code> to <code>SpecificHeatCapacity</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 5, 2019, by Milica Grahovac:<br/>
 First implementation.

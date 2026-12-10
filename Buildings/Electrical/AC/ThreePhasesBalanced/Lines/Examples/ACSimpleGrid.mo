@@ -7,7 +7,6 @@ model ACSimpleGrid "Test model for a network model"
     "Network model that represents the connection between the source and the load"
     annotation (Placement(transformation(extent={{20,-10},{0,10}})));
   ThreePhasesBalanced.Loads.Inductive load(
-    P_nominal=2500,
     mode=Types.Load.VariableZ_P_input,
     V_nominal=480) "Load connected to the network"
     annotation (Placement(transformation(extent={{-28,10},{-48,30}})));
@@ -44,6 +43,13 @@ __Dymola_Commands(file=
 Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed unused <code>P_nominal</code> binding on <code>load</code> and updated
+documentation to match <code>StopTime</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 September 22, 2014, by Marco Bonvini:<br/>
 Documentation and example revised.
 </li>
@@ -55,11 +61,10 @@ a source to a load. In this simple case the network has two nodes
 that are connected by a commercial line cable.
 </p>
 <p>
-At the beginning of the simulation the load consumes power while at the
-and it produces power. The voltage at the load at the beginning is lower
-than the nominal RMS voltage (480 V) while at the end of the simulation it is higher.
-The voltage drop and increase are due to the presence of the cable between
-the source and the load.
+The load consumes 2000 W for the first 0.5 s, after which its power consumption
+decreases linearly to 750 W at 1.0 s. Because of the cable impedance between
+the source and the load, the RMS voltage at the load is lower than the nominal
+480 V and rises toward 480 V as the consumed power decreases.
 </p>
 <p>
 The network uses cables of the type <code>LowVoltageCable.Cu35</code> with

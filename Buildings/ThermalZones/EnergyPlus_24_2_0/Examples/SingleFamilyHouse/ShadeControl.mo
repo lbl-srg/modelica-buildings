@@ -146,12 +146,12 @@ equation
     annotation (Line(points={{-130,20},{-130,0.2},{-114,0.2}},color={255,204,51},thickness=0.5));
   connect(building.weaBus,weaBus)
     annotation (Line(points={{-148,20},{-130,20}},color={255,204,51},thickness=0.5));
-  connect(res1[1].port_b,zonNor.ports[1])
-    annotation (Line(points={{-60,0},{-38,0},{-38,36},{18,36},{18,40.9}},color={0,127,255}));
-  connect(res1[2].port_b,zonWes.ports[1])
+  connect(res1[1].port_b,zonWes.ports[1])
     annotation (Line(points={{-60,0},{-38,0},{-38,-26},{-10,-26},{-10,-19.1}},color={0,127,255}));
-  connect(res1[3].port_b,zonEas.ports[1])
+  connect(res1[2].port_b,zonEas.ports[1])
     annotation (Line(points={{-60,0},{-38,0},{-38,-26},{58,-26},{58,-19.1}},color={0,127,255}));
+  connect(res1[3].port_b,zonNor.ports[1])
+    annotation (Line(points={{-60,0},{-38,0},{-38,36},{18,36},{18,40.9}},color={0,127,255}));
   connect(out.ports[1],res.port_b)
     annotation (Line(points={{-94,-34},{-80,-34}},color={0,127,255}));
   connect(res.port_a,zonNor.ports[2])
@@ -238,7 +238,7 @@ the room air temperature of the west-facing zone
 from the Modelica instance <code>zonWes</code>,
 and connects it to a hysteresis block that switches its output to
 <code>true</code> if the zone temperature is above <i>24</i>&deg;C,
-and to <code>false</code> if it drops below <i>23</i>&deg;C.
+and to <code>false</code> if it drops below <i>22</i>&deg;C.
 The instance <code>incBeaSou</code> obtains from EnergyPlus the
 incident solar beam radiation on the outside of the window, and feeds it
 into a hysteresis block that outputs <code>true</code> if its input exceeds
@@ -264,6 +264,14 @@ specified in the EnergyPlus model.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected infiltration branches <code>res1</code> to matching thermal zones
+<code>zonWes</code>, <code>zonEas</code>, and <code>zonNor</code>, and updated the lower
+temperature threshold in the documentation to match <code>shaT.TLow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 11, 2020, by Michael Wetter:<br/>
 First implementation.

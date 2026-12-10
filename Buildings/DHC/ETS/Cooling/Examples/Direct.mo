@@ -7,7 +7,7 @@ model Direct "Example model for direct cooling energy transfer station
   parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal=-18000
     "Nominal cooling load (negative for cooling)"
     annotation(Dialog(group="Nominal condition"));
-  parameter Modelica.Units.SI.MassFlowRate mBui_flow_nominal=-Q_flow_nominal/(cp*(18-7))
+  parameter Modelica.Units.SI.MassFlowRate mBui_flow_nominal=-Q_flow_nominal/(cp*(16 - 7))
     "Nominal mass flow rate of building cooling supply"
     annotation(Dialog(group="Nominal condition"));
   parameter Modelica.Units.SI.SpecificHeatCapacity cp=Medium.specificHeatCapacityCp(
@@ -74,12 +74,12 @@ model Direct "Example model for direct cooling energy transfer station
     annotation (Placement(transformation(extent={{-120,80},{-100,100}})));
   Modelica.Blocks.Sources.CombiTimeTable QCoo(
     table=[
-    0,-100E3;
-    6,-80E3;
-    6,-50E3;
-    12,-20E3;
-    18,-150E3;
-    24,-100E3],
+    0,-10E3;
+    6,-8E3;
+    6,-5E3;
+    12,-2E3;
+    18,-15E3;
+    24,-10E3],
     extrapolation=Modelica.Blocks.Types.Extrapolation.Periodic,
     timeScale=3600)
     "Cooling demand"
@@ -148,6 +148,12 @@ supply temperature is modeled as a sinusoidal signal to test the response of sys
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled <code>QCoo</code> load table to match <code>Q_flow_nominal</code> and aligned temperature difference in <code>mBui_flow_nominal</code> with <code>gai</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 23, 2022, by Kathryn Hinkelman:<br/>
 Removed extraneous <code>m*_flow_nominal</code> parameters because

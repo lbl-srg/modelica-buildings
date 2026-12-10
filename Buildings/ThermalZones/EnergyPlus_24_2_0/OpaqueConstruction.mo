@@ -167,7 +167,12 @@ absorbed infrared radiation minus emitted infrared radiation.
 <p>
 For the back-side surface, the above quantities, but now for the back-side of the construction,
 are also returned if the back-side faces another thermal zone or the outside.
-If the back-side surface is above ground, then the heat flow rate from the ground is returned.
+If the EnergyPlus surface has <code>Outside Boundary Condition</code> set to <code>Ground</code>,
+EnergyPlus returns zero heat flow rate at the back-side surface, so <code>heaPorBac.Q_flow = 0</code>.
+For ground-coupled surfaces, use
+<a href=\"modelica://Buildings.ThermalZones.EnergyPlus_24_2_0.ZoneSurface\">
+Buildings.ThermalZones.EnergyPlus_24_2_0.ZoneSurface</a>
+for the room-facing surface and model the ground heat transfer in Modelica.
 </p>
 <h4>Usage</h4>
 <p>
@@ -237,6 +242,13 @@ Buildings.ThermalZones.EnergyPlus_24_2_0.Examples.SingleFamilyHouse.RadiantHeati
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected documentation of back-side heat transfer for surfaces with
+<code>Outside Boundary Condition</code> set to <code>Ground</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 24, 2021, by Michael Wetter:<br/>
 First implementation.<br/>

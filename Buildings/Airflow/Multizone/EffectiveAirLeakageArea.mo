@@ -15,7 +15,8 @@ model EffectiveAirLeakageArea "Effective air leakage area"
 
   parameter Modelica.Units.SI.Area L(min=0) "Effective leakage area";
 
-  Modelica.Units.SI.Velocity v(nominal=1) = V_flow/L "Average velocity";
+  Modelica.Units.SI.Velocity v(nominal=1) = if L > 0 then V_flow/L else 0
+    "Average velocity";
 
   annotation (Icon(graphics={
         Rectangle(
@@ -123,6 +124,12 @@ November, 2002.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded computation of <code>v</code> against division by zero when <code>L</code> is zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 2, 2022, by Michael Wetter:<br/>
 Revised implementation.<br/>

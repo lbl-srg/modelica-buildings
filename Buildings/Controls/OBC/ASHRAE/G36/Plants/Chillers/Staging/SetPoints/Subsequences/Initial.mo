@@ -120,14 +120,76 @@ block Initial "Outputs the initial stage"
   Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler triSam1 if have_WSE
     "Samples the difference at plant enable"
     annotation (Placement(transformation(extent={{-50,80},{-30,100}})));
+
+protected
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant conTru(
+    final k=true)
+    "Constant true for initialization trigger"
+    annotation (Placement(transformation(extent={{-220,-130},{-200,-110}})));
+
+  Buildings.Controls.OBC.CDL.Logical.TrueDelay truDelIni(
+    final delayTime=Buildings.Controls.OBC.CDL.Constants.small,
+    final delayOnInit=true)
+    "Generates a trigger immediately after initialization when plant starts enabled"
+    annotation (Placement(transformation(extent={{-180,-130},{-160,-110}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Edge edgIni
+    "Detects rising edge of initialization delay"
+    annotation (Placement(transformation(extent={{-150,-130},{-130,-110}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Edge edgPla
+    "Detects rising edge of plant enable"
+    annotation (Placement(transformation(extent={{-180,-90},{-160,-70}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And andEdgPla
+    "Plant enable rising edge after initialization"
+    annotation (Placement(transformation(extent={{-140,-90},{-120,-70}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And andIniTri
+    "Initial plant-enabled trigger"
+    annotation (Placement(transformation(extent={{-120,-130},{-100,-110}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Or orTri
+    "Combined trigger at startup or plant enable"
+    annotation (Placement(transformation(extent={{-90,-100},{-70,-80}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant conFal(
+    final k=false)
+    "Constant false clear input"
+    annotation (Placement(transformation(extent={{-90,-134},{-70,-114}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Latch latSam
+    "True once the initial stage has been sampled"
+    annotation (Placement(transformation(extent={{-54,-110},{-34,-90}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Not notSam
+    "True before the sampler has been triggered"
+    annotation (Placement(transformation(extent={{-20,-110},{0,-90}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And andPreSam
+    "True at initialization when plant starts enabled before sampler triggers"
+    annotation (Placement(transformation(extent={{16,-100},{36,-80}})));
+
+  Buildings.Controls.OBC.CDL.Reals.Switch swiUp
+    "Outputs live uUp at initialization before sampler triggers"
+    annotation (Placement(transformation(extent={{40,-10},{60,10}})));
+
+  Buildings.Controls.OBC.CDL.Reals.Switch swiWse if have_WSE
+    "Outputs live WSE temperature difference at initialization before sampler triggers"
+    annotation (Placement(transformation(extent={{-24,40},{-4,60}})));
+
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrWse(
+    final t=wseDt) if have_WSE
+    "Checks if predicted WSE leaving water temperature is at least wseDt below chilled water supply setpoint"
+    annotation (Placement(transformation(extent={{30,40},{50,60}})));
 equation
   connect(reaToInt.y, yIni)
     annotation (Line(points={{182,90},{200,90},{200,0},{250,0}}, color={255,127,0}));
   connect(noWSE.y,swi. u2)
     annotation (Line(points={{22,50},{70,50},{70,90},{98,90}},
       color={255,0,255}));
-  connect(hys1.y,swi. u2)
-    annotation (Line(points={{22,90},{98,90}},  color={255,0,255}));
+  connect(greThrWse.y, swi.u2)
+    annotation (Line(points={{52,50},{70,50},{70,90},{98,90}}, color={255,0,255}));
   connect(wseTOut.TOutWet,TOutWet)
     annotation (Line(points={{-162,38},{-180,38},{-180,70},{-260,70}},
       color={0,0,127}));
@@ -148,17 +210,59 @@ equation
                      color={0,0,127}));
   connect(intToRea.y, triSam.u)
     annotation (Line(points={{-78,0},{-12,0}}, color={0,0,127}));
-  connect(triSam.y, swi.u3)
-    annotation (Line(points={{12,0},{80,0},{80,82},{98,82}}, color={0,0,127}));
+  connect(intToRea.y, swiUp.u1)
+    annotation (Line(points={{-78,0},{-70,0},{-70,18},{30,18},{30,8},{38,8}}, color={0,0,127}));
+  connect(andPreSam.y, swiUp.u2)
+    annotation (Line(points={{38,-90},{34,-90},{34,0},{38,0}}, color={255,0,255}));
+  connect(triSam.y, swiUp.u3)
+    annotation (Line(points={{12,0},{24,0},{24,-8},{38,-8}}, color={0,0,127}));
+  connect(swiUp.y, swi.u3)
+    annotation (Line(points={{62,0},{80,0},{80,82},{98,82}}, color={0,0,127}));
   connect(wseTOut.y, sub1.u2) annotation (Line(points={{-138,30},{-120,30},{
           -120,84},{-102,84}}, color={0,0,127}));
   connect(sub1.y, triSam1.u)
     annotation (Line(points={{-78,90},{-52,90}}, color={0,0,127}));
   connect(triSam1.y, hys1.u)
     annotation (Line(points={{-28,90},{-2,90}}, color={0,0,127}));
-  connect(uPla, triSam.trigger)
-    annotation (Line(points={{-260,-90},{0,-90},{0,-12}}, color={255,0,255}));
-  connect(uPla, triSam1.trigger) annotation (Line(points={{-260,-90},{-40,-90},{
+  connect(sub1.y, swiWse.u1)
+    annotation (Line(points={{-78,90},{-70,90},{-70,58},{-26,58}}, color={0,0,127}));
+  connect(andPreSam.y, swiWse.u2)
+    annotation (Line(points={{38,-90},{44,-90},{44,-30},{-32,-30},{-32,50},{-26,50}}, color={255,0,255}));
+  connect(triSam1.y, swiWse.u3)
+    annotation (Line(points={{-28,90},{-26,90},{-26,42}}, color={0,0,127}));
+  connect(swiWse.y, greThrWse.u)
+    annotation (Line(points={{-2,50},{28,50}}, color={0,0,127}));
+  connect(conTru.y, truDelIni.u)
+    annotation (Line(points={{-198,-120},{-182,-120}}, color={255,0,255}));
+  connect(truDelIni.y, edgIni.u)
+    annotation (Line(points={{-158,-120},{-152,-120}}, color={255,0,255}));
+  connect(uPla, edgPla.u)
+    annotation (Line(points={{-260,-90},{-182,-90},{-182,-80}}, color={255,0,255}));
+  connect(edgPla.y, andEdgPla.u1)
+    annotation (Line(points={{-158,-80},{-142,-80}}, color={255,0,255}));
+  connect(truDelIni.y, andEdgPla.u2)
+    annotation (Line(points={{-158,-120},{-154,-120},{-154,-88},{-142,-88}}, color={255,0,255}));
+  connect(uPla, andIniTri.u1)
+    annotation (Line(points={{-260,-90},{-230,-90},{-230,-102},{-126,-102},{-126,-120},{-122,-120}}, color={255,0,255}));
+  connect(edgIni.y, andIniTri.u2)
+    annotation (Line(points={{-128,-120},{-124,-120},{-124,-128},{-122,-128}}, color={255,0,255}));
+  connect(andEdgPla.y, orTri.u1)
+    annotation (Line(points={{-118,-80},{-106,-80},{-106,-90},{-92,-90}}, color={255,0,255}));
+  connect(andIniTri.y, orTri.u2)
+    annotation (Line(points={{-98,-120},{-94,-120},{-94,-98},{-92,-98}}, color={255,0,255}));
+  connect(orTri.y, latSam.u)
+    annotation (Line(points={{-68,-90},{-62,-90},{-62,-100},{-56,-100}}, color={255,0,255}));
+  connect(conFal.y, latSam.clr)
+    annotation (Line(points={{-68,-124},{-62,-124},{-62,-106},{-56,-106}}, color={255,0,255}));
+  connect(latSam.y, notSam.u)
+    annotation (Line(points={{-32,-100},{-22,-100}}, color={255,0,255}));
+  connect(uPla, andPreSam.u1)
+    annotation (Line(points={{-260,-90},{-230,-90},{-230,-72},{10,-72},{10,-90},{14,-90}}, color={255,0,255}));
+  connect(notSam.y, andPreSam.u2)
+    annotation (Line(points={{2,-100},{10,-100},{10,-98},{14,-98}}, color={255,0,255}));
+  connect(orTri.y, triSam.trigger)
+    annotation (Line(points={{-68,-90},{0,-90},{0,-12}}, color={255,0,255}));
+  connect(orTri.y, triSam1.trigger) annotation (Line(points={{-68,-90},{-40,-90},{
           -40,78}}, color={255,0,255}));
 annotation (defaultComponentName = "iniSta",
         Icon(graphics={
@@ -227,6 +331,12 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/Plants/Chill
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Sampled the initial stage when <code>uPla</code> is already <code>true</code> at initialization and replaced cross-startup hysteresis with threshold comparison <code>greThrWse</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 19, 2021, by Milica Grahovac:<br/>
 Added state chart illustration.

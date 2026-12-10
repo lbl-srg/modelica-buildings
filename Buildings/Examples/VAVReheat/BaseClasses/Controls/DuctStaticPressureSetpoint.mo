@@ -1,9 +1,9 @@
 within Buildings.Examples.VAVReheat.BaseClasses.Controls;
 model DuctStaticPressureSetpoint "Computes the duct static pressure setpoint"
   extends Modelica.Blocks.Interfaces.MISO;
-  parameter Modelica.Units.SI.AbsolutePressure pMin(displayUnit="Pa") = 100
+  parameter Modelica.Units.SI.PressureDifference pMin(displayUnit="Pa") = 100
     "Minimum duct static pressure setpoint";
-  parameter Modelica.Units.SI.AbsolutePressure pMax(displayUnit="Pa") = 410
+  parameter Modelica.Units.SI.PressureDifference pMax(displayUnit="Pa") = 410
     "Maximum duct static pressure setpoint";
   parameter Real k=0.1 "Gain of controller";
   parameter Modelica.Units.SI.Time Ti=60 "Time constant of integrator block";
@@ -86,5 +86,21 @@ equation
         Text(
           extent={{-16,-54},{48,-90}},
           textColor={0,0,127},
-          textString="%pMin")}));
+          textString="%pMin")}),
+    Documentation(info="<html>
+<p>
+Block that computes the duct static pressure set point from the VAV damper positions.
+</p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed type of <code>pMin</code> and <code>pMax</code> from
+<code>Modelica.Units.SI.AbsolutePressure</code> to
+<code>Modelica.Units.SI.PressureDifference</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
+</html>"));
 end DuctStaticPressureSetpoint;

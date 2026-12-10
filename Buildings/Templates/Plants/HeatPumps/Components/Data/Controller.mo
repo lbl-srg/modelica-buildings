@@ -147,7 +147,7 @@ record Controller
   parameter Real staHp[:, :](
     each final max=1,
     each final min=0,
-    each final unit="1") = {i / cfg.nHp for _ in 1:cfg.nHp, i in 1:cfg.nHp}
+    each final unit="1") = {i / max(1, cfg.nHp) for i in 1:cfg.nHp, _ in 1:cfg.nHp}
     "Heat pump staging matrix – Equipment required for each stage"
     annotation(Dialog(group="Equipment staging and rotation",
       enable=cfg.have_hp and not cfg.have_php));
@@ -176,7 +176,7 @@ record Controller
             Buildings.Templates.Plants.HeatPumps.Types.Distribution.Variable1Only));
   parameter Modelica.Units.SI.VolumeFlowRate VHeaWatHp_flow_min(
     final min=0,
-    start=VHeaWatHp_flow_nominal) = 1.1 * VHeaWatHp_flow_nominal
+    start=VHeaWatHp_flow_nominal) = VHeaWatHp_flow_nominal
     "Minimum heat pump HW volume flow rate – Each heat pump"
     annotation(Evaluate=true,
       Dialog(group="Plant equipment – Heat pumps",
@@ -209,7 +209,7 @@ record Controller
             Buildings.Templates.Plants.HeatPumps.Types.Distribution.Variable1Only));
   parameter Modelica.Units.SI.VolumeFlowRate VChiWatHp_flow_min(
     final min=0,
-    start=VChiWatHp_flow_nominal) = 1.1 * VChiWatHp_flow_nominal
+    start=VChiWatHp_flow_nominal) = VChiWatHp_flow_nominal
     "Minimum heat pump CHW volume flow rate – Each heat pump"
     annotation(Evaluate=true,
       Dialog(group="Plant equipment – Heat pumps",
@@ -241,7 +241,7 @@ record Controller
             Buildings.Templates.Plants.HeatPumps.Types.Distribution.Variable1Only));
   parameter Modelica.Units.SI.VolumeFlowRate VHeaWatPhp_flow_min(
     final min=0,
-    start=VHeaWatPhp_flow_nominal) = 1.1 * VHeaWatPhp_flow_nominal
+    start=VHeaWatPhp_flow_nominal) = VHeaWatPhp_flow_nominal
     "Minimum heat pump HW volume flow rate – Each unit"
     annotation(Evaluate=true,
       Dialog(group="Plant equipment – Polyvalent units",
@@ -279,7 +279,7 @@ record Controller
             Buildings.Templates.Plants.HeatPumps.Types.Distribution.Variable1Only));
   parameter Modelica.Units.SI.VolumeFlowRate VChiWatPhp_flow_min(
     final min=0,
-    start=VChiWatPhp_flow_nominal) = 1.1 * VChiWatPhp_flow_nominal
+    start=VChiWatPhp_flow_nominal) = VChiWatPhp_flow_nominal
     "Minimum heat pump CHW volume flow rate – Each unit"
     annotation(Evaluate=true,
       Dialog(group="Plant equipment – Polyvalent units",
@@ -579,6 +579,12 @@ annotation(defaultComponentName="datCtl",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Corrected transposed array comprehension in default <code>staHp</code> and set default minimum flow rates <code>VHeaWatHp_flow_min</code>, <code>VChiWatHp_flow_min</code>, <code>VHeaWatPhp_flow_min</code>, and <code>VChiWatPhp_flow_min</code> equal to design flow rates.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Refactored for plants with polyvalent heat pumps.<br />

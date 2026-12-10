@@ -7,7 +7,7 @@ block Controller
     final min=1E-6)
     "Higher value for the relay output";
   parameter Real yLow(
-    final min=1E-6,
+    final min=0,
     final max=yHig)
     "Lower value for the relay output";
   parameter Real deaBan(min=1E-6)
@@ -206,6 +206,12 @@ Department of Automatic Control, Lund University.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed lower bound of <code>yLow</code> to zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 8, 2024, by Michael Wetter:<br/>
 Changed deadband to be consistent within the package.

@@ -27,7 +27,7 @@ protected
     "State of block";
 
 initial equation
-  x= if abs(k) < Buildings.Controls.OBC.CDL.Constants.eps then u else u - T*y_start/k;
+  x = if abs(k) < Buildings.Controls.OBC.CDL.Constants.eps then u else u - T_nonZero*y_start/k;
 
 equation
   T_nonZero = max(T, 100*Buildings.Controls.OBC.CDL.Constants.eps);
@@ -54,6 +54,12 @@ If <code>k=0</code>, the block reduces to <code>y=0</code>.
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used <code>T_nonZero</code> instead of <code>T</code> in the initial equation for state <code>x</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 20, 2022, by Michael Wetter:<br/>
 First implementation.<br/>

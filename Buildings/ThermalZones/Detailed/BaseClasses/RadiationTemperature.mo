@@ -41,11 +41,12 @@ protected
     {datConExtWin[i].glaSys.glass[size(datConExtWin[i].glaSys.glass, 1)].absIR_b for i in 1:NWin}
     "Absorptivity of glass";
   final parameter Real epsSha[NWin](each min=0, each max=1)=
-    {datConExtWin[i].glaSys.shade.absIR_a for i in 1:NWin}
+    {(if datConExtWin[i].glaSys.haveInteriorShade then
+      datConExtWin[i].glaSys.shade.absIR_a else 0) for i in 1:NWin}
     "Absorptivity of shade";
   final parameter Real tauSha[NWin](each min=0, each max=1)=
     {(if datConExtWin[i].glaSys.haveInteriorShade then
-      datConExtWin[i].glaSys.shade.tauIR_a else 1) for i in 1:NWin}
+      datConExtWin[i].glaSys.shade.tauIR_b else 1) for i in 1:NWin}
     "Transmissivity of shade";
   final parameter Modelica.Units.SI.Area epsAOpa[NOpa](each fixed=false)
     "Product of area times absorptivity of opaque surfaces";
@@ -247,8 +248,8 @@ If a the windows have a shade, then the equation is modified to take the actual 
 surface area into account. In this situation, the shaded part of a window has a infrared radiative power
 of</p>
 <p align=\"center\" style=\"font-style:italic;\">
- E = A &nbsp; ( u &nbsp; &epsilon;<sub>s</sub> &nbsp; T<sub>s</sub> +
-   (1-u) &nbsp; &epsilon;<sub>g</sub> &tau;<sub>s</sub> &nbsp; T<sub>gs</sub>)
+ E = A &nbsp; u &nbsp; ( &epsilon;<sub>s</sub> &nbsp; T<sub>s</sub> +
+   &epsilon;<sub>g</sub> &tau;<sub>s</sub> &nbsp; T<sub>gs</sub>)
 </p>
 <p>
 where
@@ -272,6 +273,14 @@ For the unshaded part of the window, the radiative power is
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded <code>epsSha</code> with <code>haveInteriorShade</code>, used
+<code>tauIR_b</code> in <code>tauSha</code>, and corrected shaded-window equation
+in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 13, 2015, by Michael Wetter:<br/>
 Changed model to avoid a translation error

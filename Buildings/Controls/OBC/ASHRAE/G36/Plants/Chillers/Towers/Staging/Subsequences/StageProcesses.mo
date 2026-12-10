@@ -95,9 +95,6 @@ protected
   Buildings.Controls.OBC.CDL.Logical.MultiOr staPro(nin=nTowCel)
     "In tower staging process"
     annotation (Placement(transformation(extent={{60,400},{80,420}})));
-  Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator booRep4(
-    final nout=nTowCel) "In the disabling process"
-    annotation (Placement(transformation(extent={{120,-380},{140,-360}})));
   Buildings.Controls.OBC.CDL.Logical.Or celChaSta[nTowCel]
     "True: there are cells changed status"
     annotation (Placement(transformation(extent={{-80,-410},{-60,-390}})));
@@ -107,15 +104,8 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Edge edg[nTowCel]
     "Check if there is any cell being enabled"
     annotation (Placement(transformation(extent={{-140,-430},{-120,-410}})));
-  Buildings.Controls.OBC.CDL.Logical.MultiOr endStaPro(
-    final nin=nTowCel)
-    "Check if there is any cell changed status so it means that the staging process is done"
-    annotation (Placement(transformation(extent={{40,-410},{60,-390}})));
   Buildings.Controls.OBC.CDL.Logical.Latch lat[nTowCel] "Change cells status"
     annotation (Placement(transformation(extent={{-120,400},{-100,420}})));
-  Buildings.Controls.OBC.CDL.Logical.And and4[nTowCel]
-    "True: cells should be disabled"
-    annotation (Placement(transformation(extent={{-80,-280},{-60,-260}})));
   Buildings.Controls.OBC.CDL.Logical.Switch disExiCel1[nTowCel]
     "Disable existing cells"
     annotation (Placement(transformation(extent={{40,-300},{60,-280}})));
@@ -126,28 +116,6 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Not disCelVec[nTowCel] if have_inlIsoVal
     "New cell command when it is to disable cell"
     annotation (Placement(transformation(extent={{40,260},{60,280}})));
-  Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator booRep1(
-    final nout=nTowCel) if have_inlIsoVal
-    "In the enabling process"
-    annotation (Placement(transformation(extent={{-20,-110},{0,-90}})));
-  Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator booRep5(
-    final nout=nTowCel) if have_inlIsoVal
-    "In the enabling process"
-    annotation (Placement(transformation(extent={{-20,-150},{0,-130}})));
-  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal opeValFla[nTowCel] if have_inlIsoVal and have_endSwi
-    "1: cell is fully open"
-    annotation (Placement(transformation(extent={{-100,130},{-80,150}})));
-  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal cloValFla[nTowCel] if have_inlIsoVal and have_endSwi
-    "1: cell is fully closed"
-    annotation (Placement(transformation(extent={{-100,10},{-80,30}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiSum totOpe(
-    final nin=nTowCel) if have_inlIsoVal and have_endSwi
-    "Total number of open valves"
-    annotation (Placement(transformation(extent={{-60,130},{-40,150}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiSum totClo(
-    final nin=nTowCel) if have_inlIsoVal and have_endSwi
-    "Total number of closed valves"
-    annotation (Placement(transformation(extent={{-60,10},{-40,30}})));
   Buildings.Controls.OBC.CDL.Logical.Switch celVec[nTowCel] if have_inlIsoVal
     "New cell command"
     annotation (Placement(transformation(extent={{160,290},{180,310}})));
@@ -176,72 +144,28 @@ protected
     if have_inlIsoVal
     "1: cell is fully open"
     annotation (Placement(transformation(extent={{-100,260},{-80,280}})));
-  Buildings.Controls.OBC.CDL.Logical.TrueDelay newValCha(
-    final delayTime=chaTowCelIsoTim) if have_inlIsoVal and not have_endSwi
+  Buildings.Controls.OBC.CDL.Logical.TrueDelay newValCha[nTowCel](
+    each final delayTime=chaTowCelIsoTim) if have_inlIsoVal and not have_endSwi
     "New valve status being fully changed"
     annotation (Placement(transformation(extent={{-100,-110},{-80,-90}})));
-  Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler triSam if have_inlIsoVal and have_endSwi
-    "Number of fully open valves at the moment when the valve status needs change"
-    annotation (Placement(transformation(extent={{0,130},{20,150}})));
-  Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler triSam1 if have_inlIsoVal and have_endSwi
-    "Number of fully closed valves at the moment when the valve status needs change"
-    annotation (Placement(transformation(extent={{0,10},{20,30}})));
-  Buildings.Controls.OBC.CDL.Reals.Greater newFulOpe if have_inlIsoVal and have_endSwi
-    "New fully open isolation valve"
-    annotation (Placement(transformation(extent={{60,150},{80,170}})));
-  Buildings.Controls.OBC.CDL.Reals.Greater newFulClo if have_inlIsoVal and have_endSwi
-    "New fully closed isolation valve"
-    annotation (Placement(transformation(extent={{40,30},{60,50}})));
-  Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger opeValFla1[nTowCel]
-    if have_endSwi and have_outIsoVal "1: cell is fully open"
-    annotation (Placement(transformation(extent={{-100,90},{-80,110}})));
-  Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger opeValFla2[nTowCel]
-    if have_endSwi and have_outIsoVal "1: cell is fully open"
-    annotation (Placement(transformation(extent={{-100,50},{-80,70}})));
-  Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger cloValFla1[nTowCel]
-    if have_endSwi and have_outIsoVal "1: cell is fully closed"
-    annotation (Placement(transformation(extent={{-100,-30},{-80,-10}})));
-  Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger cloValFla2[nTowCel]
-    if have_endSwi and have_outIsoVal "1: cell is fully closed"
-    annotation (Placement(transformation(extent={{-100,-70},{-80,-50}})));
-  Buildings.Controls.OBC.CDL.Integers.Equal intEqu2[nTowCel]
-    if have_endSwi and have_outIsoVal
-    "Check if inputs equal"
-    annotation (Placement(transformation(extent={{-40,90},{-20,110}})));
-  Buildings.Controls.OBC.CDL.Integers.Equal intEqu3[nTowCel]
-    if have_endSwi and have_outIsoVal
-    "Check if inputs equal"
-    annotation (Placement(transformation(extent={{-40,-30},{-20,-10}})));
-  Buildings.Controls.OBC.CDL.Logical.MultiAnd botOpe(
-    final nin=nTowCel) if have_endSwi and have_outIsoVal
-    "Inlet and outlet valves have the same switch end"
-    annotation (Placement(transformation(extent={{0,90},{20,110}})));
-  Buildings.Controls.OBC.CDL.Logical.MultiAnd botClo(
-    final nin=nTowCel) if have_endSwi and have_outIsoVal
-    "Inlet and outlet valves have the same switch end"
-    annotation (Placement(transformation(extent={{0,-30},{20,-10}})));
-  Buildings.Controls.OBC.CDL.Logical.And newFulOpe1 if have_inlIsoVal and have_endSwi
-    "New fully open isolation valve"
-    annotation (Placement(transformation(extent={{120,150},{140,170}})));
-  Buildings.Controls.OBC.CDL.Logical.And newFulClo1
+  Buildings.Controls.OBC.CDL.Logical.And isoValOpe[nTowCel]
+    if have_inlIsoVal and have_endSwi
+    "Isolation valves proven open for each cell"
+    annotation (Placement(transformation(extent={{-40,120},{-20,140}})));
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant conOutOpe[nTowCel](
+    final k=fill(true, nTowCel))
     if have_inlIsoVal and have_endSwi and not have_outIsoVal
-    "New fully closed isolation valve"
-    annotation (Placement(transformation(extent={{120,30},{140,50}})));
-  Buildings.Controls.OBC.CDL.Logical.Sources.Constant con(
-    final k=true) if have_inlIsoVal and have_endSwi and not have_outIsoVal
-    "Constant true"
-    annotation (Placement(transformation(extent={{60,110},{80,130}})));
-  Buildings.Controls.OBC.CDL.Logical.Sources.Constant con3(
-    final k=true) if have_inlIsoVal and have_endSwi and not have_outIsoVal
-    "Constant true"
-    annotation (Placement(transformation(extent={{80,0},{100,20}})));
-  Buildings.Controls.OBC.CDL.Logical.Not difCloEnd if have_endSwi and have_outIsoVal
-    "Inlet and outlet valves have the different switch end"
-    annotation (Placement(transformation(extent={{40,-30},{60,-10}})));
-  Buildings.Controls.OBC.CDL.Logical.Or newFulClo2
-    if have_endSwi and have_outIsoVal
-    "New fully closed isolation valve"
-    annotation (Placement(transformation(extent={{120,-30},{140,-10}})));
+    "Constant true when no outlet isolation valve is present"
+    annotation (Placement(transformation(extent={{-100,60},{-80,80}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notChaCel[nTowCel]
+    "Cells not requested to change status"
+    annotation (Placement(transformation(extent={{-180,370},{-160,390}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrLat[nTowCel]
+    "Clear latch when cell has changed status or request is withdrawn"
+    annotation (Placement(transformation(extent={{-150,380},{-134,400}})));
+  Buildings.Controls.OBC.CDL.Logical.FallingEdge endStaEdg
+    "Rising edge when staging process is done"
+    annotation (Placement(transformation(extent={{40,-410},{60,-390}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant con4[nTowCel](
     final k=fill(true, nTowCel))
     if not have_inlIsoVal "Constant true"
@@ -290,18 +214,22 @@ equation
           -380},{-142,-380}}, color={255,0,255}));
   connect(uTowSta, edg.u) annotation (Line(points={{-220,-248},{-180,-248},{-180,
           -420},{-142,-420}}, color={255,0,255}));
-  connect(booRep4.y, lat.clr) annotation (Line(points={{142,-370},{160,-370},{160,
-          -236},{-150,-236},{-150,404},{-122,404}}, color={255,0,255}));
+  connect(uChaCel, notChaCel.u)
+    annotation (Line(points={{-220,410},{-190,410},{-190,380},{-182,380}}, color={255,0,255}));
   connect(falEdg.y, celChaSta.u1) annotation (Line(points={{-118,-380},{-100,-380},
           {-100,-400},{-82,-400}},color={255,0,255}));
   connect(edg.y, celChaSta.u2) annotation (Line(points={{-118,-420},{-100,-420},
           {-100,-408},{-82,-408}}, color={255,0,255}));
-  connect(celChaSta.y, endStaPro.u) annotation (Line(points={{-58,-400},{38,-400}},
-          color={255,0,255}));
-  connect(endStaPro.y, yEndSta)
-    annotation (Line(points={{62,-400},{220,-400}},color={255,0,255}));
-  connect(endStaPro.y, booRep4.u) annotation (Line(points={{62,-400},{80,-400},{
-          80,-370},{118,-370}}, color={255,0,255}));
+  connect(celChaSta.y, clrLat.u1)
+    annotation (Line(points={{-58,-400},{-48,-400},{-48,390},{-152,390}}, color={255,0,255}));
+  connect(notChaCel.y, clrLat.u2)
+    annotation (Line(points={{-158,380},{-154,380},{-154,384},{-152,384}}, color={255,0,255}));
+  connect(clrLat.y, lat.clr)
+    annotation (Line(points={{-132,390},{-128,390},{-128,404},{-122,404}}, color={255,0,255}));
+  connect(staPro.y, endStaEdg.u)
+    annotation (Line(points={{82,410},{100,410},{100,370},{-40,370},{-40,-400},{38,-400}}, color={255,0,255}));
+  connect(endStaEdg.y, yEndSta)
+    annotation (Line(points={{62,-400},{220,-400}}, color={255,0,255}));
   connect(uTowSta, disExiCel1.u3) annotation (Line(points={{-220,-248},{-180,-248},
           {-180,-298},{38,-298}}, color={255,0,255}));
   connect(con2.y, disExiCel1.u1) annotation (Line(points={{2,-270},{20,-270},{20,
@@ -314,8 +242,6 @@ equation
           {-170,380},{-170,-178},{38,-178}}, color={255,0,255}));
   connect(lat.y, and2.u1) annotation (Line(points={{-98,410},{-80,410},{-80,380},
           {-170,380},{-170,320},{-122,320}}, color={255,0,255}));
-  connect(u1InlIsoValClo, cloValFla.u)
-    annotation (Line(points={{-220,20},{-102,20}}, color={255,0,255}));
   connect(lat.y, enaCelVec.u1) annotation (Line(points={{-98,410},{-80,410},{-80,
           380},{-170,380},{-170,350},{58,350}}, color={255,0,255}));
   connect(enaCel.y, booScaRep.u) annotation (Line(points={{2,320},{20,320},{20,300},
@@ -342,95 +268,28 @@ equation
           292},{158,292}}, color={255,0,255}));
   connect(uTowSta, celVec1.u3) annotation (Line(points={{-220,-248},{-180,-248},
           {-180,192},{98,192}}, color={255,0,255}));
-  connect(u1InlIsoValOpe, opeValFla.u)
-    annotation (Line(points={{-220,140},{-102,140}}, color={255,0,255}));
   connect(enaCelSta.y, intEqu1.u1)
     annotation (Line(points={{-78,270},{-2,270}},  color={255,127,0}));
   connect(uTowSta, enaCelSta.u) annotation (Line(points={{-220,-248},{-180,-248},
           {-180,270},{-102,270}}, color={255,0,255}));
   connect(celVec.y, y1IsoVal)
     annotation (Line(points={{182,300},{220,300}}, color={255,0,255}));
-  connect(cloValFla.y, totClo.u)
-    annotation (Line(points={{-78,20},{-62,20}}, color={0,0,127}));
-  connect(opeValFla.y, totOpe.u)
-    annotation (Line(points={{-78,140},{-62,140}}, color={0,0,127}));
-  connect(totOpe.y, triSam.u)
-    annotation (Line(points={{-38,140},{-2,140}}, color={0,0,127}));
-  connect(totClo.y, triSam1.u)
-    annotation (Line(points={{-38,20},{-2,20}}, color={0,0,127}));
-  connect(staPro.y, triSam.trigger) annotation (Line(points={{82,410},{100,410},
-          {100,370},{-140,370},{-140,120},{10,120},{10,128}}, color={255,0,255}));
-  connect(staPro.y, triSam1.trigger) annotation (Line(points={{82,410},{100,410},
-          {100,370},{-140,370},{-140,0},{10,0},{10,8}}, color={255,0,255}));
-  connect(totOpe.y, newFulOpe.u1) annotation (Line(points={{-38,140},{-20,140},{
-          -20,160},{58,160}}, color={0,0,127}));
-  connect(totClo.y, newFulClo.u1) annotation (Line(points={{-38,20},{-20,20},{-20,
-          40},{38,40}}, color={0,0,127}));
-  connect(staPro.y, newValCha.u) annotation (Line(points={{82,410},{100,410},{100,
-          370},{-140,370},{-140,-100},{-102,-100}}, color={255,0,255}));
-  connect(newValCha.y, booRep1.u)
-    annotation (Line(points={{-78,-100},{-22,-100}}, color={255,0,255}));
-  connect(booRep1.y, and1.u1) annotation (Line(points={{2,-100},{20,-100},{20,-170},
-          {38,-170}}, color={255,0,255}));
-  connect(newValCha.y, booRep5.u) annotation (Line(points={{-78,-100},{-50,-100},
-          {-50,-140},{-22,-140}}, color={255,0,255}));
-  connect(booRep5.y, and4.u1) annotation (Line(points={{2,-140},{10,-140},{10,-160},
-          {-100,-160},{-100,-270},{-82,-270}}, color={255,0,255}));
-  connect(lat.y, and4.u2) annotation (Line(points={{-98,410},{-80,410},{-80,380},
-          {-170,380},{-170,-278},{-82,-278}}, color={255,0,255}));
-  connect(triSam.y, newFulOpe.u2) annotation (Line(points={{22,140},{40,140},{40,
-          152},{58,152}}, color={0,0,127}));
-  connect(triSam1.y, newFulClo.u2) annotation (Line(points={{22,20},{30,20},{30,
-          32},{38,32}}, color={0,0,127}));
-  connect(u1InlIsoValOpe, opeValFla1.u) annotation (Line(points={{-220,140},{-160,
-          140},{-160,100},{-102,100}}, color={255,0,255}));
-  connect(u1OutIsoValOpe, opeValFla2.u)
-    annotation (Line(points={{-220,60},{-102,60}}, color={255,0,255}));
-  connect(u1InlIsoValClo, cloValFla1.u) annotation (Line(points={{-220,20},{-160,
-          20},{-160,-20},{-102,-20}}, color={255,0,255}));
-  connect(u1OutIsoValClo, cloValFla2.u)
-    annotation (Line(points={{-220,-60},{-102,-60}}, color={255,0,255}));
-  connect(cloValFla1.y, intEqu3.u1)
-    annotation (Line(points={{-78,-20},{-42,-20}},
-      color={255,127,0}));
-  connect(cloValFla2.y, intEqu3.u2) annotation (Line(points={{-78,-60},{-60,-60},
-          {-60,-28},{-42,-28}}, color={255,127,0}));
-  connect(opeValFla1.y, intEqu2.u1)
-    annotation (Line(points={{-78,100},{-42,100}}, color={255,127,0}));
-  connect(opeValFla2.y, intEqu2.u2) annotation (Line(points={{-78,60},{-60,60},{
-          -60,92},{-42,92}}, color={255,127,0}));
-  connect(intEqu2.y, botOpe.u)
-    annotation (Line(points={{-18,100},{-2,100}}, color={255,0,255}));
-  connect(intEqu3.y, botClo.u)
-    annotation (Line(points={{-18,-20},{-2,-20}}, color={255,0,255}));
-  connect(botOpe.y, newFulOpe1.u2) annotation (Line(points={{22,100},{100,100},{
-          100,152},{118,152}}, color={255,0,255}));
-  connect(newFulOpe.y, newFulOpe1.u1)
-    annotation (Line(points={{82,160},{118,160}}, color={255,0,255}));
-  connect(newFulClo.y, newFulClo1.u1)
-    annotation (Line(points={{62,40},{118,40}}, color={255,0,255}));
-  connect(newFulOpe1.y, booRep1.u) annotation (Line(points={{142,160},{160,160},
-          {160,-80},{-40,-80},{-40,-100},{-22,-100}}, color={255,0,255}));
-  connect(newFulClo1.y, booRep5.u) annotation (Line(points={{142,40},{150,40},{150,
-          -70},{-50,-70},{-50,-140},{-22,-140}}, color={255,0,255}));
-  connect(con.y, newFulOpe1.u2) annotation (Line(points={{82,120},{100,120},{100,
-          152},{118,152}}, color={255,0,255}));
-  connect(con3.y, newFulClo1.u2) annotation (Line(points={{102,10},{110,10},{110,
-          32},{118,32}}, color={255,0,255}));
-  connect(botClo.y, difCloEnd.u)
-    annotation (Line(points={{22,-20},{38,-20}}, color={255,0,255}));
-  connect(difCloEnd.y, newFulClo2.u1)
-    annotation (Line(points={{62,-20},{118,-20}}, color={255,0,255}));
-  connect(newFulClo.y, newFulClo2.u2) annotation (Line(points={{62,40},{70,40},{
-          70,-28},{118,-28}}, color={255,0,255}));
-  connect(newFulClo2.y, booRep5.u) annotation (Line(points={{142,-20},{150,-20},
-          {150,-70},{-50,-70},{-50,-140},{-22,-140}}, color={255,0,255}));
+  connect(lat.y, newValCha.u)
+    annotation (Line(points={{-98,410},{-80,410},{-80,380},{-170,380},{-170,-100},{-102,-100}}, color={255,0,255}));
+  connect(newValCha.y, and1.u1)
+    annotation (Line(points={{-78,-100},{20,-100},{20,-170},{38,-170}}, color={255,0,255}));
+  connect(u1InlIsoValOpe, isoValOpe.u1)
+    annotation (Line(points={{-220,140},{-120,140},{-120,130},{-42,130}}, color={255,0,255}));
+  connect(u1OutIsoValOpe, isoValOpe.u2)
+    annotation (Line(points={{-220,60},{-120,60},{-120,122},{-42,122}}, color={255,0,255}));
+  connect(conOutOpe.y, isoValOpe.u2)
+    annotation (Line(points={{-78,70},{-60,70},{-60,122},{-42,122}}, color={255,0,255}));
+  connect(isoValOpe.y, and1.u1)
+    annotation (Line(points={{-18,130},{20,130},{20,-170},{38,-170}}, color={255,0,255}));
   connect(lat.y, disExiCel1.u2) annotation (Line(points={{-98,410},{-80,410},{
           -80,380},{-170,380},{-170,-290},{38,-290}}, color={255,0,255}));
   connect(con4.y, and1.u1) annotation (Line(points={{-118,-340},{-40,-340},{-40,
           -170},{38,-170}}, color={255,0,255}));
-  connect(con4.y, and4.u1) annotation (Line(points={{-118,-340},{-100,-340},{-100,
-          -270},{-82,-270}}, color={255,0,255}));
   connect(uChaCel, lat.u)
     annotation (Line(points={{-220,410},{-122,410}}, color={255,0,255}));
 annotation (
@@ -513,6 +372,12 @@ valve, and outlet isolation valves if provided.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Evaluated isolation valve proof and latch clearing elementwise per tower cell and emitted <code>yEndSta</code> when all staging cells complete.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 12, 2019, by Jianjun Hu:<br/>
 First implementation.

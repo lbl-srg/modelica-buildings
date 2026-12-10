@@ -23,9 +23,9 @@ model WSEControl "Control unit for WSE"
         transformation(extent={{-60,0},{-20,40}}),    iconTransformation(extent={{-60,0},
             {-20,40}})));
   Modelica.Blocks.Interfaces.RealInput towTApp(
-    final quantity="ThermodynamicTemperature",
+    final quantity="TemperatureDifference",
     final unit="K",
-    displayUnit="degC") "Cooling tower approach"
+    displayUnit="K") "Cooling tower approach"
     annotation (Placement(transformation(extent={{-60,-60},{-20,-20}})));
   Modelica.Blocks.Interfaces.RealInput wseCWST(
     final quantity="ThermodynamicTemperature",
@@ -45,7 +45,7 @@ model WSEControl "Control unit for WSE"
     nIn=1) annotation (Placement(transformation(extent={{-2,78},{22,102}})));
   Modelica.StateGraph.Transition T1(
     waitTime=1200,
-    condition=wseCHWST > 0.9*TWetBul + towTApp + dTW,
+    condition=wseCHWST > 273.15 + 0.9*(TWetBul - 273.15) + towTApp + dTW,
     enableTimer=true)
     annotation (Placement(transformation(extent={{32,72},{68,108}})));
   Modelica.StateGraph.Step  on(nIn=1, nOut=1)
@@ -115,7 +115,7 @@ The WSE is enabled when
 <li>The WSE has been disabled for at least 20 minutes, and</li>
 <li>
 <i>
-  T<sub>WSE_CHWST</sub> &gt; 0.9 T<sub>WetBul</sub> + T<sub>TowApp</sub> + T<sub>WSEApp</sub>
+  T<sub>WSE_CHWST</sub> &gt; 273.15 + 0.9 (T<sub>WetBul</sub> - 273.15) + T<sub>TowApp</sub> + T<sub>WSEApp</sub>
 </i>
 </li>
 </ol>
@@ -133,9 +133,16 @@ The WSE is disabled when
 <p>
 where <i>T<sub>WSE_CHWST</sub></i> is the chilled water supply temperature for the WSE,
 <i>T<sub>WetBul</sub></i> is the wet bulb temperature, <i>T<sub>TowApp</sub></i> is the cooling tower approach, <i>T<sub>WSEApp</sub></i> is the approach for the WSE, <i>T<sub>WSE_CHWRT</sub></i> is the chilled water return temperature for the WSE, and <i>T<sub>WSE_CWST</sub></i> is the condenser water return temperature for the WSE.
+All temperatures are in Kelvin.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected Kelvin temperature offset in <code>T1</code> and changed <code>towTApp</code> to temperature difference.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 6, 2016, by Michael Wetter:<br/>
 Replaced <code>Modelica_StateGraph2</code> with <code>Modelica.StateGraph</code>.

@@ -10,11 +10,11 @@ model Line "Model of a DC electrical line"
 
   TwoPortRCLine lineRC(
     final useHeatPort=true,
-    final R=R,
+    final R=2*R,
     final V_nominal=V_nominal,
     final T_ref=T_ref,
     final M=M,
-    final C=C,
+    final C=0.5*C,
     final use_C=use_C)
     annotation (Placement(transformation(extent={{-10,10},{10,-10}})));
 equation
@@ -72,13 +72,20 @@ and provides functionalities to parametrize the values of <i>R</i> and <i>C</i> 
 using commercial cables or using default values.
 </p>
 <p>
-The resistance <i>R</i> computed from <code>commercialCable</code> is the
-single-conductor resistance per wire. The positive and negative conductors
-in <code>lineRC</code> each have resistance <i>R</i>, resulting in a round-trip
-loop resistance of <i>2 R</i>.
+The resistance <i>R</i> and capacitance <i>C</i> computed from
+<code>commercialCable</code> are single-conductor quantities. Because the
+positive and negative conductors are in series around the DC loop,
+<code>2*R</code> and <code>0.5*C</code> are passed to <code>lineRC</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Passed <code>2*R</code> and <code>0.5*C</code> to <code>lineRC</code> to
+account for both positive and negative DC conductors.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 5, 2026, by Michael Wetter:<br/>
 Clarified single-conductor resistance convention in documentation.<br/>

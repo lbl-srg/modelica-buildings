@@ -4,11 +4,18 @@ model Line "Model of an electrical line"
     redeclare Interfaces.Terminal_n terminal_n,
     redeclare Interfaces.Terminal_p terminal_p,
     V_nominal(start=480),
+    commercialCable=Buildings.Electrical.Transmission.Functions.selectCable_low(
+      P_nominal/sqrt(3),
+      V_nominal),
     redeclare TwoPortRLC line(
-     R=R,
-     L=L,
-     C=C,
-     V_nominal=V_nominal));
+      R=R,
+      L=L,
+      C=if use_C then C else 0,
+      V_nominal=V_nominal,
+      mode=modelMode,
+      useHeatPort=true,
+      M=M,
+      T_ref=T_ref));
 
   annotation (
     defaultComponentName="line",
@@ -47,6 +54,15 @@ model Line "Model of an electrical line"
           smooth=Smooth.None)}),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>use_C</code>, <code>modelMode</code>, <code>useHeatPort</code>,
+<code>M</code>, and <code>T_ref</code> in <code>line</code> redeclaration.
+Divided <code>P_nominal</code> by <code>sqrt(3)</code> in automatic cable
+sizing.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 25, 2014, by Marco Bonvini:<br/>
 Revised documentation.

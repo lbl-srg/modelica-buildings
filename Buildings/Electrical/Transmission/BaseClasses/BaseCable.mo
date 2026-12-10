@@ -2,8 +2,8 @@ within Buildings.Electrical.Transmission.BaseClasses;
 record BaseCable "Record that contains the properties of a generic cable"
   parameter Buildings.Electrical.Transmission.Types.Material material = Buildings.Electrical.Transmission.Types.Material.Al
     "Material of the cable";
-  parameter Modelica.Units.SI.Current Amp(start=0.0) = 0.0
-    "Ampacitance of the cable";
+  parameter Modelica.Units.SI.Current Amp(min=0.0, start=0.0) = 0.0
+    "Ampacity of the cable";
   parameter Modelica.Units.SI.Temperature T_ref=298.15
     "Reference cable temperature";
   parameter Modelica.Units.SI.Temperature M=228.1 + 273.15
@@ -87,6 +87,12 @@ Added function and documentation
   annotation (Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Added non-negative lower bound on <code>Amp</code> and corrected documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 August 30, 2024, by Michael Wetter:<br/>
 Removed wrong parameter keyword on protected variable, which is needed for Dymola 2025x.<br/>
 This is for
@@ -118,8 +124,8 @@ The low voltage and medium voltage cables extends this base records and add
 other specific parameters like the geometrical properties.
 </p>
 <p>
-The record contains four partial replaceable functions used to compute
-the properties of the cable such its resistance, inductance or capacitance.
+The record contains three partial replaceable functions used to compute
+the properties of the cable such as its resistance, inductance or capacitance.
 </p>
 </html>"));
 end BaseCable;

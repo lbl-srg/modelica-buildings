@@ -61,7 +61,10 @@ record Cooler
       mConWat_flow_nominal)
     "Fan power"
     annotation(Dialog(group="Nominal condition"));
-  parameter Real y_min(final unit="1", final min=0, final max=1) = 0.3
+  parameter Real y_min(
+    final unit="1",
+    final min=if typ == Buildings.Templates.Components.Types.Cooler.None then 0 else 0.01,
+    final max=1) = 0.3
     "Minimum fan speed";
   annotation (Documentation(info="<html>
 <p>
@@ -70,5 +73,14 @@ the classes within
 <a href=\"modelica://Buildings.Templates.Components.Coolers\">
 Buildings.Templates.Components.Coolers</a>.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set the lower bound of <code>y_min</code> to <code>0.01</code> when a cooler is present.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end Cooler;

@@ -25,7 +25,7 @@ algorithm
    // Convert from degree to rad
    lat :=lat*Modelica.Constants.pi/180;
    // Check if latitude is valid
-   assert(abs(lat) <= Modelica.Constants.pi+Modelica.Constants.eps,
+   assert(abs(lat) <= Modelica.Constants.pi/2 + Modelica.Constants.eps,
        "Wrong value for latitude. Received lat = " +
        String(lat) + " (= " + String(lat*180/Modelica.Constants.pi) + " degrees).");
 
@@ -33,6 +33,12 @@ algorithm
 This function returns the latitude of the TMY3 weather data file.
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected bounds check for <code>lat</code> to limit the magnitude to <code>Modelica.Constants.pi/2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 11, 2021, by Michael Wetter:<br/>
 Added <code>impure</code> declaration for MSL 4.0.0.

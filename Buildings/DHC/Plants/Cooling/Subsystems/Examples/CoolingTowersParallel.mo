@@ -10,7 +10,7 @@ model CoolingTowersParallel
       dT_nominal=5.56,
       dpValve_nominal = 6000,
       dp_nominal = 6000,
-      PFan_nominal=4800,
+      PFan_nominal=250,
       use_strokeTime=false),
     weaDat(final computeWetBulbTemperature=true));
 
@@ -75,6 +75,12 @@ Buildings.DHC.Plants.Cooling.Subsystems.CoolingTowersParallel</a>.</p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Reduced <code>PFan_nominal</code> in <code>tow</code> to keep <code>PFan_Q_flow_nominal</code> within bounds.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 6, 2020 by Jing Wang:<br/>
 First implementation.

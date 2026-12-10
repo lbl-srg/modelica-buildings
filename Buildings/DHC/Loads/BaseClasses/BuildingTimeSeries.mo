@@ -249,7 +249,7 @@ model BuildingTimeSeries
         final unit="W"), final k=facMul) if have_cooLoa "Scaling"
     annotation (Placement(transformation(extent={{272,-10},{292,10}})));
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter mulQReqHot_flow(u(final
-        unit="W"), final k=facMul) if have_heaLoa "Scaling"
+        unit="W"), final k=facMul) if have_hotWat "Scaling"
     annotation (Placement(transformation(extent={{270,-130},{290,-110}})));
 protected
   parameter Modelica.Units.SI.AbsolutePressure pSat_nominal=
@@ -265,6 +265,9 @@ protected
     Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi(
       pSat=pSat_nominal, p=Medium2.p_default, phi=1.0)
     "Water vapor concentration at saturation in [kg/kg total air]";
+  parameter Modelica.Units.SI.MassFraction X1Lim_nominal=
+    min(X1_aLoaCoo_nominal, X1Sat_nominal)
+    "Limiting water vapor concentration at coil surface in [kg/kg total air]";
   parameter Modelica.Units.SI.MassFraction X1_aLoaCoo_nominal_ref=
      w_aLoaCoo_nominal_ref / (1 + w_aLoaCoo_nominal_ref)
      "Water vapor concentration in [kg/kg total air]";
@@ -272,29 +275,34 @@ protected
     Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi(
       pSat=pSat_nominal_ref, p=Medium2.p_default, phi=1.0)
     "Water vapor concentration at saturation in [kg/kg total air]";
+  parameter Modelica.Units.SI.MassFraction X1Lim_nominal_ref=
+    min(X1_aLoaCoo_nominal_ref, X1Sat_nominal_ref)
+    "Limiting water vapor concentration at coil surface for reference terminal unit in [kg/kg total air]";
   parameter Modelica.Units.SI.SpecificEnthalpy h_aLoaCoo_nominal=
     Buildings.Media.Air.specificEnthalpy_pTX(
       p=Medium2.p_default, T=T_aLoaCoo_nominal, X={X1_aLoaCoo_nominal, 1-X1_aLoaCoo_nominal})
-    "Specific enthalpy of enytering air at nominal conditions in cooling mode";
+    "Specific enthalpy of entering air at nominal conditions in cooling mode";
   parameter Modelica.Units.SI.SpecificEnthalpy hSat_nominal=
     Buildings.Media.Air.specificEnthalpy_pTX(
-      p=Medium2.p_default, T=T_aChiWat_nominal, X={X1Sat_nominal, 1-X1Sat_nominal})
-    "Specific enthalpy of saturated air at entering water temperature in cooling mode";
+      p=Medium2.p_default, T=T_aChiWat_nominal, X={X1Lim_nominal, 1-X1Lim_nominal})
+    "Limiting specific enthalpy of air at entering water temperature in cooling mode";
   parameter Modelica.Units.SI.SpecificEnthalpy h_aLoaCoo_nominal_ref=
     Buildings.Media.Air.specificEnthalpy_pTX(
       p=Medium2.p_default, T=T_aLoaCoo_nominal_ref, X={X1_aLoaCoo_nominal_ref, 1-X1_aLoaCoo_nominal_ref})
-    "Specific enthalpy of enytering air at nominal conditions for reference terminal unit";
+    "Specific enthalpy of entering air at nominal conditions for reference terminal unit";
   parameter Modelica.Units.SI.SpecificEnthalpy hSat_nominal_ref=
     Buildings.Media.Air.specificEnthalpy_pTX(
-      p=Medium2.p_default, T=T_aChiWat_nominal_ref, X={X1Sat_nominal_ref, 1-X1Sat_nominal_ref})
-    "Specific enthalpy of saturated air at entering water temperature for reference terminal unit";
+      p=Medium2.p_default, T=T_aChiWat_nominal_ref, X={X1Lim_nominal_ref, 1-X1Lim_nominal_ref})
+    "Limiting specific enthalpy of air at entering water temperature for reference terminal unit";
 initial equation
   if have_chiWat then
     assert(QCoo_flow_nominal < -Modelica.Constants.eps, "QCoo_flow_nominal must be negative.");
     assert(T_aChiWat_nominal - T_bChiWat_nominal < 0, "Temperature difference (T_aChiWat_nominal - T_bChiWat_nominal) has wrong sign.");
+    assert(T_aLoaCoo_nominal - T_aChiWat_nominal > 0, "Temperature difference (T_aLoaCoo_nominal - T_aChiWat_nominal) has wrong sign.");
   end if;
   if have_heaWat then
     assert(T_aHeaWat_nominal - T_bHeaWat_nominal > 0, "Temperature difference (T_aHeaWat_nominal - T_bHeaWat_nominal) has wrong sign.");
+    assert(T_aHeaWat_nominal - T_aLoaHea_nominal > 0, "Temperature difference (T_aHeaWat_nominal - T_aLoaHea_nominal) has wrong sign.");
   end if;
 
 equation
@@ -464,6 +472,12 @@ as specified in the \"Advanced\" tab.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Clamped coil surface humidity mass fraction to entering air humidity mass fraction when computing <code>hSat_nominal</code> and <code>hSat_nominal_ref</code> for dry cooling conditions, and changed condition of <code>mulQReqHot_flow</code> from <code>have_heaLoa</code> to <code>have_hotWat</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 3, 2023, by David Blum:<br/>
 Applied <code>facMul</code> to domestic hot water load.<br/>

@@ -31,36 +31,34 @@ protected
   Integer state[Modelica.Math.Random.Generators.Xorshift1024star.nState]
     "State of the random number generator";
   discrete Real ran(min=0, max=1) "Random number";
+  Boolean wasOcc "Occupancy state at previous event";
 
 initial equation
- t0 = time;
- state = Modelica.Math.Random.Generators.Xorshift1024star.initialState(localSeed, globalSeed);
+  t0 = time;
+  state = Modelica.Math.Random.Generators.Xorshift1024star.initialState(localSeed, globalSeed);
 
- on = false;
- ran = 0.5;
+  on = false;
+  ran = 0.5;
+  wasOcc = false;
 
 equation
- if ill > 657.7 then
-   pArriv =0;
- elseif ill < 7.0 then
-   pArriv =1;
- else
-   pArriv =AArriv + CArriv/(1 + Modelica.Math.exp(-BArriv*(
-     Modelica.Math.log10(ill) - MArriv)));
- end if;
- sampleTrigger = sample(t0, samplePeriod);
- when {occ, sampleTrigger} then
-   (ran, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(pre(state));
-   if sampleTrigger then
-     if occ then
-       on = pre(on);
-     else
-       on = false;
-     end if;
-   else
-     on = ran < pArriv;
-   end if;
- end when;
+  pArriv = if noEvent(ill <= Modelica.Constants.small) then
+    max(0, min(1, if BArriv < 0 then AArriv + CArriv
+      elseif BArriv > 0 then AArriv else AArriv + 0.5*CArriv))
+    else max(0, min(1, AArriv + CArriv/(1 + Modelica.Math.exp(
+      min(500, -BArriv*(Modelica.Math.log10(max(Modelica.Constants.small, ill)) - MArriv))))));
+  sampleTrigger = sample(t0, samplePeriod);
+  when {occ, not occ, sampleTrigger} then
+    wasOcc = occ;
+    (ran, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(pre(state));
+    if not occ then
+      on = false;
+    elseif not pre(wasOcc) then
+      on = ran < pArriv;
+    else
+      on = pre(on);
+    end if;
+  end when;
  annotation (Icon(graphics={
            Rectangle(extent={{-60,40},{60,-40}}, lineColor={28,108,200}), Text(
            extent={{-40,20},{40,-20}},
@@ -96,6 +94,12 @@ Mar. to Dec. 2000.
 </html>", revisions=
          "<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected discrete event logic so arrival switching uses <code>pArriv</code> even when coinciding with <code>sampleTrigger</code> and lights switch off immediately upon departure. Clamped <code>pArriv</code> to <code>[0, 1]</code> and guarded <code>log10</code> against non-positive <code>ill</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 26, 2018, by Zhe Wang:<br/>
 First implementation.

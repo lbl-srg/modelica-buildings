@@ -61,7 +61,7 @@ model HeatExchanger
     final allowFlowReversal1=allowFlowReversal1,
     final allowFlowReversal2=allowFlowReversal2,
     final dp1_nominal=if have_val1 then 0 else dp1Hex_nominal,
-    final dp2_nominal=0,
+    final dp2_nominal=dp2Hex_nominal,
     final m1_flow_nominal=m1_flow_nominal,
     final m2_flow_nominal=m2_flow_nominal,
     final Q_flow_nominal=Q_flow_nominal,
@@ -294,6 +294,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set building-side pressure drop <code>hex.dp2_nominal</code> to <code>dp2Hex_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 14, 2025, by Michael Wetter:<br/>
 Refactored implementation.<br/>

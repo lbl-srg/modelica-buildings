@@ -31,7 +31,8 @@ partial model FluidInterface
 
   Buildings.Fluid.Sensors.EnthalpyFlowRate totEntFloRat[nPorts](
     redeclare final package Medium = Medium,
-    each final m_flow_nominal=m_flow_nominal)
+    each final m_flow_nominal=m_flow_nominal,
+    each final m_flow_small=m_flow_small)
     "Total enthalpy flow rate (sensible plus latent)"
     annotation (Placement(transformation(extent={{0,-10},{-20,10}})));
   Modelica.Fluid.Interfaces.FluidPorts_b ports[nPorts](
@@ -124,6 +125,12 @@ interfacing fluid flow systems with the BCVTB interface.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>m_flow_small</code> to <code>totEntFloRat</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 21, 2026, by Michael Wetter:<br/>
 Removed protected parameter <code>flowDirection</code> as it was set to <code>Birectional</code>

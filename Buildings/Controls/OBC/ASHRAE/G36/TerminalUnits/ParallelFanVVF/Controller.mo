@@ -543,7 +543,52 @@ block Controller
     final VCooMax_flow=VCooMax_flow) if venStd == Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.California_Title_24
     "Output the minimum outdoor airflow rate setpoint, when using Title 24"
     annotation (Placement(transformation(extent={{-100,120},{-80,140}})));
+protected
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant zerHeaValReq(
+    final k=0)
+    if heaCoi <> Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
+    "Zero hot water reset request when not using water-based heating coil";
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant zerHotWatPlaReq(
+    final k=0)
+    if heaCoi <> Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
+    "Zero hot water plant request when not using water-based heating coil";
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant noHeaCoi(
+    final k=heaCoi == Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.None)
+    "True when terminal unit has no heating coil";
+  Buildings.Controls.OBC.CDL.Logical.Or uHeaOffEff
+    "Effective heating off signal";
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant hasWatCoi(
+    final k=heaCoi == Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased)
+    "True when terminal unit has water-based heating coil";
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant zerLeaValAla(
+    final k=0)
+    "Zero leaking valve alarm";
+  Buildings.Controls.OBC.CDL.Integers.Switch swiLeaValAla
+    "Suppress leaking valve alarm when not using water-based heating coil";
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant oveFanOnCon(
+    final k=2)
+    "Flag for overriding parallel fan on";
+  Buildings.Controls.OBC.CDL.Integers.Equal isOveFanOn
+    "True if parallel fan is overridden on";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant minFanRat(
+    final k=minRat)
+    "Minimum parallel fan airflow rate";
+  Buildings.Controls.OBC.CDL.Reals.Max maxOveFanRat
+    "Parallel fan airflow rate when overridden on";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiFanRat
+    "Parallel fan airflow setpoint before on-off gating";
 equation
+  connect(zerHeaValReq.y, yHeaValResReq);
+  connect(zerHotWatPlaReq.y, yHotWatPlaReq);
+  connect(uHeaOff, uHeaOffEff.u1);
+  connect(noHeaCoi.y, uHeaOffEff.u2);
+  connect(oveFan, isOveFanOn.u1);
+  connect(oveFanOnCon.y, isOveFanOn.u2);
+  connect(damVal.VFan_flow_Set, maxOveFanRat.u1);
+  connect(minFanRat.y, maxOveFanRat.u2);
+  connect(maxOveFanRat.y, swiFanRat.u1);
+  connect(isOveFanOn.y, swiFanRat.u2);
+  connect(damVal.VFan_flow_Set, swiFanRat.u3);
   connect(TZon, timSup.TZon) annotation (Line(points={{-260,320},{-222,320},{-222,
           296},{-202,296}}, color={0,0,127}));
   connect(TCooSet, timSup.TSet) annotation (Line(points={{-260,290},{-228,290},
@@ -596,7 +641,7 @@ equation
           -110},{-94,-61},{78,-61}},color={255,127,0}));
   connect(damVal.yDam, setOve.uDam) annotation (Line(points={{42,29},{66,29},{66,
           -63},{78,-63}}, color={0,0,127}));
-  connect(uHeaOff, setOve.uHeaOff) annotation (Line(points={{-260,-170},{12,-170},
+  connect(uHeaOffEff.y, setOve.uHeaOff) annotation (Line(points={{-260,-170},{12,-170},
           {12,-69},{78,-69}},     color={255,0,255}));
   connect(damVal.yVal, setOve.uVal) annotation (Line(points={{42,8},{62,8},{62,-71},
           {78,-71}},   color={0,0,127}));
@@ -651,7 +696,10 @@ equation
   connect(ala.yLeaDamAla, yLeaDamAla) annotation (Line(points={{182,-252},{212,
           -252},{212,-260},{260,-260}},
                                   color={255,127,0}));
-  connect(ala.yLeaValAla, yLeaValAla) annotation (Line(points={{182,-255},{206,
+  connect(ala.yLeaValAla, swiLeaValAla.u1);
+  connect(hasWatCoi.y, swiLeaValAla.u2);
+  connect(zerLeaValAla.y, swiLeaValAla.u3);
+  connect(swiLeaValAla.y, yLeaValAla) annotation (Line(points={{182,-255},{206,
           -255},{206,-290},{260,-290}},
                                   color={255,127,0}));
   connect(ala.yLowTemAla, yLowTemAla) annotation (Line(points={{182,-259},{200,
@@ -679,13 +727,13 @@ equation
                                   color={255,127,0}));
   connect(damVal.y1Fan, setOve.u1Fan) annotation (Line(points={{42,1},{54,1},{54,
           -79},{78,-79}}, color={255,0,255}));
-  connect(damVal.y1Fan, ala.u1FanCom) annotation (Line(points={{42,1},{54,1},{
-          54,-245},{158,-245}},
+  connect(setOve.y1Fan, ala.u1FanCom) annotation (Line(points={{102,-78},{114,-78},{
+          114,-245},{158,-245}},
                              color={255,0,255}));
   connect(damVal.THeaDisSet, ala.TDisSet) annotation (Line(points={{42,11},{58,
           11},{58,-261},{158,-261}},
                                  color={0,0,127}));
-  connect(damVal.VFan_flow_Set, mul1.u1) annotation (Line(points={{42,3.8},{114,
+  connect(swiFanRat.y, mul1.u1) annotation (Line(points={{42,3.8},{114,
           3.8},{114,246},{198,246}}, color={0,0,127}));
   connect(setOve.y1Fan, booToRea1.u) annotation (Line(points={{102,-78},{138,-78},
           {138,220},{158,220}}, color={255,0,255}));
@@ -1009,6 +1057,17 @@ Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.ParallelFanVVF.Subsequences.Over
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Assigned zero to <code>yHeaValResReq</code>, <code>yHotWatPlaReq</code>, and
+<code>yLeaValAla</code> when <code>heaCoi</code> is not water-based, forced
+<code>yVal</code> to zero when <code>heaCoi</code> is none, connected
+<code>setOve.y1Fan</code> to <code>ala.u1FanCom</code>, and enforced at least
+<code>minRat</code> on <code>VFan_flow_Set</code> when <code>oveFan</code> overrides
+the fan on.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

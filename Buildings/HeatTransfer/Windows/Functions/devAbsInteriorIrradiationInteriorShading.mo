@@ -8,16 +8,13 @@ function devAbsInteriorIrradiationInteriorShading
     "Hemiperical absorbtance of a shading device for interior irradiation with interior shading";
 protected
   Real rRho;
-  Real rTau;
-  Real c;
 
 algorithm
   for iSta in 1:NSta loop
-    rRho:=traRef[3, N, 1, HEM, iSta]*refIntShaDev "Part of equation (A.4.103)";
-    rTau:=traRef[3, N, 1, HEM, iSta]*traIntShaDev "Part of equation (A.4.103)";
-    c:=traIntShaDev*(1 - rRho/(1 - rRho)) "Equation (4.99)";
-
-    absIntIrrIntShaDev[iSta] := (1 - traIntShaDev - refIntShaDev)*(1 + rTau/(1 - rRho))
+    rRho := traRef[Rb, N, 1, HEM, iSta]*traRefShaDev[2, 2] "Part of equation (A.4.103)";
+    absIntIrrIntShaDev[iSta] := (1 - traRefShaDev[1, 1] - traRefShaDev[2, 1])
+      + (1 - traRefShaDev[1, 2] - traRefShaDev[2, 2])*traRefShaDev[1, 1]
+      *traRef[Rb, N, 1, HEM, iSta]/(1 - rRho)
       "Equation (4.103)";
   end for;
 
@@ -27,6 +24,12 @@ This function computes the hemiperical absorbtance of a shading device for inter
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used air-side and glass-side shade properties from <code>traRefShaDev</code> for interior irradiation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 24, 2016, by Michael Wetter:<br/>
 Added missing <code>each</code>.

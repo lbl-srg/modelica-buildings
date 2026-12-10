@@ -4,7 +4,7 @@ model MultiZone "Validation of the multi-zone model"
 
   parameter Integer nZon(min=1) = 6 "Number of zones per floor"
     annotation(Evaluate=true);
-  parameter Integer nFlo(min=1) = 1 "Number of floors"
+  parameter Integer nFlo(min=1) = 2 "Number of floors"
     annotation(Evaluate=true);
 
   Buildings.BoundaryConditions.WeatherData.ReaderTMY3 weaDat(filNam=
@@ -35,6 +35,12 @@ number of floors and zones to <code>nFlo=2, nZon=6</code> respectively.
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>nFlo</code> from <code>1</code> to <code>2</code> to match documentation and validate inter-floor heat conduction.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 16, 2017, by Jianjun Hu:<br/>
 First implementation.

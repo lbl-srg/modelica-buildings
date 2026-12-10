@@ -179,6 +179,15 @@ protected
     final shift=0)
     "Generate signal matching the request sampling frequency"
     annotation (Placement(transformation(extent={{-170,10},{-150,30}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notTim
+    "True when delay timer output is false"
+    annotation (Placement(transformation(extent={{-170,170},{-150,190}})));
+  Buildings.Controls.OBC.CDL.Logical.And andAct
+    "True when delay timer has elapsed and sampler clock ticks"
+    annotation (Placement(transformation(extent={{-170,200},{-150,220}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch act
+    "Synchronize post-delay activation with sampler clock"
+    annotation (Placement(transformation(extent={{-130,200},{-110,220}})));
 equation
   connect(difReqIgnReq.y, greThr.u)
     annotation (Line(points={{-78,-70},{-40,-70},{-40,-90},{18,-90}},
@@ -243,13 +252,26 @@ equation
       color={0,0,127}));
   connect(uDevSta, tim.u)
     annotation (Line(points={{-240,210},{-202,210}}, color={255,0,255}));
-  connect(tim.y, swi.u2)
-    annotation (Line(points={{-178,210},{158,210}}, color={255,0,255}));
-  connect(tim.y, swi1.u2)
-    annotation (Line(points={{-178,210},{0,210},{0,-30},{118,-30}},
+  connect(tim.y, notTim.u)
+    annotation (Line(points={{-178,210},{-174,210},{-174,180},{-172,180}},
       color={255,0,255}));
-  connect(and2.u1, tim.y)
-    annotation (Line(points={{118,-70},{0,-70},{0,210},{-178,210}},
+  connect(tim.y, andAct.u1)
+    annotation (Line(points={{-178,210},{-172,210}}, color={255,0,255}));
+  connect(samTri.y, andAct.u2)
+    annotation (Line(points={{-148,20},{-144,20},{-144,196},{-174,196},{-174,202},
+          {-172,202}}, color={255,0,255}));
+  connect(andAct.y, act.u)
+    annotation (Line(points={{-148,210},{-132,210}}, color={255,0,255}));
+  connect(notTim.y, act.clr)
+    annotation (Line(points={{-148,180},{-140,180},{-140,204},{-132,204}},
+      color={255,0,255}));
+  connect(act.y, swi.u2)
+    annotation (Line(points={{-108,210},{158,210}}, color={255,0,255}));
+  connect(act.y, swi1.u2)
+    annotation (Line(points={{-108,210},{0,210},{0,-30},{118,-30}},
+      color={255,0,255}));
+  connect(and2.u1, act.y)
+    annotation (Line(points={{118,-70},{0,-70},{0,210},{-108,210}},
                    color={255,0,255}));
   connect(maxInp.y, swi2.u3)
     annotation (Line(points={{74,140},{80,140},{80,172},{98,172}}, color={0,0,127}));
@@ -320,8 +342,8 @@ equation
                           color={255,0,255}));
   connect(lat.y, swiHol.u2) annotation (Line(points={{-68,20},{-60,20},{-60,40},
           {-52,40}}, color={255,0,255}));
-  connect(swi2.y, uniDel.u) annotation (Line(points={{122,180},{140,180},{140,
-          202.273},{-102,202.273},{-102,146},{-92,146}},  color={0,0,127}));
+  connect(swi.y, uniDel.u) annotation (Line(points={{182,210},{190,210},{190,
+          202.273},{-102,202.273},{-102,146},{-92,146}}, color={0,0,127}));
   connect(uHol, truHol.u)
     annotation (Line(points={{-240,20},{-212,20}}, color={255,0,255}));
   connect(truHol.y, notHol.u) annotation (Line(points={{-188,20},{-180,20},{
@@ -489,6 +511,13 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/Generic/Trim
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>swi.y</code> to <code>uniDel.u</code> to reset the delayed setpoint during
+startup delay, and synchronized post-delay activation with <code>samTri</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 6, 2024, by Antoine Gautier:<br/>
 Added logic to hold trim and respond loop output.

@@ -26,8 +26,8 @@ model ElectricChillerParallel "Model that test electric chiller parallel"
   Buildings.Applications.BaseClasses.Equipment.ElectricChillerParallel chiPar(
     redeclare package Medium1 = Medium1,
     redeclare package Medium2 = Medium2,
-    m1_flow_nominal=mEva_flow_nominal,
-    m2_flow_nominal=mCon_flow_nominal,
+    m1_flow_nominal=mCon_flow_nominal,
+    m2_flow_nominal=mEva_flow_nominal,
     dp1_nominal=6000,
     dp2_nominal=6000,
     dpValve_nominal={6000,6000},
@@ -143,6 +143,12 @@ This example demonstrates how the chiller parallel can operate under different p
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected swapped condenser and evaporator nominal mass flow rates <code>m1_flow_nominal</code> and <code>m2_flow_nominal</code> in <code>chiPar</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 13, 2021, by Michael Wetter:<br/>
 Changed boundary condition model to prescribed pressure rather than prescribed mass flow rate.

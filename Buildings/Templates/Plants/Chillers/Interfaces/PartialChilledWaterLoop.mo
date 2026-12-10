@@ -133,6 +133,7 @@ partial model PartialChilledWaterLoop
     redeclare final package Medium=MediumChiWat,
     final have_sen=ctl.have_senTChiWatPriSup,
     final m_flow_nominal=mChiWat_flow_nominal,
+    final allowFlowReversal=allowFlowReversal,
     final typ=Buildings.Templates.Components.Types.SensorTemperature.InWell,
     icon_pipe=Buildings.Templates.Components.Types.IntegrationPoint.Supply)
     "Primary CHW supply temperature"
@@ -151,6 +152,9 @@ partial model PartialChilledWaterLoop
         Buildings.Templates.Plants.Chillers.Types.PrimaryOverflowMeasurement.FlowDecoupler,
     final typ=Buildings.Templates.Components.Types.SensorVolumeFlowRate.FlowMeter,
     icon_pipe=Buildings.Templates.Components.Types.IntegrationPoint.Supply)
+    if typDisChiWat ==
+      Buildings.Templates.Plants.Chillers.Types.Distribution.Variable1Only
+      or have_bypChiWatFix
     "Decoupler CHW volume flow rate"
     annotation(Placement(transformation(extent={{10,10},{-10,-10}},
       rotation=90,
@@ -161,7 +165,10 @@ partial model PartialChilledWaterLoop
     final nPorts_a=if typChi ==
       Buildings.Templates.Components.Types.Chiller.WaterCooled then nPumConWat
       else nChi,
-    final nPorts_b=nChi,
+    final nPorts_b=if typChi ==
+      Buildings.Templates.Components.Types.Chiller.WaterCooled
+      and typEco <> Buildings.Templates.Plants.Chillers.Types.Economizer.None
+      then nChi + 1 else nChi,
     final m_flow_nominal=mCon_flow_nominal,
     final have_comLeg=typChi ==
       Buildings.Templates.Components.Types.Chiller.WaterCooled
@@ -276,6 +283,7 @@ partial model PartialChilledWaterLoop
     redeclare final package Medium=MediumChiWat,
     final have_sen=ctl.have_senTChiWatSecRet,
     final m_flow_nominal=mChiWat_flow_nominal,
+    final allowFlowReversal=allowFlowReversal,
     final typ=Buildings.Templates.Components.Types.SensorTemperature.InWell,
     icon_pipe=Buildings.Templates.Components.Types.IntegrationPoint.Return)
     "Secondary CHW return temperature"
@@ -350,6 +358,7 @@ equation
   connect(bus.pumChiWatSec, pumChiWatSec.bus);
   connect(dpChiWatLoc.y, bus.dpChiWatLoc);
   connect(VChiWatPri_flow.y, bus.VChiWatPri_flow);
+  connect(VChiWatByp_flow.y, bus.VChiWatByp_flow);
   connect(VChiWatSecSup_flow.y, bus.VChiWatSec_flow);
   connect(VChiWatSecRet_flow.y, bus.VChiWatSec_flow);
   connect(TChiWatPriSup.y, bus.TChiWatPriSup);
@@ -387,12 +396,12 @@ equation
     annotation(Line(points={{10,-252},{40,-252},{40,0}},
       color={0,127,255},
       visible=viewDiagramAll));
-  connect(inlConChi.ports_b, chi.ports_aCon)
+  connect(inlConChi.ports_b[1:nChi], chi.ports_aCon)
     annotation(Line(points={{-50,-192},{-40,-192}},
       color={0,127,255},
       visible=viewDiagramAll));
-  connect(inlConChi.port_aComLeg, eco.port_aConWat)
-    annotation(Line(points={{-60,-192},{-60,-244},{-40,-244}},
+  connect(inlConChi.ports_b[nChi + 1], eco.port_aConWat)
+    annotation(Line(points={{-50,-192},{-50,-244},{-40,-244}},
       color={0,0,0},
       thickness=0.5,
       visible=typEco <>
@@ -542,6 +551,12 @@ annotation(Documentation(
 </html>",
   revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Connected <code>VChiWatByp_flow.y</code> to <code>bus.VChiWatByp_flow</code> and conditionally enabled <code>VChiWatByp_flow</code> when a bypass pipe is present. Connected <code>eco.port_aConWat</code> to <code>inlConChi.ports_b[nChi + 1]</code> and propagated <code>allowFlowReversal</code> to <code>TChiWatPriSup</code> and <code>TChiWatSecRet</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

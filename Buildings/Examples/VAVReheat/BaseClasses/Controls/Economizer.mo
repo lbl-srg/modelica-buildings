@@ -52,12 +52,13 @@ block Economizer "Controller for economizer"
         iconTransformation(extent={{200,60},{240,100}})));
   Modelica.Blocks.Math.Gain gain(k=1/VOut_flow_min) "Normalize mass flow rate"
     annotation (Placement(transformation(extent={{-60,-70},{-40,-50}})));
-  Buildings.Controls.OBC.CDL.Reals.PID conV_flow(
-    controllerType=controllerType,
+  Buildings.Controls.OBC.CDL.Reals.PIDWithReset conV_flow(
+    controllerType=conTyp,
     k=k,
     Ti=Ti,
     yMax=1,
     yMin=0,
+    y_reset=0,
     Td=60)
     "Controller for outside air flow rate"
     annotation (Placement(transformation(extent={{-10,-30},{10,-10}})));
@@ -65,13 +66,14 @@ block Economizer "Controller for economizer"
     annotation (Placement(transformation(extent={{-60,-30},{-40,-10}})));
   Modelica.Blocks.Sources.Constant closed(k=0) "Signal to close OA damper"
     annotation (Placement(transformation(extent={{30,30},{50,50}})));
-  Buildings.Controls.OBC.CDL.Reals.PID yOATFre(
-    controllerType=controllerType,
+  Buildings.Controls.OBC.CDL.Reals.PIDWithReset yOATFre(
+    controllerType=conTyp,
     k=k,
     Ti=Ti,
     Td=60,
     yMax=1,
     yMin=0,
+    y_reset=1,
     reverseActing=false) if have_frePro
     "Controller of outdoor damper to track freeze temperature setpoint"
     annotation (Placement(transformation(extent={{-30,70},{-10,90}})));
@@ -105,7 +107,43 @@ block Economizer "Controller for economizer"
     final k=1)
     "Constant 1"
     annotation (Placement(transformation(extent={{100,70},{120,90}})));
+protected
+  final parameter Buildings.Controls.OBC.CDL.Types.SimpleController conTyp=
+    if controllerType == Modelica.Blocks.Types.SimpleController.P then
+      Buildings.Controls.OBC.CDL.Types.SimpleController.P
+    elseif controllerType == Modelica.Blocks.Types.SimpleController.PI then
+      Buildings.Controls.OBC.CDL.Types.SimpleController.PI
+    elseif controllerType == Modelica.Blocks.Types.SimpleController.PD then
+      Buildings.Controls.OBC.CDL.Types.SimpleController.PD
+    else
+      Buildings.Controls.OBC.CDL.Types.SimpleController.PID
+    "Controller type converted to CDL enumeration";
+  Buildings.Controls.OBC.CDL.Logical.Or passRes if have_reset
+    "Pass-through for controller reset trigger"
+    annotation (Placement(transformation(extent={{-100,180},{-80,200}})));
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant noRes(
+    final k=false) if not have_reset
+    "Constant false when controller reset is disabled"
+    annotation (Placement(transformation(extent={{-100,150},{-80,170}})));
 equation
+  connect(uEna, passRes.u1) annotation (Line(
+      points={{-120,190},{-102,190}},
+      color={255,0,255}));
+  connect(uEna, passRes.u2) annotation (Line(
+      points={{-120,190},{-110,190},{-110,182},{-102,182}},
+      color={255,0,255}));
+  connect(passRes.y, conV_flow.trigger) annotation (Line(
+      points={{-78,190},{-74,190},{-74,-34},{-6,-34},{-6,-32}},
+      color={255,0,255}));
+  connect(noRes.y, conV_flow.trigger) annotation (Line(
+      points={{-78,160},{-74,160},{-74,-34},{-6,-34},{-6,-32}},
+      color={255,0,255}));
+  connect(passRes.y, yOATFre.trigger) annotation (Line(
+      points={{-78,190},{-74,190},{-74,64},{-26,64},{-26,68}},
+      color={255,0,255}));
+  connect(noRes.y, yOATFre.trigger) annotation (Line(
+      points={{-78,160},{-74,160},{-74,64},{-26,64},{-26,68}},
+      color={255,0,255}));
   connect(VOut_flow, gain.u) annotation (Line(
       points={{-120,-60},{-62,-60}},
       color={0,0,127},
@@ -224,6 +262,14 @@ than the return air dry bulb, economizer cooling is disabled.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used <code>PIDWithReset</code> for <code>conV_flow</code> and <code>yOATFre</code>
+to connect <code>have_reset</code> to <code>uEna</code>,
+and converted <code>controllerType</code> to the CDL enumeration.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 31, 2021, by Michael Wetter:<br/>
 Corrected selection of control signal during freeze protection.

@@ -111,7 +111,8 @@ block ReturnFanDirectPressure
     final controllerType=conTyp,
     final k=k,
     final Ti=Ti,
-    final Td=Td)
+    final Td=Td,
+    final reverseActing=false)
     "Building static pressure controller"
     annotation (Placement(transformation(extent={{-60,170},{-40,190}})));
   Buildings.Controls.OBC.CDL.Reals.Line linExhAirDam
@@ -136,8 +137,19 @@ block ReturnFanDirectPressure
 
 protected
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant dpBuiSetPoi(
-    final k=dpBuiSet) "Building pressure setpoint"
+    final k=dpBuiSet,
+    y(final unit="Pa")) "Building pressure setpoint"
     annotation (Placement(transformation(extent={{-130,100},{-110,120}})));
+  Buildings.Controls.OBC.CDL.Reals.Abs absDpSet
+    "Absolute value of building pressure setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant minDpSet(
+    final k=0.1,
+    y(final unit="Pa"))
+    "Minimum normalization pressure difference";
+  Buildings.Controls.OBC.CDL.Reals.Max maxDpSet
+    "Avoid division by zero";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiLoop
+    "Disable pressure loop output when relief damper is disabled";
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant retFanDisPreMin(
     final k=p_rel_RetFan_min) "Return fan discharge static pressure minimum setpoint"
     annotation (Placement(transformation(extent={{0,40},{20,60}})));
@@ -216,9 +228,15 @@ equation
     annotation (Line(points={{102,-20},{140,-20}}, color={0,0,127}));
   connect(conP.y, linExhAirDam.u)
     annotation (Line(points={{-38,180},{58,180}}, color={0,0,127}));
-  connect(conP.y, linRetFanStaPre.u)
+  connect(conP.y, swiLoop.u1);
+  connect(enaDam.y, swiLoop.u2);
+  connect(zer1.y, swiLoop.u3);
+  connect(swiLoop.y, linRetFanStaPre.u)
     annotation (Line(points={{-38,180},{-10,180},{-10,30},{58,30}},   color={0,0,127}));
-  connect(dpBuiSetPoi.y, div.u2)
+  connect(dpBuiSetPoi.y, absDpSet.u);
+  connect(absDpSet.y, maxDpSet.u1);
+  connect(minDpSet.y, maxDpSet.u2);
+  connect(maxDpSet.y, div.u2)
     annotation (Line(points={{-108,110},{-100,110},{-100,114},{-82,114}}, color={0,0,127}));
   connect(movMea.y, div.u1)
     annotation (Line(points={{-108,140},{-100,140},{-100,126},{-82,126}}, color={0,0,127}));
@@ -375,6 +393,12 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/MultiZo
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>reverseActing=false</code> on <code>conP</code> for direct-acting building pressure control, disabled pressure setpoint reset when <code>enaDam</code> is <code>false</code>, and guarded <code>div.u2</code> against zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 16, 2017, by Michael Wetter:<br/>
 Revised implementation, normalized control input

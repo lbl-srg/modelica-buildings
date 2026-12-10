@@ -90,7 +90,6 @@ partial block PartialControllerVAVMultizone
     annotation (Dialog(group="Configuration",
       enable=
       typ==Buildings.Templates.AirHandlersFans.Types.Controller.G36VAVMultiZone and
-      typSecOut==Buildings.Controls.OBC.ASHRAE.G36.Types.OutdoorAirSection.DedicatedDampersPressure and
       stdVen==Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.California_Title_24));
 
 initial equation
@@ -107,5 +106,15 @@ initial equation
 <p>
 This partial class provides a standard interface for multiple-zone VAV controllers.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Enabled <code>have_CO2Sen</code> for all outdoor air section configurations under
+California Title 24.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end PartialControllerVAVMultizone;

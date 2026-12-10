@@ -100,6 +100,18 @@ block EnableDevices
     "Constant true"
     annotation (Placement(transformation(extent={{-60,-120},{-40,-100}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Logical.Not notPla
+    "Plant disabled"
+    annotation (Placement(transformation(extent={{-100,80},{-80,100}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrPro
+    "Clear plant enabling latch when plant disables or stage changes"
+    annotation (Placement(transformation(extent={{-40,76},{-20,96}})));
+  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold chiMod(
+    final t=0)
+    "True when initial stage is in chiller mode"
+    annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
+
 equation
   connect(uIni, intEqu1.u1) annotation (Line(points={{-180,60},{-102,60}},
           color={255,127,0}));
@@ -133,10 +145,18 @@ equation
           0},{60,-120},{98,-120}},color={255,0,255}));
   connect(and3.y, yLeaChi)
     annotation (Line(points={{122,-120},{180,-120}},color={255,0,255}));
-  connect(not1.y,enaPro. clr) annotation (Line(points={{-38,60},{-20,60},{-20,94},
-          {-2,94}}, color={255,0,255}));
-  connect(intChiMod.y, and1.u1)
-    annotation (Line(points={{-18,30},{98,30}}, color={255,0,255}));
+  connect(uPla, notPla.u) annotation (Line(points={{-180,100},{-120,100},{-120,
+          90},{-102,90}}, color={255,0,255}));
+  connect(not1.y, clrPro.u1) annotation (Line(points={{-38,60},{-46,60},{-46,86},
+          {-42,86}}, color={255,0,255}));
+  connect(notPla.y, clrPro.u2) annotation (Line(points={{-78,90},{-60,90},{-60,
+          78},{-42,78}}, color={255,0,255}));
+  connect(clrPro.y, enaPro.clr) annotation (Line(points={{-18,86},{-10,86},{-10,
+          94},{-2,94}}, color={255,0,255}));
+  connect(uIni, chiMod.u) annotation (Line(points={{-180,60},{-120,60},{-120,0},
+          {-42,0}}, color={255,127,0}));
+  connect(chiMod.y, and1.u1) annotation (Line(points={{-18,0},{40,0},{40,30},{
+          98,30}}, color={255,0,255}));
   connect(enaPro.y, yLeaPriChiPum) annotation (Line(points={{22,100},{80,100},{80,
           -30},{180,-30}},    color={255,0,255}));
   connect(enaPro.y, yLeaConPum) annotation (Line(points={{22,100},{80,100},{80,-60},
@@ -195,6 +215,13 @@ once the lead pumps are proven on, enable lead chiller.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Cleared <code>enaPro</code> when <code>uPla</code> becomes false, and checked
+<code>uIni &gt; 0</code> for chiller mode.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 20, 2022, by Jianjun Hu:<br/>
 First implementation.

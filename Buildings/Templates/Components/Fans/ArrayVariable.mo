@@ -56,6 +56,11 @@ model ArrayVariable "Fan array - Variable speed"
         extent={{10,-10},{-10,10}},
         rotation=0,
         origin={-70,80})));
+protected
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant nFanRea(
+    final k=max(1, nFan))
+    "Number of parallel fans"
+    annotation (Placement(transformation(extent={{-50,14},{-30,34}})));
 equation
   connect(sigSta.y, sigCon.u2)
     annotation (Line(points={{-18,50},{-14,50},{-14,54},{-6,54},{-6,52}},
@@ -82,14 +87,14 @@ equation
   connect(conCom.y1One, sigSta.u) annotation (Line(points={{-58,56},{-46,56},{
           -46,50},{-42,50}},
                          color={255,0,255}));
-  connect(conCom.nUniOnBou, mulOut.u) annotation (Line(points={{-58,44},{-50,44},
-          {-50,24},{32,24},{32,6},{38,6}}, color={0,0,127}));
+  connect(nFanRea.y, mulOut.u) annotation (Line(points={{-28,24},{32,24},{32,6},
+          {38,6}}, color={0,0,127}));
   connect(mulInl.u, mulOut.uInv) annotation (Line(points={{-82,6},{-90,6},{-90,20},
           {70,20},{70,6},{61,6}}, color={0,0,127}));
   connect(sigCon.y, fan.y)
     annotation (Line(points={{0,28},{0,12}}, color={0,0,127}));
-  connect(conCom.nUniOn, pow.u1) annotation (Line(points={{-58,50},{-50,50},{
-          -50,70},{60,70},{60,56},{68,56}},
+  connect(nFanRea.y, pow.u1) annotation (Line(points={{-28,24},{-24,24},{-24,70},
+          {60,70},{60,56},{68,56}},
                                         color={0,0,127}));
   connect(fan.P, pow.u2)
     annotation (Line(points={{11,9},{20,9},{20,44},{68,44}}, color={0,0,127}));
@@ -126,6 +131,14 @@ A unique status signal <code>y1_actual</code> (Boolean) is returned.<br/>
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>mulOut.u</code> and <code>pow.u1</code> to the constant fan count
+<code>max(1, nFan)</code> to avoid discontinuous flow and power changes during
+fan ramp-down and ramp-up.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 17, 2026, by Antoine Gautier:<br/>
 Refactored to use a compiler-friendly mover model. This is for

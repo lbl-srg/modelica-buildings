@@ -81,7 +81,7 @@ block Limits "Single zone VAV AHU minimum outdoor air control - damper position 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput VOutMinSet_flow(
     final unit="m3/s",
     final quantity="VolumeFlowRate",
-    final min=VOutMin_flow,
+    final min=0,
     final max=VOutDes_flow)
     "Minimum outdoor airflow setpoint"
     annotation (Placement(transformation(extent={{-200,160},{-160,200}}),
@@ -143,10 +143,12 @@ protected
     "OA damper position to supply design outdoor airflow at maximum fan speed"
     annotation (Placement(transformation(extent={{-140,10},{-120,30}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant minVOutSig(
-    final k=VOutMin_flow) "Minimum outdoor airflow rate"
+    final k=VOutMin_flow,
+    y(final unit="m3/s")) "Minimum outdoor airflow rate"
     annotation (Placement(transformation(extent={{20,170},{40,190}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant desVOutSig(
-    final k=VOutDes_flow) "Design outdoor airflow rate"
+    final k=VOutDes_flow,
+    y(final unit="m3/s")) "Design outdoor airflow rate"
     annotation (Placement(transformation(extent={{40,90},{60,110}})));
   Buildings.Controls.OBC.CDL.Reals.Line yDam_VOutMin_curSpe(
     final limitBelow=true,
@@ -189,21 +191,45 @@ protected
   Buildings.Controls.OBC.CDL.Logical.And and2 "Logical and"
     annotation (Placement(transformation(extent={{-60,-80},{-40,-60}})));
   Buildings.Controls.OBC.CDL.Reals.Switch enaDis2
-    "Zero minimum damper position when the min OA is near zero"
+    "Set minimum damper position to physical minimum when the min OA is near zero"
     annotation (Placement(transformation(extent={{120,-170},{140,-150}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer(
-    final k=0)
-    "Zero minimum damper position"
-    annotation (Placement(transformation(extent={{80,-200},{100,-180}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold noZerMin(
     final t=floHys,
     final h=0.5*floHys) "Check if the min OA is greater than zero"
     annotation (Placement(transformation(extent={{20,-170},{40,-150}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant epsFlo(
+    final k=1e-6,
+    y(final unit="m3/s"))
+    "Minimum positive flow difference to prevent division by zero";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant floHysSig(
+    final k=floHys,
+    y(final unit="m3/s"))
+    "Near zero flow threshold";
+  Buildings.Controls.OBC.CDL.Reals.Max tolFlo
+    "Positive flow difference threshold";
+  Buildings.Controls.OBC.CDL.Reals.Add minDesVOut
+    "Minimum upper support point for outdoor airflow interpolation";
+  Buildings.Controls.OBC.CDL.Reals.Max maxDesVOut
+    "Upper support point for outdoor airflow interpolation";
+  Buildings.Controls.OBC.CDL.Reals.Subtract subDesMin
+    "Difference between design and minimum outdoor airflow rates";
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greDesMin(
+    final t=floHys,
+    final h=0.5*floHys)
+    "Check if design outdoor airflow exceeds minimum outdoor airflow";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiDesMin
+    "Bypass airflow interpolation when design and minimum outdoor airflows are equal";
 
 equation
   connect(minVOutSig.y, minVOutSetCurFanSpePos.x1)
     annotation (Line(points={{42,180},{90,180},{90,128},{98,128}},color={0,0,127}));
-  connect(desVOutSig.y, minVOutSetCurFanSpePos.x2)
+  connect(epsFlo.y, tolFlo.u1);
+  connect(floHysSig.y, tolFlo.u2);
+  connect(minVOutSig.y, minDesVOut.u1);
+  connect(tolFlo.y, minDesVOut.u2);
+  connect(desVOutSig.y, maxDesVOut.u1);
+  connect(minDesVOut.y, maxDesVOut.u2);
+  connect(maxDesVOut.y, minVOutSetCurFanSpePos.x2)
     annotation (Line(points={{62,100},{80,100},{80,116},{98,116}},color={0,0,127}));
   connect(yDam_VOutMin_curSpe.y, minVOutSetCurFanSpePos.f1)
     annotation (Line(points={{62,140},{80,140},{80,124},{98,124}}, color={0,0,127}));
@@ -235,7 +261,13 @@ equation
     annotation (Line(points={{2,-70},{40,-70},{40,-110},{78,-110}}, color={255,0,255}));
   connect(outDamPhyPosMinSig.y, enaDis.u1)
     annotation (Line(points={{42,0},{68,0},{68,-102},{78,-102}}, color={0,0,127}));
-  connect(minVOutSetCurFanSpePos.y, enaDis.u3)
+  connect(desVOutSig.y, subDesMin.u1);
+  connect(minVOutSig.y, subDesMin.u2);
+  connect(subDesMin.y, greDesMin.u);
+  connect(minVOutSetCurFanSpePos.y, swiDesMin.u1);
+  connect(greDesMin.y, swiDesMin.u2);
+  connect(yDam_VOutMin_curSpe.y, swiDesMin.u3);
+  connect(swiDesMin.y, enaDis.u3)
     annotation (Line(points={{122,120},{130,120},{130,20},{60,20},{60,-118},{78,
           -118}}, color={0,0,127}));
   connect(outDamPhyPosMinSig.y, enaDis1.u1)
@@ -265,7 +297,7 @@ equation
           110,-152},{118,-152}}, color={0,0,127}));
   connect(enaDis2.y, yOutDam_min) annotation (Line(points={{142,-160},{150,-160},
           {150,-40},{180,-40}}, color={0,0,127}));
-  connect(zer.y, enaDis2.u3) annotation (Line(points={{102,-190},{110,-190},{110,
+  connect(outDamPhyPosMinSig.y, enaDis2.u3) annotation (Line(points={{102,-190},{110,-190},{110,
           -168},{118,-168}}, color={0,0,127}));
 
   connect(intLesEqu.y, and1.u1) annotation (Line(points={{-78,-90},{-74,-90},{-74,
@@ -433,8 +465,8 @@ between <code>yDam_VOutMin_curSpe</code> and <code>yDam_VOutDes_curSpe</code>, p
 <code>VOutMinSet_flow</code> to <code>VOutDes_flow</code> and <code>VOutMin_flow</code>.
 </li>
 <li>
-If outdoor airflow setpoint <code>VOutMinSet_flow</code> is zero, <code>yOutDamPosMin</code>
-should be zero.
+If outdoor airflow setpoint <code>VOutMinSet_flow</code> is zero, <code>yOutDam_min</code>
+should be equal to <code>outDamPhy_min</code>.
 </li>
 </ol>
 <p>
@@ -447,6 +479,12 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/SingleZ
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Relaxed lower bound on <code>VOutMinSet_flow</code> to zero, enforced <code>outDamPhy_min</code> when <code>VOutMinSet_flow</code> is near zero, and guarded <code>minVOutSetCurFanSpePos</code> against division by zero when <code>VOutDes_flow</code> equals <code>VOutMin_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>
 Because of the removal of <code>Logical.And3</code> based on ASHRAE 231P,

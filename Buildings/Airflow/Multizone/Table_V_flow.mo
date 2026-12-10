@@ -2,6 +2,11 @@ within Buildings.Airflow.Multizone;
 model Table_V_flow
   "Volume flow(y-axis) vs Pressure(x-axis) cubic spline fit model based on table data, with last two points linearly interpolated"
   extends Buildings.Airflow.Multizone.Table_m_flow(
+    m_flow = (rho/rho_default)*Buildings.Utilities.Math.Functions.interpolate(
+      u=dp,
+      xd=dpMea_nominal,
+      yd=mMea_flow_nominal,
+      d=d),
     final mMea_flow_nominal = VMea_flow_nominal*rho_default);
 
   parameter Modelica.Units.SI.VolumeFlowRate VMea_flow_nominal[:]
@@ -46,6 +51,12 @@ National Institute of Standards and Technology, NIST TN 1887, Sep. 2015. doi:
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled <code>m_flow</code> by <code>rho/rho_default</code> so that <code>V_flow</code> matches the tabulated data when <code>useDefaultProperties</code> is <code>false</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 2, 2022, by Michael Wetter:<br/>
 Revised implementation.<br/>

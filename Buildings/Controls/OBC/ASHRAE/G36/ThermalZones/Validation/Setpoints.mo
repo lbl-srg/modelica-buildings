@@ -111,9 +111,9 @@ equation
           58},{108,58}},   color={0,0,127}));
   connect(winSta.y, not2.u)
     annotation (Line(points={{62,-90},{68,-90}}, color={255,0,255}));
-  connect(not2.y, swi1.u2) annotation (Line(points={{92,-90},{100,-90},{100,0},{
+  connect(winSta.y, swi1.u2) annotation (Line(points={{62,-90},{65,-90},{65,0},{
           -40,0},{-40,-20},{-22,-20}}, color={255,0,255}));
-  connect(not2.y, swi2.u2) annotation (Line(points={{92,-90},{100,-90},{100,0},{
+  connect(winSta.y, swi2.u2) annotation (Line(points={{62,-90},{65,-90},{65,0},{
           -40,0},{-40,20},{-22,20}}, color={255,0,255}));
   connect(not2.y, TZonSet.u1Win) annotation (Line(points={{92,-90},{100,-90},{100,
           42},{108,42}}, color={255,0,255}));
@@ -130,6 +130,13 @@ for a change of zone setpoint temperature.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>winSta.y</code> to <code>swi1.u2</code> and <code>swi2.u2</code> so that
+local setpoint adjustments are zeroed when the window is open rather than when it is closed.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 19, 2017, by Jianjun Hu:<br/>
 First implementation.

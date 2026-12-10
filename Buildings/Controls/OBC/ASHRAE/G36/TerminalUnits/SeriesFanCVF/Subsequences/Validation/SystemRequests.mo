@@ -14,7 +14,8 @@ model SystemRequests
     "Generate data for setpoint"
     annotation (Placement(transformation(extent={{-60,70},{-40,90}})));
   Buildings.Controls.OBC.CDL.Discrete.UnitDelay TCooSet(
-    final samplePeriod=1800) "Cooling setpoint temperature"
+    final samplePeriod=1800,
+    final y_start=296.15) "Cooling setpoint temperature"
     annotation (Placement(transformation(extent={{-20,70},{0,90}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Sin TZon(
     final freqHz=1/7200,
@@ -106,6 +107,12 @@ for generating system requests.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>y_start=296.15</code> on <code>TCooSet</code> to avoid initializing the cooling setpoint to <code>0</code> K.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 10, 2022, by Jianjun Hu:<br/>
 First implementation.

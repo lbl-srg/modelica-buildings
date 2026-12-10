@@ -51,8 +51,8 @@ coefficient of heat transfer. When using area-weighted coefficients, the impact
 is of minor importance for typical values.
 </p>
 <p>If a sunblind is present, the current status (closed = 1 and open = 0) is
-considered by multiplying the long-wave correction terms for windows with the
-status variable minus one. The sunblind status is defined per orientation.
+considered by multiplying the long-wave correction terms for windows with one
+minus the status variable. The sunblind status is defined per orientation.
 </p>
 <p>The correction term for short-wave radiation does not count for windows and
 is calculated with the help of the solar radiation for the specific orientations
@@ -90,6 +90,16 @@ simulations at urban scale using Modelica. <i>Proceedings of the 10th
 International Modelica Conference</i>, p. 125-133, Lund, Sweden. Mar. 10-12,
 2014. <a href=\"http://www.ep.liu.se/ecp/096/013/ecp14096013.pdf\">
 http://www.ep.liu.se/ecp/096/013/ecp14096013.pdf</a></p>
+</html>",
+  revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected the sign description of the sunblind factor for window long-wave radiation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end UsersGuide;
 

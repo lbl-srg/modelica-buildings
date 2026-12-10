@@ -138,9 +138,9 @@ equation
   connect(intWallRC.port_a, resIntWallFloor.port_a)
     annotation (Line(points={{182,-40},{182,-40},{168,-40},{168,-90},{168,-106},
     {194,-106}}, color={191,0,0}));
-  connect(resFloorWin.port_b, resExtWallFloor.port_b)
-    annotation (Line(points={{-80,-120},{-80,-120},{-80,-132},{-144,-132},{-144,
-    -121}}, color={191,0,0}));
+  connect(resFloorWin.port_b, floorRC.port_a)
+    annotation (Line(points={{-80,-120},{-80,-132},{-10.9091,-132},{-10.9091,
+    -136}}, color={191,0,0}));
   connect(resExtWallFloor.port_a, convExtWall.solid)
     annotation (Line(
     points={{-144,-101},{-144,-40},{-114,-40}}, color={191,0,0}));
@@ -177,6 +177,12 @@ equation
     textString="3")}),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>resFloorWin.port_b</code> directly to <code>floorRC.port_a</code> instead of <code>resExtWallFloor.port_b</code> so floor-to-window radiative heat transfer remains active when <code>ATotExt</code> is zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 7, 2022, by Michael Wetter:<br/>
 Removed <code>massDynamics</code>.<br/>

@@ -14,8 +14,8 @@ record ExteriorWallCase680 =
         nStaRef=nStaRef),Buildings.HeatTransfer.Data.Solids.Generic(
         x=0.25,
         k=0.040,
-        c=1400,
-        d=10,
+        c=840,
+        d=12,
         nStaRef=nStaRef),Buildings.HeatTransfer.Data.Solids.Generic(
         x=0.012,
         k=0.160,
@@ -31,4 +31,14 @@ record ExteriorWallCase680 =
 <p>
 This construction is for the exterior wall of the Case 680.
 </p>
+</html>",
+  revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected specific heat capacity <code>c</code> and mass density <code>d</code> of the fiberglass quilt layer in <code>material[2]</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));

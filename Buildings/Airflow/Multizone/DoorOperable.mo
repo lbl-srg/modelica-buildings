@@ -2,8 +2,8 @@ within Buildings.Airflow.Multizone;
 model DoorOperable
   "Door model for bi-directional air flow between rooms that can be open or closed"
   extends Buildings.Airflow.Multizone.BaseClasses.Door(
-    final vAB = VAB_flow/A,
-    final vBA = VBA_flow/A);
+    final vAB = VAB_flow/noEvent(max(A, Modelica.Constants.small)),
+    final vBA = VBA_flow/noEvent(max(A, Modelica.Constants.small)));
 
   parameter Real CDOpe=0.65 "Discharge coefficient of open door"
     annotation (Dialog(group="Open door"));
@@ -54,8 +54,8 @@ protected
     sqrt(Modelica.Constants.g_n /(Medium.T_default*conTP) * hOpe)
     "Constant coefficient for buoyancy driven air flow rate";
 
-  parameter Modelica.Units.SI.MassFlowRate m_flow_turbulent=CVal[1]*rho_default
-      *sqrt(dp_turbulent)
+  parameter Modelica.Units.SI.MassFlowRate m_flow_turbulent=CVal[1]/3*
+      rho_default*sqrt(dp_turbulent)
     "Mass flow rate where regularization to laminar flow occurs for temperature-driven flow";
 
   Modelica.Units.SI.VolumeFlowRate VABpOpeClo_flow[2](each nominal=0.001)
@@ -165,7 +165,7 @@ with the parameters <code>CDOpe</code> and <code>mOpe</code>.
 The actual air flow rate is computed as
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-V&#775;<sub>clo</sub> = (y-1) V&#775;<sub>clo</sub> + y V&#775;<sub>ope</sub>,
+V&#775; = (1-y) V&#775;<sub>clo</sub> + y V&#775;<sub>ope</sub>,
 </p>
 <p>
 where <i>y &isin; [0, 1]</i> is the control signal.
@@ -196,6 +196,12 @@ November, 2002.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded <code>vAB</code> and <code>vBA</code> against division by zero when <code>A</code> is zero, corrected factor <i>1/3</i> in <code>m_flow_turbulent</code>, and corrected interpolation equation in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>
 Revised implementation to improve computing efficiency if flow exponent is <i>0.5</i>.<br/>

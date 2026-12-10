@@ -60,7 +60,7 @@ The generalized connector is as follows:
 <span style=\" font-family:'Courier New,courier'; color:#ff0000;\">PhaseSystem.Voltage</span>
 <span style=\" font-family:'Courier New,courier';\"> v[PhaseSystem.n] </span>
 <span style=\" font-family:'Courier New,courier'; color:#006400;\">&quot;Voltage vector&quot;</span>
-<span style=\" font-family:'Courier New,courier';\">;</span
+<span style=\" font-family:'Courier New,courier';\">;</span>
 </p>
 <p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; -qt-user-state:8;\">
 <span style=\" font-family:'Courier New,courier'; color:#0000ff;\">flow </span>
@@ -164,7 +164,7 @@ the homotopy operator during the initialization. The parameter <code>initMode</c
 simplified equation should be used by the homotopy operator:
 </p>
 <ul>
-<li><code>Buildings.Electrical.Types.InitMode.zeroCurrent</code></li>
+<li><code>Buildings.Electrical.Types.InitMode.zero_current</code></li>
 <li><code>Buildings.Electrical.Types.InitMode.linearized</code></li>
 </ul>
 
@@ -266,6 +266,12 @@ Proc. of the 7th Modelica Conference, Bielefeld, Germany, March 2008.<br/>
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>InitMode.zero_current</code> enumeration name and HTML tag.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 15, 2014, by Marco Bonvini:<br/>
 Created User's guide.

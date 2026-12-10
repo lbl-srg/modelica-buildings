@@ -13,7 +13,7 @@ block From_hp "Block that converts power from horsepower to watt"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
 
 protected
-  constant Real k = 0.7457 "Multiplier";
+  constant Real k = 745.7 "Multiplier";
 
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter conv(
     final k = k) "Unit converter"
@@ -57,6 +57,12 @@ Converts power given in horsepower [hp] to watt [W].
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected conversion multiplier <code>k</code> from horsepower to watt.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 29, 2021, by Michael Wetter:<br/>
 Regenerated files with <code>Text</code> annotation using now the <code>textColor</code> attribute

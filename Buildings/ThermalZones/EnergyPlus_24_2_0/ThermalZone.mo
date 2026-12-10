@@ -108,8 +108,13 @@ model ThermalZone
     "Relative humidity"
     annotation (Placement(transformation(extent={{200,-130},{220,-110}}),iconTransformation(extent={{200,90},{220,110}})));
 protected
-  final parameter Modelica.Units.SI.SpecificEnergy h_fg=Medium.enthalpyOfCondensingGas(
-      Medium.T_default) "Latent heat of water vapor";
+  constant Real airChaRat_nominal(final unit="1/s")=3/3600
+    "Nominal air change rate";
+  constant Real volCO2PerMet(final unit="m3/J")=3.82E-8
+    "Volumetric CO2 generation rate per unit metabolic heat gain";
+  final parameter Modelica.Units.SI.SpecificEnergy h_fg=
+    Buildings.Media.Air.enthalpyOfCondensingGas(Medium.T_default)
+    "Latent heat of water vapor";
   final parameter Modelica.Units.SI.Density rhoAir=Medium.density(Medium.setState_pTX(
       Medium.p_default,
       Medium.T_default,
@@ -120,8 +125,15 @@ protected
       Medium.T_default,
       Medium.X_default))
       "Specific heat capacity of air at default medium state";
-  final parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=V*3/3600
+  final parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=V*rhoAir*airChaRat_nominal
     "Nominal mass flow rate (used for regularization)";
+  final parameter Real s[Medium.nXi]={
+    if Modelica.Utilities.Strings.isEqual(
+      string1=Medium.substanceNames[i],
+      string2="Water",
+      caseSensitive=false) then 1 else 0
+    for i in 1:Medium.nXi}
+    "Vector with zero everywhere except where water species is";
   final parameter Boolean setInitialRadiativeHeatGainToZero = building.setInitialRadiativeHeatGainToZero
     "If true, then the radiative heat gain sent from Modelica to EnergyPlus is zero during the model initialization"
     annotation (Dialog(tab="Advanced"), Evaluate=true);
@@ -158,7 +170,7 @@ protected
     final C_nominal=C_nominal,
     final mSenFac=mSenFac,
     final use_mWat_flow=Medium.nXi > 0,
-    final use_C_flow=use_C_flow,
+    final use_C_flow=Medium.nC > 0,
     final fluidVolume=V,
     final nPorts=nPorts)
     "Air volume of the thermal zone"
@@ -194,22 +206,26 @@ protected
     "Name of trace substance";
   final parameter Modelica.Units.SI.MolarMass MM=Modelica.Media.IdealGases.Common.SingleGasesData.CO2.MM
     "Molar mass of the trace substance";
+  Modelica.Blocks.Sources.Constant CZero_flow[Medium.nC](
+    each final k=0) if not use_C_flow and Medium.nC > 0
+    "Zero trace substance flow rate when external input is disabled"
+    annotation (Placement(transformation(extent={{-160,-94},{-140,-74}})));
   Modelica.Blocks.Routing.Replicator QPeaRep(
-    nout=Medium.nC) if use_C_flow
+    nout=Medium.nC) if Medium.nC > 0
     "Replicator to convert QPea_flow into a vector"
     annotation (Placement(transformation(extent={{-120,-120},{-100,-100}})));
   Modelica.Blocks.Math.Add CTot_flow[Medium.nC](
     each final k1=1,
-    final k2={
+    final k2(each unit="kg/J")={
       if
         (Modelica.Utilities.Strings.isEqual(
         string1=Medium.extraPropertiesNames[i],
         string2=substanceName,
         caseSensitive=false)) then
-        3.82E-8*Modelica.Media.IdealGases.Common.SingleGasesData.CO2.MM/Modelica.Media.IdealGases.Common.SingleGasesData.Air.MM
+        rhoAir*volCO2PerMet*MM/Modelica.Media.IdealGases.Common.SingleGasesData.Air.MM
       else
         0 for i in 1:Medium.nC},
-    u1(each final unit="W")) if use_C_flow
+    u2(each final unit="W")) if Medium.nC > 0
     "Total trace substance flow rate"
     annotation (Placement(transformation(extent={{-80,-100},{-60,-80}})));
   Buildings.Fluid.Sensors.MassFlowRate senMasFlo[nPorts](
@@ -248,6 +264,14 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Divide X_w
     "Water vapor mass fraction per kg total air"
     annotation (Placement(transformation(extent={{40,-32},{60,-12}})));
+  Modelica.Blocks.Sources.RealExpression XiWat(
+    y(final unit="kg/kg")=s*vol.XiOut)
+    "Water vapor mass fraction per kg total air"
+    annotation (Placement(transformation(extent={{16,-54},{36,-34}})));
+  Modelica.Blocks.Sources.RealExpression mWat(
+    y(final unit="kg")=s*vol.mXiOut)
+    "Water vapor mass in control volume"
+    annotation (Placement(transformation(extent={{16,-82},{36,-62}})));
   Buildings.HeatTransfer.Sources.PrescribedTemperature preRadTem
     "Prescribed radiative temperature"
     annotation (Placement(transformation(extent={{-40,50},{-20,70}})));
@@ -290,6 +314,8 @@ equation
     annotation (Line(points={{-59,-90},{-26,-90},{-26,-74},{-12,-74}},color={0,0,127}));
   connect(C_flow,CTot_flow.u1)
     annotation (Line(points={{-220,-120},{-142,-120},{-142,-84},{-82,-84}},color={0,0,127}));
+  connect(CZero_flow.y,CTot_flow.u1)
+    annotation (Line(points={{-139,-84},{-82,-84}},color={0,0,127}));
   for i in 1:nPorts loop
     connect(ports[i],senMasFlo[i].port_a)
       annotation (Line(points={{0,-150},{0,-120}},color={0,127,255}));
@@ -312,12 +338,12 @@ equation
     annotation (Line(points={{61,0},{210,0}},color={0,0,127}));
   connect(heaFloSen.Q_flow,vol.Q_flow)
     annotation (Line(points={{-30,-11},{-30,-64},{-12,-64}},color={0,0,127}));
-  connect(vol.XiOut[1],fmuZon.X_w)
-    annotation (Line(points={{0,-59},{0,-44},{78,-44}},                  color={0,0,127}));
+  connect(XiWat.y,fmuZon.X_w)
+    annotation (Line(points={{37,-44},{78,-44}},color={0,0,127}));
   connect(X_w.y,relHum.X_w)
     annotation (Line(points={{62,-22},{64,-22},{64,22},{159,22}},color={0,0,127}));
-  connect(vol.mXiOut[1],X_w.u1)
-    annotation (Line(points={{11,-72},{20,-72},{20,-16},{38,-16}},color={0,0,127}));
+  connect(mWat.y,X_w.u1)
+    annotation (Line(points={{37,-72},{38,-72},{38,-16}},color={0,0,127}));
   connect(vol.mOut,X_w.u2)
     annotation (Line(points={{11,-64},{24,-64},{24,-28},{38,-28}},color={0,0,127}));
   connect(TFlu.y,relHum.T)
@@ -575,6 +601,12 @@ is not possible.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Enabled occupant CO2 emissions in <code>vol</code> whenever <code>Medium.nC</code> is positive, included air density <code>rhoAir</code> and unit attributes in <code>CTot_flow</code> and <code>m_flow_nominal</code>, and generalized water vapor extraction and <code>h_fg</code> for media with <code>Medium.nXi</code> equal to zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 30, 2026, by Michael Wetter:<br/>
 Added check for air pressure to be within reasonable limits.<br/>

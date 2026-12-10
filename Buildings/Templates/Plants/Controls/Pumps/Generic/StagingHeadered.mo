@@ -183,13 +183,15 @@ block StagingHeadered
     annotation(Placement(transformation(extent={{-70,-110},{-50,-90}})));
   Utilities.PlaceholderLogical phValInlIso[nEqu](
     each final have_inp=have_valInlIso,
-    each final have_inpPh=true)
+    each final have_inpPh=have_valOutIso,
+    each final u_internal=false)
     if is_pri and is_hdr
     "Placeholder value if signal is not available"
     annotation(Placement(transformation(extent={{-130,-90},{-110,-70}})));
   Utilities.PlaceholderLogical phValOutIso[nEqu](
     each final have_inp=have_valOutIso,
-    each final have_inpPh=true)
+    each final have_inpPh=have_valInlIso,
+    each final u_internal=false)
     if is_pri and is_hdr
     "Placeholder value if signal is not available"
     annotation(Placement(transformation(extent={{-130,-130},{-110,-110}})));
@@ -234,7 +236,19 @@ block StagingHeadered
     "Lead headered primary pump status to event sequencing logic" annotation (
       Placement(transformation(extent={{160,40},{200,80}}), iconTransformation(
           extent={{100,20},{140,60}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant conValIso(
+    final k=not (is_pri and is_hdr) or have_valInlIso or have_valOutIso)
+    "Check that headered primary pumps have isolation valves"
+    annotation(Placement(transformation(extent={{-130,-170},{-110,-150}})));
+  Buildings.Controls.OBC.CDL.Utilities.Assert assValIso(
+    message="Headered primary pump staging requires at least inlet or outlet equipment isolation valves.")
+    "Assert valid isolation valve configuration"
+    annotation(Placement(transformation(extent={{-90,-170},{-70,-150}})));
 equation
+  connect(conValIso.y, assValIso.u)
+    annotation(Line(points={{-108,-160},{-92,-160}},
+      color={255,0,255}));
   connect(u1Pum_actual, staHdrDp.u1_actual)
     annotation(Line(points={{-180,40},{-152,40},{-152,8},{-132,8}},
       color={255,0,255}));
@@ -418,6 +432,12 @@ annotation(defaultComponentName="staPum",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Guarded placeholder inputs of <code>phValInlIso</code> and <code>phValOutIso</code> when neither isolation valve is present and added configuration assertion <code>assValIso</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     May 31, 2024, by Antoine Gautier:<br />
     Added failsafe conditions for headered variable speed pumps using ∆p pump

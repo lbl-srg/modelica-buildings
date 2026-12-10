@@ -420,19 +420,38 @@ protected
     annotation (Placement(transformation(extent={{120,100},{140,120}})));
   Buildings.Controls.OBC.CDL.Reals.Max max2 "Nominal flow"
     annotation (Placement(transformation(extent={{200,120},{220,140}})));
-  Buildings.Controls.OBC.CDL.Logical.TrueFalseHold truFalHol(
-    final trueHoldDuration=600,
-    final falseHoldDuration=0)
-    "Hold true input for certain time"
-    annotation (Placement(transformation(extent={{-220,-250},{-200,-230}})));
-  Buildings.Controls.OBC.CDL.Logical.TrueFalseHold truFalHol1(
-    final trueHoldDuration=600,
-    final falseHoldDuration=0)
-    "Hold true input for certain time"
-    annotation (Placement(transformation(extent={{-240,160},{-220,180}})));
   Buildings.Controls.OBC.CDL.Logical.Or or4
     "Check if the airflow setpoint should be overridden"
     annotation (Placement(transformation(extent={{0,280},{20,300}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swi7
+    "Apply minimum discharge temperature floor in occupied heating"
+    annotation (Placement(transformation(extent={{-65,-200},{-45,-180}})));
+  Buildings.Controls.OBC.CDL.Reals.LessThreshold zerVal(
+    final t=looHys,
+    final h=0.5*looHys)
+    "Check if valve controller output is near zero"
+    annotation (Placement(transformation(extent={{55,-220},{75,-200}})));
+  Buildings.Controls.OBC.CDL.Logical.Pre preZerVal
+    "Break algebraic loop on valve near-zero check"
+    annotation (Placement(transformation(extent={{55,-180},{75,-160}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notLow
+    "Check if discharge air temperature is above minimum"
+    annotation (Placement(transformation(extent={{-210,-70},{-190,-50}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notOcc
+    "Check if operation mode is not occupied"
+    annotation (Placement(transformation(extent={{-170,-450},{-150,-430}})));
+  Buildings.Controls.OBC.CDL.Logical.And and3
+    "Clear low-limit loop when temperature recovers and valve is closed"
+    annotation (Placement(transformation(extent={{-150,-70},{-130,-50}})));
+  Buildings.Controls.OBC.CDL.Logical.Or or5
+    "Clear low-limit loop when unoccupied or in heating state"
+    annotation (Placement(transformation(extent={{-150,-100},{-130,-80}})));
+  Buildings.Controls.OBC.CDL.Logical.Or or6
+    "Combined clear signal for low-limit protection latch"
+    annotation (Placement(transformation(extent={{-115,-85},{-95,-65}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch latLow
+    "Latch occupied low discharge temperature protection"
+    annotation (Placement(transformation(extent={{-85,-45},{-65,-25}})));
 
 equation
   connect(uCoo, lin.u)
@@ -534,8 +553,16 @@ equation
           -190},{-220,-168},{-102,-168}}, color={0,0,127}));
   connect(uHea, conTDisHeaSet.u) annotation (Line(points={{-340,-240},{-290,-240},
           {-290,-160},{-102,-160}},     color={0,0,127}));
-  connect(conTDisHeaSet.y, swi3.u1) annotation (Line(points={{-78,-160},{-60,-160},
-          {-60,-202},{-42,-202}}, color={0,0,127}));
+  connect(conTDisHeaSet.y, max1.u1) annotation (Line(points={{-78,-160},{-110,-160},
+          {-110,-234},{-102,-234}}, color={0,0,127}));
+  connect(max1.y, swi7.u1) annotation (Line(points={{-78,-240},{-72,-240},{-72,
+          -182},{-67,-182}}, color={0,0,127}));
+  connect(isOcc.y, swi7.u2) annotation (Line(points={{-198,-440},{-150,-440},{-150,
+          -190},{-67,-190}}, color={255,0,255}));
+  connect(conTDisHeaSet.y, swi7.u3) annotation (Line(points={{-78,-160},{-72,-160},
+          {-72,-198},{-67,-198}}, color={0,0,127}));
+  connect(swi7.y, swi3.u1) annotation (Line(points={{-43,-190},{-42,-202}},
+          color={0,0,127}));
   connect(swi3.y, conVal.u_s)
     annotation (Line(points={{-18,-210},{16,-210}}, color={0,0,127}));
   connect(TDis, conVal.u_m) annotation (Line(points={{-340,-30},{-280,-30},{
@@ -546,6 +573,10 @@ equation
           {98,-140}},color={255,0,255}));
   connect(conVal.y, swi4.u1) annotation (Line(points={{40,-210},{60,-210},{60,
           -132},{98,-132}}, color={0,0,127}));
+  connect(conVal.y, zerVal.u)
+    annotation (Line(points={{40,-210},{53,-210}}, color={0,0,127}));
+  connect(zerVal.y, preZerVal.u) annotation (Line(points={{77,-210},{82,-210},{82,
+          -170},{53,-170}}, color={255,0,255}));
   connect(conZer2.y, swi4.u3) annotation (Line(points={{-18,10},{20,10},{20,-148},
           {98,-148}},color={0,0,127}));
   connect(conZer2.y, watValPosUno.u1) annotation (Line(points={{-18,10},{20,10},
@@ -558,10 +589,30 @@ equation
     annotation (Line(points={{-258,-440},{-222,-440}}, color={255,127,0}));
   connect(lowMin.y, and1.u1) annotation (Line(points={{-238,-30},{-122,-30}},
           color={255,0,255}));
+  connect(lowMin.y, notLow.u) annotation (Line(points={{-238,-30},{-220,-30},{
+          -220,-60},{-212,-60}}, color={255,0,255}));
   connect(isOcc.y, and1.u2) annotation (Line(points={{-198,-440},{-150,-440},{-150,
           -38},{-122,-38}},    color={255,0,255}));
-  connect(and1.y, or2.u1) annotation (Line(points={{-98,-30},{-80,-30},{-80,-60},
-          {-62,-60}},color={255,0,255}));
+  connect(isOcc.y, notOcc.u)
+    annotation (Line(points={{-198,-440},{-172,-440}}, color={255,0,255}));
+  connect(notLow.y, and3.u1)
+    annotation (Line(points={{-188,-60},{-152,-60}}, color={255,0,255}));
+  connect(preZerVal.y, and3.u2) annotation (Line(points={{77,-170},{85,-170},{85,
+          -95},{-160,-95},{-160,-68},{-152,-68}}, color={255,0,255}));
+  connect(notOcc.y, or5.u1) annotation (Line(points={{-148,-440},{-140,-440},{
+          -140,-90},{-152,-90}}, color={255,0,255}));
+  connect(greThr2.y, or5.u2) annotation (Line(points={{-238,-240},{-190,-240},{
+          -190,-98},{-152,-98}}, color={255,0,255}));
+  connect(or5.y, or6.u1) annotation (Line(points={{-128,-90},{-120,-90},{-120,
+          -75},{-117,-75}}, color={255,0,255}));
+  connect(and3.y, or6.u2) annotation (Line(points={{-128,-60},{-120,-60},{-120,
+          -83},{-117,-83}}, color={255,0,255}));
+  connect(and1.y, latLow.u)
+    annotation (Line(points={{-98,-30},{-87,-35}}, color={255,0,255}));
+  connect(or6.y, latLow.clr) annotation (Line(points={{-93,-75},{-90,-75},{-90,
+          -41},{-87,-41}}, color={255,0,255}));
+  connect(latLow.y, or2.u1) annotation (Line(points={{-63,-35},{-60,-35},{-60,-60},
+          {-62,-60}}, color={255,0,255}));
   connect(swi3.y, TDisSet) annotation (Line(points={{-18,-210},{0,-210},{0,-160},
           {340,-160}},color={0,0,127}));
   connect(unOcc.y, isUno.u1)
@@ -574,8 +625,6 @@ equation
           {240,-20},{278,-20}}, color={255,0,255}));
   connect(isUno.y, watValPosUno.u2) annotation (Line(points={{122,-440},{240,-440},
           {240,-100},{278,-100}}, color={255,0,255}));
-  connect(TSupSet, max1.u1) annotation (Line(points={{-340,-100},{-140,-100},{-140,
-          -234},{-102,-234}}, color={0,0,127}));
   connect(lowDisAirTem.y, max1.u2) annotation (Line(points={{-158,-240},{-140,-240},
           {-140,-246},{-102,-246}}, color={0,0,127}));
   connect(oveFloSet,forZerFlo. u1)
@@ -640,26 +689,22 @@ equation
           {228,144},{238,144}}, color={0,0,127}));
   connect(max2.y, VDis_flowNor.u2) annotation (Line(points={{222,130},{228,130},
           {228,74},{238,74}}, color={0,0,127}));
-  connect(greThr2.y, truFalHol.u)
-    annotation (Line(points={{-238,-240},{-222,-240}}, color={255,0,255}));
-  connect(greThr1.y, truFalHol1.u)
-    annotation (Line(points={{-258,170},{-242,170}}, color={255,0,255}));
-  connect(truFalHol1.y, not1.u) annotation (Line(points={{-218,170},{-200,170},{
+  connect(greThr1.y, not1.u) annotation (Line(points={{-258,170},{-200,170},{
           -200,50},{-182,50}}, color={255,0,255}));
-  connect(truFalHol1.y, and4.u1) annotation (Line(points={{-218,170},{-80,170},{
+  connect(greThr1.y, and4.u1) annotation (Line(points={{-258,170},{-80,170},{
           -80,150},{-62,150}}, color={255,0,255}));
-  connect(truFalHol1.y, swi.u2) annotation (Line(points={{-218,170},{-80,170},{-80,
+  connect(greThr1.y, swi.u2) annotation (Line(points={{-258,170},{-80,170},{-80,
           190},{118,190}}, color={255,0,255}));
-  connect(truFalHol.y, not2.u) annotation (Line(points={{-198,-240},{-190,-240},
+  connect(greThr2.y, not2.u) annotation (Line(points={{-238,-240},{-190,-240},
           {-190,10},{-182,10}}, color={255,0,255}));
-  connect(truFalHol.y, or2.u2) annotation (Line(points={{-198,-240},{-190,-240},
+  connect(greThr2.y, or2.u2) annotation (Line(points={{-238,-240},{-190,-240},
           {-190,-68},{-62,-68}}, color={255,0,255}));
-  connect(truFalHol.y, swi3.u2) annotation (Line(points={{-198,-240},{-190,-240},
+  connect(greThr2.y, swi3.u2) annotation (Line(points={{-238,-240},{-190,-240},
           {-190,-210},{-42,-210}}, color={255,0,255}));
   connect(u1Fan, conDam.trigger) annotation (Line(points={{-340,30},{284,30},{284,
           138}}, color={255,0,255}));
-  connect(max1.y, swi3.u3) annotation (Line(points={{-78,-240},{-60,-240},{-60,
-          -218},{-42,-218}}, color={0,0,127}));
+  connect(lowDisAirTem.y, swi3.u3) annotation (Line(points={{-158,-240},{-60,-240},
+          {-60,-218},{-42,-218}}, color={0,0,127}));
   connect(forMinFlo.y, or4.u2) annotation (Line(points={{-118,380},{-88,380},{-88,
           282},{-2,282}}, color={255,0,255}));
   connect(or3.y, or4.u1) annotation (Line(points={{-38,300},{-20,300},{-20,290},
@@ -950,6 +995,12 @@ when <code>oveFloSet</code> equals to 4, force the zone airflow setpoint
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed 600-second <code>TrueFalseHold</code> blocks on cooling and heating states, set the occupied low-limit setpoint to <code>TDisMin</code> with latched disable logic, and enforced <code>TDisMin</code> as a floor on <code>TDisSet</code> during occupied heating.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 24, 2023, by Jianjun Hu:<br/>
 Added AHU supply fan status for damper position reset.<br/>

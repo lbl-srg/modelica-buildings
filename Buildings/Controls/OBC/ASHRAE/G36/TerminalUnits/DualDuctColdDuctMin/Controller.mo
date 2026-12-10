@@ -451,6 +451,18 @@ block Controller "Controller for dual-duct terminal unit with cold-duct minimum 
     if venStd == Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.California_Title_24
     "Output the minimum outdoor airflow rate setpoint, when using Title 24"
     annotation (Placement(transformation(extent={{-160,100},{-140,120}})));
+protected
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant desMinFlo(
+    final k=VMin_flow)
+    "Design zone minimum airflow rate"
+    annotation (Placement(transformation(extent={{-80,220},{-60,240}})));
+  Buildings.Controls.OBC.CDL.Reals.AddParameter cooMaxTol(
+    final p=0.5*floHys)
+    "Cooling maximum flow with tolerance"
+    annotation (Placement(transformation(extent={{-10,280},{10,300}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notGre
+    "Check that the sum of minimum and heating maximum flow does not exceed cooling maximum flow"
+    annotation (Placement(transformation(extent={{42,260},{56,274}})));
 equation
   connect(TZon, timSupCoo.TZon) annotation (Line(points={{-260,300},{-220,300},{
           -220,286},{-202,286}}, color={0,0,127}));
@@ -583,14 +595,18 @@ equation
           {-56,13},{-2,13}}, color={0,0,127}));
   connect(heaMax.y, add2.u1) annotation (Line(points={{-58,260},{-50,260},{-50,246},
           {-42,246}}, color={0,0,127}));
-  connect(setPoi.VOccZonMin_flow, add2.u2) annotation (Line(points={{-138,154},{
-          -120,154},{-120,234},{-42,234}}, color={0,0,127}));
-  connect(cooMax.y, gre.u1)
-    annotation (Line(points={{-18,290},{18,290}}, color={0,0,127}));
-  connect(add2.y, gre.u2) annotation (Line(points={{-18,240},{0,240},{0,282},{18,
-          282}}, color={0,0,127}));
-  connect(gre.y, assMes.u)
-    annotation (Line(points={{42,290},{58,290}}, color={255,0,255}));
+  connect(desMinFlo.y, add2.u2) annotation (Line(points={{-58,230},{-50,230},{
+          -50,234},{-42,234}}, color={0,0,127}));
+  connect(add2.y, gre.u1) annotation (Line(points={{-18,240},{0,240},{0,290},{18,
+          290}}, color={0,0,127}));
+  connect(cooMax.y, cooMaxTol.u)
+    annotation (Line(points={{-18,290},{-12,290}}, color={0,0,127}));
+  connect(cooMaxTol.y, gre.u2) annotation (Line(points={{12,290},{15,290},{15,
+          282},{18,282}}, color={0,0,127}));
+  connect(gre.y, notGre.u) annotation (Line(points={{42,290},{42,267}},
+      color={255,0,255}));
+  connect(notGre.y, assMes.u) annotation (Line(points={{57,267},{58,267},{58,
+          290}}, color={255,0,255}));
   connect(ppmCO2Set, setPoi.ppmCO2Set) annotation (Line(points={{-260,100},{
           -196,100},{-196,153},{-162,153}}, color={0,0,127}));
   connect(u1Win, minFlo.u1Win) annotation (Line(points={{-260,190},{-180,190},{
@@ -605,8 +621,6 @@ equation
           -192,107},{-162,107}}, color={0,0,127}));
   connect(minFlo.VOccZonMin_flow, actAirSet.VOccMin_flow) annotation (Line(
         points={{-138,107},{-120,107},{-120,88},{-82,88}}, color={0,0,127}));
-  connect(minFlo.VOccZonMin_flow, add2.u2) annotation (Line(points={{-138,107},{
-          -120,107},{-120,234},{-42,234}},  color={0,0,127}));
   connect(setPoi.VAdjPopBreZon_flow, VAdjPopBreZon_flow) annotation (Line(
         points={{-138,158},{80,158},{80,170},{260,170}}, color={0,0,127}));
   connect(setPoi.VAdjAreBreZon_flow, VAdjAreBreZon_flow)
@@ -868,6 +882,12 @@ Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctColdDuctMin.Subsequences
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Checked the design parameter <code>VMin_flow</code> plus <code>VHeaMax_flow</code> against <code>VCooMax_flow</code> in <code>assMes</code> instead of the dynamic ventilation reset signal, and allowed equality without triggering a warning.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 3, 2026, by Jianjun Hu:<br/>
 Corrected zone temperature input to the system request instance.<br/>

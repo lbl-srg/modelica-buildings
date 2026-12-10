@@ -70,8 +70,7 @@ protected
     "Time when the setpoint is being changed"
     annotation (Placement(transformation(extent={{-40,-160},{-20,-140}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr(
-    final t=dTHys,
-    final h=0.5*dTHys)
+    final t=dTHys)
     "Check if there is setpoint change"
     annotation (Placement(transformation(extent={{-120,-160},{-100,-140}})));
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai(
@@ -112,26 +111,58 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Abs abs2
     "Absolute temperature difference"
     annotation (Placement(transformation(extent={{-20,20},{0,40}})));
-  Buildings.Controls.OBC.CDL.Logical.TrueDelay truDel(
-    final delayTime=samplePeriod,
-    final delayOnInit=true)
-    "Ignore the first sampling period"
-    annotation (Placement(transformation(extent={{-80,100},{-60,120}})));
-  Buildings.Controls.OBC.CDL.Logical.Sources.Constant con1(
-    final k=true) "Constant true"
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conOne(
+    final k=1) "Constant one"
     annotation (Placement(transformation(extent={{-140,100},{-120,120}})));
+  Buildings.Controls.OBC.CDL.Discrete.UnitDelay uniDelIni(
+    final samplePeriod=samplePeriod)
+    "Delay constant one to ignore startup before second sample instant"
+    annotation (Placement(transformation(extent={{-80,100},{-60,120}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrIni(
+    final t=0.5)
+    "True starting at the second sample instant"
+    annotation (Placement(transformation(extent={{-20,100},{0,120}})));
+  Buildings.Controls.OBC.CDL.Logical.Sources.SampleTrigger samTri(
+    final period=samplePeriod)
+    "Sample trigger aligned with setpoint sampler"
+    annotation (Placement(transformation(extent={{-120,-120},{-100,-100}})));
+  Buildings.Controls.OBC.CDL.Logical.And setCha
+    "True at sample instants when setpoint changes"
+    annotation (Placement(transformation(extent={{-80,-120},{-60,-100}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notEdg
+    "False at the event iteration of a new setpoint change"
+    annotation (Placement(transformation(extent={{-10,-130},{10,-110}})));
+  Buildings.Controls.OBC.CDL.Logical.And timEna
+    "Enable suppression timer and restart on new setpoint change"
+    annotation (Placement(transformation(extent={{-60,-185},{-40,-165}})));
 
 equation
   connect(TSet, samSet.u)
     annotation (Line(points={{-200,170},{-142,170}}, color={0,0,127}));
   connect(samSet.y, uniDel.u)
     annotation (Line(points={{-118,170},{-82,170}}, color={0,0,127}));
-  connect(greThr.y, lat.u)
-    annotation (Line(points={{-98,-150},{-82,-150}}, color={255,0,255}));
-  connect(lat.y,tim. u)
-    annotation (Line(points={{-58,-150},{-42,-150}}, color={255,0,255}));
-  connect(lat.y,edg. u)
-    annotation (Line(points={{-58,-150},{-50,-150},{-50,-120},{-42,-120}},
+  connect(greThr.y, setCha.u1)
+    annotation (Line(points={{-98,-150},{-90,-150},{-90,-110},{-82,-110}},
+      color={255,0,255}));
+  connect(samTri.y, setCha.u2)
+    annotation (Line(points={{-98,-110},{-90,-110},{-90,-118},{-82,-118}},
+      color={255,0,255}));
+  connect(setCha.y, edg.u)
+    annotation (Line(points={{-58,-110},{-50,-110},{-50,-120},{-42,-120}},
+      color={255,0,255}));
+  connect(edg.y, lat.u)
+    annotation (Line(points={{-18,-120},{-14,-120},{-14,-100},{-90,-100},{-90,-150},
+          {-82,-150}}, color={255,0,255}));
+  connect(edg.y, notEdg.u)
+    annotation (Line(points={{-18,-120},{-12,-120}}, color={255,0,255}));
+  connect(lat.y, timEna.u1)
+    annotation (Line(points={{-58,-150},{-66,-150},{-66,-175},{-62,-175}},
+      color={255,0,255}));
+  connect(notEdg.y, timEna.u2)
+    annotation (Line(points={{12,-120},{16,-120},{16,-190},{-66,-190},{-66,-183},
+          {-62,-183}}, color={255,0,255}));
+  connect(timEna.y, tim.u)
+    annotation (Line(points={{-38,-175},{-46,-175},{-46,-150},{-42,-150}},
       color={255,0,255}));
   connect(edg.y,lat1. clr)
     annotation (Line(points={{-18,-120},{40,-120},{40,-86},{78,-86}},
@@ -187,10 +218,12 @@ equation
           146},{-22,146}}, color={0,0,127}));
   connect(triSam1.y, temDif.u2) annotation (Line(points={{-98,-20},{-70,-20},{-70,
           24},{-62,24}}, color={0,0,127}));
-  connect(con1.y, truDel.u)
-    annotation (Line(points={{-118,110},{-82,110}}, color={255,0,255}));
-  connect(truDel.y, swi.u2)
-    annotation (Line(points={{-58,110},{38,110}}, color={255,0,255}));
+  connect(conOne.y, uniDelIni.u)
+    annotation (Line(points={{-118,110},{-82,110}}, color={0,0,127}));
+  connect(uniDelIni.y, greThrIni.u)
+    annotation (Line(points={{-58,110},{-22,110}}, color={0,0,127}));
+  connect(greThrIni.y, swi.u2)
+    annotation (Line(points={{2,110},{38,110}}, color={255,0,255}));
 annotation (defaultComponentName="timSup",
   Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),
         graphics={
@@ -277,6 +310,14 @@ of difference (<code>chaRat</code>) but no longer than 30 minutes (<code>1800</c
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Clocked setpoint change detection on <code>samTri</code> to restart the suppression timer
+on subsequent setpoint changes, and masked <code>sub1</code> until the second sample instant
+of <code>uniDel</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 18, 2024, by Antoine Gautier:<br/>
 Replaced <code>hold</code> with <code>pre</code> to break the algebraic loop involving the latch component.

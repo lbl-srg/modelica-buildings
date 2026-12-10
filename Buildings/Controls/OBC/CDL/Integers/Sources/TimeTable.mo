@@ -63,16 +63,24 @@ protected
       final quantity="Time",
       final unit="s")
       "Time shifted so it is within the period";
+    Real tol(
+      final quantity="Time",
+      final unit="s")
+      "Tolerance for time stamp comparison";
 
   algorithm
+    tol := min(1E-6, 0.5*(period - x[end]));
     tS := mod(
       t,
       period);
-    k :=-1;
+    if tS >= period - tol then
+      tS := 0;
+    end if;
+    k := 1;
     for i in size(
       x,
       1):-1:1 loop
-      if tS >= x[i]-1E-6 then
+      if tS >= x[i] - tol then
         k := i;
         break;
       end if;
@@ -104,10 +112,10 @@ initial equation
       table[1,1]) < Constants.small,
     "In "+getInstanceName()+": First time stamp must be zero as otherwise no data is defined for the start of the table.");
   assert(
-    period-table[1,end] > Constants.small,
+    period-timeStamps[end] > Constants.small,
     "In "+getInstanceName()+": Last time stamp in table must be smaller than period.");
   idx=getIndex(
-    time,
+    time-t0,
     period,
     timeStamps);
   y[:]=val[idx,:];
@@ -115,7 +123,7 @@ initial equation
 equation
   when {sample(t0+timeStamps[i],period) for i in 1:nT} then
     idx=getIndex(
-      time,
+      time-t0,
       period,
       timeStamps);
     y[:]=val[idx,:];
@@ -154,6 +162,12 @@ The table scope is repeated periodically with periodicity <code>period</code>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected last time stamp check to use <code>timeStamps[end]</code> and aligned <code>getIndex</code> with <code>t0</code> and periodic boundaries.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 21, 2021, by Michael Wetter:<br/>
 Removed writing output value in icon (as it is an array of values).

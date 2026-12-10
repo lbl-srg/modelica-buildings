@@ -61,8 +61,10 @@ record HeatPumpGroup
     annotation(Dialog(group="Nominal condition – Heat pumps",
       enable=have_hp));
   final parameter Modelica.Units.SI.Temperature THeaWatRetHp_nominal =
-    THeaWatSupHp_nominal - abs(capHeaHp_nominal) / cpHeaWat_default /
+    if have_hp
+    then THeaWatSupHp_nominal - abs(capHeaHp_nominal) / cpHeaWat_default /
       mHeaWatHp_flow_nominal
+    else Buildings.Templates.Data.Defaults.THeaWatRetMed
     "HW return temperature - Each unit"
     annotation(Dialog(group="Nominal condition – Heat pumps"));
   parameter Modelica.Units.SI.Temperature TSouHeaHp_nominal(
@@ -98,7 +100,8 @@ record HeatPumpGroup
     "Source fluid mass flow rate in heating mode - Each unit"
     annotation(Evaluate=true);
   final parameter Modelica.Units.SI.PressureDifference dpSouHeaHp_nominal =
-    if typHp == Buildings.Templates.Components.Types.HeatPump.WaterToWater
+    if have_hp
+      and typHp == Buildings.Templates.Components.Types.HeatPump.WaterToWater
     then dpSouWwHeaHp_nominal else Buildings.Templates.Data.Defaults.dpAirChi
     "Source fluid pressure drop in heating mode - Each unit";
   parameter Modelica.Units.SI.HeatFlowRate capCooHp_nominal(start=0)
@@ -113,7 +116,9 @@ record HeatPumpGroup
       Dialog(group="Nominal condition – Heat pumps",
         enable=have_hp and is_rev));
   final parameter Modelica.Units.SI.PressureDifference dpChiWatHp_nominal =
-    dpHeaWatHp_nominal * (mChiWatHp_flow_nominal / mHeaWatHp_flow_nominal) ^ 2
+    if have_hp and is_rev
+    then dpHeaWatHp_nominal * (mChiWatHp_flow_nominal / mHeaWatHp_flow_nominal) ^ 2
+    else 0
     "Pressure drop at design CHW mass flow rate - Each unit"
     annotation(Dialog(group="Nominal condition – Heat pumps"));
   parameter Modelica.Units.SI.Temperature TChiWatSupHp_nominal(
@@ -123,7 +128,7 @@ record HeatPumpGroup
     annotation(Dialog(group="Nominal condition – Heat pumps",
       enable=have_hp and is_rev));
   final parameter Modelica.Units.SI.Temperature TChiWatRetHp_nominal =
-    if is_rev
+    if have_hp and is_rev
     then TChiWatSupHp_nominal + abs(capCooHp_nominal) / cpChiWat_default /
       mChiWatHp_flow_nominal
     else Buildings.Templates.Data.Defaults.TChiWatRet
@@ -146,10 +151,12 @@ record HeatPumpGroup
             Buildings.Templates.Components.Types.HeatPump.WaterToWater
           and is_rev));
   final parameter Modelica.Units.SI.MassFlowRate mSouCooHp_flow_nominal =
-    if typHp == Buildings.Templates.Components.Types.HeatPump.WaterToWater
-    then mSouWwCooHp_flow_nominal
-    else Buildings.Templates.Data.Defaults.ratMFloAirByCapChi * abs(
-      capCooHp_nominal)
+    if have_hp and is_rev
+    then (if typHp == Buildings.Templates.Components.Types.HeatPump.WaterToWater
+      then mSouWwCooHp_flow_nominal
+      else Buildings.Templates.Data.Defaults.ratMFloAirByCapChi * abs(
+        capCooHp_nominal))
+    else 1
     "Source fluid mass flow rate in cooling mode - Each unit"
     annotation(Evaluate=true);
   final parameter Modelica.Units.SI.PressureDifference dpSouCooHp_nominal =
@@ -158,16 +165,20 @@ record HeatPumpGroup
   replaceable parameter Fluid.HeatPumps.ModularReversible.Data.TableData2DLoadDep.GenericHeatPump perHeaHp(
     fileName="",
     PLRSup={1},
-    tabUppBou=[
-      TSouHeaHp_nominal - 5, THeaWatSupHp_nominal;
-      TSouHeaHp_nominal + 30, THeaWatSupHp_nominal],
+    tabUppBou=if have_hp
+      then [TSouHeaHp_nominal - 5, THeaWatSupHp_nominal;
+        TSouHeaHp_nominal + 30, THeaWatSupHp_nominal]
+      else [Buildings.Templates.Data.Defaults.TOutHpHeaLow - 5,
+        Buildings.Templates.Data.Defaults.THeaWatSupMed;
+        Buildings.Templates.Data.Defaults.TOutHpHeaLow + 30,
+        Buildings.Templates.Data.Defaults.THeaWatSupMed],
     devIde="",
-    use_TConOutForTab=false,
-    use_TEvaOutForTab=true)
+    use_TConOutForTab=true,
+    use_TEvaOutForTab=false)
     constrainedby Buildings.Fluid.HeatPumps.ModularReversible.Data.TableData2DLoadDep.GenericHeatPump(
-      mCon_flow_nominal=mHeaWatHp_flow_nominal,
+      mCon_flow_nominal=if have_hp then mHeaWatHp_flow_nominal else 1,
       mEva_flow_nominal=mSouHeaHp_flow_nominal,
-      dpCon_nominal=dpHeaWatHp_nominal,
+      dpCon_nominal=if have_hp then dpHeaWatHp_nominal else 0,
       dpEva_nominal=dpSouHeaHp_nominal)
     "Performance data in heating mode"
     annotation(Dialog(group="Performance data – Heat pumps",
@@ -177,15 +188,19 @@ record HeatPumpGroup
   replaceable parameter Fluid.Chillers.ModularReversible.Data.TableData2DLoadDep.Generic perCooHp(
     fileName="",
     PLRSup={1},
-    tabLowBou=[
-      TSouCooHp_nominal - 30, TChiWatSupHp_nominal;
-      TSouCooHp_nominal + 10, TChiWatSupHp_nominal],
+    tabLowBou=if have_hp and is_rev
+      then [TSouCooHp_nominal - 30, TChiWatSupHp_nominal;
+        TSouCooHp_nominal + 10, TChiWatSupHp_nominal]
+      else [Buildings.Templates.Data.Defaults.TOutHpCoo - 30,
+        Buildings.Templates.Data.Defaults.TChiWatSup;
+        Buildings.Templates.Data.Defaults.TOutHpCoo + 10,
+        Buildings.Templates.Data.Defaults.TChiWatSup],
     devIde="",
     use_TConOutForTab=false,
     use_TEvaOutForTab=true)
     constrainedby Buildings.Fluid.Chillers.ModularReversible.Data.TableData2DLoadDep.Generic(
       mCon_flow_nominal=mSouCooHp_flow_nominal,
-      mEva_flow_nominal=mChiWatHp_flow_nominal,
+      mEva_flow_nominal=if have_hp and is_rev then mChiWatHp_flow_nominal else 1,
       dpCon_nominal=dpSouCooHp_nominal,
       dpEva_nominal=dpChiWatHp_nominal)
     "Performance data in cooling mode"
@@ -223,13 +238,17 @@ record HeatPumpGroup
     annotation(Dialog(group="Nominal condition – Polyvalent heat pumps",
       enable=have_php));
   final parameter Modelica.Units.SI.Temperature THeaWatRetPhp_nominal =
-    THeaWatSupPhp_nominal - abs(capHeaPhp_nominal) / cpHeaWat_default /
+    if have_php
+    then THeaWatSupPhp_nominal - abs(capHeaPhp_nominal) / cpHeaWat_default /
       mHeaWatPhp_flow_nominal
+    else Buildings.Templates.Data.Defaults.THeaWatRetMed
     "HW return temperature - Each unit"
     annotation(Dialog(group="Nominal condition – Polyvalent heat pumps"));
   parameter Modelica.Units.SI.Temperature TSouHeaPhp_nominal(
     min=220,
-    start=Buildings.Templates.Data.Defaults.TOutHpHeaLow) = TSouHeaHp_nominal
+    start=Buildings.Templates.Data.Defaults.TOutHpHeaLow) =
+    if have_hp then TSouHeaHp_nominal
+    else Buildings.Templates.Data.Defaults.TOutHpHeaLow
     "OAT or source fluid supply temperature (evaporator entering) in heating mode - Each unit"
     annotation(Dialog(group="Nominal condition – Polyvalent heat pumps",
       enable=have_php));
@@ -286,14 +305,18 @@ record HeatPumpGroup
     annotation(Dialog(group="Nominal condition – Polyvalent heat pumps",
       enable=have_php));
   final parameter Modelica.Units.SI.Temperature TChiWatRetPhp_nominal =
-    TChiWatSupPhp_nominal + abs(capCooPhp_nominal) / cpChiWat_default /
+    if have_php
+    then TChiWatSupPhp_nominal + abs(capCooPhp_nominal) / cpChiWat_default /
       mChiWatPhp_flow_nominal
+    else Buildings.Templates.Data.Defaults.TChiWatRet
     "CHW return temperature - Each unit"
     annotation(Dialog(group="Nominal condition – Polyvalent heat pumps",
       enable=have_php));
   parameter Modelica.Units.SI.Temperature TSouCooPhp_nominal(
     min=273.15,
-    start=Buildings.Templates.Data.Defaults.TOutHpCoo) = TSouCooHp_nominal
+    start=Buildings.Templates.Data.Defaults.TOutHpCoo) =
+    if have_hp and is_rev then TSouCooHp_nominal
+    else Buildings.Templates.Data.Defaults.TOutHpCoo
     "OAT or source fluid supply temperature (condenser entering) in cooling mode - Each unit"
     annotation(Dialog(group="Nominal condition – Polyvalent heat pumps",
       enable=have_php));
@@ -307,10 +330,12 @@ record HeatPumpGroup
           and typHp ==
             Buildings.Templates.Components.Types.HeatPump.WaterToWater));
   final parameter Modelica.Units.SI.MassFlowRate mSouCooPhp_flow_nominal =
-    if typHp == Buildings.Templates.Components.Types.HeatPump.WaterToWater
-    then mSouWwCooPhp_flow_nominal
-    else Buildings.Templates.Data.Defaults.ratMFloAirByCapChi * abs(
-      capCooPhp_nominal)
+    if have_php
+    then (if typHp == Buildings.Templates.Components.Types.HeatPump.WaterToWater
+      then mSouWwCooPhp_flow_nominal
+      else Buildings.Templates.Data.Defaults.ratMFloAirByCapChi * abs(
+        capCooPhp_nominal))
+    else 1
     "Source fluid mass flow rate in cooling mode - Each unit"
     annotation(Evaluate=true);
   final parameter Modelica.Units.SI.PressureDifference dpSouCooPhp_nominal =
@@ -336,10 +361,15 @@ record HeatPumpGroup
     fileNameShc="",
     use_TConOutForTab=true,
     use_TEvaOutForTab=true,
-    mCon_flow_nominal=mHeaWatPhp_flow_nominal,
-    mEva_flow_nominal=mSouHeaPhp_flow_nominal,
-    dpCon_nominal=dpHeaWatPhp_nominal,
-      dpEva_nominal=dpSouHeaPhp_nominal)
+    mCon_flow_nominal=if have_php then mHeaWatPhp_flow_nominal else 1,
+    mEva_flow_nominal=if have_php then mChiWatPhp_flow_nominal else 1,
+    dpCon_nominal=if have_php then dpHeaWatPhp_nominal else 0,
+    dpEva_nominal=if have_php then dpChiWatPhp_nominal else 0)
+    constrainedby Buildings.Fluid.HeatPumps.ModularReversible.Data.TableData2DLoadDepSHC.Generic(
+      mCon_flow_nominal=if have_php then mHeaWatPhp_flow_nominal else 1,
+      mEva_flow_nominal=if have_php then mChiWatPhp_flow_nominal else 1,
+      dpCon_nominal=if have_php then dpHeaWatPhp_nominal else 0,
+      dpEva_nominal=if have_php then dpChiWatPhp_nominal else 0)
     "Performance data - Each unit"
     annotation(Dialog(group="Performance data – Polyvalent heat pumps",
       enable=have_php),
@@ -372,6 +402,12 @@ annotation(defaultComponentPrefixes="parameter",
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected default table lookup temperature flags <code>use_TConOutForTab</code> and <code>use_TEvaOutForTab</code> in <code>perHeaHp</code>, bound <code>mEva_flow_nominal</code> and <code>dpEva_nominal</code> in <code>perPhp</code> to chilled water parameters, and guarded disabled equipment parameter expressions with <code>have_hp</code>, <code>have_php</code>, and <code>is_rev</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Refactored for plants with polyvalent heat pumps.<br/>

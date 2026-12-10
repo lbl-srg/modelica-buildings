@@ -141,12 +141,12 @@ equation
     mbXi_flow[i] = sum(ports_mXi_flow[:,i]);
   end for;
   if massDynamics == Modelica.Fluid.Types.Dynamics.SteadyState then
-    0 = sum(ports.m_flow) + sum(mbXi_flow);
+    0 = sum(ports.m_flow) - (if Medium.reducedX then sum(mbXi_flow) else 0);
   else
     // For the change in pressure, we neglect the term sum(mbXi_flow)
     // as this term is small compared to sum(ports.m_flow) but it
     // introduces a nonlinear equation
-    //    der(p) = p_start*(sum(ports.m_flow) + sum(mbXi_flow))/m_start;
+    //    der(p) = p_start*(sum(ports.m_flow) - sum(mbXi_flow))/m_start;
     der(p) = p_start*(sum(ports.m_flow))/m_start;
   end if;
 
@@ -214,6 +214,12 @@ where
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected sign of <code>sum(mbXi_flow)</code> in steady-state mass balance.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 24, 2014, by Wangda Zuo and Michael Wetter:<br/>
 Removed the parameter <code>initialize_p</code>. This parameter

@@ -351,7 +351,7 @@ which is zero for this medium.
 The isobaric expansion coefficient at constant pressure is
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-&beta;<sub>p</sub> = - 1 &frasl; v &nbsp; (&part; v &frasl; &part; T)<sub>p</sub> = 0,
+&beta;<sub>p</sub> = 1 &frasl; v &nbsp; (&part; v &frasl; &part; T)<sub>p</sub> = 0,
 </p>
 <p>
 where
@@ -373,7 +373,7 @@ end isobaricExpansionCoefficient;
 redeclare function extends isothermalCompressibility
     "Isothermal compressibility factor"
 algorithm
-  kappa := -1/state.p;
+  kappa := 1/state.p;
   annotation (
     smoothOrder=5,
     Inline=true,
@@ -384,7 +384,7 @@ The isothermal compressibility is
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
 &kappa;<sub>T</sub> = -1 &frasl; v &nbsp; (&part; v &frasl; &part; p)<sub>T</sub>
-  = -1 &frasl; p,
+  = 1 &frasl; p,
 </p>
 <p>
 where
@@ -664,11 +664,11 @@ algorithm
     // specificEntropy function for T.
     // In this formulation, we can set T to any value when calling
     // specificHeatCapacityCp as cp does not depend on T.
-    T := 273.15 * Modelica.Math.exp((s + Modelica.Constants.R *
+    T := reference_T * Modelica.Math.exp((s + Modelica.Constants.R *
            sum(X_int[i]/MMX[i]*
-             Modelica.Math.log(max(Y[i], Modelica.Constants.eps)) for i in 1:2))
+             Modelica.Math.log(max(Y[i], Modelica.Constants.eps)*p/reference_p) for i in 1:2))
              / specificHeatCapacityCp(setState_pTX(p=p,
-                                                   T=273.15,
+                                                   T=reference_T,
                                                    X=X_int)));
 
     state := ThermodynamicState(p=p,
@@ -748,7 +748,7 @@ end specificGibbsEnergy;
 redeclare replaceable function extends specificHelmholtzEnergy
     "Specific Helmholtz energy"
 algorithm
-  f := specificEnthalpy(state) - gasConstant(state)*state.T - state.T*specificEntropy(state);
+  f := specificInternalEnergy(state) - state.T*specificEntropy(state);
   annotation (
     Inline=true);
 end specificHelmholtzEnergy;
@@ -1059,6 +1059,14 @@ if <i>T=0</i> &deg;C and no water vapor is present.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Included pressure ratio <code>p/reference_p</code> and <code>reference_T</code> in <code>setState_psX</code>.
+Corrected sign of <code>kappa</code> in <code>isothermalCompressibility</code> and of <code>&beta;<sub>p</sub></code> in the documentation of <code>isobaricExpansionCoefficient</code>.
+Updated <code>specificHelmholtzEnergy</code> to use <code>specificInternalEnergy</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 18, 2024, by Michael Wetter:<br/>
 Added <code>start</code> and <code>nominal</code> attributes

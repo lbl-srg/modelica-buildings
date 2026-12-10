@@ -81,10 +81,10 @@ model PartialBuildingWithETS
     "One"
     annotation (Placement(transformation(extent={{-180,-70},{-160,-50}})));
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter mulPPumETS(u(final
-        unit="W"), final k=facMul) if have_pum "Scaling"
+        unit="W"), final k=facMul) if ets.have_pum "Scaling"
     annotation (Placement(transformation(extent={{270,-10},{290,10}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput PPumETS(
-    final unit="W") if have_pum
+    final unit="W") if ets.have_pum
     "ETS pump power"
     annotation (Placement(
         transformation(extent={{300,-20},{340,20}}),iconTransformation(
@@ -119,6 +119,12 @@ connected to a repleacable building load model.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed condition on <code>mulPPumETS</code> and <code>PPumETS</code> from <code>have_pum</code> to <code>ets.have_pum</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 18, 2024, by David Blum:<br/>
 Added parameters <code>TDisWatMin</code> and <code>TDisWatMax</code>

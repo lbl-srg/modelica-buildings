@@ -70,15 +70,10 @@ protected
     final limitBelow=true,
     final limitAbove=true) "Return air damper position"
     annotation (Placement(transformation(extent={{40,30},{60,50}})));
-  Buildings.Controls.OBC.CDL.Reals.Line relDamPos(
-    final limitBelow=true,
-    final limitAbove=true) if not have_dirCon
-    "Relief air damper position"
+  Buildings.Controls.OBC.CDL.Reals.Subtract relDamPos
+    if not have_dirCon
+    "Relief air damper position as inverse of return air damper position"
     annotation (Placement(transformation(extent={{40,-60},{60,-40}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer(
-    final k=0) if not have_dirCon
-    "Constant zero"
-    annotation (Placement(transformation(extent={{-100,-100},{-80,-80}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant one(
     final k=1) "Constant one"
     annotation (Placement(transformation(extent={{-40,-100},{-20,-80}})));
@@ -92,18 +87,12 @@ equation
           {0,36},{38,36}}, color={0,0,127}));
   connect(uRetDam_min, retDamPos.f2) annotation (Line(points={{-140,10},{-80,10},
           {-80,32},{38,32}}, color={0,0,127}));
-  connect(damMinLimSig.y, relDamPos.x1) annotation (Line(points={{-78,-20},{-60,
-          -20},{-60,-42},{38,-42}}, color={0,0,127}));
-  connect(zer.y, relDamPos.f1) annotation (Line(points={{-78,-90},{-60,-90},{-60,
-          -46},{38,-46}}, color={0,0,127}));
-  connect(damMaxLimSig.y, relDamPos.x2) annotation (Line(points={{-18,-20},{0,-20},
-          {0,-54},{38,-54}}, color={0,0,127}));
-  connect(one.y, relDamPos.f2) annotation (Line(points={{-18,-90},{0,-90},{0,-58},
-          {38,-58}}, color={0,0,127}));
+  connect(one.y, relDamPos.u1) annotation (Line(points={{-18,-90},{0,-90},{0,-44},
+          {38,-44}}, color={0,0,127}));
+  connect(retDamPos.y, relDamPos.u2) annotation (Line(points={{62,40},{70,40},{70,
+          -10},{20,-10},{20,-56},{38,-56}}, color={0,0,127}));
   connect(uTSup, retDamPos.u) annotation (Line(points={{-140,100},{20,100},{20,40},
           {38,40}}, color={0,0,127}));
-  connect(uTSup, relDamPos.u) annotation (Line(points={{-140,100},{20,100},{20,-50},
-          {38,-50}}, color={0,0,127}));
   connect(one.y, yOutDam) annotation (Line(points={{-18,-90},{0,-90},{0,-100},
           {140,-100}}, color={0,0,127}));
   connect(retDamPos.y, yRetDam)
@@ -197,6 +186,12 @@ be ignored.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Computed <code>yRelDam</code> as <code>1 - yRetDam</code> so the relief damper modulates inversely with the return air damper.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

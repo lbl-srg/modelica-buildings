@@ -55,11 +55,20 @@ partial model BaseUnbalancedWindTurbine
     annotation (Placement(transformation(extent={{32,50},{52,70}})));
 equation
 
-  assert(abs(sum(scaleFraction)-1) < Modelica.Constants.eps,
-  "Model that extends Buildings.Electrical.AC.ThreePhasesUnbalanced.Sources.BaseClasses.BaseUnbalancedWindTurbine,
+  assert(abs(sum(scaleFraction) - 1) < 1e-5,
+    "Model that extends Buildings.Electrical.AC.ThreePhasesUnbalanced.Sources.BaseClasses.BaseUnbalancedWindTurbine,
   has an invalid value for the vector scaleFraction[:]. The sum of the
   elements has to be equal to 1.0.",
-  level=AssertionLevel.error);
+    level=AssertionLevel.error);
+  assert(plugPhase1 or abs(scaleFraction[1]) < 1e-5,
+    "In Buildings.Electrical.AC.ThreePhasesUnbalanced.Sources.BaseClasses.BaseUnbalancedWindTurbine, scaleFraction[1] must be zero when plugPhase1 is false.",
+    level=AssertionLevel.error);
+  assert(plugPhase2 or abs(scaleFraction[2]) < 1e-5,
+    "In Buildings.Electrical.AC.ThreePhasesUnbalanced.Sources.BaseClasses.BaseUnbalancedWindTurbine, scaleFraction[2] must be zero when plugPhase2 is false.",
+    level=AssertionLevel.error);
+  assert(plugPhase3 or abs(scaleFraction[3]) < 1e-5,
+    "In Buildings.Electrical.AC.ThreePhasesUnbalanced.Sources.BaseClasses.BaseUnbalancedWindTurbine, scaleFraction[3] must be zero when plugPhase3 is false.",
+    level=AssertionLevel.error);
 
   if plugPhase1 then
     connect(wt_phase1.P, sumBlock.u1) annotation (Line(
@@ -195,6 +204,12 @@ a uniform partition <code>scaleFraction[3] = {1/3, 1/3, 1/3}</code>.
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Relaxed tolerance for <code>scaleFraction</code> summation check and added assertions for unplugged phases.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 25, 2014, by Marco Bonvini:<br/>
 Created model and documentation.

@@ -71,7 +71,7 @@ model DHWConsumption "DHW tank, HX, thermostatic mixing valve, and sink"
     portFlowDirection_1=Modelica.Fluid.Types.PortFlowDirection.Entering,
     portFlowDirection_2=Modelica.Fluid.Types.PortFlowDirection.Leaving,
     portFlowDirection_3=Modelica.Fluid.Types.PortFlowDirection.Leaving,
-    final m_flow_nominal=m_flow_nominal*{1,-1,-1})
+    final m_flow_nominal=theMixVal.mMix_flow_nominal*{1,-1,-1})
     "Splitter for domestic cold water"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -110,9 +110,12 @@ model DHWConsumption "DHW tank, HX, thermostatic mixing valve, and sink"
         extent={{-20,-20},{20,20}},
         rotation=0,
         origin={-120,40})));
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai(k=1/QHotWat_flow_nominal)
-    "Gain to normalize hot water signal"
-    annotation (Placement(transformation(extent={{-60,70},{-40,90}})));
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai(
+    final k(final unit="W/K")=cp_default*theMixVal.mMix_flow_nominal,
+    u(final unit="K"),
+    y(final unit="W"))
+    "Nominal heat flow rate per unit temperature difference"
+    annotation (Placement(transformation(extent={{-46,70},{-26,90}})));
   Modelica.Blocks.Interfaces.RealOutput PEle(unit="W")
     "Electric power required for pumping equipment"
     annotation (Placement(transformation(extent={{100,-60},{140,-20}}),
@@ -135,7 +138,7 @@ model DHWConsumption "DHW tank, HX, thermostatic mixing valve, and sink"
   Buildings.DHC.Networks.BaseClasses.DifferenceEnthalpyFlowRate dHFlow(
     redeclare final package Medium1 = Medium,
     redeclare final package Medium2 = Medium,
-    final m_flow_nominal=m_flow_nominal,
+    final m_flow_nominal=dat.mDom_flow_nominal,
     allowFlowReversal=false)
     "Enthalpy flow rate"
     annotation (Placement(transformation(
@@ -145,6 +148,38 @@ model DHWConsumption "DHW tank, HX, thermostatic mixing valve, and sink"
   Modelica.Blocks.Interfaces.RealOutput dHFlo(unit="W") "Enthalpy flow rate"
     annotation (Placement(transformation(extent={{100,20},{140,60}}),
         iconTransformation(extent={{100,30},{120,50}})));
+protected
+  final parameter Medium.ThermodynamicState sta_default=Medium.setState_pTX(
+    T=Medium.T_default,
+    p=Medium.p_default,
+    X=Medium.X_default[1:Medium.nXi])
+    "Medium state at default properties";
+  final parameter Modelica.Units.SI.SpecificHeatCapacity cp_default=
+    Medium.specificHeatCapacityCp(sta_default)
+    "Specific heat capacity of the fluid";
+  Buildings.Controls.OBC.CDL.Reals.Subtract delT(
+    u1(final unit="K", displayUnit="degC"),
+    u2(final unit="K", displayUnit="degC"),
+    y(final unit="K"))
+    "Temperature difference across domestic hot water draw"
+    annotation (Placement(transformation(extent={{-86,70},{-66,90}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant dTSma(
+    final k(final unit="K")=0.1,
+    y(final unit="K"))
+    "Minimum temperature difference to avoid division by zero"
+    annotation (Placement(transformation(extent={{-86,48},{-66,68}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxDelT(
+    u1(final unit="K"),
+    u2(final unit="K"),
+    y(final unit="K"))
+    "Bounded temperature difference"
+    annotation (Placement(transformation(extent={{-66,70},{-46,90}})));
+  Buildings.Controls.OBC.CDL.Reals.Divide div1(
+    u1(final unit="W"),
+    u2(final unit="W"),
+    y(final unit="1"))
+    "Normalized mixed water mass flow rate"
+    annotation (Placement(transformation(extent={{-16,70},{4,90}})));
 equation
   connect(port_a, domHotWatTan.port_aHea) annotation (Line(points={{-100,60},{-80,
           60},{-80,-90},{60,-90},{60,-60},{40,-60}},   color={0,127,255}));
@@ -157,10 +192,22 @@ equation
   connect(souDCW.T_in, TColWat) annotation (Line(points={{-60,40},{-70,40},{-70,
           -40},{-120,-40}},
                           color={0,0,127}));
-  connect(theMixVal.yMixSet, gai.y) annotation (Line(points={{59,60},{-30,60},{-30,
-          80},{-38,80}},color={0,0,127}));
-  connect(QReqHotWat_flow, gai.u) annotation (Line(points={{-120,40},{-92,40},{-92,
-          80},{-62,80}},     color={0,0,127}));
+  connect(THotWatSupSet, delT.u1)
+    annotation (Line(points={{-120,0},{-96,0},{-96,86},{-88,86}}, color={0,0,127}));
+  connect(TColWat, delT.u2)
+    annotation (Line(points={{-120,-40},{-100,-40},{-100,74},{-88,74}}, color={0,0,127}));
+  connect(delT.y, maxDelT.u1)
+    annotation (Line(points={{-65,80},{-67,86}}, color={0,0,127}));
+  connect(dTSma.y, maxDelT.u2)
+    annotation (Line(points={{-65,58},{-65,74},{-67,74}}, color={0,0,127}));
+  connect(maxDelT.y, gai.u)
+    annotation (Line(points={{-45,80},{-47,80}}, color={0,0,127}));
+  connect(QReqHotWat_flow, div1.u1)
+    annotation (Line(points={{-120,40},{-92,40},{-92,96},{-20,96},{-20,86},{-18,86}}, color={0,0,127}));
+  connect(gai.y, div1.u2)
+    annotation (Line(points={{-25,80},{-20,80},{-20,74},{-18,74}}, color={0,0,127}));
+  connect(theMixVal.yMixSet, div1.y)
+    annotation (Line(points={{59,60},{20,60},{20,80},{6,80}}, color={0,0,127}));
   connect(THotWatSupSet, theMixVal.TMixSet) annotation (Line(points={{-120,0},{-60,
           0},{-60,20},{40,20},{40,54},{59,54}},
                                    color={0,0,127}));
@@ -256,6 +303,12 @@ temperature of the hot water after the heat exchanger of the fresh water station
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Computed <code>theMixVal.yMixSet</code> from the instantaneous temperature difference <code>THotWatSupSet - TColWat</code> and set domestic nominal mass flow rates on <code>dcwSpl</code> and <code>dHFlow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 5, 2025, by Michael Wetter:<br/>
 First implementation.

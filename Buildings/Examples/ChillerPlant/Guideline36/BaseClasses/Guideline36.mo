@@ -3,8 +3,18 @@ model Guideline36 "Chiller plant model with Guideline36 controller"
 
   extends Buildings.Examples.ChillerPlant.Guideline36.BaseClasses.PartialChillerPlant(
     senVolFlo(tau=10),
-    chi1(energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial),
-    chi2(energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial),
+    chi1(
+      energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
+      per=Buildings.Fluid.Chillers.Data.ElectricEIR.ElectricEIRChiller_Carrier_19XR_742kW_5_42COP_VSD(
+        QEva_flow_nominal=-chiDesCap,
+        mEva_flow_nominal=mChi_flow_nominal,
+        mCon_flow_nominal=mCon_flow_nominal)),
+    chi2(
+      energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
+      per=Buildings.Fluid.Chillers.Data.ElectricEIR.ElectricEIRChiller_Carrier_19XR_742kW_5_42COP_VSD(
+        QEva_flow_nominal=-chiDesCap,
+        mEva_flow_nominal=mChi_flow_nominal,
+        mCon_flow_nominal=mCon_flow_nominal)),
     chwIsoVal1(y_start=0),
     chwIsoVal2(y_start=0),
     cwIsoVal1(y_start=0),
@@ -48,7 +58,7 @@ model Guideline36 "Chiller plant model with Guideline36 controller"
     nPum_nominal=2,
     final dpChiWatMax={160000},
     final chiDesCap={chiDesCap,chiDesCap},
-    final chiMinCap={chiDesCap*0.1,chiDesCap*0.1},
+    final chiMinCap={chi1.per.PLRMin*chiDesCap,chi2.per.PLRMin*chiDesCap},
     final have_WSE=false,
     final nSenChiWatPum=1,
     final have_fixSpeConWatPum=true,
@@ -637,6 +647,12 @@ Buildings.Examples.ChillerPlant.Guideline36.BaseClasses.PartialChillerPlant</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled performance data records of <code>chi1</code> and <code>chi2</code> and updated <code>chiMinCap</code> in <code>chiPlaCon</code> to match <code>chiDesCap</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 12, 2024, by Jianjun Hu:<br/>
 First implementation.

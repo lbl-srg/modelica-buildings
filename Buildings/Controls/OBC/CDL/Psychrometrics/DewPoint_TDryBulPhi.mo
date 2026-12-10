@@ -40,7 +40,10 @@ protected
     "Variable used in the equation";
 
 equation
-  p_w=phi*Buildings.Utilities.Psychrometrics.Functions.saturationPressure(TDryBul);
+  p_w=Buildings.Utilities.Math.Functions.smoothMax(
+    x1=phi*Buildings.Utilities.Psychrometrics.Functions.saturationPressure(TDryBul),
+    x2=0.1,
+    deltaX=0.05);
   alpha=Modelica.Math.log(
     p_w/1000.0);
   TDewPoi=(C14+C15*alpha+C16*alpha^2+C17*alpha^3+C18*(p_w/1000.0)^0.1984)+273.15;
@@ -59,6 +62,12 @@ ASHRAE Handbook Fundamentals, p. 1.9, equation 39.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Regularized water vapor pressure <code>p_w</code> using <code>smoothMax</code> to prevent a domain error at <code>phi = 0</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 12, 2020, by Michael Wetter:<br/>
 Reformulated to remove dependency to <code>Modelica.Units.SI</code>.<br/>

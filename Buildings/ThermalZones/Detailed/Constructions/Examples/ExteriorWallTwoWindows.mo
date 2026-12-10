@@ -36,6 +36,7 @@ model ExteriorWallTwoWindows
     A=A,
     hWin=hWin,
     wWin=wWin,
+    fFra=fFra,
     glaSys = {glaSys1, glaSys2}) "Construction parameters"
     annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
 
@@ -88,7 +89,7 @@ model ExteriorWallTwoWindows
         origin={-112,-160})));
   HeatTransfer.Radiosity.IndoorRadiosity indRad[nCon](
     each linearize = linearizeRadiation,
-    A=AWin) "Model for indoor radiosity"
+    A=AGla) "Model for indoor radiosity"
     annotation (Placement(transformation(extent={{-122,-58},{-102,-38}})));
   Modelica.Blocks.Routing.Replicator replicator(nout=nCon)
     annotation (Placement(transformation(extent={{-160,-42},{-140,-22}})));
@@ -119,7 +120,7 @@ model ExteriorWallTwoWindows
   if glaSys1.haveShade or glaSys2.haveShade "Interior shade radiation model"
     annotation (Placement(transformation(extent={{-40,-60},{-20,-40}})));
   Buildings.HeatTransfer.Windows.InteriorHeatTransferConvective intShaCon[nCon](
-    A=A,
+    A=AWin,
     fFra=fFra,
     til=conPar[:].til,
     haveExteriorShade={glaSys1.haveExteriorShade, glaSys2.haveExteriorShade},
@@ -218,11 +219,15 @@ equation
       points={{82,-11.3333},{78,-11.3333},{78,-26},{60,-26}},
       color={191,0,0},
       smooth=Smooth.None));
+  if glaSys1.haveShade or glaSys2.haveShade then
+    connect(replicator.y, intShaCon.uSha);
+  end if;
+  connect(replicator.y, intShaRad.u);
   connect(intShaCon.TSha,intShaRad. TSha) annotation (Line(
       points={{-30,-141},{-30,-148},{-46,-148},{-46,-100},{-25,-100},{-25,-61}},
       color={0,0,127},
       smooth=Smooth.None));
-  connect(QAbsSha.y,intShaRad [1].QSolAbs_flow) annotation (Line(
+  connect(QAbsSha.y, intShaRad.QSolAbs_flow) annotation (Line(
       points={{-69,-110},{-30,-110},{-30,-61}},
       color={0,0,127},
       smooth=Smooth.None));
@@ -298,6 +303,13 @@ This model tests the exterior construction with two windows.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>AWin</code> to <code>intShaCon</code>, <code>AGla</code> to <code>indRad</code>, and <code>fFra</code> to <code>conPar</code>.
+Corrected array connection of <code>QAbsSha.y</code> and added shade control connections to <code>intShaRad.u</code> and <code>intShaCon.uSha</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed assignment of parameter <code>lat</code> as this is now obtained from the weather data reader.<br/>

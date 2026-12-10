@@ -149,8 +149,11 @@ partial model PartialChillerGroup
             Buildings.Templates.Plants.Chillers.Types.Distribution.Variable1And2Distributed)
           and typMeaCtlChiWatPri ==
             Buildings.Templates.Plants.Chillers.Types.PrimaryOverflowMeasurement.TemperatureChillerSensor
-          or typCtlHea ==
-            Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByPlant)));
+          or typ == Buildings.Templates.Components.Types.Chiller.WaterCooled
+            and (typCtlHea ==
+              Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByPlant
+              or typCtlHea ==
+                Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByChiller))));
   // The following parameter stores the actual configuration setting.
   final parameter Boolean have_senTChiWatChiSup = if (typDisChiWat ==
     Buildings.Templates.Plants.Chillers.Types.Distribution.Variable1And2
@@ -158,8 +161,11 @@ partial model PartialChillerGroup
       Buildings.Templates.Plants.Chillers.Types.Distribution.Variable1And2Distributed)
     and typMeaCtlChiWatPri ==
       Buildings.Templates.Plants.Chillers.Types.PrimaryOverflowMeasurement.TemperatureChillerSensor
-    or typCtlHea ==
-      Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByPlant
+    or typ == Buildings.Templates.Components.Types.Chiller.WaterCooled
+      and (typCtlHea ==
+        Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByPlant
+        or typCtlHea ==
+          Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByChiller)
     then true else have_senTChiWatChiSup_select
     "Set to true for chiller CHW supply temperature sensor"
     annotation(Evaluate=true,
@@ -180,14 +186,19 @@ partial model PartialChillerGroup
     annotation(Evaluate=true,
       Dialog(group="Configuration",
         enable=typ == Buildings.Templates.Components.Types.Chiller.WaterCooled
-          and not typCtlHea ==
-            Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByPlant));
+          and not (typCtlHea ==
+            Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByPlant
+            or typCtlHea ==
+              Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByChiller)));
   // The following parameter stores the actual configuration setting.
-  final parameter Boolean have_senTConWatChiRet = if typCtlHea ==
-    Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByPlant
-    then true
-    elseif typ <> Buildings.Templates.Components.Types.Chiller.WaterCooled
+  final parameter Boolean have_senTConWatChiRet = if typ <>
+    Buildings.Templates.Components.Types.Chiller.WaterCooled
     then false
+    elseif typCtlHea ==
+      Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByPlant
+      or typCtlHea ==
+        Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.HeadPressureControl.ByChiller
+    then true
     else have_senTConWatChiRet_select
     "Set to true for chiller CW return temperature sensor"
     annotation(Evaluate=true,
@@ -225,7 +236,7 @@ partial model PartialChillerGroup
     annotation(Dialog(enable=false));
   final parameter Buildings.Templates.Components.Data.Valve datValChiWatChiIsoSer[nChi](
     final typ=fill(typValChiWatChiIso, nChi),
-    final m_flow_nominal=fill(sum(mChiWatChi_flow_nominal), nChi),
+    final m_flow_nominal=mChiWatChi_flow_nominal,
     dpValve_nominal=fill(Buildings.Templates.Data.Defaults.dpValIso, nChi),
     dpFixed_nominal=fill(0, nChi))
     "CHW isolation valve parameters - Series chillers"
@@ -1244,6 +1255,12 @@ annotation(Diagram(coordinateSystem(extent={{-200,-240},{200,200}})),
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Enabled <code>have_senTChiWatChiSup</code> and <code>have_senTConWatChiRet</code> for water-cooled chillers with <code>ByChiller</code> head pressure control, guarded head-pressure sensor flags against non-water-cooled chillers, and sized <code>datValChiWatChiIsoSer.m_flow_nominal</code> with <code>mChiWatChi_flow_nominal</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

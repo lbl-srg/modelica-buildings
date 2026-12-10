@@ -30,8 +30,8 @@ model Controller "Validation head pressure controller"
     final dpChiWatMax={10*6894.76},
     final TPlaChiWatSupMax=291.15,
     final have_WSE=true,
-    final chiDesCap={200,200},
-    final chiMinCap={20,20},
+    final chiDesCap={6e6,6e6},
+    final chiMinCap={6e5,6e5},
     final chiTyp={Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.ChillersAndStages.PositiveDisplacement,
                   Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.ChillersAndStages.PositiveDisplacement},
     TConWatSup_nominal={293.15,293.15},
@@ -57,9 +57,6 @@ model Controller "Validation head pressure controller"
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant phi(final k=0.65)
     "Outdoor relative humidity"
     annotation (Placement(transformation(extent={{-300,50},{-280,70}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TOut1(
-    final k=313.15) "Outdoor dry bulb temperature"
-    annotation (Placement(transformation(extent={{-260,-190},{-240,-170}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp TChiWatRetUp(
     final height=5,
     final duration=3600,
@@ -99,13 +96,6 @@ model Controller "Validation head pressure controller"
     final offset=273.15 + 14)
     "Chilled water temperature entering heat exchanger"
     annotation (Placement(transformation(extent={{-280,-40},{-260,-20}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.TimeTable chiWatFlo(
-    final smoothness=Buildings.Controls.OBC.CDL.Types.Smoothness.LinearSegments,
-    final table=[0,0; 6500,0; 7000,0.005; 7500,0.008; 9200,0.02; 10000,0.020;
-        10800,0.024],
-    extrapolation=Buildings.Controls.OBC.CDL.Types.Extrapolation.HoldLastPoint)
-    "Time table with smoothness method of constant segments"
-    annotation (Placement(transformation(extent={{-300,-210},{-280,-190}})));
   Buildings.Controls.OBC.CDL.Logical.Pre chiOne "Chiller one status"
     annotation (Placement(transformation(extent={{140,170},{160,190}})));
   Buildings.Controls.OBC.CDL.Logical.Pre chiTwo
@@ -122,7 +112,7 @@ model Controller "Validation head pressure controller"
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp TChiWatRetDow1(
     final height=10,
     final duration=3600,
-    final offset=273.15 + 15) "Chilled water return downstream of WSE"
+    final offset=273.15 + 15) "Outdoor dry bulb temperature"
     annotation (Placement(transformation(extent={{-220,-170},{-200,-150}})));
   Buildings.Controls.OBC.CDL.Logical.Pre chiWatPum[2]
     "Chilled water pumps"
@@ -288,6 +278,12 @@ staging up process is done (<code>upProCon.yStaPro=false</code>).
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled <code>chiDesCap</code> and <code>chiMinCap</code> in Watts consistent with <code>VChiWat_flow_nominal</code>, removed unused source blocks, and updated the description of <code>TChiWatRetDow1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September, 2021, by Jianjun Hu:<br/>
 Refactored the implementations.

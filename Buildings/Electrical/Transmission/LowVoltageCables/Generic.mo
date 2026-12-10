@@ -1,10 +1,10 @@
 within Buildings.Electrical.Transmission.LowVoltageCables;
 record Generic "Data record for a generic low voltage cable"
   extends Modelica.Icons.MaterialProperty;
-  extends Buildings.Electrical.Transmission.BaseClasses.BaseCable;
-  parameter Buildings.Electrical.Types.CharacteristicResistance RCha(start=0)
+  extends Buildings.Electrical.Transmission.BaseClasses.BaseCable(T_ref=293.15);
+  parameter Buildings.Electrical.Types.CharacteristicResistance RCha(min=0, start=0)
     "Characteristic resistance of the cable";
-  parameter Buildings.Electrical.Types.CharacteristicReactance XCha(start=0)
+  parameter Buildings.Electrical.Types.CharacteristicReactance XCha(min=0, start=0)
     "Characteristic reactance of the cable";
 
   redeclare function extends lineResistance
@@ -40,10 +40,11 @@ where <i>R<sub>CHA</sub></i> is the characteristic resistance per unit length, a
   end lineResistance;
 
   redeclare function extends lineInductance
-    "Function that computes the resistance of a cable"
+    "Function that computes the inductance of a cable"
    input Buildings.Electrical.Transmission.LowVoltageCables.Generic cable
       "Record that contains cable properties";
   algorithm
+      assert(f > 0, "Frequency f must be strictly positive in lineInductance.");
       L := l*(cable.XCha/omega);
       annotation(Inline=true, Documentation(revisions="<html>
 <ul>
@@ -110,6 +111,15 @@ specified.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set default reference temperature <code>T_ref</code> to <code>293.15</code> K
+to match IEC 60228 resistance values at 20 &deg;C, added non-negative bounds on
+<code>RCha</code> and <code>XCha</code>, and asserted positive frequency in
+<code>lineInductance</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 23, 2014, by Marco Bonvini:<br/>
 Revised structure of the record, not it extends the base records

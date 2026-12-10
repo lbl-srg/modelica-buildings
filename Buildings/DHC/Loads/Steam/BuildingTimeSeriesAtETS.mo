@@ -51,7 +51,7 @@ model BuildingTimeSeriesAtETS
         X=MediumSte.X_default)) -
       MediumWat.specificEnthalpy(MediumWat.setState_pTX(
         p=if have_prv then pLow_nominal else pSte_nominal,
-        T=if have_prv then TLow_nominal else TSte_nominal,
+        T=MediumSte.saturationTemperature(if have_prv then pLow_nominal else pSte_nominal),
         X=MediumWat.X_default))
     "Nominal change in enthalpy across the heat exchanger"
     annotation(Dialog(group = "Nominal condition"));
@@ -353,6 +353,12 @@ Energy Systems (OSMSES 2022)</i>, Aachen, German, April 4-5, 2022.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Evaluated leaving condensate enthalpy in <code>dh_nominal</code> at the saturation temperature instead of the superheated steam temperature <code>TLow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 8, 2024, by Michael Wetter:<br/>
 Removed connection to itself.

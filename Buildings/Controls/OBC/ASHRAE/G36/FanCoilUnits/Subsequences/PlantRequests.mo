@@ -188,8 +188,8 @@ block PlantRequests
         iconTransformation(extent={{100,-80},{140,-40}})));
 
   Buildings.Controls.OBC.CDL.Reals.Hysteresis hysFanCoo(
-    final uLow=cooSpe_max - 2*dFanSpe,
-    final uHigh=cooSpe_max - dFanSpe) if have_chiWatCoi
+    final uLow=max(1e-4, cooSpe_max - 2*dFanSpe),
+    final uHigh=max(2e-4, cooSpe_max - dFanSpe)) if have_chiWatCoi
     "Check if fan is at max cooling mode speed"
     annotation (Placement(transformation(extent={{-140,230},{-120,250}})));
 
@@ -202,8 +202,8 @@ block PlantRequests
     annotation (Placement(transformation(extent={{100,230},{120,250}})));
 
   Buildings.Controls.OBC.CDL.Reals.Hysteresis hysFanHea(
-    final uLow=heaSpe_max - 2*dFanSpe,
-    final uHigh=heaSpe_max - dFanSpe) if have_hotWatCoi
+    final uLow=max(1e-4, heaSpe_max - 2*dFanSpe),
+    final uHigh=max(2e-4, heaSpe_max - dFanSpe)) if have_hotWatCoi
     "Check if fan is at max heating mode speed"
     annotation (Placement(transformation(extent={{-140,-20},{-120,0}})));
 
@@ -344,6 +344,34 @@ protected
     "Constant 0"
     annotation (Placement(transformation(extent={{0,50},{20,70}})));
 
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold cooAct(
+    final t=0.01,
+    final h=0.005) if have_chiWatCoi
+    "Check if chilled water coil valve is active"
+    annotation (Placement(transformation(extent={{-80,116},{-60,136}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And andCoo3 if have_chiWatCoi
+    "Require active cooling valve for 3 chilled water reset requests"
+    annotation (Placement(transformation(extent={{-58,190},{-44,210}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And andCoo2 if have_chiWatCoi
+    "Require active cooling valve for 2 chilled water reset requests"
+    annotation (Placement(transformation(extent={{-58,140},{-44,160}})));
+
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold heaAct(
+    final t=0.01,
+    final h=0.005) if have_hotWatCoi
+    "Check if hot water coil valve is active"
+    annotation (Placement(transformation(extent={{-80,-176},{-60,-156}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And andHea3 if have_hotWatCoi
+    "Require active heating valve for 3 hot water reset requests"
+    annotation (Placement(transformation(extent={{-58,-70},{-44,-50}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And andHea2 if have_hotWatCoi
+    "Require active heating valve for 2 hot water reset requests"
+    annotation (Placement(transformation(extent={{-58,-120},{-44,-100}})));
+
 equation
   connect(TAirSup, cooSupTemDif.u1) annotation (Line(points={{-220,200},{-180,200},
           {-180,206},{-142,206}}, color={0,0,127}));
@@ -351,10 +379,20 @@ equation
           160},{-190,194},{-142,194}}, color={0,0,127}));
   connect(cooSupTemDif.y, greThr.u)
     annotation (Line(points={{-118,200},{-82,200}}, color={0,0,127}));
-  connect(greThr.y, truDel.u)
-    annotation (Line(points={{-58,200},{-42,200}}, color={255,0,255}));
-  connect(greThr1.y, truDel1.u)
-    annotation (Line(points={{-58,150},{-42,150}}, color={255,0,255}));
+  connect(uCooCoiSet, cooAct.u)
+    annotation (Line(points={{-220,100},{-140,100},{-140,126},{-82,126}}, color={0,0,127}));
+  connect(greThr.y, andCoo3.u1)
+    annotation (Line(points={{-58,200},{-60,200}}, color={255,0,255}));
+  connect(cooAct.y, andCoo3.u2)
+    annotation (Line(points={{-58,126},{-56,126},{-56,192},{-60,192}}, color={255,0,255}));
+  connect(andCoo3.y, truDel.u)
+    annotation (Line(points={{-42,200},{-42,200}}, color={255,0,255}));
+  connect(greThr1.y, andCoo2.u1)
+    annotation (Line(points={{-58,150},{-60,150}}, color={255,0,255}));
+  connect(cooAct.y, andCoo2.u2)
+    annotation (Line(points={{-58,126},{-56,126},{-56,142},{-60,142}}, color={255,0,255}));
+  connect(andCoo2.y, truDel1.u)
+    annotation (Line(points={{-42,150},{-42,150}}, color={255,0,255}));
   connect(cooSupTemDif.y, greThr1.u) annotation (Line(points={{-118,200},{-100,200},
           {-100,150},{-82,150}}, color={0,0,127}));
   connect(uCooCoiSet, hys.u)
@@ -383,10 +421,20 @@ equation
     annotation (Line(points={{102,20},{220,20}}, color={255,127,0}));
   connect(TAirSup, heaSupTemDif.u2) annotation (Line(points={{-220,200},{-180,200},
           {-180,-66},{-142,-66}}, color={0,0,127}));
-  connect(greThr3.y, truDel2.u)
-    annotation (Line(points={{-58,-60},{-42,-60}}, color={255,0,255}));
-  connect(greThr4.y, truDel3.u)
-    annotation (Line(points={{-58,-110},{-42,-110}}, color={255,0,255}));
+  connect(uHeaCoiSet, heaAct.u)
+    annotation (Line(points={{-220,-140},{-140,-140},{-140,-166},{-82,-166}}, color={0,0,127}));
+  connect(greThr3.y, andHea3.u1)
+    annotation (Line(points={{-58,-60},{-60,-60}}, color={255,0,255}));
+  connect(heaAct.y, andHea3.u2)
+    annotation (Line(points={{-58,-166},{-56,-166},{-56,-68},{-60,-68}}, color={255,0,255}));
+  connect(andHea3.y, truDel2.u)
+    annotation (Line(points={{-42,-60},{-42,-60}}, color={255,0,255}));
+  connect(greThr4.y, andHea2.u1)
+    annotation (Line(points={{-58,-110},{-60,-110}}, color={255,0,255}));
+  connect(heaAct.y, andHea2.u2)
+    annotation (Line(points={{-58,-166},{-56,-166},{-56,-118},{-60,-118}}, color={255,0,255}));
+  connect(andHea2.y, truDel3.u)
+    annotation (Line(points={{-42,-110},{-42,-110}}, color={255,0,255}));
   connect(heaSupTemDif.y, greThr3.u)
     annotation (Line(points={{-118,-60},{-82,-60}}, color={0,0,127}));
   connect(heaSupTemDif.y, greThr4.u) annotation (Line(points={{-118,-60},{-100,-60},
@@ -421,8 +469,8 @@ equation
           {188,220},{90,220},{90,234},{98,234}}, color={255,127,0}));
   connect(booToIntCoo.y, mulIntCoo.u1) annotation (Line(points={{-58,240},{-20,240},
           {-20,252},{60,252},{60,246},{98,246}}, color={255,127,0}));
-  connect(mulIntCoo.y, yChiWatResReq) annotation (Line(points={{122,240},{220,240}},
-          color={255,127,0}));
+  connect(chiWatRes3.y, yChiWatResReq) annotation (Line(points={{182,200},{194,200},
+          {194,240},{220,240}}, color={255,127,0}));
   connect(hotWatRes3.y, mulIntHea.u2) annotation (Line(points={{162,-60},{170,-60},
           {170,-28},{152,-28},{152,-16},{158,-16}}, color={255,127,0}));
   connect(hysFanHea.y, booToIntHea.u)
@@ -431,7 +479,7 @@ equation
           {46,-4},{158,-4}},color={255,127,0}));
   connect(uFan, hysFanHea.u) annotation (Line(points={{-220,240},{-170,240},{
           -170,-10},{-142,-10}}, color={0,0,127}));
-  connect(mulIntHea.y, yHotWatResReq) annotation (Line(points={{182,-10},{192,-10},
+  connect(hotWatRes3.y, yHotWatResReq) annotation (Line(points={{162,-60},{192,-60},
           {192,-40},{220,-40}},color={255,127,0}));
   connect(TAirSupSet, heaSupTemDif.u1) annotation (Line(points={{-220,160},{-190,
           160},{-190,-54},{-142,-54}}, color={0,0,127}));
@@ -517,19 +565,19 @@ chilled water reset requests <code>yChiWatResReq</code>
 <ol>
 <li>
 If the supply air temperature <code>TAirSup</code> exceeds the supply air
-temperature set point <code>TSupSet</code> by 5.56 &deg;C (10 &deg;F) for 5 minutes,
+temperature set point <code>TAirSupSet</code> by 5.56 &deg;C (10 &deg;F) for 5 minutes,
 send 3 requests.
 </li>
 <li>
-If the supply air temperature <code>TAirSup</code> exceeds <code>TSupSet</code>
-by by 2.78 &deg;C (5 &deg;F) for 5 minutes, send 2 requests.
+If the supply air temperature <code>TAirSup</code> exceeds <code>TAirSupSet</code>
+by 2.78 &deg;C (5 &deg;F) for 5 minutes, send 2 requests.
 </li>
 <li>
-Else if the chilled water valve position <code>uCooCoi_actual</code> is greater
-than 0.95, send 1 request until <code>uCooCoi_actual</code> is less than 0.85.
+Else if the chilled water valve position <code>uCooCoiSet</code> is greater
+than 0.95, send 1 request until <code>uCooCoiSet</code> is less than 0.85.
 </li>
 <li>
-Else if the chilled water valve position <code>uCooCoi_actual</code> is less
+Else if the chilled water valve position <code>uCooCoiSet</code> is less
 than 0.85, send 0 requests.
 </li>
 </ol>
@@ -542,11 +590,11 @@ Send the chiller plant that serves the system a chiller plant request as follows
 </p>
 <ol>
 <li>
-If the chilled water valve position <code>uCooCoi_actual</code> is greater than
-0.95, send 1 request until the <code>uCooCoi_actual</code> is less than 0.1.
+If the chilled water valve position <code>uCooCoiSet</code> is greater than
+0.95, send 1 request until the <code>uCooCoiSet</code> is less than 0.1.
 </li>
 <li>
-Else if the chilled water valve position <code>uCooCoi_actual</code> is
+Else if the chilled water valve position <code>uCooCoiSet</code> is
 less than 0.1, send 0 request
 </li>
 </ol>
@@ -557,20 +605,20 @@ hot-water reset requests <code>yHotWatResReq</code>
 <ol>
 <li>
 If the supply air temperature <code>TAirSup</code> is 17 &deg;C (30 &deg;F)
-less than the supply air temperature set point <code>TSupSet</code> for
+less than the supply air temperature set point <code>TAirSupSet</code> for
 5 minutes, send 3 requests.
 </li>
 <li>
 Else if the supply air temperature <code>TAirSup</code> is 8 &deg;C (15 &deg;F)
-less than <code>TSupSet</code> for 5 minutes, send 2 requests.
+less than <code>TAirSupSet</code> for 5 minutes, send 2 requests.
 </li>
 <li>
-Else if the hot water valve position <code>uHeaCoi_actual</code> is greater
-than 0.95, send 1 request until the <code>uHeaCoi_actual</code> is less than
+Else if the hot water valve position <code>uHeaCoiSet</code> is greater
+than 0.95, send 1 request until the <code>uHeaCoiSet</code> is less than
 0.85.
 </li>
 <li>
-Else if the hot water valve position <code>uHeaCoi_actual</code> is less than
+Else if the hot water valve position <code>uHeaCoiSet</code> is less than
 0.85, send 0 request.
 </li>
 </ol>
@@ -584,16 +632,22 @@ hot-water plant request as follows:
 </p>
 <ol>
 <li>
-If the hot water valve position <code>uHeaCoi_actual</code> is greater than
+If the hot water valve position <code>uHeaCoiSet</code> is greater than
 0.95, send 1 request until the hot water valve position is less than 0.1.
 </li>
 <li>
-If the hot water valve position <code>uHeaCoi_actual</code> is less than 0.1,
+If the hot water valve position <code>uHeaCoiSet</code> is less than 0.1,
 send 0 requests.
 </li>
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>chiWatRes3.y</code> and <code>hotWatRes3.y</code> directly to <code>yChiWatResReq</code> and <code>yHotWatResReq</code> instead of suppressing requests via <code>mulIntCoo</code> and <code>mulIntHea</code>, gated temperature-deviation reset requests on active coil valves via <code>cooAct</code> and <code>heaAct</code>, regularized <code>hysFanCoo</code> and <code>hysFanHea</code> bounds, and updated connector names in the documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 6, 2022, by Karthik Devaprasad:<br/>
 First implementation.

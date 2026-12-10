@@ -160,12 +160,6 @@ protected
     "Detects plant start"
     annotation (Placement(transformation(extent={{-80,-30},{-60,-10}})));
 
-  Buildings.Controls.OBC.CDL.Logical.TrueFalseHold staChaHol2(
-    final trueHoldDuration=delStaCha,
-    final falseHoldDuration=0)
-    "Stage change hold"
-    annotation (Placement(transformation(extent={{80,-60},{100,-40}})));
-
   Buildings.Controls.OBC.CDL.Logical.TrueFalseHold staChaHol3(
     final trueHoldDuration=delStaCha,
     final falseHoldDuration=0)
@@ -273,10 +267,8 @@ equation
     annotation (Line(points={{-460,170},{-382,170}}, color={255,0,255}));
   connect(and3.u1, and6.y) annotation (Line(points={{38,120},{-150,120},{-150,
           -80},{-158,-80}}, color={255,0,255}));
-  connect(or1.y, staChaHol2.u) annotation (Line(points={{62,-50},{78,-50}},
-          color={255,0,255}));
-  connect(staChaHol2.y, triSam.trigger) annotation (Line(points={{102,-50},{120,
-          -50},{120,58}},   color={255,0,255}));
+  connect(or1.y, triSam.trigger) annotation (Line(points={{62,-50},{120,-50},{120,
+          58}}, color={255,0,255}));
   connect(edg1.y, or3.u2) annotation (Line(points={{-58,-80},{140,-80},{140,-58},
           {158,-58}}, color={255,0,255}));
   connect(staChaHol3.y, not1.u)
@@ -456,6 +448,12 @@ of <code>delStaCha</code>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed redundant hold block <code>staChaHol2</code> on <code>triSam.trigger</code> that suppressed rising edges after <code>delStaCha</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 14, 2020, by Milica Grahovac:<br/>
 First implementation.

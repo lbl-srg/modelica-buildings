@@ -42,7 +42,9 @@ equation
   connect(T_internal,      T_in);
   connect(Q_flow_internal, Q_flow_out);
   T_internal      = port.T;
-  Q_flow_internal = port.Q_flow;
+  Q_flow_internal =
+    if bouCon == Buildings.ThermalZones.Detailed.Types.CFDBoundaryConditions.Temperature
+    then -port.Q_flow else port.Q_flow;
 
   annotation (    Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),
                     graphics={Rectangle(
@@ -58,6 +60,13 @@ and the heat port of the model that encapsulates the air heat and mass balance.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Negated <code>port.Q_flow</code> in <code>Q_flow_internal</code> when
+<code>bouCon</code> is <code>CFDBoundaryConditions.Temperature</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 19, 2013, by Michael Wetter:<br/>
 First implementation.

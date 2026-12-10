@@ -3,7 +3,7 @@ model GeneralizedSensor "Example model for generalized sensor"
   extends Modelica.Icons.Example;
   Buildings.Electrical.DC.Sensors.GeneralizedSensor sen "Power sensor"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
-  Buildings.Electrical.DC.Loads.Conductor loa(V_nominal=120, P_nominal=120)
+  Buildings.Electrical.DC.Loads.Conductor loa(V_nominal=120, P_nominal=-120)
     "Constant load"
     annotation (Placement(transformation(extent={{40,-10},{60,10}})));
   Buildings.Electrical.DC.Sources.ConstantVoltage sou(V=120) "Voltage source"
@@ -28,6 +28,12 @@ This example illustrates the use of the generalized sensor.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Negated <code>loa.P_nominal</code> so the constant load consumes power.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 24, 2013, by Michael Wetter:<br/>
 First implementation.

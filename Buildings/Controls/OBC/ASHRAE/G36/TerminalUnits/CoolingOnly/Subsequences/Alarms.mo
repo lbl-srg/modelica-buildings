@@ -345,8 +345,8 @@ equation
           {138,-70}}, color={255,0,255}));
   connect(truDel2.y, and6.u1)
     annotation (Line(points={{22,-40},{58,-40}}, color={255,0,255}));
-  connect(isOcc.y, and6.u2) annotation (Line(points={{-78,-140},{30,-140},{30,-48},
-          {58,-48}}, color={255,0,255}));
+  connect(truDel2.y, and6.u2)
+    annotation (Line(points={{22,-40},{40,-40},{40,-48},{58,-48}}, color={255,0,255}));
   connect(gai.y, les.u2) annotation (Line(points={{-178,140},{-170,140},{-170,
           162},{-162,162}}, color={0,0,127}));
   connect(and8.y, and7.u1)
@@ -462,6 +462,12 @@ fan serving the zone is proven on (<code>uFan=true</code>), generate a Level
 </p>
 </html>",revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed the occupied-mode requirement from the fan-off airflow sensor calibration alarm <code>yFloSenAla</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>
 Because of the removal of <code>Logical.And3</code> based on ASHRAE 231P,

@@ -300,6 +300,20 @@ block Dampers
   Buildings.Controls.OBC.CDL.Reals.Max max2
     "Nominal flow"
     annotation (Placement(transformation(extent={{80,170},{100,190}})));
+protected
+  Buildings.Controls.OBC.CDL.Reals.Switch swiCooConSet
+    "Discharge airflow setpoint for cooling damper controller"
+    annotation (Placement(transformation(extent={{105,205},{125,225}})));
+  Buildings.Controls.OBC.CDL.Reals.AddParameter addHeaMaxLim(
+    final p=1/kHeaMaxDam)
+    "Add proportional bias for maximum heating damper position loop"
+    annotation (Placement(transformation(extent={{160,-180},{180,-160}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiHeaDam
+    "Heating damper position before high-limit loop"
+    annotation (Placement(transformation(extent={{160,-260},{180,-240}})));
+  Buildings.Controls.OBC.CDL.Reals.Min minHeaDam
+    "Limit heating damper position by maximum heating airflow loop"
+    annotation (Placement(transformation(extent={{200,-260},{220,-240}})));
 equation
   connect(uCoo, lin.u)
     annotation (Line(points={{-340,250},{-162,250}}, color={0,0,127}));
@@ -385,8 +399,14 @@ equation
           102}}, color={0,0,127}));
   connect(swi.y, VColDucDis_flow_Set)
     annotation (Line(points={{102,240},{340,240}}, color={0,0,127}));
-  connect(swi.y, VDisSet_flowNor.u1) annotation (Line(points={{102,240},{120,240},
-          {120,206},{138,206}}, color={0,0,127}));
+  connect(swi5.y, swiCooConSet.u1) annotation (Line(points={{42,270},{100,270},{
+          100,223},{103,223}}, color={0,0,127}));
+  connect(greThr1.y, swiCooConSet.u2) annotation (Line(points={{-258,220},{-80,
+          220},{-80,215},{103,215}}, color={255,0,255}));
+  connect(VActMin_flow, swiCooConSet.u3) annotation (Line(points={{-340,-20},{
+          -20,-20},{-20,207},{103,207}}, color={0,0,127}));
+  connect(swiCooConSet.y, VDisSet_flowNor.u1) annotation (Line(points={{127,215},
+          {132,215},{132,206},{138,206}}, color={0,0,127}));
   connect(VDisSet_flowNor.y, conCooDam.u_s)
     annotation (Line(points={{162,200},{218,200}}, color={0,0,127}));
   connect(VDis_flow, VDis_flowNor.u1) annotation (Line(points={{-340,140},{80,140},
@@ -411,15 +431,17 @@ equation
     annotation (Line(points={{-340,-320},{278,-320}}, color={255,0,255}));
   connect(conZer3.y, heaDamPos.u3) annotation (Line(points={{-38,-70},{60,-70},{
           60,-328},{278,-328}}, color={0,0,127}));
-  connect(VDisSet_flowNor1.y, conHeaDam.u_s)
-    annotation (Line(points={{142,-170},{198,-170}}, color={0,0,127}));
+  connect(VDisSet_flowNor1.y, addHeaMaxLim.u)
+    annotation (Line(points={{142,-170},{158,-170}}, color={0,0,127}));
+  connect(addHeaMaxLim.y, conHeaDam.u_s)
+    annotation (Line(points={{182,-170},{198,-170}}, color={0,0,127}));
   connect(VDis_flowNor1.y, conHeaDam.u_m) annotation (Line(points={{142,-210},{210,
           -210},{210,-182}}, color={0,0,127}));
   connect(u1HeaAHU, conHeaDam.trigger) annotation (Line(points={{-340,-320},{204,
           -320},{204,-182}}, color={255,0,255}));
   connect(greThr1.y, or1.u1) annotation (Line(points={{-258,220},{-240,220},{-240,
           -300},{-62,-300}}, color={255,0,255}));
-  connect(or2.y, or1.u2) annotation (Line(points={{-178,110},{-160,110},{-160,-308},
+  connect(not1.y, or1.u2) annotation (Line(points={{-98,110},{-90,110},{-90,-308},
           {-62,-308}}, color={255,0,255}));
   connect(or1.y, booToRea1.u)
     annotation (Line(points={{-38,-300},{18,-300}}, color={255,0,255}));
@@ -447,9 +469,19 @@ equation
           {-2,-138}}, color={0,0,127}));
   connect(swi2.y, sub3.u2) annotation (Line(points={{22,-130},{40,-130},{40,-56},
           {118,-56}}, color={0,0,127}));
-  connect(swi3.y, VDisSet_flowNor1.u1) annotation (Line(points={{122,-100},{130,
-          -100},{130,-140},{100,-140},{100,-164},{118,-164}}, color={0,0,127}));
-  connect(conHeaDam.y, mul1.u1) annotation (Line(points={{222,-170},{230,-170},{
+  connect(VActHeaMax_flow, VDisSet_flowNor1.u1) annotation (Line(points={{-340,
+          -250},{100,-250},{100,-164},{118,-164}}, color={0,0,127}));
+  connect(conZer3.y, swiHeaDam.u1) annotation (Line(points={{-38,-70},{150,-70},
+          {150,-242},{158,-242}}, color={0,0,127}));
+  connect(and1.y, swiHeaDam.u2) annotation (Line(points={{-38,-130},{145,-130},{
+          145,-250},{158,-250}}, color={255,0,255}));
+  connect(uHea, swiHeaDam.u3) annotation (Line(points={{-340,-200},{-10,-200},{
+          -10,-258},{158,-258}}, color={0,0,127}));
+  connect(swiHeaDam.y, minHeaDam.u1) annotation (Line(points={{182,-250},{190,
+          -250},{190,-244},{198,-244}}, color={0,0,127}));
+  connect(conHeaDam.y, minHeaDam.u2) annotation (Line(points={{222,-170},{230,
+          -170},{230,-230},{190,-230},{190,-256},{198,-256}}, color={0,0,127}));
+  connect(minHeaDam.y, mul1.u1) annotation (Line(points={{222,-250},{230,-250},{
           230,-274},{238,-274}}, color={0,0,127}));
   connect(swi.y, add2.u1) annotation (Line(points={{102,240},{120,240},{120,296},
           {278,296}}, color={0,0,127}));
@@ -676,6 +708,12 @@ which is Figure 5.13.5 in Guideline 36.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>not1.y</code> to <code>or1.u2</code> so the heating damper modulates during heating state and closes during deadband state. Maintained <code>VDis_flow</code> at <code>VActMin_flow</code> with <code>conCooDam</code> in heating state, and mapped <code>uHea</code> to heating damper position limited by the proportional high-limit loop <code>conHeaDam</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

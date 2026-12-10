@@ -1,10 +1,10 @@
 within Buildings.Occupants.Office.Windows;
 model Yun2008WindowsTIn "A model to predict occupants' window behavior with indoor temperature"
   extends Modelica.Blocks.Icons.DiscreteBlock;
-  parameter Real AOpen = 0.030 "Slope of the logistic relation for opening the window";
-  parameter Real BOpen = -0.629 "Intercept of the logistic relation for opening the window";
-  parameter Real AClose = -0.007 "Slope of the logistic relation for closing the window";
-  parameter Real BClose = -0.209 "Intercept of the logistic relation for closing the window";
+  parameter Real AOpen = 0.030 "Slope of the linear relation for opening the window";
+  parameter Real BOpen = -0.629 "Intercept of the linear relation for opening the window";
+  parameter Real AClose = -0.007 "Slope of the linear relation for closing the window";
+  parameter Real BClose = 0.209 "Intercept of the linear relation for closing the window";
   parameter Integer localSeed = 3008
     "Local seed to be used to generate the initial state of the random number generator";
   parameter Integer globalSeed = 30129
@@ -45,8 +45,10 @@ initial equation
     globalSeed = globalSeed);
 
   on = false;
-  pOpen = Modelica.Math.exp(AOpen*(TIn - 273.15)+BOpen)/(Modelica.Math.exp(AOpen*(TIn - 273.15)+BOpen) + 1);
-  pClose = Modelica.Math.exp(AClose*(TIn - 273.15)+BClose)/(Modelica.Math.exp(AClose*(TIn - 273.15)+BClose) + 1);
+  pOpen = if occ and TIn > 293.15 then
+    max(0, min(1, AOpen*(TIn - 273.15) + BOpen)) else 0;
+  pClose = if occ and TIn < 303.15 then
+    max(0, min(1, AClose*(TIn - 273.15) + BClose)) else 0;
   ran = 0.5;
 
 equation
@@ -54,11 +56,13 @@ equation
   when sampleTrigger then
     (ran, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(pre(state));
     if occ then
-      pOpen = Modelica.Math.exp(AOpen*(TIn - 273.15)+BOpen)/(Modelica.Math.exp(AOpen*(TIn - 273.15)+BOpen) + 1);
-      pClose = Modelica.Math.exp(AClose*(TIn - 273.15)+BClose)/(Modelica.Math.exp(AClose*(TIn - 273.15)+BClose) + 1);
-      if pre(on) == true and TIn < 303.15 then
-        on = not ran < pClose;
-      elseif pre(on) == false and TIn > 293.15 then
+      pOpen = if TIn > 293.15 then
+        max(0, min(1, AOpen*(TIn - 273.15) + BOpen)) else 0;
+      pClose = if TIn < 303.15 then
+        max(0, min(1, AClose*(TIn - 273.15) + BClose)) else 0;
+      if pre(on) and TIn < 303.15 then
+        on = not (ran < pClose);
+      elseif (not pre(on)) and TIn > 293.15 then
         on = ran < pOpen;
       else
         on = pre(on);
@@ -102,6 +106,13 @@ Sep., 2006).
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced logistic expressions for <code>pOpen</code> and <code>pClose</code> with clamped linear
+relations, corrected the sign of <code>BClose</code>, and applied temperature cutoff guards.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

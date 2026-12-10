@@ -18,7 +18,7 @@ annotation (
 defaultComponentName="froDegC",
 Documentation(info="<html>
 <p>
-Converts the input from Kelvin to degree Celsius.
+Converts the input from degree Celsius to Kelvin.
 Note that inside Modelica, by convention, all models use
 Kelvin. This block is provided for convenience since the BCVTB
 interface may couple Modelica to programs that use Celsius
@@ -27,6 +27,12 @@ as the unit for temperature.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected temperature conversion direction in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 14, 2010, by Michael Wetter:<br/>
 First implementation.

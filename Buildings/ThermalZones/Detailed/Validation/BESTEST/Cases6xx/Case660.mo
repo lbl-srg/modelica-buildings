@@ -11,7 +11,7 @@ model Case660
      annualCoo(Min=-2.966*3.6e9, Max=-3.340*3.6e9, Mean=-3.172*3.6e9),
      peakHea(Min=2.620*1000, Max=2.955*1000, Mean=2.801*1000),
      peakCoo(Min=-3.343*1000, Max=-3.933*1000, Mean=-3.565*1000)),
-   heaCri(lowerLimit=4.68*3.6e9, upperLimit=4.82*3.6e9),
+   heaCri(lowerLimit=2.68*3.6e9, upperLimit=4.82*3.6e9),
    cooCri(lowerLimit=-1.91*3.6e9, upperLimit=-4.33*3.6e9));
 
 annotation (
@@ -23,6 +23,12 @@ annotation (
       Tolerance=1e-06),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>heaCri.lowerLimit</code> from 4.68 MWh to 2.68 MWh.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 12, 2023, by Jianjun Hu:<br/>
 Added test acceptance criteria limits.

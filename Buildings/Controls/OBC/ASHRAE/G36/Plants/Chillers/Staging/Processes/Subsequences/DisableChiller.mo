@@ -155,6 +155,27 @@ protected
     final k=true)
     "When the process does not require chiller on-off, there is no need to limit chiller demand"
     annotation (Placement(transformation(extent={{20,-80},{40,-60}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant oneIdx(final k=1)
+    "Minimum chiller index"
+    annotation (Placement(transformation(extent={{-200,220},{-180,240}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant maxIdx(final k=nChi)
+    "Maximum chiller index"
+    annotation (Placement(transformation(extent={{-200,150},{-180,170}})));
+  Buildings.Controls.OBC.CDL.Integers.Max idxLow
+    "Lower-bound next enabling chiller index"
+    annotation (Placement(transformation(extent={{-176,220},{-156,240}})));
+  Buildings.Controls.OBC.CDL.Integers.Min idxCla
+    "Clamped next enabling chiller index"
+    annotation (Placement(transformation(extent={{-152,220},{-132,240}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanExtractor enaChiSta(final nin=nChi)
+    "Proven-on status of newly enabled chiller"
+    annotation (Placement(transformation(extent={{-128,20},{-108,40}})));
+  Buildings.Controls.OBC.CDL.Logical.And proOn
+    "True while newly enabled chiller is commanded and proven on"
+    annotation (Placement(transformation(extent={{-124,-10},{-108,10}})));
+  Buildings.Controls.OBC.CDL.Logical.Or chiCmdOn[nChi]
+    "Keep newly enabled chiller commanded on after timer expires"
+    annotation (Placement(transformation(extent={{72,-20},{88,0}})));
 
 equation
   connect(nexEnaChi, intRep.u)
@@ -189,8 +210,25 @@ equation
   connect(greEquThr.y, logSwi.u3)
     annotation (Line(points={{42,100},{60,100},{60,192},{98,192}},
       color={255,0,255}));
-  connect(and2.y, tim.u) annotation (Line(points={{-138,140},{-120,140},{-120,0},
-          {-102,0}}, color={255,0,255}));
+  connect(nexEnaChi, idxLow.u1)
+    annotation (Line(points={{-220,200},{-178,200},{-178,236}}, color={255,127,0}));
+  connect(oneIdx.y, idxLow.u2)
+    annotation (Line(points={{-178,230},{-178,224}}, color={255,127,0}));
+  connect(idxLow.y, idxCla.u1)
+    annotation (Line(points={{-154,230},{-154,236}}, color={255,127,0}));
+  connect(maxIdx.y, idxCla.u2)
+    annotation (Line(points={{-178,160},{-154,160},{-154,224}}, color={255,127,0}));
+  connect(idxCla.y, enaChiSta.index)
+    annotation (Line(points={{-130,230},{-118,230},{-118,18}}, color={255,127,0}));
+  connect(uChi, enaChiSta.u)
+    annotation (Line(points={{-220,80},{-170,80},{-170,30},{-130,30}},
+      color={255,0,255}));
+  connect(and2.y, proOn.u1)
+    annotation (Line(points={{-138,140},{-126,140},{-126,6}}, color={255,0,255}));
+  connect(enaChiSta.y, proOn.u2)
+    annotation (Line(points={{-106,30},{-126,30},{-126,-6}}, color={255,0,255}));
+  connect(proOn.y, tim.u)
+    annotation (Line(points={{-106,0},{-102,0}}, color={255,0,255}));
   connect(booRep2.y, and3.u1)
     annotation (Line(points={{2,0},{38,0}}, color={255,0,255}));
   connect(and3.y, logSwi1.u2)
@@ -199,9 +237,13 @@ equation
   connect(con1.y, logSwi1.u1)
     annotation (Line(points={{62,30},{80,30},{80,18},{98,18}},
       color={255,0,255}));
-  connect(uChi, logSwi1.u3)
-    annotation (Line(points={{-220,80},{-170,80},{-170,-20},{90,-20},{90,2},
-      {98,2}}, color={255,0,255}));
+  connect(uChi, chiCmdOn.u1)
+    annotation (Line(points={{-220,80},{-170,80},{-170,-12},{70,-12}},
+      color={255,0,255}));
+  connect(and1.y, chiCmdOn.u2)
+    annotation (Line(points={{-18,200},{70,200},{70,-18}}, color={255,0,255}));
+  connect(chiCmdOn.y, logSwi1.u3)
+    annotation (Line(points={{90,-10},{98,-10},{98,2}}, color={255,0,255}));
   connect(booRep3.y, logSwi2.u2)
     annotation (Line(points={{102,50},{158,50}}, color={255,0,255}));
   connect(logSwi1.y, logSwi2.u3)
@@ -422,6 +464,12 @@ chiller to be on, then shut off the last stage chiller.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated proven-on timer <code>tim</code> with <code>uChi[nexEnaChi]</code> and maintained the enable command on <code>nexEnaChi</code> when disabling <code>nexDisChi</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 15, 2019, by Jianjun Hu:<br/>
 First implementation.

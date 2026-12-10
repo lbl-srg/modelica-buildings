@@ -19,8 +19,11 @@ partial model PartialDistribution2Pipe
   parameter Modelica.Units.SI.MassFlowRate mCon_flow_nominal[nCon]
     "Nominal mass flow rate in each connection line"
     annotation (Dialog(tab="General", group="Nominal condition"));
-  parameter Modelica.Units.SI.MassFlowRate mEnd_flow_nominal=mDis_flow_nominal
-       - sum(mCon_flow_nominal)
+  parameter Modelica.Units.SI.MassFlowRate mEnd_flow_nominal=
+    if mDis_flow_nominal > sum(mCon_flow_nominal) + 1e-12*abs(mDis_flow_nominal) then
+      mDis_flow_nominal - sum(mCon_flow_nominal)
+    else
+      mCon_flow_nominal[nCon]
     "Nominal mass flow rate in the end of the distribution line"
     annotation (Dialog(tab="General", group="Nominal condition"));
   parameter Modelica.Units.SI.MassFlowRate mDisCon_flow_nominal[nCon]=cat(
@@ -108,6 +111,11 @@ initial equation
     "In "+getInstanceName()+": iConDpSen = "+String(
       iConDpSen)+" whereas it must be lower than "+String(
       nCon)+".");
+  assert(
+    mDis_flow_nominal >= sum(mCon_flow_nominal) - 1e-12*abs(sum(mCon_flow_nominal)),
+    "In " + getInstanceName() + ": mDis_flow_nominal = " + String(
+      mDis_flow_nominal) + " must be greater than or equal to sum(mCon_flow_nominal) = "
+      + String(sum(mCon_flow_nominal)) + ".");
 equation
   // Connecting outlets to inlets for all instances of connection component.
   if nCon >= 2 then
@@ -175,6 +183,12 @@ Optionally the heat flow rate transferred to each connected load can be output.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded default <code>mEnd_flow_nominal</code> against zero for radial networks and added assertion checking <code>mDis_flow_nominal &gt;= sum(mCon_flow_nominal)</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>
 First implementation.

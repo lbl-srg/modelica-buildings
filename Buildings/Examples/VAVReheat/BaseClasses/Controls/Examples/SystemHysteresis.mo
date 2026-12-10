@@ -1,14 +1,15 @@
 within Buildings.Examples.VAVReheat.BaseClasses.Controls.Examples;
 model SystemHysteresis "Test model for the system hysteresis"
   extends Modelica.Icons.Example;
-  Buildings.Examples.VAVReheat.BaseClasses.Controls.SystemHysteresis sysHys
+  Buildings.Examples.VAVReheat.BaseClasses.Controls.SystemHysteresis sysHys(
+    truFalHol1(trueHoldDuration=900))
     annotation (Placement(transformation(extent={{-10,20},{10,40}})));
   Buildings.Examples.VAVReheat.BaseClasses.Controls.SystemHysteresis sysHys1
     annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Pulse pul(width=1/60, period=3600)
     "Pulse source"
     annotation (Placement(transformation(extent={{-68,20},{-48,40}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Pulse pul1(width=1/10, period(
+  Buildings.Controls.OBC.CDL.Reals.Sources.Pulse pul1(width=0.6, period(
         displayUnit="min") = 60)  "Pulse source"
     annotation (Placement(transformation(extent={{-68,-40},{-48,-20}})));
 protected
@@ -37,9 +38,21 @@ This model tests
 Buildings.Examples.VAVReheat.BaseClasses.Controls.SystemHysteresis</a>.
 </p>
 <p>
-In one test, there is repeated on/off, while in the other test, there is only one switch to on.
-Note that <code>sys1</code> has a high frequency input, but the pump signal stays on to avoid short cycling.
+In <code>sysHys</code>, the hold duration is shorter than the pulse period,
+resulting in repeated on and off switching while <code>sysOn</code> is <code>true</code>.
+In <code>sysHys1</code>, the input has a high frequency with pulse duration exceeding
+the spike-rejection delay, so the pump signal remains on for the hold duration to avoid short cycling.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Adjusted <code>sysHys.truFalHol1.trueHoldDuration</code> and <code>pul1.width</code>,
+and updated documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"),
  __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Examples/VAVReheat/BaseClasses/Controls/Examples/SystemHysteresis.mos"
         "Simulate and plot"),

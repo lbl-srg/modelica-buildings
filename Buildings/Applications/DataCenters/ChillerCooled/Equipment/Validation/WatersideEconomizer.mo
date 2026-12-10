@@ -33,9 +33,9 @@ model WatersideEconomizer
     "Waterside economizer"
     annotation (Placement(transformation(extent={{-10,-48},{10,-28}})));
 
-  Buildings.Fluid.Sources.MassFlowSource_T sou2(
+  Buildings.Fluid.Sources.Boundary_pT sou2(
     redeclare package Medium = MediumCHW,
-    m_flow=mCHW_flow_nominal,
+    p=MediumCHW.p_default + dpCHW_nominal + 12000,
     nPorts=1,
     use_T_in=true)
     "Source on medium 2 side"
@@ -50,10 +50,10 @@ model WatersideEconomizer
         transformation(
         extent={{10,-10},{-10,10}},
         origin={80,-4})));
-  Buildings.Fluid.Sources.MassFlowSource_T sou1(
+  Buildings.Fluid.Sources.Boundary_pT sou1(
     use_T_in=true,
     redeclare package Medium = MediumCW,
-    m_flow=mCW_flow_nominal,
+    p=MediumCW.p_default + dpCW_nominal + 6000,
     T=298.15,
     nPorts=1)
     "Source on medium 1 side"
@@ -83,7 +83,7 @@ model WatersideEconomizer
     annotation (Placement(transformation(extent={{100,-80},{80,-60}})));
   Modelica.Blocks.Sources.Constant TSet(
     k(unit="K",
-     displayUnit="degC") = 273.15 + 13.56)
+     displayUnit="degC") = 273.15 + 16.56)
     "Leaving chilled water temperature setpoint"
     annotation (Placement(transformation(extent={{-100,20},{-80,40}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort TSup(redeclare package Medium =
@@ -126,6 +126,12 @@ This example demonstrates that the temperature at port_b2 is controlled by setti
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced prescribed mass flow sources <code>sou1</code> and <code>sou2</code> with pressure boundaries to avoid forcing flow through closed valves, and raised <code>TSet.k</code> into the controllable range.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 11, 2017, by Michael Wetter:<br/>
 Corrected wrong use of replaceable model in the base class.<br/>

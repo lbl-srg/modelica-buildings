@@ -61,17 +61,17 @@ model VAVBranch "Supply branch of a VAV system"
         rotation=90,
         origin={50,104})));
   Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU terHea(
-    redeclare package Medium1 = MediumA,
-    redeclare package Medium2 = MediumW,
-    m1_flow_nominal=m_flow_nominal,
-    m2_flow_nominal=m_flow_nominal*1000*(50 - 17)/4200/10,
-    Q_flow_nominal=m_flow_nominal*1006*(16.7 - 50),
+    redeclare package Medium1 = MediumW,
+    redeclare package Medium2 = MediumA,
+    m1_flow_nominal=m_flow_nominal*1006*(40 - 16.7)/4200/10,
+    m2_flow_nominal=m_flow_nominal,
+    Q_flow_nominal=m_flow_nominal*1006*(40 - 16.7),
     configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.CounterFlow,
+    from_dp1=true,
     dp1_nominal=0,
-    from_dp2=true,
     dp2_nominal=0,
-    T_a1_nominal=289.85,
-    T_a2_nominal=355.35) "Heat exchanger of terminal box"
+    T_a1_nominal=323.15,
+    T_a2_nominal=289.85) "Heat exchanger of terminal box"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},rotation=90,
       origin={56,44})));
   Buildings.Fluid.Sources.Boundary_pT sinTer(
@@ -101,7 +101,7 @@ model VAVBranch "Supply branch of a VAV system"
     annotation (Placement(transformation(extent={{100,80},{120,100}})));
   Buildings.Fluid.Actuators.Valves.TwoWayLinear valHea(
     redeclare package Medium = MediumW,
-    m_flow_nominal=m_flow_nominal*1000*15/4200/10,
+    m_flow_nominal=m_flow_nominal*1006*(40 - 16.7)/4200/10,
     CvData=Buildings.Fluid.Types.CvTypes.OpPoint,
     from_dp=true,
     dpFixed_nominal=6000,
@@ -121,7 +121,7 @@ equation
    connect(con.yDam, vav.y)
       annotation (Line(points={{21,4.8},{32,4.8},{32,104},{38,104}},
         color={0,0,127}, smooth=Smooth.None,  pattern=LinePattern.Dash));
-   connect(terHea.port_b1, TSup.port_a)
+   connect(terHea.port_b2, TSup.port_a)
       annotation (Line(points={{50,54},{50,64}},
         color={0,127,255}, smooth=Smooth.None, thickness=0.5));
    connect(TSup.port_b, vav.port_a)
@@ -136,16 +136,16 @@ equation
    connect(con.yVal, valHea.y)
       annotation (Line(points={{21,-5},{92,-5},{92,12}},
         color={0,0,127}, smooth=Smooth.None, pattern=LinePattern.Dash));
-   connect(souTer.ports[1], terHea.port_a2)
+   connect(souTer.ports[1], terHea.port_a1)
       annotation (Line(points={{122,64},{62,64},{62,54}},
         color={0,127,255}, smooth=Smooth.None, thickness=0.5));
-   connect(terHea.port_b2, valHea.port_a)
+   connect(terHea.port_b1, valHea.port_a)
       annotation (Line(points={{62,34},{62,24},{82,24}},
         color={0,127,255}, smooth=Smooth.None, thickness=0.5));
    connect(valHea.port_b, sinTer.ports[1])
       annotation (Line(points={{102,24},{122,24}},
         color={0,127,255}, smooth=Smooth.None, thickness=0.5));
-   connect(port_a, terHea.port_a1)
+   connect(port_a, terHea.port_a2)
       annotation (Line(points={{50,-100},{50,34}},
         color={0,127,255}, smooth=Smooth.None, thickness=0.5));
    connect(senMasFlo.port_b, port_b)
@@ -258,6 +258,14 @@ as a control signal.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Assigned water to stream 1 and air to stream 2 in <code>terHea</code>,
+and aligned nominal sizing of <code>terHea</code> and <code>valHea</code>
+with <code>souTer</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 25, 2021 by Baptiste Ravache:<br/>
 Inverse the sign of terHea.Q_flow_nominal to respect the heat flow convention.

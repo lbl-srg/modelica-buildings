@@ -171,9 +171,13 @@ protected
     final h=damPosHys)
     "Check if damper position is greater than 0.95"
     annotation (Placement(transformation(extent={{-160,60},{-140,80}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrCooDam1(
+    final t=0.95,
+    final h=0.1)
+    "Check if cold-duct damper position is greater than 0.95 with 0.10 hysteresis";
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr(
     final t=0.95,
-    final h=looHys)
+    final h=0.1)
     "Check if cooling loop signal is greater than 0.95"
     annotation (Placement(transformation(extent={{-80,240},{-60,260}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr4(
@@ -272,9 +276,13 @@ protected
     final h=damPosHys)
     "Check if damper position is greater than 0.95"
     annotation (Placement(transformation(extent={{-180,-340},{-160,-320}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrHeaDam1(
+    final t=0.95,
+    final h=0.1)
+    "Check if hot-duct damper position is greater than 0.95 with 0.10 hysteresis";
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr10(
     final t=0.95,
-    final h=looHys) "Check if heating loop signal is greater than 0.95"
+    final h=0.1) "Check if heating loop signal is greater than 0.95"
     annotation (Placement(transformation(extent={{-80,-160},{-60,-140}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr11(
     final t=floHys,
@@ -364,16 +372,9 @@ protected
     annotation (Placement(transformation(extent={{-40,-210},{-20,-190}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr12(
     final t=0.15,
-    final h=looHys)
-    "Check if heating loop signal is greater than 0.15"
+    final h=0.14)
+    "Check if heating loop signal is greater than 0.15 with 0.14 hysteresis"
     annotation (Placement(transformation(extent={{-80,-400},{-60,-380}})));
-  Buildings.Controls.OBC.CDL.Logical.Latch lat "Hold the true input"
-    annotation (Placement(transformation(extent={{0,-400},{20,-380}})));
-  Buildings.Controls.OBC.CDL.Reals.LessThreshold lesThr(
-    final t=0.01,
-    final h=looHys)
-    "Check if the heating loop output is less than threshold"
-    annotation (Placement(transformation(extent={{-80,-430},{-60,-410}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger booToInt6
     "Heating fan request"
     annotation (Placement(transformation(extent={{80,-400},{100,-380}})));
@@ -460,6 +461,7 @@ equation
           292},{78,292}},    color={255,127,0}));
   connect(uCooDam, greThr3.u)
     annotation (Line(points={{-220,70},{-162,70}}, color={0,0,127}));
+  connect(uCooDam, greThrCooDam1.u);
   connect(VColDuc_flow_Set, gai1.u) annotation (Line(points={{-220,200},{-160,200},
           {-160,170},{-142,170}}, color={0,0,127}));
   connect(VColDuc_flow_Set, gai2.u) annotation (Line(points={{-220,200},{-160,200},
@@ -478,7 +480,7 @@ equation
           180}}, color={255,0,255}));
   connect(and5.y, and4.u1) annotation (Line(points={{-18,200},{0,200},{0,110},{18,
           110}},     color={255,0,255}));
-  connect(greThr3.y, booToInt1.u) annotation (Line(points={{-138,70},{18,70}},
+  connect(greThrCooDam1.y, booToInt1.u) annotation (Line(points={{-138,70},{18,70}},
           color={255,0,255}));
   connect(booToInt1.y, swi5.u3) annotation (Line(points={{42,70},{60,70},{60,102},
           {78,102}},        color={255,127,0}));
@@ -550,6 +552,7 @@ equation
           {60,-108},{78,-108}}, color={255,127,0}));
   connect(uHeaDam, greThr9.u)
     annotation (Line(points={{-220,-330},{-182,-330}}, color={0,0,127}));
+  connect(uHeaDam, greThrHeaDam1.u);
   connect(VHotDuc_flow_Set, gai3.u) annotation (Line(points={{-220,-200},{-180,-200},
           {-180,-230},{-162,-230}}, color={0,0,127}));
   connect(VHotDuc_flow_Set, gai4.u) annotation (Line(points={{-220,-200},{-180,-200},
@@ -568,7 +571,7 @@ equation
           {18,-220}}, color={255,0,255}));
   connect(and10.y, and9.u1) annotation (Line(points={{-18,-200},{0,-200},{0,-290},
           {18,-290}}, color={255,0,255}));
-  connect(greThr9.y,booToInt5. u) annotation (Line(points={{-158,-330},{18,-330}},
+  connect(greThrHeaDam1.y, booToInt5.u) annotation (Line(points={{-158,-330},{18,-330}},
           color={255,0,255}));
   connect(booToInt5.y,swi2. u3) annotation (Line(points={{42,-330},{60,-330},{60,
           -298},{78,-298}}, color={255,127,0}));
@@ -588,14 +591,8 @@ equation
           {-122,-106}}, color={0,0,127}));
   connect(uHea, greThr12.u) annotation (Line(points={{-220,-150},{-110,-150},{-110,
           -390},{-82,-390}}, color={0,0,127}));
-  connect(greThr12.y, lat.u)
-    annotation (Line(points={{-58,-390},{-2,-390}}, color={255,0,255}));
-  connect(uHea, lesThr.u) annotation (Line(points={{-220,-150},{-110,-150},{-110,
-          -420},{-82,-420}}, color={0,0,127}));
-  connect(lesThr.y, lat.clr) annotation (Line(points={{-58,-420},{-20,-420},{-20,
-          -396},{-2,-396}}, color={255,0,255}));
-  connect(lat.y, booToInt6.u)
-    annotation (Line(points={{22,-390},{78,-390}}, color={255,0,255}));
+  connect(greThr12.y, booToInt6.u)
+    annotation (Line(points={{-58,-390},{78,-390}}, color={255,0,255}));
   connect(booToInt6.y, yHeaFanReq)
     annotation (Line(points={{102,-390},{220,-390}}, color={255,127,0}));
   connect(u1CooDam, booToInt2.u)
@@ -886,6 +883,14 @@ Else if the heating loop is less than 15%, send 0 requests.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set hysteresis to <code>0.1</code> for single reset requests on <code>uCoo</code>,
+<code>uHea</code>, <code>uCooDam</code>, and <code>uHeaDam</code>, and used a direct
+<code>0.14</code> hysteresis band on <code>greThr12</code> for <code>yHeaFanReq</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

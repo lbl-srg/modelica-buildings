@@ -21,7 +21,8 @@ block WaterLevel
 protected
   Buildings.Controls.OBC.CDL.Reals.Hysteresis hys(
     final uLow=watLevMin,
-    final uHigh=watLevMax)
+    final uHigh=watLevMax,
+    final pre_y_start=true)
     "Check if water level is lower than minimum level"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Buildings.Controls.OBC.CDL.Logical.Not not1
@@ -91,6 +92,12 @@ shall close when the water level goes above the maximum level <code>watLevMax</c
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>pre_y_start=true</code> in <code>hys</code> so the make-up water valve stays closed at initialization when the water level is between <code>watLevMin</code> and <code>watLevMax</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 07, 2018, by Jianjun Hu:<br/>
 First implementation.

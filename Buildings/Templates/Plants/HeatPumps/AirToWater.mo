@@ -35,15 +35,13 @@ model AirToWater
     "Set to true to automatically evaluate pump speed providing design flow"
     annotation(Evaluate=true);
   // To size the HP balancing valves, we first need to scale the pump check valve
-  // pressure drop for configurations with common dedicated CHW and HW pumps.
+  // pressure drop for configurations with dedicated CHW and HW pumps.
   final parameter Modelica.Units.SI.PressureDifference dpValCheHeaWatBalHp_nominal =
     if have_heaWat and have_hp
-    then (if have_pumPriDedComHp
+    then (if typArrPumPri ==
+      Buildings.Templates.Components.Types.PumpArrangement.Dedicated
       then dat.dpValCheHeaWat_nominal[1] *
         (hp.mHeaWatHp_flow_nominal / dat.pumHeaWatPri.m_flow_nominal[1]) ^ 2
-      elseif typArrPumPri ==
-        Buildings.Templates.Components.Types.PumpArrangement.Dedicated
-      then dat.dpValCheHeaWat_nominal[1]
       else dpValCheHeaWatBalHdr_nominal)
     else 0
     "HP primary (HW or common HW and CHW) pump check valve pressure drop at design HW flow rate";
@@ -54,7 +52,8 @@ model AirToWater
         (hp.mChiWatHp_flow_nominal / dat.pumHeaWatPri.m_flow_nominal[1]) ^ 2
       elseif typArrPumPri ==
         Buildings.Templates.Components.Types.PumpArrangement.Dedicated
-      then dat.dpValCheChiWat_nominal[1]
+      then dat.dpValCheChiWat_nominal[1] *
+        (hp.mChiWatHp_flow_nominal / dat.pumChiWatPri.m_flow_nominal[1]) ^ 2
       else dpValCheChiWatBalHdr_nominal)
     else 0
     "HP primary (CHW or common HW and CHW) pump check valve pressure drop at design CHW flow rate";
@@ -62,7 +61,8 @@ model AirToWater
     if have_php
     then (if typArrPumPri ==
       Buildings.Templates.Components.Types.PumpArrangement.Dedicated
-      then dat.dpValCheHeaWat_nominal[nPumHeaWatPri]
+      then dat.dpValCheHeaWat_nominal[nPumHeaWatPri] *
+        (dat.hp.mHeaWatPhp_flow_nominal / dat.pumHeaWatPri.m_flow_nominal[nPumHeaWatPri]) ^ 2
       else dpValCheHeaWatBalHdr_nominal)
     else 0
     "Polyvalent HP primary HW pump check valve pressure drop at design HW flow rate";
@@ -70,7 +70,8 @@ model AirToWater
     if have_php
     then (if typArrPumPri ==
       Buildings.Templates.Components.Types.PumpArrangement.Dedicated
-      then dat.dpValCheChiWat_nominal[nPumChiWatPri]
+      then dat.dpValCheChiWat_nominal[nPumChiWatPri] *
+        (dat.hp.mChiWatPhp_flow_nominal / dat.pumChiWatPri.m_flow_nominal[nPumChiWatPri]) ^ 2
       else dpValCheChiWatBalHdr_nominal)
     else 0
     "Polyvalent HP primary CHW pump check valve pressure drop at design CHW flow rate";
@@ -131,24 +132,24 @@ model AirToWater
   final parameter Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters prePumHeaWatBalHdr(
     V_flow=if typPumHeaWatPri ==
       Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-      then {0, 0, 0}
+      then fill(0, nPoiPrePumHeaWat)
       else {sum(
         dat.pumHeaWatPri.per[:].pressure.V_flow[i]) for i in 1:nPoiPrePumHeaWat},
     dp=if typPumHeaWatPri ==
       Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-      then {0, 0, 0}
+      then fill(0, nPoiPrePumHeaWat)
       else {max(
         dat.pumHeaWatPri.per[:].pressure.dp[i]) for i in 1:nPoiPrePumHeaWat})
     "Equivalent pressure curve of parallel primary HW pumps – Headered pumps";
   final parameter Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters prePumChiWatBalHdr(
     V_flow=if typPumChiWatPri ==
       Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-      then {0, 0, 0}
+      then fill(0, nPoiPrePumChiWat)
       else {sum(
         dat.pumChiWatPri.per[:].pressure.V_flow[i]) for i in 1:nPoiPrePumChiWat},
     dp=if typPumChiWatPri ==
       Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-      then {0, 0, 0}
+      then fill(0, nPoiPrePumChiWat)
       else {max(
         dat.pumChiWatPri.per[:].pressure.dp[i]) for i in 1:nPoiPrePumChiWat})
     "Equivalent pressure curve of parallel primary CHW pumps – Headered pumps";
@@ -158,24 +159,45 @@ model AirToWater
     then Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters(
       V_flow=if typPumHeaWatPri ==
         Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-        then {0, 0, 0} else dat.pumHeaWatPri.per[1].pressure.V_flow,
+        then fill(0, nPoiPrePumHeaWat) else dat.pumHeaWatPri.per[1].pressure.V_flow,
       dp=if typPumHeaWatPri ==
         Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-        then {0, 0, 0} else dat.pumHeaWatPri.per[1].pressure.dp)
+        then fill(0, nPoiPrePumHeaWat) else dat.pumHeaWatPri.per[1].pressure.dp)
     else prePumHeaWatBalHdr
     "Pump pressure curve for HP HW balancing valve and pump speed calculation";
-  final parameter Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters prePumChiWatBalHp =
-    if typArrPumPri ==
-    Buildings.Templates.Components.Types.PumpArrangement.Dedicated
-    then (if have_pumPriDedComHp then prePumHeaWatBalHp
-      else Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters(
-        V_flow=if typPumChiWatPri ==
+  final parameter Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters prePumChiWatBalHp(
+    V_flow={
+      if typArrPumPri ==
+        Buildings.Templates.Components.Types.PumpArrangement.Dedicated
+      then (if have_pumPriDedComHp
+        then prePumHeaWatBalHp.V_flow[min(nPoiPrePumHeaWat, i)]
+        elseif typPumChiWatPri ==
           Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-          then {0, 0, 0} else dat.pumChiWatPri.per[1].pressure.V_flow,
-        dp=if typPumChiWatPri ==
+        then 0
+        else dat.pumChiWatPri.per[1].pressure.V_flow[min(nPoiPrePumChiWat, i)])
+      else prePumChiWatBalHdr.V_flow[min(nPoiPrePumChiWat, i)]
+      for i in 1:(
+        if typArrPumPri ==
+          Buildings.Templates.Components.Types.PumpArrangement.Dedicated
+          and have_pumPriDedComHp
+        then nPoiPrePumHeaWat
+        else nPoiPrePumChiWat)},
+    dp={
+      if typArrPumPri ==
+        Buildings.Templates.Components.Types.PumpArrangement.Dedicated
+      then (if have_pumPriDedComHp
+        then prePumHeaWatBalHp.dp[min(nPoiPrePumHeaWat, i)]
+        elseif typPumChiWatPri ==
           Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-          then {0, 0, 0} else dat.pumChiWatPri.per[1].pressure.dp))
-    else prePumChiWatBalHdr
+        then 0
+        else dat.pumChiWatPri.per[1].pressure.dp[min(nPoiPrePumChiWat, i)])
+      else prePumChiWatBalHdr.dp[min(nPoiPrePumChiWat, i)]
+      for i in 1:(
+        if typArrPumPri ==
+          Buildings.Templates.Components.Types.PumpArrangement.Dedicated
+          and have_pumPriDedComHp
+        then nPoiPrePumHeaWat
+        else nPoiPrePumChiWat)})
     "Pump pressure curve for HP CHW balancing valve and pump speed calculation";
   final parameter Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters prePumHeaWatBalPhp =
     if typArrPumPri ==
@@ -183,10 +205,12 @@ model AirToWater
     then Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters(
       V_flow=if typPumHeaWatPri ==
         Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-        then {0, 0, 0} else dat.pumHeaWatPri.per[nPumHeaWatPri].pressure.V_flow,
+        then fill(0, nPoiPrePumHeaWat)
+        else dat.pumHeaWatPri.per[max(1, nPumHeaWatPri)].pressure.V_flow,
       dp=if typPumHeaWatPri ==
         Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-        then {0, 0, 0} else dat.pumHeaWatPri.per[nPumHeaWatPri].pressure.dp)
+        then fill(0, nPoiPrePumHeaWat)
+        else dat.pumHeaWatPri.per[max(1, nPumHeaWatPri)].pressure.dp)
     else prePumHeaWatBalHdr
     "Pump pressure curve for polyvalent HP HW balancing valve and pump speed calculation";
   final parameter Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters prePumChiWatBalPhp =
@@ -195,10 +219,12 @@ model AirToWater
     then Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters(
       V_flow=if typPumChiWatPri ==
         Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-        then {0, 0, 0} else dat.pumChiWatPri.per[nPumChiWatPri].pressure.V_flow,
+        then fill(0, nPoiPrePumChiWat)
+        else dat.pumChiWatPri.per[max(1, nPumChiWatPri)].pressure.V_flow,
       dp=if typPumChiWatPri ==
         Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
-        then {0, 0, 0} else dat.pumChiWatPri.per[nPumChiWatPri].pressure.dp)
+        then fill(0, nPoiPrePumChiWat)
+        else dat.pumChiWatPri.per[max(1, nPumChiWatPri)].pressure.dp)
     else prePumChiWatBalHdr
     "Pump pressure curve for polyvalent HP CHW balancing valve and pump speed calculation";
   // To size the HP balancing valves in case of primary-only plants, we must
@@ -1864,6 +1890,14 @@ annotation(defaultComponentName="pla",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Scaled dedicated primary pump check valve pressure drops by the squared
+    flow ratio and matched array dimensions and index bounds in primary pump
+    pressure curve parameters.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Refactored for plants with polyvalent heat pumps.<br />

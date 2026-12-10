@@ -91,7 +91,7 @@ protected
     "Pump number ratio"
     annotation (Placement(transformation(extent={{20,-50},{40,-30}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant con2(
-    final k=0.03)
+    final k=-staCon)
     "Constant"
     annotation (Placement(transformation(extent={{20,-90},{40,-70}})));
   Buildings.Controls.OBC.CDL.Reals.Subtract sub
@@ -103,6 +103,15 @@ protected
   Buildings.Controls.OBC.CDL.Integers.GreaterThreshold intGreThr(final t=0)
     "Check if the lead pump has been enabled"
     annotation (Placement(transformation(extent={{-100,-70},{-80,-50}})));
+  Buildings.Controls.OBC.CDL.Integers.LessThreshold lesMaxPum(final t=nPum)
+    "Check if operating pumps are fewer than total pumps"
+    annotation (Placement(transformation(extent={{-100,-96},{-80,-76}})));
+  Buildings.Controls.OBC.CDL.Logical.And canUp
+    "Check if lead pump is operating and a lag pump is available"
+    annotation (Placement(transformation(extent={{-54,-82},{-34,-62}})));
+  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold greOnePum(final t=1)
+    "Check if more than one pump is operating"
+    annotation (Placement(transformation(extent={{-100,-122},{-80,-102}})));
   Buildings.Controls.OBC.CDL.Logical.And enaPum1
     "Enable pump"
     annotation (Placement(transformation(extent={{-20,110},{0,130}})));
@@ -154,15 +163,29 @@ equation
           {-140,-100},{-140,-144},{-122,-144}},       color={0,0,127}));
   connect(numOpePum.y, intGreThr.u) annotation (Line(points={{-118,0},{-110,0},{
           -110,-60},{-102,-60}}, color={255,127,0}));
+  connect(numOpePum.y, lesMaxPum.u)
+    annotation (Line(points={{-118,0},{-110,0},{-110,-86},{-102,-86}},
+      color={255,127,0}));
+  connect(numOpePum.y, greOnePum.u)
+    annotation (Line(points={{-118,0},{-110,0},{-110,-112},{-102,-112}},
+      color={255,127,0}));
+  connect(intGreThr.y, canUp.u1)
+    annotation (Line(points={{-78,-60},{-66,-60},{-66,-68},{-56,-68}},
+      color={255,0,255}));
+  connect(lesMaxPum.y, canUp.u2)
+    annotation (Line(points={{-78,-86},{-66,-86},{-66,-76},{-56,-76}},
+      color={255,0,255}));
   connect(enaPum.y, enaPum1.u1)
     annotation (Line(points={{-58,100},{-50,100},{-50,120},{-22,120}},
           color={255,0,255}));
   connect(disPum.y, disPum1.u1)
     annotation (Line(points={{-58,-150},{-22,-150}}, color={255,0,255}));
-  connect(intGreThr.y, enaPum1.u2) annotation (Line(points={{-78,-60},{-40,-60},
-          {-40,112},{-22,112}}, color={255,0,255}));
-  connect(intGreThr.y, disPum1.u2) annotation (Line(points={{-78,-60},{-40,-60},
-          {-40,-158},{-22,-158}}, color={255,0,255}));
+  connect(canUp.y, enaPum1.u2)
+    annotation (Line(points={{-32,-72},{-28,-72},{-28,112},{-22,112}},
+      color={255,0,255}));
+  connect(greOnePum.y, disPum1.u2)
+    annotation (Line(points={{-78,-112},{-40,-112},{-40,-158},{-22,-158}},
+      color={255,0,255}));
   connect(numOpePum.y, cha.u) annotation (Line(points={{-118,0},{-110,0},{-110,
           40},{-102,40}}, color={255,127,0}));
   connect(cha.up, tim.reset) annotation (Line(points={{-78,46},{40,46},{40,112},
@@ -244,6 +267,12 @@ true for 10 minutes:
 </pre>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>staCon</code> to <code>con2</code> and added operating pump count bounds on <code>enaPum1</code> and <code>disPum1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 28, 2019, by Jianjun Hu:<br/>
 First implementation.

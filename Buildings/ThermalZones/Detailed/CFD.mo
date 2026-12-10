@@ -9,7 +9,7 @@ model CFD
     final samplePeriod=samplePeriod,
     final haveSensor=haveSensor,
     final nSen=nSen,
-    final sensorName=sensorName,
+    final sensorName=sensorName[1:nSen],
     final portName=portName,
     final uSha_fixed=uSha_fixed,
     final p_start=p_start));
@@ -48,9 +48,10 @@ protected
   final parameter String absCfdFilNam = Buildings.BoundaryConditions.WeatherData.BaseClasses.getAbsolutePath(cfdFilNam)
     "Absolute path to the CFD file";
 
-  final parameter Boolean haveSensor = Modelica.Utilities.Strings.length(sensorName[1]) > 0
+  final parameter Boolean haveSensor =
+    sum(Modelica.Utilities.Strings.length(sensorName[i]) for i in 1:size(sensorName, 1)) > 0
     "Flag, true if the model has at least one sensor";
-  final parameter Integer nSen(min=0) = size(sensorName, 1)
+  final parameter Integer nSen(min=0) = if haveSensor then size(sensorName, 1) else 0
     "Number of sensors that are connected to CFD output";
   Modelica.Blocks.Sources.Constant conSha[nConExtWin](final k=uSha_fixed)
     if haveShade "Constant signal for shade"
@@ -138,6 +139,13 @@ Ph.D. Thesis, School of Mechanical Engineering, Purdue University, 2010.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>haveSensor</code>, <code>nSen</code>, and
+<code>air.sensorName</code> when no CFD sensors are declared.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed parameter <code>lat</code> because the latitude is now obtained from the weather data bus.<br/>

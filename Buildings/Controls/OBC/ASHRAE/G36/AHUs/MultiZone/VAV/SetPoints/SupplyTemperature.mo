@@ -158,49 +158,61 @@ protected
     final k=TSupCoo_min)
     "Lowest cooling supply air temperature setpoint"
     annotation (Placement(transformation(extent={{-100,50},{-80,70}})));
-  Buildings.Controls.OBC.CDL.Logical.And and1
-    "Check if it is in Warmup or Setback mode"
-    annotation (Placement(transformation(extent={{0,-120},{20,-100}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant supTemWarUpSetBac(
     final k=TSupWarUpSetBac)
     "Supply temperature setpoint under warm-up and setback mode"
     annotation (Placement(transformation(extent={{20,-160},{40,-140}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi1
-    "If operation mode is warm-up or setback modes, setpoint shall be 35 degC"
+    "If operation mode is warm-up, setback, or freeze protection setback, setpoint shall be 35 degC"
     annotation (Placement(transformation(extent={{80,-80},{100,-60}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi2
-    "If operation mode is setup or cool-down, setpoint shall be the lowest cooling supply setpoint"
+    "If operation mode is cool-down, setpoint shall be the lowest cooling supply setpoint"
     annotation (Placement(transformation(extent={{20,-80},{40,-60}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi3
     "Check output regarding supply fan status"
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant occMod(
+    final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.occupied)
+    "Occupied mode index";
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant setUpMod(
+    final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.setUp)
+    "Setup mode index";
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant cooDowMod(
-    final k=3) "Cooldown mode index"
+    final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.coolDown)
+    "Cool-down mode index"
     annotation (Placement(transformation(extent={{-100,-110},{-80,-90}})));
-  Buildings.Controls.OBC.CDL.Integers.LessThreshold intLesThr1(
-    final t=6)
-    "Check if operation mode index is less than 6 (freeze protection mode)"
-    annotation (Placement(transformation(extent={{-60,-120},{-40,-100}})));
-  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold intGreThr1(
-    final t=3)
-    "Check if operation mode index is greater than 3 (setup mode)"
-    annotation (Placement(transformation(extent={{-60,-160},{-40,-140}})));
-  Buildings.Controls.OBC.CDL.Integers.LessThreshold intLesThr2(
-    final t=3)
-    "Check if operation mode index is less than 3 (setup mode)"
-    annotation (Placement(transformation(extent={{-60,18},{-40,38}})));
-  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold  intGreThr2(
-    final t=0)
-    "Check if operation mode index is greater than 0 (unoccupied mode)"
-    annotation (Placement(transformation(extent={{-60,-42},{-40,-22}})));
-  Buildings.Controls.OBC.CDL.Logical.And and2
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant warUpMod(
+    final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.warmUp)
+    "Warm-up mode index";
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant setBacMod(
+    final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.setBack)
+    "Setback mode index";
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant freProMod(
+    final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.freezeProtection)
+    "Freeze protection setback mode index";
+  Buildings.Controls.OBC.CDL.Integers.Equal equOcc
+    "Check if it is in occupied mode";
+  Buildings.Controls.OBC.CDL.Integers.Equal equSetUp
+    "Check if it is in setup mode";
+  Buildings.Controls.OBC.CDL.Integers.Equal equWarUp
+    "Check if it is in warm-up mode";
+  Buildings.Controls.OBC.CDL.Integers.Equal equSetBac
+    "Check if it is in setback mode";
+  Buildings.Controls.OBC.CDL.Integers.Equal equFrePro
+    "Check if it is in freeze protection setback mode";
+  Buildings.Controls.OBC.CDL.Logical.Or orOccSetUp
     "Check if it is in occupied or setup mode"
     annotation (Placement(transformation(extent={{0,18},{20,38}})));
+  Buildings.Controls.OBC.CDL.Logical.Or orWarSetBac
+    "Check if it is in warm-up or setback mode";
+  Buildings.Controls.OBC.CDL.Logical.Or orHeaMod
+    "Check if it is in warm-up, setback, or freeze protection setback mode"
+    annotation (Placement(transformation(extent={{0,-120},{20,-100}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi4
-    "If operation mode is occupied or setup ,mode, setpoint shall be reset"
+    "If operation mode is occupied or setup mode, setpoint shall be reset"
     annotation (Placement(transformation(extent={{40,50},{60,70}})));
   Buildings.Controls.OBC.CDL.Integers.Equal intEqu
-    "Check if it is in cooldown mode"
+    "Check if it is in cool-down mode"
     annotation (Placement(transformation(extent={{-60,-80},{-40,-60}})));
 
   CDL.Reals.Sources.Constant TDea(final k=TDeaBan)
@@ -219,7 +231,17 @@ equation
   connect(minSupTem.y, lin.f2)
     annotation (Line(points={{-78,60},{-10,60},{-10,112},{-2,112}},
       color={0,0,127}));
-  connect(and1.y, swi1.u2)
+  connect(uOpeMod, equWarUp.u1);
+  connect(warUpMod.y, equWarUp.u2);
+  connect(uOpeMod, equSetBac.u1);
+  connect(setBacMod.y, equSetBac.u2);
+  connect(uOpeMod, equFrePro.u1);
+  connect(freProMod.y, equFrePro.u2);
+  connect(equWarUp.y, orWarSetBac.u1);
+  connect(equSetBac.y, orWarSetBac.u2);
+  connect(orWarSetBac.y, orHeaMod.u1);
+  connect(equFrePro.y, orHeaMod.u2);
+  connect(orHeaMod.y, swi1.u2)
     annotation (Line(points={{22,-110},{60,-110},{60,-70},{78,-70}},
       color={255,0,255}));
   connect(supTemWarUpSetBac.y, swi1.u1)
@@ -236,18 +258,6 @@ equation
   connect(swi1.y, swi3.u1)
     annotation (Line(points={{102,-70},{110,-70},{110,-40},{90,-40},{90,8},{98,8}},
       color={0,0,127}));
-  connect(intLesThr1.y, and1.u1)
-    annotation (Line(points={{-38,-110},{-2,-110}},
-      color={255,0,255}));
-  connect(intGreThr1.y, and1.u2)
-    annotation (Line(points={{-38,-150},{-20,-150},{-20,-118},{-2,-118}},
-      color={255,0,255}));
-  connect(uOpeMod, intLesThr1.u)
-    annotation (Line(points={{-160,-120},{-70,-120},{-70,-110},{-62,-110}},
-      color={255,127,0}));
-  connect(uOpeMod, intGreThr1.u)
-    annotation (Line(points={{-160,-120},{-120,-120},{-120,-150},{-62,-150}},
-      color={255,127,0}));
   connect(uZonTemResReq, maxSupTemRes.numOfReq)
     annotation (Line(points={{-160,80},{-120,80},{-120,92},{-102,92}},
       color={255,127,0}));
@@ -264,15 +274,13 @@ equation
           -120,-70},{-62,-70}}, color={255,127,0}));
   connect(intEqu.y, swi2.u2)
     annotation (Line(points={{-38,-70},{18,-70}}, color={255,0,255}));
-  connect(uOpeMod, intLesThr2.u) annotation (Line(points={{-160,-120},{-120,-120},
-          {-120,28},{-62,28}}, color={255,127,0}));
-  connect(uOpeMod, intGreThr2.u) annotation (Line(points={{-160,-120},{-120,-120},
-          {-120,-32},{-62,-32}}, color={255,127,0}));
-  connect(intLesThr2.y, and2.u1) annotation (Line(points={{-38,28},{-20,28},{-20,
-          28},{-2,28}}, color={255,0,255}));
-  connect(intGreThr2.y, and2.u2) annotation (Line(points={{-38,-32},{-20,-32},{-20,
-          20},{-2,20}}, color={255,0,255}));
-  connect(and2.y, swi4.u2) annotation (Line(points={{22,28},{30,28},{30,60},{38,
+  connect(uOpeMod, equOcc.u1);
+  connect(occMod.y, equOcc.u2);
+  connect(uOpeMod, equSetUp.u1);
+  connect(setUpMod.y, equSetUp.u2);
+  connect(equOcc.y, orOccSetUp.u1);
+  connect(equSetUp.y, orOccSetUp.u2);
+  connect(orOccSetUp.y, swi4.u2) annotation (Line(points={{22,28},{30,28},{30,60},{38,
           60}}, color={255,0,255}));
   connect(lin.y, swi4.u1) annotation (Line(points={{22,120},{30,120},{30,68},{38,
           68}}, color={0,0,127}));
@@ -354,7 +362,7 @@ range of outdoor air temperature (e.g. <code>TOut_min=13&deg;C</code>,
 </li>
 </ul>
 
-<h4>During occupied and Setup modes (<code>uOpeMod=1</code>, <code>uOpeMod=2</code>)</h4>
+<h4>During Occupied and Setup modes (<code>uOpeMod=1</code>, <code>uOpeMod=3</code>)</h4>
 <p>
 The <code>TSupSet</code> shall be reset from <code>TSupCoo_min</code> when the outdoor
 air temperature is <code>TOut_max</code> and above, proportionally up to
@@ -386,17 +394,23 @@ during the commissioning and tuning phase.
 src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/MultiZone/VAV/SetPoints/VAVSupTempSet.png\"/>
 </p>
 
-<h4>During Cool-down modes (<code>uOpeMod=3</code>)</h4>
+<h4>During Cool-down mode (<code>uOpeMod=2</code>)</h4>
 <p>
 Supply air temperature setpoint <code>TSupSet</code> shall be <code>TSupCoo_min</code>.
 </p>
-<h4>During Setback and Warmup modes (<code>uOpeMod=4</code>, <code>uOpeMod=5</code>)</h4>
+<h4>During Warmup, Setback, and Freeze Protection Setback modes (<code>uOpeMod=4</code>, <code>uOpeMod=5</code>, <code>uOpeMod=6</code>)</h4>
 <p>
 Supply air temperature setpoint <code>TSupSet</code> shall be <code>TSupWarUpSetBac</code>.
 </p>
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced hardcoded operation mode integer thresholds with <code>OperationModes</code> enumeration constants so Cool-down, Setup, and Freeze Protection Setback modes apply the intended setpoints.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

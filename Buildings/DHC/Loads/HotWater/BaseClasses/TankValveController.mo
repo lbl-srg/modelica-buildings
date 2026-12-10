@@ -17,7 +17,9 @@ block TankValveController
     strict=false)
                  "Ramp signal for valve position"
     annotation (Placement(transformation(extent={{40,-10},{60,10}})));
-  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea(
+    realFalse=-1)
+    "Signal converter for valve ramp direction"
     annotation (Placement(transformation(extent={{0,-10},{20,10}})));
 protected
   Buildings.Controls.OBC.CDL.Reals.Hysteresis cha(uLow=TSwi - 1, uHigh=TSwi + 1)
@@ -56,6 +58,12 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>realFalse=-1</code> in <code>booToRea</code> so that the valve position ramps down to zero when <code>TRet</code> falls below <code>TSwi - 1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 4, 2023, by Michael Wetter:<br/>
 First implementation.

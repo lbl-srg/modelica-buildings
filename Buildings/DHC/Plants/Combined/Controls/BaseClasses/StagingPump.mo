@@ -136,6 +136,25 @@ block StagingPump "Pump staging"
     "Left limit of signal avoiding direct feedback"
     annotation (Placement(transformation(extent={{160,-130},{180,-110}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Integers.GreaterEqualThreshold lagAct(
+    final t=1) if nPum>1
+    "Return true when at least one lag pump is active"
+    annotation (Placement(transformation(extent={{-28,24},{-14,38}})));
+  Buildings.Controls.OBC.CDL.Logical.Or upOrLagAct if nPum>1
+    "Stage up request or lag pump already active"
+    annotation (Placement(transformation(extent={{-12,12},{2,26}})));
+  Buildings.Controls.OBC.CDL.Logical.And enaLag if nPum>1
+    "Enable lag staging block when lead pump enabled and lag stage requested or active"
+    annotation (Placement(transformation(extent={{8,12},{22,26}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant zerLag(
+    final k=0) if nPum>1
+    "Zero lag pumps when lead pump disabled"
+    annotation (Placement(transformation(extent={{42,-34},{56,-20}})));
+  Buildings.Controls.OBC.CDL.Integers.Switch swiLag if nPum>1
+    "Reset lag pump count immediately when lead pump is disabled"
+    annotation (Placement(transformation(extent={{60,-16},{74,-2}})));
+
 equation
   connect(y, cmp.u)
     annotation (Line(points={{-220,0},{-102,0}}, color={0,0,127}));
@@ -168,8 +187,18 @@ equation
           color={255,0,255}));
   connect(timSpe1.passed,dow. u2) annotation (Line(points={{-48,-48},{-40,-48},
           {-40,-48},{-32,-48}},color={255,0,255}));
-  connect(y1Ena, staLag.u1) annotation (Line(points={{-220,160},{0,160},{0,6},{
-          28,6}}, color={255,0,255}));
+  connect(staLag.preIdxSta, lagAct.u)
+    annotation (Line(points={{52,-6},{56,-6},{56,31},{-29,31}}, color={255,127,0}));
+  connect(up.y, upOrLagAct.u1)
+    annotation (Line(points={{-8,0},{-13,19}}, color={255,0,255}));
+  connect(lagAct.y, upOrLagAct.u2)
+    annotation (Line(points={{-13,31},{-13,14}}, color={255,0,255}));
+  connect(y1Ena, enaLag.u1)
+    annotation (Line(points={{-220,160},{0,160},{0,19},{7,19}}, color={255,0,255}));
+  connect(upOrLagAct.y, enaLag.u2)
+    annotation (Line(points={{3,19},{7,14}}, color={255,0,255}));
+  connect(enaLag.y, staLag.u1)
+    annotation (Line(points={{23,19},{28,6}}, color={255,0,255}));
   connect(cvtInt.y, ratOpeDsg.u)
     annotation (Line(points={{28,140},{-38,140}}, color={0,0,127}));
   connect(cvtBoo.y, y1)
@@ -184,8 +213,14 @@ equation
           -5.8},{28,-5.8}}, color={255,0,255}));
   connect(num.y, rep.u)
     annotation (Line(points={{102,0},{118,0}}, color={255,127,0}));
-  connect(staLag.idxSta, num.u2) annotation (Line(points={{52,0},{60,0},{60,-6},
-          {78,-6}}, color={255,127,0}));
+  connect(staLag.idxSta, swiLag.u1)
+    annotation (Line(points={{52,0},{59,-4}}, color={255,127,0}));
+  connect(y1Ena, swiLag.u2)
+    annotation (Line(points={{-220,160},{0,160},{0,-9},{59,-9}}, color={255,0,255}));
+  connect(zerLag.y, swiLag.u3)
+    annotation (Line(points={{57,-27},{59,-14}}, color={255,127,0}));
+  connect(swiLag.y, num.u2)
+    annotation (Line(points={{75,-9},{78,-6}}, color={255,127,0}));
   connect(leaEna.y, num.u1) annotation (Line(points={{52,40},{60,40},{60,6},{78,
           6}}, color={255,127,0}));
   connect(numPre.y, cvtInt.u) annotation (Line(points={{102,60},{120,60},{120,
@@ -254,11 +289,20 @@ The lag pump is disabled whenever any of the following is true.
 <li>The pump speed command is lower than <code>yDow</code> for <i>5</i>&nbsp;min.
 </li>
 <li>Optionally if <code>have_flowCriterion</code> is set to <code>true</code>, the ratio <i>ratFlo</i>
-is higher than <i>(n - 1) / nPum - 0.03</i> for <i>10</i>&nbsp;min.
+is lower than <i>(n - 1) / nPum - 0.03</i> for <i>10</i>&nbsp;min.
 </li>
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated <code>staLag.u1</code> with lag stage-up criteria so the first lag pump
+does not start simultaneously with the lead pump, and disabled lag pumps
+immediately when <code>y1Ena</code> becomes <code>false</code>.
+Corrected lag pump disable condition in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

@@ -46,7 +46,7 @@ partial model PartialPlant
     m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0),
     h_outflow(start=Medium.h_default, nominal=Medium.h_default))
  if have_serAmb
-    "Fluid connector for ambient water service supply line"
+    "Fluid connector for ambient water service return line"
     annotation (
       Placement(transformation(extent={{-390,30},{-370,50}}),
         iconTransformation(extent={{-310,30},{-290,50}})));
@@ -55,7 +55,7 @@ partial model PartialPlant
     m_flow(max=if allowFlowReversal then +Modelica.Constants.inf else 0),
     h_outflow(start=Medium.h_default, nominal=Medium.h_default))
  if have_serAmb
-    "Fluid connector for ambient water service return line"
+    "Fluid connector for ambient water service supply line"
     annotation (
       Placement(transformation(extent={{370,30},{390,50}}),
         iconTransformation(extent={{290,30},{310,50}})));
@@ -63,7 +63,7 @@ partial model PartialPlant
     redeclare package Medium = Medium,
     m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0),
     h_outflow(start=Medium.h_default, nominal=Medium.h_default)) if have_hea
-    "Fluid connector for heating service supply line"
+    "Fluid connector for heating service return line"
     annotation (Placement(
       transformation(extent={{-390,-10},{-370,10}}),    iconTransformation(
         extent={{-310,-10},{-290,10}})));
@@ -71,7 +71,7 @@ partial model PartialPlant
     redeclare package Medium = MediumHea_b,
     m_flow(max=if allowFlowReversal then +Modelica.Constants.inf else 0),
     h_outflow(start=MediumHea_b.h_default, nominal=MediumHea_b.h_default)) if have_hea
-    "Fluid connector for heating service return line"
+    "Fluid connector for heating service supply line"
     annotation (Placement(
         transformation(extent={{370,-10},{390,10}}),    iconTransformation(
           extent={{290,-10},{310,10}})));
@@ -80,7 +80,7 @@ partial model PartialPlant
     m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0),
     h_outflow(start=Medium.h_default, nominal=Medium.h_default))
  if have_coo
-    "Fluid connector for cooling service supply line"
+    "Fluid connector for cooling service return line"
     annotation (Placement(transformation(extent={{-390,-50},{-370,-30}}),
         iconTransformation(extent={{-310,-50},{-290,-30}})));
   Modelica.Fluid.Interfaces.FluidPort_b port_bSerCoo(
@@ -88,7 +88,7 @@ partial model PartialPlant
     m_flow(max=if allowFlowReversal then +Modelica.Constants.inf else 0),
     h_outflow(start=Medium.h_default, nominal=Medium.h_default))
  if have_coo
-    "Fluid connector for cooling service return line"
+    "Fluid connector for cooling service supply line"
     annotation (Placement(
       transformation(extent={{370,-50},{390,-30}}),   iconTransformation(
         extent={{290,-50},{310,-30}})));
@@ -152,6 +152,14 @@ return.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected supply and return descriptions for <code>port_aSerAmb</code>,
+<code>port_bSerAmb</code>, <code>port_aSerHea</code>, <code>port_bSerHea</code>,
+<code>port_aSerCoo</code>, and <code>port_bSerCoo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 20, 2024, by Michael Wetter:<br/>
 Corrected annotation.<br/>

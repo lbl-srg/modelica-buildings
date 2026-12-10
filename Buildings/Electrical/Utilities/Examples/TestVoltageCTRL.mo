@@ -38,6 +38,12 @@ equation
   annotation (Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected overvoltage threshold value in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 March 10, 2015, by Marco Bonvini:<br/>
 Revised image of the example after modification to the voltage controller
 (added first order dynamics in the switch).
@@ -78,7 +84,7 @@ voltage exceeds the threshold.
 </p>
 <p>
 The figure shows that the signal <code>y</code> becomes zero around <i>t = 1</i> s. After
-<i>T<sub>delay</sub></i> the voltage is still higher that 123 V and thus the controller waits until
+<i>T<sub>delay</sub></i> the voltage is still higher than 132 V and thus the controller waits until
 <i>t = 5</i> s to change the signal to one.
 </p>
 </html>"),    __Dymola_Commands(file=

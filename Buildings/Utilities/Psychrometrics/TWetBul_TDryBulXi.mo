@@ -57,10 +57,10 @@ initial equation
 equation
   if approximateWetBulb then
     TDryBul_degC = TDryBul - 273.15;
-    rh_per       = 100 * p/
+    rh_per       = noEvent(max(0, 100 * p/
          Buildings.Utilities.Psychrometrics.Functions.saturationPressure(TDryBul)
          *Xi[iWat]/(Xi[iWat] +
-         Buildings.Utilities.Psychrometrics.Constants.k_mair*(1-Xi[iWat]));
+         Buildings.Utilities.Psychrometrics.Constants.k_mair*(1-Xi[iWat]))));
     TWetBul      = 273.15 + uniCon1 * TDryBul_degC
        * Modelica.Math.atan(0.151977 * sqrt(rh_per + 8.313659))
        + uniConK * ( Modelica.Math.atan(TDryBul_degC + rh_per)
@@ -173,6 +173,12 @@ DOI: 10.1175/JAMC-D-11-0143.1
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded <code>rh_per</code> against negative values when <code>Xi[iWat]</code> is slightly negative within solver tolerance.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 29, 2026, by Michael Wetter:<br/>
 Added nominal attribute for temperature.<br/>

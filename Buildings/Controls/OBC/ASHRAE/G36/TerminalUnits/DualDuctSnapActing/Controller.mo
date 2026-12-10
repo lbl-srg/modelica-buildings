@@ -485,7 +485,90 @@ block Controller "Controller for snap-acting controlled dual-duct terminal unit"
     final VCooMax_flow=VCooMax_flow) if venStd == Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.California_Title_24
     "Output the minimum outdoor airflow rate setpoint, when using Title 24"
     annotation (Placement(transformation(extent={{-160,100},{-140,120}})));
+protected
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant oveSetZer(
+    final k=1)
+    "Flag for overriding airflow setpoint to zero";
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant oveSetCoo(
+    final k=2)
+    "Flag for overriding airflow setpoint to cooling maximum";
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant oveSetMin(
+    final k=3)
+    "Flag for overriding airflow setpoint to minimum";
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant oveSetHea(
+    final k=4)
+    "Flag for overriding airflow setpoint to heating maximum";
+  Buildings.Controls.OBC.CDL.Integers.Equal isOveZer
+    "True if airflow setpoint is overridden to zero";
+  Buildings.Controls.OBC.CDL.Integers.Equal isOveCoo
+    "True if airflow setpoint is overridden to cooling maximum";
+  Buildings.Controls.OBC.CDL.Integers.Equal isOveMin
+    "True if airflow setpoint is overridden to minimum";
+  Buildings.Controls.OBC.CDL.Integers.Equal isOveHea
+    "True if airflow setpoint is overridden to heating maximum";
+  Buildings.Controls.OBC.CDL.Logical.Or orOve1
+    "True if airflow setpoint is overridden to zero or cooling maximum";
+  Buildings.Controls.OBC.CDL.Logical.Or orOve2
+    "True if airflow setpoint is overridden to minimum or heating maximum";
+  Buildings.Controls.OBC.CDL.Logical.Or isOveFlo
+    "True if airflow setpoint override is active";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conFloZer(
+    final k=0)
+    "Zero airflow setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conFloCoo(
+    final k=VCooMax_flow)
+    "Cooling maximum airflow setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conFloMin(
+    final k=VMin_flow)
+    "Minimum airflow setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conFloHea(
+    final k=VHeaMax_flow)
+    "Heating maximum airflow setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiOveMin
+    "Select minimum or heating maximum overridden airflow setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiOveCoo
+    "Select cooling maximum or other overridden airflow setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiOveZer
+    "Overridden airflow setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiActCooMax
+    "Active or overridden cooling maximum airflow setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiActMin
+    "Active or overridden minimum airflow setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiActHeaMax
+    "Active or overridden heating maximum airflow setpoint";
 equation
+  connect(oveFloSet, isOveZer.u1);
+  connect(oveSetZer.y, isOveZer.u2);
+  connect(oveFloSet, isOveCoo.u1);
+  connect(oveSetCoo.y, isOveCoo.u2);
+  connect(oveFloSet, isOveMin.u1);
+  connect(oveSetMin.y, isOveMin.u2);
+  connect(oveFloSet, isOveHea.u1);
+  connect(oveSetHea.y, isOveHea.u2);
+  connect(isOveZer.y, orOve1.u1);
+  connect(isOveCoo.y, orOve1.u2);
+  connect(isOveMin.y, orOve2.u1);
+  connect(isOveHea.y, orOve2.u2);
+  connect(orOve1.y, isOveFlo.u1);
+  connect(orOve2.y, isOveFlo.u2);
+  connect(conFloMin.y, swiOveMin.u1);
+  connect(isOveMin.y, swiOveMin.u2);
+  connect(conFloHea.y, swiOveMin.u3);
+  connect(conFloCoo.y, swiOveCoo.u1);
+  connect(isOveCoo.y, swiOveCoo.u2);
+  connect(swiOveMin.y, swiOveCoo.u3);
+  connect(conFloZer.y, swiOveZer.u1);
+  connect(isOveZer.y, swiOveZer.u2);
+  connect(swiOveCoo.y, swiOveZer.u3);
+  connect(swiOveZer.y, swiActCooMax.u1);
+  connect(isOveFlo.y, swiActCooMax.u2);
+  connect(actAirSet.VActCooMax_flow, swiActCooMax.u3);
+  connect(swiOveZer.y, swiActMin.u1);
+  connect(isOveFlo.y, swiActMin.u2);
+  connect(actAirSet.VActMin_flow, swiActMin.u3);
+  connect(swiOveZer.y, swiActHeaMax.u1);
+  connect(isOveFlo.y, swiActHeaMax.u2);
+  connect(actAirSet.VActHeaMax_flow, swiActHeaMax.u3);
   connect(TZon, timSupCoo.TZon) annotation (Line(points={{-260,300},{-220,300},{
           -220,286},{-202,286}}, color={0,0,127}));
   connect(TZon, timSupHea.TZon) annotation (Line(points={{-260,300},{-220,300},{
@@ -518,20 +601,20 @@ equation
         points={{-138,164},{-120,164},{-120,88},{-82,88}}, color={0,0,127}));
   connect(conLoo.yCoo, damDuaSen.uCoo) annotation (Line(points={{-178,216},{-28,
           216},{-28,39},{-4,39}}, color={0,0,127}));
-  connect(actAirSet.VActCooMax_flow, damDuaSen.VActCooMax_flow) annotation (
+  connect(swiActCooMax.y, damDuaSen.VActCooMax_flow) annotation (
       Line(points={{-58,88},{-20,88},{-20,36},{-4,36}}, color={0,0,127}));
   connect(VColDucDis_flow, damDuaSen.VColDucDis_flow) annotation (Line(points={{-260,
           -10},{-60,-10},{-60,30},{-4,30}},    color={0,0,127}));
   connect(u1CooAHU, damDuaSen.u1CooAHU) annotation (Line(points={{-260,-40},{
           -44,-40},{-44,27},{-4,27}},
                              color={255,0,255}));
-  connect(actAirSet.VActMin_flow, damDuaSen.VActMin_flow) annotation (Line(
+  connect(swiActMin.y, damDuaSen.VActMin_flow) annotation (Line(
         points={{-58,80},{-24,80},{-24,22},{-4,22}}, color={0,0,127}));
   connect(TZon, damDuaSen.TZon) annotation (Line(points={{-260,300},{-220,300},
           {-220,18},{-4,18}},color={0,0,127}));
   connect(conLoo.yHea, damDuaSen.uHea) annotation (Line(points={{-178,204},{-32,
           204},{-32,10},{-4,10}}, color={0,0,127}));
-  connect(actAirSet.VActHeaMax_flow, damDuaSen.VActHeaMax_flow) annotation (
+  connect(swiActHeaMax.y, damDuaSen.VActHeaMax_flow) annotation (
       Line(points={{-58,72},{-36,72},{-36,7},{-4,7}}, color={0,0,127}));
   connect(VHotDucDis_flow, damDuaSen.VHotDucDis_flow) annotation (Line(points={{-260,
           -100},{-48,-100},{-48,4},{-4,4}},    color={0,0,127}));
@@ -540,13 +623,13 @@ equation
                                  color={255,0,255}));
   connect(conLoo.yCoo, damSinSen.uCoo) annotation (Line(points={{-178,216},{-28,
           216},{-28,-21},{-2,-21}}, color={0,0,127}));
-  connect(actAirSet.VActCooMax_flow, damSinSen.VActCooMax_flow) annotation (
+  connect(swiActCooMax.y, damSinSen.VActCooMax_flow) annotation (
       Line(points={{-58,88},{-20,88},{-20,-24},{-2,-24}}, color={0,0,127}));
-  connect(actAirSet.VActMin_flow, damSinSen.VActMin_flow) annotation (Line(
+  connect(swiActMin.y, damSinSen.VActMin_flow) annotation (Line(
         points={{-58,80},{-24,80},{-24,-27},{-2,-27}}, color={0,0,127}));
   connect(conLoo.yHea, damSinSen.uHea) annotation (Line(points={{-178,204},{-32,
           204},{-32,-30},{-2,-30}}, color={0,0,127}));
-  connect(actAirSet.VActHeaMax_flow, damSinSen.VActHeaMax_flow) annotation (
+  connect(swiActHeaMax.y, damSinSen.VActHeaMax_flow) annotation (
       Line(points={{-58,72},{-36,72},{-36,-33},{-2,-33}}, color={0,0,127}));
   connect(u1CooAHU, damSinSen.u1CooAHU) annotation (Line(points={{-260,-40},{-44,-40},
           {-44,-55},{-2,-55}}, color={255,0,255}));
@@ -578,7 +661,7 @@ equation
   connect(conLoo.yCoo, sysReq.uCoo) annotation (Line(points={{-178,216},{-28,
           216},{-28,-130},{138,-130}},
                                  color={0,0,127}));
-  connect(damDuaSen.VDis_flow_Set, sysReq.VColDuc_flow_Set) annotation (Line(
+  connect(damDuaSen.VColDucDis_flow_Set, sysReq.VColDuc_flow_Set) annotation (Line(
         points={{20,38},{36,38},{36,-133},{138,-133}},color={0,0,127}));
   connect(timSupHea.yAftSup, sysReq.uAftSupHea) annotation (Line(points={{-178,
           250},{-104,250},{-104,-143},{138,-143}},
@@ -589,7 +672,7 @@ equation
   connect(conLoo.yHea, sysReq.uHea) annotation (Line(points={{-178,204},{-32,
           204},{-32,-149},{138,-149}},
                                  color={0,0,127}));
-  connect(damDuaSen.VDis_flow_Set, sysReq.VHotDuc_flow_Set) annotation (Line(
+  connect(damDuaSen.VHotDucDis_flow_Set, sysReq.VHotDuc_flow_Set) annotation (Line(
         points={{20,38},{36,38},{36,-152},{138,-152}},color={0,0,127}));
   connect(VColDucDis_flow, sysReq.VColDucDis_flow) annotation (Line(points={{-260,
           -10},{-60,-10},{-60,-135},{138,-135}},color={0,0,127}));
@@ -976,6 +1059,14 @@ Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctSnapActing.Subsequences.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Applied the airflow setpoint override <code>oveFloSet</code> upstream of <code>damDuaSen</code>
+and <code>damSinSen</code>, and connected <code>damDuaSen.VColDucDis_flow_Set</code> and
+<code>damDuaSen.VHotDucDis_flow_Set</code> to <code>sysReq</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

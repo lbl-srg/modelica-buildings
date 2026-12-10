@@ -1,9 +1,13 @@
 within Buildings.Electrical.AC.ThreePhasesBalanced.Storage;
 model Battery "Simple model of a battery"
-  extends Buildings.Electrical.AC.OnePhase.Storage.Battery(redeclare
-      Interfaces.Terminal_p terminal,
-      V_nominal(start=480),
-      redeclare Buildings.Electrical.AC.ThreePhasesBalanced.Loads.Resistive bat);
+  extends Buildings.Electrical.AC.OnePhase.Storage.Battery(
+    redeclare Interfaces.Terminal_p terminal,
+    V_nominal(start=480),
+    redeclare Buildings.Electrical.AC.ThreePhasesBalanced.Loads.Resistive bat(
+      initMode=initMode,
+      mode=Buildings.Electrical.Types.Load.VariableZ_P_input,
+      V_nominal=V_nominal,
+      linearized=linearized));
 
   annotation (
 defaultComponentName="bat",
@@ -30,6 +34,12 @@ and that the state of charge remains between zero and one.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated load modifiers in <code>bat</code> redeclaration.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 2, 2020 by Michael Wetter:<br/>
 Corrected model and improved the documentation. The previous model extracted from

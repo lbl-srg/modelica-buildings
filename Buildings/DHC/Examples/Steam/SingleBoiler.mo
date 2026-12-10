@@ -10,8 +10,7 @@ model SingleBoiler "Example model for a complete steam district heating system w
   package MediumWat =
     Buildings.Media.Specialized.Water.TemperatureDependentDensity (
       p_default=101325,
-      T_default=100+273.15,
-      h_default=2738100)
+      T_default=100+273.15)
     "Water medium";
 
   parameter Modelica.Units.SI.AbsolutePressure pSat=400000
@@ -100,6 +99,12 @@ equation
       Tolerance=1e-06),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed inconsistent steam enthalpy <code>h_default</code> from liquid water medium <code>MediumWat</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 15, 2023, by Kathryn Hinkelman:<br/>
 Added publication references.

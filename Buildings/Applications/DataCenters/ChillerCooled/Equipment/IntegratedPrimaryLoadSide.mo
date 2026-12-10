@@ -3,7 +3,7 @@ model IntegratedPrimaryLoadSide
   "Integrated water-side economizer on the load side in a primary-only chilled water system"
   extends Buildings.Applications.DataCenters.ChillerCooled.Equipment.BaseClasses.PartialIntegratedPrimary(
     final m_flow_nominal={m1_flow_chi_nominal,m2_flow_chi_nominal,m1_flow_wse_nominal,
-      m2_flow_chi_nominal,numChi*m2_flow_chi_nominal,m2_flow_wse_nominal},
+      m2_flow_wse_nominal,numChi*m2_flow_chi_nominal,m2_flow_wse_nominal},
     rhoStd = {Medium1.density_pTX(101325, 273.15+4, Medium1.X_default),
             Medium2.density_pTX(101325, 273.15+4, Medium2.X_default),
             Medium1.density_pTX(101325, 273.15+4, Medium1.X_default),
@@ -110,6 +110,12 @@ equation
           -20},{0,-20}}, color={0,127,255}));
   annotation (Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>m_flow_nominal[4]</code> to <code>m2_flow_wse_nominal</code> for the waterside economizer isolation valve.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 26, 2021, by Kathryn Hinkelman:<br/>
 Added junctions and removed <code>kFixed</code> redundancies.<br/>

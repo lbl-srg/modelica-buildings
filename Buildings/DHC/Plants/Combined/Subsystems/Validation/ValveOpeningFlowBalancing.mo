@@ -20,10 +20,10 @@ model ValveOpeningFlowBalancing
     "Design pressure drop of fixed flow resistance in series with valve #2";
   parameter Real dps = 20E4;
 
-  parameter Real y1 = if dpf2 + dpv2 - dpf1 <= 0 then 1 else
+  parameter Real y1 = if dpf2 + dpv2 - dpf1 <= dpv1 then 1 else
     (dpv1 / (dpf2 + dpv2 - dpf1))^0.5
     "Valve #1 opening";
-  parameter Real y2 = if dpf1 + dpv1 - dpf2 <= 0 then 1 else
+  parameter Real y2 = if dpf1 + dpv1 - dpf2 <= dpv2 then 1 else
     (dpv2 / (dpf1 + dpv1 - dpf2))^0.5
     "Valve #2 opening";
 
@@ -85,6 +85,12 @@ configured with a pressure drop varying linearly with the flow rate.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected upper-bound conditions for <code>y1</code> and <code>y2</code> to compare against <code>dpv1</code> and <code>dpv2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

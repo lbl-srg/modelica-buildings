@@ -21,6 +21,12 @@ defaultComponentName="pv",
     Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected sign of reactive power <code>Q</code> in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 March 23, 2022, by Michael Wetter:<br/>
 Corrected documentation string for parameter <code>A</code>.
 </li>
@@ -79,7 +85,7 @@ The model takes into account the location and the orientation of the PV panel,
 specified by the surface tilt, latitude and azimuth.
 </p>
 <p>
-This active power is equal to <i>P</i>, while the reactive power is equal to <i>Q = P &nbsp; tan(acos(pf))</i>,
+This active power is equal to <i>P</i>, while the reactive power is equal to <i>Q = -P &nbsp; tan(acos(pf))</i>,
 where <i>pf</i> is the power factor.
 </p>
 </html>"));

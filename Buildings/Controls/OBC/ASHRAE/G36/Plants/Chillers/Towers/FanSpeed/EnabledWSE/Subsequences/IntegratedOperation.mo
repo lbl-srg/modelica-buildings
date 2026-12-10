@@ -130,6 +130,24 @@ protected
     annotation (Placement(transformation(extent={{0,10},{20,30}})));
   Buildings.Controls.OBC.CDL.Logical.Not notSwi "Not just switch"
     annotation (Placement(transformation(extent={{80,-120},{100,-100}})));
+  Buildings.Controls.OBC.CDL.Logical.Not noChi
+    "True when no chiller is running"
+    annotation (Placement(transformation(extent={{-120,-20},{-100,0}})));
+  Buildings.Controls.OBC.CDL.Logical.And wseOnl
+    "True when operating in WSE-only mode"
+    annotation (Placement(transformation(extent={{-90,-60},{-70,-40}})));
+  Buildings.Controls.OBC.CDL.Logical.Pre preWseOnl
+    "Previous WSE-only mode status"
+    annotation (Placement(transformation(extent={{-66,-60},{-46,-40}})));
+  Buildings.Controls.OBC.CDL.Logical.And intMod
+    "True when both WSE and at least one chiller are running"
+    annotation (Placement(transformation(extent={{-70,-120},{-50,-100}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notIntMod
+    "True when not in integrated operation mode"
+    annotation (Placement(transformation(extent={{-46,-150},{-26,-130}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrLat
+    "Clear hold latch after timer expires or when leaving integrated mode"
+    annotation (Placement(transformation(extent={{0,-144},{14,-130}})));
 
 equation
   connect(uChi, swi.u2)
@@ -158,8 +176,22 @@ equation
           {30,-48},{58,-48}}, color={0,0,127}));
   connect(one.y, regFanSpe.x2) annotation (Line(points={{-18,-60},{-10,-60},{-10,
           -44},{58,-44}}, color={0,0,127}));
-  connect(uWse, froWseOnl.u1) annotation (Line(points={{-180,0},{-80,0},{-80,-110},
-          {-42,-110}}, color={255,0,255}));
+  connect(chiOn.y, noChi.u)
+    annotation (Line(points={{-98,30},{-90,30},{-90,10},{-126,10},{-126,-10},{-122,-10}}, color={255,0,255}));
+  connect(uWse, wseOnl.u1)
+    annotation (Line(points={{-180,0},{-130,0},{-130,-50},{-92,-50}}, color={255,0,255}));
+  connect(noChi.y, wseOnl.u2)
+    annotation (Line(points={{-98,-10},{-94,-10},{-94,-58},{-92,-58}}, color={255,0,255}));
+  connect(wseOnl.y, preWseOnl.u)
+    annotation (Line(points={{-68,-50},{-68,-50}}, color={255,0,255}));
+  connect(uWse, intMod.u1)
+    annotation (Line(points={{-180,0},{-80,0},{-80,-110},{-72,-110}}, color={255,0,255}));
+  connect(chiOn.y, intMod.u2)
+    annotation (Line(points={{-98,30},{-90,30},{-90,-118},{-72,-118}}, color={255,0,255}));
+  connect(preWseOnl.y, froWseOnl.u1)
+    annotation (Line(points={{-44,-50},{-44,-110},{-42,-110}}, color={255,0,255}));
+  connect(intMod.y, froWseOnl.u2)
+    annotation (Line(points={{-48,-110},{-45,-110},{-45,-118},{-42,-118}}, color={255,0,255}));
   connect(froWseOnl.y, lat.u)
     annotation (Line(points={{-18,-110},{18,-110}}, color={255,0,255}));
   connect(lat.y, intOpeTim.u)
@@ -181,8 +213,14 @@ equation
       color={255,0,255}));
   connect(chiOn.y, and3.u1)
     annotation (Line(points={{-98,30},{-62,30}}, color={255,0,255}));
-  connect(pre.y, lat.clr)
-    annotation (Line(points={{2,-140},{10,-140},{10,-116},{18,-116}},
+  connect(intMod.y, notIntMod.u)
+    annotation (Line(points={{-48,-110},{-48,-140},{-48,-140}}, color={255,0,255}));
+  connect(pre.y, clrLat.u1)
+    annotation (Line(points={{2,-140},{2,-137}}, color={255,0,255}));
+  connect(notIntMod.y, clrLat.u2)
+    annotation (Line(points={{-24,-140},{-10,-140},{-10,-143},{-2,-143}}, color={255,0,255}));
+  connect(clrLat.y, lat.clr)
+    annotation (Line(points={{16,-137},{16,-116},{18,-116}},
       color={255,0,255}));
   connect(intOpeTim.passed, pre.u)
     annotation (Line(points={{142,-148},{150,-148},{150,-154},{-40,-154},{-40,-140},
@@ -199,8 +237,6 @@ equation
     annotation (Line(points={{42,-110},{78,-110}}, color={255,0,255}));
   connect(notSwi.y, and3.u2) annotation (Line(points={{102,-110},{120,-110},{120,
           -90},{-70,-90},{-70,22},{-62,22}}, color={255,0,255}));
-  connect(chiOn.y, froWseOnl.u2) annotation (Line(points={{-98,30},{-90,30},{
-          -90,-118},{-42,-118}}, color={255,0,255}));
 annotation (
   defaultComponentName="wseTowSpeIntOpe",
   Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},
@@ -296,6 +332,12 @@ load, then enable the loop.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Triggered the maximum-speed hold latch <code>lat</code> only upon transition from WSE-only mode to integrated operation and cleared <code>lat</code> when leaving integrated operation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>
 First implementation.

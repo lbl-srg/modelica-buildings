@@ -163,6 +163,18 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Switch logSwi2[nChi]
     "Logical switch"
     annotation (Placement(transformation(extent={{-140,30},{-120,50}})));
+  Buildings.Controls.OBC.CDL.Logical.And chaUp
+    "Stage-up transition after initial delay"
+    annotation (Placement(transformation(extent={{-160,152},{-144,168}})));
+  Buildings.Controls.OBC.CDL.Logical.And chaDow
+    "Stage-down transition after initial delay"
+    annotation (Placement(transformation(extent={{-160,104},{-144,120}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrUp
+    "Clear stage-up latch when staging ends or reverses"
+    annotation (Placement(transformation(extent={{-128,136},{-112,152}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrDow
+    "Clear stage-down latch when staging ends or reverses"
+    annotation (Placement(transformation(extent={{-128,84},{-112,100}})));
 equation
   connect(uChiSet, edg.u) annotation (Line(points={{-280,-20},{-250,-20},{-250,40},
           {-242,40}}, color={255,0,255}));
@@ -199,8 +211,14 @@ equation
           -124},{-2,-124}},  color={255,127,0}));
   connect(proInt1.y, disChiInd.u)
     annotation (Line(points={{22,-130},{38,-130}},  color={255,127,0}));
-  connect(cha.down, dowPro.u) annotation (Line(points={{-218,124},{-120,124},{-120,
-          110},{-102,110}}, color={255,0,255}));
+  connect(cha.down, chaDow.u1)
+    annotation (Line(points={{-218,124},{-162,124},{-162,118}}, color={255,0,255}));
+  connect(truDel[1].y, chaDow.u2)
+    annotation (Line(points={{-178,-80},{-166,-80},{-166,106},{-162,106}},
+      color={255,0,255}));
+  connect(chaDow.y, dowPro.u)
+    annotation (Line(points={{-142,112},{-102,112},{-102,110}},
+      color={255,0,255}));
   connect(enaDis.y, booToInt2.u) annotation (Line(points={{22,-20},{30,-20},{30,
           -60},{38,-60}}, color={255,0,255}));
   connect(upPro.y, booToInt3.u)
@@ -231,10 +249,23 @@ equation
           {150,-194},{158,-194}}, color={255,127,0}));
   connect(enaChiInd.y, proInt7.u2) annotation (Line(points={{62,40},{80,40},{80,
           -206},{158,-206}}, color={255,127,0}));
-  connect(endPro, dowPro.clr) annotation (Line(points={{-280,-190},{-210,-190},{
-          -210,104},{-102,104}}, color={255,0,255}));
-  connect(endPro, upPro.clr) annotation (Line(points={{-280,-190},{-210,-190},{-210,
-          154},{-102,154}}, color={255,0,255}));
+  connect(endPro, clrDow.u1)
+    annotation (Line(points={{-280,-190},{-210,-190},{-210,96},{-130,96}},
+      color={255,0,255}));
+  connect(chaUp.y, clrDow.u2)
+    annotation (Line(points={{-142,160},{-136,160},{-136,88},{-130,88}},
+      color={255,0,255}));
+  connect(clrDow.y, dowPro.clr)
+    annotation (Line(points={{-110,92},{-102,92},{-102,104}}, color={255,0,255}));
+  connect(endPro, clrUp.u1)
+    annotation (Line(points={{-280,-190},{-210,-190},{-210,148},{-130,148}},
+      color={255,0,255}));
+  connect(chaDow.y, clrUp.u2)
+    annotation (Line(points={{-142,112},{-134,112},{-134,140},{-130,140}},
+      color={255,0,255}));
+  connect(clrUp.y, upPro.clr)
+    annotation (Line(points={{-110,144},{-102,144},{-102,154}},
+      color={255,0,255}));
   connect(endPro, booRep.u)
     annotation (Line(points={{-280,-190},{-142,-190}}, color={255,0,255}));
   connect(uChiSet, falEdg.u) annotation (Line(points={{-280,-20},{-242,-20}},
@@ -275,8 +306,14 @@ equation
           {238,-108}}, color={255,127,0}));
   connect(one.y, intSwi2.u3) annotation (Line(points={{142,-40},{220,-40},{220,-158},
           {238,-158}}, color={255,127,0}));
-  connect(cha.up, upPro.u) annotation (
-    Line(points={{-218,136},{-120,136},{-120,160},{-102,160}}, color = {255, 0, 255}));
+  connect(cha.up, chaUp.u1)
+    annotation (Line(points={{-218,136},{-162,136},{-162,166}},
+      color={255,0,255}));
+  connect(truDel[1].y, chaUp.u2)
+    annotation (Line(points={{-178,-80},{-166,-80},{-166,154},{-162,154}},
+      color={255,0,255}));
+  connect(chaUp.y, upPro.u)
+    annotation (Line(points={{-142,160},{-102,160}}, color={255,0,255}));
   connect(con2.y, truDel.u)
     annotation (Line(points={{-218,-80},{-202,-80}}, color={255,0,255}));
   connect(truDel.y, logSwi1.u2)
@@ -390,6 +427,12 @@ it is in the staging up process, equal the default 1.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated <code>cha.up</code> and <code>cha.down</code> with <code>truDel</code> at initialization and cross-cleared <code>upPro</code> and <code>dowPro</code> on opposing stage transitions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 06, 2020, by Jianjun Hu:<br/>
 First implementation.

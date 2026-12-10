@@ -27,15 +27,15 @@ model TwoIdenticalZones
     smoothness=Modelica.Blocks.Types.Smoothness.ConstantSegments,
     tableName="EnergyPlus",
     columns=2:5,
-    y(each unit="K",
-      each displayUnit="degC"),
     extrapolation=Modelica.Blocks.Types.Extrapolation.HoldLastPoint)
     "Data reader with results from EnergyPlus"
     annotation (Placement(transformation(extent={{-60,60},{-40,80}})));
   Buildings.Controls.OBC.UnitConversions.From_degC TAirEnePlu
     "Room air temperature computed by EnergyPlus"
     annotation (Placement(transformation(extent={{0,60},{20,80}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter relHumEnePlu(k=0.01)
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter relHumEnePlu(
+    k=0.01,
+    y(unit="1"))
     "Relative humidity in the room computed by EnergyPlus"
     annotation (Placement(transformation(extent={{0,20},{20,40}})));
 
@@ -169,6 +169,12 @@ The zones have an outside air exchange rate of <i>0.3</i> air changes per hour.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed conflicting Kelvin unit attributes on <code>datRea.y</code> and added dimensionless unit attribute on <code>relHumEnePlu.y</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 23, 2019, by Michael Wetter and Yanfei Li:<br/>
 First implementation.

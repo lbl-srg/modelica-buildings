@@ -49,8 +49,10 @@ class AllSystemsAirCooled
       TWetBulCooEnt_nominal=Buildings.Templates.Data.Defaults.TWetBulTowEnt,
       dTAppCoo_nominal=Buildings.Templates.Data.Defaults.TConWatSup -
         Buildings.Templates.Data.Defaults.TWetBulTowEnt,
-      VChiWatEco_flow_nominal=sum(pla.ctl.VChiWatChi_flow_nominal[1:2]),
-      VConWatEco_flow_nominal=sum(pla.ctl.VConWatChi_flow_nominal[1:2]),
+      VChiWatEco_flow_nominal=sum(
+        pla.ctl.VChiWatChi_flow_nominal[1:min(2, pla.cfg.nChi)]),
+      VConWatEco_flow_nominal=sum(
+        pla.ctl.VConWatChi_flow_nominal[1:min(2, pla.cfg.nChi)]),
       dpChiWatEco_nominal=Buildings.Templates.Data.Defaults.dpChiWatEco,
       hLevAlaCoo_max=0.3,
       hLevAlaCoo_min=0.05,
@@ -87,11 +89,11 @@ class AllSystemsAirCooled
           or pla.cfg.typDisChiWat ==
             Buildings.Templates.Plants.Chillers.Types.Distribution.Variable1Only
           then pla.ctl.dpChiWatLocSet_max else 0),
-        pla.cfg.nChi)),
+        pla.cfg.nPumChiWatPri)),
     pumChiWatSec(
       dp_nominal=fill(pla.ctl.dpChiWatLocSet_max, pla.cfg.nPumChiWatSec)),
     eco(
-      cap_nominal=0.6 * sum(pla.ctl.capChi_nominal[1:2]),
+      cap_nominal=0.6 * sum(pla.ctl.capChi_nominal[1:min(2, pla.cfg.nChi)]),
       TChiWatEnt_nominal=Buildings.Templates.Data.Defaults.TChiWatEcoEnt,
       TConWatEnt_nominal=Buildings.Templates.Data.Defaults.TConWatEcoEnt,
       dpChiWat_nominal=Buildings.Templates.Data.Defaults.dpChiWatEco,
@@ -104,5 +106,15 @@ annotation(Documentation(
   This class provides system parameters for the validation of air-cooled
   chiller plant models.
 </p>
+</html>",
+  revisions="<html>
+<ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Matched array dimensions in <code>pla.pumChiWatPri.dp_nominal</code> to <code>pla.cfg.nPumChiWatPri</code> and bounded economizer array slices by <code>pla.cfg.nChi</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
+</ul>
 </html>"));
 end AllSystemsAirCooled;

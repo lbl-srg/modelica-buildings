@@ -14,15 +14,25 @@ model PartialWindTurbine
 protected
   Modelica.Blocks.Tables.CombiTable1Ds per(
     final tableOnFile=tableOnFile,
-    final table=cat(1, cat(1, [0, 0], table),
-                    [vOut+1E-9, 0;
-                     vOut+2E-9, 0]),
+    final table=if tableOnFile and size(table, 1) == 0 then
+        fill(0.0, 2, 2)
+      else
+        cat(1, cat(1, [0, 0], table),
+            [vOut+1E-9, 0;
+             vOut+2E-9, 0]),
     final tableName=tableName,
     final fileName=fileName,
     final columns=2:2,
-    final smoothness=Modelica.Blocks.Types.Smoothness.LinearSegments)
+    final smoothness=Modelica.Blocks.Types.Smoothness.LinearSegments,
+    final extrapolation=Modelica.Blocks.Types.Extrapolation.HoldLastPoint)
     "Performance table that maps wind speed to electrical power output"
     annotation (Placement(transformation(extent={{-30,20},{-10,40}})));
+  Modelica.Blocks.Sources.RealExpression powTab(
+    y=if tableOnFile and (per.u < per.u_min or per.u > per.u_max)
+      then 0
+      else per.y[1])
+    "Tabulated power with cut-in and cut-out bounds"
+    annotation (Placement(transformation(extent={{-8,20},{0,40}})));
   Modelica.Blocks.Math.Gain gain(final k=scale)
     "Gain, used to allow a user to easily scale the power"
     annotation (Placement(transformation(extent={{2,20},{22,40}})));
@@ -34,14 +44,16 @@ protected
         extent={{-10,-10},{10,10}},
         origin={-50,30})));
 initial equation
-  assert(abs(table[1,2]) < Modelica.Constants.eps,
-  "First data point of performance table must be at cut-in wind speed,
-   and be equal to 0 Watts.
-   Received + " + String(table[1,1]) + " m/s with " + String(table[1,2]) + " Watts");
+  if not tableOnFile then
+    assert(abs(table[1,2]) < Modelica.Constants.eps,
+    "First data point of performance table must be at cut-in wind speed,
+     and be equal to 0 Watts.
+     Received + " + String(table[1,1]) + " m/s with " + String(table[1,2]) + " Watts");
+  end if;
 equation
-  assert(gain.y>=0, "Wind power must be positive");
-  connect(per.y[1],gain. u) annotation (Line(
-      points={{-9,30},{0,30}},
+  assert(gain.y >= -1e-5, "Wind power must be non-negative.");
+  connect(powTab.y, gain.u) annotation (Line(
+      points={{0.4,30},{0,30}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(vWin,cor. vRef) annotation (Line(
@@ -169,6 +181,12 @@ Below and above these wind speeds, the generated power is zero.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>extrapolation</code> of <code>per</code> to <code>HoldLastPoint</code> and enforced zero power outside <code>[per.u_min, per.u_max]</code> when <code>tableOnFile</code> is true.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 9, 2025, by Michael Wetter:<br/>
 Increased small number to extend table beyond cut-out wind speed.<br/>

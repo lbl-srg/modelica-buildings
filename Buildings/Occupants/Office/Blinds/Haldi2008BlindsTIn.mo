@@ -39,7 +39,7 @@ protected
 
 initial equation
   t0 = time;
-  blindState = 0;
+  blindState = if occ then 0 else 1;
   pDown = 0;
   state = Modelica.Math.Random.Generators.Xorshift1024star.initialState(
     localSeed = localSeed,
@@ -50,13 +50,15 @@ initial equation
 equation
   sampleTrigger = sample(t0,samplePeriod);
   when sampleTrigger then
-    (ran, state) = Buildings.Occupants.BaseClasses.binaryVariableGeneration(p=pre(pDown), stateIn=pre(state));
+    (ran, state) = Buildings.Occupants.BaseClasses.binaryVariableGeneration(
+      p=pDown,
+      stateIn=pre(state));
     if occ then
-      pDown = 1-Modelica.Math.exp(A*(TIn-273.15)+B)/(Modelica.Math.exp(A*(TIn-273.15)+B)+1);
+      pDown = Modelica.Math.exp(A*(TIn-273.15)+B)/(Modelica.Math.exp(A*(TIn-273.15)+B)+1);
       if ran then
-        blindState = 0;
-      else
         blindState = 1;
+      else
+        blindState = 0;
       end if;
     else
       pDown = 0;
@@ -94,6 +96,12 @@ buildings in 2006.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>pDown</code> to represent the blind-lowering probability, removed the one-step delay <code>pre(pDown)</code>, and initialized <code>blindState</code> consistently when unoccupied.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

@@ -30,7 +30,7 @@ Buildings.Electrical.PhaseSystems.PartialPhaseSystem</a>.
       output Real residue[0];
     algorithm
       for i in 1:size(theta1, 1) loop
-        assert(abs(theta1[i] - theta2[i]) < Modelica.Constants.eps,
+        assert(abs(theta1[i] - theta2[i]) < 1e-10*(1 + (if abs(theta1[i]) > abs(theta2[i]) then abs(theta1[i]) else abs(theta2[i]))),
           "Angles theta1 and theta2 are not equal over the connection.");
       end for;
     end equalityConstraint;
@@ -156,5 +156,15 @@ annotation (Documentation(info="<html>
 This package declares the functions that are used to implement
 the different phase systems.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled angle equality tolerance with angle magnitude in
+<code>ReferenceAngle.equalityConstraint</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end PartialPhaseSystem;

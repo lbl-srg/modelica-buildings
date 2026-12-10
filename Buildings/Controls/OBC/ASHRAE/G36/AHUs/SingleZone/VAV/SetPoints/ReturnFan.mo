@@ -42,6 +42,13 @@ block ReturnFan "Return fan control for single zone AHU"
     final k=0) "Zero speed"
     annotation (Placement(transformation(extent={{-60,-60},{-40,-40}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Reals.Limiter lim(
+    final uMin=0,
+    final uMax=1)
+    "Limit return fan speed to [0, 1]"
+    annotation (Placement(transformation(extent={{-10,50},{10,70}})));
+
 equation
   connect(uSupFan_actual, addPar.u)
     annotation (Line(points={{-140,60},{-62,60}}, color={0,0,127}));
@@ -49,7 +56,9 @@ equation
     annotation (Line(points={{-140,0},{38,0}}, color={255,0,255}));
   connect(con.y, swi.u3) annotation (Line(points={{-38,-50},{20,-50},{20,-8},{38,
           -8}}, color={0,0,127}));
-  connect(addPar.y, swi.u1) annotation (Line(points={{-38,60},{20,60},{20,8},{38,
+  connect(addPar.y, lim.u)
+    annotation (Line(points={{-38,60},{-12,60}}, color={0,0,127}));
+  connect(lim.y, swi.u1) annotation (Line(points={{12,60},{20,60},{20,8},{38,
           8}}, color={0,0,127}));
   connect(swi.y, yRetFan)
     annotation (Line(points={{62,0},{140,0}}, color={0,0,127}));
@@ -113,6 +122,12 @@ Exhaust damper shall be closed when return fan is disabled.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added limiter <code>lim</code> to clamp the commanded return fan speed <code>yRetFan</code> to <code>[0, 1]</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 20, 2021, by Jianjun Hu:<br/>
 First implementation.

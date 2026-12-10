@@ -6,9 +6,17 @@ function computeGMD
   input Modelica.Units.SI.Length d3=2*d1 "Distance between conductors";
   output Modelica.Units.SI.Length GMD "Geometric Mean Distance";
 algorithm
+  assert(d1 > 0 and d2 > 0 and d3 > 0,
+    "Conductor distances d1, d2, and d3 must be strictly positive.");
   GMD := (d1*d2*d3)^(1.0/3.0);
 annotation(Inline = true, Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added positivity assertion on conductor distances.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 3, 2014, by Marco Bonvini:<br/>
 Added User's guide.

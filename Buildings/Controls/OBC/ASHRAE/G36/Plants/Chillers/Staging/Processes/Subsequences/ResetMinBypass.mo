@@ -99,6 +99,13 @@ protected
     annotation (Placement(transformation(extent={{-140,-10},{-120,10}})));
   Buildings.Controls.OBC.CDL.Reals.Max nonZer "Non zero output"
     annotation (Placement(transformation(extent={{-100,-80},{-80,-60}})));
+  Buildings.Controls.OBC.CDL.Reals.LessThreshold zerSet(
+    final t=200*Buildings.Controls.OBC.CDL.Constants.eps)
+    "True when minimum flow setpoint is zero"
+    annotation (Placement(transformation(extent={{-100,-44},{-80,-24}})));
+  Buildings.Controls.OBC.CDL.Logical.Or floAch
+    "True when flow achieves positive setpoint or setpoint is zero"
+    annotation (Placement(transformation(extent={{-68,-18},{-48,2}})));
 
 equation
   connect(uUpsDevSta, and2.u1)
@@ -160,8 +167,16 @@ equation
           -50},{-110,-64},{-102,-64}}, color={0,0,127}));
   connect(nonZer.y, relFlo.u2) annotation (Line(points={{-78,-70},{-70,-70},{-70,
           -32},{-150,-32},{-150,-6},{-142,-6}}, color={0,0,127}));
-  connect(achSet.y, and3.u2) annotation (Line(points={{-78,0},{-70,0},{-70,-8},{
-          -42,-8}}, color={255,0,255}));
+  connect(VMinChiWat_setpoint, zerSet.u)
+    annotation (Line(points={{-180,-50},{-110,-50},{-110,-34},{-102,-34}},
+      color={0,0,127}));
+  connect(achSet.y, floAch.u1)
+    annotation (Line(points={{-78,0},{-70,0},{-70,-2}}, color={255,0,255}));
+  connect(zerSet.y, floAch.u2)
+    annotation (Line(points={{-78,-34},{-70,-34},{-70,-14}},
+      color={255,0,255}));
+  connect(floAch.y, and3.u2)
+    annotation (Line(points={{-46,-8},{-42,-8}}, color={255,0,255}));
   connect(and4.y, lat1.u) annotation (Line(points={{102,0},{110,0},{110,-40},{
           70,-40},{70,-120},{78,-120}}, color={255,0,255}));
 annotation (
@@ -225,6 +240,12 @@ allow loop to be stabilized. It will then set <code>yMinBypRes</code> to true.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Treated zero <code>VMinChiWat_setpoint</code> as achieved so zero flow at zero setpoint does not deadlock <code>yMinBypRes</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 17, 2019, by Jianjun Hu:<br/>
 First implementation.

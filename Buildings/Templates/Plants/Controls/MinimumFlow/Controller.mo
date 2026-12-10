@@ -26,7 +26,7 @@ block Controller
     each final unit="m3/s")
     "Minimum flow rate – Each unit";
   parameter Real k(
-    min=0)=1
+    min=100 * Buildings.Controls.OBC.CDL.Constants.eps)=1
     "Gain of controller";
   parameter Modelica.Units.SI.Time Ti(
     min=Buildings.Controls.OBC.CDL.Constants.small)=0.5
@@ -51,6 +51,9 @@ block Controller
   Buildings.Controls.OBC.Utilities.PIDWithEnable ctl(
     final k=k,
     final Ti=Ti,
+    final r=max(
+      100 * Buildings.Controls.OBC.CDL.Constants.eps,
+      sum(V_flow_nominal)),
     final reverseActing=true,
     y_reset=1,
     y_neutral=1)
@@ -152,6 +155,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Normalized the control error of <code>ctl</code> with <code>sum(V_flow_nominal)</code> via parameter <code>r</code> and tightened the lower bound of <code>k</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Added per-unit isolation valve and dedicated pump status options

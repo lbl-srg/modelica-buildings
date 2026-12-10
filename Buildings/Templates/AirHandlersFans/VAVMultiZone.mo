@@ -328,10 +328,10 @@ model VAVMultiZone "Multiple-zone VAV"
       else Modelica.Fluid.Types.PortFlowDirection.Entering,
     final portFlowDirection_2=if allowFlowReversalLiq then
       Modelica.Fluid.Types.PortFlowDirection.Bidirectional
-      else Modelica.Fluid.Types.PortFlowDirection.Entering,
+      else Modelica.Fluid.Types.PortFlowDirection.Leaving,
     final portFlowDirection_3=if allowFlowReversalLiq then
       Modelica.Fluid.Types.PortFlowDirection.Bidirectional
-      else Modelica.Fluid.Types.PortFlowDirection.Leaving) if have_souHeaWat
+      else Modelica.Fluid.Types.PortFlowDirection.Entering) if have_souHeaWat
     "HHW return junction" annotation (
       Placement(transformation(
         extent={{10,-10},{-10,10}},
@@ -365,6 +365,7 @@ equation
   /* Control point connection - start */
   connect(TAirMix.y, bus.TAirMix);
   connect(TAirCoiHeaLvg.y, bus.TAirCoiHeaLvg);
+  connect(TAirCoiCooLvg.y, bus.TAirCoiCooLvg);
   connect(TAirSup.y, bus.TAirSup);
   connect(pAirSup_rel.y, bus.pAirSup_rel);
   connect(hAirRet.y, bus.hAirRet);
@@ -781,6 +782,14 @@ for HVAC Systems. Atlanta, GA.
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>portFlowDirection_2</code> and <code>portFlowDirection_3</code> on
+<code>junHeaWatRet</code> and connected <code>TAirCoiCooLvg.y</code> to
+<code>bus.TAirCoiCooLvg</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 5, 2023, by Antoine Gautier:<br/>
 Refactored with a record class for configuration parameters.<br/>

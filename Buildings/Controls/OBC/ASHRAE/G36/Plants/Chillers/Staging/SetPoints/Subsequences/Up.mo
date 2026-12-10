@@ -227,18 +227,17 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Not not1 "Logical not"
     annotation (Placement(transformation(extent={{-120,10},{-100,30}})));
 
-  Buildings.Controls.OBC.CDL.Logical.Switch logSwi1
-    "Logical switch"
+  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold intGreThrCur
+    "Checks if a chiller stage is currently active"
+    annotation (Placement(transformation(extent={{-120,42},{-100,62}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And andAva
+    "Triggers fault stage-up only when an active chiller stage is unavailable"
+    annotation (Placement(transformation(extent={{-70,18},{-50,38}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And andPla
+    "Outputs stage-up signal only when the plant is enabled"
     annotation (Placement(transformation(extent={{120,-190},{140,-170}})));
-
-  Buildings.Controls.OBC.CDL.Logical.Sources.Constant noUp(
-    final k=false)
-    "No stage up signal when it is in initial stage"
-    annotation (Placement(transformation(extent={{40,-150},{60,-130}})));
-
-  Buildings.Controls.OBC.CDL.Logical.Latch lat
-    "If it is in initial stage, there will be stage up signal when enabling plant"
-    annotation (Placement(transformation(extent={{40,-190},{60,-170}})));
 
 equation
   connect(uOpe, effCon.uOpe) annotation (Line(points={{-180,200},{-150,200},{-150,
@@ -287,17 +286,13 @@ equation
         points={{-180,80},{-150,80},{-150,94},{-102,94}}, color={0,0,127}));
   connect(dpChiWat_remote, faiSafCon.dpChiWat_remote) annotation (Line(points={{
           -180,50},{-120,50},{-120,91},{-102,91}}, color={0,0,127}));
-  connect(lat.y, logSwi1.u2)
-    annotation (Line(points={{62,-180},{118,-180}}, color={255,0,255}));
-  connect(logSwi.y, logSwi1.u3) annotation (Line(points={{102,80},{110,80},{110,
-          -188},{118,-188}}, color={255,0,255}));
-  connect(logSwi1.y, y)
-    annotation (Line(points={{142,-180},{180,-180}}, color={255,0,255}));
-  connect(noUp.y, logSwi1.u1) annotation (Line(points={{62,-140},{100,-140},{100,
-          -172},{118,-172}}, color={255,0,255}));
-  connect(logSwi.y, lat.clr) annotation (Line(points={{102,80},{110,80},{110,-110},
-          {20,-110},{20,-186},{38,-186}}, color={255,0,255}));
-  connect(not1.y, orStaUp.u2) annotation (Line(points={{-98,20},{10,20},{10,112},
+  connect(u, intGreThrCur.u) annotation (Line(points={{-180,-100},{-156,-100},
+          {-156,52},{-122,52}}, color={255,127,0}));
+  connect(intGreThrCur.y, andAva.u1) annotation (Line(points={{-98,52},{-84,52},
+          {-84,28},{-72,28}}, color={255,0,255}));
+  connect(not1.y, andAva.u2) annotation (Line(points={{-98,20},{-72,20}},
+          color={255,0,255}));
+  connect(andAva.y, orStaUp.u2) annotation (Line(points={{-48,28},{10,28},{10,112},
           {18,112}}, color={255,0,255}));
   connect(faiSafCon.y, or2.u2) annotation (Line(points={{-78,100},{-60,100},{-60,
           112},{-42,112}}, color={255,0,255}));
@@ -305,8 +300,12 @@ equation
           {-42,120}}, color={255,0,255}));
   connect(or2.y, orStaUp.u1)
     annotation (Line(points={{-18,120},{18,120}}, color={255,0,255}));
-  connect(uPla, lat.u)
-    annotation (Line(points={{-180,-180},{38,-180}}, color={255,0,255}));
+  connect(uPla, andPla.u1)
+    annotation (Line(points={{-180,-180},{118,-180}}, color={255,0,255}));
+  connect(logSwi.y, andPla.u2) annotation (Line(points={{102,80},{110,80},{110,
+          -188},{118,-188}}, color={255,0,255}));
+  connect(andPla.y, y)
+    annotation (Line(points={{142,-180},{180,-180}}, color={255,0,255}));
   annotation (defaultComponentName = "staUp",
         Icon(coordinateSystem(extent={{-100,-100},{100,100}}),
              graphics={
@@ -369,6 +368,12 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Generic.PlantEnable.Enable</a>
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated the stage-up output <code>y</code> with <code>uPla</code> and evaluated current-stage unavailability only when <code>u &gt; 0</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 15, 2020, by Milica Grahovac:<br/>
 First implementation.

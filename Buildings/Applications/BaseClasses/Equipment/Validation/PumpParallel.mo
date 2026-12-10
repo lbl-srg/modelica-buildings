@@ -6,8 +6,8 @@ model PumpParallel "Example that tests the model pump parallels"
   parameter Integer numPum=2 "The number of pumps";
   parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=6000/3600*1.2
     "Nominal mass flow rate";
-  parameter Real thr1=1E-4 "Threshold for shutoff valves in parallel 1";
-  parameter Real thr2=thr1*m_flow_nominal "Threshold for shutoff valves in parallel 2";
+  parameter Real thr1=0.05 "Threshold for shutoff valves in parallel 1";
+  parameter Real thr2=thr1 "Threshold for shutoff valves in parallel 2";
 
   Buildings.Applications.BaseClasses.Equipment.FlowMachine_y pumPar1(
     redeclare package Medium = MediumW,
@@ -125,6 +125,12 @@ At steady-state, all flow models have the same mass flow rate and pressure diffe
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected hysteresis thresholds <code>thr1</code> and <code>thr2</code> to be dimensionless and satisfy the minimum bound.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 11, 2019, by Michael Wetter:<br/>
 Removed <code>from_dp=true</code> for all resistance models

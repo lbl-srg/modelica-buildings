@@ -48,6 +48,17 @@ protected
     "Product sigma*epsilon*A for opaque surfaces";
   final parameter Real kOpaInv[nOpa](each unit="K4/W", each fixed=false)
     "Inverse of kOpa, used to avoid having to use a safe division";
+  final parameter Boolean haveEmissivePower[nOpa]=cat(
+    1,
+    {epsConExt[i]*AConExt[i] > 1E-20 for i in 1:nConExt},
+    {epsConPar_a[i]*AConPar[i] > 1E-20 for i in 1:nConPar},
+    {epsConPar_b[i]*AConPar[i] > 1E-20 for i in 1:nConPar},
+    {epsConBou[i]*AConBou[i] > 1E-20 for i in 1:nConBou},
+    {epsSurBou[i]*ASurBou[i] > 1E-20 for i in 1:nSurBou},
+    {epsConExtWinOpa[i]*AConExtWinOpa[i] > 1E-20 for i in 1:nConExtWin},
+    {epsConExtWinFra[i]*AConExtWinFra[i] > 1E-20 for i in 1:nConExtWin})
+    "Flag, true if opaque surface has non-zero product of emissivity and area"
+    annotation (Evaluate=true);
   final parameter Real F[nTot, nTot](
     each min=0,
     each max=1,
@@ -163,7 +174,7 @@ initial equation
     end for;
   end for;
   for i in 1:nOpa loop
-    kOpaInv[i] = 1/kOpa[i];
+    kOpaInv[i] = if haveEmissivePower[i] then 1/kOpa[i] else 0;
   end for;
   // Test whether the view factors add up to one, or the sum is zero in case there
   // is only one construction
@@ -234,30 +245,34 @@ equation
   end if;
 
   // Opaque surfaces.
-  // If kOpa[j]=absIR[j]*A[j] < 1E-28, then A < 1E-20 and the surface is
-  // from a dummy construction. In this situation, we set T40=293.15^4 to
-  // avoid a singularity.
+  // If eps*A <= 1E-20 (zero area or zero infrared emissivity), emissive power
+  // is zero, so J[j] = -rhoOpa[j]*G[j] and division by kOpa[j] is avoided.
   for j in 1:nOpa loop
-    //   T4Opa[j] = if (kOpa[j] > 1E-28) then (Q_flow[j]-epsOpa[j] * G[j])/kOpa[j] else T40;
-    T4Opa[j] = (-J[j] - rhoOpa[j]*G[j])*kOpaInv[j];
-  end for;
-  // 4th power of temperature
-  if linearizeRadiation then
-    TOpa = (T4Opa .+ 3*T40)/(4*T30);
-    // Based on T4 = 4*T30*T-3*T40
-  else
-    if homotopyInitialization then
-      TOpa = homotopy(actual=Buildings.Utilities.Math.Functions.powerLinearized(
-        x=T4Opa,
-        x0=243.15^4,
-        n=0.25), simplified=(T4Opa .+ 3*T40)/(4*T30));
+    if haveEmissivePower[j] then
+      T4Opa[j] = (-J[j] - rhoOpa[j]*G[j])*kOpaInv[j];
+      if linearizeRadiation then
+        TOpa[j] = (T4Opa[j] + 3*T40)/(4*T30);
+        // Based on T4 = 4*T30*T-3*T40
+      else
+        if homotopyInitialization then
+          TOpa[j] = homotopy(
+            actual=Buildings.Utilities.Math.Functions.powerLinearized(
+              x=T4Opa[j],
+              x0=243.15^4,
+              n=0.25),
+            simplified=(T4Opa[j] + 3*T40)/(4*T30));
+        else
+          TOpa[j] = Buildings.Utilities.Math.Functions.powerLinearized(
+            x=T4Opa[j],
+            x0=243.15^4,
+            n=0.25);
+        end if;
+      end if;
     else
-      TOpa = Buildings.Utilities.Math.Functions.powerLinearized(
-        x=T4Opa,
-        x0=243.15^4,
-        n=0.25);
+      J[j] = -rhoOpa[j]*G[j];
+      T4Opa[j] = if linearizeRadiation then 4*T30*TOpa[j] - 3*T40 else TOpa[j]^4;
     end if;
-  end if;
+  end for;
   // Assign radiosity that comes from window
   // and that leaves window.
   // J < 0 because it leaves the surface
@@ -360,9 +375,9 @@ is the surface area,
 is the absorptivity in the infrared spectrum, and
 <i>T<sup>i</sup></i>
 is the surface temperature.
-If the parameter <code>linearizeRadidation</code> is set to <code>true</code>,
+If the parameter <code>linearizeRadiation</code> is set to <code>true</code>,
 then the term <i>(T<sup>i</sup>)<sup>4</sup></i> is replaced with
-<i>T<sub>0</sub><sup>3</sup> T<sup>i</sup></i>,
+<i>4 T<sub>0</sub><sup>3</sup> T<sup>i</sup> - 3 T<sub>0</sub><sup>4</sup></i>,
 where <i>T<sub>0</sub> = 20&deg;C</i> is a parameter.
 </p>
 <p>
@@ -413,6 +428,13 @@ The view factor from surface <i>i</i> to <i>j</i> is approximated as
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded <code>kOpaInv</code> against zero emissive area and corrected linearized
+<i>(T<sup>i</sup>)<sup>4</sup></i> expression in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 30, 2021, by Michael Wetter:<br/>
 Removed test on radiation balance that was added for debugging purposes.

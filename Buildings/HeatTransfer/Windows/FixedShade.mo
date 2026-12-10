@@ -4,7 +4,7 @@ model FixedShade "Model for exterior shade due to overhang and/or side fin"
   parameter Buildings.ThermalZones.Detailed.BaseClasses.ParameterConstructionWithWindow conPar
     "Construction parameters";
 
-  parameter Modelica.Units.SI.Angle azi(displayUnit="deg")
+  parameter Modelica.Units.SI.Angle azi(displayUnit="deg")=conPar.azi
     "Surface azimuth; azi= -90 degree East; azi= 0 South";
 
   Modelica.Blocks.Routing.Multiplex4 mulFraSun(
@@ -44,7 +44,7 @@ protected
     "Integer used to pick the appropriate output signal";
 
   HeatTransfer.Windows.BaseClasses.Overhang ove(
-    final azi=conPar.azi,
+    final azi=azi,
     final hWin=conPar.hWin,
     final wWin=conPar.wWin,
     final dep=conPar.ove.dep,
@@ -269,6 +269,12 @@ Buildings.HeatTransfer.Windows.BaseClasses.Overhang</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Defaulted <code>azi</code> to <code>conPar.azi</code> and propagated <code>azi</code> to <code>ove</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed parameter <code>lat</code> because the latitude is now obtained from the weather data bus.<br/>

@@ -55,6 +55,14 @@ protected
    (if connectPoints then "lines+" else "") + "markers',"
     "Configuration to connect or disconnect the points";
 
+  final parameter Modelica.Units.SI.Time effActivationDelay(min=0) =
+    if (activation == Buildings.Utilities.Plotters.Types.LocalActivation.use_activation and
+        plotConfiguration.activation == Buildings.Utilities.Plotters.Types.GlobalActivation.use_input) then
+      max(0, activationDelay - plotConfiguration.activationDelay)
+    else
+      activationDelay
+    "Effective activation delay applied in this plotter";
+
   Modelica.Blocks.Interfaces.BooleanInput activate_internal
     "Internal connector to activate plots";
   discrete Modelica.Units.SI.Time tActivateLast
@@ -80,7 +88,7 @@ initial equation
     <div id=\"" + insNam + "\"></div>
     <script>
     ");
-  tActivateLast = time-2*activationDelay;
+  tActivateLast = time-2*effActivationDelay;
 equation
   if (activation == Buildings.Utilities.Plotters.Types.LocalActivation.use_input) then
     connect(activate, activate_internal);
@@ -93,7 +101,7 @@ equation
     tActivateLast = time;
   end when;
 
-  active = activate_internal and time >= tActivateLast + activationDelay;
+  active = activate_internal and time >= tActivateLast + effActivationDelay;
 
   // sample only if the plotter is active
   sampleTrigger = active and sample(t0, samplePeriod);
@@ -143,6 +151,12 @@ used by the scatter and the time series plotters.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Subtracted <code>plotConfiguration.activationDelay</code> when inheriting global activation so the global delay is not applied twice.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 23, 2018, by Michael Wetter:<br/>
 First implementation.

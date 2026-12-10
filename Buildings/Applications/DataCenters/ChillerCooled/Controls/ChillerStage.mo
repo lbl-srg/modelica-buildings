@@ -70,7 +70,8 @@ model ChillerStage "Chiller staging control logic"
   Modelica.StateGraph.Transition con3(
     enableTimer=true,
     waitTime=tWai,
-    condition=(-QTot < -(criPoiLoa - dQ) or TCHWSup < criPoiTem - dT))
+    condition=((-QTot < -(criPoiLoa - dQ) and TCHWSup < criPoiTem - dT) or
+      cooMod <> Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FullMechanical)))
     "Fire condition 3: fully mechanical cooling to partially mechanical cooling"
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
@@ -79,7 +80,7 @@ model ChillerStage "Chiller staging control logic"
   Modelica.StateGraph.Transition con4(
     enableTimer=true,
     waitTime=tWai,
-    condition=cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FreeCooling))
+    condition=cooMod <= Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FreeCooling))
     "Fire condition 4: partially mechanical cooling to free cooling"
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
@@ -180,6 +181,12 @@ a critical value.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected transition conditions <code>con3</code> and <code>con4</code> to avoid simultaneous stage-up and stage-down conditions at high load and to stage chillers down when leaving full mechanical cooling.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 11, 2017, by Michael Wetter:<br/>
 Revised switch that selects the operation mode for

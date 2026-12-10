@@ -34,7 +34,7 @@ model MainPump1Pipe
     "TMax constant temperature shift";
   final parameter Real delta(
     final quantity="TemperatureDifference",
-    final unit="K")=if use_temperatureShift then TMax - TMin - 3*dTSlo else 0
+    final unit="K")=if use_temperatureShift then max(0, TMax - TMin - 3*dTSlo) else 0
     "Maximum shift of slopes";
   parameter Real dTSou_nominal[nSou](
     each min=0,
@@ -194,6 +194,10 @@ model MainPump1Pipe
     final k=-1)
     "Gain factor"
     annotation (Placement(transformation(extent={{-60,-180},{-40,-160}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.Not notCoo
+    "Outputs true when only heating is occurring"
+    annotation (Placement(transformation(extent={{2,-178},{14,-162}})));
 equation
   connect(TMix, TMixMin.u) annotation (Line(points={{-120,120},{-80,120},{-80,-20},
           {-72,-20}}, color={0,0,127}));
@@ -258,7 +262,9 @@ equation
           {98,-200}},  color={255,0,255}));
   connect(dTSou.y, mulSum.u)
     annotation (Line(points={{-56,-120},{-52,-120}}, color={0,0,127}));
-  connect(greThr.y, and2.u1) annotation (Line(points={{2,-170},{18,-170}},
+  connect(greThr.y, notCoo.u) annotation (Line(points={{2,-170},{1,-170}},
+         color={255,0,255}));
+  connect(notCoo.y, and2.u1) annotation (Line(points={{15,-170},{18,-170}},
          color={255,0,255}));
   connect(QCoo_flow, mulSum1.u)
     annotation (Line(points={{-122,-170},{-96,-170}}, color={0,0,127}));
@@ -274,10 +280,10 @@ equation
           {102,132},{102,134}}, color={0,0,127}));
   connect(Add.y, TMax_upper.u2) annotation (Line(points={{78,140},{-38,140},{-38,
           154},{-32,154}}, color={0,0,127}));
-  connect(offTMaxExp.y, swi2.u3) annotation (Line(points={{82,-170},{90,-170},{90,
-          -192},{98,-192}}, color={0,0,127}));
-  connect(zer.y, swi2.u1) annotation (Line(points={{-28,-80},{46,-80},{46,-208},
-          {98,-208}},  color={0,0,127}));
+  connect(offTMaxExp.y, swi2.u1) annotation (Line(points={{82,-170},{90,-170},{90,
+          -208},{98,-208}}, color={0,0,127}));
+  connect(zer.y, swi2.u3) annotation (Line(points={{-28,-80},{46,-80},{46,-192},
+          {98,-192}},  color={0,0,127}));
   connect(mulSum1.y, gai1.u)
     annotation (Line(points={{-72,-170},{-62,-170}}, color={0,0,127}));
   connect(gai1.y, greThr.u)
@@ -327,6 +333,12 @@ equation
         textColor={0,0,255})}),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected logic for <code>use_constantHeaTemShift</code> so setting it to <code>false</code> disables <code>offTMax</code>, and guarded <code>delta</code> to be non-negative.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 3, 2023, by Ettore Zanetti:<br/>
 Added parameter <code>use_constantHeaTemShift</code><br/>

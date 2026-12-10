@@ -73,8 +73,8 @@ protected
 equation
   connect(const.y, switch.u3) annotation (Line(points={{42,-40},{60,-40},{60,-8},
           {70,-8}}, color={0,0,127}));
-  connect(conCoi.trigger, u1SupFan)
-    annotation (Line(points={{-6,68},{-6,-80},{-120,-80}}, color={255,0,255}));
+  connect(and2.y, conCoi.trigger)
+    annotation (Line(points={{22,0},{30,0},{30,60},{-6,60},{-6,68}}, color={255,0,255}));
   connect(conCoi.u_s, TSupCooSet)
     annotation (Line(points={{-12,80},{-120,80}}, color={0,0,127}));
   connect(conCoi.u_m, TAirSup)
@@ -115,6 +115,12 @@ The implementation is according to the Section 5.18.5.3 of ASHRAE Guideline 36, 
 </p>
 </html>",revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>conCoi.trigger</code> to <code>and2.y</code> instead of <code>u1SupFan</code> so that the cooling coil PI controller resets upon entering the cooling state.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation based on G36 official version.

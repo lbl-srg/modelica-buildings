@@ -3,7 +3,7 @@ model Indirect
   "Indirect cooling energy transfer station for district energy systems"
   extends
     Buildings.DHC.ETS.BaseClasses.PartialIndirect(
-      QChiWat_flow_nominal=-Q_flow_nominal,
+      QChiWat_flow_nominal=Q_flow_nominal,
       final typ=Buildings.DHC.Types.DistrictSystemType.Cooling,
       final have_chiWat=true,
       final have_heaWat=false,
@@ -44,6 +44,12 @@ Chapter 5: End User Interface. In <i>District Cooling Guide</i>, Second Edition 
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected sign of <code>QChiWat_flow_nominal</code> assignment from <code>Q_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 27, 2024, by David Blum:<br/>
 Update icon and fix port orientation to align with convention.<br/>

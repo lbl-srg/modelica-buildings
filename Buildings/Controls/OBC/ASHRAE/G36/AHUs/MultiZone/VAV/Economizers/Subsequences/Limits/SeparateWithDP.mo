@@ -168,19 +168,20 @@ protected
     "Square of the normalized minimum airflow"
     annotation (Placement(transformation(extent={{-180,140},{-160,160}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr(
-    final h=1)
+    final t=max(1e-3, 0.01*dpDesMinOutDam),
+    final h=0.5*max(1e-3, 0.01*dpDesMinOutDam))
     "Check if the minimum pressure difference setpoint is greater than zero"
     annotation (Placement(transformation(extent={{-80,140},{-60,160}})));
   Buildings.Controls.OBC.CDL.Reals.Less les(
-    final h=0.05)
+    final h=0.01)
     "Check if economizer outdoor air damper is less than projected position"
     annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai(
-    final k=1.1)
-    "Projected position with a gain factor"
+  Buildings.Controls.OBC.CDL.Reals.AddParameter gai(
+    final p=0.10)
+    "Projected position plus 10% offset"
     annotation (Placement(transformation(extent={{-80,-130},{-60,-110}})));
   Buildings.Controls.OBC.CDL.Reals.Greater gre(
-    final h=0.05)
+    final h=0.01)
     "Check if the economizer outdoor air damper is greater than threshold"
     annotation (Placement(transformation(extent={{-40,-100},{-20,-80}})));
   Buildings.Controls.OBC.CDL.Logical.Latch enaDis
@@ -287,6 +288,15 @@ protected
     if venStd == Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.California_Title_24
     "Active design minimum pressure difference setpoint"
     annotation (Placement(transformation(extent={{-120,200},{-100,220}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zerDp(
+    final k=0)
+    "Zero controller output signal"
+    annotation (Placement(transformation(extent={{110,120},{130,140}})));
+  Buildings.Controls.OBC.CDL.Reals.Line maxRetDamPos(
+    final limitBelow=true,
+    final limitAbove=true)
+    "Map controller output to maximum return air damper position"
+    annotation (Placement(transformation(extent={{150,160},{170,180}})));
 equation
   connect(VOutMinSet_flow_normalized, pro.u1) annotation (Line(points={{-240,150},
           {-200,150},{-200,156},{-182,156}}, color={0,0,127}));
@@ -342,14 +352,24 @@ equation
           -290},{-140,-290},{-140,-340},{240,-340}}, color={0,0,127}));
   connect(enaDis.y, retDamPosMaxSwi.u2) annotation (Line(points={{102,10},{124,10},
           {124,-300},{178,-300}}, color={255,0,255}));
-  connect(maxRetDam.y, retDamPosMaxSwi.u1) annotation (Line(points={{142,170},{160,
-          170},{160,-292},{178,-292}}, color={0,0,127}));
+  connect(maxRetDam.y, maxRetDamPos.u)
+    annotation (Line(points={{142,170},{148,170}}, color={0,0,127}));
+  connect(zerDp.y, maxRetDamPos.x1)
+    annotation (Line(points={{132,130},{144,130},{144,178},{148,178}}, color={0,0,127}));
+  connect(retDamPhyPosMaxSig.y, maxRetDamPos.f1)
+    annotation (Line(points={{-178,-290},{-140,-290},{-140,174},{148,174}}, color={0,0,127}));
+  connect(one.y, maxRetDamPos.x2)
+    annotation (Line(points={{-178,-120},{-170,-120},{-170,166},{148,166}}, color={0,0,127}));
+  connect(retDamPhyPosMinSig.y, maxRetDamPos.f2)
+    annotation (Line(points={{-178,-250},{-140,-250},{-140,162},{148,162}}, color={0,0,127}));
+  connect(maxRetDamPos.y, retDamPosMaxSwi.u1) annotation (Line(points={{172,170},{176,
+          170},{176,-292},{178,-292}}, color={0,0,127}));
   connect(retDamPosMaxSwi.y, yRetDam_max)
     annotation (Line(points={{202,-300},{240,-300}}, color={0,0,127}));
   connect(retDamPhyPosMaxSig.y, retDamPosMaxSwi.u3) annotation (Line(points={{-178,
           -290},{-140,-290},{-140,-308},{178,-308}}, color={0,0,127}));
-  connect(enaDis.y, retDamPosMinSwi.u2) annotation (Line(points={{102,10},{124,10},
-          {124,-250},{178,-250}}, color={255,0,255}));
+  connect(u1SupFan, retDamPosMinSwi.u2) annotation (Line(points={{-240,70},{-210,70},
+          {-210,-250},{178,-250}}, color={255,0,255}));
   connect(retDamPhyPosMinSig.y, retDamPosMinSwi.u1) annotation (Line(points={{-178,
           -250},{-140,-250},{-140,-242},{178,-242}}, color={0,0,127}));
   connect(retDamPhyPosMaxSig.y, retDamPosMinSwi.u3) annotation (Line(points={{-178,
@@ -541,6 +561,12 @@ point.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Mapped <code>maxRetDam.y</code> to <code>[retDamPhy_max, retDamPhy_min]</code>, drove <code>retDamPosMinSwi.u2</code> with <code>u1SupFan</code>, and corrected threshold and hysteresis parameters in <code>greThr</code>, <code>gai</code>, <code>les</code>, and <code>gre</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>
 Because of the removal of <code>Logical.And3</code> based on ASHRAE 231P,

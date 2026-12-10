@@ -4,7 +4,8 @@ model FanCoil4PipeHeatPorts
   extends PartialFanCoil4Pipe(
     final have_heaPor=true,
     final have_fluPor=false,
-    final have_TSen=false);
+    final have_TSen=false,
+    fan(addPowerToMedium=false));
   Buildings.HeatTransfer.Sources.PrescribedHeatFlow heaFloHeaCon
     "Convective heat flow rate to load"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},rotation=0,origin={50,70})));
@@ -69,16 +70,24 @@ equation
     Documentation(
       info="<html>
 <p>
-This is a simplified model of a sensible only four-pipe fan coil unit for heating and cooling.
+This is a simplified model of a four-pipe fan coil unit for heating and cooling.
 It is intended to be coupled to a room model by means of heat ports.
-See
+Total coil heat transfer, including moisture condensation on the cooling coil,
+is injected into the convective heat port <code>heaPorCon</code>, and fan heat
+addition to the internal air stream is disabled for energy conservation.
+For a description of the modeling principles, refer to
 <a href=\"modelica://Buildings.DHC.Loads.BaseClasses.PartialFanCoil4Pipe\">
-Buildings.DHC.Loads.BaseClasses.PartialFanCoil4Pipe</a>
-for a description of the modeling principles.
+Buildings.DHC.Loads.BaseClasses.PartialFanCoil4Pipe</a>.
 </p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>fan(addPowerToMedium=false)</code> so fan power does not preheat coil inlet air without entering <code>heaPorCon</code>, and updated documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>
 First implementation.

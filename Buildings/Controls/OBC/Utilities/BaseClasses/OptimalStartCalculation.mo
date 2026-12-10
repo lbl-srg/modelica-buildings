@@ -60,11 +60,6 @@ protected
     final quantity="TemperatureSlope",
     final unit="K/s")=1/3600
     "Minimum value for temperature slope (used to avoid division by zero)";
-  Buildings.Controls.OBC.CDL.Logical.Sources.SampleTrigger samTri(
-    final period=86400,
-    final shift=0)
-    "Trigger that triggers each midnight"
-    annotation (Placement(transformation(extent={{0,-50},{20,-30}})));
   Buildings.Controls.OBC.CDL.Discrete.TriggeredMovingMean samTemSloAve(
     final n=nDay)
     "Calculate the averaged temperature slope over the past n days"
@@ -110,7 +105,7 @@ protected
     annotation (Placement(transformation(extent={{210,-40},{230,-20}})));
   Buildings.Controls.OBC.CDL.Logical.TrueFalseHold truHol(
     final falseHoldDuration=0,
-    final trueHoldDuration=tOptMax + 11*3600)
+    final trueHoldDuration=max(tOptMax + 11*3600, 2*tOptMax + 3600))
     "Hold the start time for timer"
     annotation (Placement(transformation(extent={{-240,0},{-220,20}})));
   Buildings.Controls.OBC.CDL.Reals.Divide temSlo
@@ -166,21 +161,39 @@ protected
     "dT used in the calculations (to avoid negative dT)"
     annotation (Placement(transformation(extent={{80,70},{100,90}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold reqStaUp(
-    final t=0,
+    final t=uHigh,
     final h=0)
     "Output true if optimal startup is needed"
     annotation (Placement(transformation(extent={{10,70},{30,90}})));
-  Buildings.Controls.OBC.CDL.Logical.And triAve
-    "Trigger sampling but only if optimal start up is needed"
-    annotation (Placement(transformation(extent={{40,-42},{60,-22}})));
+  Buildings.Controls.OBC.CDL.Logical.Timer timCut(
+    final t=tOptMax)
+    "Timer for maximum startup duration cutoff"
+    annotation (Placement(transformation(extent={{-250,94},{-230,114}})));
+  Buildings.Controls.OBC.CDL.Logical.Pre preCut
+    "Break algebraic loop for maximum time cutoff"
+    annotation (Placement(transformation(extent={{-224,94},{-204,114}})));
+  Buildings.Controls.OBC.CDL.Logical.Or orClr
+    "Clear latch when setpoint is reached or maximum optimal start time elapsed"
+    annotation (Placement(transformation(extent={{-212,68},{-196,84}})));
+  Buildings.Controls.OBC.CDL.Reals.Min timReaMax
+    "Limit time to reach setpoint by maximum optimal start time"
+    annotation (Placement(transformation(extent={{-64,-10},{-48,10}})));
 
 equation
   connect(tim.y,triSam.u)
     annotation (Line(points={{-188,10},{-132,10}},color={0,0,127}));
   connect(falEdg.y,triSam.trigger)
     annotation (Line(points={{-126,-20},{-120,-20},{-120,-1.8}},color={255,0,255}));
-  connect(not1.y,lat.clr)
-    annotation (Line(points={{-198,74},{-190,74}},color={255,0,255}));
+  connect(lat.y,timCut.u)
+    annotation (Line(points={{-166,80},{-162,80},{-162,126},{-256,126},{-256,104},{-252,104}},color={255,0,255}));
+  connect(timCut.passed,preCut.u)
+    annotation (Line(points={{-228,96},{-226,96},{-226,104},{-226,104}},color={255,0,255}));
+  connect(not1.y,orClr.u1)
+    annotation (Line(points={{-198,74},{-214,74}},color={255,0,255}));
+  connect(preCut.y,orClr.u2)
+    annotation (Line(points={{-202,104},{-216,104},{-216,70},{-214,70}},color={255,0,255}));
+  connect(orClr.y,lat.clr)
+    annotation (Line(points={{-194,76},{-190,74}},color={255,0,255}));
   connect(temSlo.y,samTemSloAve.u)
     annotation (Line(points={{22,0},{58,0}},color={0,0,127}));
   connect(TDif,hys.u)
@@ -239,8 +252,12 @@ equation
     annotation (Line(points={{412,-6},{420,-6},{420,-60},{460,-60}},color={255,0,255}));
   connect(timRea.y,temSlo.u2)
     annotation (Line(points={{-18,-6},{-2,-6}},color={0,0,127}));
-  connect(timRea.u1,sub1.y)
-    annotation (Line(points={{-42,0},{-66,0}},color={0,0,127}));
+  connect(sub1.y,timReaMax.u1)
+    annotation (Line(points={{-66,0},{-66,4}},color={0,0,127}));
+  connect(maxStaTim.y,timReaMax.u2)
+    annotation (Line(points={{232,-30},{234,-30},{234,-70},{-68,-70},{-68,-4},{-66,-4}},color={0,0,127}));
+  connect(timReaMax.y,timRea.u1)
+    annotation (Line(points={{-46,0},{-42,0}},color={0,0,127}));
   connect(temSloAve.y,tOptCal.u2)
     annotation (Line(points={{142,-6},{158,-6}},color={0,0,127}));
   connect(temSloAve.u1,samTemSloAve.y)
@@ -261,12 +278,8 @@ equation
     annotation (Line(points={{62,60},{72,60},{72,72},{78,72}},color={0,0,127}));
   connect(dTUse.y,tOptCal.u1)
     annotation (Line(points={{102,80},{150,80},{150,6},{158,6}},color={0,0,127}));
-  connect(triAve.u2,samTri.y)
-    annotation (Line(points={{38,-40},{22,-40}},color={255,0,255}));
-  connect(reqStaUp.y,triAve.u1)
-    annotation (Line(points={{32,80},{36,80},{36,-32},{38,-32}},color={255,0,255}));
-  connect(triAve.y,samTemSloAve.trigger)
-    annotation (Line(points={{62,-32},{70,-32},{70,-12}},color={255,0,255}));
+  connect(falEdg.y,samTemSloAve.trigger)
+    annotation (Line(points={{-126,-20},{-120,-20},{-120,-56},{70,-56},{70,-12}},color={255,0,255}));
   connect(timReaMin.y, timRea.u2) annotation (Line(points={{-58,-32},{-50,-32},
           {-50,-12},{-42,-12}}, color={0,0,127}));
   annotation (
@@ -282,6 +295,14 @@ Buildings.Controls.OBC.Utilities.OptimalStart</a>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set startup threshold of <code>reqStaUp</code> to <code>uHigh</code>, triggered
+<code>samTemSloAve</code> only upon completion of a startup measurement cycle,
+and added the <code>tOptMax</code> cutoff on <code>lat</code> and <code>timRea</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 30, 2021, by Michael Wetter:<br/>
 Refactored sampling of history of temperature slope to only sample when control error requires optimal start up.

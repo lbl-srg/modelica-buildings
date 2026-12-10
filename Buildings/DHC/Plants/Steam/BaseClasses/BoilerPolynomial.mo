@@ -60,7 +60,7 @@ model BoilerPolynomial
       Buildings.Utilities.Math.Functions.quadraticLinear(
         a=aQuaLin,
         x1=y_internal,
-        x2=MediumSte.saturationTemperature(port_a.p))
+        x2=vol.T)
     else 0
     "Boiler efficiency";
   Modelica.Units.SI.Power QFue_flow = y_internal * Q_flow_nominal/eta_nominal
@@ -300,6 +300,12 @@ Energy Systems (OSMSES 2022)</i>, Aachen, German, April 4-5, 2022.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Evaluated the temperature-dependent efficiency curve using <code>vol.T</code> instead of the saturation temperature at <code>port_a.p</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 15, 2023, by Kathryn Hinkelman:<br/>
 Updated publication references.

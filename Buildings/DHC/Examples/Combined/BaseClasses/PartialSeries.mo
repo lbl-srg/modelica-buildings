@@ -62,6 +62,7 @@ partial model PartialSeries "Partial model for series network"
     redeclare final package Medium = Medium,
     final mDis_flow_nominal=datDes.mPipDis_flow_nominal,
     final mCon_flow_nominal=datDes.mPla_flow_nominal,
+    final dp_length_nominal=datDes.dp_length_nominal,
     lDis=50,
     final allowFlowReversal=allowFlowReversalSer,
     dhDis=dhPla)
@@ -74,6 +75,7 @@ partial model PartialSeries "Partial model for series network"
     redeclare final package Medium = Medium,
     final mDis_flow_nominal=datDes.mPipDis_flow_nominal,
     final mCon_flow_nominal=datDes.mSto_flow_nominal,
+    final dp_length_nominal=datDes.dp_length_nominal,
     lDis=50,
     final allowFlowReversal=allowFlowReversalSer,
     dhDis=dhSto)
@@ -253,6 +255,12 @@ equation
     coordinateSystem(preserveAspectRatio=false, extent={{-360,-260},{360,260}})),
       Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>datDes.dp_length_nominal</code> to <code>conPla</code> and <code>conSto</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 18, 2024, by David Blum:<br/>
 Updated use of <code>datDes</code> for min and max loop temperatures.<br/>

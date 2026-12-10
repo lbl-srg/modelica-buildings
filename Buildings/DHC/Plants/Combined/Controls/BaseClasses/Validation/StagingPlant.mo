@@ -28,14 +28,14 @@ model StagingPlant "Validation of plant staging block"
     "Heating design heat flow rate (all units)"
     annotation (Dialog(group="HW loop and heat recovery chillers"));
   final parameter Real mChiWat_flow_nominal(
-    unit="W",
-    quantity="HeatFlowRate")=abs(QChiWatChi_flow_nominal+QChiWatCasCoo_flow_nominal)/
+    unit="kg/s",
+    quantity="MassFlowRate")=abs(QChiWatChi_flow_nominal+QChiWatCasCoo_flow_nominal)/
                              Buildings.Utilities.Psychrometrics.Constants.cpWatLiq / 5
     "CHW design mass flow rate"
     annotation (Dialog(group="CHW loop and cooling-only chillers"));
   final parameter Real mHeaWat_flow_nominal(
-    unit="W",
-    quantity="HeatFlowRate")=QHeaWat_flow_nominal/
+    unit="kg/s",
+    quantity="MassFlowRate")=QHeaWat_flow_nominal/
                              Buildings.Utilities.Psychrometrics.Constants.cpWatLiq / 10
     "HW design mass flow rate"
     annotation (Dialog(group="HW loop and heat recovery chillers"));
@@ -44,6 +44,7 @@ model StagingPlant "Validation of plant staging block"
     staChi(
     final nChi=nChi,
     final nChiHea=nChiHea,
+    final PLRStaTra=PLRStaTra,
     final QChiWatChi_flow_nominal=QChiWatChi_flow_nominal,
     final QChiWatCasCoo_flow_nominal=QChiWatCasCoo_flow_nominal,
     final QChiWatCasCoo_flow_nominal_approx=QChiWatCasCoo_flow_nominal,
@@ -132,6 +133,14 @@ Buildings.DHC.Plants.Combined.Controls.BaseClasses.StagingPlant</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected units of <code>mChiWat_flow_nominal</code> and
+<code>mHeaWat_flow_nominal</code>, and propagated <code>PLRStaTra</code> to
+<code>staChi</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

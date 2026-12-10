@@ -20,7 +20,7 @@ model HeatPumpDHWTank
     annotation (Placement(transformation(extent={{-80,80},{-60,100}})));
   Buildings.DHC.Loads.HotWater.StorageTankWithExternalHeatExchanger heaPumTan(
     redeclare package MediumDom = Medium1,
-    redeclare package MediumHea = Medium2,
+    redeclare package MediumHea = Medium1,
     final dat=datWatHea)
     "Heat pump with storage tank for domestic hot water"
     annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
@@ -30,7 +30,7 @@ model HeatPumpDHWTank
     "Set point of water in hot water tank"
     annotation (Placement(transformation(extent={{-160,30},{-140,50}})));
   Buildings.Fluid.Sources.Boundary_pT preRef(
-    redeclare package Medium = Medium2,
+    redeclare package Medium = Medium1,
     p(displayUnit="bar"),
     nPorts=1) "Reference pressure for loop" annotation (Placement(
         transformation(
@@ -370,6 +370,12 @@ the supply equal to <code>dT_nominal</code>.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Redeclared <code>heaPumTan.MediumHea</code> and <code>preRef.Medium</code> to condenser medium <code>Medium1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2024, by Michael Wetter:<br/>
 Enabled input filter to the pumps to avoid a nonlinear system of equations that causes OpenModelica

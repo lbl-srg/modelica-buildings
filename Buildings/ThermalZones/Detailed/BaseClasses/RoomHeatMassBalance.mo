@@ -271,8 +271,7 @@ partial model RoomHeatMassBalance "Base model for a room"
     final A=(1 .- datConExtWin.fFra) .* datConExtWin.AWin,
     final thisSideHasShade=haveInteriorShade,
     final absIR_air=datConExtWin.glaSys.shade.absIR_a,
-    final absIR_glass={(datConExtWin[i].glaSys.glass[size(datConExtWin[i].glaSys.glass, 1)].absIR_b)
-                         for i in 1:NConExtWin},
+    final absIR_glass=datConExtWin.glaSys.shade.absIR_b,
     final tauIR_air=tauIRSha_air,
     final tauIR_glass=tauIRSha_glass,
     each final linearize = linearizeRadiation,
@@ -318,9 +317,9 @@ protected
   final parameter Boolean is_floorConExtWin[NConExtWin]=
     datConExtWin.is_floor "Flag to indicate if floor for constructions";
   final parameter Boolean is_floorConPar_a[NConPar]=
-    datConPar.is_floor "Flag to indicate if floor for constructions";
-  final parameter Boolean is_floorConPar_b[NConPar]=
     datConPar.is_ceiling "Flag to indicate if floor for constructions";
+  final parameter Boolean is_floorConPar_b[NConPar]=
+    datConPar.is_floor "Flag to indicate if floor for constructions";
   final parameter Boolean is_floorConBou[NConBou]=
     datConBou.is_floor
     "Flag to indicate if floor for constructions with exterior boundary conditions exposed to outside of room model";
@@ -859,6 +858,14 @@ for detailed explanations.
 </p>
 </html>",   revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>shaRad.absIR_glass</code> to use shade infrared absorptivity and
+aligned <code>is_floorConPar_a</code> and <code>is_floorConPar_b</code> with
+partition surface tilts.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 11, 2022, by Michael Wetter:<br/>
 Change parameter <code>isFloor</code> to <code>is_floor</code>,

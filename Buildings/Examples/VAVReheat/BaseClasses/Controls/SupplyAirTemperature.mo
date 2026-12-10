@@ -53,6 +53,7 @@ block SupplyAirTemperature
     final Td=Td,
     final yMax=1,
     final yMin=if have_heating then -1 else 0,
+    final reverseActing=false,
     y_reset=if have_heating then limSupHea.k else limInfOA.k,
     u_s(
     final unit="K",
@@ -104,10 +105,10 @@ block SupplyAirTemperature
     "Inferior limit of the control signal for cooling coil control "
     annotation (Placement(transformation(extent={{-50,-90},{-30,-70}})));
 equation
-  connect(TSup, con.u_s) annotation (Line(points={{-160,0},{-112,0}},
-               color={0,0,127}));
-  connect(TSupSet, con.u_m) annotation (Line(points={{-160,-40},{-100,-40},{-100,
-          -12}},                color={0,0,127}));
+  connect(TSupSet, con.u_s) annotation (Line(points={{-160,-40},{-136,-40},{
+          -136,0},{-112,0}}, color={0,0,127}));
+  connect(TSup, con.u_m) annotation (Line(points={{-160,0},{-124,0},{-124,-24},
+          {-100,-24},{-100,-12}}, color={0,0,127}));
   connect(con.y, mapOA.u)
     annotation (Line(points={{-89,0},{8,0}}, color={0,0,127}));
   connect(con.y, mapCoo.u)
@@ -195,6 +196,13 @@ ASHRAE, Atlanta, GA, 2006.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>reverseActing=false</code> on <code>con</code> and connected <code>TSupSet</code> to <code>con.u_s</code>
+and <code>TSup</code> to <code>con.u_m</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 27, 2020, by Antoine Gautier:<br/>
 First implementation.<br/>

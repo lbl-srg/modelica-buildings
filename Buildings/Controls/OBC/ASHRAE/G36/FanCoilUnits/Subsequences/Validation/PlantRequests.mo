@@ -85,14 +85,14 @@ model PlantRequests
 
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp supTem3(
     height=8,
-    offset=273.15 + 15,
+    offset=273.15 + 12,
     duration=3600)
     "Supply air temperature"
     annotation (Placement(transformation(extent={{-80,-130},{-60,-110}})));
 
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp supTemSet2(
-    height=6,
-    offset=273.15 + 14.5,
+    height=25,
+    offset=273.15 + 20,
     duration=3600)
     "Supply air temperature setpoint"
     annotation (Placement(transformation(extent={{-40,-150},{-20,-130}})));
@@ -165,6 +165,12 @@ that results in an increasing number of requests from the controllers.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated <code>supTem3</code> and <code>supTemSet2</code> so that <code>TAirSupSet</code> exceeds <code>TAirSup</code> and exercises two and three hot-water reset requests on <code>plaReq2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 5,2022 by Karthik Devaprasad:<br/>
 First implementation.

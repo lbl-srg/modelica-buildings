@@ -79,9 +79,9 @@ model CoolingTowersWithBypass
     final use_strokeTime=false,
     final num=num,
     final show_T=show_T,
-    final m_flow_small=m_flow_nominal,
+    final m_flow_small=m_flow_small,
     final allowFlowReversal=allowFlowReversal,
-    final m_flow_nominal=m_flow_nominal/num,
+    final m_flow_nominal=m_flow_nominal,
     final dpValve_nominal=dpValve_nominal,
     final dp_nominal=dp_nominal,
     final ratWatAir_nominal=ratWatAir_nominal,
@@ -106,7 +106,7 @@ model CoolingTowersWithBypass
     redeclare final package Medium=Medium,
     final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=m_flow_nominal,
-    final m_flow_small=m_flow_nominal,
+    final m_flow_small=m_flow_small,
     final T_start=Medium.T_default)
     "Temperature sensor"
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
@@ -121,7 +121,7 @@ model CoolingTowersWithBypass
     u_m(
       final unit="K",
       displayUnit="degC"),
-    controllerType=Modelica.Blocks.Types.SimpleController.PI,
+    controllerType=Buildings.Controls.OBC.CDL.Types.SimpleController.PI,
     final k=k,
     final Ti=Ti,
     final y_reset=0)
@@ -135,9 +135,18 @@ model CoolingTowersWithBypass
       final unit="K",
       displayUnit="degC"),
     final reverseActing=false,
-    final controllerType=controllerType,
+    final controllerType=
+      if controllerType == Modelica.Blocks.Types.SimpleController.P then
+        Buildings.Controls.OBC.CDL.Types.SimpleController.P
+      elseif controllerType == Modelica.Blocks.Types.SimpleController.PI then
+        Buildings.Controls.OBC.CDL.Types.SimpleController.PI
+      elseif controllerType == Modelica.Blocks.Types.SimpleController.PD then
+        Buildings.Controls.OBC.CDL.Types.SimpleController.PD
+      else
+        Buildings.Controls.OBC.CDL.Types.SimpleController.PID,
     final k=k,
-    final Ti=Ti)
+    final Ti=Ti,
+    final Td=Td)
     "Cooling tower fan speed controller"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi
@@ -391,6 +400,13 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Assigned <code>m_flow_small</code> and <code>m_flow_nominal</code> consistently to <code>cooTowSys</code> and <code>senTCWSup</code>.
+Propagated <code>Td</code> to <code>cooTowSpeCon</code> and mapped <code>controllerType</code> to <code>Buildings.Controls.OBC.CDL.Types.SimpleController</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 2, 2023, by Kathryn Hinkelman:<br/>
 Set <code>dp_fixed = 0</code> for the bypass valve because the pressure drop in this leg

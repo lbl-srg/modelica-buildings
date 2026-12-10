@@ -96,8 +96,8 @@ equation
           10},{38,10}}, color={255,0,255}));
   connect(occSch.occupied, or2.u2) annotation (Line(points={{-79,-12},{-6,-12},
           {-6,2},{38,2}}, color={255,0,255}));
-  connect(or2.y, zonAHUOpt.uOcc)  annotation (Line(points={{62,10},{74,10},{74,
-          54},{78,54}}, color={255,0,255}));
+  connect(occSch.occupied, zonAHUOpt.uOcc) annotation (Line(points={{-79,-12},
+          {-6,-12},{-6,2},{74,2},{74,54},{78,54}}, color={255,0,255}));
   connect(add4.u2, TSetRooHea.y[1]) annotation (Line(points={{38,68},{26,68},{
           26,-50},{-18,-50}}, color={0,0,127}));
   connect(booToRea1.y, add4.u1) annotation (Line(points={{22,80},{38,80}}, color={0,0,127}));
@@ -160,6 +160,12 @@ when the zone temperature is within the heating and cooling setpoint deadband.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>occSch.occupied</code> directly to <code>zonAHUOpt.uOcc</code> so that outdoor air ventilation remains zero during unoccupied optimal-start preconditioning.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 29, 2020, by Kun Zhang:<br/>
 First implementation. This is for issue

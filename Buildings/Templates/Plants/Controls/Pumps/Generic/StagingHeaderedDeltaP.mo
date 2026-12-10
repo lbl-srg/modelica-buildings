@@ -185,6 +185,90 @@ block StagingHeaderedDeltaP
         extent={{-10,-10},{10,10}},
         rotation=-90,
         origin={-80,-90})));
+protected
+  final parameter Integer nLag = max(1, nPum - 1)
+    "Number of lag pump stages"
+    annotation (Evaluate=true);
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger booToInt[nPum]
+    "Convert pump status to integer"
+    annotation (Placement(transformation(extent={{-150,180},{-130,200}})));
+  Buildings.Controls.OBC.CDL.Integers.MultiSum nOpeInt(
+    final nin=nPum)
+    "Integer number of operating pumps"
+    annotation (Placement(transformation(extent={{-120,180},{-100,200}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant conOne(
+    final k=1)
+    "Lower stage index bound"
+    annotation (Placement(transformation(extent={{-90,210},{-70,230}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant conNLag(
+    final k=nLag)
+    "Upper stage index bound"
+    annotation (Placement(transformation(extent={{-90,180},{-70,200}})));
+  Buildings.Controls.OBC.CDL.Integers.Max maxUp
+    "Clamp stage-up index at lower bound"
+    annotation (Placement(transformation(extent={{-60,180},{-40,200}})));
+  Buildings.Controls.OBC.CDL.Integers.Min idxUp
+    "Active lag stage index for stage-up"
+    annotation (Placement(transformation(extent={{-30,180},{-10,200}})));
+  Buildings.Controls.OBC.CDL.Integers.AddParameter nOpeSubOne(
+    final p=-1)
+    "Operating pumps minus one"
+    annotation (Placement(transformation(extent={{-60,210},{-40,230}})));
+  Buildings.Controls.OBC.CDL.Integers.Max maxDow
+    "Clamp stage-down index at lower bound"
+    annotation (Placement(transformation(extent={{-30,210},{-10,230}})));
+  Buildings.Controls.OBC.CDL.Integers.Min idxDow
+    "Active lag stage index for stage-down"
+    annotation (Placement(transformation(extent={{0,210},{20,230}})));
+  Buildings.Controls.OBC.CDL.Routing.IntegerScalarReplicator repIdxUp(
+    final nout=nLag)
+    "Replicate stage-up index to all lag stages"
+    annotation (Placement(transformation(extent={{0,180},{20,200}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant idxLag[nLag](
+    final k={i for i in 1:nLag})
+    "Lag stage indices"
+    annotation (Placement(transformation(extent={{0,150},{20,170}})));
+  Buildings.Controls.OBC.CDL.Integers.Equal atStaUp[nLag]
+    "True for the lag stage currently staging up"
+    annotation (Placement(transformation(extent={{30,180},{50,200}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notTimHigV
+    "True when efficiency stage-up condition has not triggered"
+    annotation (Placement(transformation(extent={{36,-70},{56,-50}})));
+  Buildings.Controls.OBC.CDL.Logical.And faiSafOnlyUp
+    "True when failsafe triggers without simultaneous efficiency trigger"
+    annotation (Placement(transformation(extent={{60,-70},{80,-50}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator repSetEff(
+    final nout=nLag)
+    "Replicate efficiency trigger"
+    annotation (Placement(transformation(extent={{30,150},{50,170}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator repSetFaiSaf(
+    final nout=nLag)
+    "Replicate failsafe-only trigger"
+    annotation (Placement(transformation(extent={{30,120},{50,140}})));
+  Buildings.Controls.OBC.CDL.Logical.And setEffSta[nLag]
+    "Set efficiency cause for active lag stage"
+    annotation (Placement(transformation(extent={{60,180},{80,200}})));
+  Buildings.Controls.OBC.CDL.Logical.And setFaiSafSta[nLag]
+    "Set failsafe cause for active lag stage"
+    annotation (Placement(transformation(extent={{60,140},{80,160}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch lckEffSta[nLag]
+    "Per-stage latch for efficiency stage-up cause"
+    annotation (Placement(transformation(extent={{90,180},{110,200}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch lckFaiSafSta[nLag]
+    "Per-stage latch for failsafe stage-up cause"
+    annotation (Placement(transformation(extent={{90,140},{110,160}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanExtractor actEff(
+    final nin=nLag)
+    "Efficiency stage-up cause of last operating lag pump"
+    annotation (Placement(transformation(extent={{120,180},{140,200}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanExtractor actFaiSaf(
+    final nin=nLag)
+    "Failsafe stage-up cause of last operating lag pump"
+    annotation (Placement(transformation(extent={{120,140},{140,160}})));
+  Buildings.Controls.OBC.CDL.Logical.MultiOr anyLowDp(
+    final nin=nSenDp)
+    "True if low differential pressure condition is met for any sensor"
+    annotation (Placement(transformation(extent={{-30,-110},{-10,-90}})));
 equation
   connect(norN.y, poiDow.u)
     annotation (Line(points={{-98,100},{-90,100},{-90,80},{-82,80}},
@@ -260,17 +344,79 @@ equation
     annotation (Line(points={{-88,-160},{-72,-160}}, color={255,0,255}));
   connect(delDpSet.y, higDp.u) annotation (Line(points={{-128,-120},{-120,-120},
           {-120,-160},{-112,-160}},color={0,0,127}));
-  connect(higYAndLowDp.y, lckEff.clr) annotation (Line(points={{32,-60},{40,-60},
+  connect(u1_actual, booToInt.u)
+    annotation (Line(points={{-180,160},{-156,160},{-156,190},{-152,190}}, color={255,0,255}));
+  connect(booToInt.y, nOpeInt.u)
+    annotation (Line(points={{-128,190},{-122,190}}, color={255,127,0}));
+  connect(nOpeInt.y, maxUp.u1)
+    annotation (Line(points={{-98,190},{-62,190},{-62,196}}, color={255,127,0}));
+  connect(conOne.y, maxUp.u2)
+    annotation (Line(points={{-68,220},{-64,220},{-64,184},{-62,184}}, color={255,127,0}));
+  connect(maxUp.y, idxUp.u1)
+    annotation (Line(points={{-38,190},{-32,190},{-32,196}}, color={255,127,0}));
+  connect(conNLag.y, idxUp.u2)
+    annotation (Line(points={{-68,190},{-34,190},{-34,184},{-32,184}}, color={255,127,0}));
+  connect(nOpeInt.y, nOpeSubOne.u)
+    annotation (Line(points={{-98,190},{-94,190},{-94,220},{-62,220}}, color={255,127,0}));
+  connect(nOpeSubOne.y, maxDow.u1)
+    annotation (Line(points={{-38,220},{-32,220},{-32,226}}, color={255,127,0}));
+  connect(conOne.y, maxDow.u2)
+    annotation (Line(points={{-68,220},{-34,220},{-34,214},{-32,214}}, color={255,127,0}));
+  connect(maxDow.y, idxDow.u1)
+    annotation (Line(points={{-8,220},{-2,220},{-2,226}}, color={255,127,0}));
+  connect(conNLag.y, idxDow.u2)
+    annotation (Line(points={{-68,190},{-4,190},{-4,214},{-2,214}}, color={255,127,0}));
+  connect(idxUp.y, repIdxUp.u)
+    annotation (Line(points={{-8,190},{-2,190}}, color={255,127,0}));
+  connect(repIdxUp.y, atStaUp.u1)
+    annotation (Line(points={{22,190},{28,190},{28,196}}, color={255,127,0}));
+  connect(idxLag.y, atStaUp.u2)
+    annotation (Line(points={{22,160},{28,160},{28,184}}, color={255,127,0}));
+  connect(timHigV.passed, notTimHigV.u)
+    annotation (Line(points={{32,52},{34,52},{34,-60}}, color={255,0,255}));
+  connect(higYAndLowDp.y, faiSafOnlyUp.u1)
+    annotation (Line(points={{32,-60},{58,-60}}, color={255,0,255}));
+  connect(notTimHigV.y, faiSafOnlyUp.u2)
+    annotation (Line(points={{58,-60},{58,-68}}, color={255,0,255}));
+  connect(timHigV.passed, repSetEff.u)
+    annotation (Line(points={{32,52},{28,52},{28,160}}, color={255,0,255}));
+  connect(faiSafOnlyUp.y, repSetFaiSaf.u)
+    annotation (Line(points={{82,-60},{28,-60},{28,130}}, color={255,0,255}));
+  connect(atStaUp.y, setEffSta.u1)
+    annotation (Line(points={{52,190},{58,190}}, color={255,0,255}));
+  connect(repSetEff.y, setEffSta.u2)
+    annotation (Line(points={{52,160},{58,160},{58,182}}, color={255,0,255}));
+  connect(atStaUp.y, setFaiSafSta.u1)
+    annotation (Line(points={{52,190},{56,190},{56,150},{58,150}}, color={255,0,255}));
+  connect(repSetFaiSaf.y, setFaiSafSta.u2)
+    annotation (Line(points={{52,130},{58,130},{58,142}}, color={255,0,255}));
+  connect(setEffSta.y, lckEffSta.u)
+    annotation (Line(points={{82,190},{88,190}}, color={255,0,255}));
+  connect(setFaiSafSta.y, lckEffSta.clr)
+    annotation (Line(points={{82,150},{86,150},{86,184},{88,184}}, color={255,0,255}));
+  connect(setFaiSafSta.y, lckFaiSafSta.u)
+    annotation (Line(points={{82,150},{88,150}}, color={255,0,255}));
+  connect(setEffSta.y, lckFaiSafSta.clr)
+    annotation (Line(points={{82,190},{84,190},{84,144},{88,144}}, color={255,0,255}));
+  connect(lckEffSta.y, actEff.u)
+    annotation (Line(points={{112,190},{118,190}}, color={255,0,255}));
+  connect(idxDow.y, actEff.index)
+    annotation (Line(points={{22,220},{130,220},{130,178}}, color={255,127,0}));
+  connect(lckFaiSafSta.y, actFaiSaf.u)
+    annotation (Line(points={{112,150},{118,150}}, color={255,0,255}));
+  connect(idxDow.y, actFaiSaf.index)
+    annotation (Line(points={{22,220},{130,220},{130,138}}, color={255,127,0}));
+  connect(faiSafOnlyUp.y, lckEff.clr) annotation (Line(points={{82,-60},{40,-60},
           {40,-86},{48,-86}}, color={255,0,255}));
   connect(timHigV.passed, lckEff.u) annotation (Line(points={{32,52},{36,52},{36,
           -80},{48,-80}}, color={255,0,255}));
-  connect(higYAndLowDp.y, lckFaiSaf.u) annotation (Line(points={{32,-60},{40,-60},
+  connect(faiSafOnlyUp.y, lckFaiSaf.u) annotation (Line(points={{82,-60},{40,-60},
           {40,-120},{48,-120}}, color={255,0,255}));
   connect(timHigV.passed, lckFaiSaf.clr) annotation (Line(points={{32,52},{36,52},
           {36,-126},{48,-126}}, color={255,0,255}));
-  connect(lckFaiSaf.y, preFaiSaf.u) annotation (Line(points={{72,-120},{80,-120},
+  connect(actFaiSaf.y, preFaiSaf.u) annotation (Line(points={{142,150},{80,150},
           {80,-160},{72,-160}},  color={255,0,255}));
-  connect(lckEff.y, preEff.u) annotation (Line(points={{72,-80},{76,-80},{76,-40},
+  connect(actEff.y, preEff.u) annotation (Line(points={{142,190},{76,190},{76,-40},
           {72,-40}}, color={255,0,255}));
   connect(preEff.y, staDowAndPreEff.u2) annotation (Line(points={{48,-40},{46,-40},
           {46,12},{48,12}}, color={255,0,255}));
@@ -294,9 +440,11 @@ equation
     annotation (Line(points={{142,20},{180,20}}, color={255,0,255}));
   connect(timLowDp.passed, allLowDp.u) annotation (Line(points={{-48,-128},{-40,
           -128},{-40,-120},{-32,-120}}, color={255,0,255}));
+  connect(timLowDp.passed, anyLowDp.u) annotation (Line(points={{-48,-128},{-40,
+          -128},{-40,-100},{-32,-100}}, color={255,0,255}));
   connect(timHigDp.passed, allHigDp.u) annotation (Line(points={{-48,-168},{-40,
           -168},{-40,-160},{-32,-160}}, color={255,0,255}));
-  connect(allLowDp.y, higYAndLowDp.u2) annotation (Line(points={{-8,-120},{0,-120},
+  connect(anyLowDp.y, higYAndLowDp.u2) annotation (Line(points={{-8,-100},{0,-100},
           {0,-68},{8,-68}}, color={255,0,255}));
   connect(allHigDp.y, staDowAndPreFaiSaf.u[3]) annotation (Line(points={{-8,-160},
           {2,-160},{2,-97.6667},{8,-97.6667}}, color={255,0,255}));
@@ -346,7 +494,7 @@ The next lag pump is enabled whenever either:
 <li>Failsafe condition:
 Pump speed command &gt; <code>yUp</code> for <code>dtRunFaiSaf</code>
 and loop ∆p &lt; setpoint – <code>dpOff</code> for <code>dtRunFaiSaf</code>
-for all hardwired differential pressure sensors.
+for any hardwired differential pressure sensor.
 </li>
 </ul>
 <p>The last lag pump is disabled whenever either:</p>
@@ -361,8 +509,9 @@ for all hardwired differential pressure sensors.
 </li>
 </ul>
 <p>
-If desired, the stage down flow point <code>dVOffDow</code> can be
-offset slightly below the stage up point <code>dVOffUp</code> to
+If desired, the stage down flow offset <code>dVOffDow</code> can be set
+slightly greater than the stage up offset <code>dVOffUp</code> so that the
+stage down flow threshold lies below the stage up flow threshold to
 prevent cycling between pump stages in applications with highly variable loads.
 </p>
 <p>
@@ -403,6 +552,12 @@ for HVAC Systems. Atlanta, GA.
 </html>
 ", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Tracked lag pump stage-up causes per stage without simultaneous-trigger deadlock, evaluated low differential pressure failsafe stage-up across any sensor via <code>anyLowDp</code>, and corrected the inequality direction of <code>dVOffDow</code> relative to <code>dVOffUp</code> in the documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 31, 2024, by Antoine Gautier:<br/>
 Added failsafe conditions and refactored to generate a stage change command

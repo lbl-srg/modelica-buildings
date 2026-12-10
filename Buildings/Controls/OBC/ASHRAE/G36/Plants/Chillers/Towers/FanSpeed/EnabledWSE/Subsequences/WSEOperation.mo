@@ -112,10 +112,10 @@ protected
     final k=k,
     final Ti=Ti,
     final Td=Td,
-    final yMax=1,
-    final yMin=0,
+    final yMax=yMax,
+    final yMin=yMin,
     final reverseActing=false,
-    final y_reset=0)
+    final y_reset=yMin)
     "Controller to maintain chilled water supply temperature at setpoint"
     annotation (Placement(transformation(extent={{-200,120},{-180,140}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer(
@@ -166,6 +166,15 @@ protected
     annotation (Placement(transformation(extent={{-160,30},{-140,50}})));
   Buildings.Controls.OBC.CDL.Logical.And onlWse "True: WSE only"
     annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
+  Buildings.Controls.OBC.CDL.Logical.And chkCycOff
+    "Check cycle-off condition when fan is enabled in WSE-only mode"
+    annotation (Placement(transformation(extent={{-36,-10},{-24,10}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notOnlWse
+    "True when not in WSE-only mode"
+    annotation (Placement(transformation(extent={{-20,-90},{0,-70}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrCycOff
+    "Clear cycle-off latch when recovery condition is met or when leaving WSE-only mode"
+    annotation (Placement(transformation(extent={{20,-120},{40,-100}})));
 
 equation
   connect(uFanSpe, dFanSpe.u1)
@@ -218,10 +227,20 @@ equation
     annotation (Line(points={{-98,-180},{-80,-180},{-80,-128},{-62,-128}}, color={255,0,255}));
   connect(cycOffTim.y, cycOn.u1)
     annotation (Line(points={{-98,-120},{-62,-120}}, color={255,0,255}));
-  connect(pre.y, fanCycOff.clr) annotation (Line(points={{2,-120},{50,-120},{50,
-          -6},{58,-6}},   color={255,0,255}));
-  connect(and2.y, pre1.u)
-    annotation (Line(points={{-38,0},{-22,0}},  color={255,0,255}));
+  connect(onlWse.y, notOnlWse.u)
+    annotation (Line(points={{-38,30},{-30,30},{-30,-80},{-22,-80}}, color={255,0,255}));
+  connect(pre.y, clrCycOff.u1)
+    annotation (Line(points={{2,-120},{18,-110}}, color={255,0,255}));
+  connect(notOnlWse.y, clrCycOff.u2)
+    annotation (Line(points={{2,-80},{10,-80},{10,-118},{18,-118}}, color={255,0,255}));
+  connect(clrCycOff.y, fanCycOff.clr)
+    annotation (Line(points={{42,-110},{50,-110},{50,-6},{58,-6}}, color={255,0,255}));
+  connect(and2.y, chkCycOff.u1)
+    annotation (Line(points={{-38,0},{-37,0}}, color={255,0,255}));
+  connect(enaFan.y, chkCycOff.u2)
+    annotation (Line(points={{162,30},{170,30},{170,50},{-38,50},{-38,-8},{-37,-8}}, color={255,0,255}));
+  connect(chkCycOff.y, pre1.u)
+    annotation (Line(points={{-23,0},{-22,0}}, color={255,0,255}));
   connect(pre1.y, truDel.u)
     annotation (Line(points={{2,0},{18,0}},      color={255,0,255}));
   connect(fanCycOff.y, cycOffTim.u) annotation (Line(points={{82,0},{90,0},{90,-90},
@@ -319,6 +338,12 @@ fans shall cycle off for at least 3 minutes (<code>minCycOffTim</code>) and unti
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>yMax</code> and <code>yMin</code> to <code>chiWatTemCon</code>, gated the fan cycle-off timer <code>truDel</code> on <code>enaFan</code>, and cleared <code>fanCycOff</code> when not in WSE-only mode.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>
 First implementation.

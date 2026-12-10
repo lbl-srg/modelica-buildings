@@ -6,7 +6,7 @@ model MixedAirTemperatureSetpoint
     nin=6,
     index(start=2, fixed=true)) "Mixed air setpoint temperature extractor"
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
-  Modelica.Blocks.Sources.Constant off(k=273.15 + 13)
+  Modelica.Blocks.Sources.Constant off(k=273.15 + 35)
     "Setpoint temperature to close damper"
     annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
   Buildings.Utilities.Math.Average ave(nin=2)
@@ -37,10 +37,6 @@ model MixedAirTemperatureSetpoint
   Modelica.Blocks.Routing.Multiplex2 multiplex2_1
     annotation (Placement(transformation(extent={{-60,-70},{-40,-50}})));
 equation
-  connect(TSetMix.u[1], ave.y) annotation (Line(
-      points={{58,-1.66667},{14,-1.66667},{14,-60},{1,-60}},
-      color={0,0,127},
-      smooth=Smooth.None));
   connect(ave.y, TSetMix.u[1])     annotation (Line(
       points={{1,-60},{42,-60},{42,-1.66667},{58,-1.66667}},
       color={0,0,127},
@@ -89,5 +85,21 @@ equation
       points={{-120,40},{-90,40},{-90,-54},{-62,-54}},
       color={0,0,127},
       smooth=Smooth.None));
-  annotation(defaultComponentName="TMixSet");
+  annotation (
+    defaultComponentName="TMixSet",
+    Documentation(info="<html>
+<p>
+This model computes the mixed air temperature setpoint for the economizer
+based on the HVAC operating mode.
+</p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>off</code> setpoint to 35 degrees Celsius so the outdoor air damper closes during unoccupied modes, and removed a duplicate connection.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
+</html>"));
 end MixedAirTemperatureSetpoint;

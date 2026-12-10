@@ -176,7 +176,7 @@ equation
   connect(gai.y, swi4.u1) annotation (Line(points={{102,120},{120,120},{120,-82},
           {158,-82}},color={0,0,127}));
   connect(swi1.y, yDowDes) annotation (Line(points={{182,20},{220,20}}, color={0,0,127}));
-  connect(cap.y, yDes) annotation (Line(points={{12,180},{220,180}},
+  connect(mul.y, yDes) annotation (Line(points={{52,150},{60,150},{60,180},{220,180}},
          color={0,0,127}));
   connect(intGreEquThr.y, and2.u1)
     annotation (Line(points={{-138,80},{-122,80}}, color={255,0,255}));
@@ -326,6 +326,12 @@ This ensures numerical stability and satisfies the staging down conditionals.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>mul.y</code> instead of <code>cap.y</code> to <code>yDes</code> so the current stage design capacity is zero at stage 0.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 13, 2020, by Milica Grahovac:<br/>
 First implementation.

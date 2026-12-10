@@ -32,9 +32,9 @@ model Ramp "Validation model for the Ramp block"
     "Boolean pulse"
     annotation (Placement(transformation(extent={{-100,70},{-80,90}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Pulse booPul2(
-    final width=0.9,
+    final width=0.4,
     final period=12,
-    final shift=2)
+    final shift=1)
     "Boolean pulse"
     annotation (Placement(transformation(extent={{-100,-100},{-80,-80}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Pulse pul1(
@@ -104,6 +104,12 @@ the different speed.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Adjusted <code>booPul2</code> timing so <code>ramUpDow</code> validates upward and downward slew-rate limiting and deactivation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 16, 2022, by Jianjun Hu:<br/>
 First implementation.

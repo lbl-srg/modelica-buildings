@@ -200,9 +200,9 @@ equation
 
   connect(winSta.y, not2.u)
     annotation (Line(points={{-158,0},{-122,0}}, color={255,0,255}));
-  connect(not2.y, swi1.u2) annotation (Line(points={{-98,0},{-80,0},{-80,-46},{
+  connect(winSta.y, swi1.u2) annotation (Line(points={{-158,0},{-140,0},{-140,-46},{
           -72,-46}}, color={255,0,255}));
-  connect(not2.y, swi2.u2) annotation (Line(points={{-98,0},{-80,0},{-80,-16},{
+  connect(winSta.y, swi2.u2) annotation (Line(points={{-158,0},{-140,0},{-140,-16},{
           -72,-16}}, color={255,0,255}));
   connect(not2.y, conVAV.u1Win) annotation (Line(points={{-98,0},{-80,0},{-80,
           33},{18,33}}, color={255,0,255}));
@@ -235,6 +235,12 @@ Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>winSta.y</code> instead of <code>not2.y</code> to <code>swi1.u2</code> and <code>swi2.u2</code> so that local setpoint adjustments are zeroed when the window is open rather than when the window is closed.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 9, 2022, by Jianjun Hu:<br/>
 First implementation.

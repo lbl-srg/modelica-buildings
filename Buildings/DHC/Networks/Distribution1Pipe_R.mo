@@ -9,6 +9,7 @@ model Distribution1Pipe_R
       final lDis=lDis,
       final dhDis=dhDis),
     redeclare model Model_pipDis = Buildings.DHC.Networks.Pipes.PipeAutosize(
+        roughness=7e-6,
         final dp_length_nominal=dp_length_nominal,
         final dh(fixed=true) = dhEnd,
         final length=lEnd),
@@ -51,6 +52,12 @@ a parameter binding with a scalar variable.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>roughness=7e-6</code> in <code>Model_pipDis</code> for consistency with <code>con</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 15, 2024, by David Blum:<br/>
 Renamed.

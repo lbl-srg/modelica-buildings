@@ -10,7 +10,7 @@ model Zhang2012BlindsSolarAltitude
     amplitude=30*3.14159/180,
     offset=35*3.14159/180,
     f=0.001,
-    y(unit="1")) "Solar altitude"
+    y(unit="rad")) "Solar altitude"
     annotation (Placement(transformation(extent={{-80,-30},{-60,-10}})));
   Buildings.Occupants.Office.Blinds.Zhang2012BlindsSolarAltitude bli "Tested blinds model"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
@@ -39,6 +39,12 @@ changes with the Altitude variation.
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set unit of <code>SA.y</code> to <code>rad</code> to match <code>bli.solarAltitude</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 24, 2018, by Zhe Wang:<br/>
 First implementation.

@@ -284,48 +284,60 @@ protected
     final nout=3)
     "Replicate real input"
     annotation (Placement(transformation(extent={{-270,-80},{-250,-60}})));
-  Buildings.Controls.OBC.CDL.Logical.Or or1
-    "True: if it is time to change the setpoint"
-    annotation (Placement(transformation(extent={{-160,-430},{-140,-410}})));
-  Buildings.Controls.OBC.CDL.Logical.Or or3
-    "True: if it is time to change the setpoint"
-    annotation (Placement(transformation(extent={{-60,-450},{-40,-430}})));
-  Buildings.Controls.OBC.CDL.Logical.Or or4
-    "Check if the setpoint has been changed"
-    annotation (Placement(transformation(extent={{-98,-360},{-78,-340}})));
-  Buildings.Controls.OBC.CDL.Logical.Or or5
-    "True: the setpoint has been changed"
-    annotation (Placement(transformation(extent={{20,-380},{40,-360}})));
-  Buildings.Controls.OBC.CDL.Logical.Edge edg
-    "True: the setpoint has been changed"
-    annotation (Placement(transformation(extent={{60,-380},{80,-360}})));
-  Buildings.Controls.OBC.CDL.Logical.Not notChaSet
-    "True: if it is not time to change the setpoint"
-    annotation (Placement(transformation(extent={{22,-490},{42,-470}})));
-  Buildings.Controls.OBC.CDL.Logical.Switch logSwi
-    "Setpoint being set"
+  Buildings.Controls.OBC.CDL.Logical.And andSubUp1
+    "Stage up and sub-process completed"
+    annotation (Placement(transformation(extent={{-320,470},{-300,490}})));
+  Buildings.Controls.OBC.CDL.Logical.And andSubUp
+    "On-off stage up post-switch trigger"
+    annotation (Placement(transformation(extent={{-280,470},{-260,490}})));
+  Buildings.Controls.OBC.CDL.Logical.Timer tim3(final t=byPasSetTim)
+    "Timer for on-off stage-up post-switch ramp"
+    annotation (Placement(transformation(extent={{-220,470},{-200,490}})));
+  Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler preSubSet
+    "Pre-switch minimum flow setpoint during on-off stage up"
+    annotation (Placement(transformation(extent={{130,360},{150,380}})));
+  Buildings.Controls.OBC.CDL.Reals.Line onOffUpSet
+    "Minimum flow setpoint ramp after switching chillers in on-off stage up"
+    annotation (Placement(transformation(extent={{156,360},{176,380}})));
+  Buildings.Controls.OBC.CDL.Logical.And andSubDow
+    "On-off stage down pre-switch trigger"
+    annotation (Placement(transformation(extent={{-280,-260},{-260,-240}})));
+  Buildings.Controls.OBC.CDL.Reals.Line onOffDowSet
+    "Minimum flow setpoint ramp after switching chillers in on-off stage down"
+    annotation (Placement(transformation(extent={{100,-200},{120,-180}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notTim
+    "True before stage-up timer passes"
+    annotation (Placement(transformation(extent={{-160,-370},{-140,-350}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notTim1
+    "True before stage-down timer passes"
+    annotation (Placement(transformation(extent={{-160,-410},{-140,-390}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notTim2
+    "True before on-off stage-down pre-switch timer passes"
+    annotation (Placement(transformation(extent={{-160,-450},{-140,-430}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notTim3
+    "True before on-off stage-up post-switch timer passes"
+    annotation (Placement(transformation(extent={{-160,-490},{-140,-470}})));
+  Buildings.Controls.OBC.CDL.Logical.And chaPro1
+    "Active stage-up initial ramp"
+    annotation (Placement(transformation(extent={{-100,-370},{-80,-350}})));
+  Buildings.Controls.OBC.CDL.Logical.And chaPro2
+    "Active stage-down ramp"
+    annotation (Placement(transformation(extent={{-100,-410},{-80,-390}})));
+  Buildings.Controls.OBC.CDL.Logical.And chaPro3
+    "Active on-off stage-down pre-switch ramp"
+    annotation (Placement(transformation(extent={{-100,-450},{-80,-430}})));
+  Buildings.Controls.OBC.CDL.Logical.And chaPro4
+    "Active on-off stage-up post-switch ramp"
+    annotation (Placement(transformation(extent={{-100,-490},{-80,-470}})));
+  Buildings.Controls.OBC.CDL.Logical.Or orCha1
+    "Active stage-up or stage-down ramp"
+    annotation (Placement(transformation(extent={{-20,-390},{0,-370}})));
+  Buildings.Controls.OBC.CDL.Logical.Or orCha2
+    "Active on-off ramp"
+    annotation (Placement(transformation(extent={{-20,-470},{0,-450}})));
+  Buildings.Controls.OBC.CDL.Logical.Or orCha3
+    "True when setpoint is changing"
     annotation (Placement(transformation(extent={{120,-450},{140,-430}})));
-  Buildings.Controls.OBC.CDL.Logical.Latch lat
-    "Check if the setpoint is being changed"
-    annotation (Placement(transformation(extent={{240,-450},{260,-430}})));
-  Buildings.Controls.OBC.CDL.Logical.Edge staChaSet
-    "Start changing the setpoint"
-    annotation (Placement(transformation(extent={{160,-510},{180,-490}})));
-  Buildings.Controls.OBC.CDL.Logical.Not chaSetPro
-    "True: it is in the setpoint changing process"
-    annotation (Placement(transformation(extent={{320,-450},{340,-430}})));
-  Buildings.Controls.OBC.CDL.Reals.Switch byPasSet3
-    "Minimum flow chilled water flow setpoint"
-    annotation (Placement(transformation(extent={{400,110},{420,130}})));
-  Buildings.Controls.OBC.CDL.Logical.Latch inStaCha
-    "In stage changing process"
-    annotation (Placement(transformation(extent={{340,110},{360,130}})));
-  Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler triSam1
-    "Setpoint at the moment when ending stage change"
-    annotation (Placement(transformation(extent={{340,70},{360,90}})));
-  Buildings.Controls.OBC.CDL.Logical.FallingEdge endSta
-    "End staging change"
-    annotation (Placement(transformation(extent={{240,50},{260,70}})));
 
 equation
   connect(uStaDow, not2.u)
@@ -499,17 +511,17 @@ equation
   connect(zer.y, swi5.u3)
     annotation (Line(points={{-378,220},{-240,220},{-240,-58},{-122,-58}},
       color={0,0,127}));
-  connect(maxFlo.y, swi1.u1)
-    annotation (Line(points={{-378,260},{-290,260},{-290,-2},{-122,-2}},
+  connect(minFlo.y, swi1.u1)
+    annotation (Line(points={{-378,300},{-300,300},{-300,-2},{-122,-2}},
       color={0,0,127}));
-  connect(maxFlo.y, swi5.u1)
-    annotation (Line(points={{-378,260},{-290,260},{-290,-42},{-122,-42}},
+  connect(minFlo.y, swi5.u1)
+    annotation (Line(points={{-378,300},{-300,300},{-300,-42},{-122,-42}},
       color={0,0,127}));
-  connect(maxFlo.y, nexChiMinFlo.u)
-    annotation (Line(points={{-378,260},{-290,260},{-290,-90},{-222,-90}},
+  connect(minFlo.y, nexChiMinFlo.u)
+    annotation (Line(points={{-378,300},{-300,300},{-300,-90},{-222,-90}},
       color={0,0,127}));
-  connect(maxFlo.y, swi6.u1)
-    annotation (Line(points={{-378,260},{-290,260},{-290,-122},{-102,-122}},
+  connect(minFlo.y, swi6.u1)
+    annotation (Line(points={{-378,300},{-300,300},{-300,-122},{-102,-122}},
       color={0,0,127}));
   connect(zer.y, swi6.u3)
     annotation (Line(points={{-378,220},{-240,220},{-240,-138},{-102,-138}},
@@ -546,8 +558,42 @@ equation
   connect(oneMorSet.y, byPasSet2.u3)
     annotation (Line(points={{122,330},{170,330},{170,352},{178,352}},
       color={0,0,127}));
-  connect(pro3.y, byPasSet2.u1)
-    annotation (Line(points={{-38,430},{40,430},{40,368},{178,368}},
+  connect(uStaUp, andSubUp1.u1)
+    annotation (Line(points={{-460,520},{-340,520},{-340,488},{-322,488}},
+      color={255,0,255}));
+  connect(uSubCha, andSubUp1.u2)
+    annotation (Line(points={{-460,-180},{-420,-180},{-420,472},{-322,472}},
+      color={255,0,255}));
+  connect(andSubUp1.y, andSubUp.u1)
+    annotation (Line(points={{-298,480},{-282,480}}, color={255,0,255}));
+  connect(uOnOff, andSubUp.u2)
+    annotation (Line(points={{-460,-220},{-426,-220},{-426,472},{-282,472}},
+      color={255,0,255}));
+  connect(andSubUp.y, tim3.u)
+    annotation (Line(points={{-258,480},{-222,480}}, color={255,0,255}));
+  connect(oneMorSet.y, preSubSet.u)
+    annotation (Line(points={{122,330},{126,330},{126,370},{128,370}},
+      color={0,0,127}));
+  connect(andSubUp.y, preSubSet.trigger)
+    annotation (Line(points={{-258,480},{140,480},{140,358}},
+      color={255,0,255}));
+  connect(con2.y, onOffUpSet.x1)
+    annotation (Line(points={{-38,310},{70,310},{70,378},{154,378}},
+      color={0,0,127}));
+  connect(preSubSet.y, onOffUpSet.f1)
+    annotation (Line(points={{152,370},{154,370},{154,374}},
+      color={0,0,127}));
+  connect(con3.y, onOffUpSet.x2)
+    annotation (Line(points={{-38,268},{80,268},{80,366},{154,366}},
+      color={0,0,127}));
+  connect(pro3.y, onOffUpSet.f2)
+    annotation (Line(points={{-38,430},{40,430},{40,362},{154,362}},
+      color={0,0,127}));
+  connect(tim3.y, onOffUpSet.u)
+    annotation (Line(points={{-198,480},{150,480},{150,370},{154,370}},
+      color={0,0,127}));
+  connect(onOffUpSet.y, byPasSet2.u1)
+    annotation (Line(points={{178,370},{178,368}},
       color={0,0,127}));
   connect(uSubCha, byPasSet2.u2)
     annotation (Line(points={{-460,-180},{150,-180},{150,360},{178,360}},
@@ -567,8 +613,13 @@ equation
   connect(uSubCha, and2.u1)
     annotation (Line(points={{-460,-180},{-420,-180},{-420,-250},{-322,-250}},
       color={255,0,255}));
-  connect(and2.y, tim2.u)
-    annotation (Line(points={{-298,-250},{-222,-250}}, color={255,0,255}));
+  connect(and2.y, andSubDow.u1)
+    annotation (Line(points={{-298,-250},{-282,-250}}, color={255,0,255}));
+  connect(uOnOff, andSubDow.u2)
+    annotation (Line(points={{-460,-220},{-290,-220},{-290,-258},{-282,-258}},
+      color={255,0,255}));
+  connect(andSubDow.y, tim2.u)
+    annotation (Line(points={{-258,-250},{-222,-250}}, color={255,0,255}));
   connect(con2.y, oneMorSet1.x1)
     annotation (Line(points={{-38,310},{70,310},{70,-242},{98,-242}},
       color={0,0,127}));
@@ -589,8 +640,23 @@ equation
   connect(uUpsDevSta, byPasSet4.u2)
     annotation (Line(points={{-460,480},{-430,480},{-430,-200},{158,-200}},
       color={255,0,255}));
-  connect(pro3.y, byPasSet4.u1)
-    annotation (Line(points={{-38,430},{40,430},{40,-192},{158,-192}},
+  connect(con2.y, onOffDowSet.x1)
+    annotation (Line(points={{-38,310},{70,310},{70,-182},{98,-182}},
+      color={0,0,127}));
+  connect(pro1.y, onOffDowSet.f1)
+    annotation (Line(points={{2,170},{90,170},{90,-186},{98,-186}},
+      color={0,0,127}));
+  connect(con3.y, onOffDowSet.x2)
+    annotation (Line(points={{-38,268},{80,268},{80,-194},{98,-194}},
+      color={0,0,127}));
+  connect(pro3.y, onOffDowSet.f2)
+    annotation (Line(points={{-38,430},{40,430},{40,-198},{98,-198}},
+      color={0,0,127}));
+  connect(tim1.y, onOffDowSet.u)
+    annotation (Line(points={{-198,-290},{30,-290},{30,-190},{98,-190}},
+      color={0,0,127}));
+  connect(onOffDowSet.y, byPasSet4.u1)
+    annotation (Line(points={{122,-190},{158,-192}},
       color={0,0,127}));
   connect(uOnOff, dowSet.u2)
     annotation (Line(points={{-460,-220},{220,-220},{220,-22},{238,-22}},
@@ -647,11 +713,14 @@ equation
   connect(multiMax3.y, oneLeSet.f2)
     annotation (Line(points={{2,-130},{50,-130},{50,-38},{98,-38}},
       color={0,0,127}));
-  connect(multiMax6.y, byPasSet2.u1)
-    annotation (Line(points={{-58,-10},{40,-10},{40,368},{178,368}},
+  connect(max1.y, onOffDowSet.f1)
+    annotation (Line(points={{2,-90},{90,-90},{90,-186},{98,-186}},
       color={0,0,127}));
-  connect(multiMax6.y, byPasSet4.u1)
-    annotation (Line(points={{-58,-10},{40,-10},{40,-192},{158,-192}},
+  connect(multiMax6.y, onOffUpSet.f2)
+    annotation (Line(points={{-58,-10},{40,-10},{40,362},{154,362}},
+      color={0,0,127}));
+  connect(multiMax6.y, onOffDowSet.f2)
+    annotation (Line(points={{-58,-10},{40,-10},{40,-198},{98,-198}},
       color={0,0,127}));
   connect(multiMax6.y, byPasSet1.u1)
     annotation (Line(points={{-58,-10},{40,-10},{40,280},{380,280},{380,248},{398,
@@ -704,60 +773,60 @@ equation
           144},{-82,144}}, color={0,0,127}));
   connect(nexChiMinFlo.y, mul3.u2) annotation (Line(points={{-198,-90},{-180,-90},
           {-180,-86},{-122,-86}},   color={0,0,127}));
-  connect(and2.y, or1.u1) annotation (Line(points={{-298,-250},{-270,-250},{-270,
-          -420},{-162,-420}}, color={255,0,255}));
-  connect(and3.y, or1.u2) annotation (Line(points={{-298,-290},{-260,-290},{-260,
-          -428},{-162,-428}}, color={255,0,255}));
-  connect(tim2.passed, or4.u1) annotation (Line(points={{-198,-258},{-120,-258},
-          {-120,-350},{-100,-350}}, color={255,0,255}));
-  connect(tim1.passed, or4.u2) annotation (Line(points={{-198,-298},{-140,-298},
-          {-140,-358},{-100,-358}}, color={255,0,255}));
-  connect(or1.y, or3.u1) annotation (Line(points={{-138,-420},{-100,-420},{-100,
-          -440},{-62,-440}}, color={255,0,255}));
-  connect(or4.y, or5.u1) annotation (Line(points={{-76,-350},{-30,-350},{-30,-370},
-          {18,-370}}, color={255,0,255}));
-  connect(and1.y, or3.u2) annotation (Line(points={{-298,520},{-284,520},{-284,-448},
-          {-62,-448}}, color={255,0,255}));
-  connect(tim.passed, or5.u2) annotation (Line(points={{-198,512},{-132,512},{-132,
-          -378},{18,-378}}, color={255,0,255}));
-  connect(or5.y, edg.u)
-    annotation (Line(points={{42,-370},{58,-370}}, color={255,0,255}));
-  connect(or3.y, logSwi.u2)
-    annotation (Line(points={{-38,-440},{118,-440}}, color={255,0,255}));
-  connect(edg.y, logSwi.u1) annotation (Line(points={{82,-370},{100,-370},{100,
-          -432},{118,-432}}, color={255,0,255}));
-  connect(or3.y, notChaSet.u) annotation (Line(points={{-38,-440},{-20,-440},{-20,
-          -480},{20,-480}}, color={255,0,255}));
-  connect(notChaSet.y, logSwi.u3) annotation (Line(points={{44,-480},{100,-480},
-          {100,-448},{118,-448}}, color={255,0,255}));
-  connect(or3.y, staChaSet.u) annotation (Line(points={{-38,-440},{-20,-440},{-20,
-          -500},{158,-500}}, color={255,0,255}));
-  connect(staChaSet.y, lat.clr) annotation (Line(points={{182,-500},{220,-500},{
-          220,-446},{238,-446}}, color={255,0,255}));
-  connect(lat.y, chaSetPro.u)
-    annotation (Line(points={{262,-440},{318,-440}}, color={255,0,255}));
-  connect(chaSetPro.y, yChaSet)
-    annotation (Line(points={{342,-440},{460,-440}}, color={255,0,255}));
-  connect(byPasSet1.y, byPasSet3.u1) annotation (Line(points={{422,240},{430,240},
-          {430,180},{380,180},{380,128},{398,128}}, color={0,0,127}));
-  connect(inStaCha.y, byPasSet3.u2)
-    annotation (Line(points={{362,120},{398,120}}, color={255,0,255}));
-  connect(or2.y, inStaCha.u)
-    annotation (Line(points={{-378,120},{338,120}}, color={255,0,255}));
-  connect(byPasSet1.y, triSam1.u) annotation (Line(points={{422,240},{430,240},{
-          430,180},{320,180},{320,80},{338,80}}, color={0,0,127}));
-  connect(endSta.y, triSam1.trigger)
-    annotation (Line(points={{262,60},{350,60},{350,68}}, color={255,0,255}));
-  connect(or2.y, endSta.u) annotation (Line(points={{-378,120},{200,120},{200,60},
-          {238,60}}, color={255,0,255}));
-  connect(endSta.y, inStaCha.clr) annotation (Line(points={{262,60},{300,60},{300,
-          114},{338,114}}, color={255,0,255}));
-  connect(triSam1.y, byPasSet3.u3) annotation (Line(points={{362,80},{380,80},{380,
-          112},{398,112}}, color={0,0,127}));
+  connect(tim.passed, notTim.u)
+    annotation (Line(points={{-198,512},{-180,512},{-180,-360},{-162,-360}},
+      color={255,0,255}));
+  connect(tim1.passed, notTim1.u)
+    annotation (Line(points={{-198,-298},{-184,-298},{-184,-400},{-162,-400}},
+      color={255,0,255}));
+  connect(tim2.passed, notTim2.u)
+    annotation (Line(points={{-198,-258},{-188,-258},{-188,-440},{-162,-440}},
+      color={255,0,255}));
+  connect(tim3.passed, notTim3.u)
+    annotation (Line(points={{-198,472},{-192,472},{-192,-480},{-162,-480}},
+      color={255,0,255}));
+  connect(and1.y, chaPro1.u1)
+    annotation (Line(points={{-298,520},{-284,520},{-284,-354},{-102,-354}},
+      color={255,0,255}));
+  connect(notTim.y, chaPro1.u2)
+    annotation (Line(points={{-138,-360},{-102,-366}}, color={255,0,255}));
+  connect(and3.y, chaPro2.u1)
+    annotation (Line(points={{-298,-290},{-260,-290},{-260,-394},{-102,-394}},
+      color={255,0,255}));
+  connect(notTim1.y, chaPro2.u2)
+    annotation (Line(points={{-138,-400},{-102,-406}}, color={255,0,255}));
+  connect(andSubDow.y, chaPro3.u1)
+    annotation (Line(points={{-258,-250},{-250,-250},{-250,-434},{-102,-434}},
+      color={255,0,255}));
+  connect(notTim2.y, chaPro3.u2)
+    annotation (Line(points={{-138,-440},{-102,-446}}, color={255,0,255}));
+  connect(andSubUp.y, chaPro4.u1)
+    annotation (Line(points={{-258,480},{-246,480},{-246,-474},{-102,-474}},
+      color={255,0,255}));
+  connect(notTim3.y, chaPro4.u2)
+    annotation (Line(points={{-138,-480},{-102,-486}}, color={255,0,255}));
+  connect(chaPro1.y, orCha1.u1)
+    annotation (Line(points={{-78,-360},{-40,-360},{-40,-374},{-22,-374}},
+      color={255,0,255}));
+  connect(chaPro2.y, orCha1.u2)
+    annotation (Line(points={{-78,-400},{-40,-400},{-40,-386},{-22,-386}},
+      color={255,0,255}));
+  connect(chaPro3.y, orCha2.u1)
+    annotation (Line(points={{-78,-440},{-40,-440},{-40,-454},{-22,-454}},
+      color={255,0,255}));
+  connect(chaPro4.y, orCha2.u2)
+    annotation (Line(points={{-78,-480},{-40,-480},{-40,-466},{-22,-466}},
+      color={255,0,255}));
+  connect(orCha1.y, orCha3.u1)
+    annotation (Line(points={{2,-380},{60,-380},{60,-434},{118,-434}},
+      color={255,0,255}));
+  connect(orCha2.y, orCha3.u2)
+    annotation (Line(points={{2,-460},{60,-460},{60,-446},{118,-446}},
+      color={255,0,255}));
+  connect(orCha3.y, yChaSet)
+    annotation (Line(points={{142,-440},{460,-440}}, color={255,0,255}));
   connect(byPasSet1.y, yChiWatMinFloSet) annotation (Line(points={{422,240},{
           430,240},{430,120},{460,120}}, color={0,0,127}));
-  connect(logSwi.y, lat.u)
-    annotation (Line(points={{142,-440},{238,-440}}, color={255,0,255}));
 annotation (
   defaultComponentName="minChiFloSet",
   Icon(coordinateSystem(extent={{-100,-100},{100,100}}),
@@ -1032,6 +1101,12 @@ where <code>X = (NewSetpoint - OldSetpoint) / byPasSetTim</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>minFlo</code> instead of <code>maxFlo</code> to series-chiller switches and extractor, added linear ramps over <code>byPasSetTim</code> for on-off chiller staging, updated <code>yChaSet</code> during active ramps, and removed unconnected protected blocks.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 31, 2019, by Jianjun Hu:<br/>
 First implementation.

@@ -285,7 +285,7 @@ end specificGibbsEnergy;
 redeclare replaceable function extends specificHelmholtzEnergy
    "Specific Helmholtz energy"
 algorithm
-  f := specificEnthalpy(state) - steam.R*state.T - state.T*specificEntropy(state);
+  f := specificInternalEnergy(state) - state.T*specificEntropy(state);
   annotation (Inline=true, Documentation(info="<html>
 <p>
 Returns the specific Helmholtz energy for a given state.
@@ -451,13 +451,13 @@ end isobaricExpansionCoefficient;
 redeclare replaceable function extends isentropicEnthalpy
   "Isentropic enthalpy"
 algorithm
-  h_is := Modelica.Media.Water.IF97_Utilities.isentropicEnthalpy(
+  h_is := specificEnthalpy(setState_psX(
         p = p_downstream,
         s = specificEntropy(refState),
-        phase = 0); // phase 0 means unknown
-  annotation (Inline=true, Documentation(info="<html>
+        X = X_default));
+  annotation (Inline=true, smoothOrder=2, Documentation(info="<html>
 <p>
-Isentropic enthalpy is computed using the IAPWS-IF97 formulation:
+Isentropic enthalpy is computed from the downstream pressure and the reference state:
 </p>
 <ol>
 <li> A medium is in a particular state, <code>refState</code>.</li>
@@ -933,6 +933,13 @@ Energy Systems (OSMSES 2022)</i>, Aachen, German, April 4-5, 2022.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated <code>isentropicEnthalpy</code> to use <code>specificEnthalpy</code> and <code>setState_psX</code>.
+Updated <code>specificHelmholtzEnergy</code> to use <code>specificInternalEnergy</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 29, 2023, by Kathryn Hinkelman:<br/>
 Added publication references.

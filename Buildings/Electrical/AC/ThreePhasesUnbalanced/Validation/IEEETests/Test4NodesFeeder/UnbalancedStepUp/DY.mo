@@ -100,6 +100,12 @@ equation
  Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected phase load powers and unbalanced load label in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 November 28, 2016, by Michael Wetter:<br/>
 Set start values.<br/>
 This is for
@@ -123,10 +129,10 @@ First implementation.
 IEEE 4 nodes validation test case with the following characteristics
 </p>
 <ul>
-<li>balanced load,
+<li>unbalanced load,
   <ul>
-  <li>power consumption on phases <i>P<sub>1</sub> = 2375 kW</i>,
-  <i>P<sub>2</sub> = 1800 kW</i>, and <i>P<sub>3</sub> = 1275 kW</i></li>
+  <li>power consumption on phases <i>P<sub>1</sub> = 1275 kW</i>,
+  <i>P<sub>2</sub> = 1800 kW</i>, and <i>P<sub>3</sub> = 2375 kW</i></li>
   <li>power factor on phases <i>cos&phi;<sub>1</sub> = 0.85</i>,
   <i>cos&phi;<sub>2</sub> = 0.9</i>, and <i>cos&phi;<sub>3</sub> = 0.95</i></li>
   </ul>

@@ -63,11 +63,11 @@ protected
         \"componentType\": \""+componentType+"\",
         \"controlType\": \""+controlType+"\",
         \"unit\": \""+unitString+"\",
-        \"fmiName\": \""+variableName+"_"+componentType+"\"",
+        \"fmiName\": \""+variableName+"_"+componentType+"_"+controlType+"\"",
     parOutNames=fill("",nParOut),
     parOutUnits=fill("",nParOut),
     nParOut=nParOut,
-    inpNames={componentType},
+    inpNames={componentType+"_"+controlType},
     inpUnits={unitString},
     nInp=nInp,
     outNames=fill("",nOut),
@@ -168,7 +168,7 @@ has the following entry:
 <p>
 and the EnergyPlus EMS Application Guide specifies
 <em>An actuator called \"Lights\" is available with a control type called
-\"Electric Power Level\" (in W).
+\"Electricity Rate\" (in W).
 This allows you to set the lighting power associated with each Lights input object.
 The unique identifier is the name of the Lights input object.</em>
 </p>
@@ -180,7 +180,7 @@ by specifying the Modelica instance
   Buildings.ThermalZones.EnergyPlus_24_2_0.Actuator actLig(
     variableName=\"LIVING ZONE Lights\",
     componentType=\"Lights\",
-    controlType=\"Electric Power Level\",
+    controlType=\"Electricity Rate\",
     unit=Buildings.ThermalZones.EnergyPlus_24_2_0.Types.Units.Power)
       \"Actuator for lights\";
 </pre>
@@ -443,6 +443,14 @@ must be used as the value for the parameter <code>controlType</code>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Included <code>controlType</code> in <code>fmiName</code> and <code>inpNames</code> to prevent
+variable collisions, and updated the lighting actuator documentation to use
+<code>Electricity Rate</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 18, 2021, by Michael Wetter:<br/>
 Refactor synchronization of constructors.<br/>

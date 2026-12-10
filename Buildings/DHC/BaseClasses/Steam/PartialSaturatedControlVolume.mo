@@ -34,7 +34,7 @@ partial model PartialSaturatedControlVolume
   Modelica.Units.SI.Volume VSte "Volume of steam vapor";
   Modelica.Units.SI.Volume VWat(
     final start=VWat_start,
-    fixed=true,
+    fixed=not (massDynamics == Modelica.Fluid.Types.Dynamics.SteadyState),
     stateSelect=if massDynamics == Modelica.Fluid.Types.Dynamics.SteadyState
       then StateSelect.default else StateSelect.prefer)
     "Volume of liquid water phase";
@@ -84,20 +84,19 @@ initial equation
   // Make sure that if energyDynamics is SteadyState, then
   // massDynamics is also SteadyState.
   // Otherwise, the system of ordinary differential equations may be inconsistent.
-  if energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState then
+  if (energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState) <>
+     (massDynamics == Modelica.Fluid.Types.Dynamics.SteadyState) then
     assert(massDynamics == energyDynamics, "In " + getInstanceName() + ":
-         If 'energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState', then it is
-         required that 'massDynamics==Modelica.Fluid.Types.Dynamics.SteadyState'.
+         If either 'energyDynamics' or 'massDynamics' is 'SteadyState', then
+         both must be 'Modelica.Fluid.Types.Dynamics.SteadyState'.
          Otherwise, the system of equations may not be consistent.
          You need to select other parameter values.");
   end if;
 
-// Initial conditions
-  if energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyStateInitial then
-    der(T) = 0;
-  end if;
-  if massDynamics == Modelica.Fluid.Types.Dynamics.SteadyStateInitial then
-    der(p)=0;
+  // Initial conditions
+  if energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyStateInitial or
+     massDynamics == Modelica.Fluid.Types.Dynamics.SteadyStateInitial then
+    der(p) = 0;
   end if;
 
 equation
@@ -109,14 +108,15 @@ equation
   // Mass balance
   if massDynamics == Modelica.Fluid.Types.Dynamics.SteadyState then
     0 = mWat_flow + mSte_flow "Steady state mass balance";
+    VWat_flow = 0;
   else
     der(m) = mWat_flow + mSte_flow "Dynamic mass balance";
+    der(VWat) = VWat_flow;
   end if;
-  der(VWat) = VWat_flow;
 
   // Energy balance
   if energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState then
-    der(U) = 0;
+    VWat = VWat_start;
     Q_flow_internal = 0;
   else
     connect(heaFloSen.Q_flow, Q_flow_internal) "Needed because of conditional input";
@@ -169,6 +169,12 @@ annotation (defaultComponentName="vol",
           +min(1, max(0, (T-273.15)/50))*{255,0,0}))}),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed redundant initial equation in <code>SteadyStateInitial</code>, replaced differential equations with algebraic equations in <code>SteadyState</code>, and added missing liquid enthalpy factor in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 4, 2022 by David Blum:<br/>
 Update stateSte to use MediumSte instead of MediumWat.
@@ -229,7 +235,7 @@ the steam and liquid water components, respectively.
 The total internal energy <i>U</i> is
 </p>
 <p align = \"center\" style = \"font-style:italic;\">
-U = ρ<sub>s</sub>V<sub>s</sub>h<sub>s</sub> + ρ<sub>w</sub>V<sub>w</sub> − pV
+U = ρ<sub>s</sub>V<sub>s</sub>h<sub>s</sub> + ρ<sub>w</sub>V<sub>w</sub>h<sub>w</sub> − pV
 </p>
 <p>
 where <i>h</i> is specific enthalpy, <i>p</i> is pressure, and the

@@ -23,6 +23,12 @@ model RoomOnlyExteriorWallNoWindow
             Buildings.Types.Tilt.Wall,
             Buildings.Types.Tilt.Floor,
             Buildings.Types.Tilt.Ceiling},
+        azi={Buildings.Types.Azimuth.E,
+            Buildings.Types.Azimuth.W,
+            Buildings.Types.Azimuth.N,
+            Buildings.Types.Azimuth.S,
+            Buildings.Types.Azimuth.S,
+            Buildings.Types.Azimuth.S},
         boundaryCondition={
             Buildings.ThermalZones.Detailed.Types.CFDBoundaryConditions.Temperature,
             Buildings.ThermalZones.Detailed.Types.CFDBoundaryConditions.Temperature,
@@ -74,6 +80,12 @@ Figure (b)
 <p align=\"left\">
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Specified surface azimuth angles <code>azi</code> in <code>datConExt</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 13, 2013, by Wangda Zuo:<br/>
 First implementation.

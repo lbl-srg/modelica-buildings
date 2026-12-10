@@ -36,12 +36,12 @@ block AssertMinimumRuntime
     "Placeholder signal"
     annotation(Placement(transformation(extent={{-110,-90},{-90,-70}})));
   Buildings.Controls.OBC.CDL.Logical.TrueFalseHold holHea[nUni](
-    each final trueHoldDuration=dt_min,
-    each final falseHoldDuration=dt_min)
-    "Mode command held for minimum runtime or off-time"
+    each final trueHoldDuration=if use_runTim then dt_min else 0,
+    each final falseHoldDuration=0)
+    "Cooling mode command held for minimum runtime"
     annotation(Placement(transformation(extent={{-60,-90},{-40,-70}})));
   Buildings.Controls.OBC.CDL.Logical.Xor xorHea[nUni]
-    "True if mode command differs from held command"
+    "True if cooling runtime or mode-switch off-time is not met"
     annotation(Placement(transformation(extent={{0,-90},{20,-70}})));
   Buildings.Controls.OBC.CDL.Logical.Nor nor[nUni]
     "True if minimum runtime or off-time is met"
@@ -50,24 +50,145 @@ block AssertMinimumRuntime
     each message=message)
     "Assert that minimum runtime or off-time is met"
     annotation(Placement(transformation(extent={{90,-10},{110,10}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.And u1OnHea[nUni]
+    "True if HP is commanded on in heating mode"
+    annotation(Placement(transformation(extent={{-100,20},{-80,40}})));
+  Buildings.Controls.OBC.CDL.Logical.Not u1Coo[nUni]
+    "True if cooling mode is selected"
+    annotation(Placement(transformation(extent={{-100,-50},{-80,-30}})));
+  Buildings.Controls.OBC.CDL.Logical.And u1OnCoo[nUni]
+    "True if HP is commanded on in cooling mode"
+    annotation(Placement(transformation(extent={{-100,-20},{-80,0}})));
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant conFal[nUni](
+    each final k=false)
+    if not use_runTim
+    "Constant false signal"
+    annotation(Placement(transformation(extent={{-100,-120},{-80,-100}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notOnHea[nUni]
+    if not use_runTim
+    "True if HP is not operating in heating mode"
+    annotation(Placement(transformation(extent={{-70,20},{-50,40}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notOnCoo[nUni]
+    if not use_runTim
+    "True if HP is not operating in cooling mode"
+    annotation(Placement(transformation(extent={{-70,-20},{-50,0}})));
+  Buildings.Controls.OBC.CDL.Logical.TrueDelay delOffHea[nUni](
+    each final delayTime=dt_min,
+    each final delayOnInit=false)
+    if not use_runTim
+    "True if minimum off-time after heating mode has elapsed"
+    annotation(Placement(transformation(extent={{-40,20},{-20,40}})));
+  Buildings.Controls.OBC.CDL.Logical.TrueDelay delOffCoo[nUni](
+    each final delayTime=dt_min,
+    each final delayOnInit=false)
+    if not use_runTim
+    "True if minimum off-time after cooling mode has elapsed"
+    annotation(Placement(transformation(extent={{-40,-20},{-20,0}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notDelOffHea[nUni]
+    if not use_runTim
+    "True if heating mode ended less than dt_min ago"
+    annotation(Placement(transformation(extent={{-10,20},{10,40}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notDelOffCoo[nUni]
+    if not use_runTim
+    "True if cooling mode ended less than dt_min ago"
+    annotation(Placement(transformation(extent={{-10,-20},{10,0}})));
+  Buildings.Controls.OBC.CDL.Logical.And vioCooAftHea[nUni]
+    if not use_runTim
+    "True if cooling is commanded before dt_min elapsed after heating"
+    annotation(Placement(transformation(extent={{20,-20},{40,0}})));
+  Buildings.Controls.OBC.CDL.Logical.And vioHeaAftCoo[nUni]
+    if not use_runTim
+    "True if heating is commanded before dt_min elapsed after cooling"
+    annotation(Placement(transformation(extent={{20,20},{40,40}})));
+  Buildings.Controls.OBC.CDL.Logical.Or vioModOff[nUni]
+    if not use_runTim
+    "True if mode reversal violates minimum off-time"
+    annotation(Placement(transformation(extent={{-30,-60},{-10,-40}})));
 equation
-  connect(u1, holOn.u)
-    annotation(Line(points={{-140,60},{-62,60}},
-      color={255,0,255}));
-  connect(u1, xorOn.u1)
-    annotation(Line(points={{-140,60},{-80,60},{-80,80},{-10,80},{-10,60},{-2,60}},
-      color={255,0,255}));
-  connect(holOn.y, xorOn.u2)
-    annotation(Line(points={{-38,60},{-20,60},{-20,52},{-2,52}},
-      color={255,0,255}));
   connect(u1Hea, phHea.u)
     annotation(Line(points={{-140,-80},{-112,-80}},
       color={255,0,255}));
-  connect(phHea.y, holHea.u)
-    annotation(Line(points={{-88,-80},{-62,-80}},
+  connect(u1, u1OnHea.u1)
+    annotation(Line(points={{-140,60},{-108,60},{-108,30},{-102,30}},
       color={255,0,255}));
-  connect(phHea.y, xorHea.u1)
-    annotation(Line(points={{-88,-80},{-80,-80},{-80,-60},{-10,-60},{-10,-80},{-2,-80}},
+  connect(phHea.y, u1OnHea.u2)
+    annotation(Line(points={{-88,-80},{-84,-80},{-84,-60},{-104,-60},{-104,22},{-102,22}},
+      color={255,0,255}));
+  connect(phHea.y, u1Coo.u)
+    annotation(Line(points={{-88,-80},{-84,-80},{-84,-60},{-104,-60},{-104,-40},{-102,-40}},
+      color={255,0,255}));
+  connect(u1, u1OnCoo.u1)
+    annotation(Line(points={{-140,60},{-108,60},{-108,-10},{-102,-10}},
+      color={255,0,255}));
+  connect(u1Coo.y, u1OnCoo.u2)
+    annotation(Line(points={{-78,-40},{-74,-40},{-74,-26},{-104,-26},{-104,-18},{-102,-18}},
+      color={255,0,255}));
+  if use_runTim then
+    connect(u1OnHea.y, holOn.u)
+      annotation(Line(points={{-78,30},{-70,30},{-70,60},{-62,60}},
+        color={255,0,255}));
+    connect(u1OnHea.y, xorOn.u1)
+      annotation(Line(points={{-78,30},{-70,30},{-70,80},{-10,80},{-10,60},{-2,60}},
+        color={255,0,255}));
+    connect(u1OnCoo.y, holHea.u)
+      annotation(Line(points={{-78,-10},{-70,-10},{-70,-80},{-62,-80}},
+        color={255,0,255}));
+    connect(u1OnCoo.y, xorHea.u1)
+      annotation(Line(points={{-78,-10},{-70,-10},{-70,-60},{-10,-60},{-10,-80},{-2,-80}},
+        color={255,0,255}));
+  else
+    connect(u1, holOn.u)
+      annotation(Line(points={{-140,60},{-62,60}},
+        color={255,0,255}));
+    connect(u1, xorOn.u1)
+      annotation(Line(points={{-140,60},{-80,60},{-80,80},{-10,80},{-10,60},{-2,60}},
+        color={255,0,255}));
+    connect(conFal.y, holHea.u)
+      annotation(Line(points={{-78,-110},{-70,-110},{-70,-80},{-62,-80}},
+        color={255,0,255}));
+    connect(u1OnHea.y, notOnHea.u)
+      annotation(Line(points={{-78,30},{-72,30}},
+        color={255,0,255}));
+    connect(u1OnCoo.y, notOnCoo.u)
+      annotation(Line(points={{-78,-10},{-72,-10}},
+        color={255,0,255}));
+    connect(notOnHea.y, delOffHea.u)
+      annotation(Line(points={{-48,30},{-42,30}},
+        color={255,0,255}));
+    connect(notOnCoo.y, delOffCoo.u)
+      annotation(Line(points={{-48,-10},{-42,-10}},
+        color={255,0,255}));
+    connect(delOffHea.y, notDelOffHea.u)
+      annotation(Line(points={{-18,30},{-12,30}},
+        color={255,0,255}));
+    connect(delOffCoo.y, notDelOffCoo.u)
+      annotation(Line(points={{-18,-10},{-12,-10}},
+        color={255,0,255}));
+    connect(u1OnCoo.y, vioCooAftHea.u1)
+      annotation(Line(points={{-78,-10},{-74,-10},{-74,-24},{16,-24},{16,-10},{18,-10}},
+        color={255,0,255}));
+    connect(notDelOffHea.y, vioCooAftHea.u2)
+      annotation(Line(points={{12,30},{14,30},{14,-18},{18,-18}},
+        color={255,0,255}));
+    connect(u1OnHea.y, vioHeaAftCoo.u1)
+      annotation(Line(points={{-78,30},{-74,30},{-74,44},{16,44},{16,30},{18,30}},
+        color={255,0,255}));
+    connect(notDelOffCoo.y, vioHeaAftCoo.u2)
+      annotation(Line(points={{12,-10},{14,-10},{14,22},{18,22}},
+        color={255,0,255}));
+    connect(vioCooAftHea.y, vioModOff.u1)
+      annotation(Line(points={{42,-10},{44,-10},{44,-34},{-34,-34},{-34,-50},{-32,-50}},
+        color={255,0,255}));
+    connect(vioHeaAftCoo.y, vioModOff.u2)
+      annotation(Line(points={{42,30},{46,30},{46,-36},{-36,-36},{-36,-58},{-32,-58}},
+        color={255,0,255}));
+    connect(vioModOff.y, xorHea.u1)
+      annotation(Line(points={{-8,-50},{-4,-50},{-4,-80},{-2,-80}},
+        color={255,0,255}));
+  end if;
+  connect(holOn.y, xorOn.u2)
+    annotation(Line(points={{-38,60},{-20,60},{-20,52},{-2,52}},
       color={255,0,255}));
   connect(holHea.y, xorHea.u2)
     annotation(Line(points={{-38,-80},{-20,-80},{-20,-88},{-2,-88}},
@@ -122,13 +243,18 @@ annotation(defaultComponentName="assMinRunTimHp",
 </p>
 <p>
   If <code>use_runTim=false</code>, it asserts that the heat pump has been
-  commanded off and its mode command hasn't changed for at least
-  <code>dt_min</code> before its enable command turns <code>true</code> again
-  or its mode command changes.
+  commanded off for at least <code>dt_min</code> before its enable command
+  turns <code>true</code> again or before it is enabled in the opposite mode.
 </p>
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Evaluated minimum runtime and minimum off-time assertions on mode-qualified active commands rather than holding the raw mode signal <code>u1Hea</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     First implementation.

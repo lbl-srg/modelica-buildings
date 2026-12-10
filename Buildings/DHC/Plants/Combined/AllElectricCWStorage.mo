@@ -15,8 +15,8 @@ model AllElectricCWStorage
     constrainedby Modelica.Media.Interfaces.PartialMedium
     "Medium model for cooling tower circuit"
     annotation (choices(
-      choice(redeclare package Medium=Buildings.Media.Water "Water"),
-      choice(redeclare package Medium =
+      choice(redeclare package MediumConWatCoo=Buildings.Media.Water "Water"),
+      choice(redeclare package MediumConWatCoo=
             Buildings.Media.Antifreeze.PropyleneGlycolWater (
         property_T=293.15,X_a=0.40)
         "Propylene glycol water, 40% mass fraction")));
@@ -661,12 +661,13 @@ model AllElectricCWStorage
     final hTan=hTan,
     final dIns=dInsTan,
     final kIns=kInsTan,
-    final nSeg=nSegTan)
+    final nSeg=nSegTan,
+    final energyDynamics=energyDynamics)
     "TES tank"
     annotation (Placement(transformation(extent={{-130,-190},{-110,-170}})));
   Fluid.Sources.Boundary_pT bouConWat(
     redeclare final package Medium = Medium,
-    final p=hTan * rho_default * Modelica.Constants.g_n,
+    final p=101325 + hTan * rho_default * Modelica.Constants.g_n,
     final nPorts=1)
     "CW pressure boundary condition prescribed by tank operating level"
     annotation (Placement(transformation(extent={{10,-10},{-10,10}},
@@ -679,8 +680,7 @@ model AllElectricCWStorage
     final energyDynamics=energyDynamics,
     final portFlowDirection_1=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
          else Modelica.Fluid.Types.PortFlowDirection.Entering,
-    final portFlowDirection_2=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
-         else Modelica.Fluid.Types.PortFlowDirection.Leaving,
+    final portFlowDirection_2=Modelica.Fluid.Types.PortFlowDirection.Bidirectional,
     final portFlowDirection_3=Modelica.Fluid.Types.PortFlowDirection.Bidirectional)
     "Fluid junction"
     annotation (Placement(transformation(
@@ -720,8 +720,7 @@ model AllElectricCWStorage
     final energyDynamics=energyDynamics,
     final portFlowDirection_1=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
          else Modelica.Fluid.Types.PortFlowDirection.Entering,
-    final portFlowDirection_2=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
-         else Modelica.Fluid.Types.PortFlowDirection.Leaving,
+    final portFlowDirection_2=Modelica.Fluid.Types.PortFlowDirection.Bidirectional,
     final portFlowDirection_3=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
          else Modelica.Fluid.Types.PortFlowDirection.Leaving)
     "Fluid junction" annotation (Placement(transformation(
@@ -733,8 +732,7 @@ model AllElectricCWStorage
     final m_flow_nominal=mConWatCon_flow_nominal*{1,-1,1},
     final dp_nominal=fill(0, 3),
     final energyDynamics=energyDynamics,
-    final portFlowDirection_1=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
-         else Modelica.Fluid.Types.PortFlowDirection.Entering,
+    final portFlowDirection_1=Modelica.Fluid.Types.PortFlowDirection.Bidirectional,
     final portFlowDirection_2=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
          else Modelica.Fluid.Types.PortFlowDirection.Leaving,
     final portFlowDirection_3=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
@@ -758,8 +756,7 @@ model AllElectricCWStorage
     final m_flow_nominal=mConWatCon_flow_nominal*{1,-1,1},
     final dp_nominal=fill(0, 3),
     final energyDynamics=energyDynamics,
-    final portFlowDirection_1=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
-         else Modelica.Fluid.Types.PortFlowDirection.Entering,
+    final portFlowDirection_1=Modelica.Fluid.Types.PortFlowDirection.Bidirectional,
     final portFlowDirection_2=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
          else Modelica.Fluid.Types.PortFlowDirection.Leaving,
     final portFlowDirection_3=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
@@ -777,9 +774,11 @@ model AllElectricCWStorage
     final dp2_nominal=0,
     final Q_flow_nominal=QHexCoo_flow_nominal,
     final T_a1_nominal=TConWatCooSup_nominal,
-    final T_a2_nominal=TConWatCooRet_nominal + dTHexCoo_nominal,
+    final T_a2_nominal=max(TConWatCooRet_nominal,
+      TConWatCooSup_nominal + abs(QHexCoo_flow_nominal) / mConWatCon_flow_nominal / cp_default)
+      + dTHexCoo_nominal,
     final allowFlowReversal1=allowFlowReversal,
-    final allowFlowReversal2=allowFlowReversal,
+    final allowFlowReversal2=true,
     final configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.CounterFlow)
     "Heat exchanger with cooling tower circuit"
     annotation (Placement(
@@ -788,7 +787,7 @@ model AllElectricCWStorage
         rotation=90,
         origin={-206,-170})));
   Subsystems.CoolingTowerGroup coo(
-    redeclare final package Medium=Medium,
+    redeclare final package Medium=MediumConWatCoo,
     final nUni=nCoo,
     final mConWatUni_flow_nominal=mConWatCoo_flow_nominal / nCoo,
     final dpConWatFriUni_nominal=dpConWatCooFri_nominal + dpHexCoo_nominal,
@@ -805,6 +804,7 @@ model AllElectricCWStorage
     redeclare final package Medium = Medium,
     final m_flow_nominal=mConWatCon_flow_nominal,
     final energyDynamics=energyDynamics,
+    final use_strokeTime=use_strokeTime,
     dpValve_nominal=1E3,
     dpFixed_nominal={dpTan_nominal,dpHexCoo_nominal})
     "TES tank bypass valve"
@@ -814,7 +814,7 @@ model AllElectricCWStorage
         rotation=90,
         origin={-160,-100})));
   Fluid.Sources.Boundary_pT bouConWatCoo(
-    redeclare final package Medium = Medium,
+    redeclare final package Medium = MediumConWatCoo,
     final p=130000,
     nPorts=1)
     "CW pressure boundary condition prescribed by CT elevation head"
@@ -823,13 +823,14 @@ model AllElectricCWStorage
         rotation=-90,
         origin={-300,-250})));
   Subsystems.MultiplePumpsSpeed pumConWatCoo(
-    redeclare final package Medium = Medium,
+    redeclare final package Medium = MediumConWatCoo,
     final nPum=nPumConWatCoo,
     final have_var=true,
     have_valve=false,
     final mPum_flow_nominal=mConWatCoo_flow_nominal / nPumConWatCoo,
     final dpPum_nominal=dpPumConWatCoo_nominal,
     final energyDynamics=energyDynamics,
+    final use_riseTime=use_riseTime,
     final allowFlowReversal=allowFlowReversal) "Cooling tower pumps"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -936,7 +937,7 @@ model AllElectricCWStorage
         rotation=-90,
         origin={-120,-320})));
   Fluid.Sensors.MassFlowRate mConWatOutTan_flow(redeclare final package Medium =
-        Medium, final allowFlowReversal=allowFlowReversal)
+        Medium, final allowFlowReversal=true)
     "Mass flow rate out of lower port of TES tank (>0 when charging)"
     annotation (Placement(transformation(
         extent={{-10,10},{10,-10}},
@@ -981,7 +982,7 @@ model AllElectricCWStorage
   Fluid.Sensors.TemperatureTwoPort TConWatHexCooEnt(
     redeclare final package Medium = Medium,
     final m_flow_nominal=mConWatCon_flow_nominal,
-    final allowFlowReversal=allowFlowReversal) "HX entering CW temperature"
+    final allowFlowReversal=true) "HX entering CW temperature"
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=90,
@@ -989,7 +990,7 @@ model AllElectricCWStorage
   Fluid.Sensors.TemperatureTwoPort TConWatHexCooLvg(
     redeclare final package Medium = Medium,
     final m_flow_nominal=mConWatCon_flow_nominal,
-    final allowFlowReversal=allowFlowReversal) "HX leaving CW temperature"
+    final allowFlowReversal=true) "HX leaving CW temperature"
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=90,
@@ -998,6 +999,7 @@ model AllElectricCWStorage
     redeclare final package Medium = Medium,
     final m_flow_nominal=mConWatEva_flow_nominal,
     final energyDynamics=energyDynamics,
+    final use_strokeTime=use_strokeTime,
     dpValve_nominal=1E3,
     final dpFixed_nominal=fill(0, 2)) "HRC evaporator CW mixing valve"
     annotation (Placement(transformation(
@@ -1066,7 +1068,7 @@ protected
     "Specific heat capacity of the fluid";
 public
   Fluid.Sensors.MassFlowRate mConWatHexCoo_flow(redeclare final package Medium =
-        Medium, final allowFlowReversal=allowFlowReversal)
+        Medium, final allowFlowReversal=true)
     "CW mass flow rate through secondary (plant) side of HX" annotation (
       Placement(transformation(
         extent={{-10,10},{10,-10}},
@@ -1447,16 +1449,16 @@ equation
   connect(ctl.y1PumConWatCon, pumConWatCon.y1) annotation (Line(points={{-296,
           275},{-284,275},{-284,254},{-274,254},{-274,-332},{-92,-332}}, color=
           {255,0,255}));
-  connect(pumConWatCon.port_b, valConWatByp.port_b) annotation (Line(points={{
-          -70,-340},{-40,-340},{-40,-130}}, color={0,127,255}));
+  connect(pumConWatCon.port_b, valConWatByp.port_a) annotation (Line(points={{
+          -70,-340},{-40,-340},{-40,-110}}, color={0,127,255}));
   connect(ctl.yValConWatByp, valConWatByp.y) annotation (Line(points={{-296,248},
           {28,248},{28,-120},{-28,-120}}, color={0,0,127}));
   connect(pumConWatCon.port_b, TConWatConChiEnt.port_a)
     annotation (Line(points={{-70,-340},{-10,-340}}, color={0,127,255}));
   connect(pumConWatCon.port_b, dpConWatCon.port_a) annotation (Line(points={{
           -70,-340},{-20,-340},{-20,-320}}, color={0,127,255}));
-  connect(valConWatByp.port_a, TConWatConChiLvg.port_a)
-    annotation (Line(points={{-40,-110},{-40,40}}, color={0,127,255}));
+  connect(valConWatByp.port_b, TConWatConChiLvg.port_a)
+    annotation (Line(points={{-40,-130},{-40,40}}, color={0,127,255}));
   connect(dpConWatCon.port_b, TConWatConChiLvg.port_a) annotation (Line(points=
           {{-20,-300},{-20,40},{-40,40}}, color={0,127,255}));
 annotation (
@@ -1637,6 +1639,21 @@ ASHRAE Journal, October 2021.
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>MediumConWatCoo</code> to <code>coo</code>, <code>bouConWatCoo</code>,
+and <code>pumConWatCoo</code>, and corrected the <code>choices</code> annotation on
+<code>MediumConWatCoo</code>.
+Added standard atmospheric pressure <code>101325</code> Pa to <code>bouConWat.p</code>.
+Corrected fluid port connections of <code>valConWatByp</code> and enabled bidirectional
+flow on internal condenser water storage, heat exchanger, and heat pump common-pipe components.
+Updated <code>hexCoo.T_a2_nominal</code> for unequal capacity flow rates.
+Propagated <code>energyDynamics</code> to <code>tan</code>, <code>use_strokeTime</code>
+to <code>valBypTan</code> and <code>valConWatEvaMix</code>, and <code>use_riseTime</code>
+to <code>pumConWatCoo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

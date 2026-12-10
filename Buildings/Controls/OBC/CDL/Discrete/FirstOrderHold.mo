@@ -25,6 +25,8 @@ protected
     start=false,
     fixed=true)
     "Rising edge signals first sample instant";
+  Boolean hasSampled
+    "True once the first sample has occurred";
   Real tSample(
     final quantity="Time",
     final unit="s")
@@ -40,6 +42,7 @@ initial equation
   t0=Buildings.Utilities.Math.Functions.round(
     x=integer(time/samplePeriod)*samplePeriod,
     n=6);
+  pre(hasSampled)=false;
   pre(tSample)=t0;
   pre(uSample)=u;
   pre(pre_uSample)=u;
@@ -51,10 +54,11 @@ equation
     t0,
     samplePeriod);
   when sampleTrigger then
-    firstTrigger=time <= t0+samplePeriod/2;
+    firstTrigger=not pre(hasSampled);
+    hasSampled=true;
     tSample=time;
     uSample=u;
-    pre_uSample=pre(uSample);
+    pre_uSample=if firstTrigger then u else pre(uSample);
     c=if firstTrigger then
         0
       else
@@ -97,12 +101,19 @@ equation
     Documentation(
       info="<html>
 <p>
-Block that outputs the extrapolation through the
-values of the last two sampled input signals.
+Block that outputs the linear interpolation through the
+values of the last two sampled input signals, delayed by one
+<code>samplePeriod</code>.
 </p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected detection of <code>firstTrigger</code> when the simulation start time is not an integer multiple of <code>samplePeriod</code>, and updated documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 12, 2020, by Michael Wetter:<br/>
 Reformulated to remove dependency to <code>Modelica.Units.SI</code>.<br/>

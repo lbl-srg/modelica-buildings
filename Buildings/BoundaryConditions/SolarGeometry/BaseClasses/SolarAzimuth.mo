@@ -33,7 +33,10 @@ protected
     "Flag, true if latitude is outside polar region";
 equation
   tmp = (Modelica.Math.sin(lat)*Modelica.Math.cos(zen) - Modelica.Math.sin(
-    decAng))/(Modelica.Math.cos(lat)*Modelica.Math.sin(zen));
+    decAng))/Buildings.Utilities.Math.Functions.smoothMax(
+      x1=1e-10,
+      x2=Modelica.Math.cos(lat)*Modelica.Math.sin(zen),
+      deltaX=1e-11);
   arg = min(1.0, max(-1.0, tmp));
 
   solAziTem =  Modelica.Math.acos(arg); // Solar azimuth (A4.9a and b) as a positive number
@@ -53,6 +56,12 @@ This component computes the solar azimuth angle.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded denominator in calculation of <code>tmp</code> against division by zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed parameter <code>lat</code> and added an input connector for this quantity.<br/>

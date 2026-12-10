@@ -15,9 +15,9 @@ model DCDCConverter "Test model DC to DC converter"
     eta=0.9,
     i_n(start=0)) "DC/DC transformer"
     annotation (Placement(transformation(extent={{-20,-10},{0,10}})));
-  Buildings.Electrical.DC.Loads.Conductor conductor(mode=Buildings.Electrical.Types.Load.VariableZ_P_input,
-      V_nominal=60,
-    P_nominal=10e3) "Variable resistive load"
+  Buildings.Electrical.DC.Loads.Conductor conductor(
+    mode=Buildings.Electrical.Types.Load.VariableZ_P_input,
+    V_nominal=60) "Variable resistive load"
     annotation (Placement(transformation(extent={{38,-30},{58,-10}})));
   Modelica.Blocks.Sources.Ramp varLoad_P(
     duration=0.5,
@@ -56,6 +56,12 @@ This model illustrates the use of a model that converts between DC voltages.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed unused assignment of <code>P_nominal</code> on <code>conductor</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 30, 2019, by Michael Wetter:<br/>
 Added start value.

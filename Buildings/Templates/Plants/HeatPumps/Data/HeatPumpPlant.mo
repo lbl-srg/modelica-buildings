@@ -11,10 +11,14 @@ record HeatPumpPlant
     annotation(Dialog(tab="Advanced"));
   parameter Buildings.Templates.Plants.HeatPumps.Components.Data.Controller ctl(
     final cfg=cfg,
-    VChiWatHp_flow_nominal=hp.mChiWatHp_flow_nominal / cfg.rhoChiWat_default,
-    VChiWatPhp_flow_nominal=hp.mChiWatPhp_flow_nominal / cfg.rhoChiWat_default,
-    VHeaWatHp_flow_nominal=hp.mHeaWatHp_flow_nominal / cfg.rhoHeaWat_default,
-    VHeaWatPhp_flow_nominal=hp.mHeaWatPhp_flow_nominal / cfg.rhoHeaWat_default)
+    VChiWatHp_flow_nominal=if cfg.have_hp and cfg.have_chiWat
+      then hp.mChiWatHp_flow_nominal / cfg.rhoChiWat_default else 0,
+    VChiWatPhp_flow_nominal=if cfg.have_php and cfg.have_chiWat
+      then hp.mChiWatPhp_flow_nominal / cfg.rhoChiWat_default else 0,
+    VHeaWatHp_flow_nominal=if cfg.have_hp and cfg.have_heaWat
+      then hp.mHeaWatHp_flow_nominal / cfg.rhoHeaWat_default else 0,
+    VHeaWatPhp_flow_nominal=if cfg.have_php and cfg.have_heaWat
+      then hp.mHeaWatPhp_flow_nominal / cfg.rhoHeaWat_default else 0)
     "Controller"
     annotation(Dialog(group="Controls"));
   parameter Buildings.Templates.Plants.HeatPumps.Components.Data.HeatPumpGroup hp(
@@ -59,10 +63,12 @@ record HeatPumpPlant
     annotation(Dialog(group="Heat pumps and polyvalent units"));
   // HW loop
   final parameter Modelica.Units.SI.MassFlowRate mPumHeaWatPriDed_flow_nominal[cfg.nPumHeaWatPri] =
-    {if i <= cfg.nHp
-      then (if cfg.have_pumChiWatPriDedHp then hp.mHeaWatHp_flow_nominal
+    {if i <= cfg.nHp and cfg.have_hp
+      then (if not cfg.have_chiWat or cfg.have_pumChiWatPriDedHp
+        then hp.mHeaWatHp_flow_nominal
         else max(hp.mHeaWatHp_flow_nominal, hp.mChiWatHp_flow_nominal))
-      else hp.mHeaWatPhp_flow_nominal for i in 1:cfg.nPumHeaWatPri}
+      elseif cfg.have_php then hp.mHeaWatPhp_flow_nominal
+      else 0 for i in 1:cfg.nPumHeaWatPri}
     "Dedicated primary HW pump mass flow rate";
   parameter Buildings.Templates.Components.Data.PumpMultiple pumHeaWatPri(
     final nPum=cfg.nPumHeaWatPri,
@@ -75,8 +81,9 @@ record HeatPumpPlant
       Buildings.Templates.Components.Types.PumpArrangement.Dedicated
       then mPumHeaWatPriDed_flow_nominal
       else fill(
-        (cfg.nHp * hp.mHeaWatHp_flow_nominal + cfg.nPhp *
-          hp.mHeaWatPhp_flow_nominal) / max(cfg.nPumHeaWatPri, 1),
+        ((if cfg.have_hp then cfg.nHp * hp.mHeaWatHp_flow_nominal else 0) +
+          (if cfg.have_php then cfg.nPhp * hp.mHeaWatPhp_flow_nominal else 0)) /
+          max(cfg.nPumHeaWatPri, 1),
         cfg.nPumHeaWatPri))
     "Primary HW pumps"
     annotation(Dialog(group="Primary HW loop"));
@@ -88,16 +95,21 @@ record HeatPumpPlant
   parameter Buildings.Templates.Components.Data.Valve valHeaWatMinByp(
     final typ=Buildings.Templates.Components.Types.Valve.TwoWayModulating,
     m_flow_nominal=if cfg.have_valHeaWatMinByp
-      then max(ctl.VHeaWatHp_flow_min, ctl.VHeaWatPhp_flow_min) *
+      then max(
+        if cfg.have_hp then ctl.VHeaWatHp_flow_min else 0,
+        if cfg.have_php then ctl.VHeaWatPhp_flow_min else 0) *
         cfg.rhoHeaWat_default
-      else max(hp.mHeaWatHp_flow_nominal, hp.mHeaWatPhp_flow_nominal),
+      else max(
+        if cfg.have_hp then hp.mHeaWatHp_flow_nominal else 0,
+        if cfg.have_php then hp.mHeaWatPhp_flow_nominal else 0),
     dpValve_nominal=Buildings.Templates.Data.Defaults.dpValBypMin)
     "HW minimum flow bypass valve"
     annotation(Dialog(group="Primary HW loop",
       enable=cfg.have_valHeaWatMinByp));
   parameter Modelica.Units.SI.Volume VTanHeaWat(start=0) = if cfg.have_heaWat
-    then 4 * 60 * (cfg.nHp * hp.mHeaWatHp_flow_nominal + cfg.nPhp *
-      hp.mHeaWatPhp_flow_nominal) / cfg.rhoHeaWat_default
+    then 4 * 60 * ((if cfg.have_hp then cfg.nHp * hp.mHeaWatHp_flow_nominal else 0) +
+      (if cfg.have_php then cfg.nPhp * hp.mHeaWatPhp_flow_nominal else 0)) /
+      cfg.rhoHeaWat_default
     else 0
     "Volume of HW buffer tank"
     annotation(Dialog(group="Primary HW loop",
@@ -121,8 +133,10 @@ record HeatPumpPlant
           Buildings.Templates.Plants.HeatPumps.Types.PumpsSecondary.Centralized));
   // CHW loop
   final parameter Modelica.Units.SI.MassFlowRate mPumChiWatPriDed_flow_nominal[cfg.nPumChiWatPri] =
-    {if i >= cfg.nPumChiWatPri - cfg.nPhp + 1 then hp.mChiWatPhp_flow_nominal
-      else hp.mChiWatHp_flow_nominal for i in 1:cfg.nPumChiWatPri}
+    {if cfg.have_php and i >= cfg.nPumChiWatPri - cfg.nPhp + 1
+      then hp.mChiWatPhp_flow_nominal
+      elseif cfg.have_hp and cfg.have_chiWat then hp.mChiWatHp_flow_nominal
+      else 0 for i in 1:cfg.nPumChiWatPri}
     "Dedicated primary CHW pump mass flow rate";
   parameter Buildings.Templates.Components.Data.PumpMultiple pumChiWatPri(
     final nPum=cfg.nPumChiWatPri,
@@ -135,12 +149,15 @@ record HeatPumpPlant
       Buildings.Templates.Components.Types.PumpArrangement.Dedicated
       then mPumChiWatPriDed_flow_nominal
       else fill(
-        (hp.mChiWatHp_flow_nominal * cfg.nHp + hp.mChiWatPhp_flow_nominal *
-          cfg.nPhp) / max(cfg.nPumChiWatPri, 1),
+        ((if cfg.have_hp and cfg.have_chiWat
+          then hp.mChiWatHp_flow_nominal * cfg.nHp else 0) +
+          (if cfg.have_php and cfg.have_chiWat
+          then hp.mChiWatPhp_flow_nominal * cfg.nPhp else 0)) /
+          max(cfg.nPumChiWatPri, 1),
         cfg.nPumChiWatPri))
     "Primary CHW pumps"
     annotation(Dialog(group="Primary CHW loop",
-      enable=cfg.typPumChiWatPriDedHp <>
+      enable=cfg.typPumChiWatPri <>
         Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
         or cfg.have_php));
   parameter Modelica.Units.SI.PressureDifference dpValCheChiWat_nominal[cfg.nPumChiWatPri](
@@ -153,16 +170,21 @@ record HeatPumpPlant
   parameter Buildings.Templates.Components.Data.Valve valChiWatMinByp(
     final typ=Buildings.Templates.Components.Types.Valve.TwoWayModulating,
     m_flow_nominal=if cfg.have_valChiWatMinByp
-      then max(ctl.VChiWatHp_flow_min, ctl.VChiWatPhp_flow_min) *
+      then max(
+        if cfg.have_hp and cfg.have_chiWat then ctl.VChiWatHp_flow_min else 0,
+        if cfg.have_php and cfg.have_chiWat then ctl.VChiWatPhp_flow_min else 0) *
         cfg.rhoChiWat_default
-      else max(hp.mChiWatHp_flow_nominal, hp.mChiWatPhp_flow_nominal),
+      else max(
+        if cfg.have_hp and cfg.have_chiWat then hp.mChiWatHp_flow_nominal else 0,
+        if cfg.have_php and cfg.have_chiWat then hp.mChiWatPhp_flow_nominal else 0),
     dpValve_nominal=Buildings.Templates.Data.Defaults.dpValBypMin)
     "CHW minimum flow bypass valve"
     annotation(Dialog(group="Primary CHW loop",
       enable=cfg.have_valChiWatMinByp));
   parameter Modelica.Units.SI.Volume VTanChiWat(start=0) = if cfg.have_chiWat
-    then 2 * 60 * (cfg.nHp * hp.mChiWatHp_flow_nominal + cfg.nPhp *
-      hp.mChiWatPhp_flow_nominal) / cfg.rhoChiWat_default
+    then 2 * 60 * ((if cfg.have_hp then cfg.nHp * hp.mChiWatHp_flow_nominal else 0) +
+      (if cfg.have_php then cfg.nPhp * hp.mChiWatPhp_flow_nominal else 0)) /
+      cfg.rhoChiWat_default
     else 0
     "Volume of HW buffer tank"
     annotation(Dialog(group="Primary CHW loop",
@@ -240,6 +262,18 @@ annotation(defaultComponentName="dat",
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded disabled heat pump, polyvalent unit, and chilled water flow rate
+references in <code>ctl</code>, <code>mPumHeaWatPriDed_flow_nominal</code>,
+<code>pumHeaWatPri</code>, <code>valHeaWatMinByp</code>,
+<code>VTanHeaWat</code>, <code>mPumChiWatPriDed_flow_nominal</code>,
+<code>pumChiWatPri</code>, <code>valChiWatMinByp</code>, and
+<code>VTanChiWat</code>, and corrected the dialog enable condition for
+<code>pumChiWatPri</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Refactored for plants with polyvalent heat pumps.<br/>

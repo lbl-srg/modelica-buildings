@@ -9,13 +9,13 @@ model DirectActingPIWithFirstOrderAMIGO
      yHig=1,
      yLow=0,
      deaBan=0.1,
-     yRef=0.8,
+     yRef=0.2,
      reverseActing=false)
      "PI controller with an autotuning feature"
     annotation (Placement(transformation(extent={{-20,-30},{0,-10}})));
 
   Buildings.Controls.OBC.CDL.Reals.PIDWithReset PI(
-    controllerType=Buildings.Controls.OBC.CDL.Types.SimpleController.PID,
+    controllerType=Buildings.Controls.OBC.CDL.Types.SimpleController.PI,
     k=1,
     Ti=0.5,
     Td=0.1,
@@ -133,6 +133,12 @@ However, direct-acting PI controllers are considered.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>controllerType</code> of <code>PI</code> to PI control and corrected <code>yRef</code> on <code>PIWitTun</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 1, 2023, by Sen Huang:<br/>
 First implementation.<br/>

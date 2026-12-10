@@ -45,7 +45,7 @@ model WithoutDHW "ETS connected to building loads without DHW"
         extent={{10,10},{-10,-10}},
         rotation=180,
         origin={-30,40})));
-  Modelica.Blocks.Continuous.Integrator dHFlo if bui.have_hotWat
+  Modelica.Blocks.Continuous.Integrator dHFlo
     "Cumulative enthalpy difference across the ets hex"
     annotation (Placement(transformation(extent={{40,-80},{60,-60}})));
   Modelica.Blocks.Continuous.Integrator EChi
@@ -115,5 +115,15 @@ This model is identical to
 Buildings.DHC.Examples.Combined.ETSHeatRecoveryHeatPump_BuildingTimeSeries.WithDHW</a>,
 except that it has no domestic hot water.
 </p>
+</html>",
+      revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed <code>if bui.have_hotWat</code> condition on integrator <code>dHFlo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end WithoutDHW;

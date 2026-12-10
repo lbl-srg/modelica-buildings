@@ -54,15 +54,15 @@ model TrickleVent
   Buildings.Airflow.Multizone.Table_m_flow tabDat_m_flow(
     redeclare package Medium = Medium,
     dpMea_nominal = {-50,  -25,  -10,  -5,  -3,  -2,  -1,  0,  1,  2,  3,  4.5,  50},
-    mMea_flow_nominal = {-0.08709, -0.06158, -0.03895, -0.02754, -0.02133, -0.01742, -0.01232, 0, 0.01232, 0.01742, 0.02133, 0.02613, 0.02614})
+    mMea_flow_nominal = {-0.104508, -0.073896, -0.04674, -0.033048, -0.025596, -0.020904, -0.014784, 0, 0.014784, 0.020904, 0.025596, 0.031356, 0.031368})
     "Self regulating trickle vent"
     annotation (Placement(transformation(extent={{-20,-40},{0,-20}})));
   Buildings.Airflow.Multizone.Table_V_flow tabDat_V_flow(
     redeclare package Medium = Medium,
     dpMea_nominal = {-50,  -25,  -10,  -5,  -3,  -2,  -1,  0,  1,  2,  3,  4.5,  50},
-    VMea_flow_nominal = {-0.104508, -0.073896, -0.04674, -0.033048, -0.025596, -0.020904, -0.014784, 0, 0.014784, 0.020904, 0.025596, 0.031356,  0.031368})
+    VMea_flow_nominal = {-0.08709, -0.06158, -0.03895, -0.02754, -0.02133, -0.01742, -0.01232, 0, 0.01232, 0.01742, 0.02133, 0.02613, 0.02614})
    "Self regulating trickle vent"
-    annotation (Placement(transformation(extent={{40,-40},{60,-20}})));
+    annotation (Placement(transformation(extent={{60,-40},{40,-20}})));
 equation
   connect(weaDat.weaBus, west.weaBus) annotation (Line(
       points={{-70,-30},{-50,-30},{-50,-60},{90,-60},{90,-29.8}},
@@ -92,10 +92,10 @@ equation
     annotation (Line(points={{-30,-30},{-20,-30}}, color={0,127,255}));
   connect(tabDat_m_flow.port_b,room. ports[1])
     annotation (Line(points={{0,-30},{19,-30},{19,-20}},  color={0,127,255}));
-  connect(tabDat_V_flow.port_a,room. ports[2]) annotation (Line(points={{40,-30},{24,
+  connect(west.ports[1], tabDat_V_flow.port_a)
+    annotation (Line(points={{70,-30},{60,-30}}, color={0,127,255}));
+  connect(tabDat_V_flow.port_b, room.ports[2]) annotation (Line(points={{40,-30},{24,
           -30},{24,-20},{21,-20}}, color={0,127,255}));
-  connect(tabDat_V_flow.port_b, west.ports[1])
-    annotation (Line(points={{60,-30},{70,-30}}, color={0,127,255}));
   annotation (__Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Airflow/Multizone/Examples/TrickleVent.mos"
         "Simulate and plot"),
         experiment(
@@ -116,6 +116,12 @@ to outside conditions on the other side (east and west orientation respectively)
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected density scaling between <code>tabDat_m_flow.mMea_flow_nominal</code> and <code>tabDat_V_flow.VMea_flow_nominal</code>, and reversed orientation of <code>tabDat_V_flow</code> so that it regulates inflow from outside.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 2, 2022, by Michael Wetter:<br/>
 Revised implementation.<br/>

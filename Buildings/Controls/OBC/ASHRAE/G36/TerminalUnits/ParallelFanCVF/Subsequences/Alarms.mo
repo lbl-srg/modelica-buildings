@@ -508,6 +508,14 @@ block Alarms "Generate alarms of parallel fan-powered terminal unit with constan
     if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
     "Logical and"
     annotation (Placement(transformation(extent={{40,-320},{60,-300}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant hasWatVal(
+    final k=heaCoi == Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased)
+    "True if heating coil is water-based";
+  Buildings.Controls.OBC.CDL.Logical.And leaValFanOff
+    "Check if terminal fan is off for leaking valve alarm";
+  Buildings.Controls.OBC.CDL.Logical.And leaValWatCoi
+    "Check if heating coil is water-based for leaking valve alarm";
 equation
   connect(VActSet_flow, gai.u) annotation (Line(points={{-260,330},{-220,330},{
           -220,380},{-202,380}}, color={0,0,127}));
@@ -767,7 +775,11 @@ equation
           -160},{-120,-180},{-102,-180}}, color={255,0,255}));
   connect(gre2.y, leaValAla2.u2) annotation (Line(points={{-118,-210},{-40,-210},
           {-40,-188},{-22,-188}}, color={255,0,255}));
-  connect(leaValAla2.y, truDel6.u)
+  connect(leaValAla2.y, leaValFanOff.u1);
+  connect(not12.y, leaValFanOff.u2);
+  connect(leaValFanOff.y, leaValWatCoi.u1);
+  connect(hasWatVal.y, leaValWatCoi.u2);
+  connect(leaValWatCoi.y, truDel6.u)
     annotation (Line(points={{2,-180},{38,-180}}, color={255,0,255}));
 annotation (defaultComponentName="ala",
   Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),
@@ -943,6 +955,13 @@ on (<code>u1Fan=true</code>), generate a Level 4 alarm.
 </p>
 </html>",revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated the leaking valve alarm <code>yLeaValAla</code> on <code>u1TerFan</code> being false
+and <code>heaCoi</code> being water-based.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>
 Because of the removal of <code>Logical.And3</code> based on ASHRAE 231P,

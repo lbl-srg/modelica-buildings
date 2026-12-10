@@ -7,6 +7,7 @@ model SpecificEnthalpy "Specific enthalpy sensor"
   Buildings.Fluid.Sensors.SpecificEnthalpyTwoPort senSpeEnt(
     redeclare final package Medium=Medium,
     final m_flow_nominal=m_flow_nominal,
+    final m_flow_small=m_flow_small,
     final allowFlowReversal=allowFlowReversal) if have_sen
     "Specific enthalpy sensor"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
@@ -45,5 +46,15 @@ enabled or disabled with the Boolean parameter <code>have_sen</code>.
 If disabled, the control input variable <code>y</code> is removed
 and the model is a direct fluid pass-through.
 </p>
+</html>",
+      revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>m_flow_small</code> to <code>senSpeEnt</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end SpecificEnthalpy;

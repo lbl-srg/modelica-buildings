@@ -38,7 +38,9 @@ model Window "Test model for the window"
   Buildings.HeatTransfer.Sources.FixedTemperature TRAir(T=293.15)
     "Room air temperature"
     annotation (Placement(transformation(extent={{300,20},{280,40}})));
-  Buildings.HeatTransfer.Radiosity.IndoorRadiosity indRad(A=A)
+  Buildings.HeatTransfer.Radiosity.IndoorRadiosity indRad(
+    A=AGla,
+    linearize=linearize)
     "Model for indoor radiosity"
     annotation (Placement(transformation(extent={{322,100},{302,120}})));
   Buildings.HeatTransfer.Sources.FixedHeatFlow fixedHeatFlow(Q_flow=0)
@@ -65,7 +67,7 @@ model Window "Test model for the window"
     k(unit="1/m2")=0.1) "Solar irradiation from room"
     annotation (Placement(transformation(extent={{60,-60},{80,-40}})));
   Buildings.HeatTransfer.Windows.BaseClasses.WindowRadiation winRad(
-    AWin=1,
+    AWin=AGla,
     N=size(glaSys.glass, 1),
     tauGlaSol=glaSys.glass.tauSol,
     rhoGlaSol_a=glaSys.glass.rhoSol_a,
@@ -100,7 +102,7 @@ model Window "Test model for the window"
   Buildings.HeatTransfer.Windows.InteriorHeatTransferConvective intShaCon(
     A=A,
     fFra=fFra,
-    til=Buildings.Types.Tilt.Wall,
+    til=til,
     haveExteriorShade=glaSys.haveExteriorShade,
     haveInteriorShade=glaSys.haveInteriorShade)
     "Model for interior shade heat transfer"
@@ -333,6 +335,12 @@ __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/HeatTransf
         "Simulate and plot"),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated glass area <code>AGla</code> to <code>indRad</code> and <code>winRad</code>, <code>linearize</code> to <code>indRad</code>, and <code>til</code> to <code>intShaCon</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 27, 2026, by Michael Wetter:<br/>
 Added unit specification to avoid warning in Dymola 2025x.

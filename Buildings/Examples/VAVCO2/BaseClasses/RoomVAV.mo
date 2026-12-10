@@ -15,8 +15,8 @@ model RoomVAV "Model for CO2 emitted by people"
     redeclare package Medium = Medium,
     m_flow_nominal=m_flow_nominal,
     from_dp=false,
-    dpDamper_nominal=0.27,
-    dpFixed_nominal=1E2 - 0.27,
+    dpDamper_nominal=dpDam_nominal,
+    dpFixed_nominal=max(0, 1E2 - dpDam_nominal),
     final l=l)
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -86,6 +86,15 @@ model RoomVAV "Model for CO2 emitted by people"
      extent={{-10,-10},{10,10}},
      rotation=270,
      origin={0,-30})));
+protected
+  parameter Medium.ThermodynamicState sta_default=
+    Medium.setState_pTX(T=Medium.T_default, p=Medium.p_default, X=Medium.X_default)
+    "Default medium state";
+  parameter Medium.Density rho_default=Medium.density(sta_default)
+    "Default medium density";
+  parameter Modelica.Units.SI.PressureDifference dpDam_nominal=
+    0.45/(2*rho_default)*(m_flow_nominal/ADam)^2
+    "Nominal pressure drop of open damper";
 
 equation
   connect(senCO2.C, volFraCO2.m) annotation (Line(
@@ -191,6 +200,13 @@ the CO2 level.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Computed <code>vav.dpDamper_nominal</code> and <code>vav.dpFixed_nominal</code>
+from <code>ADam</code> and <code>m_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 23, 2017, by Michael Wetter:<br/>
 Removed <code>allowFlowReversal=false</code> as

@@ -38,11 +38,11 @@ protected
     nStaRef=nSta) "Gypsum or Plaster Board 1/2 in"
     annotation (Placement(transformation(extent={{20,0},{40,20}})));
   parameter Buildings.HeatTransfer.Data.Solids.InsulationBoard ins(
-    x=0.09,
+    x=0.2458,
     k=0.043,
     c=837,
     d(displayUnit="kg/m3") = 10.0,
-    nStaRef=nSta) "Mineral Wool/Fiber Batt R-11"
+    nStaRef=nSta) "Mineral Wool/Fiber Batt R-30"
     annotation (Placement(transformation(extent={{20,20},{40,40}})));
   parameter Buildings.HeatTransfer.Data.Solids.Concrete CB11(
     x=0.2032000,
@@ -85,6 +85,12 @@ transfer through the garage exterior (east and west facing) and interior walls.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected insulation thickness <code>ins.x</code> to match the R-30 interior wall layer in the EnergyPlus input file.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 21, 2021, by Baptiste Ravache:<br/>
 First implementation.

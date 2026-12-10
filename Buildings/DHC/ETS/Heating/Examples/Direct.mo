@@ -73,7 +73,7 @@ model Direct "Example model for direct heating energy transfer station
     "Ramp load from zero"
     annotation (Placement(transformation(extent={{-120,80},{-100,100}})));
   Modelica.Blocks.Sources.CombiTimeTable QHea(
-    table=[0,100E3; 6,80E3; 6,50E3; 12,20E3; 18,150E3; 24,100E3],
+    table=[0,10E3; 6,8E3; 6,5E3; 12,2E3; 18,15E3; 24,10E3],
     extrapolation=Modelica.Blocks.Types.Extrapolation.Periodic,
     timeScale=3600) "Heating demand"
     annotation (Placement(transformation(extent={{-120,40},{-100,60}})));
@@ -137,6 +137,12 @@ supply temperature is modeled as a sinusoidal signal to test the response of sys
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled <code>QHea</code> load table to match <code>Q_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 7, 2023, by David Blum:<br/>
 First implementation.

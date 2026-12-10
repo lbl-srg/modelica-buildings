@@ -25,15 +25,18 @@ model Guideline36Winter_Autosizing
            flo.wes.sizHea.QSen_flow/(cpAir*(hvac.VAVBox[4].THeaAirDis_nominal - flo.wes.sizHea.TSet)),
            flo.cor.sizHea.QSen_flow/(cpAir*(hvac.VAVBox[5].THeaAirDis_nominal - flo.cor.sizHea.TSet))},
       TCooAirMix_nominal = ((hvac.mCooAir_flow_nominal-flo.sysVAV1.sizCoo.mOut_flow)*TZonSetAve + flo.sysVAV1.sizCoo.mOut_flow*flo.sysVAV1.sizCoo.TOut)/hvac.mCooAir_flow_nominal,
-      wCooAirMix_nominal = ((hvac.mCooAir_flow_nominal-flo.sysVAV1.sizCoo.mOut_flow)*XZonSetAve + flo.sysVAV1.sizCoo.mOut_flow*flo.sysVAV1.sizCoo.XOut)/hvac.mCooAir_flow_nominal,
+      wCooAirMix_nominal = XCooAirMix_nominal/(1 - XCooAirMix_nominal),
       QCooAHU_flow_nominal=QCooSenAHU_flow_nominal + QCooLatAHU_flow_nominal,
-      Vot_flow_nominal=flo.sysVAV1.sizCoo.mOut_flow/1.2,
+      Vou_flow_nominal=flo.sysVAV1.sizCoo.mOut_flow/rhoAir,
+      Vot_flow_nominal=flo.sysVAV1.sizCoo.mOut_flow/rhoAir,
+      ratOAFlo_A=(flo.sysVAV1.sizCoo.mOut_flow/rhoAir)/flo.AFlo,
+      ratOAFlo_P=0,
       VZonOA_flow_nominal=
-          {flo.sou.sizHea.mOut_flow/1.2,
-           flo.eas.sizHea.mOut_flow/1.2,
-           flo.nor.sizHea.mOut_flow/1.2,
-           flo.wes.sizHea.mOut_flow/1.2,
-           flo.cor.sizHea.mOut_flow/1.2}),
+          {max(flo.sou.sizCoo.mOut_flow, flo.sou.sizHea.mOut_flow)/rhoAir,
+           max(flo.eas.sizCoo.mOut_flow, flo.eas.sizHea.mOut_flow)/rhoAir,
+           max(flo.nor.sizCoo.mOut_flow, flo.nor.sizHea.mOut_flow)/rhoAir,
+           max(flo.wes.sizCoo.mOut_flow, flo.wes.sizHea.mOut_flow)/rhoAir,
+           max(flo.cor.sizCoo.mOut_flow, flo.cor.sizHea.mOut_flow)/rhoAir}),
     redeclare Buildings.ThermalZones.EnergyPlus_24_2_0.Examples.SmallOffice.BaseClasses.Floor_Autosizing flo);
 
   parameter Modelica.Units.SI.Temperature
@@ -70,7 +73,7 @@ model Guideline36Winter_Autosizing
     QCooSenAHU_flow_nominal = hvac.mCooAir_flow_nominal * cpAir *(TCooAirSup_nominal-hvac.TCooAirMix_nominal)
     "Nominal sensible cooling load on AHU cooling coil";
   parameter Modelica.Units.SI.HeatFlowRate
-    QCooLatAHU_flow_nominal = hvac.mCooAir_flow_nominal * h_fg *(XCooAirSup_nominal-hvac.wCooAirMix_nominal)
+    QCooLatAHU_flow_nominal = hvac.mCooAir_flow_nominal * h_fg *(XCooAirSup_nominal-XCooAirMix_nominal)
     "Nominal latent cooling load on AHU cooling coil";
   parameter Modelica.Units.SI.Temperature
     THeaAirDis_nominal = 40+273.15
@@ -81,6 +84,12 @@ model Guideline36Winter_Autosizing
       MediumA.enthalpyOfCondensingGas(TCooAirSup_nominal)
     "Latent heat of water vapor";
   protected
+    final parameter Modelica.Units.SI.Density rhoAir = 1.2
+      "Nominal air density";
+    final parameter Modelica.Units.SI.MassFraction XCooAirMix_nominal =
+      ((hvac.mCooAir_flow_nominal - flo.sysVAV1.sizCoo.mOut_flow)*XZonSetAve +
+       flo.sysVAV1.sizCoo.mOut_flow*flo.sysVAV1.sizCoo.XOut)/hvac.mCooAir_flow_nominal
+      "Nominal mixed air water vapor mass fraction for AHU during cooling";
     parameter MediumA.ThermodynamicState state_default = MediumA.setState_pTX(
       MediumA.p_default,
       MediumA.T_default,
@@ -138,6 +147,16 @@ cooling temperature/humidity ratio set points.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated autosized outdoor air flow rates to <code>hvac.Vou_flow_nominal</code>,
+<code>hvac.ratOAFlo_A</code>, <code>hvac.ratOAFlo_P</code>, and <code>hvac.VZonOA_flow_nominal</code>.
+Introduced <code>XCooAirMix_nominal</code> on a moist-air mass fraction basis to compute
+<code>QCooLatAHU_flow_nominal</code> and converted it to dry-air humidity ratio for
+<code>hvac.wCooAirMix_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 22, 2026, by David Blum:<br/>
 First implementation

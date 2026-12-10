@@ -168,7 +168,8 @@ block Controller "Chiller plant controller"
     "Design number of chiller that should be enabled at each chiller stage, including the zero stage"
     annotation (Dialog(tab="General", group="Staging configuration", enable=have_fixSpeConWatPum));
 
-  final parameter Real staVec[nPlaSta]={0.5*(i-1) for i in 1:nPlaSta}
+  final parameter Real staVec[nPlaSta]={
+    (if have_WSE then 0.5 else 1)*(i-1) for i in 1:nPlaSta}
     "Plant stage vector, element value like x.5 means chiller stage x plus WSE"
     annotation (Dialog(tab="General", group="Staging configuration"));
 
@@ -358,7 +359,7 @@ block Controller "Chiller plant controller"
     "Upper limit of output"
     annotation (Dialog(tab="Minimum flow bypass", group="Controller"));
 
-  parameter Real yMinFloBypCon(unit="1")=0.1
+  parameter Real yMinFloBypCon(unit="1")=0
     "Lower limit of output"
     annotation (Dialog(tab="Minimum flow bypass", group="Controller"));
 
@@ -1712,25 +1713,10 @@ protected
     "Dummy block"
     annotation (Placement(transformation(extent={{-260,210},{-240,230}})));
 
-  Buildings.Controls.OBC.CDL.Logical.Latch lat "Enabled plant"
-    annotation (Placement(transformation(extent={{-440,-400},{-420,-380}})));
-
-  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea1
-    "Boolean to real"
-    annotation (Placement(transformation(extent={{-320,-400},{-300,-380}})));
-
-  Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator reaScaRep(final nout=nChi)
-    "Duplicate real input"
-    annotation (Placement(transformation(extent={{-280,-400},{-260,-380}})));
-
-  Buildings.Controls.OBC.CDL.Reals.Multiply chiIso[nChi] if have_modPosChiVal
-     and chiIsoValTyp == Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.Actuator.Modulating
-    "Chilled water isolation valve"
-    annotation (Placement(transformation(extent={{-240,-180},{-220,-160}})));
-
-  Buildings.Controls.OBC.CDL.Logical.Sources.Constant con(final k=false)
-    "False constant"
-    annotation (Placement(transformation(extent={{-480,-460},{-460,-440}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notUpPro
+    if have_priOnl or use_loadShed
+    "Release chiller demand limit when not in stage-up process"
+    annotation (Placement(transformation(extent={{350,-212},{370,-192}})));
 
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant con2[nTowCel](
     final k=fill(false,nTowCel)) if have_towInlIsoVal and not have_airCoo
@@ -1748,12 +1734,6 @@ protected
     Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.Actuator.Modulating
     "Chilled water isolation valve position"
     annotation (Placement(transformation(extent={{540,-62},{560,-42}})));
-
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai3[nChi](
-    final k=fill(1, nChi))
-    if not (have_modPosChiVal and chiIsoValTyp == Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.Actuator.Modulating)
-    "Dummy block"
-    annotation (Placement(transformation(extent={{-420,-240},{-400,-220}})));
 
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant con3(
     final k=not (have_modPosChiVal and chiIsoValTyp == Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.Actuator.TwoPosition))
@@ -1990,8 +1970,10 @@ equation
     annotation (Line(points={{502,200},{538,200}}, color={0,0,127}));
   connect(dowProCon.yReaDemLim, relDem.u3) annotation (Line(points={{268,-188},{
           390,-188},{390,-218},{478,-218}}, color={255,0,255}));
-  connect(upProCon.yStaPro, relDem.u1) annotation (Line(points={{268,436},{330,436},
-          {330,-202},{478,-202}}, color={255,0,255}));
+  connect(upProCon.yStaPro, notUpPro.u) annotation (Line(points={{268,436},{330,
+          436},{330,-202},{348,-202}}, color={255,0,255}));
+  connect(notUpPro.y, relDem.u1) annotation (Line(points={{372,-202},{478,-202}},
+      color={255,0,255}));
   connect(chiStaUp.y, relDem.u2) annotation (Line(points={{402,320},{420,320},{420,
           -210},{478,-210}}, color={255,0,255}));
   connect(relDem.y, yReaChiDemLim)
@@ -2200,16 +2182,8 @@ equation
           234},{658,234}}, color={0,0,127}));
   connect(TChiWatSupChi, heaPreCon.TChiWatSup) annotation (Line(points={{-920,
           210},{-660,210},{-660,204},{-504,204}}, color={0,0,127}));
-  connect(con.y, lat.clr) annotation (Line(points={{-458,-450},{-450,-450},{-450,
-          -396},{-442,-396}}, color={255,0,255}));
-  connect(lat.y, booToRea1.u)
-    annotation (Line(points={{-418,-390},{-322,-390}}, color={255,0,255}));
-  connect(booToRea1.y, reaScaRep.u)
-    annotation (Line(points={{-298,-390},{-282,-390}}, color={0,0,127}));
-  connect(reaScaRep.y, chiIso.u2) annotation (Line(points={{-258,-390},{-250,
-          -390},{-250,-176},{-242,-176}}, color={0,0,127}));
-  connect(chiIso.y, wseSta.uChiIsoVal) annotation (Line(points={{-218,-170},{
-          -180,-170},{-180,-88},{-766,-88},{-766,302},{-704,302}}, color={0,0,127}));
+  connect(uChiWatIsoVal, wseSta.uChiIsoVal) annotation (Line(points={{-920,-170},
+          {-766,-170},{-766,302},{-704,302}}, color={0,0,127}));
   connect(u1TowInlIsoValOpe, towCon.u1InlIsoValOpe) annotation (Line(points={{-920,-660},
           {-350,-660},{-350,-688},{-268,-688}}, color={255,0,255}));
   connect(u1TowOutIsoValOpe, towCon.u1OutIsoValOpe) annotation (Line(points={{-920,
@@ -2277,13 +2251,6 @@ equation
           {670,-52},{670,-467},{738,-467}}, color={0,0,127}));
   connect(disChi.yChiWatIsoVal, yChiWatIsoVal) annotation (Line(points={{762,-468},
           {814,-468},{814,-60},{940,-60}}, color={0,0,127}));
-  connect(uChiWatIsoVal, chiIso.u1) annotation (Line(points={{-920,-170},{-260,
-          -170},{-260,-164},{-242,-164}}, color={0,0,127}));
-  connect(gai3.y, chiIso.u1) annotation (Line(points={{-398,-230},{-260,-230},{
-          -260,-164},{-242,-164}}, color={0,0,127}));
-  connect(dowProCon.yChiWatIsoVal, gai3.u) annotation (Line(points={{268,-200},{
-          306,-200},{306,-310},{-440,-310},{-440,-230},{-422,-230}}, color={0,0,
-          127}));
   connect(con3.y, assMes.u)
     annotation (Line(points={{482,-560},{518,-560}}, color={255,0,255}));
   connect(disChi.yChiWatPum, chiWatPlaRes.uChiWatPum) annotation (Line(points={{
@@ -2327,14 +2294,14 @@ equation
           610,90},{610,160},{160,160},{160,-160},{172,-160}}, color={255,0,255}));
   connect(endStaPro.y, upProCon.uEndPro) annotation (Line(points={{602,90},{610,
           90},{610,160},{160,160},{160,416},{172,416}}, color={255,0,255}));
-  connect(chiEna.y, upProCon.uChiWatReq) annotation (Line(points={{782,380},{
-          800,380},{800,454},{140,454},{140,292},{172,292}}, color={255,0,255}));
-  connect(chiEna.y, dowProCon.uChiWatReq) annotation (Line(points={{782,380},{
-          800,380},{800,454},{140,454},{140,-248},{172,-248}}, color={255,0,255}));
-  connect(chiEna.y, upProCon.uConWatReq) annotation (Line(points={{782,380},{
-          800,380},{800,454},{140,454},{140,352},{172,352}}, color={255,0,255}));
-  connect(chiEna.y, dowProCon.uConWatReq) annotation (Line(points={{782,380},{
-          800,380},{800,454},{140,454},{140,-256},{172,-256}}, color={255,0,255}));
+  connect(uChiWatReq, upProCon.uChiWatReq) annotation (Line(points={{-920,640},{
+          -810,640},{-810,292},{172,292}}, color={255,0,255}));
+  connect(uChiWatReq, dowProCon.uChiWatReq) annotation (Line(points={{-920,640},
+          {-810,640},{-810,-248},{172,-248}}, color={255,0,255}));
+  connect(uConWatReq, upProCon.uConWatReq) annotation (Line(points={{-920,610},{
+          80,610},{80,352},{172,352}}, color={255,0,255}));
+  connect(uConWatReq, dowProCon.uConWatReq) annotation (Line(points={{-920,610},
+          {80,610},{80,-256},{172,-256}}, color={255,0,255}));
   connect(TChiWatEntChi, sub.u1) annotation (Line(points={{-920,-98},{-850,-98},
           {-850,-534},{-502,-534}}, color={0,0,127}));
   connect(TChiWatEntChi, staSetCon.TChiWatRet) annotation (Line(points={{-920,-98},
@@ -2347,8 +2314,6 @@ equation
         color={255,0,255}));
   connect(enaDev.yEnaPlaPro, upProCon.uEnaPla) annotation (Line(points={{-518,
           -411},{-110,-411},{-110,364},{172,364}}, color={255,0,255}));
-  connect(enaDev.yChiWatIsoVal, lat.u) annotation (Line(points={{-518,-414},{
-          -500,-414},{-500,-390},{-442,-390}}, color={255,0,255}));
 annotation (
     defaultComponentName="chiPlaCon",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-400},{100,400}}),
@@ -3028,6 +2993,16 @@ The devices lead-lag control is not implemented.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Negated <code>upProCon.yStaPro</code> before <code>relDem.u1</code> for <code>yReaChiDemLim</code>,
+corrected <code>staVec</code> step size when <code>have_WSE</code> is false, connected
+<code>uChiWatIsoVal</code> directly to <code>wseSta.uChiIsoVal</code>, connected
+<code>uChiWatReq</code> and <code>uConWatReq</code> to <code>upProCon</code> and
+<code>dowProCon</code>, and set default <code>yMinFloBypCon</code> to <code>0</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 30, 2021, by Jianjun Hu:<br/>
 Cleaned implementation and added documentation.

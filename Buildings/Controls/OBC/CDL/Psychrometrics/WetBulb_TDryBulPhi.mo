@@ -22,12 +22,17 @@ block WetBulb_TDryBulPhi
 protected
   constant Real uniCon(final unit="1/rad") = 1
     "Unit conversion to satisfy unit check";
+  constant Real uniConK(final unit="K/rad") = 1
+    "Unit conversion to satisfy unit check";
+  constant Real uniConInvK(final unit="1/K") = 1
+    "Unit conversion to satisfy unit check";
   Real TDryBul_degC(
     final unit="degC",
     displayUnit="degC")
     "Dry bulb temperature in degree Celsius";
   Real rh_per(
-    min=0)
+    min=0,
+    unit="1")
     "Relative humidity in percentage";
 
 equation
@@ -35,8 +40,8 @@ equation
   rh_per=100*phi;
   TWetBul=273.15
     + TDryBul_degC * uniCon * Modelica.Math.atan(0.151977*sqrt(rh_per+8.313659))
-    + uniCon * (
-      Modelica.Math.atan(TDryBul_degC+rh_per)
+    + uniConK * (
+      Modelica.Math.atan(TDryBul_degC*uniConInvK+rh_per)
       - Modelica.Math.atan(rh_per-1.676331)
       + 0.00391838*rh_per^(1.5)*Modelica.Math.atan(0.023101*rh_per))
       -4.686035;
@@ -136,6 +141,12 @@ DOI: 10.1175/JAMC-D-11-0143.1
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added unit conversion constants <code>uniConK</code> and <code>uniConInvK</code> for dimensional consistency in <code>TWetBul</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 6, 2023, by Michael Wetter:<br/>
 Added a constant in order for unit check to pass.<br/>

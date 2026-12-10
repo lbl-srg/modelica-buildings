@@ -1,8 +1,8 @@
 within Buildings.Electrical.DC.Sources.BaseClasses;
 block WindCorrection "Block for wind correction"
   extends Modelica.Blocks.Icons.Block;
-  parameter Modelica.Units.SI.Height h "Height over ground";
-  parameter Modelica.Units.SI.Height hRef
+  parameter Modelica.Units.SI.Height h(min=0) "Height over ground";
+  parameter Modelica.Units.SI.Height hRef(min=Modelica.Constants.eps)
     "Reference height for wind measurement";
   parameter Real n(min=0) = 0.4 "Height exponent for wind profile calculation";
   Modelica.Blocks.Interfaces.RealOutput vLoc( unit="m/s")
@@ -33,7 +33,7 @@ equation
           textString="vLoc")}),Documentation(info="<html>
 <p>
 This model calculates the wind velocity at the location as a function of the height over ground.
-The equation is based on Gash (1991).
+The equation is based on Gasch (1991).
 
 The model computes the wind velocity <i>vLoc</i> as
 </p>
@@ -53,6 +53,12 @@ Gasch, R. 1991. Windkraftanlagen. Grundlagen und Entwurf (German). Teubner, Stut
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added lower bounds on <code>h</code> and <code>hRef</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 2, 2014, by Marco Bonvini:<br/>
 Revised documentation.

@@ -390,7 +390,7 @@ while the units of <i>T<sub>i</sub></i> and <i>T<sub>d</sub></i> are seconds.
 The actual control output is
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-y = min( y<sub>max</sub>, max( y<sub>min</sub>, y)),
+y = min( y<sub>max</sub>, max( y<sub>min</sub>, y<sub>u</sub>)),
 </p>
 <p>
 where <i>y<sub>min</sub></i> and <i>y<sub>max</sub></i> are limits for the control signal.
@@ -474,7 +474,7 @@ d&frasl;dt x(t) = (e(t)-x(t)) N<sub>d</sub> &frasl; T<sub>d</sub>,
 and
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-d&frasl;dt e(t) &asymp; N<sub>d</sub> (e(t)-x(t)),
+d&frasl;dt e(t) &asymp; (e(t)-x(t)) N<sub>d</sub> &frasl; T<sub>d</sub>,
 </p>
 <p>
 where <i>x(t)</i> is an internal state.
@@ -528,6 +528,12 @@ American Society of Heating Refrigerating and Air-Conditioning Engineers Inc. At
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected output limiter and derivative approximation equations in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 5, 2023, by Jianjun Hu:<br/>
 Changed the instance <code>antWinGai2</code> to be conditional.<br/>

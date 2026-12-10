@@ -255,7 +255,10 @@ block Controller
     "Flag, set to true to exempt individual zone from demand limit setpoint adjustment"
     annotation (Dialog(tab="Adjust temperature setpoint", group="General"));
 
-  parameter Real bouLim=1
+  parameter Real bouLim(
+    final unit="K",
+    displayUnit="K",
+    final quantity="TemperatureDifference")=1
     "Threshold of temperature difference for indicating the end of setback or setup mode"
     annotation (Dialog(tab="Adjust temperature setpoint", group="Advanced"));
 
@@ -420,14 +423,16 @@ block Controller
                       enable=heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased));
 
   parameter Real uLow(
-    final unit="1",
-    displayUnit="1")=-0.1
+    final unit="K",
+    displayUnit="K",
+    final quantity="TemperatureDifference")=-0.1
     "Lower limit of the hysteresis for checking temperature difference"
     annotation (__cdl(ValueInReference=false), Dialog(tab="Advanced"));
 
   parameter Real uHigh(
-    final unit="1",
-    displayUnit="1")=0.1
+    final unit="K",
+    displayUnit="K",
+    final quantity="TemperatureDifference")=0.1
     "Higher limit of the hysteresis for checking temperature difference"
     annotation (__cdl(ValueInReference=false), Dialog(tab="Advanced"));
 
@@ -526,7 +531,7 @@ block Controller
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput setAdj(
     final unit="K",
-    displayUnit="degC",
+    displayUnit="K",
     final quantity="TemperatureDifference")
     if have_locAdj and not sepAdj
     "Setpoint adjustment value"
@@ -535,7 +540,7 @@ block Controller
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput cooSetAdj(
     final unit="K",
-    displayUnit="degC",
+    displayUnit="K",
     final quantity="TemperatureDifference") if have_locAdj and sepAdj
     "Cooling setpoint adjustment value"
     annotation (Placement(transformation(extent={{-260,120},{-220,160}}),
@@ -543,7 +548,7 @@ block Controller
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput heaSetAdj(
     final unit="K",
-    displayUnit="degC",
+    displayUnit="K",
     final quantity="TemperatureDifference") if have_locAdj and sepAdj
     "Heating setpoint adjustment value"
     annotation (Placement(transformation(extent={{-260,90},{-220,130}}),
@@ -1103,6 +1108,12 @@ for a detailed description.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected unit and quantity attributes of temperature-difference parameters <code>bouLim</code>, <code>uLow</code>, and <code>uHigh</code> to <code>K</code>, and changed <code>displayUnit</code> on <code>setAdj</code>, <code>cooSetAdj</code>, and <code>heaSetAdj</code> from <code>degC</code> to <code>K</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 20, 2025, by Karthik Devaprasad:<br/>
 Added error scaling factors to PI blocks for heating and cooling loop signal

@@ -44,8 +44,8 @@ block SystemOnOff "Controller for system on/off"
   Buildings.Controls.OBC.CDL.Reals.Subtract sub1 "Inputs different"
     annotation (Placement(transformation(extent={{-40,-70},{-20,-50}})));
   Buildings.Controls.OBC.CDL.Reals.Hysteresis onTRoo(
-    final uLow=-0.5,
-    final uHigh=0.5) "On/off control based on room air temperature"
+    final uLow=-0.5*dTRoo,
+    final uHigh=0.5*dTRoo) "On/off control based on room air temperature"
     annotation (Placement(transformation(extent={{0,-70},{20,-50}})));
 equation
   connect(and1.y, onSys)
@@ -108,6 +108,12 @@ Otherwise, the system on command is <code>false</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated room temperature deadband <code>dTRoo</code> to <code>onTRoo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 11, 2023, by Jianjun Hu:<br/>
 Reimplemented on-off control to avoid using the obsolete <code>OnOffController</code>.

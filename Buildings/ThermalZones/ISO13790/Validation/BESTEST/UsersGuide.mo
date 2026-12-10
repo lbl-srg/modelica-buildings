@@ -484,8 +484,8 @@ in the table after the plots below. The simulation results obtained from the Mod
 </tr>
 <tr>
 <td>Case910</td>
-<td>2.00</td>
 <td>0.86</td>
+<td>2.00</td>
 <td>1.484</td>
 <td>1.415</td>
 <td>1.49</td>
@@ -1596,5 +1596,15 @@ To generate the data shown in this user guide, run
 ANSI/ASHRAE. 2020. ANSI/ASHRAE Standard 140-2020,
 Standard Method of Test for the Evaluation of Building Energy Analysis Computer Programs.
 </p>
+</html>",
+  revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected swapped lower and upper cooling load limits for <code>Case910</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end UsersGuide;

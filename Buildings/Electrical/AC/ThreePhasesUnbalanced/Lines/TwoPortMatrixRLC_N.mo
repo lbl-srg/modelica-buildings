@@ -136,22 +136,22 @@ equation
   Isr[4,:] + terminal_p.phase[4].i = Ish_p[4,:];
 
   // Voltage drop caused by the impedance matrix
-  terminal_n.phase[1].v - terminal_p.phase[1].v = productAC1p(Z11, terminal_n.phase[1].i)
-                                                + productAC1p(Z12, terminal_n.phase[2].i)
-                                                + productAC1p(Z13, terminal_n.phase[3].i)
-                                                + productAC1p(Z14, terminal_n.phase[4].i);
-  terminal_n.phase[2].v - terminal_p.phase[2].v = productAC1p(Z21, terminal_n.phase[1].i)
-                                                + productAC1p(Z22, terminal_n.phase[2].i)
-                                                + productAC1p(Z23, terminal_n.phase[3].i)
-                                                + productAC1p(Z24, terminal_n.phase[4].i);
-  terminal_n.phase[3].v - terminal_p.phase[3].v = productAC1p(Z31, terminal_n.phase[1].i)
-                                                + productAC1p(Z32, terminal_n.phase[2].i)
-                                                + productAC1p(Z33, terminal_n.phase[3].i)
-                                                + productAC1p(Z34, terminal_n.phase[4].i);
-  terminal_n.phase[4].v - terminal_p.phase[4].v = productAC1p(Z41, terminal_n.phase[1].i)
-                                                + productAC1p(Z42, terminal_n.phase[2].i)
-                                                + productAC1p(Z43, terminal_n.phase[3].i)
-                                                + productAC1p(Z44, terminal_n.phase[4].i);
+  terminal_n.phase[1].v - terminal_p.phase[1].v = productAC1p(Z11, Isr[1,:])
+                                                + productAC1p(Z12, Isr[2,:])
+                                                + productAC1p(Z13, Isr[3,:])
+                                                + productAC1p(Z14, Isr[4,:]);
+  terminal_n.phase[2].v - terminal_p.phase[2].v = productAC1p(Z21, Isr[1,:])
+                                                + productAC1p(Z22, Isr[2,:])
+                                                + productAC1p(Z23, Isr[3,:])
+                                                + productAC1p(Z24, Isr[4,:]);
+  terminal_n.phase[3].v - terminal_p.phase[3].v = productAC1p(Z31, Isr[1,:])
+                                                + productAC1p(Z32, Isr[2,:])
+                                                + productAC1p(Z33, Isr[3,:])
+                                                + productAC1p(Z34, Isr[4,:]);
+  terminal_n.phase[4].v - terminal_p.phase[4].v = productAC1p(Z41, Isr[1,:])
+                                                + productAC1p(Z42, Isr[2,:])
+                                                + productAC1p(Z43, Isr[3,:])
+                                                + productAC1p(Z44, Isr[4,:]);
 
   // Current loss at the terminal n
   Ish_n[1,:] = productAC1p({0, B11/2}, v1_n)
@@ -215,6 +215,14 @@ equation
           textString="C 4x4")}),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used series branch current <code>Isr</code> instead of port current
+<code>terminal_n.phase[:].i</code> in the series impedance voltage drop
+equations.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 23, 2026, by Michael Wetter:<br/>
 Removed <code>stateSelect</code> attribute on algebraic line currents and voltages.<br/>

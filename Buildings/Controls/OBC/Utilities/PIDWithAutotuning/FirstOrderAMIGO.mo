@@ -91,7 +91,7 @@ block FirstOrderAMIGO
     final xi_start=xi_start,
     final yd_start=yd_start,
     final reverseActing=reverseActing,
-    final y_reset=xi_start)
+    final y_reset=y_reset)
     "PI or P controller with the gains as inputs"
     annotation (Placement(transformation(extent={{-50,-230},{-30,-210}})));
   Buildings.Controls.OBC.Utilities.PIDWithAutotuning.AutoTuner.AMIGO.PID PIDPar
@@ -235,6 +235,13 @@ protected
   Buildings.Controls.OBC.CDL.Logical.And and2
     "Check if an autotuning is completed with no error"
     annotation (Placement(transformation(extent={{-200,-150},{-180,-130}})));
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gaiK(
+    final k=yMax - yMin)
+    "Scale tuned control gain by controller output range"
+    annotation (Placement(transformation(extent={{200,-20},{220,0}})));
+  Buildings.Controls.OBC.CDL.Logical.Pre preInTun
+    "Break algebraic loop for ongoing autotuning status"
+    annotation (Placement(transformation(extent={{40,92},{60,112}})));
 equation
   connect(con.u_s, u_s) annotation (Line(points={{-52,-220},{-88,-220},{-88,-30},
           {-260,-30},{-260,0},{-300,0}}, color={0,0,127}));
@@ -272,7 +279,9 @@ equation
           14},{82,14}}, color={0,0,127}));
   connect(PIPar.L, conProMod.L) annotation (Line(points={{158,4},{100,4},{100,6},
           {82,6}}, color={0,0,127}));
-  connect(PIPar.k, samk.u) annotation (Line(points={{182,16},{230,16},{230,-80},
+  connect(PIPar.k, gaiK.u) annotation (Line(points={{182,16},{194,16},{194,-10},
+          {198,-10}}, color={0,0,127}));
+  connect(gaiK.y, samk.u) annotation (Line(points={{222,-10},{230,-10},{230,-80},
           {-160,-80},{-160,-200},{-142,-200}}, color={0,0,127}));
   connect(PIPar.Ti, samTi.u) annotation (Line(points={{182,4},{240,4},{240,-110},
           {-230,-110},{-230,-230},{-182,-230}}, color={0,0,127}));
@@ -287,11 +296,11 @@ equation
           -200},{238,-200}}, color={255,0,255}));
   connect(inTunPro.u, triTun) annotation (Line(points={{58,-140},{40,-140},{40,-240},
           {100,-240},{100,-300}}, color={255,0,255}));
-  connect(rel.trigger, triTun) annotation (Line(points={{-78,-42},{-78,-170},{40,
-          -170},{40,-240},{100,-240},{100,-300}}, color={255,0,255}));
-  connect(resPro.trigger, triTun)
-    annotation (Line(points={{-22,-56},{-40,-56},{-40,-170},{40,-170},{40,-240},
-        {100,-240},{100,-300}}, color={255,0,255}));
+  connect(rel.trigger, inTunPro.y) annotation (Line(points={{-78,-42},{-78,-170},{82,
+          -170},{82,-140}}, color={255,0,255}));
+  connect(resPro.trigger, inTunPro.y)
+    annotation (Line(points={{-22,-56},{-40,-56},{-40,-170},{82,-170},{82,-140}},
+        color={255,0,255}));
   connect(nand.y, assMes1.u)
     annotation (Line(points={{222,-140},{238,-140}}, color={255,0,255}));
   connect(nand.u2, edgReq.y)
@@ -346,12 +355,14 @@ equation
     annotation (Line(points={{102,110},{158,110}}, color={255,0,255}));
   connect(greThr.y, nand1.u1)
     annotation (Line(points={{22,110},{78,110}}, color={255,0,255}));
-  connect(sam_u_s.trigger, triTun) annotation (Line(points={{-130,118},{-130,-140},
-          {40,-140},{40,-240},{100,-240},{100,-300}}, color={255,0,255}));
+  connect(sam_u_s.trigger, inTunPro.y) annotation (Line(points={{-130,118},{-130,-120},
+          {82,-120},{82,-140}}, color={255,0,255}));
   connect(abs2.y, greThr.u)
     annotation (Line(points={{-18,110},{-2,110}}, color={0,0,127}));
-  connect(nand1.u2, triTun) annotation (Line(points={{78,102},{40,102},{40,-240},
-          {100,-240},{100,-300}}, color={255,0,255}));
+  connect(inTunPro.y, preInTun.u)
+    annotation (Line(points={{82,-140},{90,-140},{90,102},{38,102}}, color={255,0,255}));
+  connect(preInTun.y, nand1.u2)
+    annotation (Line(points={{62,102},{78,102}}, color={255,0,255}));
   connect(falEdg.u, nand1.y) annotation (Line(points={{-222,50},{-240,50},{-240,
           80},{120,80},{120,110},{102,110}}, color={255,0,255}));
   connect(falEdg.y, or2.u1)
@@ -362,8 +373,8 @@ equation
           -146},{58,-146}}, color={255,0,255}));
   connect(conProMod.triEnd, resPro.triEnd)
     annotation (Line(points={{76,-2},{76,-58},{2,-58}},  color={255,0,255}));
-  connect(PIDPar.k, samk.u) annotation (Line(points={{182,-33},{230,-33},{230,-80},
-          {-160,-80},{-160,-200},{-142,-200}}, color={0,0,127}));
+  connect(PIDPar.k, gaiK.u) annotation (Line(points={{182,-33},{194,-33},{194,-10},
+          {198,-10}}, color={0,0,127}));
   connect(PIDPar.Td, samTd.u) annotation (Line(points={{182,-47},{210,-47},{210,
           -70},{-260,-70},{-260,-260},{-222,-260}}, color={0,0,127}));
   connect(conProMod.tunSta, and2.u2) annotation (Line(points={{82,2},{104,2},{104,
@@ -540,6 +551,15 @@ Department of Automatic Control, Lund University.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>y_reset</code> to <code>con</code>, scaled tuned control gain
+by <code>yMax - yMin</code>, and connected latched status <code>inTunPro.y</code> to
+<code>rel.trigger</code>, <code>resPro.trigger</code>, <code>sam_u_s.trigger</code>, and
+<code>nand1.u2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 10, 2025, by Michael Wetter:<br/>
 Removed parameter <code>u_s_start</code> as it does not influence the auto-tuning.

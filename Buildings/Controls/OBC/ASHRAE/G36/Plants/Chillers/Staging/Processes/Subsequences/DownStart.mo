@@ -211,6 +211,15 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Latch lat2 if need_reduceChillerDemand
     "Maintain ON signal when chiller demand has been limited"
     annotation (Placement(transformation(extent={{20,140},{40,160}})));
+  Buildings.Controls.OBC.CDL.Logical.And andDemRed if need_reduceChillerDemand
+    "Check if stage-down demand reduction is active and complete"
+    annotation (Placement(transformation(extent={{2,150},{14,162}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notStaDow if need_reduceChillerDemand
+    "True when not in stage-down process"
+    annotation (Placement(transformation(extent={{-40,136},{-28,148}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrLat2 if need_reduceChillerDemand
+    "Clear demand-reduction latch when stage-down is inactive or cleared"
+    annotation (Placement(transformation(extent={{-14,136},{-2,148}})));
   Buildings.Controls.OBC.CDL.Logical.Latch lat3 if not have_airCoo
     "Maintain ON signal when chiller head control has been enabled"
     annotation (Placement(transformation(extent={{60,-38},{80,-18}})));
@@ -344,8 +353,13 @@ equation
   connect(lat1.y, enaHeaCon.uUpsDevSta)
     annotation (Line(points={{82,50},{100,50},{100,36},{-10,36},{-10,4},{-2,4}},
       color={255,0,255}));
-  connect(chiDemRed.yChiDemRed, lat2.u)
-    annotation (Line(points={{2,166},{10,166},{10,150},{18,150}},
+  connect(uStaDow, andDemRed.u1)
+    annotation (Line(points={{-180,210},{-140,210},{-140,160},{0,160}},
+      color={255,0,255}));
+  connect(chiDemRed.yChiDemRed, andDemRed.u2)
+    annotation (Line(points={{2,166},{0,166},{0,152}}, color={255,0,255}));
+  connect(andDemRed.y, lat2.u)
+    annotation (Line(points={{16,156},{18,156},{18,150}},
       color={255,0,255}));
   connect(lat2.y, minBypRes.uUpsDevSta)
     annotation (Line(points={{42,150},{50,150},{50,118},{58,118}},
@@ -363,8 +377,16 @@ equation
           192},{-102,192}},   color={255,0,255}));
   connect(minChiWatSet.yChiWatMinFloSet, yChiWatMinFloSet)
     annotation (Line(points={{22,70},{200,70}}, color={0,0,127}));
-  connect(clr, lat2.clr)
-    annotation (Line(points={{-180,50},{-130,50},{-130,144},{18,144}},
+  connect(uStaDow, notStaDow.u)
+    annotation (Line(points={{-180,210},{-140,210},{-140,142},{-42,142}},
+      color={255,0,255}));
+  connect(clr, clrLat2.u1)
+    annotation (Line(points={{-180,50},{-130,50},{-130,146},{-16,146}},
+      color={255,0,255}));
+  connect(notStaDow.y, clrLat2.u2)
+    annotation (Line(points={{-26,142},{-16,142},{-16,138}}, color={255,0,255}));
+  connect(clrLat2.y, lat2.clr)
+    annotation (Line(points={{0,142},{18,142},{18,144}},
       color={255,0,255}));
   connect(clr, lat1.clr)
     annotation (Line(points={{-180,50},{-130,50},{-130,44},{58,44}},
@@ -613,6 +635,12 @@ for more descriptions.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated <code>lat2</code> with <code>uStaDow</code> and cleared <code>lat2</code> when <code>uStaDow</code> is false so demand reduction is not bypassed at stage-down start.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 19, 2019, by Jianjun Hu:<br/>
 First implementation.

@@ -514,7 +514,18 @@ block Controller "Controller for constant-volume parallel fan-powered terminal u
     if venStd == Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.California_Title_24
     "Output the minimum outdoor airflow rate setpoint, when using Title 24"
     annotation (Placement(transformation(extent={{-100,120},{-80,140}})));
+protected
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant zerHeaValReq(
+    final k=0)
+    if heaCoi <> Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
+    "Zero hot water reset request when not using water-based heating coil";
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant zerHotWatPlaReq(
+    final k=0)
+    if heaCoi <> Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
+    "Zero hot water plant request when not using water-based heating coil";
 equation
+  connect(zerHeaValReq.y, yHeaValResReq);
+  connect(zerHotWatPlaReq.y, yHotWatPlaReq);
   connect(TZon, timSup.TZon) annotation (Line(points={{-260,320},{-222,320},{-222,
           296},{-202,296}}, color={0,0,127}));
   connect(TCooSet, timSup.TSet) annotation (Line(points={{-260,290},{-228,290},{
@@ -654,8 +665,8 @@ equation
                                   color={255,127,0}));
   connect(damVal.y1Fan, setOve.u1Fan) annotation (Line(points={{42,1},{54,1},{54,
           -79},{78,-79}}, color={255,0,255}));
-  connect(damVal.y1Fan, ala.u1FanCom) annotation (Line(points={{42,1},{54,1},{
-          54,-245},{158,-245}},
+  connect(setOve.y1Fan, ala.u1FanCom) annotation (Line(points={{102,-76},{114,-76},{
+          114,-245},{158,-245}},
                              color={255,0,255}));
   connect(damVal.THeaDisSet, ala.TDisSet) annotation (Line(points={{42,11},{58,
           11},{58,-261},{158,-261}},
@@ -972,6 +983,14 @@ Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.ParallelFanCVF.Subsequences.Over
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Assigned zero to <code>yHeaValResReq</code> and <code>yHotWatPlaReq</code> when
+<code>heaCoi</code> is not water-based, and connected <code>setOve.y1Fan</code> to
+<code>ala.u1FanCom</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

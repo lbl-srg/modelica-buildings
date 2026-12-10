@@ -38,7 +38,7 @@ model GeneralizedSensor "Sensor for power, voltage and current"
     each final quantity="Power",
     each final unit="W")=
       Buildings.Electrical.PhaseSystems.OnePhase.phasePowers_vi(v=terminal_n.v, i=terminal_n.i)
-    "Phase powers"
+    "Total three-phase active and reactive power"
       annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
@@ -55,11 +55,21 @@ equation
   annotation (defaultComponentName="sen",
   Documentation(info="<html>
 <p>
-Ideal sensor that measures power, voltage and current.
-The two components of the power <i>S</i> are the active and reactive power.
+Ideal sensor that measures three-phase balanced power, voltage, and current.
+Output <code>V</code> is the RMS line-to-line voltage, output <code>I</code> is
+the power-invariant <i>dq</i> current norm equal to <i>&radic;3</i> times the
+RMS phase current, and <code>S = {P, Q}</code> contains the total three-phase
+active and reactive power.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Clarified three-phase balanced scaling of <code>V</code>, <code>I</code>, and
+<code>S</code> in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 24, 2014, by Michael Wetter:<br/>
 Moved assignments outside of equation section to avoid mixing

@@ -56,7 +56,7 @@ model FlowDistribution
     final min=0,
     displayUnit="Pa") = dp_nominal/2
     "Pressure difference set point for ConstantDp or at zero flow for LinearHead"
-    annotation (Dialog(enable=typCtr == Type_ctr.ConstantDp));
+    annotation (Dialog(enable=typCtr == Type_ctr.ConstantDp or typCtr == Type_ctr.LinearHead));
   parameter Modelica.Units.SI.MassFlowRate mUni_flow_nominal[:](each final min=
         0) = fill(m_flow_nominal/nUni, nUni)
     "Mass flow rate of each connected unit at nominal conditions" annotation (
@@ -166,11 +166,14 @@ model FlowDistribution
       if have_pum then
         mReq_flow
       else
-        mReq_flow .* senMasFlo.m_flow/Buildings.Utilities.Math.Functions.smoothLimit(
-          x=mReqTot_flow,
-          l=m_flow_small,
-          u=senMasFlo.m_flow,
-          deltaX=m_flow_small))
+        mReq_flow .* senMasFlo.m_flow/
+          Buildings.Utilities.Math.Functions.smoothMax(
+            x1=Buildings.Utilities.Math.Functions.smoothMax(
+              x1=mReqTot_flow,
+              x2=senMasFlo.m_flow,
+              deltaX=m_flow_small/2),
+            x2=m_flow_small,
+            deltaX=m_flow_small/2))
     "Actual supplied mass flow rate"
     annotation (Placement(transformation(extent={{-90,150},{-70,170}})));
   Modelica.Blocks.Sources.RealExpression QAct_flow[nUni](
@@ -295,6 +298,8 @@ model FlowDistribution
     "Supply temperature"
     annotation (Placement(transformation(extent={{-30,-10},{-10,10}})));
 protected
+  constant Real kUniConHeaCoo(final unit="1/W")=1
+    "Constant for unit conversion";
   final parameter Modelica.Units.SI.MassFlowRate mDis_flow_nominal[nUni]={sum(
       mUni_flow_nominal[i:nUni]) for i in 1:nUni}
     "Distribution flow rate between each connected unit at nominal conditions";
@@ -309,7 +314,7 @@ protected
   Modelica.Units.SI.PressureDifference dpDis[nUni]=(mDis_flow ./ kDis) .^ 2
     "Pressure drop between each connected unit (supply line)";
   Modelica.Units.SI.PressureDifference dpPum(displayUnit="Pa") = if typCtr ==
-    Type_ctr.LinearHead then dpMin + mPum_flow/m_flow_nominal*dp_nominal
+    Type_ctr.LinearHead then dpMin + mPum_flow/m_flow_nominal*(dp_nominal - dpMin)
      elseif typCtr == Type_ctr.ConstantDp then 2*sum(dpDis) + dpMin +
     dpVal_nominal else dp_nominal "Pump head";
   Modelica.Units.SI.MassFlowRate mPum_flow=if typCtr == Type_ctr.ConstantFlow
@@ -320,6 +325,10 @@ protected
     X=Medium.X_default);
   parameter Modelica.Units.SI.Density rho_default=Medium.density(sta_default)
     "Density, used to compute fluid volume";
+  Modelica.Blocks.Math.Gain uniConHeaCoo(
+    final k=kUniConHeaCoo)
+    "Unit conversion for input to heater and cooler model"
+    annotation (Placement(transformation(extent={{16,50},{36,70}})));
 initial equation
   assert(
     nPorts_a1 == nPorts_b1,
@@ -365,8 +374,10 @@ equation
     annotation (Line(points={{-28,140},{120,140}},color={0,0,127}));
   connect(QAct_flow.y,Q_flowSum.u)
     annotation (Line(points={{-69,140},{-52,140}},color={0,0,127}));
-  connect(Q_flowSum.y,heaCoo.u)
-    annotation (Line(points={{-28,140},{40,140},{40,6},{44,6}},color={0,0,127}));
+  connect(Q_flowSum.y, uniConHeaCoo.u)
+    annotation (Line(points={{-28,140},{8,140},{8,60},{14,60}}, color={0,0,127}));
+  connect(uniConHeaCoo.y, heaCoo.u)
+    annotation (Line(points={{37,60},{40,60},{40,6},{44,6}}, color={0,0,127}));
   connect(reaRep.y,sou_m_flow.T_in)
     annotation (Line(points={{42,160},{54,160},{54,204},{58,204}},color={0,0,127}));
   connect(port_a,val.port_1)
@@ -635,6 +646,12 @@ src=\"modelica://Buildings/Resources/Images/DHC/Loads/FlowDistribution2.png\"/>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected flow-limiting denominator in <code>mAct_flow</code> when <code>have_pum=false</code>, corrected slope in <code>dpPum</code> for <code>LinearHead</code>, and added unit conversion <code>uniConHeaCoo</code> for <code>heaCoo.u</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 30, 2022, by Hongxiang Fu:<br/>
 Swapped the pump models for preconfigured versions and removed the pump curve

@@ -94,7 +94,8 @@ model ChilledWaterPumpSpeed
     final controllerType=controllerType,
     final Ti=Ti,
     final k=k,
-    final Td=Td)
+    final Td=Td,
+    final y_reset=criPoiSpe)
     "PID controller of pump speed"
     annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant dpSetSca(final k=1)
@@ -118,6 +119,18 @@ model ChilledWaterPumpSpeed
 protected
   final parameter Integer numPum=2
     "Number of chilled water pumps";
+  Buildings.Controls.OBC.CDL.Logical.Timer timOn(final t=1e-3)
+    "Short timer to generate reset pulse on plant enable";
+  Buildings.Controls.OBC.CDL.Logical.Not notTimOn
+    "Negate elapsed enable timer";
+  Buildings.Controls.OBC.CDL.Logical.And pulOn
+    "Pulse when plant is enabled";
+  Buildings.Controls.OBC.CDL.Logical.Timer timTwo(final t=1e-3)
+    "Short timer to generate reset pulse when second pump starts";
+  Buildings.Controls.OBC.CDL.Logical.Not notTimTwo
+    "Negate elapsed two-pump timer";
+  Buildings.Controls.OBC.CDL.Logical.And pulTwo
+    "Pulse when second pump starts";
 equation
   connect(pumStaCon.masFloPum,masFloPum)
     annotation (Line(points={{8,4},{0,4},{0,20},{-120,20}},      color={0,0,127}));
@@ -145,10 +158,16 @@ equation
     annotation (Line(points={{82,0},{120,0}}, color={0,0,127}));
   connect(on, pumStaCon.on) annotation (Line(points={{-120,80},{4,80},{4,8},{8,
           8}}, color={255,0,255}));
-  connect(twoPum.y, orRes.u2) annotation (Line(points={{-12,-50},{-20,-50},{-20,
-          -90},{-70,-90},{-70,-78},{-62,-78}}, color={255,0,255}));
-  connect(on, orRes.u1) annotation (Line(points={{-120,80},{-90,80},{-90,-70},{
-          -62,-70}}, color={255,0,255}));
+  connect(on, timOn.u);
+  connect(timOn.passed, notTimOn.u);
+  connect(on, pulOn.u1);
+  connect(notTimOn.y, pulOn.u2);
+  connect(pulOn.y, orRes.u1);
+  connect(twoPum.y, timTwo.u);
+  connect(timTwo.passed, notTimTwo.u);
+  connect(twoPum.y, pulTwo.u1);
+  connect(notTimTwo.y, pulTwo.u2);
+  connect(pulTwo.y, orRes.u2);
   connect(orRes.y, conPID.trigger) annotation (Line(points={{-38,-70},{-36,-70},
           {-36,-12}}, color={255,0,255}));
   annotation (
@@ -192,6 +211,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Converted <code>on</code> and <code>twoPum.y</code> into short reset pulses for <code>orRes</code> and set <code>conPID.y_reset</code> to <code>criPoiSpe</code> so that staging on the second pump resets the controller output.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 9, 2023, by Hongxiang Fu:<br/>
 Restricted this block to a two-pump configuration as intended.

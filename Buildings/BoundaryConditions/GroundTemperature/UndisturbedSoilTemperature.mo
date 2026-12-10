@@ -101,7 +101,7 @@ where: <br>
 <i>&alpha;</i> = soil thermal diffusivity (assumed constant throughout the year), <br>
 <i>t</i> = time, <br>
 <i>T<sub>ms</sub></i> = mean annual surface temperature, <br>
-<i>A<sub>s</sub></i> = temperature amplitude throughout the year (max - min), <br>
+<i>A<sub>s</sub></i> = temperature amplitude throughout the year (max - min)/2, <br>
 <i>t<sub>lag</sub></i> = phase lag of the surface temperature sinusoid
 </p>
 
@@ -141,6 +141,12 @@ ASCE (1996). <i>Cold Regions Utilities Monograph</i>. D.W. Smith, Technical Edit
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected definition of surface temperature amplitude <i>A<sub>s</sub></i> in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 17, 2021, by Baptiste Ravache:<br/>
 First implementation.

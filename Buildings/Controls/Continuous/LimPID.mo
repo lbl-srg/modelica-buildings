@@ -165,7 +165,8 @@ protected
    annotation (Placement(transformation(
           extent={{30,-10},{50,10}})));
 
-  Modelica.Blocks.Math.Gain gainTrack(k=1/(k*Ni)) if with_I
+  Modelica.Blocks.Math.Gain gainTrack(
+    k=if k > Modelica.Constants.small then 1/(k*Ni) else 0) if with_I
     "Gain for anti-windup compensation"
     annotation (
       Placement(transformation(extent={{60,-80},{40,-60}})));
@@ -179,7 +180,7 @@ protected
 
 
   Modelica.Blocks.Sources.RealExpression intRes(
-    final y=y_reset_internal/k - addPID.u1 - addPID.u2)
+    final y=(if k > Modelica.Constants.small then y_reset_internal/k else 0) - addPID.u1 - addPID.u2)
     if reset <> Buildings.Types.Reset.Disabled
     "Signal source for integrator reset"
     annotation (Placement(transformation(extent={{-80,-90},{-60,-70}})));
@@ -442,6 +443,12 @@ American Society of Heating Refrigerating and Air-Conditioning Engineers Inc. At
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded divisions by <code>k</code> in <code>gainTrack</code> and <code>intRes</code> when <code>k</code> is zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 1, 2020, by Michael Wetter:<br/>
 Corrected wrong convention of reverse and direct action.<br/>

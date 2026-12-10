@@ -35,7 +35,7 @@ block Setpoints
   parameter Real VCooMax_flow(unit="m3/s")=0.025
     "Design zone cooling maximum airflow rate"
     annotation (__cdl(ValueInReference=false),
-                Dialog(enable=have_CO2Sen and (have_parFanPowUni or have_typTerUni), group="Design conditions"));
+                Dialog(enable=have_CO2Sen and not have_SZVAV, group="Design conditions"));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u1Win if have_winSen
     "Window status, normally closed (true), when windows open, it becomes false"
@@ -172,7 +172,7 @@ protected
     "Convert boolean to real"
     annotation (Placement(transformation(extent={{-160,10},{-140,30}})));
   Buildings.Controls.OBC.CDL.Reals.Line zonOccMin2
-    if have_CO2Sen and have_typTerUni
+    if have_CO2Sen and not (have_SZVAV or have_parFanPowUni)
     "Zone occupied minimum flow when the system has typical terminal units"
     annotation (Placement(transformation(extent={{120,-150},{140,-130}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant zonMinFlo(
@@ -181,12 +181,12 @@ protected
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant zonCooMaxFlo(
     final k=VCooMax_flow)
-    if have_CO2Sen and (have_typTerUni or have_parFanPowUni)
+    if have_CO2Sen and not have_SZVAV
     "Zone cooling maximum airflow"
     annotation (Placement(transformation(extent={{-280,-158},{-260,-138}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant hal(
     final k=0.5)
-    if have_CO2Sen and (have_typTerUni or have_parFanPowUni) "Constant value"
+    if have_CO2Sen and not have_SZVAV "Constant value"
     annotation (Placement(transformation(extent={{-160,-110},{-140,-90}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant cooSta(
     final k=Buildings.Controls.OBC.ASHRAE.G36.Types.ZoneStates.cooling)
@@ -206,9 +206,13 @@ protected
     "Maximum airflow set point for CO2"
     annotation (Placement(transformation(extent={{-160,-220},{-140,-200}})));
   Buildings.Controls.OBC.CDL.Reals.Line zonOccMin3
-    if have_CO2Sen and have_parFanPowUni
+    if have_CO2Sen and have_parFanPowUni and not have_SZVAV
     "Zone occupied minimum flow when the system has parallel fan-powered terminal unit"
     annotation (Placement(transformation(extent={{120,-200},{140,-180}})));
+  Buildings.Controls.OBC.CDL.Reals.Max max2
+    if have_CO2Sen and have_parFanPowUni and not have_SZVAV
+    "Ensure CO2 reset upper airflow bound is at least VMin_flow"
+    annotation (Placement(transformation(extent={{-100,-220},{-80,-200}})));
   Buildings.Controls.OBC.CDL.Reals.Line zonOccMin4 if have_SZVAV
     "Zone minimum outdoor flow when it is the single zone VAV system"
     annotation (Placement(transformation(extent={{120,-310},{140,-290}})));
@@ -272,12 +276,12 @@ equation
     annotation (Line(points={{62,130},{320,130}}, color={0,0,127}));
   connect(zonAbsMin.y, VZonAbsMin_flow)
     annotation (Line(points={{62,250},{320,250}}, color={0,0,127}));
-  connect(notOcc.y, zonOccMin.u2) annotation (Line(points={{-158,210},{-120,210},
-          {-120,60},{238,60}}, color={255,0,255}));
-  connect(gai.y, zonOccMin.u1) annotation (Line(points={{-78,230},{-40,230},{-40,
-          68},{238,68}}, color={0,0,127}));
-  connect(zer1.y, zonOccMin1.u1) annotation (Line(points={{-78,280},{20,280},{20,
+  connect(notOcc.y, zonOccMin1.u2) annotation (Line(points={{-158,210},{-120,210},
+          {-120,40},{178,40}}, color={255,0,255}));
+  connect(gai.y, zonOccMin1.u1) annotation (Line(points={{-78,230},{-40,230},{-40,
           48},{178,48}}, color={0,0,127}));
+  connect(zer1.y, zonOccMin.u1) annotation (Line(points={{-78,280},{20,280},{20,
+          68},{238,68}}, color={0,0,127}));
   connect(zonOccMin1.y, zonOccMin.u3) annotation (Line(points={{202,40},{220,40},
           {220,52},{238,52}}, color={0,0,127}));
   connect(uOpeMod, inOccMod.u1)
@@ -334,7 +338,11 @@ equation
           -186},{118,-186}}, color={0,0,127}));
   connect(hal.y, zonOccMin3.x2) annotation (Line(points={{-138,-100},{-100,-100},
           {-100,-194},{118,-194}}, color={0,0,127}));
-  connect(maxFloCO2.y, zonOccMin3.f2) annotation (Line(points={{-138,-210},{-60,
+  connect(maxFloCO2.y, max2.u1)
+    annotation (Line(points={{-138,-210},{-102,-204}}, color={0,0,127}));
+  connect(zonMinFlo.y, max2.u2) annotation (Line(points={{-58,0},{-110,0},{-110,
+          -216},{-102,-216}}, color={0,0,127}));
+  connect(max2.y, zonOccMin3.f2) annotation (Line(points={{-78,-210},{-60,
           -210},{-60,-198},{118,-198}}, color={0,0,127}));
   connect(co2Con.y, zonOccMin4.u) annotation (Line(points={{-58,-50},{-20,-50},{
           -20,-300},{118,-300}}, color={0,0,127}));
@@ -358,8 +366,8 @@ equation
           250},{38,250}}, color={255,0,255}));
   connect(con.y, zonDesMin.u2) annotation (Line(points={{-158,290},{-140,290},{-140,
           130},{38,130}}, color={255,0,255}));
-  connect(con.y, zonOccMin1.u2) annotation (Line(points={{-158,290},{-140,290},{
-          -140,40},{178,40}}, color={255,0,255}));
+  connect(con.y, zonOccMin.u2) annotation (Line(points={{-158,290},{-140,290},{
+          -140,60},{238,60}}, color={255,0,255}));
   connect(con1.y, notOcc.u) annotation (Line(points={{-258,230},{-240,230},{-240,
           210},{-182,210}}, color={255,0,255}));
   connect(zonMinFlo.y, gai1.u)
@@ -380,8 +388,8 @@ equation
     annotation (Line(points={{-158,250},{38,250}}, color={255,0,255}));
   connect(winOpe.y, zonDesMin.u2) annotation (Line(points={{-158,250},{-140,250},
           {-140,130},{38,130}}, color={255,0,255}));
-  connect(winOpe.y, zonOccMin1.u2) annotation (Line(points={{-158,250},{-140,250},
-          {-140,40},{178,40}}, color={255,0,255}));
+  connect(winOpe.y, zonOccMin.u2) annotation (Line(points={{-158,250},{-140,250},
+          {-140,60},{238,60}}, color={255,0,255}));
 annotation (defaultComponentName="minFlo",
   Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),
         graphics={
@@ -552,12 +560,12 @@ noted in below section.
 <h4>Occupied minimum airflow modification</h4>
 <ol>
 <li>
-If the zone has an occupancy sensor, the minimum airflow <code>VOccZonMin_flow</code>
-shall be equal to 25% of the <code>VAreMin_flow</code> when the room is unpopulated.
-</li>
-<li>
 If the zone has a window switch, the minimum airflow <code>VOccZonMin_flow</code>
 shall be zero when the window is open.
+</li>
+<li>
+If the zone has an occupancy sensor, the minimum airflow <code>VOccZonMin_flow</code>
+shall be equal to 25% of the <code>VAreMin_flow</code> when the room is unpopulated.
 </li>
 <li>
 If the zone has a CO2 sensor:
@@ -631,6 +639,15 @@ If there is no CO2 sensor, the minimum outdoor air setpoint should be <code>VZon
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gave the open-window zero-airflow override higher priority than the occupancy
+sensor on <code>VOccZonMin_flow</code>, enabled <code>zonOccMin2</code> when
+<code>have_CO2Sen</code> is true with default terminal unit flags, and bounded the
+parallel-fan CO2 reset upper airflow limit from below by <code>VMin_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 22, 2022, by Jianjun Hu:<br/>
 First implementation.

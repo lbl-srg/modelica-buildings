@@ -23,7 +23,7 @@ model StorageTankWithExternalHeatExchanger
   Buildings.Fluid.Sources.Boundary_pT souCol(
     nPorts=2,
     redeclare package Medium = Medium,
-    T(displayUnit="degC") = 283.15) "Source of domestic cold water"
+    T(displayUnit="degC") = TCol) "Source of domestic cold water"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=90,
         origin={-32,-50})));
@@ -122,6 +122,12 @@ with a prescribed temperature lift.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>TCol</code> to <code>souCol</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 15, 2023, by David Blum:<br/>
 Add heater with constant dT as heat source.

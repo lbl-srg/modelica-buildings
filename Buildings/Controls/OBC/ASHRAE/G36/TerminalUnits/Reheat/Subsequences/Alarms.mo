@@ -40,7 +40,7 @@ block Alarms "Generate alarms of terminal unit with reheat"
     annotation (__cdl(ValueInReference=true));
   parameter Real floHys(
     final quantity="VolumeFlowRate",
-    final unit="m3/s")=0.05
+    final unit="m3/s")=0.01*VCooMax_flow
     "Near zero flow rate, below which the flow rate or difference will be seen as zero"
     annotation (__cdl(ValueInReference=false), Dialog(tab="Advanced"));
   parameter Real dTHys(
@@ -502,20 +502,18 @@ equation
           -200,-350},{-182,-350}}, color={0,0,127}));
   connect(addPar1.y, les2.u2) annotation (Line(points={{-158,-350},{-140,-350},{
           -140,-318},{-122,-318}}, color={0,0,127}));
-  connect(les1.y, truDel4.u)
-    annotation (Line(points={{-98,-240},{-82,-240}}, color={255,0,255}));
-  connect(les2.y, truDel5.u)
-    annotation (Line(points={{-98,-310},{-82,-310}}, color={255,0,255}));
-  connect(truDel4.y, and6.u1)
-    annotation (Line(points={{-58,-240},{-42,-240}}, color={255,0,255}));
+  connect(les1.y, and6.u1)
+    annotation (Line(points={{-98,-240},{-42,-240}}, color={255,0,255}));
+  connect(les2.y, and8.u1)
+    annotation (Line(points={{-98,-310},{-42,-310}}, color={255,0,255}));
+  connect(truDel4.y, and7.u1)
+    annotation (Line(points={{-58,-240},{-2,-240}}, color={255,0,255}));
   connect(conInt2.y, lowTemAla.u1) annotation (Line(points={{102,-200},{120,-200},
           {120,-232},{138,-232}}, color={255,127,0}));
   connect(not6.y, assMes4.u)
     annotation (Line(points={{162,-280},{178,-280}}, color={255,0,255}));
-  connect(truDel5.y, and8.u1)
-    annotation (Line(points={{-58,-310},{-42,-310}}, color={255,0,255}));
-  connect(and8.y, and9.u1) annotation (Line(points={{-18,-310},{-2,-310}},
-                      color={255,0,255}));
+  connect(truDel5.y, and9.u1)
+    annotation (Line(points={{-58,-310},{-2,-310}}, color={255,0,255}));
   connect(booToInt4.y, lowTemAla.u3) annotation (Line(points={{102,-310},{120,
           -310},{120,-248},{138,-248}}, color={255,127,0}));
   connect(not7.y, assMes5.u)
@@ -588,8 +586,6 @@ equation
     annotation (Line(points={{-260,30},{-102,30}}, color={255,127,0}));
   connect(occMod.y, isOcc.u2) annotation (Line(points={{-138,-30},{-120,-30},{-120,
           22},{-102,22}}, color={255,127,0}));
-  connect(and6.y, and7.u1)
-    annotation (Line(points={{-18,-240},{-2,-240}}, color={255,0,255}));
   connect(truDel3.y, booToInt3.u)
     annotation (Line(points={{62,0},{138,0}}, color={255,0,255}));
   connect(truDel3.y, not5.u) annotation (Line(points={{62,0},{80,0},{80,-40},{
@@ -632,21 +628,25 @@ equation
           {-10,-8},{-2,-8}}, color={255,0,255}));
   connect(gre2.y, leaValAla1.u2) annotation (Line(points={{-118,-140},{-10,-140},
           {-10,-118},{-2,-118}}, color={255,0,255}));
-  connect(and7.y, and15.u1)
-    annotation (Line(points={{22,-240},{38,-240}}, color={255,0,255}));
-  connect(and9.y, and14.u1)
-    annotation (Line(points={{22,-310},{38,-310}}, color={255,0,255}));
-  connect(and14.y, booToInt4.u)
-    annotation (Line(points={{62,-310},{78,-310}}, color={255,0,255}));
-  connect(and15.y, lowTemAla.u2)
-    annotation (Line(points={{62,-240},{138,-240}}, color={255,0,255}));
+  connect(and6.y, and15.u1)
+    annotation (Line(points={{-18,-240},{38,-240}}, color={255,0,255}));
+  connect(and8.y, and14.u1)
+    annotation (Line(points={{-18,-310},{38,-310}}, color={255,0,255}));
+  connect(and15.y, truDel4.u)
+    annotation (Line(points={{62,-240},{-82,-240}}, color={255,0,255}));
+  connect(and14.y, truDel5.u)
+    annotation (Line(points={{62,-310},{-82,-310}}, color={255,0,255}));
+  connect(and9.y, booToInt4.u)
+    annotation (Line(points={{22,-310},{78,-310}}, color={255,0,255}));
+  connect(and7.y, lowTemAla.u2)
+    annotation (Line(points={{22,-240},{138,-240}}, color={255,0,255}));
   connect(isOcc.y, and15.u2) annotation (Line(points={{-78,30},{30,30},{30,-248},
           {38,-248}}, color={255,0,255}));
   connect(isOcc.y, and14.u2) annotation (Line(points={{-78,30},{30,30},{30,-318},
           {38,-318}}, color={255,0,255}));
-  connect(and15.y, not6.u) annotation (Line(points={{62,-240},{70,-240},{70,
+  connect(and7.y, not6.u) annotation (Line(points={{22,-240},{70,-240},{70,
           -280},{138,-280}}, color={255,0,255}));
-  connect(and14.y, not7.u) annotation (Line(points={{62,-310},{70,-310},{70,
+  connect(and9.y, not7.u) annotation (Line(points={{22,-310},{70,-310},{70,
           -350},{138,-350}}, color={255,0,255}));
 annotation (defaultComponentName="ala",
   Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),
@@ -795,6 +795,12 @@ on (<code>u1Fan=true</code>), generate a Level 4 alarm.
 </p>
 </html>",revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated low discharge temperature conditions with <code>fanHotPlaOn</code> and <code>isOcc</code> upstream of delay blocks <code>truDel4</code> and <code>truDel5</code>, and scaled default <code>floHys</code> with <code>VCooMax_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>
 Because of the removal of <code>Logical.And3</code> based on ASHRAE 231P,

@@ -24,11 +24,11 @@ equation
   if C>0 and use_C then
     C*der(Vc) = terminal_p.i[1] + terminal_n.i[1];
   else
-    Vc = 0.5*(terminal_p.v[1] - terminal_p.v[2] + terminal_n.v[1] - terminal_n.v[2]);
+    terminal_p.i[1] + terminal_n.i[1] = 0;
   end if;
 
   terminal_p.v[2] = terminal_n.v[2];
-  terminal_p.i[2] + terminal_n.i[2] = 0;
+  sum(terminal_p.i) + sum(terminal_n.i) = 0;
 
   // Joule losses
   LossPower = R_actual/2*terminal_p.i[1]^2 + R_actual/2*terminal_n.i[1]^2;
@@ -70,6 +70,14 @@ presence of the capacitive effect.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Enforced zero net current across all four terminal conductors so capacitor
+current returns on the negative conductor, and set zero shunt capacitor current
+when capacitance is disabled to avoid a singularity at zero resistance.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 19, 2015, by Michael Wetter:<br/>
 Removed redeclaration of phase system in <code>Terminal_n</code> and

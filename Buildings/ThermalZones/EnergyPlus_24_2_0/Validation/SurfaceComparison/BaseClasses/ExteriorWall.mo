@@ -6,17 +6,15 @@ model ExteriorWall "Model of an exterior wall with Spawn-controlled surface cond
 
   parameter Modelica.Units.SI.Area A "Wall area";
 
-  replaceable parameter Buildings.HeatTransfer.Data.OpaqueConstructions.Generic
-    layers "Construction definition from Data.OpaqueConstructions"
-  annotation (choicesAllMatching=true, Placement(transformation(extent={{60,60},
-          {80,80}})));
-
   Buildings.ThermalZones.EnergyPlus_24_2_0.ZoneSurface sur(surfaceName=surNam)
     "Wall interior surface"
     annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
   Buildings.HeatTransfer.Conduction.MultiLayer walCon(
     A=A,
-    layers=layers) "Wall construction"
+    layers=layers,
+    steadyStateInitial=steadyStateInitial,
+    T_a_start=T_a_start,
+    T_b_start=T_b_start) "Wall construction"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
@@ -89,28 +87,35 @@ equation
           fillColor={238,46,47},
           fillPattern=FillPattern.Solid)}),                      Diagram(
         coordinateSystem(preserveAspectRatio=false)),
-    Documentation(revisions="<html>
+    Documentation(info="<html>
+<p>
+This is a validation model of the heat transfer through an exterior wall connected
+to an EnergyPlus zone heat balance through a
+<a href=\"modelica://Buildings.ThermalZones.EnergyPlus_24_2_0.ZoneSurface\">
+Buildings.ThermalZones.EnergyPlus_24_2_0.ZoneSurface</a> object on the interior surface and a
+<a href=\"modelica://Buildings.ThermalZones.EnergyPlus_24_2_0.OutputVariable\">
+Buildings.ThermalZones.EnergyPlus_24_2_0.OutputVariable</a> object that reads the EnergyPlus outside face conduction heat transfer rate.
+</p>
+<p>
+Because the exterior surface heat flow rate is computed by EnergyPlus from the construction in the input data file,
+<code>layers</code> and <code>A</code> must match the EnergyPlus construction.
+To substitute EnergyPlus conduction on both faces of an opaque construction, use
+<a href=\"modelica://Buildings.ThermalZones.EnergyPlus_24_2_0.OpaqueConstruction\">
+Buildings.ThermalZones.EnergyPlus_24_2_0.OpaqueConstruction</a> instead.
+</p>
+</html>",
+      revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed duplicate declaration of <code>layers</code>, propagated initialization parameters to <code>walCon</code>, and updated documentation of <code>extSurHea</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 21, 2021, by Baptiste Ravache:<br/>
 First implementation.
 </li>
 </ul>
-</html>",
-        info="<html>
-<p>
-This is a model of the heat transfer through an exterior wall, which is connected
-to an EnergyPlus Zone Heat Balance through
-<a href=\"modelica://Buildings.ThermalZones.EnergyPlus_24_2_0.ZoneSurface\">
-Buildings.ThermalZones.EnergyPlus_24_2_0.ZoneSurface</a> object on the interior surface and a
-<a href=\"modelica://Buildings.ThermalZones.EnergyPlus_24_2_0.OutputVariable\">
-Buildings.ThermalZones.EnergyPlus_24_2_0.OutputVariable</a> to read the exterior surface temperature.
-</p>
-<p>
-This model can be used in a Spawn simulation to substitute the heat conduction
-calculation performed by EnergyPlus with a
-<a href=\"modelica://Buildings.HeatTransfer.Conduction.MultiLayer\">
-Buildings.HeatTransfer.Conduction.MultiLayer</a> object.
-</p>
 </html>"));
 end ExteriorWall;

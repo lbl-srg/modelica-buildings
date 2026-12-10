@@ -117,7 +117,7 @@ protected
 
   Buildings.Controls.OBC.CDL.Logical.TrueDelay truDel(
     final delayTime=faiSafTruDelay,
-    final delayOnInit=false)
+    final delayOnInit=true)
     "Delays a true signal"
     annotation (Placement(transformation(extent={{-20,70},{0,90}})));
 
@@ -146,13 +146,13 @@ protected
 
   Buildings.Controls.OBC.CDL.Logical.TrueDelay truDel1[nRemSen](
     final delayTime=fill(faiSafTruDelay,nRemSen),
-    final delayOnInit=fill(false, nRemSen))
+    final delayOnInit=fill(true, nRemSen))
     if (not have_serChi) and (have_senDpChiWatRemWir) "Delays a true signal"
     annotation (Placement(transformation(extent={{-20,-90},{0,-70}})));
 
   Buildings.Controls.OBC.CDL.Logical.TrueDelay truDel2(
     final delayTime=faiSafTruDelay,
-    final delayOnInit=false)
+    final delayOnInit=true)
     if (not have_serChi) and not have_senDpChiWatRemWir "Delays a true signal"
     annotation (Placement(transformation(extent={{-20,-10},{0,10}})));
 
@@ -218,6 +218,12 @@ boolean flag to differentiate between parallel and series chiller plants.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>delayOnInit=true</code> on <code>truDel</code>, <code>truDel1</code>, and <code>truDel2</code> so the failsafe delay is enforced at initialization.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 21, 2019, by Milica Grahovac:<br/>
 First implementation.

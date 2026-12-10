@@ -29,7 +29,7 @@ block LoadAverage
     "Compute required capacity"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Buildings.Controls.OBC.CDL.Reals.MovingAverage movAve(
-    delta=dtMea)
+    delta=max(1E-5, dtMea))
     "Compute moving average"
     annotation (Placement(transformation(extent={{70,-10},{90,10}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TRet(
@@ -100,7 +100,7 @@ active supply temperature setpoint and measured flow through the associated
 circuit flow meter, using the following equation.
 </p>
 <ul>
-<li>For cooling applications:
+<li>For heating applications:
 <code>Q_flow = V_flow * rho_default * cp_default * (TSupSet - TRet)</code>
 </li>
 <li>For cooling applications:
@@ -118,6 +118,13 @@ over a period of <code>dtMea</code>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Bounded <code>movAve.delta</code> away from zero when <code>dtMea = 0</code> and
+corrected heating application label in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 31, 2024, by Antoine Gautier:<br/>
 First implementation.

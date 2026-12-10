@@ -45,8 +45,8 @@ model Temperature_u
   Real errNonMonotone
     "Relative temperature error between calculated value with non-monotone interpolation and exact temperature";
 
-  parameter Modelica.Units.SI.TemperatureDifference dTCha=materialMonotone.TSol
-       + materialMonotone.TLiq
+  parameter Modelica.Units.SI.TemperatureDifference dTCha=
+    materialMonotone.TLiq - materialMonotone.TSol
     "Characteristic temperature difference of the problem";
 protected
   function relativeError "Relative error"
@@ -154,6 +154,12 @@ obtained for different specific internal energy values (right hand side figure).
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected calculation of <code>dTCha</code> to use the difference between liquidus and solidus temperatures.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 17, 2014, by Michael Wetter:<br/>
 Changed the input argument for the function

@@ -64,11 +64,17 @@ model ZoneWithAHUG36
     TSupDew_max=297.15,
     maxHeaSpe=0.2,
     maxCooSpe=1,
-    minSpe=0.1,
+    minSpe=0.18,
+    supFanSpe_min=0.18,
+    supFanSpe_max=1,
     kCoo=0.1,
     kCooCoi=1,
-    VOutMin_flow=0.5,
-    VOutDes_flow=0.71,
+    VOutMin_flow=0.4989,
+    VOutDes_flow=0.883,
+    outDamMinFloMinSpe=0.4989/(0.18*4555.7*4/3600),
+    outDamMinFloMaxSpe=0.4989/(4555.7*4/3600),
+    outDamDesFloMinSpe=0.883/(0.18*4555.7*4/3600),
+    outDamDesFloMaxSpe=0.883/(4555.7*4/3600),
     kHea=0.1,
     kMod=4,
     have_occSen=false,
@@ -240,6 +246,12 @@ Buildings.ThermalZones.Detailed.Validation.BaseClasses.SingleZoneFloor</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Configured outdoor air flow rates, minimum and maximum fan speeds, and outdoor air damper limits in <code>con</code> to match the zone ventilation requirements and supply airflow capacity.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 19, 2026, by Jianjun Hu:<br/>
 Changed the class type from block to model.<br/>

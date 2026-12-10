@@ -159,7 +159,7 @@ redeclare function extends specificInternalEnergy
 algorithm
   u := specificEnthalpy(state) - reference_p/density(state);
 annotation (
-  smoothOrder=5,
+  smoothOrder=1,
   Inline=true,
   Documentation(info="<html>
 <p>
@@ -296,7 +296,7 @@ annotation (
 This function returns the isobaric expansion coefficient,
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-&beta;<sub>p</sub> = - 1 &frasl; v &nbsp; (&part; v &frasl; &part; T)<sub>p</sub>,
+&beta;<sub>p</sub> = 1 &frasl; v &nbsp; (&part; v &frasl; &part; T)<sub>p</sub>,
 </p>
 <p>
 where
@@ -373,15 +373,16 @@ end density_derp_T;
 redeclare function extends density_derT_p
     "Return the partial derivative of density with respect to temperature at constant pressure"
 algorithm
-  ddTp := if state.T < 278.15 then
+  ddTp := smooth(0,
+          if state.T < 278.15 then
             -0.042860825
           elseif state.T < 373.15 then
             (0.0000450270000000000*state.T^2 - 0.0362697701000000*state.T +
             6.56195279540750)
           else
-           -0.7025109;
+           -0.7025109);
   annotation (
-  smoothOrder=1,
+  smoothOrder=0,
   Inline=true,
   Documentation(info=
                    "<html>
@@ -567,6 +568,30 @@ First implementation.
 </ul>
 </html>"));
 end molarMass;
+
+redeclare function extends velocityOfSound "Return the velocity of sound"
+algorithm
+  a := a_const;
+  annotation (
+    Inline=true,
+    smoothOrder=99,
+    Documentation(info="<html>
+<p>
+This function returns the velocity of sound,
+which is assumed to be constant.
+</p>
+</html>",
+revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+First implementation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
+</html>"));
+end velocityOfSound;
 
 redeclare function setState_dTX
     "Return thermodynamic state from d, T, and X or Xi"
@@ -859,6 +884,14 @@ Phase changes are not modeled.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added <code>velocityOfSound</code>.
+Updated <code>smoothOrder</code> in <code>specificInternalEnergy</code> and <code>density_derT_p</code>, and added <code>smooth</code> in <code>density_derT_p</code>.
+Corrected sign of <code>&beta;<sub>p</sub></code> in the documentation of <code>isobaricExpansionCoefficient</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 5, 2022, by Michael Wetter:<br/>
 Corrected assignment of <code>R_s</code> in <code>BaseProperties</code> to avoid a unit error.<br/>

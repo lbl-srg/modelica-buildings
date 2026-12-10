@@ -87,7 +87,7 @@ block SupplySignals
     final yMax=1,
     final yMin=-1,
     final reverseActing=false,
-    final y_reset=0)
+    final y_reset=0.5*(uHea_max + uCoo_min))
     "Controller for supply air temperature control signal (to be used by heating coil, cooling coil and economizer)"
     annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
 
@@ -123,6 +123,10 @@ protected
     final limitAbove=true) if have_heaCoi
     "Heating control signal"
     annotation (Placement(transformation(extent={{60,10},{80,30}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiHea if have_heaCoi
+    "Zero heating coil signal when supply fan is off";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiCoo if have_cooCoi
+    "Zero cooling coil signal when supply fan is off";
 
 equation
   connect(zer.y,swi. u3)
@@ -160,9 +164,15 @@ equation
   connect(one.y,conSigCoo. f2)
     annotation (Line(points={{22,-80},{50,-80},{50,-28},{58,-28}},
       color={0,0,127}));
-  connect(conSigHea.y, yHeaCoi)
+  connect(conSigHea.y, swiHea.u1);
+  connect(u1SupFan, swiHea.u2);
+  connect(zer.y, swiHea.u3);
+  connect(swiHea.y, yHeaCoi)
     annotation (Line(points={{82,20},{120,20}}, color={0,0,127}));
-  connect(conSigCoo.y, yCooCoi)
+  connect(conSigCoo.y, swiCoo.u1);
+  connect(u1SupFan, swiCoo.u2);
+  connect(zer.y, swiCoo.u3);
+  connect(swiCoo.y, yCooCoi)
     annotation (Line(points={{82,-20},{120,-20}}, color={0,0,127}));
   connect(swi.y,uTSup)
     annotation (Line(points={{22,60},{120,60}},  color={0,0,127}));
@@ -246,6 +256,12 @@ The output <code>uTSup</code> can be used in a controller for the economizer.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Forced <code>yHeaCoi</code> and <code>yCooCoi</code> to zero when <code>u1SupFan</code> is <code>false</code>, and set <code>y_reset</code> of <code>conTSup</code> to the midpoint between <code>uHea_max</code> and <code>uCoo_min</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 Updated according to ASHRAE G36 official release.

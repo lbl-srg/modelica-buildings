@@ -40,6 +40,13 @@ model Renewables
     mode=Buildings.Electrical.Types.Load.VariableZ_P_input,
     V_nominal=480)
     annotation (Placement(transformation(extent={{40,-50},{20,-30}})));
+protected
+  Modelica.Blocks.Math.Gain gainDC(final k=-1)
+    "Negate consumed DC power to match load sign convention"
+    annotation (Placement(transformation(extent={{-38,-65},{-28,-55}})));
+  Modelica.Blocks.Math.Gain gainAC(final k=-1)
+    "Negate consumed AC power to match load sign convention"
+    annotation (Placement(transformation(extent={{-38,-45},{-28,-35}})));
 equation
   connect(dataCenterContinuousTimeControl.weaBus, weaBus) annotation (Line(
       points={{-88.2,-58.8},{-88.2,40},{-60,40}},
@@ -66,8 +73,12 @@ equation
       points={{-29.375,-10},{-10,-10},{-10,-22}},
       color={0,0,127},
       smooth=Smooth.None));
-  connect(dataCenterContinuousTimeControl.PDC, dcLoad.Pow) annotation (Line(
-      points={{-45,-53},{-40,-53},{-40,-60},{-20,-60}},
+  connect(dataCenterContinuousTimeControl.PDC, gainDC.u) annotation (Line(
+      points={{-45,-53},{-40,-53},{-40,-60},{-39,-60}},
+      color={0,0,127},
+      smooth=Smooth.None));
+  connect(gainDC.y, dcLoad.Pow) annotation (Line(
+      points={{-27.5,-60},{-20,-60}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(pv.terminal, conv.terminal_p) annotation (Line(
@@ -86,8 +97,12 @@ equation
       points={{4.44089e-16,-60},{14,-60},{14,20},{20,20}},
       color={0,0,255},
       smooth=Smooth.None));
-  connect(dataCenterContinuousTimeControl.PAC, acLoad.Pow) annotation (Line(
-      points={{-45,-45},{-40,-45},{-40,-40},{20,-40}},
+  connect(dataCenterContinuousTimeControl.PAC, gainAC.u) annotation (Line(
+      points={{-45,-45},{-40,-45},{-40,-40},{-39,-40}},
+      color={0,0,127},
+      smooth=Smooth.None));
+  connect(gainAC.y, acLoad.Pow) annotation (Line(
+      points={{-27.5,-40},{20,-40}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(acLoad.terminal, gri.terminal) annotation (Line(
@@ -111,6 +126,12 @@ equation
         "Simulate and plot"),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Negated consumed power signals connected to <code>dcLoad.Pow</code> and <code>acLoad.Pow</code> to match the electrical load sign convention.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed assignment of parameter <code>lat</code> as this is now obtained from the weather data reader.<br/>

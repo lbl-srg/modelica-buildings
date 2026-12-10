@@ -105,8 +105,8 @@ model Case960 "Case 900, but with an unconditioned sun-space"
     use_C_in=false,
     nPorts=1) "Sink model for sunspace infiltration"
     annotation (Placement(transformation(extent={{124,-144},{136,-132}})));
-  Modelica.Blocks.Sources.Constant InfiltrationRate1(k=-16*2.7*0.414/3600)
-    "0.414 ACH adjusted for the altitude (0.5 at sea level)"
+  Modelica.Blocks.Sources.Constant InfiltrationRate1(k=-16*2.7*0.5/3600)
+    "0.5 ACH at site altitude"
     annotation (Placement(transformation(extent={{54,-134},{62,-126}})));
   Modelica.Blocks.Math.Product product1
     annotation (Placement(transformation(extent={{74,-138},{84,-128}})));
@@ -125,10 +125,10 @@ model Case960 "Case 900, but with an unconditioned sun-space"
     A=16,
     hFixed=0.8,
     roughness=Buildings.HeatTransfer.Types.SurfaceRoughness.Rough,
-    final til=Buildings.Types.Tilt.Floor,
+    final til=Buildings.Types.Tilt.Ceiling,
     final azi=0,
     conMod=Buildings.HeatTransfer.Types.ExteriorConvection.TemperatureWind)
-    "Convection model for opaque part of the wall"
+    "Convection model for exterior underside of the raised floor"
     annotation (Placement(transformation(extent={{170,-64},{180,-54}})));
   Modelica.Thermal.HeatTransfer.Sensors.TemperatureSensor TSunSpaAir
     "Sun space room air temperature"
@@ -237,6 +237,12 @@ equation
           textString="BackZone")}),
             Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>InfiltrationRate1.k</code> to 0.5 air changes per hour because <code>density1.d</code> already accounts for site barometric pressure, and set <code>conOpa1.til</code> to <code>Buildings.Types.Tilt.Ceiling</code> for the downward-facing underside of the raised floor.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 26, 2024, by Michael Wetter:<br/>
 Configured the sensor parameter to suppress the warning about being a one-port connection.<br/>

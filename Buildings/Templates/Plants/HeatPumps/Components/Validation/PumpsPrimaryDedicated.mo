@@ -296,7 +296,7 @@ model PumpsPrimaryDedicated
     m_flow_nominal=fill(datHp.mHeaWatHp_flow_nominal, nHp),
     dp_nominal=fill(
       datHp.dpHeaWatHp_nominal + Buildings.Templates.Data.Defaults.dpValChe +
-        max(valHeaWatIsoCom.dpValve_nominal),
+        max(valHeaWatIsoSep.dpValve_nominal),
       nHp))
     "Dedicated primary HW pump parameters"
     annotation(Placement(transformation(extent={{-160,-200},{-140,-180}})));
@@ -306,7 +306,7 @@ model PumpsPrimaryDedicated
     m_flow_nominal=fill(datHp.mChiWatHp_flow_nominal, nHp),
     dp_nominal=fill(
       datHp.dpChiWatHp_nominal + Buildings.Templates.Data.Defaults.dpValChe +
-        max(valHeaWatIsoCom.dpValve_nominal),
+        max(valChiWatIsoSep.dpValve_nominal),
       nHp))
     "Dedicated primary CHW pump parameters"
     annotation(Placement(transformation(extent={{-120,-200},{-100,-180}})));
@@ -315,8 +315,7 @@ model PumpsPrimaryDedicated
     final nPum=nHp,
     m_flow_nominal=fill(datHp.mHeaWatHp_flow_nominal, nHp),
     dp_nominal=1.5 * fill(
-      datHp.dpHeaWatHp_nominal + Buildings.Templates.Data.Defaults.dpValChe +
-        max(valHeaWatIsoCom.dpValve_nominal),
+      datHp.dpHeaWatHp_nominal + Buildings.Templates.Data.Defaults.dpValChe,
       nHp))
     "Dedicated primary HW pump parameters – Heating-only system"
     annotation(Placement(transformation(extent={{-160,-400},{-140,-380}})));
@@ -580,7 +579,7 @@ initial equation
           datPumHeaWatHea.rho_default,
       dp_nominal=pumPriHea.dpValCheHeaWat_nominal .+ fill(
           datHp.dpHeaWatHp_nominal,
-          nHp) .+ fill(Buildings.Templates.Data.Defaults.dpValIso, nHp),
+          nHp),
       prePum=datPumHeaWatHea.per.pressure,
       r_N=r_N);
   else
@@ -794,6 +793,15 @@ annotation(__Dymola_Commands(
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Removed the isolation valve pressure drop from the heating-only primary
+    pump sizing in <code>datPumHeaWatHea</code> and the initial speed equation
+    for <code>r_N</code>, and corrected isolation valve references in
+    <code>datPumHeaWat</code> and <code>datPumChiWat</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     March 29, 2024, by Antoine Gautier:<br />
     First implementation.

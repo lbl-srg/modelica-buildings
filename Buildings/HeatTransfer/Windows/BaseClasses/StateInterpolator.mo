@@ -27,14 +27,11 @@ equation
     H = HSta[1];
   else
     connect(uSta, uSta_internal);
-    // Linear interpolation. y=0 means off-state, in which case HSta[1] needs to
-    // be assigned to the output.
-    H = uSta_internal*HSta[2]+(1-uSta_internal)*HSta[1];
-      Buildings.Utilities.Math.Functions.smoothInterpolation(
-        x=uSta_internal,
-        xSup=uSup,
-        ySup=HSta,
-        ensureMonotonicity=true);
+    H = Buildings.Utilities.Math.Functions.smoothInterpolation(
+      x=uSta_internal,
+      xSup=uSup,
+      ySup=HSta,
+      ensureMonotonicity=true);
   end if;
 
   annotation (
@@ -50,6 +47,12 @@ interpolated radiation using cubic spline interpolation.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Assigned output <code>H</code> from <code>smoothInterpolation</code> to support windows with more than two states.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 1, 2015, by Michael Wetter:<br/>
 First implementation.

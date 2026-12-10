@@ -11,7 +11,7 @@ block LimitSlewRate "Limit the increase or decrease rate of input"
   parameter Real Td(
     final quantity="Time",
     final unit="s",
-    min=Constants.eps)=raisingSlewRate*10
+    min=Constants.eps)=0.001
     "Derivative time constant";
   parameter Boolean enable=true
     "Set to false to disable rate limiter";
@@ -80,6 +80,12 @@ Smaller time constant <code>Td</code> means nearer ideal derivative.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected default value of <code>Td</code> to have consistent time units and slew-rate scaling.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 27, 2022, by Jianjun Hu:<br/>
 Renamed the block name from SlewRateLimiter to LimitSlewRate.<br/>

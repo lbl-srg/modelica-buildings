@@ -23,10 +23,21 @@ model FlowMachine_m "Identical m_flow controlled pumps"
     "Gain for mass flow rate"
     annotation (Placement(transformation(extent={{-30,30},{-10,50}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Reals.Multiply mul[num]
+    "Product of valve switch and flow control signal"
+    annotation (Placement(transformation(extent={{-54,30},{-38,46}})));
+
 equation
-  connect(swi.y, gaiM_flow.u)
-    annotation (Line(points={{-26,-30},{28,-30},{28,54},{-38,54},{-38,40},{-32,40}},
-                                                 color={0,0,127}));
+  connect(swi.y, mul.u1)
+    annotation (Line(points={{-26,-30},{28,-30},{28,54},{-60,54},{-60,42.8},{-55.6,42.8}},
+      color={0,0,127}));
+  connect(u, mul.u2)
+    annotation (Line(points={{-120,40},{-82,40},{-82,33.2},{-55.6,33.2}},
+      color={0,0,127}));
+  connect(mul.y, gaiM_flow.u)
+    annotation (Line(points={{-36.4,38},{-32,38},{-32,40}},
+      color={0,0,127}));
   connect(gaiM_flow.y, pum.m_flow_in) annotation (Line(points={{-9,40},{0,40},{0,
           12}},               color={0,0,127}));
   annotation (    Documentation(info="<html>
@@ -36,6 +47,12 @@ The shutoff valves are used to avoid circulating flow among pumps.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Multiplied <code>swi.y</code> with continuous input <code>u</code> before feeding <code>gaiM_flow.u</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 16, 2022, by Michael Wetter:<br/>
 Improved sequence to avoid switching pump on when the valve is commanded off.

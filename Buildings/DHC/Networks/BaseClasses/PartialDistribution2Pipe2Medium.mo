@@ -35,6 +35,11 @@ partial model PartialDistribution2Pipe2Medium
     "Time constant at nominal flow for dynamic energy and momentum balance"
     annotation (Dialog(tab="Dynamics",group="Nominal condition",enable=not energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState));
   // IO CONNECTORS
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput dH_flow[nCon](
+    each final unit="W") if show_heaFlo
+    "Difference in enthalpy flow rate between connection supply and return"
+    annotation (Placement(transformation(extent={{100,60},{140,100}}),
+      iconTransformation(extent={{200,50},{240,90}})));
   Modelica.Fluid.Interfaces.FluidPort_b port_bDisRet(
     redeclare final package Medium=MediumRet,
     m_flow(
@@ -78,6 +83,17 @@ partial model PartialDistribution2Pipe2Medium
     final m_flow_nominal=mEnd_flow_nominal)
     "Pipe representing the end of the distribution line (after last connection)"
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
+protected
+  Buildings.DHC.Networks.BaseClasses.DifferenceEnthalpyFlowRate senDifEntFlo[nCon](
+    redeclare each final package Medium1 = MediumSup,
+    redeclare each final package Medium2 = MediumRet,
+    each final allowFlowReversal=allowFlowReversal,
+    final m_flow_nominal=mCon_flow_nominal) if show_heaFlo
+    "Difference in enthalpy flow rate"
+    annotation (Placement(transformation(
+      extent={{-10,-10},{10,10}},
+      rotation=90,
+      origin={0,60})));
 initial equation
   assert(
     mDis_flow_nominal >= sum(
@@ -94,10 +110,22 @@ equation
       connect(con[i-1].port_aDisRet,con[i].port_bDisRet);
     end for;
   end if;
-  connect(con.port_bCon,ports_bCon)
-    annotation (Line(points={{0,10},{0,40},{-80,40},{-80,100}},color={0,127,255}));
-  connect(ports_aCon,con.port_aCon)
-    annotation (Line(points={{80,100},{80,40},{6,40},{6,10}},color={0,127,255}));
+  if not show_heaFlo then
+    connect(con.port_bCon,ports_bCon)
+      annotation (Line(points={{0,10},{0,40},{-80,40},{-80,100}},color={0,127,255}));
+    connect(ports_aCon,con.port_aCon)
+      annotation (Line(points={{80,100},{80,40},{6,40},{6,10}},color={0,127,255}));
+  end if;
+  connect(con.port_bCon, senDifEntFlo.port_a1)
+    annotation (Line(points={{0,10},{0,40},{-6,40},{-6,50}}, color={0,127,255}));
+  connect(senDifEntFlo.port_b1, ports_bCon)
+    annotation (Line(points={{-6,70},{-6,80},{-80,80},{-80,100}}, color={0,127,255}));
+  connect(ports_aCon, senDifEntFlo.port_a2)
+    annotation (Line(points={{80,100},{80,80},{6,80},{6,70}}, color={0,127,255}));
+  connect(senDifEntFlo.port_b2, con.port_aCon)
+    annotation (Line(points={{6,50},{6,10}}, color={0,127,255}));
+  connect(senDifEntFlo.dH_flow, dH_flow)
+    annotation (Line(points={{-2,72},{-2,80},{120,80}}, color={0,0,127}));
   connect(port_aDisSup,con[1].port_aDisSup)
     annotation (Line(points={{-100,0},{-10,0}},color={0,127,255}));
   connect(port_bDisRet,con[1].port_bDisRet)
@@ -125,17 +153,17 @@ A replaceable partial model is used to represent the pipe segment of
 the supply and return line after the last connection.
 </p>
 <p>
-The parameter <code>iConDpSen</code> is provided to specify the index of the
-connection where the pressure drop is measured.
-Use zero for a sensor connected  to the supply pipe inlet and return pipe outlet.
-Use a negative value if no sensor is needed.
-</p>
-<p>
-Optionally the heat flow rate transferred to each connected load can be output.
+Optionally the enthalpy flow rate difference at each connection can be output.
 </p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Implemented conditional enthalpy flow rate difference output <code>dH_flow</code> controlled by <code>show_heaFlo</code> and removed unused <code>iConDpSen</code> documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 2, 2022, by Antoine Gautier and Kathryn Hinkelman:<br/>
 First implementation.

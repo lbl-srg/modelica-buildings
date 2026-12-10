@@ -21,6 +21,7 @@ model MultiplePumpsFlow
     Placement(transformation(extent={{-140,40},{-100,80}}),
       iconTransformation(extent={{-140,20},{-100,60}})));
   Buildings.Controls.OBC.CDL.Reals.Divide div1
+    if have_var
     "Divide total flow setpoint by number of pumps commanded On"
     annotation (Placement(transformation(extent={{-80,50},{-60,70}})));
 equation
@@ -68,6 +69,12 @@ for a description of the modeling approach.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Made <code>div1</code> conditional on <code>have_var</code> so that <code>inp.u1</code> is driven solely by <code>cst.y</code> when <code>have_varSet</code> is <code>false</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

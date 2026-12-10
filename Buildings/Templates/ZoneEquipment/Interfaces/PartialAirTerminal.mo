@@ -113,7 +113,7 @@ partial model PartialAirTerminal
         iconTransformation(extent={{190,-10},{210,10}})));
   Modelica.Fluid.Interfaces.FluidPort_a port_Ret(
     redeclare final package Medium =MediumAir,
-    m_flow(max=if allowFlowReversalAir then +Modelica.Constants.inf else 0),
+    m_flow(min=if allowFlowReversalAir then -Modelica.Constants.inf else 0),
     h_outflow(start=MediumAir.h_default, nominal=MediumAir.h_default))
     if typ == Buildings.Templates.ZoneEquipment.Types.Configuration.FanPowered
      or typ == Buildings.Templates.ZoneEquipment.Types.Configuration.Induction
@@ -168,5 +168,14 @@ partial model PartialAirTerminal
 <p>
 This partial class provides a standard interface for air terminal unit templates.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected flow direction bound on <code>port_Ret.m_flow</code> when flow reversal is disabled.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end PartialAirTerminal;

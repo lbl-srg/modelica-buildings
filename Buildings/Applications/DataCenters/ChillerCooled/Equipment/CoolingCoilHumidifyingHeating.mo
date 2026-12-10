@@ -133,10 +133,19 @@ model CoolingCoilHumidifyingHeating
         origin={-10,10})));
 
 protected
-  Medium2.Temperature T_inflow_hea= Medium2.temperature(state=Medium2.setState_phX(port_b2.p,
-                           noEvent(actualStream(port_b2.h_outflow)),
-                           noEvent(actualStream(port_b2.Xi_outflow))))
-      "Temperature of inflowing fluid at port_a of reheater";
+  Buildings.Fluid.Sensors.TemperatureTwoPort senTemHea(
+    redeclare final package Medium = Medium2,
+    final allowFlowReversal=allowFlowReversal2,
+    final m_flow_nominal=m2_flow_nominal,
+    final m_flow_small=m2_flow_small,
+    final tau=0,
+    final T_start=T_start)
+    "Temperature sensor at reheater inlet"
+    annotation (Placement(transformation(
+      extent={{10,-10},{-10,10}},
+      origin={-2,-60})));
+  Medium2.Temperature T_inflow_hea=senTemHea.T
+    "Temperature of inflowing fluid at port_a of reheater";
 
 equation
   connect(TSet, eleHea.TSet)
@@ -148,8 +157,11 @@ equation
   connect(fan.port_a, eleHea.port_b)
     annotation (Line(points={{-50,-60},{-41,-60},{-32,-60}},
                 color={0,127,255}));
-  connect(eleHea.port_a, hum.port_b)
-    annotation (Line(points={{-12,-60},{10,-60}},
+  connect(hum.port_b, senTemHea.port_a)
+    annotation (Line(points={{10,-60},{8,-60}},
+                color={0,127,255}));
+  connect(senTemHea.port_b, eleHea.port_a)
+    annotation (Line(points={{-12,-60},{-12,-60}},
                 color={0,127,255}));
   connect(hum.port_a, cooCoi.port_b2) annotation (Line(points={{30,-60},{30,
           -60},{48,-60},{42,-60},{60,-60}}, color={0,127,255}));
@@ -259,6 +271,12 @@ equation
     </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Measured reheater inlet temperature <code>T_inflow_hea</code> upstream of <code>eleHea</code> using <code>senTemHea</code> instead of at <code>port_b2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 14, 2017 by Yangyang Fu:<br/>
 First implementation.

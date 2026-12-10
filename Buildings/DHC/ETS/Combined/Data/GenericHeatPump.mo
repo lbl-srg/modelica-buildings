@@ -13,8 +13,8 @@ record GenericHeatPump
     final dpEva_nominal=datHea.dpEva_nominal,
     final dpCon_nominal=datHea.dpCon_nominal,
     final tabUppBou=datHea.tabUppBou,
-    final mEva_flow_nominal=datHea.mEva_flow_nominal,
-    final mCon_flow_nominal=datHea.mCon_flow_nominal,
+    final mEva_flow_nominal=datHea.mEva_flow_nominal*scaFac,
+    final mCon_flow_nominal=datHea.mCon_flow_nominal*scaFac,
     final tabPEle=Buildings.DHC.ETS.Combined.Data.BaseClasses.scalePerformanceTable(
       x=datHea.tabPEle,
       nR = size(datHea.tabPEle, 1),
@@ -91,8 +91,10 @@ record GenericHeatPump
   final parameter Modelica.Units.SI.HeatFlowRate QConHeaNoSca_flow_nominal =
     Modelica.Blocks.Tables.Internal.getTable2DValue(
        tableID=tableID_QCon_flow,
-       u1=THeaConLvg_nominal,
-       u2=THeaEvaLvg_nominal)
+       u1=if datHea.use_TConOutForTab then THeaConLvg_nominal
+         else THeaConLvg_nominal - dTCon_nominal,
+       u2=if datHea.use_TEvaOutForTab then THeaEvaLvg_nominal
+         else THeaEvaLvg_nominal + dTEva_nominal)
       "Heating capacity based on table at heating design condition, without any scaling"
       annotation(Evaluate=true);
 
@@ -102,15 +104,19 @@ record GenericHeatPump
   final parameter Modelica.Units.SI.Power PEleCooNoSca_nominal =
     Modelica.Blocks.Tables.Internal.getTable2DValue(
       tableID=tableID_PEle,
-      u1=TCooConLvg_nominal,
-      u2=TCooEvaLvg_nominal)
+      u1=if datHea.use_TConOutForTab then TCooConLvg_nominal
+        else TCooConLvg_nominal - dTCon_nominal,
+      u2=if datHea.use_TEvaOutForTab then TCooEvaLvg_nominal
+        else TCooEvaLvg_nominal + dTEva_nominal)
      "Electricity use at cooling design conditions based on table, without any scaling";
 
   final parameter Modelica.Units.SI.HeatFlowRate QConCooNoSca_flow_nominal =
     Modelica.Blocks.Tables.Internal.getTable2DValue(
       tableID=tableID_QCon_flow,
-      u1=TCooConLvg_nominal,
-      u2=TCooEvaLvg_nominal)
+      u1=if datHea.use_TConOutForTab then TCooConLvg_nominal
+        else TCooConLvg_nominal - dTCon_nominal,
+      u2=if datHea.use_TEvaOutForTab then TCooEvaLvg_nominal
+        else TCooEvaLvg_nominal + dTEva_nominal)
       "Heating capacity based on table at cooling design condition, without any scaling";
 
   final parameter Modelica.Units.SI.HeatFlowRate QEvaCooNoSca_flow_nominal = -(QConCooNoSca_flow_nominal - PEleCooNoSca_nominal)
@@ -122,8 +128,10 @@ record GenericHeatPump
   final parameter Real COPHea_nominal(final min=1, final unit="1") =
      QConHeaNoSca_flow_nominal / Modelica.Blocks.Tables.Internal.getTable2DValue(
        tableID=tableID_PEle,
-       u1=THeaConLvg_nominal,
-       u2=THeaEvaLvg_nominal) "COP heating, at heating design conditions";
+       u1=if datHea.use_TConOutForTab then THeaConLvg_nominal
+         else THeaConLvg_nominal - dTCon_nominal,
+       u2=if datHea.use_TEvaOutForTab then THeaEvaLvg_nominal
+         else THeaEvaLvg_nominal + dTEva_nominal) "COP heating, at heating design conditions";
   final parameter Real COPCoo_nominal(final min=0, final unit="1") =
      -QEvaCooNoSca_flow_nominal / PEleCooNoSca_nominal "COP cooling, at cooling design conditions";
 
@@ -179,6 +187,12 @@ for cooling. These are for reporting only and not used in the heat pump model.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Evaluated performance tables using entering or leaving temperatures according to <code>datHea.use_TConOutForTab</code> and <code>datHea.use_TEvaOutForTab</code>, and scaled nominal flow rates in <code>datHeaSca</code> by <code>scaFac</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 14, 2025, by Michael Wetter:<br/>
 First implementation.<br/>

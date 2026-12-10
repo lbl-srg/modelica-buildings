@@ -64,6 +64,14 @@ block ConcatenateLogical
   parameter Boolean have_input = true
     "Set to true if second array provided as input, false if provided as parameter"
     annotation(Evaluate=true);
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant pla1[nout](
+    final k=fill(true, nout))
+    if nin1 == 0
+    "Placeholder when first input array is empty";
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant pla2[nout](
+    final k=fill(true, nout))
+    if have_input and nin2 == 0
+    "Placeholder when second input array is empty";
 equation
   connect(u1, expInp.u)
     annotation(Line(points={{-120,0},{-12,0}},
@@ -83,6 +91,8 @@ equation
   connect(u2, exp2.u)
     annotation(Line(points={{-120,-80},{-12,-80}},
       color={255,0,255}));
+  connect(pla1.y, logSwi.u1);
+  connect(pla2.y, logSwi.u3);
 annotation(defaultComponentName="cat1",
   Icon(coordinateSystem(preserveAspectRatio=false),
     graphics={Rectangle(extent={{-100,100},{100,-100}},
@@ -107,6 +117,14 @@ annotation(defaultComponentName="cat1",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Added conditional placeholder constants <code>pla1</code> and
+    <code>pla2</code> so <code>logSwi</code> inputs remain connected when
+    <code>nin1 = 0</code> or <code>nin2 = 0</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     First implementation.

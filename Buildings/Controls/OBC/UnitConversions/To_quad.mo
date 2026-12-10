@@ -13,7 +13,7 @@ block To_quad "Block that converts energy from joule to quads"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
 
 protected
-  constant Real k = 1./1055.56e15 "Multiplier";
+  constant Real k = 1./1055.056e15 "Multiplier";
 
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter conv(
     final k = k) "Unit converter"
@@ -57,6 +57,12 @@ Converts energy given in joule [J] to quads [quad].
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected conversion multiplier <code>k</code> from joule to quads.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 29, 2021, by Michael Wetter:<br/>
 Regenerated files with <code>Text</code> annotation using now the <code>textColor</code> attribute

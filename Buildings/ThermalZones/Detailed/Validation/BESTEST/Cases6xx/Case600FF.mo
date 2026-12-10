@@ -153,8 +153,8 @@ model Case600FF
   Buildings.Fluid.Sources.Outside souInf(redeclare package Medium = MediumA,
       nPorts=1) "Source model for air infiltration"
            annotation (Placement(transformation(extent={{-24,-34},{-12,-22}})));
-  Modelica.Blocks.Sources.Constant InfiltrationRate(k=-48*2.7*0.414/3600)
-    "0.414 ACH adjusted for the altitude (0.5 at sea level)"
+  Modelica.Blocks.Sources.Constant InfiltrationRate(k=-48*2.7*0.5/3600)
+    "0.5 ACH at site altitude"
     annotation (Placement(transformation(extent={{-96,-78},{-88,-70}})));
   Modelica.Blocks.Math.Product product
     "Product to compute infiltration mass flow rate"
@@ -201,10 +201,10 @@ model Case600FF
   HeatTransfer.Convection.Exterior conOpa(
     A=48,
     roughness=Buildings.HeatTransfer.Types.SurfaceRoughness.Rough,
-    final til=Buildings.Types.Tilt.Floor,
+    final til=Buildings.Types.Tilt.Ceiling,
     final azi=0,
     conMod=Buildings.HeatTransfer.Types.ExteriorConvection.TemperatureWind)
-    "Convection model for opaque part of the wall"
+    "Convection model for exterior underside of the raised floor"
     annotation (Placement(transformation(extent={{44,-80},{54,-70}})));
   Modelica.Blocks.Sources.Constant zerWin(k=0) "Zero wind speed"
     annotation (Placement(transformation(extent={{20,-74},{28,-66}})));
@@ -212,7 +212,7 @@ model Case600FF
     annotation (Placement(transformation(extent={{20,-88},{28,-80}})));
   Fluid.FixedResistances.PressureDrop res(
     redeclare package Medium = MediumA,
-    m_flow_nominal=0.0147,
+    m_flow_nominal=0.018,
     from_dp=true,
     dp_nominal=5)
     "Flow resistance to decouple pressure from weather file from room pressure"
@@ -328,6 +328,12 @@ The room temperature is free floating.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>InfiltrationRate.k</code> to 0.5 air changes per hour because <code>density.d</code> already accounts for site barometric pressure, updated <code>res.m_flow_nominal</code>, and set <code>conOpa.til</code> to <code>Buildings.Types.Tilt.Ceiling</code> for the downward-facing underside of the raised floor.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 24, 2022, by Michael Wetter:<br/>
 Set air pressure to be the same pressure as is recorded in the weather data file.

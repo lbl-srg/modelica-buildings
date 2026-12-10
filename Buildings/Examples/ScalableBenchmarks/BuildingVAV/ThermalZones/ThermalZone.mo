@@ -245,7 +245,7 @@ equation
   connect(roo.surf_surBou[1], heaPorCei)
     annotation (Line(points={{48.15,-11.875},{48.15,-20},{0,-20},{0,100}},
       color={191,0,0}));
-  connect(roo.surf_surBou[1], heaPorWal2)
+  connect(roo.surf_surBou[2], heaPorWal2)
     annotation (Line(points={{48.15,-11.875},{48.15,-20},{120,-20},{120,0}},
       color={191,0,0}));
   connect(uSha.y, roo.uSha[1])
@@ -396,6 +396,12 @@ A constant air infiltration from outside is assumed.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>roo.surf_surBou[2]</code> to <code>heaPorWal2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed parameter <code>lat</code> as this is now obtained from the weather data reader.<br/>

@@ -52,7 +52,8 @@ block CellsNumber
       iconTransformation(extent={{100,-80},{140,-40}})));
 
 protected
-  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea1
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea1(
+    final realTrue=0.5)
     "Convert boolean input to real output"
     annotation (Placement(transformation(extent={{-160,-70},{-140,-50}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant con2(
@@ -125,6 +126,9 @@ protected
     annotation (Placement(transformation(extent={{-60,-140},{-40,-120}})));
   Buildings.Controls.OBC.CDL.Logical.Or or1 "Logical or"
     annotation (Placement(transformation(extent={{-220,10},{-200,30}})));
+  Buildings.Controls.OBC.CDL.Logical.And enaCelAnd
+    "Require valid stage index and enabled lead cell"
+    annotation (Placement(transformation(extent={{54,60},{70,80}})));
 equation
   connect(uWse, booToRea1.u)
     annotation (Line(points={{-280,-60},{-162,-60}}, color={255,0,255}));
@@ -185,8 +189,12 @@ equation
           {78,22}}, color={255,127,0}));
   connect(intSwi.y, celOnNum.index)
     annotation (Line(points={{102,30},{130,30},{130,138}}, color={255,127,0}));
-  connect(intGreThr.y, booToInt1.u) annotation (Line(points={{222,-40},{230,-40},
-          {230,-10},{60,-10},{60,70},{78,70}}, color={255,0,255}));
+  connect(intGreThr.y, enaCelAnd.u1)
+    annotation (Line(points={{222,-40},{230,-40},{230,-10},{48,-10},{48,74},{52,74}}, color={255,0,255}));
+  connect(or2.y, enaCelAnd.u2)
+    annotation (Line(points={{222,-90},{236,-90},{236,-6},{44,-6},{44,64},{52,64}}, color={255,0,255}));
+  connect(enaCelAnd.y, booToInt1.u)
+    annotation (Line(points={{72,70},{78,70}}, color={255,0,255}));
   connect(uPla, anyPumOn.u1)
     annotation (Line(points={{-280,-130},{-62,-130}}, color={255,0,255}));
   connect(anyPumOn.y, or2.u2) annotation (Line(points={{-38,-130},{180,-130},{
@@ -340,6 +348,12 @@ when to change the condenser water pump status so also stage the tower cells.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>realTrue=0.5</code> in <code>booToRea1</code> to match the <code>0.5</code> waterside economizer stage increment in <code>staVec</code> and gated <code>yNumCel</code> with <code>yLeaCel</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 12, 2019, by Jianjun Hu:<br/>
 First implementation.

@@ -324,14 +324,86 @@ protected
     "Find temperature difference"
     annotation (Placement(transformation(extent={{-100,180},{-80,200}})));
 
-  Buildings.Controls.OBC.CDL.Logical.TrueFalseHold truFalHol(
-    final trueHoldDuration=holdPeriod,
-    final falseHoldDuration=holdPeriod)
-    "Keeps a signal constant for a given time period"
-    annotation (Placement(transformation(extent={{140,220},{160,240}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notTruDel2
+    "True when downstream return temperature does not require disable"
+    annotation (Placement(transformation(extent={{20,196},{40,216}})));
 
-  Buildings.Controls.OBC.CDL.Logical.And and2 "And"
+  Buildings.Controls.OBC.CDL.Logical.Not notY
+    "True when economizer is disabled"
+    annotation (Placement(transformation(extent={{-60,122},{-40,142}})));
+
+  Buildings.Controls.OBC.CDL.Logical.TrueDelay sufDis(
+    final delayTime=holdPeriod,
+    final delayOnInit=true)
+    "Check if the economizer has been disabled for sufficient time"
+    annotation (Placement(transformation(extent={{-20,122},{0,142}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant conTru(
+    final k=true)
+    "Constant true for initialization pulse"
+    annotation (Placement(transformation(extent={{-60,94},{-40,114}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Pre iniPre(
+    final pre_u_start=false)
+    "False at initial time, true after initialization"
+    annotation (Placement(transformation(extent={{-36,94},{-22,114}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Not iniEdg
+    "True at initial time"
+    annotation (Placement(transformation(extent={{-16,94},{0,114}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Or allowEna
+    "Allow enabling at initialization or after minimum off time"
+    annotation (Placement(transformation(extent={{20,122},{40,142}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And enaCnd1
+    "Temperature conditions for enabling economizer"
     annotation (Placement(transformation(extent={{100,220},{120,240}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And enaCnd2
+    "Hold-time and plant-enable conditions for enabling economizer"
+    annotation (Placement(transformation(extent={{60,122},{80,142}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And canEna
+    "All conditions met to enable economizer"
+    annotation (Placement(transformation(extent={{130,220},{150,240}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Not notPla
+    "Plant disabled"
+    annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Or wseLatClr
+    "Clear economizer latch on disable condition or plant shutdown"
+    annotation (Placement(transformation(extent={{-10,90},{10,110}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Latch wseLat
+    "Waterside economizer state latch"
+    annotation (Placement(transformation(extent={{20,90},{40,110}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Not plaBuf
+    "Buffered plant enable signal"
+    annotation (Placement(transformation(extent={{-136,50},{-124,70}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Pre prePla(
+    final pre_u_start=false)
+    "Previous plant enable signal"
+    annotation (Placement(transformation(extent={{-120,50},{-108,70}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Not notPrePla
+    "Negated previous plant enable signal"
+    annotation (Placement(transformation(extent={{-104,50},{-92,70}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And edgPla
+    "True when plant becomes enabled at initialization or runtime"
+    annotation (Placement(transformation(extent={{-88,50},{-76,70}})));
+
+  Buildings.Controls.OBC.CDL.Logical.Or latClr
+    "Clear initial economizer-only latch"
+    annotation (Placement(transformation(extent={{-10,40},{10,60}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And enaOut
+    "Economizer enabled while plant is enabled"
+    annotation (Placement(transformation(extent={{150,50},{170,70}})));
 
   Buildings.Controls.OBC.CDL.Reals.Hysteresis hys(
     final uLow=-hysDt/2,
@@ -386,10 +458,6 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Pre pre2
     "Break algebraic loop"
     annotation (Placement(transformation(extent={{60,50},{80,70}})));
-
-  Buildings.Controls.OBC.CDL.Logical.And enaWSE
-    "Enable economizer if the plant is enabled"
-    annotation (Placement(transformation(extent={{20,90},{40,110}})));
 
   Buildings.Controls.OBC.CDL.Logical.Pre pre1
     "Break algebraic loop"
@@ -476,7 +544,7 @@ equation
   connect(VChiWat_flow, wseTOut.VChiWat_flow)
     annotation (Line(points={{-200,150},{-120,150},{-120,224},{-102,224}},
     color={0,0,127}));
-  connect(enaTWet.y, and2.u1)
+  connect(enaTWet.y, enaCnd1.u1)
     annotation (Line(points={{42,230},{98,230}}, color={255,0,255}));
   connect(temDif.y, hys.u)
     annotation (Line(points={{-78,190},{-62,190}}, color={0,0,127}));
@@ -502,8 +570,12 @@ equation
     annotation (Line(points={{-200,-28},{-102,-28}}, color={255,127,0}));
   connect(intEqu1.y, not1.u)
     annotation (Line(points={{-78,-20},{-62,-20}}, color={255,0,255}));
-  connect(enaEco.y, y)
-    annotation (Line(points={{142,60},{200,60}},   color={255,0,255}));
+  connect(enaEco.y, enaOut.u1)
+    annotation (Line(points={{142,60},{148,60}}, color={255,0,255}));
+  connect(uPla, enaOut.u2) annotation (Line(points={{-200,60},{-154,60},{-154,
+          44},{146,44},{146,52},{148,52}}, color={255,0,255}));
+  connect(enaOut.y, y)
+    annotation (Line(points={{172,60},{200,60}}, color={255,0,255}));
   connect(dpChiWat, wseVal.dpChiWat) annotation (Line(points={{-200,-60},{-42,-60},
           {-42,-56},{118,-56}},   color={0,0,127}));
   connect(uPum, wsePum.uPum) annotation (Line(points={{-200,-90},{-42,-90},{-42,
@@ -522,28 +594,45 @@ equation
           -44},{118,-44}}, color={255,0,255}));
   connect(uPla, wsePum.uPla) annotation (Line(points={{-200,60},{-154,60},{-154,
           -82},{118,-82}},   color={255,0,255}));
-  connect(uPla, and1.u1)
-    annotation (Line(points={{-200,60},{-62,60}}, color={255,0,255}));
+  connect(notPla.y, plaBuf.u)
+    annotation (Line(points={{-38,30},{-34,30},{-34,74},{-140,74},{-140,60},{-138,60}},
+      color={255,0,255}));
+  connect(plaBuf.y, prePla.u)
+    annotation (Line(points={{-122,60},{-122,60}}, color={255,0,255}));
+  connect(prePla.y, notPrePla.u)
+    annotation (Line(points={{-106,60},{-106,60}}, color={255,0,255}));
+  connect(uPla, edgPla.u1)
+    annotation (Line(points={{-200,60},{-90,60}}, color={255,0,255}));
+  connect(notPrePla.y, edgPla.u2)
+    annotation (Line(points={{-90,60},{-90,52}}, color={255,0,255}));
+  connect(edgPla.y, and1.u1)
+    annotation (Line(points={{-74,60},{-62,60}}, color={255,0,255}));
+  connect(uPla, notPla.u) annotation (Line(points={{-200,60},{-154,60},{-154,30},
+          {-62,30}}, color={255,0,255}));
   connect(lat.y, pre2.u)
     annotation (Line(points={{42,60},{58,60}},   color={255,0,255}));
-  connect(enaEco.y, wseVal.uWSE) annotation (Line(points={{142,60},{150,60},{150,
-          40},{110,40},{110,-50},{118,-50}},     color={255,0,255}));
-  connect(enaEco.y, wsePum.uWSE) annotation (Line(points={{142,60},{150,60},{150,
-          40},{110,40},{110,-85},{118,-85}},     color={255,0,255}));
-  connect(enaEco.y, wseTun.uWseSta) annotation (Line(points={{142,60},{150,60},{
-          150,80},{-160,80},{-160,115},{-142,115}}, color={255,0,255}));
+  connect(enaOut.y, wseVal.uWSE) annotation (Line(points={{172,60},{176,60},{176,
+          40},{110,40},{110,-50},{118,-50}}, color={255,0,255}));
+  connect(enaOut.y, wsePum.uWSE) annotation (Line(points={{172,60},{176,60},{176,
+          40},{110,40},{110,-85},{118,-85}}, color={255,0,255}));
+  connect(enaOut.y, wseTun.uWseSta) annotation (Line(points={{172,60},{176,60},{
+          176,80},{-160,80},{-160,115},{-142,115}}, color={255,0,255}));
   connect(pre2.y, enaEco.u2) annotation (Line(points={{82,60},{100,60},{100,52},
           {118,52}},       color={255,0,255}));
-  connect(not1.y, lat.clr) annotation (Line(points={{-38,-20},{10,-20},{10,54},{
-          18,54}}, color={255,0,255}));
-  connect(uPla, enaWSE.u2) annotation (Line(points={{-200,60},{-154,60},{-154,92},
-          {18,92}},     color={255,0,255}));
-  connect(enaWSE.y, pre1.u)
+  connect(not1.y, latClr.u1) annotation (Line(points={{-38,-20},{-16,-20},{-16,
+          50},{-12,50}}, color={255,0,255}));
+  connect(wseLatClr.y, latClr.u2) annotation (Line(points={{12,100},{16,100},{16,
+          76},{-16,76},{-16,42},{-12,42}}, color={255,0,255}));
+  connect(latClr.y, lat.clr)
+    annotation (Line(points={{12,50},{16,50},{16,54},{18,54}}, color={255,0,255}));
+  connect(wseLat.y, pre1.u)
     annotation (Line(points={{42,100},{58,100}}, color={255,0,255}));
   connect(pre1.y, enaEco.u1) annotation (Line(points={{82,100},{110,100},{110,60},
           {118,60}},  color={255,0,255}));
-  connect(truFalHol.y, enaWSE.u1) annotation (Line(points={{162,230},{170,230},{
-          170,150},{0,150},{0,100},{18,100}}, color={255,0,255}));
+  connect(canEna.y, wseLat.u) annotation (Line(points={{152,230},{170,230},{170,
+          150},{16,150},{16,100},{18,100}}, color={255,0,255}));
+  connect(wseLatClr.y, wseLat.clr) annotation (Line(points={{12,100},{16,100},{
+          16,94},{18,94}}, color={255,0,255}));
   connect(u1ChiIsoVal, anyComOpe.u)
     annotation (Line(points={{-200,-160},{-162,-160}}, color={255,0,255}));
   connect(notOpe.y, opeVal.u1)
@@ -552,8 +641,9 @@ equation
     annotation (Line(points={{102,-160},{138,-160}}, color={255,0,255}));
   connect(valCom.y, y1ChiWatBypVal)
     annotation (Line(points={{162,-160},{200,-160}}, color={255,0,255}));
-  connect(enaEco.y, opeVal.u2) annotation (Line(points={{142,60},{150,60},{150,
-          40},{110,40},{110,-140},{60,-140},{60,-168},{78,-168}},color={255,0,255}));
+  connect(enaOut.y, opeVal.u2) annotation (Line(points={{172,60},{176,60},{176,
+          40},{110,40},{110,-140},{60,-140},{60,-168},{78,-168}}, color={255,0,
+          255}));
   connect(uChiIsoVal, valOpe.u)
     annotation (Line(points={{-200,-240},{-162,-240}}, color={0,0,127}));
   connect(valOpe.y, anyOpeVal.u)
@@ -596,16 +686,40 @@ equation
           196},{-102,196}}, color={0,0,127}));
   connect(truDel2.y, disWse.u1)
     annotation (Line(points={{2,190},{18,190}}, color={255,0,255}));
+  connect(truDel2.y, notTruDel2.u) annotation (Line(points={{2,190},{10,190},{
+          10,206},{18,206}}, color={255,0,255}));
   connect(disWse.y, notDisWse.u)
     annotation (Line(points={{42,190},{58,190}}, color={255,0,255}));
-  connect(notDisWse.y, and2.u2) annotation (Line(points={{82,190},{90,190},{90,222},
-          {98,222}}, color={255,0,255}));
-  connect(enaEco.y, sufEna.u) annotation (Line(points={{142,60},{150,60},{150,130},
-          {-70,130},{-70,160},{-62,160}}, color={255,0,255}));
+  connect(notTruDel2.y, enaCnd1.u2) annotation (Line(points={{42,206},{90,206},{
+          90,222},{98,222}}, color={255,0,255}));
+  connect(enaOut.y, sufEna.u) annotation (Line(points={{172,60},{176,60},{176,
+          130},{-70,130},{-70,160},{-62,160}}, color={255,0,255}));
+  connect(enaOut.y, notY.u) annotation (Line(points={{172,60},{176,60},{176,130},
+          {-70,130},{-70,132},{-62,132}}, color={255,0,255}));
+  connect(notY.y, sufDis.u)
+    annotation (Line(points={{-38,132},{-22,132}}, color={255,0,255}));
+  connect(conTru.y, iniPre.u)
+    annotation (Line(points={{-38,104},{-38,104}}, color={255,0,255}));
+  connect(iniPre.y, iniEdg.u)
+    annotation (Line(points={{-20,104},{-18,104}}, color={255,0,255}));
+  connect(sufDis.y, allowEna.u1)
+    annotation (Line(points={{2,132},{18,132}}, color={255,0,255}));
+  connect(iniEdg.y, allowEna.u2) annotation (Line(points={{2,104},{10,104},{10,
+          124},{18,124}}, color={255,0,255}));
+  connect(allowEna.y, enaCnd2.u1)
+    annotation (Line(points={{42,132},{58,132}}, color={255,0,255}));
+  connect(uPla, enaCnd2.u2) annotation (Line(points={{-200,60},{-154,60},{-154,
+          118},{52,118},{52,124},{58,124}}, color={255,0,255}));
+  connect(enaCnd1.y, canEna.u1)
+    annotation (Line(points={{122,230},{128,230}}, color={255,0,255}));
+  connect(enaCnd2.y, canEna.u2) annotation (Line(points={{82,132},{124,132},{
+          124,222},{128,222}}, color={255,0,255}));
+  connect(disWse.y, wseLatClr.u1) annotation (Line(points={{42,190},{46,190},{
+          46,116},{-14,116},{-14,100},{-12,100}}, color={255,0,255}));
+  connect(notPla.y, wseLatClr.u2) annotation (Line(points={{-38,30},{-14,30},{
+          -14,92},{-12,92}}, color={255,0,255}));
   connect(sufEna.y, disWse.u2) annotation (Line(points={{-38,160},{10,160},{10,182},
           {18,182}}, color={255,0,255}));
-  connect(and2.y, truFalHol.u)
-    annotation (Line(points={{122,230},{138,230}}, color={255,0,255}));
   annotation (defaultComponentName = "wseSta",
         Icon(coordinateSystem(extent={{-100,-140},{100,140}}),
              graphics={
@@ -722,6 +836,14 @@ parallel plant.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Latched waterside economizer state transitions with <code>wseLat</code> and
+<code>sufDis</code>, cleared <code>lat</code> on <code>disWse</code> or plant shutdown,
+and gated output <code>y</code> with <code>uPla</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 19, 2021, by Milica Grahovac:<br/>
 Added state chart illustration.

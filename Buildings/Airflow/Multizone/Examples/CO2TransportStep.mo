@@ -22,7 +22,7 @@ model CO2TransportStep "Model with transport of CO2 through buoyancy driven flow
     annotation (Placement(transformation(extent={{58,10},{78,30}})));
   Modelica.Blocks.Sources.Pulse pulse(
     amplitude=8.18E-6,
-    width=1/24/10,
+    width=100/24/10,
     period=86400,
     startTime=3600) "Pulse signal for CO2 flow source"
     annotation (Placement(transformation(extent={{-140,-80},{-120,-60}})));
@@ -70,6 +70,12 @@ the other rooms, and eventually its concentration decays.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected percentage scaling of <code>pulse.width</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 26, 2024, by Michael Wetter:<br/>
 Configured the sensor parameter to suppress the warning about being a one-port connection.<br/>

@@ -1,23 +1,25 @@
 within Buildings.Electrical.Utilities.Controllers;
-model StateMachineVoltCtrl "This model represents a simple voltage controller that unplug a load when
-  there is a voltage fluctuation higher that a given threshold."
-  Modelica.Blocks.Interfaces.RealInput V "Voltage of the node to be controlled";
-  parameter Modelica.Units.SI.Voltage V_nominal
+model StateMachineVoltCtrl
+  "Simple voltage controller that disconnects a load on overvoltage"
+  parameter Modelica.Units.SI.Voltage V_nominal(min=Modelica.Constants.eps)
     "Nominal voltage of the node to be controlled";
   parameter Real vThresh(min=0.0, max=1.0) = 0.1
     "Threshold that activates voltage ctrl (ratio of nominal voltage)";
-  parameter Modelica.Units.SI.Time tDelay=300
+  parameter Modelica.Units.SI.Time tDelay(min=Modelica.Constants.eps) = 300
     "Time to wait before plugging the load back";
+  Modelica.Blocks.Interfaces.RealInput V(unit="V")
+    "Voltage of the node to be controlled";
   output Real y
     "Output signal that represents whether the load should be connected to the grid or not";
 protected
   discrete Boolean connected
     "Boolean variable that indicates when the load is connected";
-  discrete Real tSwitch "Time instant when the last event occurred";
+  discrete Modelica.Units.SI.Time tSwitch
+    "Time instant when the last event occurred";
 initial algorithm
-  // Initialize with load connected and last event at t = 0
-  connected := true;
-  tSwitch := 0;
+  // Initialize load connection state and last event time
+  connected := V <= V_nominal*(1 + vThresh);
+  tSwitch := time;
 equation
 
   // Output for every state, connected or not
@@ -44,6 +46,15 @@ algorithm
 
   annotation (Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Initialized <code>connected</code> against the overvoltage threshold, set
+initial <code>tSwitch</code> to <code>time</code>, added SI units on
+<code>V</code> and <code>tSwitch</code>, and added positive lower bounds on
+<code>V_nominal</code> and <code>tDelay</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 Aug 28, 2014, by Marco Bonvini:<br/>
 Added documentation.

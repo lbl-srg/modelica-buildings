@@ -26,17 +26,21 @@ protected
       terminal_p.i) "Power transmitted at pin p";
   Modelica.Units.SI.Power P_n[2]=PhaseSystem_n.phasePowers_vi(terminal_n.v,
       terminal_n.i) "Power transmitted at pin n";
+  Modelica.Units.SI.Power P_tr
+    "Active power entering the converter from the sending side";
+initial equation
+  assert(eta > 0, "Converter efficiency eta must be strictly positive.");
 equation
 
   // Ideal transformation
   terminal_p.v = conversionFactor*terminal_n.v;
 
-  // Power loss term
-  terminal_p.i[1] = terminal_n.i[1]/conversionFactor*
-    Buildings.Utilities.Math.Functions.spliceFunction(eta-2, 1/(eta-2), P_p[1], deltax=0.1);
-  terminal_p.i[2] = terminal_n.i[2]/conversionFactor*
-    Buildings.Utilities.Math.Functions.spliceFunction(eta-2, 1/(eta-2), P_p[1], deltax=0.1);
-  LossPower = P_p + P_n;
+  // Nonsingular phasor current relation and power loss term
+  P_tr = Buildings.Utilities.Math.Functions.spliceFunction(
+    P_p[1], P_n[1], P_p[1] - P_n[1], deltax=0.1);
+  terminal_n.i + conversionFactor*terminal_p.i =
+    ((1 - eta)*P_tr/(terminal_n.v*terminal_n.v + 1e-12))*terminal_n.v;
+  LossPower = P_n + P_p;
 
   // The two sides have the same reference angle
   terminal_p.theta = terminal_n.theta;
@@ -118,7 +122,7 @@ P<sub>loss</sub> = (1-&eta;) P<sub>tr</sub>,
 <p>
 where <i>P<sub>tr</sub></i> is the power transmitted. The model is bi-directional
 and the power can flow from the primary to the secondary side and vice-versa.
-Furthermore, reactive power on both side are set to zero.
+Furthermore, reactive power is conserved without losses across the converter.
 </p>
 <h4>Note:</h4>
 <p>
@@ -128,6 +132,13 @@ Modelica.Electrical.QuasiStatic.SinglePhase.Utilities.IdealACDCConverter</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected active power loss formulation for <code>eta</code> and conserved
+reactive power across the converter.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 23, 2026, by Michael Wetter:<br/>
 Removed <code>stateSelect</code> attribute on algebraic terminal currents.<br/>

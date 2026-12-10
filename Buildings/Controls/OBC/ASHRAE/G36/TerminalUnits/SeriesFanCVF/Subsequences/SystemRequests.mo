@@ -154,9 +154,15 @@ protected
     final t=0.95,
     final h=damPosHys)
     "Check if damper position is greater than 0.95"
+    annotation (Placement(transformation(extent={{-120,-30},{-100,-10}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrDam(
+    final t=0.95,
+    final h=0.1)
+    "Check if damper position is greater than 0.95 with 0.1 hysteresis"
     annotation (Placement(transformation(extent={{-120,-60},{-100,-40}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr(
-    final t=0.95, final h=looHys)
+    final t=0.95,
+    final h=0.1)
     "Check if cooling loop signal is greater than 0.95"
     annotation (Placement(transformation(extent={{-60,120},{-40,140}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr4(
@@ -275,7 +281,7 @@ protected
     annotation (Placement(transformation(extent={{0,-190},{20,-170}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr5(
     final t=0.95,
-    final h=valPosHys) if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
+    final h=0.1) if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
     "Check if valve position is greater than 0.95"
     annotation (Placement(transformation(extent={{-140,-230},{-120,-210}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger booToInt2
@@ -368,7 +374,7 @@ equation
           60}},  color={255,0,255}));
   connect(and5.y, and4.u1) annotation (Line(points={{2,80},{20,80},{20,-10},{38,
           -10}},     color={255,0,255}));
-  connect(greThr3.y, booToInt1.u) annotation (Line(points={{-98,-50},{38,-50}},
+  connect(greThrDam.y, booToInt1.u) annotation (Line(points={{-98,-50},{38,-50}},
           color={255,0,255}));
   connect(booToInt1.y, swi5.u3) annotation (Line(points={{62,-50},{80,-50},{80,
           -18},{98,-18}},   color={255,127,0}));
@@ -436,7 +442,9 @@ equation
     annotation (Line(points={{-138,130},{-62,130}}, color={0,0,127}));
   connect(uDam, sampler3.u)
     annotation (Line(points={{-200,-50},{-162,-50}}, color={0,0,127}));
-  connect(sampler3.y, greThr3.u)
+  connect(sampler3.y, greThr3.u) annotation (Line(points={{-138,-50},{-130,-50},
+          {-130,-20},{-122,-20}}, color={0,0,127}));
+  connect(sampler3.y, greThrDam.u)
     annotation (Line(points={{-138,-50},{-122,-50}}, color={0,0,127}));
   connect(greThr4.u, sampler2.y)
     annotation (Line(points={{-102,80},{-138,80}}, color={0,0,127}));
@@ -649,6 +657,12 @@ If the hot water valve position <code>uVal</code> is less than 95%, send 0 reque
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set hysteresis to <code>0.1</code> on 1-request comparators <code>greThr</code>, <code>greThrDam</code>, and <code>greThr5</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

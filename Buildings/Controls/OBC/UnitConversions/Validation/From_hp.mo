@@ -12,8 +12,8 @@ model From_hp "Validation model for unit conversion from horsepower to watt"
 protected
   parameter Real kin = 10. "Validation input";
   parameter Real kin1 = 45. "Validation input 1";
-  parameter Real kout = 10.*0.7457 "Validation output";
-  parameter Real kout1 = 45.*0.7457 "Validation output 1";
+  parameter Real kout = 10.*745.7 "Validation output";
+  parameter Real kout1 = 45.*745.7 "Validation output 1";
 
   Buildings.Controls.OBC.UnitConversions.From_hp from_hp
   "Unit converter from horsepower to watt "
@@ -74,6 +74,12 @@ This model validates power unit conversion from horsepower to watt.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected expected watt outputs <code>kout</code> and <code>kout1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 29, 2021, by Michael Wetter:<br/>
 Regenerated files with <code>Text</code> annotation using now the <code>textColor</code> attribute

@@ -39,22 +39,18 @@ model ACACTransformer "AC AC transformer simplified equivalent circuit"
   Modelica.Units.SI.Voltage V2[2](start=PhaseSystem_p.phaseVoltages(VLow, phi_2))
     "Voltage at the winding - secondary side";
 protected
-  Real N = VHigh/VLow "Winding ratio";
-  Modelica.Units.SI.Current IHigh=VABase/VHigh
+  parameter Real N = VHigh/VLow "Winding ratio";
+  parameter Modelica.Units.SI.Current IHigh=VABase/VHigh
     "Nominal current on primary side";
-  Modelica.Units.SI.Current ILow=VABase/VLow
+  parameter Modelica.Units.SI.Current ILow=VABase/VLow
     "Nominal current on secondary side";
-  Modelica.Units.SI.Current IscHigh=IHigh/Zperc
-    "Short circuit current on primary side";
-  Modelica.Units.SI.Current IscLow=ILow/Zperc
-    "Short circuit current on secondary side";
-  Modelica.Units.SI.Impedance Zp=VHigh/IscHigh
+  parameter Modelica.Units.SI.Impedance Zp=Zperc*VHigh^2/VABase
     "Impedance of the primary side (module)";
-  Modelica.Units.SI.Impedance Z1[2]={Zp*cos(atan(XoverR)),Zp*sin(atan(XoverR))}
+  parameter Modelica.Units.SI.Impedance Z1[2]={Zp*cos(atan(XoverR)),Zp*sin(atan(XoverR))}
     "Impedance of the primary side of the transformer";
-  Modelica.Units.SI.Impedance Zs=VLow/IscLow
+  parameter Modelica.Units.SI.Impedance Zs=Zperc*VLow^2/VABase
     "Impedance of the secondary side (module)";
-  Modelica.Units.SI.Impedance Z2[2]={Zs*cos(atan(XoverR)),Zs*sin(atan(XoverR))}
+  parameter Modelica.Units.SI.Impedance Z2[2]={Zs*cos(atan(XoverR)),Zs*sin(atan(XoverR))}
     "Impedance of the secondary side of the transformer";
   Modelica.Units.SI.Power P_p[2]=PhaseSystem_p.phasePowers_vi(terminal_p.v,
       terminal_p.i) "Power transmitted at pin p (secondary)";
@@ -64,17 +60,25 @@ protected
       ^2, delta=0.1) "Apparent power at terminal p";
   Modelica.Units.SI.Power S_n=Modelica.Fluid.Utilities.regRoot(P_n[1]^2 + P_n[2]
       ^2, delta=0.1) "Apparent power at terminal n";
+  Modelica.Units.SI.Power PIn=
+    Buildings.Utilities.Math.Functions.spliceFunction(
+      Modelica.Fluid.Utilities.regRoot(P_n[1]^2, delta=0.01), 0, P_n[1], deltax=0.1) +
+    Buildings.Utilities.Math.Functions.spliceFunction(
+      Modelica.Fluid.Utilities.regRoot(P_p[1]^2, delta=0.01), 0, P_p[1], deltax=0.1)
+    "Active power entering the transformer";
+  Modelica.Units.SI.Power POut=
+    Buildings.Utilities.Math.Functions.spliceFunction(
+      Modelica.Fluid.Utilities.regRoot(P_n[1]^2, delta=0.01), 0, -P_n[1], deltax=0.1) +
+    Buildings.Utilities.Math.Functions.spliceFunction(
+      Modelica.Fluid.Utilities.regRoot(P_p[1]^2, delta=0.01), 0, -P_p[1], deltax=0.1)
+    "Active power leaving the transformer";
 
+initial equation
+  assert(abs(VHigh) > 0 and abs(VLow) > 0 and VABase > 0 and Zperc >= 0,
+    "VHigh and VLow must be non-zero, VABase must be positive, and Zperc must be non-negative.");
 equation
   // Efficiency
-  eta = Buildings.Utilities.Math.Functions.smoothMin(
-        x1=
-        Modelica.Fluid.Utilities.regRoot(P_p[1]^2 + P_p[2]^2, delta=0.01)/
-        Modelica.Fluid.Utilities.regRoot(P_n[1]^2 + P_n[2]^2 + 1e-6, delta=0.01),
-        x2=
-        Modelica.Fluid.Utilities.regRoot(P_n[1]^2 + P_n[2]^2, delta=0.01)/
-        Modelica.Fluid.Utilities.regRoot(P_p[1]^2 + P_p[2]^2 + 1e-6, delta=0.01),
-        deltaX = 0.01);
+  eta = POut/(PIn + 1e-6);
 
   // Ideal transformation
   V2 = V1/N;
@@ -253,6 +257,13 @@ Given the nominal conditions,the model computes the values of the resistance and
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Computed efficiency <code>eta</code> from active power rather than apparent
+power and avoided division by zero when <code>Zperc = 0</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 23, 2026, by Michael Wetter:<br/>
 Removed <code>stateSelect</code> attribute on algebraic terminal currents.<br/>

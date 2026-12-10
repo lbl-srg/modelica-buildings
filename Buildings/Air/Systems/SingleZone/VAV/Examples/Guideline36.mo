@@ -32,9 +32,10 @@ model Guideline36
     maxHeaSpe=0.2,
     maxCooSpe=1,
     minSpe=0.1,
+    supFanSpe_max=1,
     kCooCoi=1,
     VOutMin_flow=0.0144,
-    VOutDes_flow=0.025,
+    VOutDes_flow=0.027375,
     kHea=0.1,
     kMod=4,
     have_occSen=false,
@@ -42,8 +43,8 @@ model Guideline36
     TSup_min=286.15,
     outDamMinFloMinSpe=0.2304,
     outDamMinFloMaxSpe=0.02304,
-    outDamDesFloMinSpe=0.4,
-    outDamDesFloMaxSpe=0.04) "VAV controller"
+    outDamDesFloMinSpe=0.438,
+    outDamDesFloMaxSpe=0.0438) "VAV controller"
     annotation (Placement(transformation(extent={{-120,-20},{-80,60}})));
 
   Buildings.Controls.OBC.CDL.Reals.Hysteresis hysChiPla(
@@ -160,6 +161,12 @@ with ASHRAE Guideline 36 control sequence.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated <code>VOutDes_flow</code>, <code>outDamDesFloMinSpe</code>, <code>outDamDesFloMaxSpe</code>, and <code>supFanSpe_max</code> in <code>con</code> to match the heating outdoor airflow requirement and maximum cooling fan speed.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 24, 2022, by Jianjun Hu:<br/>
 Replaced the AHU controller with the one based official release version.

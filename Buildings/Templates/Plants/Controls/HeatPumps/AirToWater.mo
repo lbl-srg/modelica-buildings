@@ -623,10 +623,15 @@ block AirToWater
     annotation(Evaluate=true);
   final parameter Integer nAltHp(final min=0) = if have_hp and not have_php
     then (if nHp == 1 then 1
-      else max(
-        {sum(
-          {(if staHp[i, j] > 0 and staHp[i, j] < 1 then 1
-            else 0) for j in 1:nHp}) for i in 1:nStaHp}))
+      else (if max(
+          {sum(
+            {(if staHp[i, j] > 0 and staHp[i, j] < 1 then 1
+              else 0) for j in 1:nHp}) for i in 1:nStaHp}) == 0
+        then max(1, size(idxAltHp, 1))
+        else max(
+          {sum(
+            {(if staHp[i, j] > 0 and staHp[i, j] < 1 then 1
+              else 0) for j in 1:nHp}) for i in 1:nStaHp})))
     else nHp
     "Number of lead/lag alternate heat pumps"
     annotation(Evaluate=true);
@@ -1548,10 +1553,8 @@ block AirToWater
   Pumps.Generic.StagingHeadered staPumHeaWatPri(
     final is_pri=true,
     final is_ctlDp=have_pumPriCtlDp,
-    final have_valInlIso=if have_hp then have_valHpInlIso
-      else have_valPhpInlIso,
-    final have_valOutIso=if have_hp then have_valHpOutIso
-      else have_valPhpOutIso,
+    final have_valInlIso=have_valHpInlIso or have_valPhpInlIso,
+    final have_valOutIso=have_valHpOutIso or have_valPhpOutIso,
     final nEqu=nHp + nPhp,
     final nPum=nPumHeaWatPri,
     final is_hdr=have_pumPriHdr,
@@ -1571,10 +1574,8 @@ block AirToWater
   Pumps.Generic.StagingHeadered staPumChiWatPri(
     final is_pri=true,
     final is_ctlDp=have_pumPriCtlDp,
-    final have_valInlIso=if have_hp then have_valHpInlIso
-      else have_valPhpInlIso,
-    final have_valOutIso=if have_hp then have_valHpOutIso
-      else have_valPhpOutIso,
+    final have_valInlIso=have_valHpInlIso or have_valPhpInlIso,
+    final have_valOutIso=have_valHpOutIso or have_valPhpOutIso,
     final nEqu=nHp + nPhp,
     final nPum=nPumChiWatPri,
     final is_hdr=have_pumPriHdr,
@@ -2952,6 +2953,12 @@ annotation(defaultComponentName="ctl",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Combined reversible and polyvalent isolation valve flags in <code>staPumHeaWatPri</code> and <code>staPumChiWatPri</code>, and ensured positive <code>nAltHp</code> matching <code>idxAltHp</code> when <code>staHp</code> has no fractional entries.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Enhanced controller to support plants with polyvalent (4-pipe) units.<br />

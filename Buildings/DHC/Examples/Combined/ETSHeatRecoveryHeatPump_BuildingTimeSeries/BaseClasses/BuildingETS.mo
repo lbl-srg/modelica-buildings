@@ -25,10 +25,8 @@ model BuildingETS
       T_a2Hex_nominal=276.65,
       T_b2Hex_nominal=282.65,
       QWSE_flow_nominal=QCoo_flow_nominal,
-      VTanHeaWat=datHeaPum.mCon_flow_nominal*datBuiSet.dTHeaWat_nominal*5*60/
-          1000,
-      VTanChiWat=datHeaPum.mEva_flow_nominal*datBuiSet.dTChiWat_nominal*5*60/
-          1000,
+      VTanHeaWat=datHeaPum.mCon_flow_nominal*5*60/1000,
+      VTanChiWat=datHeaPum.mEva_flow_nominal*5*60/1000,
       have_WSE=false,
       dpCon_nominal=40E3,
       dpEva_nominal=40E3,
@@ -99,7 +97,7 @@ model BuildingETS
     annotation (Dialog(group="ETS model parameters", enable=have_hotWat));
 
   parameter Buildings.DHC.Loads.HotWater.Data.GenericDomesticHotWaterWithHeatExchanger datDhw(
-      VTan=datHeaPum.mCon_flow_nominal*datBuiSet.dTHeaWat_nominal*5*60/1000,
+      VTan=datHeaPum.mCon_flow_nominal*5*60/1000,
       mDom_flow_nominal=datDhw.QHex_flow_nominal/4200/(datDhw.TDom_nominal-datDhw.TCol_nominal),
       QHex_flow_nominal=if have_hotWat then QHotWat_flow_nominal else
         QHeaWat_flow_nominal,
@@ -261,6 +259,12 @@ See the respective models for a detailed description.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed temperature difference factors from tank volume expressions <code>VTanHeaWat</code>, <code>VTanChiWat</code>, and <code>datDhw.VTan</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 14, 2025, by Michael Wetter:<br/>
 First implementation.

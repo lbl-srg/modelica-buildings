@@ -6,7 +6,7 @@ block TrimAndRespond "Trim and respond logic"
   parameter Real yDec(max=0) "y decrement (must be negative)";
   parameter Real yInc(min=0) "y increment (must be positive)";
 
-  Modelica.Blocks.Logical.GreaterEqualThreshold incY(threshold=0)
+  Modelica.Blocks.Logical.GreaterEqualThreshold incY(threshold=uTri)
     "Outputs true if y needs to be increased"
     annotation (Placement(transformation(extent={{-20,50},{0,70}})));
   Modelica.Blocks.Logical.Switch swi annotation (
@@ -96,15 +96,21 @@ equation
     defaultComponentName="triAndRes",
     Documentation(info="<html>
 <p>
-   This model implements the trim and respond logic. The model samples the outputs of actuators every <code>tSam</code>.
+   This model implements the trim and respond logic. The model samples the outputs of actuators every <code>samplePeriod</code>.
    The control sequence is as follows:
 </p>
 <ul>
-  <li>If <code>u &ge; 0</code>, then <code>y = y + nActInc</code>,</li>
-  <li>If <code>u &lt; 0</code>, then <code>y = y - yDec</code>.</li>
+  <li>If <code>u &ge; uTri</code>, then <code>y = y + yInc</code>,</li>
+  <li>If <code>u &lt; uTri</code>, then <code>y = y + yDec</code>.</li>
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>uTri</code> to <code>incY</code> and corrected control equations in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 24, 2015 by Michael Wetter:<br/>
 Implemented <code>UnitDelay</code> and <code>Sampler</code> to avoid a translation warning

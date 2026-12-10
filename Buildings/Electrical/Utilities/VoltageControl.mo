@@ -4,13 +4,13 @@ model VoltageControl "Voltage controller"
       Buildings.Electrical.PhaseSystems.PartialPhaseSystem constrainedby
     Buildings.Electrical.PhaseSystems.PartialPhaseSystem "Phase system"
     annotation (choicesAllMatching=true);
-  parameter Modelica.Units.SI.Voltage V_nominal
+  parameter Modelica.Units.SI.Voltage V_nominal(min=Modelica.Constants.eps)
     "Nominal voltage of the node to be controlled";
   parameter Real vThresh(min=0.0, max=1.0) = 0.1
     "Threshold that activates voltage ctrl (ratio of nominal voltage)";
-  parameter Modelica.Units.SI.Time tDelay=300
+  parameter Modelica.Units.SI.Time tDelay(min=Modelica.Constants.eps) = 300
     "Time to wait before plugging the load back";
-  parameter Modelica.Units.SI.Time T=0.01
+  parameter Modelica.Units.SI.Time T(min=Modelica.Constants.eps) = 0.01
     "Time constant representing the switching time";
   parameter Real y_start = 1.0 "Initial value of the control output signal";
   final parameter Modelica.Units.SI.Voltage Vmin=V_nominal*(1 - vThresh)
@@ -37,7 +37,7 @@ equation
   y + T*der(y) = ctrl.y;
 
   // Voltage measurements
-  ctrl.V = terminal.PhaseSystem.systemVoltage(terminal.v);
+  ctrl.V = abs(terminal.PhaseSystem.systemVoltage(terminal.v));
 
   // The controller does not consume current
   terminal.i = zeros(PhaseSystem.n);
@@ -57,6 +57,15 @@ CTRL"),                                   Text(
           textString="%name")}), Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Used voltage magnitude <code>abs(systemVoltage)</code> for negative DC
+polarity, added positive lower bounds on <code>V_nominal</code>,
+<code>tDelay</code>, and <code>T</code>, and clarified overvoltage behavior in
+documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 March 10, 2014, by Marco Bonvini:<br/>
 Added time constant <code>T</code> and first order filer to avoid
 differentiation of the outputs of the finite state machine.
@@ -73,7 +82,7 @@ Added documentation.
 </html>", info="<html>
 <p>
 Model representing a voltage controller that unplugs a load when
-its voltage is outside of the accepted thresholds.
+its voltage magnitude exceeds the upper threshold <code>Vmax = V_nominal*(1 + vThresh)</code>.
 </p>
 <p>
 The model contains a finite state machine controller that detects voltage

@@ -19,10 +19,14 @@ equation
   omega = der(theRef);
 
   if mode == Buildings.Electrical.Types.Load.FixedZ_dynamic then
+    assert(abs(P_nominal) > 0,
+      "Nominal power P_nominal must be non-zero when mode = FixedZ_dynamic.");
+    assert(pf < 1,
+      "Power factor pf must be strictly less than 1 when mode = FixedZ_dynamic.");
 
     // Use the dynamic phasorial representation
-    Z[1] = -pf*(V_nominal^2)/(P_nominal/pf);
-    Z[2] = -Modelica.Fluid.Utilities.regRoot(1-pf^2, delta=0.001)*(V_nominal^2)/(P_nominal/pf);
+    Z[1] = -(pf^2)*(V_nominal^2)/P_nominal;
+    Z[2] = -pf*Modelica.Fluid.Utilities.regRoot(1-pf^2, delta=0.001)*(V_nominal^2)/P_nominal;
 
     // Dynamics of the system
     der(psi) + omega*j(psi) + Z[1]*i = v;
@@ -100,11 +104,11 @@ Model of an inductive load. It may be used to model an inductive motor.
 <p>
 The model computes the complex power vector as
 <p align=\"center\" style=\"font-style:italic;\">
-S = P + jQ = V &sdot; i<sup>*</sup>,
+S = P + jQ = -V &sdot; i<sup>*</sup>,
 </p>
 <p>
 where <i>V</i> is the voltage phasor and <i>i<sup>*</sup></i> is the complex
-conjugate of the current phasor. The voltage and current phasors are shifted
+conjugate of the current phasor entering the terminal. The voltage and current phasors are shifted
 by an angle <i>&phi;</i>.
 </p>
 
@@ -138,10 +142,10 @@ Q = P  tan(arccos(pf)).
 The equations of the model can be rewritten as
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>1</sub> = (P V<sub>1</sub> + Q V<sub>2</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
+i<sub>1</sub> = -(P V<sub>1</sub> + Q V<sub>2</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>2</sub> = (P V<sub>2</sub> - Q V<sub>1</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
+i<sub>2</sub> = -(P V<sub>2</sub> - Q V<sub>1</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
 </p>
 
 <p>
@@ -171,10 +175,10 @@ voltage can generate events that increase the simulation time. For these reasons
 linearized model assumes a voltage that is equal to the nominal value
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>1</sub> = (P V<sub>1</sub> + Q V<sub>2</sub>)/V<sub>RMS</sub><sup>2</sup>,
+i<sub>1</sub> = -(P V<sub>1</sub> + Q V<sub>2</sub>)/V<sub>RMS</sub><sup>2</sup>,
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>2</sub> = (P V<sub>2</sub> - Q V<sub>1</sub>)/V<sub>RMS</sub><sup>2</sup>,
+i<sub>2</sub> = -(P V<sub>2</sub> - Q V<sub>1</sub>)/V<sub>RMS</sub><sup>2</sup>,
 </p>
 <p>
 where <i>V<sub>RMS</sub></i> is the Root Mean Square voltage of the AC system.
@@ -203,6 +207,14 @@ The choices are between a null current or the linearized model.
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Avoided artificial division by zero at <code>pf = 0</code> in
+<code>FixedZ_dynamic</code> mode, asserted valid dynamic parameters, and
+corrected current sign conventions in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 8, 2016, by Michael Wetter:<br/>
 Added <code>replaceable</code> to terminal redeclaration as they are redeclared by

@@ -18,8 +18,8 @@ protected
     "Freezing temperature of water";
   constant Real freq = 2 * pi / Year "Year frequency in rad/days";
   parameter Modelica.Units.SI.Temperature TAirDayMea[Year]={cliCon.TSurMea +
-      cliCon.TSurAmp/freq*(cos(freq*(cliCon.sinPha/secInDay - day)) - cos(freq*
-      (cliCon.sinPha/secInDay - (day + 1)))) for day in 1:Year}
+      cliCon.TSurAmp/freq*(cos(freq*(cliCon.sinPha/secInDay - (day - 1))) - cos(freq*
+      (cliCon.sinPha/secInDay - day))) for day in 1:Year}
     "Daily mean air temperature (surface = 0 from uncorrected climatic constants)";
 
   Modelica.Units.SI.TemperatureDifference corTSurAmp
@@ -40,9 +40,13 @@ algorithm
     TFre)*nFacTha) else (TFre + (TAirDayMea[day] - TFre)*nFacFre) for day in 1:
     Year};
   corTSurMea:=sum(TSurDayMea)/Year;
-  C1 :=sum({TSurDayMea[day]*cos(freq*day) for day in 1:Year});
-  C2 :=sum({TSurDayMea[day]*sin(freq*day) for day in 1:Year});
-  corSinPha :=(Modelica.Math.atan(C2/C1) + pi/2)*secInDay/freq;
+  C1 := sum({TSurDayMea[day]*cos(freq*(day - 0.5)) for day in 1:Year});
+  C2 := sum({TSurDayMea[day]*sin(freq*(day - 0.5)) for day in 1:Year});
+  if abs(C1) < Modelica.Constants.eps and abs(C2) < Modelica.Constants.eps then
+    corSinPha := cliCon.sinPha;
+  else
+    corSinPha := mod(Modelica.Math.atan2(-C1, C2), 2*pi)*secInDay/freq;
+  end if;
   corTSurAmp:=2/Year .* (C1^2 + C2^2)^0.5;
   // Analytical mean by integrating undisturbed soil temperature formula
   corCliCon := ClimaticConstants.Generic(
@@ -52,6 +56,12 @@ algorithm
 
   annotation (Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected daily integration bounds for <code>TAirDayMea</code>, midpoint evaluation of <code>C1</code> and <code>C2</code>, and four-quadrant phase calculation of <code>corSinPha</code> using <code>Modelica.Math.atan2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 30, 2024, by Michael Wetter:<br/>
 Removed wrong <code>parameter</code> declaration on a protected variable which causes an error in

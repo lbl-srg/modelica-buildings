@@ -61,7 +61,7 @@ block DamperValves
   parameter Real looHys(unit="1")=0.05
     "Loop output hysteresis below which the output will be seen as zero"
     annotation (__cdl(ValueInReference=false), Dialog(tab="Advanced"));
-  parameter Real floHys(unit="m3/s")=0.01
+  parameter Real floHys(unit="m3/s")=0.01*VMin_flow
     "Hysteresis for checking airflow rate"
     annotation (__cdl(ValueInReference=false), Dialog(tab="Advanced"));
   parameter Real iniDam(unit="1")=0.01
@@ -296,8 +296,7 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Subtract sub
     "Minimum outdoor airflow setpoint minus the half of minimum fan rate"
     annotation (Placement(transformation(extent={{-180,-60},{-160,-40}})));
-  Buildings.Controls.OBC.CDL.Reals.Greater gre(
-    final h=floHys)
+  Buildings.Controls.OBC.CDL.Reals.Greater gre
     "Check if primary discharge airflow rate is below threshold"
     annotation (Placement(transformation(extent={{-60,-100},{-40,-80}})));
   Buildings.Controls.OBC.CDL.Logical.Latch lat
@@ -309,8 +308,7 @@ protected
   Buildings.Controls.OBC.CDL.Logical.And and1
     "It is in occupied mode and the zone is in cooling state"
     annotation (Placement(transformation(extent={{-60,-220},{-40,-200}})));
-  Buildings.Controls.OBC.CDL.Reals.Greater gre1(
-    final h=floHys)
+  Buildings.Controls.OBC.CDL.Reals.Greater gre1
     "Check if primary discharge airflow rate is above threshold"
     annotation (Placement(transformation(extent={{-60,-130},{-40,-110}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi4
@@ -334,8 +332,7 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Switch swi6
     "Parallel fan flow rate setpoint when the zone is in deadband state"
     annotation (Placement(transformation(extent={{220,-310},{240,-290}})));
-  Buildings.Controls.OBC.CDL.Reals.Greater gre2(
-    final h=floHys)
+  Buildings.Controls.OBC.CDL.Reals.Greater gre2
     "Check if primary discharge airflow rate setpoint is below threshold"
     annotation (Placement(transformation(extent={{-60,-270},{-40,-250}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea1
@@ -377,9 +374,22 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Switch swi7
     "Parallel fan flow rate setpoint"
     annotation (Placement(transformation(extent={{320,-250},{340,-230}})));
-  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr3(
-    final t=floHys,
-    final h=floHys/2)
+  Buildings.Controls.OBC.CDL.Logical.And and2
+    "Parallel fan enabled in occupied cooling"
+    annotation (Placement(transformation(extent={{160,-200},{180,-180}})));
+  Buildings.Controls.OBC.CDL.Logical.Or or1
+    "Parallel fan enabled in occupied cooling or deadband"
+    annotation (Placement(transformation(extent={{200,-240},{220,-220}})));
+  Buildings.Controls.OBC.CDL.Logical.And and3
+    "Check if outdoor airflow exceeds primary airflow setpoint"
+    annotation (Placement(transformation(extent={{240,-270},{260,-250}})));
+  Buildings.Controls.OBC.CDL.Logical.Or or4
+    "Parallel fan required in cooling, deadband, or heating"
+    annotation (Placement(transformation(extent={{280,-310},{300,-290}})));
+  Buildings.Controls.OBC.CDL.Logical.Not not2
+    "Check if operation mode is not unoccupied"
+    annotation (Placement(transformation(extent={{280,-350},{300,-330}})));
+  Buildings.Controls.OBC.CDL.Logical.And and5
     "Terminal fan command on status"
     annotation (Placement(transformation(extent={{320,-310},{340,-290}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant conInt(
@@ -617,9 +627,29 @@ equation
     annotation (Line(points={{342,-240},{380,-240}}, color={0,0,127}));
   connect(greThr2.y, conVal.trigger)
     annotation (Line(points={{-258,0},{-56,0},{-56,28}},   color={255,0,255}));
-  connect(swi7.y, greThr3.u) annotation (Line(points={{342,-240},{350,-240},{350,
-          -280},{300,-280},{300,-300},{318,-300}}, color={0,0,127}));
-  connect(greThr3.y, y1Fan)
+  connect(and1.y, and2.u1) annotation (Line(points={{-38,-210},{140,-210},{140,
+          -190},{158,-190}}, color={255,0,255}));
+  connect(lat.y, and2.u2) annotation (Line(points={{62,-90},{80,-90},{80,-198},
+          {158,-198}}, color={255,0,255}));
+  connect(and2.y, or1.u1) annotation (Line(points={{182,-190},{190,-190},{190,
+          -230},{198,-230}}, color={255,0,255}));
+  connect(not1.y, or1.u2) annotation (Line(points={{62,-300},{190,-300},{190,
+          -238},{198,-238}}, color={255,0,255}));
+  connect(or1.y, and3.u1) annotation (Line(points={{222,-230},{230,-230},{230,
+          -260},{238,-260}}, color={255,0,255}));
+  connect(gre2.y, and3.u2) annotation (Line(points={{-38,-260},{230,-260},{230,
+          -268},{238,-268}}, color={255,0,255}));
+  connect(and3.y, or4.u1) annotation (Line(points={{262,-260},{270,-260},{270,
+          -300},{278,-300}}, color={255,0,255}));
+  connect(greThr2.y, or4.u2) annotation (Line(points={{-258,0},{-120,0},{-120,
+          -350},{270,-350},{270,-308},{278,-308}}, color={255,0,255}));
+  connect(isUno.y, not2.u) annotation (Line(points={{-158,-500},{260,-500},{260,
+          -340},{278,-340}}, color={255,0,255}));
+  connect(or4.y, and5.u1)
+    annotation (Line(points={{302,-300},{318,-300}}, color={255,0,255}));
+  connect(not2.y, and5.u2) annotation (Line(points={{302,-340},{310,-340},{310,
+          -308},{318,-308}}, color={255,0,255}));
+  connect(and5.y, y1Fan)
     annotation (Line(points={{342,-300},{380,-300}}, color={255,0,255}));
   connect(conVal.y, swi1.u1) annotation (Line(points={{-38,40},{0,40},{0,8},{78,
           8}},     color={0,0,127}));
@@ -981,6 +1011,12 @@ when <code>oveFloSet</code> equals to 3, force the zone airflow setpoint
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Derived <code>y1Fan</code> from logical mode conditions instead of comparing <code>VFan_flow_Set</code> against <code>floHys</code>, removed duplicate hysteresis on <code>gre</code>, <code>gre1</code>, and <code>gre2</code>, and scaled default <code>floHys</code> with <code>VMin_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 24, 2023, by Jianjun Hu:<br/>
 Added AHU supply fan status for damper position reset.<br/>

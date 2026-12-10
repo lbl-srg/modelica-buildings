@@ -277,7 +277,7 @@ block EventSequencingSingle
     annotation(Placement(transformation(extent={{180,-150},{200,-130}})));
   Utilities.PlaceholderLogical u1PumChiWatPri_internal(
     final have_inp=have_chiWat and have_pumChiWatPri,
-    final have_inpPh=false,
+    final have_inpPh=not is_php and have_heaWat and have_pumHeaWatPri,
     final u_internal=true)
     "Replace with placeholder value if input signal is not available"
     annotation(Placement(transformation(extent={{-180,-190},{-160,-170}})));
@@ -287,6 +287,15 @@ block EventSequencingSingle
     final u_internal=true)
     "Replace with placeholder value if input signal is not available"
     annotation(Placement(transformation(extent={{-210,-170},{-190,-150}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.And clrModHea
+    if have_heaWat and have_chiWat
+    "Clear heating mode command when cooling is enabled and heating is disabled"
+    annotation(Placement(transformation(extent={{-70,150},{-50,170}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch latModHea
+    if have_heaWat and have_chiWat
+    "Latch heating mode command across shutdown and off periods"
+    annotation(Placement(transformation(extent={{-20,150},{0,170}})));
 equation
   connect(timValHea.passed, timValHea_internal.u)
     annotation(Line(points={{2,132},{8,132},{8,140},{18,140}},
@@ -355,8 +364,20 @@ equation
   connect(u1HeaOrShcHea.y, timValHea.u)
     annotation(Line(points={{-128,120},{-40,120},{-40,140},{-22,140}},
       color={255,0,255}));
-  connect(u1HeaOrShcHea.y, y1Hea)
-    annotation(Line(points={{-128,120},{-120,120},{-120,160},{240,160}},
+  connect(u1HeaOrShcHea.y, latModHea.u)
+    annotation(Line(points={{-128,120},{-120,120},{-120,160},{-22,160}},
+      color={255,0,255}));
+  connect(notHea.y, clrModHea.u1)
+    annotation(Line(points={{-88,20},{-80,20},{-80,160},{-72,160}},
+      color={255,0,255}));
+  connect(u1CooOrShcCoo.y, clrModHea.u2)
+    annotation(Line(points={{-128,80},{-84,80},{-84,152},{-72,152}},
+      color={255,0,255}));
+  connect(clrModHea.y, latModHea.clr)
+    annotation(Line(points={{-48,160},{-34,160},{-34,154},{-22,154}},
+      color={255,0,255}));
+  connect(latModHea.y, y1Hea)
+    annotation(Line(points={{2,160},{240,160}},
       color={255,0,255}));
   connect(u1HeaOrShcHea.y, timValHea_internal.uPh)
     annotation(Line(points={{-128,120},{14,120},{14,134},{18,134}},
@@ -533,6 +554,9 @@ equation
   connect(u1PumHeaWatPri_actual, u1PumHeaWatPri_internal.u)
     annotation(Line(points={{-240,-160},{-212,-160}},
       color={255,0,255}));
+  connect(u1PumHeaWatPri_internal.y, u1PumChiWatPri_internal.uPh)
+    annotation(Line(points={{-188,-160},{-184,-160},{-184,-186},{-182,-186}},
+      color={255,0,255}));
   connect(u1PumChiWatPri_actual, u1PumChiWatPri_internal.u)
     annotation(Line(points={{-240,-180},{-182,-180}},
       color={255,0,255}));
@@ -698,6 +722,12 @@ annotation(defaultComponentName="seqEve",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Connected <code>u1PumHeaWatPri_internal.y</code> as the placeholder input of <code>u1PumChiWatPri_internal</code> for reversible heat pumps with a common primary pump, and latched <code>y1Hea</code> across shutdown and off periods.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Refactored to support polyvalent heat pumps.

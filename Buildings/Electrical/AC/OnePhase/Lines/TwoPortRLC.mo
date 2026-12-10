@@ -50,9 +50,8 @@ equation
       omega*C*Buildings.Electrical.PhaseSystems.OnePhase.j(Vc) = Ic;
     end if;
   else
-    // No capacitive effect, the voltage in the middle of the line is the linear
-    // interpolation of the two phasors
-    Vc = (terminal_p.v + terminal_n.v)/2;
+    // No capacitive effect
+    Ic = zeros(2);
   end if;
 
   // Joule losses
@@ -93,6 +92,13 @@ presence of the capacitive effect.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>Ic = zeros(2)</code> when <code>C &lt;= 0</code> to avoid a singular
+equation system at zero series impedance.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 8, 2016, by Michael Wetter:<br/>
 Added <code>replaceable</code> to terminal redeclaration as they are redeclared by

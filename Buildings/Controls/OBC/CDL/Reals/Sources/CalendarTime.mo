@@ -38,7 +38,7 @@ model CalendarTime
 protected
   final constant Integer firstYear=2010
     "First year that is supported, i.e. the first year in timeStampsNewYear[:]";
-  final constant Integer lastYear=firstYear+21
+  final constant Integer lastYear=firstYear+40
     "Last year that is supported (actual building automation system need to support a larger range)";
   Buildings.Utilities.Time.CalendarTime calTim(
     final zerTim=zerTim,
@@ -69,7 +69,7 @@ Block that outputs minute, hour, day of the month, month, year and weekday.
 </p>
 <h4>Assumption and limitations</h4>
 <p>
-The implementation only supports date computations from year 2010 up to and including 2020.
+The implementation only supports date computations from year 2010 up to and including 2050.
 Daylight saving and time zones are not supported.
 </p>
 <h4>Typical use and important parameters</h4>
@@ -79,18 +79,24 @@ using the model parameters <code>zerTim</code>, and, if
 <code>zerTim == CDL.Types.ZeroTime.Custom</code>,
 the parameter <code>yearRef</code>.
 The user can choose from new year, midnight for a number of years:
-2010 to 2020 and also 1970.
+2010 to 2050 and also 1970.
 The latter corresponds to a unix stamp of <i>0</i>.
 Note that when choosing the reference time equal to 0 at 1970,
-the actual simulation time must be within the 2010-2020 range.
+the actual simulation time must be within the 2010-2050 range.
 For example, <code>startTime = 1262304000</code> corresponds
 to the simulation starting on the 1st of January 2010 local time
 when setting <code>zerTim = CDL.Types.ZeroTime.UnixTimeStamp</code>.
-This is within the 2010-2020 range and is therefore allowed.
+This is within the 2010-2050 range and is therefore allowed.
 </p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated <code>lastYear</code> and supported year range in the documentation to 2050.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 30, 2022, by Michael Wetter:<br/>
 Increased value of <code>lastYear</code> as the underlying implementation allows

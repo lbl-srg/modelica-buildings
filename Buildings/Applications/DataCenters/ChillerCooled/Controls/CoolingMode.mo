@@ -173,7 +173,7 @@ Partially Mechanical Cooling (PMC) mode or Fully Mechanical Cooling (FMC) mode.
     The waterside economizer has been disabled for at least 20 minutes, and
  </li>
  <li>
-    <i>T<sub>CHWR</sub> &gt; T<sub>WetBul</sub> + T<sub>TowApp</sub> + deaBan1 </i>
+    <i>T<sub>CHWR</sub> &gt; T<sub>WetBul</sub> + T<sub>TowApp</sub> + deaBan3 </i>
  </li>
 </ol>
 <p>The waterside economizer is disabled when </p>
@@ -191,7 +191,7 @@ Partially Mechanical Cooling (PMC) mode or Fully Mechanical Cooling (FMC) mode.
     The chiller has been disabled for at leat 20 minutes, and
   </li>
   <li>
-    <i>T<sub>WSE_CHWST</sub> &gt; T<sub>CHWSTSet</sub> + deaBan3 </i>
+    <i>T<sub>WSE_CHWST</sub> &gt; T<sub>CHWSTSet</sub> + deaBan1 </i>
   </li>
 </ol>
 <p>The chiller is disabled when </p>
@@ -220,6 +220,12 @@ is the chilled water supply temperature setpoint for the system.
 </ul>
 </html>",        revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected swapped deadband terms <code>deaBan1</code> and <code>deaBan3</code> in the documentation equations.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 24, 2017, by Yangyang Fu:<br/>
 First implementation.

@@ -217,8 +217,12 @@ block ModeCondenserLoop
     "Compute heat recovery rate"
     annotation (Placement(transformation(extent={{-90,-190},{-70,-170}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold criRatHeaRec(
-    final t=1E-4*(mConWatHexCoo_flow_nominal*(TTanSet[1, 2] - TTanSet[1, 1])*4184 - QHeaPum_flow_nominal),
-    final h=1E-4*(mConWatHexCoo_flow_nominal*(TTanSet[1, 2] - TTanSet[1, 1])*4184 - QHeaPum_flow_nominal)/2)
+    final t=1E-4*max(
+      mConWatHexCoo_flow_nominal*abs(TTanSet[1, 2] - TTanSet[1, 1])*cp_default,
+      abs(QHeaPum_flow_nominal)),
+    final h=0.5*1E-4*max(
+      mConWatHexCoo_flow_nominal*abs(TTanSet[1, 2] - TTanSet[1, 1])*cp_default,
+      abs(QHeaPum_flow_nominal)))
     "Disable criterion based on heat recovery rate"
     annotation (Placement(transformation(extent={{-60,-190},{-40,-170}})));
   Buildings.DHC.Plants.Combined.Controls.BaseClasses.TankChargeFraction tanChaFra(
@@ -473,8 +477,8 @@ Buildings.DHC.Plants.Combined.Controls.BaseClasses.HoursToNextWarmup</a>
 for the calculation of the number of hours to next warmup period.
 </p>
 <p>
-The mode is disabled whenever none of the Enable conditions is true for
-<i>15&nbsp;</i>min,
+The mode is disabled whenever none of the Enable conditions is true and the net
+heat recovery rate is positive for <i>15&nbsp;</i>min,
 or the flow rate out of the lower port of the tank is positive for <i>5&nbsp;</i>min
 and the temperature at the bottom of the tank is higher than the maximum tank
 temperature setpoint minus <i>2&nbsp;</i>K for <i>5&nbsp;</i>min.
@@ -498,6 +502,14 @@ The mode is enabled whenever neither Charge Assist nor Heat Rejection mode is en
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Parameterized threshold <code>t</code> and hysteresis <code>h</code> of
+<code>criRatHeaRec</code> with positive nominal heat flow rates using
+<code>cp_default</code>, and documented the heat recovery rate disable criterion.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 25, 2025, by Jianjun Hu:<br/>
 Reimplemented it to comply with CDL specification.

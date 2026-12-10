@@ -69,7 +69,6 @@ model MultipleToMultiple
     annotation (Placement(transformation(extent={{90,-40},{110,40}})));
   Modelica.Fluid.Interfaces.FluidPort_a port_aComLeg(
     redeclare final package Medium=Medium,
-    m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0),
     h_outflow(start=Medium.h_default, nominal=Medium.h_default))
     if have_comLeg "Common leg port - Case with common leg"
     annotation (Placement(transformation(extent={{-10,-70},{10,-50}}),
@@ -247,6 +246,12 @@ equation
     coordinateSystem(preserveAspectRatio=false)),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed unidirectional flow bound on <code>port_aComLeg.m_flow</code> so the common leg supports flow in either direction.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 18, 2022, by Antoine Gautier:<br/>
 First implementation.

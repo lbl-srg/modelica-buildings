@@ -19,9 +19,11 @@ equation
   omega = der(theRef);
 
   if mode == Buildings.Electrical.Types.Load.FixedZ_dynamic then
+    assert(pf > 0 and pf < 1,
+      "Power factor pf must satisfy 0 < pf < 1 when mode = FixedZ_dynamic.");
 
     // Use the dynamic phasorial representation
-    Y[1] = -(P_nominal/pf)*pf/V_nominal^2;
+    Y[1] = -P_nominal/V_nominal^2;
     Y[2] = -(P_nominal/pf)*Modelica.Fluid.Utilities.regRoot(1 - pf^2, delta=0.001)/V_nominal^2;
 
     // Electric charge
@@ -96,21 +98,21 @@ equation
           textString="%name")}), Documentation(info="<html>
 
 <p>
-Model of an capacitive load. It may be used to model a bank of capacitors.
+Model of a capacitive load. It may be used to model a bank of capacitors.
 </p>
 <p>
 The model computes the complex power vector as
 <p align=\"center\" style=\"font-style:italic;\">
-S = P + jQ = V &sdot; i<sup>*</sup>
+S = P + jQ = -V &sdot; i<sup>*</sup>
 </p>
 <p>
 where <i>V</i> is the voltage phasor and <i>i<sup>*</sup></i> is the complex
-conjugate of the current phasor. The voltage and current phasors are shifted
+conjugate of the current phasor entering the terminal. The voltage and current phasors are shifted
 by an angle <i>&phi;</i>.
 </p>
 
 <p>
-The load model takes as input the power consumed by the inductive load and
+The load model takes as input the power consumed by the capacitive load and
 the power factor <i>pf=cos(&phi;)</i>. The power
 can be either fixed using the parameter <code>P_nominal</code>, or
 it is possible to specify a variable power using the inputs <code>y</code> or
@@ -139,10 +141,10 @@ Q = - P  tan(arccos(pf)).
 The equations of the model can be rewritten as
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>1</sub> = (P V<sub>1</sub> + Q V<sub>2</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
+i<sub>1</sub> = -(P V<sub>1</sub> + Q V<sub>2</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>2</sub> = (P V<sub>2</sub> - Q V<sub>1</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
+i<sub>2</sub> = -(P V<sub>2</sub> - Q V<sub>1</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
 </p>
 
 <p>
@@ -172,10 +174,10 @@ voltage can generate events that increase the simulation time. For these reasons
 linearized model assumes a voltage that is equal to the nominal value
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>1</sub> = (P V<sub>1</sub> + Q V<sub>2</sub>)/V<sub>RMS</sub><sup>2</sup>,
+i<sub>1</sub> = -(P V<sub>1</sub> + Q V<sub>2</sub>)/V<sub>RMS</sub><sup>2</sup>,
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>2</sub> = (P V<sub>2</sub> - Q V<sub>1</sub>)/V<sub>RMS</sub><sup>2</sup>,
+i<sub>2</sub> = -(P V<sub>2</sub> - Q V<sub>1</sub>)/V<sub>RMS</sub><sup>2</sup>,
 </p>
 <p>
 where <i>V<sub>RMS</sub></i> is the Root Mean Square voltage os the AC system.
@@ -205,6 +207,14 @@ The choices are between a null current or the linearized model.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Simplified <code>Y[1]</code>, asserted valid <code>pf</code> bounds in
+<code>FixedZ_dynamic</code> mode, and corrected current sign conventions in
+documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 29, 2019, by Michael Wetter:<br/>
 Added <code>replaceable</code> for terminal.

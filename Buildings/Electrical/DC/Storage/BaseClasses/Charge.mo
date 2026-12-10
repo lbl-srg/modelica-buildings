@@ -3,25 +3,26 @@ model Charge "Model to compute the battery charge"
   extends Modelica.Blocks.Icons.Block;
   parameter Modelica.Units.SI.Efficiency etaCha(max=1) = 0.9
     "Efficiency during charging";
-  parameter Modelica.Units.SI.Efficiency etaDis(max=1) = 0.9
+  parameter Modelica.Units.SI.Efficiency etaDis(min=Modelica.Constants.eps, max=1) = 0.9
     "Efficiency during discharging";
   parameter Real SOC_start(min=0, max=1, unit="1")=0.1
     "Initial state of charge";
-  parameter Modelica.Units.SI.Energy EMax(min=0, displayUnit="kW.h")
+  parameter Modelica.Units.SI.Energy EMax(min=Modelica.Constants.eps, displayUnit="kW.h")
     "Maximum available charge";
   Modelica.Units.SI.Power PAct "Actual power";
   Modelica.Blocks.Interfaces.RealInput P(final quantity="Power",
                                          final unit="W") annotation (Placement(transformation(
           extent={{-140,-20},{-100,20}}),iconTransformation(extent={{-140,-20},{
             -100,20}})));
-  Modelica.Blocks.Interfaces.RealOutput SOC(min=0, max=1) "State of charge" annotation (Placement(transformation(
+  Modelica.Blocks.Interfaces.RealOutput SOC(min=0, max=1, unit="1")
+    "State of charge" annotation (Placement(transformation(
           extent={{100,-10},{120,10}}), iconTransformation(extent={{100,-10},{120,
             10}})));
 
   // etaDisInv avoids use of a divGuarded macro in Dymola in the dynamics section
 protected
-  final parameter Real etaDisInv = 1/etaDis "Inverse of etaDis";
-  final parameter Real invEMax = 1/EMax "Inverse of EMax";
+  final parameter Real etaDisInv(unit="1") = 1/etaDis "Inverse of etaDis";
+  final parameter Real invEMax(unit="1/J") = 1/EMax "Inverse of EMax";
 
   Boolean underCharged "Flag, true if battery is undercharged";
   Boolean overCharged "Flag, true if battery is overcharged";
@@ -76,7 +77,11 @@ The state of charge is the state variable of this model and is a real value betw
 </p>
 
 <p align=\"center\" style=\"font-style:italic;\">
- d SOC / dt = P<sub>actual</sub>
+ d SOC / dt = P<sub>actual</sub> / E<sub>max</sub>,
+</p>
+
+<p>
+where <i>E<sub>max</sub></i> is the maximum available charge <code>EMax</code>.
 </p>
 
 <p>
@@ -87,6 +92,14 @@ exceeding the range between 0 and 1.
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added positive lower bounds on <code>etaDis</code> and <code>EMax</code>,
+assigned units to <code>SOC</code> and <code>invEMax</code>, and corrected the
+state-of-charge differential equation in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 26, 2022, by Jianjun Hu:<br/>
 Corrected calculation of power taken from the battery when it is discharged.<br/>

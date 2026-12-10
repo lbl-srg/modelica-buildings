@@ -210,6 +210,9 @@ protected
     final k=1) if not need_heaPreCon
     "Constant one"
     annotation (Placement(transformation(extent={{0,-170},{20,-150}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant maxTowSpe(
+    final k=1) "Maximum tower fan speed"
+    annotation (Placement(transformation(extent={{40,-90},{60,-70}})));
 
 equation
   connect(zer1.y, CWSTSpd.x1)
@@ -223,8 +226,8 @@ equation
     annotation (Line(points={{-200,-60},{-10,-60},{-10,-42}}, color={0,0,127}));
   connect(one1.y, CWSTSpd.x2)
     annotation (Line(points={{2,-80},{20,-80},{20,-34},{98,-34}}, color={0,0,127}));
-  connect(one1.y, CWSTSpd.f2)
-    annotation (Line(points={{2,-80},{20,-80},{20,-38},{98,-38}}, color={0,0,127}));
+  connect(maxTowSpe.y, CWSTSpd.f2)
+    annotation (Line(points={{62,-80},{70,-80},{70,-38},{98,-38}}, color={0,0,127}));
   connect(CWSTSpd.y, fanSpe.u[1])
     annotation (Line(points={{122,-30},{140,-30},{140,-80},{40,-80},{40,
           -120.667},{58,-120.667}}, color={0,0,127}));
@@ -366,6 +369,12 @@ receive the same speed signal.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Decoupled maximum fan speed <code>1</code> at <code>CWSTSpd.f2</code> from controller upper limit <code>ySupConMax</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>
 First implementation.

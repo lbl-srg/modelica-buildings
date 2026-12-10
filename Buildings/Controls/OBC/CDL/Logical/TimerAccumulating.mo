@@ -34,14 +34,14 @@ initial equation
   pre(u)=false;
   pre(reset)=false;
   pre(entryTime)=time;
-  pre(passed)=t <= 0;
+  pre(passed)=u and (t <= 0);
   yAcc=0;
 
 equation
   // The when constructs below are identical to the ones in Buildings.Controls.OBC.CDL.Logical.Timer
   when reset then
     entryTime=time;
-    passed=t <= 0;
+    passed=u and (t <= 0);
     yAcc=0;
   elsewhen u then
     entryTime=time;
@@ -57,7 +57,7 @@ equation
     passed=pre(passed);
     //time  >= t_internal + pre(entryTime);
     entryTime=pre(entryTime);
-    yAcc=pre(y);
+    yAcc=pre(yAcc)+time-pre(entryTime);
   end when;
   y=if u then
       yAcc+time-entryTime
@@ -162,6 +162,13 @@ the output <code>passed</code> remains <code>false</code>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Required <code>u</code> to be <code>true</code> for <code>passed</code> at initialization and reset when <code>t &le; 0</code>,
+and replaced <code>pre(y)</code> with discrete-time variables in <code>yAcc</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 12, 2020, by Michael Wetter:<br/>
 Reformulated to remove dependency to <code>Modelica.Units.SI</code>.<br/>

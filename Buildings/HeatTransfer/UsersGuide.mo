@@ -47,9 +47,10 @@ dT &frasl; dt = k &frasl; (&rho; c) d<sup>2</sup>T &frasl; dx<sup>2</sup>
 If <i>&rho; c=0</i>, then the model computes steady-state heat conduction
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-  Q = A k  (T<sub>a</sub>-T<sub>b</sub>)
+  Q = A &nbsp; k &frasl; x &nbsp; (T<sub>a</sub>-T<sub>b</sub>),
 </p>
 <p>
+where <i>A</i> is the cross-sectional area and <i>x</i> is the layer thickness.
 The boundary conditions for
 this model are the temperatures and heat flow rates at the material interface.
 </p>
@@ -150,6 +151,15 @@ or
 <p>
 Both definitions are identical.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected steady-state conduction equation to divide by layer thickness <code>x</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 
 end UsersGuide;

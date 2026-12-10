@@ -27,8 +27,11 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Edge edg
     "Reset input edge"
     annotation (Placement(transformation(extent={{-80,-90},{-60,-70}})));
-  Buildings.Controls.OBC.CDL.Logical.Xor xor
-    "Output true if only one input is true"
+  Buildings.Controls.OBC.CDL.Logical.Not notRes
+    "Negate reset edge"
+    annotation (Placement(transformation(extent={{-40,-90},{-20,-70}})));
+  Buildings.Controls.OBC.CDL.Logical.And and1
+    "Disable timer during reset pulse"
     annotation (Placement(transformation(extent={{0,-10},{20,10}})));
   Buildings.Controls.OBC.CDL.Logical.Timer tim(
     final t=t)
@@ -38,11 +41,13 @@ protected
 equation
   connect(reset, edg.u)
     annotation (Line(points={{-120,-80},{-82,-80}}, color={255,0,255}));
-  connect(edg.y, xor.u2) annotation (Line(points={{-58,-80},{-20,-80},{-20,-8},{
-          -2,-8}}, color={255,0,255}));
-  connect(u, xor.u1)
+  connect(edg.y, notRes.u)
+    annotation (Line(points={{-58,-80},{-42,-80}}, color={255,0,255}));
+  connect(notRes.y, and1.u2) annotation (Line(points={{-18,-80},{-10,-80},{-10,
+          -8},{-2,-8}}, color={255,0,255}));
+  connect(u, and1.u1)
     annotation (Line(points={{-120,0},{-2,0}}, color={255,0,255}));
-  connect(xor.y, tim.u)
+  connect(and1.y, tim.u)
     annotation (Line(points={{22,0},{38,0}}, color={255,0,255}));
   connect(tim.y, y) annotation (Line(points={{62,0},{120,0}}, color={0,0,127}));
   connect(tim.passed, passed) annotation (Line(points={{62,-8},{80,-8},{80,-80},
@@ -119,6 +124,13 @@ equation
         preserveAspectRatio=false)),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced <code>Xor</code> with <code>Not</code> and <code>And</code> so a rising edge on
+<code>reset</code> does not enable <code>tim</code> when <code>u</code> is false.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 5, 2026, by Jianjun Hu:<br/>
 First implementation.

@@ -10,7 +10,7 @@ function convectionVerticalCavity "Free convection in vertical cavity"
     "Temperature used for thermophysical properties";
   input Modelica.Units.SI.TemperatureDifference dT
     "Temperature difference used to compute q_flow = h*dT";
-  input Modelica.Units.SI.Area h(min=0) = 1.5 "Height of window";
+  input Modelica.Units.SI.Height h(min=0) = 1.5 "Height of window";
   input Real deltaNu(min=0.01) = 0.1
     "Small value for Nusselt number, used for smoothing";
   input Real deltaRa(min=0.01) = 1E3
@@ -65,6 +65,12 @@ shading devices, Technical Report, Oct. 17, 2006.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed type of <code>h</code> from <code>Modelica.Units.SI.Area</code> to <code>Modelica.Units.SI.Height</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 9, 2010, by Michael Wetter:<br/>
 First implementation.

@@ -24,7 +24,7 @@ block FreezeProtection
     "Heating coil controller"
     annotation (__cdl(ValueInReference=false),
                 Dialog(group="Heating coil controller", enable=heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased and have_frePro));
-  parameter Real k(unit="1")=1
+  parameter Real k(unit="1/K")=1
     "Gain of coil controller"
     annotation (__cdl(ValueInReference=false),
                 Dialog(group="Heating coil controller", enable=heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased and have_frePro));
@@ -291,11 +291,24 @@ protected
     final t=300) if have_frePro
     "Check if the supply air temperature has been lower than threshold value for sufficient long time"
     annotation (Placement(transformation(extent={{-340,360},{-320,380}})));
-  Buildings.Controls.OBC.CDL.Logical.TrueFalseHold holSta2(
-    final trueHoldDuration=3600,
-    final falseHoldDuration=0) if have_frePro
-    "Stage in stage 2 freeze protection mode"
+  Buildings.Controls.OBC.CDL.Logical.Pre preSta1 if have_frePro
+    "Break loop for stage 1 status"
+    annotation (Placement(transformation(extent={{-360,486},{-340,506}})));
+  Buildings.Controls.OBC.CDL.Logical.Pre preSta2 if have_frePro
+    "Break loop for stage 2 status"
     annotation (Placement(transformation(extent={{-300,352},{-280,372}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notSta2 if have_frePro
+    "Not in stage 2 freeze protection"
+    annotation (Placement(transformation(extent={{-360,418},{-340,438}})));
+  Buildings.Controls.OBC.CDL.Logical.And andSta1 if have_frePro
+    "In stage 1 and not in stage 2"
+    annotation (Placement(transformation(extent={{-330,480},{-310,500}})));
+  Buildings.Controls.OBC.CDL.Logical.And andTim1 if have_frePro
+    "Enable stage 1 exit timer only while stage 1 is active outside stage 2"
+    annotation (Placement(transformation(extent={{-350,450},{-330,470}})));
+  Buildings.Controls.OBC.CDL.Logical.And andTim2 if have_frePro
+    "Enable stage 2 entry timer when not already in stage 2"
+    annotation (Placement(transformation(extent={{-364,360},{-344,380}})));
   Buildings.Controls.OBC.CDL.Reals.Switch outDam2 if have_frePro
     "Outdoor air damper position"
     annotation (Placement(transformation(extent={{120,440},{140,460}})));
@@ -340,19 +353,15 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Latch lat1 if have_frePro
     "Stay in stage 3 freeze protection mode"
     annotation (Placement(transformation(extent={{-140,112},{-120,132}})));
-  Buildings.Controls.OBC.CDL.Reals.Switch supFan if not freSta ==
-    Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
+  Buildings.Controls.OBC.CDL.Reals.Switch supFan if have_frePro
     "Supply fan speed"
     annotation (Placement(transformation(extent={{160,-150},{180,-130}})));
   Buildings.Controls.OBC.CDL.Reals.Switch retFan if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
      or buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanDp)
-     and not freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
      and have_frePro
     "Return fan speed"
     annotation (Placement(transformation(extent={{120,-270},{140,-250}})));
   Buildings.Controls.OBC.CDL.Reals.Switch relFan if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReliefFan)
-     and not freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
      and have_frePro
     "Relief fan speed"
     annotation (Placement(transformation(extent={{120,-390},{140,-370}})));
@@ -360,14 +369,10 @@ protected
     final k=0) if have_frePro
     "Zero constant"
     annotation (Placement(transformation(extent={{-140,0},{-120,20}})));
-  Buildings.Controls.OBC.CDL.Reals.Switch outDam if not freSta ==
-    Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
+  Buildings.Controls.OBC.CDL.Reals.Switch outDam if have_frePro
     "Outdoor air damper"
     annotation (Placement(transformation(extent={{320,-20},{340,0}})));
-  Buildings.Controls.OBC.CDL.Reals.Switch cooCoi if not freSta ==
-    Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
+  Buildings.Controls.OBC.CDL.Reals.Switch cooCoi if have_frePro
     "Cooling coil position"
     annotation (Placement(transformation(extent={{120,-470},{140,-450}})));
   Buildings.Controls.OBC.CDL.Integers.Switch hotWatPlaReq3
@@ -395,8 +400,7 @@ protected
     final k=273.15 + 27) if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased and have_frePro
     "Setpoint temperature"
     annotation (Placement(transformation(extent={{-140,-530},{-120,-510}})));
-  Buildings.Controls.OBC.CDL.Reals.Switch heaCoiPos if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased and
-    not freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
+  Buildings.Controls.OBC.CDL.Reals.Switch heaCoiPos if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
      and have_frePro
     "Heating coil position"
     annotation (Placement(transformation(extent={{320,-570},{340,-550}})));
@@ -443,9 +447,7 @@ protected
   Buildings.Controls.OBC.CDL.Logical.FallingEdge falEdg if have_frePro
     "Switch from stage 2 to stage 1"
     annotation (Placement(transformation(extent={{-140,620},{-120,640}})));
-  Buildings.Controls.OBC.CDL.Reals.Switch retDam if not freSta ==
-    Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
+  Buildings.Controls.OBC.CDL.Reals.Switch retDam if have_frePro
     "Return air damper position"
     annotation (Placement(transformation(extent={{320,60},{340,80}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant supTemSet(
@@ -491,13 +493,11 @@ protected
     "Not in stage 3"
     annotation (Placement(transformation(extent={{120,-350},{140,-330}})));
   Buildings.Controls.OBC.CDL.Logical.And and2 if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReliefFan)
-     and not freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
      and have_frePro
     "Disable relief fan when in stage 3"
     annotation (Placement(transformation(extent={{320,-330},{340,-310}})));
   Buildings.Controls.OBC.CDL.Logical.And and1 if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
      or buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanDp)
-     and not freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
      and have_frePro
     "Disable return fan when in stage 3"
     annotation (Placement(transformation(extent={{320,-210},{340,-190}})));
@@ -509,61 +509,23 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Not norSta3 if have_frePro
     "Not in stage 3"
     annotation (Placement(transformation(extent={{120,-80},{140,-60}})));
-  Buildings.Controls.OBC.CDL.Logical.And and3 if not freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
+  Buildings.Controls.OBC.CDL.Logical.And and3 if have_frePro
     "Disable supply fan when in stage 3"
     annotation (Placement(transformation(extent={{320,-100},{340,-80}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai4(final k=1)
- if freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
-    "Dummy block for enabling and disabling the conditional connection"
-    annotation (Placement(transformation(extent={{320,30},{340,50}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai1(final k=1)
- if freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
-    "Dummy block for enabling and disabling the conditional connection"
-    annotation (Placement(transformation(extent={{320,-52},{340,-32}})));
-  Buildings.Controls.OBC.CDL.Logical.Or or1 if freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     or not have_frePro
+  Buildings.Controls.OBC.CDL.Logical.Or or1 if not have_frePro
     "Dummy block for enabling and disabling conditional connection"
     annotation (Placement(transformation(extent={{320,-130},{340,-110}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai2(final k=1)
- if freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
-    "Dummy block for enabling and disabling the conditional connection"
-    annotation (Placement(transformation(extent={{120,-174},{140,-154}})));
   Buildings.Controls.OBC.CDL.Logical.Or or4 if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
      or buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanDp)
-     and (freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     or not have_frePro)
+     and not have_frePro
     "Dummy block for enabling and disabling conditional connection"
     annotation (Placement(transformation(extent={{320,-240},{340,-220}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai3(final k=1) if (
-    buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanMeasuredAir
-     or buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReturnFanDp)
-     and freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
-    "Dummy block for enabling and disabling the conditional connection"
-    annotation (Placement(transformation(extent={{120,-300},{140,-280}})));
   Buildings.Controls.OBC.CDL.Logical.Or or5 if (buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReliefFan)
-     and (freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     or not have_frePro)
+     and not have_frePro
     "Dummy block for enabling and disabling conditional connection"
     annotation (Placement(transformation(extent={{320,-360},{340,-340}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai5(final k=1) if (
-    buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReliefFan)
-     and freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
-    "Dummy block for enabling and disabling the conditional connection"
-    annotation (Placement(transformation(extent={{120,-420},{140,-400}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai6(final k=1)
- if freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     and have_frePro
-    "Dummy block for enabling and disabling the conditional connection"
-    annotation (Placement(transformation(extent={{120,-500},{140,-480}})));
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai7(final k=1)
- if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased and (freSta == Buildings.Controls.OBC.ASHRAE.G36.Types.FreezeStat.Hardwired_to_equipment
-     or not have_frePro)
+    if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased and not have_frePro
     "Dummy block for enabling and disabling the conditional connection"
     annotation (Placement(transformation(extent={{320,-600},{340,-580}})));
   Buildings.Controls.OBC.CDL.Logical.Pre pre if have_frePro
@@ -623,8 +585,22 @@ equation
           {0,528},{118,528}}, color={0,0,127}));
   connect(TAirSup, greThr.u) annotation (Line(points={{-460,250},{-420,250},{-420,
           460},{-382,460}}, color={0,0,127}));
-  connect(greThr.y, tim1.u)
-    annotation (Line(points={{-358,460},{-322,460}}, color={255,0,255}));
+  connect(lat.y, preSta1.u)
+    annotation (Line(points={{-38,662},{-28,662},{-28,496},{-362,496}}, color={255,0,255}));
+  connect(lat2.y, preSta2.u)
+    annotation (Line(points={{-158,362},{-150,362},{-150,384},{-310,384},{-310,362},{-302,362}}, color={255,0,255}));
+  connect(preSta2.y, notSta2.u)
+    annotation (Line(points={{-278,362},{-270,362},{-270,428},{-362,428}}, color={255,0,255}));
+  connect(preSta1.y, andSta1.u1)
+    annotation (Line(points={{-338,496},{-332,496},{-332,490}}, color={255,0,255}));
+  connect(notSta2.y, andSta1.u2)
+    annotation (Line(points={{-338,428},{-334,428},{-334,482},{-332,482}}, color={255,0,255}));
+  connect(greThr.y, andTim1.u1)
+    annotation (Line(points={{-358,460},{-352,460}}, color={255,0,255}));
+  connect(andSta1.y, andTim1.u2)
+    annotation (Line(points={{-308,490},{-304,490},{-304,452},{-352,452}}, color={255,0,255}));
+  connect(andTim1.y, tim1.u)
+    annotation (Line(points={{-328,460},{-322,460}}, color={255,0,255}));
   connect(tim1.passed, endStaOne.u)
     annotation (Line(points={{-298,452},{-262,452}}, color={255,0,255}));
   connect(endStaOne.y, lat.clr) annotation (Line(points={{-238,452},{-70,452},{-70,
@@ -637,10 +613,14 @@ equation
           {118,520}}, color={255,0,255}));
   connect(TAirSup, lesThr1.u) annotation (Line(points={{-460,250},{-420,250},{-420,
           370},{-382,370}}, color={0,0,127}));
-  connect(lesThr1.y, tim2.u)
-    annotation (Line(points={{-358,370},{-342,370}}, color={255,0,255}));
-  connect(tim2.passed, holSta2.u)
-    annotation (Line(points={{-318,362},{-302,362}}, color={255,0,255}));
+  connect(lesThr1.y, andTim2.u1)
+    annotation (Line(points={{-358,370},{-366,370}}, color={255,0,255}));
+  connect(notSta2.y, andTim2.u2)
+    annotation (Line(points={{-338,428},{-368,428},{-368,362},{-366,362}}, color={255,0,255}));
+  connect(andTim2.y, tim2.u)
+    annotation (Line(points={{-342,370},{-342,370}}, color={255,0,255}));
+  connect(tim2.passed, lat2.u)
+    annotation (Line(points={{-318,362},{-182,362}}, color={255,0,255}));
   connect(con.y, outDam2.u1) annotation (Line(points={{62,470},{80,470},{80,458},
           {118,458}}, color={0,0,127}));
   connect(con1.y, retDam2.u1) annotation (Line(points={{-58,210},{-20,210},{-20,
@@ -713,7 +693,7 @@ equation
     annotation (Line(points={{342,122},{378,122}},   color={255,0,255}));
   connect(not2.y, disMinVenWar.u)
     annotation (Line(points={{142,362},{378,362}}, color={255,0,255}));
-  connect(holSta2.y, tim5.u) annotation (Line(points={{-278,362},{-270,362},{-270,
+  connect(preSta2.y, tim5.u) annotation (Line(points={{-278,362},{-270,362},{-270,
           330},{-262,330}}, color={255,0,255}));
   connect(uOutDam, minVen.u3) annotation (Line(points={{-460,570},{-100,570},{-100,
           582},{58,582}},  color={0,0,127}));
@@ -819,48 +799,24 @@ equation
     annotation (Line(points={{342,-200},{460,-200}}, color={255,0,255}));
   connect(and3.y, y1SupFan)
     annotation (Line(points={{342,-90},{460,-90}},   color={255,0,255}));
-  connect(uRetDam, gai4.u) annotation (Line(points={{-460,290},{-110,290},{-110,
-          40},{318,40}}, color={0,0,127}));
-  connect(gai4.y, yRetDam) annotation (Line(points={{342,40},{360,40},{360,70},{
-          460,70}}, color={0,0,127}));
-  connect(uOutDam, gai1.u) annotation (Line(points={{-460,570},{-100,570},{-100,
-          -42},{318,-42}}, color={0,0,127}));
-  connect(gai1.y, yOutDam) annotation (Line(points={{342,-42},{360,-42},{360,-10},
-          {460,-10}}, color={0,0,127}));
   connect(u1SupFan, or1.u1) annotation (Line(points={{-460,-90},{300,-90},{300,-120},
           {318,-120}}, color={255,0,255}));
   connect(u1SupFan, or1.u2) annotation (Line(points={{-460,-90},{300,-90},{300,-128},
           {318,-128}}, color={255,0,255}));
   connect(or1.y, y1SupFan) annotation (Line(points={{342,-120},{360,-120},{360,-90},
           {460,-90}}, color={255,0,255}));
-  connect(uSupFan, gai2.u) annotation (Line(points={{-460,-148},{100,-148},{100,
-          -164},{118,-164}}, color={0,0,127}));
-  connect(gai2.y, ySupFan) annotation (Line(points={{142,-164},{200,-164},{200,-140},
-          {460,-140}}, color={0,0,127}));
   connect(u1RetFan, or4.u1) annotation (Line(points={{-460,-200},{300,-200},{300,
           -230},{318,-230}}, color={255,0,255}));
   connect(u1RetFan, or4.u2) annotation (Line(points={{-460,-200},{300,-200},{300,
           -238},{318,-238}}, color={255,0,255}));
   connect(or4.y, y1RetFan) annotation (Line(points={{342,-230},{360,-230},{360,-200},
           {460,-200}}, color={255,0,255}));
-  connect(uRetFan, gai3.u) annotation (Line(points={{-460,-268},{100,-268},{100,
-          -290},{118,-290}}, color={0,0,127}));
-  connect(gai3.y, yRetFan) annotation (Line(points={{142,-290},{160,-290},{160,-260},
-          {460,-260}}, color={0,0,127}));
   connect(u1RelFan, or5.u1) annotation (Line(points={{-460,-320},{300,-320},{300,
           -350},{318,-350}}, color={255,0,255}));
   connect(u1RelFan, or5.u2) annotation (Line(points={{-460,-320},{300,-320},{300,
           -358},{318,-358}}, color={255,0,255}));
   connect(or5.y, y1RelFan) annotation (Line(points={{342,-350},{360,-350},{360,-320},
           {460,-320}}, color={255,0,255}));
-  connect(uRelFan, gai5.u) annotation (Line(points={{-460,-388},{100,-388},{100,
-          -410},{118,-410}}, color={0,0,127}));
-  connect(gai5.y, yRelFan) annotation (Line(points={{142,-410},{160,-410},{160,-380},
-          {460,-380}}, color={0,0,127}));
-  connect(uCooCoi, gai6.u) annotation (Line(points={{-460,-468},{100,-468},{100,
-          -490},{118,-490}}, color={0,0,127}));
-  connect(gai6.y, yCooCoi) annotation (Line(points={{142,-490},{160,-490},{160,-460},
-          {460,-460}}, color={0,0,127}));
   connect(uHeaCoi, gai7.u) annotation (Line(points={{-460,490},{0,490},{0,-590},
           {318,-590}}, color={0,0,127}));
   connect(gai7.y, yHeaCoi) annotation (Line(points={{342,-590},{360,-590},{360,-560},
@@ -873,8 +829,6 @@ equation
     annotation (Line(points={{-218,122},{-202,122}}, color={255,0,255}));
   connect(pre.y, lat1.u)
     annotation (Line(points={{-178,122},{-142,122}}, color={255,0,255}));
-  connect(holSta2.y, lat2.u)
-    annotation (Line(points={{-278,362},{-182,362}}, color={255,0,255}));
   connect(tim.passed, or2.u1)
     annotation (Line(points={{-278,662},{-102,662}}, color={255,0,255}));
   connect(norFal.y, falEdg1.u)
@@ -1138,6 +1092,14 @@ shall be no software reset switch.)
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected Stage 2 timer and latch clearing logic using <code>preSta2</code> and gated Stage 1 exit timer <code>tim1</code> on active Stage 1 outside Stage 2.
+Enabled Stage 1, Stage 2, and low-temperature Stage 3 actuator overrides when <code>freSta</code> is <code>Hardwired_to_equipment</code>.
+Corrected unit of controller gain <code>k</code> to <code>1/K</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 26, 2025, by Jianjun Hu:<br/>
 Renamed the parameter <code>Thys</code> to <code>THys</code>.<br/>

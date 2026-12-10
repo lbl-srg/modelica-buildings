@@ -34,17 +34,18 @@ protected
   constant Integer Shade=2;
   constant Integer Interior=1;
   constant Integer Exterior=2;
-  final parameter Real coeTraWinExtIrr[2, radDat.HEM + 2, NSta](each fixed=false);
+  final parameter Real coeTraWinExtIrr[2, radDat.NDIR + 3, NSta](each fixed=false);
+  final parameter Real coeTraWinExtIrrHem[2, NSta](each fixed=false);
   Real incAng2 "=min(incAng, 0.5*Modelica.Constants.pi)";
 
 initial equation
   //**************************************************************
   // Assign coefficients.
-  // Data dimension from Original ([1 : HEM]) to New ([2 : HEM+1])
-  // with 2 dummy variable for interpolation.
+  // Data dimension from Original ([1 : NDIR]) to New ([2 : NDIR+1])
+  // with dummy variables for interpolation.
   //**************************************************************
   // Glass
-  for j in 1:HEM loop
+  for j in 1:NDIR loop
     // Properties for glass without shading
     coeTraWinExtIrr[NoShade, j + 1, 1:NSta] =  radDat.traRef[1, 1, N, j, 1:NSta];
     // Properties for glass with shading
@@ -57,11 +58,22 @@ initial equation
       coeTraWinExtIrr[Shade, j + 1, 1:NSta] =  zeros(NSta);
     end if;
   end for;
-  // Dummy variables at 1 and HEM+2
+  // Dummy variables at 1, NDIR+2 and NDIR+3
   for k in NoShade:Shade loop
     coeTraWinExtIrr[k, 1, 1:NSta] =  coeTraWinExtIrr[k, 2, 1:NSta];
-    coeTraWinExtIrr[k, HEM + 2, 1:NSta] =  coeTraWinExtIrr[k, HEM + 1, 1:NSta];
+    coeTraWinExtIrr[k, NDIR + 2, 1:NSta] =  coeTraWinExtIrr[k, NDIR + 1, 1:NSta];
+    coeTraWinExtIrr[k, NDIR + 3, 1:NSta] =  coeTraWinExtIrr[k, NDIR + 1, 1:NSta];
   end for;
+
+  // Hemispherical properties for exterior diffuse irradiation
+  coeTraWinExtIrrHem[NoShade, 1:NSta] =  radDat.traRef[1, 1, N, HEM, 1:NSta];
+  if haveInteriorShade then
+    coeTraWinExtIrrHem[Shade, 1:NSta] =  radDat.winTraExtIrrIntSha[HEM, 1:NSta];
+  elseif haveExteriorShade then
+    coeTraWinExtIrrHem[Shade, 1:NSta] =  radDat.winTraExtIrrExtSha[HEM, 1:NSta];
+  else
+    coeTraWinExtIrrHem[Shade, 1:NSta] =  zeros(NSta);
+  end if;
 
   //**************************************************************
   // Glass: transmissivity for interior irradiation
@@ -79,18 +91,18 @@ equation
 
   // Window unshaded parts: add transmitted radiation for angular radiation
   for iSta in 1:NSta loop
-    QTraDifUns_flow[iSta] = AWin*HDif*(1 - uSha_internal)*coeTraWinExtIrr[NoShade, HEM + 1, iSta];
+    QTraDifUns_flow[iSta] = AWin*HDif*(1 - uSha_internal)*coeTraWinExtIrrHem[NoShade, iSta];
     QTraDirUns_flow[iSta] = AWin*HDir*(1 - uSha_internal)*
                  Buildings.HeatTransfer.Windows.BaseClasses.smoothInterpolation({
-                    coeTraWinExtIrr[NoShade, k, iSta] for k in 1:(HEM + 2)}, x);
+                    coeTraWinExtIrr[NoShade, k, iSta] for k in 1:(NDIR + 3)}, x);
   end for;
 
   // Window shaded parts: add transmitted radiation for angular radiation
   for iSta in 1:NSta loop
-    QTraDifSha_flow[iSta] = AWin*HDif*uSha_internal*coeTraWinExtIrr[Shade, HEM + 1, iSta];
+    QTraDifSha_flow[iSta] = AWin*HDif*uSha_internal*coeTraWinExtIrrHem[Shade, iSta];
     QTraDirSha_flow[iSta] = AWin*HDir*uSha_internal*
                Buildings.HeatTransfer.Windows.BaseClasses.smoothInterpolation(
-                 {coeTraWinExtIrr[Shade, k, iSta] for k in 1:(HEM + 2)}, x);
+                 {coeTraWinExtIrr[Shade, k, iSta] for k in 1:(NDIR + 3)}, x);
   end for;
 
   // Assign quantities to output connectors
@@ -134,6 +146,12 @@ Dissertation. University of California at Berkeley. 2004.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Separated hemispherical transmittance <code>coeTraWinExtIrrHem</code> from angular spline array <code>coeTraWinExtIrr</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 7, 2016, by Michael Wetter:<br/>
 Removed output <code>QTra_flow</code> and introduced instead

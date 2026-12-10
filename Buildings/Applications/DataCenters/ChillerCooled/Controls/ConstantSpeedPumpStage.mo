@@ -23,12 +23,12 @@ model ConstantSpeedPumpStage "Staging control for constant speed pumps"
   Modelica.StateGraph.Transition con1(
     enableTimer=true,
     waitTime=tWai,
-    condition=
+    condition=on and (
      cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FreeCooling)
        or
      cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.PartialMechanical)
        or
-     cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FullMechanical))
+     (cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FullMechanical) and numOnChi >= 1)))
     "Fire condition 1: free cooling to partially mechanical cooling"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -54,12 +54,12 @@ model ConstantSpeedPumpStage "Staging control for constant speed pumps"
   Modelica.StateGraph.Transition con2(
     enableTimer=true,
     waitTime=tWai,
-    condition=
+    condition=on and (
       cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FreeCooling)
         or
       cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.PartialMechanical)
         or
-      (cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FullMechanical) and numOnChi > 1))
+      (cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FullMechanical) and numOnChi > 1)))
     "Fire condition 2: partially mechanical cooling to fully mechanical cooling"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -68,8 +68,12 @@ model ConstantSpeedPumpStage "Staging control for constant speed pumps"
   Modelica.StateGraph.Transition con3(
     enableTimer=true,
     waitTime=tWai,
-    condition=cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FullMechanical)
-    and numOnChi < 2)
+    condition=not on
+      or
+      cooMod < Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FreeCooling)
+      or
+      (cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FullMechanical)
+        and numOnChi < 2))
     "Fire condition 3: fully mechanical cooling to partially mechanical cooling"
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
@@ -78,7 +82,12 @@ model ConstantSpeedPumpStage "Staging control for constant speed pumps"
   Modelica.StateGraph.Transition con4(
     enableTimer=true,
     waitTime=tWai,
-    condition=cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FreeCooling))
+    condition=not on
+      or
+      cooMod < Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FreeCooling)
+      or
+      (cooMod == Integer(Buildings.Applications.DataCenters.Types.CoolingModes.FullMechanical)
+        and numOnChi < 1))
     "Fire condition 4: partially mechanical cooling to free cooling"
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
@@ -185,6 +194,12 @@ equals to the number of running chillers.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected transition conditions <code>con1</code>, <code>con2</code>, <code>con3</code>, and <code>con4</code> so the state graph stages down to <code>off</code> when the plant is disabled or no chillers are running in full mechanical cooling.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 3, 2024, by Jianjun Hu:<br/>
 Added plant on signal to pumps control.

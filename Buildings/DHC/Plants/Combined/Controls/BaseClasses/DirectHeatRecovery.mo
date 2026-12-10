@@ -180,6 +180,9 @@ block DirectHeatRecovery
 protected
   parameter Integer chiInd[nChiHea]={i for i in 1:nChiHea}
     "Chiller index";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiFlo1[nChiHea]
+    "Select reset flow setpoint when direct HR is active, else upper limit"
+    annotation (Placement(transformation(extent={{82,20},{96,40}})));
 
 equation
   connect(TChiWatSupSet, rep.u) annotation (Line(points={{-160,50},{-122,50}},
@@ -208,8 +211,15 @@ equation
           {40,96},{58,96}}, color={0,0,127}));
   connect(min.y, mEvaChiSet_flow) annotation (Line(points={{122,100},{160,100}},
                              color={0,0,127}));
-  connect(chiHeaFloRes.y, min1.u)
-    annotation (Line(points={{82,30},{98,30}}, color={0,0,127}));
+  connect(chiHeaFloRes.y, swiFlo1.u1)
+    annotation (Line(points={{82,30},{82,38}}, color={0,0,127}));
+  connect(heaCooAndOn.y, swiFlo1.u2)
+    annotation (Line(points={{-98,110},{-90,110},{-90,68},{80,68},{80,30},{81,30}},
+        color={255,0,255}));
+  connect(yFlo1[:, 1].y, swiFlo1.u3)
+    annotation (Line(points={{42,10},{80,10},{80,22},{81,22}}, color={0,0,127}));
+  connect(swiFlo1.y, min1.u)
+    annotation (Line(points={{97,30},{98,30}}, color={0,0,127}));
   connect(yFlo1[:, 2].y, chiHeaFloRes.f2) annotation (Line(points={{42,10},{50,10},
           {50,22},{58,22}},      color={0,0,127}));
   connect(yFlo1[:, 1].y, chiHeaFloRes.f1) annotation (Line(points={{42,10},{50,10},
@@ -291,14 +301,22 @@ From <i>0&nbsp;%</i> to <i>33&nbsp;%</i> the evaporator flow setpoint of
 cooling-only chillers is reset from <i>1.2</i> times its minimum value
 to <i>1.2</i> times its design value.
 From <i>33&nbsp;%</i> to <i>67&nbsp;%</i> the evaporator flow setpoint of
-the HRC is reset from <i>1.2</i> times its minimum value
-to <i>1.2</i> times its design value.
+the HRC is reset from <i>1.2</i> times its design value
+to <i>1.2</i> times its minimum value.
 From <i>67&nbsp;%</i> to <i>100&nbsp;%</i> the HRC condenser entering
 temperature setpoint is reset from <i>THeaWatRet + 0.5&nbsp;</i>°C
 to <i>THeaWatRet - 15&nbsp;</i>°C.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Bypassed inactive direct heat recovery controllers before <code>min1</code> using
+<code>swiFlo1</code> so disabled units do not clamp <code>mEvaChiHeaSet_flow</code>,
+and corrected reset direction in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

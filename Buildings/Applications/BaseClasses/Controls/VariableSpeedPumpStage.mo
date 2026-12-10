@@ -58,7 +58,7 @@ model VariableSpeedPumpStage "Staging control for variable speed pumps"
     enableTimer=true,
     waitTime=tWai,
     condition=speSig > criPoiSpe + deaBanSpe and
-      masFloPum > criPoiFlo + deaBanFlo)
+      masFloPum > criPoiFlo + deaBanFlo and on == true)
     "Fire condition 2: partially mechanical cooling to fully mechanical cooling"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -109,6 +109,13 @@ model VariableSpeedPumpStage "Staging control for variable speed pumps"
     "On signal of the plant"
     annotation (Placement(transformation(extent={{-140,60},{-100,100}}),
    iconTransformation(extent={{-140,60},{-100,100}})));
+protected
+  Buildings.Controls.OBC.CDL.Integers.Switch intSwi
+    "Disable pumps when the plant is disabled"
+    annotation (Placement(transformation(extent={{60,-28},{80,-8}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant zer(final k=0)
+    "Constant zero"
+    annotation (Placement(transformation(extent={{20,-28},{40,-8}})));
 equation
   connect(off.outPort[1], con1.inPort)
     annotation (Line(
@@ -160,8 +167,14 @@ equation
                           color={255,127,0}));
   connect(booToInt1.y, addInt.u2) annotation (Line(points={{42,-70},{48,-70},{
           48,-52},{58,-52}}, color={255,127,0}));
-  connect(addInt.y, intToRea.u) annotation (Line(points={{82,-46},{90,-46},{90,
-          -20},{30,-20},{30,0},{38,0}}, color={255,127,0}));
+  connect(addInt.y, intSwi.u1) annotation (Line(points={{82,-46},{90,-46},{90,
+          -32},{52,-32},{52,-10},{58,-10}}, color={255,127,0}));
+  connect(on, intSwi.u2) annotation (Line(points={{-120,80},{-90,80},{-90,-18},
+          {58,-18}}, color={255,0,255}));
+  connect(zer.y, intSwi.u3) annotation (Line(points={{42,-18},{50,-18},{50,-26},
+          {58,-26}}, color={255,127,0}));
+  connect(intSwi.y, intToRea.u) annotation (Line(points={{82,-18},{90,-18},{90,
+          -4},{30,-4},{30,0},{38,0}}, color={255,127,0}));
   connect(intToRea.y, combiTable1Ds.u)
     annotation (Line(points={{62,0},{68,0},{68,0}}, color={0,0,127}));
   annotation (                   Documentation(info="<html>
@@ -181,6 +194,12 @@ then deactivate one more pump.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added <code>on</code> condition to <code>con2</code> and gated pump stage output with <code>intSwi</code> so that pumps turn off immediately when <code>on</code> is <code>false</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 30, 2022, by Kathryn Hinkelman:<br/>
 Added an <code>on</code> input for a plant-level override to turn pumps off.

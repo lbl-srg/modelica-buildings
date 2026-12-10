@@ -16,15 +16,19 @@ model Case950
       peakCoo(Min=-2.054*1000, Max=-2.388*1000, Mean=-2.268*1000)),
     gaiHea(k=0),
     multiSum(nu=2),
+    res(
+      m_flow_nominal=0.5,
+      dp_nominal=1,
+      linearized=true),
    heaCri(lowerLimit=0*3.6e9, upperLimit=0*3.6e9),
    cooCri(lowerLimit=-0.43*3.6e9, upperLimit=-1.52*3.6e9));
 
-  BaseClasses.DaySchedule vent(table=[      0, -1409/3600;
-                                       7*3600, -1409/3600;
-                                       7*3600,             0;
-                                      18*3600,             0;
-                                      18*3600, -1409/3600;
-                                      24*3600, -1409/3600])
+  BaseClasses.DaySchedule vent(table=[      0, -1700/3600;
+                                       7*3600, -1700/3600;
+                                       7*3600,          0;
+                                      18*3600,          0;
+                                      18*3600, -1700/3600;
+                                      24*3600, -1700/3600])
     "Ventilation air flow rate"
     annotation (Placement(transformation(extent={{-88,-68},{-80,-60}})));
 equation
@@ -41,6 +45,12 @@ equation
       Tolerance=1e-06),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>vent.table</code> to 1700 m3/h because <code>density.d</code> already accounts for site barometric pressure, and configured <code>res</code> for the night-ventilation flow rate.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 12, 2023, by Jianjun Hu:<br/>
 Added test acceptance criteria limits.
@@ -86,8 +96,8 @@ otherwise cool = off.
 From 1800 hours to 0700 hours, cooling is always off.
 </li>
 <li>
-Ventilation fan capacity is 1700 standard m<sup>3</sup>/h (in addition to specified
-infiltration rate). After adjustment for the altitude, the capacity is 1409 m<sup>3</sup>/h.
+Ventilation fan capacity is 1700 m<sup>3</sup>/h at site altitude in addition to the specified
+infiltration rate.
 </li>
 <li>
 No waste heat from fan.

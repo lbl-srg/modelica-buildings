@@ -21,8 +21,8 @@ model StagingPump "Validation of pump staging block"
     table=[
       0,0,0;
       1,0,0;
-      4,(nPum - 1)/nPum*m_flow_nominal,1;
-      5,m_flow_nominal,0.9;
+      4,(nPum - 1)/nPum,1;
+      5,1,0.9;
       10,0,0.1],
     timeScale=500)
     "Source signal"
@@ -39,9 +39,14 @@ model StagingPump "Validation of pump staging block"
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold isOpe(t=0.1,
     h=5E-2) "Check if valve open"
     annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter sca(
+    final k=m_flow_nominal) "Scale signal"
+    annotation (Placement(transformation(extent={{-20,30},{0,50}})));
 equation
-  connect(floSpe.y[1],staDet. m_flow) annotation (Line(points={{-58,40},{28,40},
-          {28,0},{38,0}},     color={0,0,127}));
+  connect(floSpe.y[1], sca.u)
+    annotation (Line(points={{-58,40},{-22,40}}, color={0,0,127}));
+  connect(sca.y, staDet.m_flow) annotation (Line(points={{2,40},{28,40},
+          {28,0},{38,0}}, color={0,0,127}));
   connect(floSpe.y[2],staDet. y)
     annotation (Line(points={{-58,40},{28,40},{28,-6},{38,-6}}, color={0,0,127}));
   connect(yVal.y, isOpe.u)
@@ -65,6 +70,13 @@ Buildings.DHC.Plants.Combined.Controls.BaseClasses.StagingPump</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled <code>floSpe.y[1]</code> with <code>sca</code> so <code>floSpe.y</code>
+has consistent dimensionless units.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

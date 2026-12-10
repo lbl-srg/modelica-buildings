@@ -8,11 +8,16 @@ block BooleanDelay "Zero order hold for boolean variable"
     "Start value for rising edge signals first sample instant"
     annotation (Dialog(tab="Initialization"));
 protected
-  Boolean ySample;
+  Boolean ySample(start=false);
 algorithm
   when {sampleTrigger, initial()} then
-    y := ySample;
-    ySample := u;
+    if sampleTrigger then
+      y := ySample;
+      ySample := u;
+    else
+      y := false;
+      ySample := false;
+    end if;
   end when;
 
   annotation (Icon(graphics={Line(points={{-72,-48},{-46,-48},{-46,-6},{-20,-6},
@@ -37,6 +42,12 @@ y(t<sub>i+1</sub>) = u(t<sub>i</sub>).
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Sampled input <code>u</code> only when <code>sampleTrigger</code> is <code>true</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 6, 2015, by Michael Wetter:<br/>
 Set start value and <code>fixed</code> attribute

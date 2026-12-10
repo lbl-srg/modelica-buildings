@@ -142,7 +142,7 @@ equation
     pAir_in_internal = pAir;
   end if;
 
-  TSki = 308.85 - 0.0275*(M_in_internal - W);
+  TSki = 308.85 - 0.0275*(M_in_internal + W);
 
   // partial pressure of steam
   connect(steRat.p_in, pAir_in_internal);
@@ -173,16 +173,19 @@ equation
   TOpe = (hRad*TRad + hCon*TAir)/hCom;
 
   // Clothing temperature (59)
-  TClo = 35.7 - 0.028 * (M_in_internal-W) - RCl*((3.96E-8*fCl*((TClo)^4 - (TRad)^4))+ fCl*hCon*(TClo - TAir)) + 273.15;
+  TClo = 35.7 - 0.028 * (M_in_internal + W) - RCl*((3.96E-8*fCl*((TClo)^4 - (TRad)^4))+ fCl*hCon*(TClo - TAir)) + 273.15;
 
 
-  L = (M_in_internal - W)
-       - 3.05E-3*(5733 - 6.99*(M_in_internal - W) - pSte)
-        - 0.42*((M_in_internal - W) - 58.15)
-        - 1.7E-5*M_in_internal*(5867 - pSte)
-        - 0.0014*M_in_internal*(307.15 - TAir)
-        - 3.96E-8*fCl*(TClo^4 - TRad^4)
-        - fCl*hCon*(TClo - TAir);
+  L = (M_in_internal + W)
+       - 3.05E-3*(5733 - 6.99*(M_in_internal + W) - pSte)
+       - Buildings.Utilities.Math.Functions.smoothMax(
+           x1=0,
+           x2=0.42*((M_in_internal + W) - 58.15),
+           deltaX=0.001)
+       - 1.7E-5*M_in_internal*(5867 - pSte)
+       - 0.0014*M_in_internal*(307.15 - TAir)
+       - 3.96E-8*fCl*(TClo^4 - TRad^4)
+       - fCl*hCon*(TClo - TAir);
 
   PMV = (0.303*Modelica.Math.exp(-0.036*M_in_internal) + 0.028)*L;
   PPD = 1 - 0.95*Modelica.Math.exp(-(0.03353*PMV^4 + 0.2179*PMV^2));
@@ -352,6 +355,12 @@ Geneva, Switzerland: ISO. 1994.
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Clamped regulatory sweat heat loss at zero for metabolic heat generation below 58.15 W/m2, and corrected the sign of non-positive mechanical work <code>W</code> in internal heat production.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 27, 2020, by Donghun Kim and Michael Wetter:<br/>
 Updated model equations to ANSI/ASHRAE Standard 55-2017.<br/>

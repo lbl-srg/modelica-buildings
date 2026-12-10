@@ -34,12 +34,14 @@ protected
 
 initial equation
   t0 = time;
-  p = Modelica.Math.exp(A*(TIn - 273.15)+B)/(Modelica.Math.exp(A*(TIn - 273.15)+B) + 1);
+  p = if occ then
+    Modelica.Math.exp(A*(TIn - 273.15) + B)/(Modelica.Math.exp(A*(TIn - 273.15) + B) + 1)
+    else 0;
   (ran, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(
     stateIn=Modelica.Math.Random.Generators.Xorshift1024star.initialState(
       localSeed = localSeed,
       globalSeed = globalSeed));
-  on = ran < p;
+  on = occ and (ran < p);
 
 equation
   sampleTrigger = sample(t0,samplePeriod);
@@ -85,6 +87,12 @@ buildings in 2006. The indoor air temperature range during the study is 5 ~ 35 d
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded initial values of <code>p</code> and <code>on</code> with occupancy input <code>occ</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

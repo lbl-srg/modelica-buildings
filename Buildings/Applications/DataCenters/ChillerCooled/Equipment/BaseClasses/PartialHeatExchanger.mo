@@ -43,7 +43,7 @@ partial model PartialHeatExchanger "Partial model for heat exchangers "
   parameter Modelica.Units.SI.PressureDifference dpValve_nominal(
     displayUnit="Pa",
     min=0,
-    fixed=true) = 6000 "Nominal pressure drop of fully open valve"
+    fixed=true) = dpThrWayVal_nominal "Nominal pressure drop of fully open valve"
     annotation (Dialog(group="Three-way Valve", enable=activate_ThrWayVal));
 
  // Time constant
@@ -235,6 +235,12 @@ This module simulates a heat exchanger with a three-way bypass used to modulate 
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set default value of <code>dpValve_nominal</code> to <code>dpThrWayVal_nominal</code> so that the inherited three-way valve pressure drop parameter is propagated.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 16, 2022, by Michael Wetter:<br/>
 Changed <code>riseTime</code> of valve to be <i>30</i> seconds to make it the same as the rise time of pumps.

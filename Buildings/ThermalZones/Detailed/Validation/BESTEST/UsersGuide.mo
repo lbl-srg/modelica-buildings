@@ -308,7 +308,7 @@ in the table after the plots below.
 <td>Case960</td>
 <td>2.00</td>
 <td>3.40</td>
-<td>0.0</td>
+<td>N/A</td>
 <td>2.522</td>
 <td>2.771</td>
 <td>2.689</td>
@@ -510,8 +510,8 @@ in the table after the plots below.
 </tr>
 <tr>
 <td>Case910</td>
-<td>2.00</td>
 <td>0.86</td>
+<td>2.00</td>
 <td>1.484</td>
 <td>1.415</td>
 <td>1.49</td>
@@ -572,7 +572,7 @@ in the table after the plots below.
 <td>Case960</td>
 <td>0.62</td>
 <td>1.81</td>
-<td>0.0</td>
+<td>N/A</td>
 <td>0.926</td>
 <td>0.909</td>
 <td>0.907</td>
@@ -929,7 +929,7 @@ in the table after the plots below.
 </tr>
 <tr>
 <td>Case960</td>
-<td>0.000</td>
+<td>N/A</td>
 <td>N/A</td>
 <td>2.132</td>
 <td>09-Feb:6</td>
@@ -940,7 +940,7 @@ in the table after the plots below.
 <td>2.201</td>
 <td>09-Feb:6</td>
 <td>2.300</td>
-<td>09-Feb:</td>
+<td>09-Feb:6</td>
 <td>2.133</td>
 <td>9-Feb:6</td>
 </tr>
@@ -1305,7 +1305,7 @@ in the table after the plots below.
 </tr>
 <tr>
 <td>Case960</td>
-<td>0.000</td>
+<td>N/A</td>
 <td>N/A</td>
 <td>1.377</td>
 <td>26-Jun:17</td>
@@ -1516,7 +1516,7 @@ show the peak temperature hour, are shown in the table after the plots.
 </tr>
 <tr>
 <td>Case960</td>
-<td>0.000</td>
+<td>N/A</td>
 <td>N/A</td>
 <td>48.9</td>
 <td>02-Oct:16</td>
@@ -1654,7 +1654,7 @@ show the peak temperature hour, are shown in the table after the plots.
 </tr>
 <tr>
 <td>Case960</td>
-<td>0.000</td>
+<td>N/A</td>
 <td>N/A</td>
 <td>8.0</td>
 <td>09-Feb:8</td>
@@ -1708,5 +1708,15 @@ Thierry Stephane Nouidui, Michael Wetter, and Wangda Zuo.
 Validation of the window model of the Modelica Buildings library.</a>
 <i>Proc. of the 5th SimBuild Conference</i>, Madison, WI, USA, August 2012.
 </p>
+</html>",
+  revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Swapped the inverted annual cooling load acceptance limits for <code>Case910</code>, replaced unsimulated <code>BSIMAC</code> zero entries for <code>Case960</code> with <code>N/A</code>, and restored the truncated peak heating hour for <code>Case960</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end UsersGuide;

@@ -298,13 +298,55 @@ protected
   Buildings.Controls.OBC.CDL.Logical.And pumSta1[nPum] if have_heaPum
     "Chilled water pump status"
     annotation (Placement(transformation(extent={{240,60},{260,80}})));
-  Buildings.Controls.OBC.CDL.Logical.MultiOr mulOr(
-    final nin=nPum)
-    "Check if there is any enabled pump"
-    annotation (Placement(transformation(extent={{-100,130},{-80,150}})));
-  Buildings.Controls.OBC.CDL.Logical.Or or2
-    "Check if the lead pump is enabled"
-    annotation (Placement(transformation(extent={{-60,110},{-40,130}})));
+  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold moreThanOne(
+    final t=1) if have_heaPum
+    "Check if more than one pump is running"
+    annotation (Placement(transformation(extent={{-160,-150},{-140,-130}})));
+  Buildings.Controls.OBC.CDL.Logical.And canUp1 if have_heaPum
+    "Stage-up signal with available lag pump"
+    annotation (Placement(transformation(extent={{-80,82},{-64,96}})));
+  Buildings.Controls.OBC.CDL.Logical.And canUp2 if have_heaPum
+    "Lead pump commanded and at least one pump running"
+    annotation (Placement(transformation(extent={{-80,68},{-64,82}})));
+  Buildings.Controls.OBC.CDL.Logical.And canUp if have_heaPum
+    "Valid lag pump stage-up trigger"
+    annotation (Placement(transformation(extent={{-44,74},{-28,88}})));
+  Buildings.Controls.OBC.CDL.Logical.And canDow1 if have_heaPum
+    "Stage-down signal with more than one pump running"
+    annotation (Placement(transformation(extent={{-96,30},{-80,44}})));
+  Buildings.Controls.OBC.CDL.Logical.And canDow if have_heaPum
+    "Valid lag pump stage-down trigger"
+    annotation (Placement(transformation(extent={{-70,32},{-54,46}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notLea if have_heaPum
+    "Lead pump disabled"
+    annotation (Placement(transformation(extent={{-120,96},{-104,110}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notLesMax if have_heaPum
+    "All pumps running"
+    annotation (Placement(transformation(extent={{-96,-68},{-80,-54}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notGreOne if have_heaPum
+    "At most one pump running"
+    annotation (Placement(transformation(extent={{-134,-150},{-118,-136}})));
+  Buildings.Controls.OBC.CDL.Integers.Change chaPum if have_heaPum
+    "Detect change in number of proven-on pumps"
+    annotation (Placement(transformation(extent={{-180,-110},{-164,-96}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrUp1 if have_heaPum
+    "Pump status achieved or pump count increased"
+    annotation (Placement(transformation(extent={{-54,60},{-38,74}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrUp2 if have_heaPum
+    "All pumps running or lead pump disabled"
+    annotation (Placement(transformation(extent={{-54,46},{-38,60}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrUp if have_heaPum
+    "Clear next lag pump latch"
+    annotation (Placement(transformation(extent={{-24,62},{-8,76}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrDow1 if have_heaPum
+    "Pump status achieved or pump count decreased"
+    annotation (Placement(transformation(extent={{-96,12},{-80,26}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrDow2 if have_heaPum
+    "At most one pump running or lead pump disabled"
+    annotation (Placement(transformation(extent={{-96,-2},{-80,12}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrDow if have_heaPum
+    "Clear last lag pump latch"
+    annotation (Placement(transformation(extent={{-64,14},{-48,28}})));
   Buildings.Controls.OBC.CDL.Integers.GreaterThreshold intGreThr if have_heaPum
     "Check if there is any pump running"
     annotation (Placement(transformation(extent={{-160,-170},{-140,-150}})));
@@ -472,8 +514,24 @@ equation
           color={0,0,127}));
   connect(pumSpeRemDp.yChiWatPumSpe, yPumSpe) annotation (Line(points={{21,-240},
           {100,-240},{100,-210},{300,-210}}, color={0,0,127}));
-  connect(enaLagChiPum.yUp, enaNexLag.u) annotation (Line(points={{-238,-12},{-210,
-          -12},{-210,80},{-2,80}}, color={255,0,255}));
+  connect(enaLagChiPum.yUp, canUp1.u1)
+    annotation (Line(points={{-238,-12},{-210,-12},{-210,92},{-82,92}},
+      color={255,0,255}));
+  connect(intLesThr.y, canUp1.u2)
+    annotation (Line(points={{-98,-40},{-90,-40},{-90,84},{-82,84}},
+      color={255,0,255}));
+  connect(intGreThr.y, canUp2.u1)
+    annotation (Line(points={{-138,-160},{-132,-160},{-132,78},{-82,78}},
+      color={255,0,255}));
+  connect(enaHeaLeaPum.yLea, canUp2.u2)
+    annotation (Line(points={{-198,100},{-128,100},{-128,72},{-82,72}},
+      color={255,0,255}));
+  connect(canUp1.y, canUp.u1)
+    annotation (Line(points={{-62,89},{-46,84}}, color={255,0,255}));
+  connect(canUp2.y, canUp.u2)
+    annotation (Line(points={{-62,75},{-46,78}}, color={255,0,255}));
+  connect(canUp.y, enaNexLag.u)
+    annotation (Line(points={{-26,81},{-2,80}}, color={255,0,255}));
   connect(enaNexLag.y, booRep1.u)
     annotation (Line(points={{22,80},{40,80},{40,60},{58,60}}, color={255,0,255}));
   connect(booToInt1.y, intEqu4.u1)
@@ -494,18 +552,27 @@ equation
     annotation (Line(points={{262,70},{300,70}}, color={255,0,255}));
   connect(pumSta1.y, pre1.u) annotation (Line(points={{262,70},{272,70},{272,-100},
           {210,-100},{210,-120},{218,-120}}, color={255,0,255}));
-  connect(uChiWatPum, mulOr.u) annotation (Line(points={{-300,170},{-140,170},{-140,
-          140},{-102,140}}, color={255,0,255}));
-  connect(mulOr.y, or2.u1) annotation (Line(points={{-78,140},{-70,140},{-70,120},
-          {-62,120}}, color={255,0,255}));
-  connect(enaDedLeaPum.yLea, or2.u2) annotation (Line(points={{-198,130},{-120,130},
-          {-120,112},{-62,112}}, color={255,0,255}));
-  connect(enaHeaLeaPum.yLea, or2.u2) annotation (Line(points={{-198,100},{-120,100},
-          {-120,112},{-62,112}}, color={255,0,255}));
-  connect(or2.y, yLea) annotation (Line(points={{-38,120},{-20,120},{-20,100},{300,
-          100}},color={255,0,255}));
-  connect(or2.y, booRep.u)
-    annotation (Line(points={{-38,120},{-2,120}}, color={255,0,255}));
+  connect(enaDedLeaPum.yLea, yLea)
+    annotation (Line(points={{-198,130},{-20,130},{-20,100},{300,100}},
+      color={255,0,255}));
+  connect(enaHeaLeaPum.yLea, yLea)
+    annotation (Line(points={{-198,100},{300,100}}, color={255,0,255}));
+  connect(enaDedLeaPum.yLea, booRep.u)
+    annotation (Line(points={{-198,130},{-20,130},{-20,120},{-2,120}},
+      color={255,0,255}));
+  connect(enaHeaLeaPum.yLea, booRep.u)
+    annotation (Line(points={{-198,100},{-20,100},{-20,120},{-2,120}},
+      color={255,0,255}));
+  connect(enaHeaLeaPum.yLea, notLea.u)
+    annotation (Line(points={{-198,100},{-122,103}}, color={255,0,255}));
+  connect(mulSumInt.y, moreThanOne.u)
+    annotation (Line(points={{-198,-120},{-170,-120},{-170,-140},{-162,-140}},
+      color={255,127,0}));
+  connect(moreThanOne.y, notGreOne.u)
+    annotation (Line(points={{-138,-140},{-136,-143}}, color={255,0,255}));
+  connect(mulSumInt.y, chaPum.u)
+    annotation (Line(points={{-198,-120},{-188,-120},{-188,-103},{-182,-103}},
+      color={255,127,0}));
   connect(mulSumInt.y, intGreThr.u) annotation (Line(points={{-198,-120},{-170,-120},
           {-170,-160},{-162,-160}}, color={255,127,0}));
   connect(intGreThr.y, intSwi.u2)
@@ -526,22 +593,68 @@ equation
     annotation (Line(points={{12,-90},{18,-90}}, color={255,127,0}));
   connect(pre1.y, booToInt1.u) annotation (Line(points={{242,-120},{260,-120},{260,
           -140},{-274,-140},{-274,-70},{-262,-70}},     color={255,0,255}));
-  connect(enaLagChiPum.yDown, disLasLag.u) annotation (Line(points={{-238,-20},{
-          -200,-20},{-200,40},{-42,40}}, color={255,0,255}));
+  connect(enaLagChiPum.yDown, canDow1.u1)
+    annotation (Line(points={{-238,-20},{-200,-20},{-200,40},{-98,40}},
+      color={255,0,255}));
+  connect(moreThanOne.y, canDow1.u2)
+    annotation (Line(points={{-138,-140},{-114,-140},{-114,34},{-98,34}},
+      color={255,0,255}));
+  connect(canDow1.y, canDow.u1)
+    annotation (Line(points={{-78,37},{-72,42}}, color={255,0,255}));
+  connect(enaHeaLeaPum.yLea, canDow.u2)
+    annotation (Line(points={{-198,100},{-128,100},{-128,36},{-72,36}},
+      color={255,0,255}));
+  connect(canDow.y, disLasLag.u)
+    annotation (Line(points={{-52,39},{-42,40}}, color={255,0,255}));
   connect(uWse, enaHeaLeaPum.uWse) annotation (Line(points={{-300,20},{-228,20},
           {-228,94},{-222,94}}, color={255,0,255}));
-  connect(booRep.y, pumSpeLocDp.uChiWatPum) annotation (Line(points={{22,120},{90,
-          120},{90,-180},{-18,-180},{-18,-216},{-2,-216}},    color={255,0,255}));
-  connect(booRep.y, pumSpeRemDp.uChiWatPum) annotation (Line(points={{22,120},{90,
-          120},{90,-180},{-18,-180},{-18,-232},{-2,-232}},    color={255,0,255}));
+  connect(uChiWatPum, pumSpeLocDp.uChiWatPum)
+    annotation (Line(points={{-300,170},{-270,170},{-270,-216},{-2,-216}},
+      color={255,0,255}));
+  connect(uChiWatPum, pumSpeRemDp.uChiWatPum)
+    annotation (Line(points={{-300,170},{-270,170},{-270,-232},{-2,-232}},
+      color={255,0,255}));
   connect(dpChiWatSet_local, pumSpeLocDp.dpChiWatSet_local) annotation (Line(
         points={{-300,-190},{-240,-190},{-240,-210},{-2,-210}}, color={0,0,127}));
   connect(mulAnd.y, edg.u)
     annotation (Line(points={{-118,58},{-102,58}},   color={255,0,255}));
-  connect(edg.y, enaNexLag.clr) annotation (Line(points={{-78,58},{-60,58},{-60,
-          74},{-2,74}}, color={255,0,255}));
-  connect(edg.y, disLasLag.clr) annotation (Line(points={{-78,58},{-60,58},{-60,
-          34},{-42,34}}, color={255,0,255}));
+  connect(intLesThr.y, notLesMax.u)
+    annotation (Line(points={{-98,-40},{-98,-61}}, color={255,0,255}));
+  connect(edg.y, clrUp1.u1)
+    annotation (Line(points={{-78,58},{-60,58},{-60,70},{-56,70}},
+      color={255,0,255}));
+  connect(chaPum.up, clrUp1.u2)
+    annotation (Line(points={{-162,-99},{-60,-99},{-60,64},{-56,64}},
+      color={255,0,255}));
+  connect(notLesMax.y, clrUp2.u1)
+    annotation (Line(points={{-78,-61},{-58,-61},{-58,56},{-56,56}},
+      color={255,0,255}));
+  connect(notLea.y, clrUp2.u2)
+    annotation (Line(points={{-102,103},{-58,103},{-58,50},{-56,50}},
+      color={255,0,255}));
+  connect(clrUp1.y, clrUp.u1)
+    annotation (Line(points={{-36,67},{-26,72}}, color={255,0,255}));
+  connect(clrUp2.y, clrUp.u2)
+    annotation (Line(points={{-36,53},{-26,66}}, color={255,0,255}));
+  connect(clrUp.y, enaNexLag.clr)
+    annotation (Line(points={{-6,69},{-2,74}}, color={255,0,255}));
+  connect(edg.y, clrDow1.u1)
+    annotation (Line(points={{-78,58},{-100,58},{-100,22},{-98,22}},
+      color={255,0,255}));
+  connect(chaPum.down, clrDow1.u2)
+    annotation (Line(points={{-162,-107},{-100,-107},{-100,16},{-98,16}},
+      color={255,0,255}));
+  connect(notGreOne.y, clrDow2.u1)
+    annotation (Line(points={{-116,-143},{-102,-143},{-102,8},{-98,8}},
+      color={255,0,255}));
+  connect(notLea.y, clrDow2.u2)
+    annotation (Line(points={{-102,103},{-102,2},{-98,2}}, color={255,0,255}));
+  connect(clrDow1.y, clrDow.u1)
+    annotation (Line(points={{-78,19},{-66,24}}, color={255,0,255}));
+  connect(clrDow2.y, clrDow.u2)
+    annotation (Line(points={{-78,5},{-66,18}}, color={255,0,255}));
+  connect(clrDow.y, disLasLag.clr)
+    annotation (Line(points={{-46,21},{-42,34}}, color={255,0,255}));
   connect(u1ChiWatIsoVal, enaHeaLeaPum.u1ChiWatIsoVal) annotation (Line(points={{-300,50},
           {-234,50},{-234,100},{-222,100}}, color={255,0,255}));
   connect(intRep1.u, mulInt1.y)
@@ -670,6 +783,12 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequence
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed positive-feedback loop on <code>yLea</code>, connected proven pump status <code>uChiWatPum</code> to speed controllers, and added pump-count bounds and reset conditions on <code>enaNexLag</code> and <code>disLasLag</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 13, 2019, by Jianjun Hu:<br/>
 First implementation.

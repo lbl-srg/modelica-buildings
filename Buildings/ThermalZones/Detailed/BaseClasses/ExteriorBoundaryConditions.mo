@@ -40,7 +40,7 @@ model ExteriorBoundaryConditions
     final n=nCon,
     final A=AOpa,
     final absIR=conPar[:].layers.absIR_a,
-    vieFacSky={(Modelica.Constants.pi - conPar[i].til)./Modelica.Constants.pi for i in 1:nCon})
+    vieFacSky={0.5*(1 + Modelica.Math.cos(conPar[i].til)) for i in 1:nCon})
     "Infrared radiative heat exchange with sky"
     annotation (Placement(transformation(extent={{-140,240},{-180,280}})));
   BoundaryConditions.WeatherData.Bus weaBus
@@ -233,6 +233,13 @@ Buildings.ThermalZones.Detailed.BaseClasses.ExteriorBoundaryConditionsWithWindow
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected sky view factor <code>vieFacSky</code> in <code>skyRadExc</code> to use
+<code>0.5*(1 + cos(til))</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 24, 2025, by Jianjun Hu:<br/>
 Explicitly assigned value to the roughness of the exterior constructions.<br/>

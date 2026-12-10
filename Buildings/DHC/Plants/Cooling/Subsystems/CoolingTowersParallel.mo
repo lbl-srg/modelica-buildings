@@ -61,12 +61,12 @@ model CoolingTowersParallel
     annotation (Placement(transformation(extent={{100,20},{120,40}})));
 
   parameter Fluid.HeatExchangers.CoolingTowers.Data.Merkel.Generic dat(
-    Q_flow_nominal=-m_flow_nominal*cp_default*dT_nominal,
+    Q_flow_nominal=-(m_flow_nominal/num)*cp_default*dT_nominal,
     TCooIn_nominal=TWatIn_nominal,
     TCooOut_nominal=TWatIn_nominal-dT_nominal,
     TAirInWB_nominal=TAirInWB_nominal,
     dp_nominal=0,
-    PFan_Q_flow_nominal=-PFan_nominal/(m_flow_nominal*cp_default*dT_nominal),
+    PFan_Q_flow_nominal=-PFan_nominal/((m_flow_nominal/num)*cp_default*dT_nominal),
     ratCooAir_nominal=ratWatAir_nominal) "Performance data record"
     annotation (Placement(transformation(extent={{0,20},{20,40}})));
 
@@ -74,7 +74,7 @@ model CoolingTowersParallel
     redeclare each final package Medium=Medium,
     each final dat=dat,
     each final allowFlowReversal=allowFlowReversal,
-    each final m_flow_small=m_flow_small,
+    each final m_flow_small=m_flow_small/num,
     each final show_T=show_T,
     each final energyDynamics=energyDynamics)
     "Cooling tower"
@@ -83,7 +83,7 @@ model CoolingTowersParallel
   Buildings.Fluid.Actuators.Valves.TwoWayEqualPercentage val[num](
     redeclare each final package Medium=Medium,
     each final allowFlowReversal=allowFlowReversal,
-    each final m_flow_nominal=m_flow_nominal,
+    each final m_flow_nominal=m_flow_nominal/num,
     each final dpValve_nominal=dpValve_nominal,
     each final use_strokeTime=use_strokeTime,
     each strokeTime=strokeTime,
@@ -271,6 +271,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled per-tower flow parameters in <code>dat</code>, <code>cooTow</code>, and <code>val</code> by <code>num</code> so that <code>m_flow_nominal</code> represents the total subsystem mass flow rate.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 29, 2026, by Michael Wetter:<br/>
 Refactored to no longer allow the cooling tower model and its data record to be replaceable.

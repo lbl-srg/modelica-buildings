@@ -35,25 +35,25 @@ model OneFloor_OneZone "Closed-loop model with 1 zone in 1 floor"
     annotation (Placement(transformation(extent={{48,60},{88,100}})));
   Buildings.Fluid.Movers.FlowControlled_dp fan[nFlo](
     redeclare each package Medium = MediumA,
-    each constantHead=850,
+    each dp_nominal=dP_pre,
     each energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    each m_flow_nominal=0.1,
+    each m_flow_nominal=m_flow_nominal,
     each inputType=Buildings.Fluid.Types.InputType.Continuous,
     each nominalValuesDefineDefaultPressureCurve=true)
       "Supply air fan"
     annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
   Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU hex[nFlo](
-    redeclare each package Medium1 = MediumA,
-    redeclare each package Medium2 = MediumW,
-    each m1_flow_nominal=m_flow_nominal,
-    each allowFlowReversal2=false,
-    each m2_flow_nominal=m_flow_nominal*1000*(10 - (-20))/4200/10,
+    redeclare each package Medium1 = MediumW,
+    redeclare each package Medium2 = MediumA,
+    each m1_flow_nominal=m_flow_nominal*1000*(10 - (-20))/4200/10,
+    each allowFlowReversal1=false,
+    each m2_flow_nominal=m_flow_nominal,
     each configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.CounterFlow,
-    each Q_flow_nominal=m_flow_nominal*1006*(8.5 - 16.7),
+    each Q_flow_nominal=m_flow_nominal*1006*(16.7 - 8.5),
     each dp1_nominal=0,
     each dp2_nominal=0,
-    each T_a1_nominal=281.65,
-    each T_a2_nominal=323.15) "Heating coil"
+    each T_a1_nominal=323.15,
+    each T_a2_nominal=281.65) "Heating coil"
     annotation (Placement(transformation(extent={{-144,-46},{-124,-26}})));
   Fluid.HeatExchangers.WetCoilEffectivenessNTU cooCoi[nFlo](
     redeclare each package Medium1 = MediumW,
@@ -237,7 +237,7 @@ equation
     connect(TMix[iFlo].port_b, fil[iFlo].port_a)
       annotation (Line(points={{-192,-30},{-184,-30},{-176,-30}},
         color={0,127,255}, thickness=0.5));
-    connect(hex[iFlo].port_b2, sinHea[iFlo].ports[1])
+    connect(hex[iFlo].port_b1, sinHea[iFlo].ports[1])
       annotation (Line(points={{-144,-42},{-148,-42},{-148,-66}},
         color={0,127,255}));
     connect(TRet[iFlo].T, conEco[iFlo].TRet)
@@ -326,7 +326,7 @@ equation
     connect(TRet[iFlo].port_b, eco[iFlo].port_Ret)
       annotation (Line(points={{-196,126},{-220,126},{-220,40},{-232,40}},
         color={0,127,255}, thickness=0.5));
-    connect(hex[iFlo].port_a2, valHea[iFlo].port_b)
+    connect(hex[iFlo].port_a1, valHea[iFlo].port_b)
       annotation (Line( points={{-124,-42},{-121,-42},{-121,-50}},
         color={0,127,255}));
     connect(souHea[iFlo].ports[1], valHea[iFlo].port_a)
@@ -341,10 +341,10 @@ equation
     connect(VOut1[iFlo].port_b, eco[iFlo].port_Out)
       annotation (Line(points={{-276,22},{-270,22},{-262,22}},
         color={0,127,255}, thickness=0.5));
-    connect(fil[iFlo].port_b, hex[iFlo].port_a1)
+    connect(fil[iFlo].port_b, hex[iFlo].port_a2)
       annotation (Line(points={{-162,-30},{-162,-30},{-144,-30}},
         color={0,127,255}, thickness=0.5));
-    connect(hex[iFlo].port_b1, TCoiHeaOut[iFlo].port_a)
+    connect(hex[iFlo].port_b2, TCoiHeaOut[iFlo].port_a)
       annotation (Line(points={{-124,-30},{-102,-30}},
         color={0,127,255}, thickness=0.5));
     connect(fan[iFlo].port_b, TSup[iFlo].port_a)
@@ -511,6 +511,13 @@ shading devices, Technical Report, Oct. 17, 2006.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Assigned water to stream 1 and air to stream 2 in <code>hex</code>,
+and propagated <code>m_flow_nominal</code> and <code>dP_pre</code> to <code>fan</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 4, 2024, by Michael Wetter:<br/>
 Corrected wrong use of <code>displayUnit</code> attribute.

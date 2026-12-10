@@ -20,25 +20,14 @@ model Reheat "Test model for reheater controller"
     f=1/1200,
     phase=1.0471975511966) "Signal 2"
     annotation (Placement(transformation(extent={{-80,-38},{-60,-18}})));
-  Modelica.Blocks.Sources.Constant set1(k=0.2) "Set point for signal 1"
-    annotation (Placement(transformation(extent={{-80,0},{-60,20}})));
   Modelica.Blocks.Sources.Constant set2(k=273.15 + 16) "Set point for signal 2"
     annotation (Placement(transformation(extent={{-80,-80},{-60,-60}})));
-  Modelica.Blocks.Math.Add add1(k1=+1, k2=-1)
-    "Error between signal 1 and setpoint 1"
-    annotation (Placement(transformation(extent={{-20,20},{0,40}})));
   Modelica.Blocks.Math.Add add2(k1=+1, k2=-1)
     "Error between signal 2 and setpoint 2"
     annotation (Placement(transformation(extent={{-20,-60},{0,-40}})));
 equation
-  connect(sig1.y, add1.u1)
-    annotation (Line(points={{-59,50},{-52,50},{-52,36},{
-          -22,36}}, color={0,0,127}));
-  connect(set1.y, add1.u2)
-    annotation (Line(points={{-59,10},{-52,10},{-52,24},{
-          -22,24}}, color={0,0,127}));
-  connect(add1.y, heaCon.yVal)
-    annotation (Line(points={{1,30},{20,30},{20,5},{38,5}}, color={0,0,127}));
+  connect(sig1.y, heaCon.yVal)
+    annotation (Line(points={{-59,50},{20,50},{20,5},{38,5}}, color={0,0,127}));
   connect(sig2.y, add2.u1)
     annotation (Line(points={{-59,-28},{-52,-28},{-52,-44},
           {-22,-44}}, color={0,0,127}));
@@ -53,9 +42,15 @@ equation
           "modelica://Buildings/Resources/Scripts/Dymola/Applications/DataCenters/ChillerCooled/Controls/Validation/Reheat.mos"
         "Simulate and plot"),
     Documentation(info="<html>
-<p>This example tests the reheater controller with two varing input error signals.</p>
+<p>This example tests the reheater controller with varying valve position and temperature difference signals.</p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>sig1.y</code> directly to <code>heaCon.yVal</code> to avoid subtracting the valve threshold twice and driving <code>heaCon.yVal</code> negative.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 12, 2017 by Yangyang Fu:<br/>
 First implementation.

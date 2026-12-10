@@ -180,8 +180,12 @@ protected
     final h=damPosHys)
     "Check if damper position is greater than 0.95"
     annotation (Placement(transformation(extent={{-120,-60},{-100,-40}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrDam1(
+    final t=0.95,
+    final h=0.1)
+    "Check if damper position is greater than 0.95 with 0.10 hysteresis";
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr(
-    final t=0.95, final h=looHys)
+    final t=0.95, final h=0.1)
     "Check if cooling loop signal is greater than 0.95"
     annotation (Placement(transformation(extent={{-60,120},{-40,140}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr4(
@@ -257,6 +261,9 @@ protected
   Buildings.Controls.OBC.CDL.Logical.TrueDelay tim3(
     final delayTime=durTimFlo) "Check if it is more than threshold time"
     annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
+  Buildings.Controls.OBC.CDL.Logical.TrueDelay tim3_2(
+    final delayTime=durTimFlo)
+    "Check if two-request low-airflow condition holds for threshold time";
   Buildings.Controls.OBC.CDL.Reals.Greater greEqu(final h=floHys)
     "Check if discharge airflow is less than 50% of setpoint"
     annotation (Placement(transformation(extent={{-60,40},{-40,60}})));
@@ -306,7 +313,7 @@ protected
     annotation (Placement(transformation(extent={{0,-190},{20,-170}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr5(
     final t=0.95,
-    final h=valPosHys)
+    final h=0.1)
     if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
     "Check if valve position is greater than 0.95"
     annotation (Placement(transformation(extent={{-140,-230},{-120,-210}})));
@@ -350,9 +357,11 @@ equation
     annotation (Line(points={{-78,180},{-62,180}}, color={0,0,127}));
   connect(and1.y, intSwi1.u2)
     annotation (Line(points={{62,180},{98,180}}, color={255,0,255}));
-  connect(and3.y, swi4.u2)
+  connect(and3.y, tim3.u);
+  connect(tim3.y, swi4.u2)
     annotation (Line(points={{62,60},{138,60}},  color={255,0,255}));
-  connect(and4.y, swi5.u2)
+  connect(and4.y, tim3_2.u);
+  connect(tim3_2.y, swi5.u2)
     annotation (Line(points={{62,-10},{98,-10}},   color={255,0,255}));
   connect(greThr2.y, tim2.u)
     annotation (Line(points={{-38,180},{-22,180}}, color={255,0,255}));
@@ -391,17 +400,15 @@ equation
     annotation (Line(points={{-38,130},{38,130}}, color={255,0,255}));
   connect(booToInt.y, intSwi1.u3) annotation (Line(points={{62,130},{80,130},{80,
           172},{98,172}},    color={255,127,0}));
-  connect(greThr3.y, tim3.u) annotation (Line(points={{-98,-50},{-80,-50},{-80,-30},
-          {-62,-30}},        color={255,0,255}));
   connect(greThr4.y, and5.u1)
     annotation (Line(points={{-78,80},{-22,80}},    color={255,0,255}));
-  connect(tim3.y, and5.u2) annotation (Line(points={{-38,-30},{-30,-30},{-30,72},
+  connect(greThr3.y, and5.u2) annotation (Line(points={{-98,-50},{-30,-50},{-30,72},
           {-22,72}},  color={255,0,255}));
   connect(and5.y, and3.u1) annotation (Line(points={{2,80},{20,80},{20,60},{38,
           60}},  color={255,0,255}));
   connect(and5.y, and4.u1) annotation (Line(points={{2,80},{20,80},{20,-10},{38,
           -10}},     color={255,0,255}));
-  connect(greThr3.y, booToInt1.u) annotation (Line(points={{-98,-50},{38,-50}},
+  connect(greThrDam1.y, booToInt1.u) annotation (Line(points={{-98,-50},{38,-50}},
           color={255,0,255}));
   connect(booToInt1.y, swi5.u3) annotation (Line(points={{62,-50},{80,-50},{80,
           -18},{98,-18}},   color={255,127,0}));
@@ -471,6 +478,7 @@ equation
     annotation (Line(points={{-200,-50},{-162,-50}}, color={0,0,127}));
   connect(sampler3.y, greThr3.u)
     annotation (Line(points={{-138,-50},{-122,-50}}, color={0,0,127}));
+  connect(sampler3.y, greThrDam1.u);
   connect(greThr4.u, sampler2.y)
     annotation (Line(points={{-102,80},{-138,80}}, color={0,0,127}));
   connect(sampler2.u, VSet_flow)
@@ -682,6 +690,14 @@ If the hot water valve position <code>uVal</code> is less than 95%, send 0 reque
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set hysteresis to <code>0.1</code> for single reset requests on <code>uCoo</code>,
+<code>uDam</code>, and <code>uVal</code>, and applied the <code>durTimFlo</code> delay
+to the combined low-airflow static pressure request conditions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

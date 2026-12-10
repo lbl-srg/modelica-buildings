@@ -196,7 +196,7 @@ block Dampers
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr2(
     final t=looHys,
     final h=0.5*looHys)
-    "Check if it is cooling state"
+    "Check if it is heating state"
     annotation (Placement(transformation(extent={{-280,-240},{-260,-220}})));
   Buildings.Controls.OBC.CDL.Logical.Not not1
     "In deadband state"
@@ -237,7 +237,7 @@ block Dampers
     "Constant zero"
     annotation (Placement(transformation(extent={{0,-10},{20,10}})));
   Buildings.Controls.OBC.CDL.Reals.Subtract sub3
-    "Calculate flow rate difference between minimum flow setpoint and the heating setpoint"
+    "Calculate flow rate difference between minimum flow setpoint and measured hot-duct flow"
     annotation (Placement(transformation(extent={{120,-80},{140,-60}})));
   Buildings.Controls.OBC.CDL.Reals.Max max1
     "Ensure positive flow"
@@ -313,6 +313,19 @@ block Dampers
   Buildings.Controls.OBC.CDL.Reals.Max max2
     "Nominal flow"
     annotation (Placement(transformation(extent={{80,170},{100,190}})));
+protected
+  Buildings.Controls.OBC.CDL.Reals.Min minHeaSet
+    "Limit heating airflow setpoint to active minimum airflow"
+    annotation (Placement(transformation(extent={{-30,-115},{-10,-95}})));
+  Buildings.Controls.OBC.CDL.Reals.Subtract subHeaSet
+    "Calculate flow rate difference between minimum flow setpoint and heating setpoint"
+    annotation (Placement(transformation(extent={{140,250},{160,270}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxHeaSet
+    "Ensure non-negative cold-duct setpoint component"
+    annotation (Placement(transformation(extent={{180,250},{200,270}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiColSet
+    "Select cold-duct component of total discharge airflow setpoint"
+    annotation (Placement(transformation(extent={{220,270},{240,290}})));
 equation
   connect(uCoo, lin.u)
     annotation (Line(points={{-340,250},{-162,250}}, color={0,0,127}));
@@ -386,8 +399,12 @@ equation
     annotation (Line(points={{-98,-130},{-62,-130}}, color={255,0,255}));
   connect(greThr2.y, and1.u2) annotation (Line(points={{-258,-230},{-80,-230},{-80,
           -138},{-62,-138}}, color={255,0,255}));
-  connect(VActMin_flow, swi2.u1) annotation (Line(points={{-340,-10},{-20,-10},{
-          -20,-122},{-2,-122}}, color={0,0,127}));
+  connect(VActMin_flow, minHeaSet.u1) annotation (Line(points={{-340,-10},{-35,
+          -10},{-35,-99},{-32,-99}}, color={0,0,127}));
+  connect(lin1.y, minHeaSet.u2) annotation (Line(points={{-38,-200},{-35,-200},{
+          -35,-111},{-32,-111}}, color={0,0,127}));
+  connect(minHeaSet.y, swi2.u1) annotation (Line(points={{-8,-105},{-5,-105},{
+          -5,-122},{-2,-122}}, color={0,0,127}));
   connect(and1.y, swi2.u2)
     annotation (Line(points={{-38,-130},{-2,-130}}, color={255,0,255}));
   connect(lin1.y, swi2.u3) annotation (Line(points={{-38,-200},{-20,-200},{-20,-138},
@@ -400,8 +417,8 @@ equation
           58,-108}}, color={0,0,127}));
   connect(VActMin_flow, sub3.u1) annotation (Line(points={{-340,-10},{-20,-10},{
           -20,-64},{118,-64}}, color={0,0,127}));
-  connect(swi3.y, sub3.u2) annotation (Line(points={{82,-100},{100,-100},{100,-76},
-          {118,-76}}, color={0,0,127}));
+  connect(VHotDucDis_flow, sub3.u2) annotation (Line(points={{-340,-280},{100,
+          -280},{100,-76},{118,-76}}, color={0,0,127}));
   connect(sub3.y, max1.u2) annotation (Line(points={{142,-70},{160,-70},{160,-46},
           {178,-46}}, color={0,0,127}));
   connect(conZer3.y, max1.u1) annotation (Line(points={{22,0},{50,0},{50,-34},{178,
@@ -418,8 +435,22 @@ equation
     annotation (Line(points={{82,-100},{340,-100}}, color={0,0,127}));
   connect(swi.y, VColDucDis_flow_Set)
     annotation (Line(points={{102,240},{340,240}}, color={0,0,127}));
-  connect(swi.y, add2.u1) annotation (Line(points={{102,240},{120,240},{120,296},
-          {258,296}}, color={0,0,127}));
+  connect(VActMin_flow, subHeaSet.u1) annotation (Line(points={{-340,-10},{-20,
+          -10},{-20,266},{138,266}}, color={0,0,127}));
+  connect(swi3.y, subHeaSet.u2) annotation (Line(points={{82,-100},{130,-100},{
+          130,254},{138,254}}, color={0,0,127}));
+  connect(conZer3.y, maxHeaSet.u1) annotation (Line(points={{22,0},{170,0},{170,
+          266},{178,266}}, color={0,0,127}));
+  connect(subHeaSet.y, maxHeaSet.u2) annotation (Line(points={{162,260},{170,260},
+          {170,254},{178,254}}, color={0,0,127}));
+  connect(maxHeaSet.y, swiColSet.u1) annotation (Line(points={{202,260},{210,260},
+          {210,288},{218,288}}, color={0,0,127}));
+  connect(greThr2.y, swiColSet.u2) annotation (Line(points={{-258,-230},{-230,
+          -230},{-230,280},{218,280}}, color={255,0,255}));
+  connect(swi.y, swiColSet.u3) annotation (Line(points={{102,240},{120,240},{120,
+          272},{218,272}}, color={0,0,127}));
+  connect(swiColSet.y, add2.u1) annotation (Line(points={{242,280},{250,280},{
+          250,296},{258,296}}, color={0,0,127}));
   connect(swi.y, VDisSet_flowNor.u1) annotation (Line(points={{102,240},{120,240},
           {120,206},{138,206}}, color={0,0,127}));
   connect(VDisSet_flowNor.y, conCooDam.u_s)
@@ -458,7 +489,7 @@ equation
           -320},{204,-142}}, color={255,0,255}));
   connect(greThr1.y, or1.u1) annotation (Line(points={{-258,220},{-240,220},{-240,
           -300},{-62,-300}}, color={255,0,255}));
-  connect(or2.y, or1.u2) annotation (Line(points={{-178,110},{-160,110},{-160,-308},
+  connect(not1.y, or1.u2) annotation (Line(points={{-98,110},{-90,110},{-90,-308},
           {-62,-308}}, color={255,0,255}));
   connect(or1.y, booToRea1.u)
     annotation (Line(points={{-38,-300},{18,-300}}, color={255,0,255}));
@@ -694,6 +725,12 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/TerminalUnit
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>not1.y</code> to <code>or1.u2</code> so the heating damper modulates during heating state and closes during deadband state. Limited <code>VHotDucDis_flow_Set</code> to <code>min(VActMin_flow, lin1.y)</code> when <code>THotSup</code> is below <code>TZon</code>, and subtracted measured <code>VHotDucDis_flow</code> in <code>sub3</code> to maintain total measured inlet flow at <code>VActMin_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

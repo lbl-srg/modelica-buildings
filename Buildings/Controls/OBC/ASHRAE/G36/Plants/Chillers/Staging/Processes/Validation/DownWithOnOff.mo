@@ -58,15 +58,12 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer3(final k=0)
     "Constant zero"
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant chiLoa3(final k=1000)
-    "Chiller load"
-    annotation (Placement(transformation(extent={{80,160},{100,180}})));
   Buildings.Controls.OBC.CDL.Reals.Switch chiLoa2 "Chiller load"
     annotation (Placement(transformation(extent={{140,110},{160,130}})));
   Buildings.Controls.OBC.CDL.Discrete.ZeroOrderHold zerOrdHol7(
     final samplePeriod=10)
     "Output the input signal with a zero order hold"
-    annotation (Placement(transformation(extent={{180,110},{200,130}})));
+    annotation (Placement(transformation(extent={{100,140},{120,160}})));
   Buildings.Controls.OBC.CDL.Logical.Pre chiOneHea(
     final pre_u_start=false)
     "Chiller one head pressure control"
@@ -240,18 +237,18 @@ equation
     annotation (Line(points={{102,220},{118,220}}, color={255,0,255}));
   connect(chiTwoLoa.y, dowProCon.uChiLoa) annotation (Line(points={{-98,-50},{-86,
           -50},{-86,91},{18,91}}, color={0,0,127}));
-  connect(zerOrdHol7.y, chiTwoLoa.u1) annotation (Line(points={{202,120},{210,120},
+  connect(dowProCon.yChiDem, zerOrdHol7.u)
+    annotation (Line(points={{42,95},{80,95},{80,150},{98,150}}, color={0,0,127}));
+  connect(zerOrdHol7.y, chiLoa2.u1) annotation (Line(points={{122,150},{130,150},
+          {130,128},{138,128}}, color={0,0,127}));
+  connect(chiLoa2.y, chiTwoLoa.u1) annotation (Line(points={{162,120},{210,120},
           {210,-30},{-140,-30},{-140,-42},{-122,-42}}, color={0,0,127}));
-  connect(chiLoa2.y, zerOrdHol7.u)
-    annotation (Line(points={{162,120},{178,120}}, color={0,0,127}));
   connect(chiOneSta.y, or2.u1)
     annotation (Line(points={{122,40},{158,40}}, color={255,0,255}));
   connect(chiTwoSta.y, or2.u2) annotation (Line(points={{122,0},{140,0},{140,32},
           {158,32}}, color={255,0,255}));
   connect(or2.y, chiLoa2.u2) annotation (Line(points={{182,40},{190,40},{190,60},
           {130,60},{130,120},{138,120}}, color={255,0,255}));
-  connect(chiLoa3.y, chiLoa2.u1) annotation (Line(points={{102,170},{120,170},{120,
-          128},{138,128}},     color={0,0,127}));
   connect(plaEna.y, dowProCon.uPla) annotation (Line(points={{-96,-300},{-8,-300},
           {-8,61},{18,61}}, color={255,0,255}));
   connect(dowProCon.yChiWatMinFloSet, zerOrdHol3.u) annotation (Line(points={{42,
@@ -299,42 +296,48 @@ Before 120 seconds, the plant is not in the staging process.
 </li>
 <li>
 At 120 seconds, the plant starts staging down from stage 2 to stage 1. The operating
-chiller load is reduced from 2000 to 1000 w (which is lower than 80% of the operating
-chiller load). It then slowly increases the minimum chilled water flow setpoint from
-1 m3/s to both 1.667 m3/s. The setpoint change takes 300 seconds
-(<code>byPasSetTim</code>) and it ends at about 720 seconds.
+chiller load is reduced from 2000 W to 1560 W (78% of the pre-staging chiller load,
+which is lower than 80% of the operating chiller load). It then slowly increases the
+minimum chilled water flow setpoint from 1 m3/s to 1.667 m3/s. The setpoint change
+takes 300 seconds (<code>byPasSetTim</code>) and ends at 420 seconds.
 </li>
 <li>
-After the new setpoint being achieved, wait 60 seconds (<code>aftByPasSetTim</code>)
-to 780 seconds, it enables chiller 1 head pressure control (<code>yChiHeaCon[1]=true</code>).
+After the new setpoint is achieved, wait 60 seconds (<code>aftByPasSetTim</code>)
+to 480 seconds, then enable chiller 1 head pressure control (<code>yChiHeaCon[1]=true</code>).
 </li>
 <li>
-After 30 seconds (<code>waiTim</code>) to 810 seconds, it starts slowly opening the
+After 30 seconds (<code>waiTim</code>) at 510 seconds, it starts slowly opening the
 chiller 1 isolation valve (<code>yChiWatIsoVal[1]</code>). It takes 300 seconds
-(<code>chaChiWatIsoTim</code>) to fully open the valve, till 1110 seconds.
+(<code>chaChiWatIsoTim</code>) to fully open the valve at 810 seconds.
 </li>
 <li>
-At 1110 seconds, the chiller 1 isolation valve is fully open and the chiller becomes
+At 810 seconds, the chiller 1 isolation valve is fully open and the chiller becomes
 enabled (<code>uChi[1]=true</code>).
 </li>
 <li>
-After 5 minutes (<code>proOnTim</code>) to 1410 seconds, the chiller 2 becomes
-disabled (<code>uChi[2]=false</code>, <code>uChiLoa[2]=0</code>).
+After 5 minutes (<code>proOnTim</code>) at 1110 seconds, chiller 2 becomes
+disabled (<code>uChi[2]=false</code>) and the demand limit is released.
 </li>
 <li>
-After the chiller 2 is disabled and it has no request for chilled water flow, it
-starts slowly closing the isolation valve of chiller 2. At 1710 seconds, the valve
+After chiller 2 is disabled and has no request for chilled water flow, it
+starts slowly closing the isolation valve of chiller 2. At 1410 seconds, the valve
 is fully closed.
 </li>
 <li>
-At 1710 seconds, the chiller 2 head pressure control becomes disabled
+At 1410 seconds, chiller 2 head pressure control becomes disabled
 (<code>yChiHeaCon[2]=false</code>). It also changes the minimum flow setpoint to
-the new one for the stage 1, which is 1 m3/s. The staging
+the new value for stage 1, which is 0.5 m3/s. The staging
 process is done.
 </li>
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>dowProCon.yChiDem</code> through <code>zerOrdHol7</code> so <code>uChiLoa</code> is sampled at 2000 W when stage-down begins and updated the documented sequence times and stage 1 minimum flow.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 30, 2024, by Jianjun Hu:<br/>
 First implementation.

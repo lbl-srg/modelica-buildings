@@ -10,8 +10,8 @@ model To_quad "Validation model for unit conversion from joule to quads"
     annotation (Placement(transformation(extent={{20,-40},{40,-20}})));
 
 protected
-  parameter Real kin = 1.*1055.56e15 "Validation input";
-  parameter Real kin1 = 2.*1055.56e15 "Validation input 1";
+  parameter Real kin = 1.*1055.056e15 "Validation input";
+  parameter Real kin1 = 2.*1055.056e15 "Validation input 1";
   parameter Real kout = 1. "Validation output";
   parameter Real kout1 = 2. "Validation output 1";
 
@@ -74,6 +74,12 @@ This model validates energy unit conversion from joule to quads.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected validation joule inputs <code>kin</code> and <code>kin1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 29, 2021, by Michael Wetter:<br/>
 Regenerated files with <code>Text</code> annotation using now the <code>textColor</code> attribute

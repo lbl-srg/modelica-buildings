@@ -66,8 +66,7 @@ block SupplyAirTemperature
                       enable=have_cooCoi));
 
   parameter Real kCooCoi(
-    unit="1",
-    displayUnit="1")=1
+    unit="1/K")=1
     "Controller gain"
     annotation(Dialog(tab="PID controller parameters", group="Cooling coil",
                       enable=have_cooCoi));
@@ -96,8 +95,7 @@ block SupplyAirTemperature
       enable=have_heaCoi));
 
   parameter Real kHeaCoi(
-    unit="1",
-    displayUnit="1")=1
+    unit="1/K")=1
     "Controller gain"
     annotation(Dialog(tab="PID controller parameters", group="Heating coil",
       enable=have_heaCoi));
@@ -475,6 +473,12 @@ alt=\"Supply air temperature setpoint control logic diagram\"/> </p>
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected unit of controller gains <code>kCooCoi</code> and <code>kHeaCoi</code> from <code>1</code> to <code>1/K</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 20, 2025, by Karthik Devaprasad:<br/>
 Added error scaling factors to PI controllers regulating supply air temperature

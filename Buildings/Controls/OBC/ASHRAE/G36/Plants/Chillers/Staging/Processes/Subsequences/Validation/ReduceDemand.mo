@@ -153,43 +153,48 @@ chiller demand and it is not requiring demand reduction (<code>yChiDemRed=true</
 </li>
 <li>
 At 90 seconds, the staging process starts and it requires reducing the chiller
-demand (<code>uDemLim=true</code>, <code>yChiDemRed=false</code>). It requires
-reducing the demand by the larger value between <code>chiDemRedFac</code> (75%)
-and <code>yOpeParLoaRatMin</code> (which is 0.7 in this case), which reduces from
-50 A to 37.5 A (<code>yChiDem</code>).
+demand (<code>uDemLim=true</code>, <code>yChiDemRed=false</code>). During stage-up,
+it reduces the demand by <code>chiDemRedFac</code> (75%), which reduces
+<code>yChiDem</code> from 50 W to 37.5 W.
 </li>
 <li>
-At 100 seconds, the chiller load becomes 37.5 A, which is less than 80% of the
-value before the staging (50 A). The demand reducing process is done
+At 100 seconds, the chiller load becomes 37.5 W, which is less than 80% of the
+value before the staging (50 W). The demand reducing process is done
 (<code>yChiDemRed=true</code>).
 </li>
 </ul>
 
 <p>
 The instance <code>chiDemRed1</code> shows the process of reducing the chiller
-demand when the plant starts staging up. The process requires enabling a large
-chiller and disabling a small chiller.
+demand when the plant starts staging down. The process requires enabling a smaller
+chiller and disabling a larger chiller.
 </p>
 <ul>
 <li>
 Before 90 seconds, the plant is not in staging process. There is no change to
-the chiller demand and it is not requiring demand reduction (<code>yChiDemRed=true</code>)).
+the chiller demand and it is not requiring demand reduction (<code>yChiDemRed=true</code>).
 </li>
 <li>
 At 90 seconds, the staging process starts and it requires reducing the chiller
 demand (<code>uDemLim=true</code>, <code>yChiDemRed=false</code>). It requires
 reducing the demand by the larger value between <code>chiDemRedFac</code> (75%)
-and <code>yOpeParLoaRatMin</code> (which is 0.7 in this case). It requires reducing
-both chillers demand from 50 A to 37.5 A (<code>yChiDem</code>).
+and <code>yOpeParLoaRatMin</code> (which is 0.7 in this case). It reduces
+<code>yChiDem</code> from 50 W to 37.5 W.
 </li>
 <li>
-At 100 seconds, both chillers load becomes 37.5 A, which is less than 80% of the
-value before the staging (50 A). The demand reducing process is done
+At 100 seconds, the chiller load becomes 37.5 W, which is less than 80% of the
+value before the staging (50 W). The demand reducing process is done
 (<code>yChiDemRed=true</code>).
 </li>
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected the stage-up demand reduction formula, the stage-down sequence description for <code>chiDemRed1</code>, and the heat flow rate units in the documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 26, 2019, by Jianjun Hu:<br/>
 First implementation.

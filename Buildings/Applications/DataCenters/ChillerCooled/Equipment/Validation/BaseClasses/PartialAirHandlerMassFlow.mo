@@ -62,12 +62,12 @@ partial model PartialAirHandlerMassFlow
     annotation (Placement(transformation(extent={{-80,100},{-60,120}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort temSenWat1(
     redeclare package Medium = Medium1,
-    m_flow_nominal=m2_flow_nominal)
+    m_flow_nominal=m1_flow_nominal)
     "Temperature sensor for water"
     annotation (Placement(transformation(extent={{-20,50},{0,70}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort temSenWat2(
     redeclare package Medium = Medium1,
-    m_flow_nominal=m2_flow_nominal)
+    m_flow_nominal=m1_flow_nominal)
     "Temperature sensor for water"
     annotation (Placement(transformation(extent={{88,50},{108,70}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort temSenAir2(
@@ -112,6 +112,12 @@ equation
              extent={{-120,-100},{200,180}})),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>m_flow_nominal</code> of water temperature sensors <code>temSenWat1</code> and <code>temSenWat2</code> to <code>m1_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 10, 2017 by Yangyang Fu:<br/>
 First implementation.

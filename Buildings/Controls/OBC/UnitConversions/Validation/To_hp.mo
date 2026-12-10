@@ -10,8 +10,8 @@ model To_hp "Validation model for unit conversion from watt to horsepower"
     annotation (Placement(transformation(extent={{20,-40},{40,-20}})));
 
 protected
-  parameter Real kin = 10.*0.7457 "Validation input";
-  parameter Real kin1 = 45.*0.7457 "Validation input 1";
+  parameter Real kin = 10.*745.7 "Validation input";
+  parameter Real kin1 = 45.*745.7 "Validation input 1";
   parameter Real kout = 10. "Validation output";
   parameter Real kout1 = 45. "Validation output 1";
 
@@ -74,6 +74,12 @@ This model validates power unit conversion from watt to horsepower.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected validation watt inputs <code>kin</code> and <code>kin1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 29, 2021, by Michael Wetter:<br/>
 Regenerated files with <code>Text</code> annotation using now the <code>textColor</code> attribute

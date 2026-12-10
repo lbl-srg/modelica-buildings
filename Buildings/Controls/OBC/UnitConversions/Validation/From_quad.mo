@@ -12,8 +12,8 @@ model From_quad "Validation model for unit conversion from quads to joule"
 protected
   parameter Real kin = 1. "Validation input";
   parameter Real kin1 = 2. "Validation input 1";
-  parameter Real kout = 1.*1055.56e15 "Validation output";
-  parameter Real kout1 = 2.*1055.56e15 "Validation output 1";
+  parameter Real kout = 1.*1055.056e15 "Validation output";
+  parameter Real kout1 = 2.*1055.056e15 "Validation output 1";
 
   Buildings.Controls.OBC.UnitConversions.From_quad from_quad
   "Unit converter from quads to joule "
@@ -74,6 +74,12 @@ This model validates energy unit conversion from quads to joule.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected expected joule outputs <code>kout</code> and <code>kout1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 29, 2021, by Michael Wetter:<br/>
 Regenerated files with <code>Text</code> annotation using now the <code>textColor</code> attribute

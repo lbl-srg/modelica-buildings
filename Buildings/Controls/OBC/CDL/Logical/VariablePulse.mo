@@ -96,6 +96,10 @@ protected
       final unit="s",
       fixed=false)
       "Time instant when output begins cycling";
+    discrete Real uSam(
+      final unit="1",
+      fixed=false)
+      "Sampled ratio of the period that the output should be true";
     Real t_sta(
       final quantity="Time",
       final unit="s",
@@ -109,18 +113,23 @@ protected
 
   initial equation
     pre(t0)=time;
+    pre(uSam)=u;
 
   equation
     when go then
       t0 = time;
+      uSam = u;
     end when;
 
-    t_sta = t0 + Buildings.Utilities.Math.Functions.round(
-      x=integer((time-t0)/period)*period,
-      n=6);
-    t_end = t_sta + u*period;
+    t_sta = t0 + integer((time-t0)/period)*period;
+    t_end = t_sta + uSam*period;
 
-    y = (time>=t_sta) and (time<t_end);
+    y = if (u >= 1 - Constants.eps) or (uSam >= 1 - Constants.eps) then
+          true
+        elseif (u <= Constants.small) or (uSam <= Constants.small) then
+          false
+        else
+          (time>=t_sta) and (time<t_end);
 
   annotation (Icon(
         graphics={
@@ -302,6 +311,13 @@ width equal to <code>u*period</code>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Sampled pulse width input on trigger events in <code>Cycle</code>, removed fixed decimal rounding in <code>t_sta</code>,
+and added boundary guards for zero and unit duty cycles.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 11, 2022, by Jianjun Hu:<br/>
 First implementation.

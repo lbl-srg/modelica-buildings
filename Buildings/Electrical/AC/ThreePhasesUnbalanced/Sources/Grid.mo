@@ -24,7 +24,7 @@ model Grid "Electrical grid"
 equation
   for i in 1:3 loop
     P[i].real = -sou.vPhase[i].S[1];
-    P[i].apparent = sqrt(sou.vPhase[i].S[2]^2 + sou.vPhase[i].S[1]^2);
+    P[i].apparent = Modelica.Fluid.Utilities.regRoot(sou.vPhase[i].S[2]^2 + sou.vPhase[i].S[1]^2, delta = 0.01);
     P[i].phi = sou.vPhase[i].phi;
     P[i].cosPhi = cos(sou.vPhase[i].phi);
   end for;
@@ -53,6 +53,12 @@ In US, a typical value <i>480</i> Volts.
 </html>",
  revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced <code>sqrt</code> with regularized square root for <code>P.apparent</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 31, 2016, by Michael Wetter:<br/>
 Corrected sign error in documentation string of variable <code>P</code>.

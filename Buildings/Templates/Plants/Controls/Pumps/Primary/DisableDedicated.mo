@@ -60,6 +60,13 @@ block DisableDedicated
     if have_reqFlo
     "Return true if no flow request"
     annotation (Placement(transformation(extent={{-80,-50},{-60,-30}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.Not notU1
+    "Return true when system pump enable signal is false"
+    annotation (Placement(transformation(extent={{-20,30},{0,50}})));
+  Buildings.Controls.OBC.CDL.Logical.And clrLat
+    "Clear pump enable latch when u1 is false and disable conditions are met"
+    annotation (Placement(transformation(extent={{30,30},{50,50}})));
 equation
   connect(lat.y, y1)
     annotation (Line(points={{94,0},{120,0}},color={255,0,255}));
@@ -85,8 +92,14 @@ equation
     annotation (Line(points={{12,-60},{14,-60},{14,-68},{28,-68}},color={255,0,255}));
   connect(disAndOffOrNotReq.y, edg.u)
     annotation (Line(points={{52,-60},{58,-60}},color={255,0,255}));
-  connect(edg.y, lat.clr) annotation (Line(points={{82,-60},{90,-60},{90,-40},{
-          60,-40},{60,-6},{70,-6}}, color={255,0,255}));
+  connect(u1, notU1.u)
+    annotation (Line(points={{-120,80},{-30,80},{-30,40},{-22,40}},color={255,0,255}));
+  connect(notU1.y, clrLat.u1)
+    annotation (Line(points={{2,40},{28,40}},color={255,0,255}));
+  connect(disAndOffOrNotReq.y, clrLat.u2)
+    annotation (Line(points={{52,-60},{54,-60},{54,32},{28,32}},color={255,0,255}));
+  connect(clrLat.y, lat.clr) annotation (Line(points={{52,40},{60,40},{60,-6},
+          {70,-6}}, color={255,0,255}));
   annotation (
     defaultComponentName="enaDed",
     Icon(
@@ -133,6 +146,12 @@ The enable signal <code>u1</code> is yielded by the staging event sequencing log
 </p>
 </html>", revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Gated <code>lat.clr</code> with <code>not u1</code> and <code>disAndOffOrNotReq.y</code> so the pump cannot disable while <code>u1</code> is true or remain latched on after an aborted start.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Use the <code>pre_u_start</code> parameter of the Edge block to prevent

@@ -405,6 +405,7 @@ model ValvesIsolation
       iconTransformation(extent={{-20,380},{20,420}})));
   Buildings.Templates.Components.Actuators.Valve valHeaWatUniOutIso[nHp + nPhp](
     redeclare each final package Medium=Medium,
+    each final allowFlowReversal=allowFlowReversal,
     each chaTwo=Buildings.Templates.Components.Types.ValveCharacteristicTwoWay.Linear,
     final dat=datValHeaWatUniOutIso,
     final typ=cat(1, fill(typValHpOutIso, nHp), fill(typValPhpOutIso, nPhp)),
@@ -420,6 +421,7 @@ model ValvesIsolation
       origin={-160,0})));
   Buildings.Templates.Components.Actuators.Valve valChiWatUniOutIso[nHp + nPhp](
     redeclare each final package Medium=Medium,
+    each final allowFlowReversal=allowFlowReversal,
     each chaTwo=Buildings.Templates.Components.Types.ValveCharacteristicTwoWay.Linear,
     final dat=datValChiWatUniOutIso,
     final typ=cat(1, fill(typValHpOutIso, nHp), fill(typValPhpOutIso, nPhp)),
@@ -436,6 +438,7 @@ model ValvesIsolation
       origin={-80,0})));
   Buildings.Templates.Components.Actuators.Valve valHeaWatUniInlIso[nHp + nPhp](
     redeclare each final package Medium=Medium,
+    each final allowFlowReversal=allowFlowReversal,
     each chaTwo=Buildings.Templates.Components.Types.ValveCharacteristicTwoWay.Linear,
     final dat=datValHeaWatUniInlIso,
     final typ=cat(1, fill(typValHpInlIso, nHp), fill(typValPhpInlIso, nPhp)),
@@ -451,6 +454,7 @@ model ValvesIsolation
       origin={80,0})));
   Buildings.Templates.Components.Actuators.Valve valChiWatUniInlIso[nHp + nPhp](
     redeclare each final package Medium=Medium,
+    each final allowFlowReversal=allowFlowReversal,
     each chaTwo=Buildings.Templates.Components.Types.ValveCharacteristicTwoWay.Linear,
     final dat=datValChiWatUniInlIso,
     final typ=cat(1, fill(typValHpInlIso, nHp), fill(typValPhpInlIso, nPhp)),
@@ -1536,6 +1540,14 @@ annotation(defaultComponentName="valIso",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Propagated <code>allowFlowReversal</code> to <code>valHeaWatUniOutIso</code>,
+    <code>valChiWatUniOutIso</code>, <code>valHeaWatUniInlIso</code>, and
+    <code>valChiWatUniInlIso</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Refactored for plants with polyvalent heat pumps.<br />

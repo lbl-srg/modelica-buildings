@@ -5,7 +5,7 @@ function selectCable_med "This function is used to automatically select the
   input Modelica.Units.SI.Voltage V_nominal=0 "Rated voltage";
   output Buildings.Electrical.Transmission.MediumVoltageCables.Generic cable "Cable";
 protected
-  parameter Real safety_factor = 1.2;
+  constant Real safety_factor = 1.2;
   Modelica.Units.SI.Current I_nominal
     "Nominal current flowing through the line";
   Buildings.Electrical.Transmission.MediumVoltageCables.Annealed_Al_10 Al10;
@@ -25,9 +25,9 @@ algorithm
 
   // Check if it's possible to compute the current
   if V_nominal > 0 then
-    I_nominal :=safety_factor*P_nominal/V_nominal;
+    I_nominal := safety_factor*abs(P_nominal)/V_nominal;
   else
-    I_nominal :=0;
+    I_nominal := 0;
   end if;
 
   // Assumed the material is Aluminum
@@ -65,7 +65,7 @@ nominal power <i>P<sub>nominal</sub></i>. It computes the maximum current that
 can flow through the cable as
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-I<sub>MAX</sub> = S<sub>F</sub> P<sub>nominal</sub> / V<sub>nominal</sub>,
+I<sub>MAX</sub> = S<sub>F</sub> |P<sub>nominal</sub>| / V<sub>nominal</sub>,
 </p>
 <p>
 where <i>S<sub>F</sub></i> is the safety factor. By default the safety factor is equal to <i>1.2</i>.
@@ -78,6 +78,14 @@ Buildings.Electrical.Transmission.MediumVoltageCables</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>safety_factor</code> from <code>parameter</code> to
+<code>constant</code> inside the function and used <code>abs(P_nominal)</code>
+to size cables for signed nominal power.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 5, 2026, by Michael Wetter:<br/>
 Selected <code>Al1500</code> instead of <code>Al10</code> when

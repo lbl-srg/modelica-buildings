@@ -40,7 +40,7 @@ protected
 
  Real fraOpe "Fraction of aperture that is open";
 initial equation
-  AClo=CDClo/CDCloRat * LClo * dpCloRat^(0.5-mClo);
+  AClo=CDCloRat/CDClo * LClo * dpCloRat^(0.5-mClo);
 equation
   fraOpe =y;
   CClo = CDClo * AClo/nCom * sqrt(2/rho_default);
@@ -109,6 +109,12 @@ for a door that is always closed.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected discharge coefficient ratio in computation of <code>AClo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>
 Revised implementation to improve computing efficiency if flow exponent is <i>0.5</i>.<br/>

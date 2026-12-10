@@ -68,6 +68,20 @@ protected
     final limitAbove=true)
     "Relief damper signal is linearly proportional to the control signal between signal limits"
     annotation (Placement(transformation(extent={{20,40},{40,60}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant maxX1(
+    final k=1 - 1e-4)
+    "Upper bound on lower damper limit to prevent zero-span interpolation"
+    annotation (Placement(transformation(extent={{-100,100},{-80,120}})));
+  Buildings.Controls.OBC.CDL.Reals.Min minX1
+    "Clamped minimum outdoor air damper position"
+    annotation (Placement(transformation(extent={{-60,92},{-40,112}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greEqu(
+    final t=1 - 1e-4)
+    "Check if minimum outdoor air damper position is at full open"
+    annotation (Placement(transformation(extent={{20,80},{40,100}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiMax
+    "Output maximum relief damper position when uOutDam_min is 1"
+    annotation (Placement(transformation(extent={{52,40},{72,60}})));
 
 equation
   connect(zerDam.y, swi.u3)
@@ -82,11 +96,23 @@ equation
     annotation (Line(points={{2,-40},{78,-40}}, color={255,0,255}));
   connect(uOutDam, relDam.u)
     annotation (Line(points={{-140,50},{18,50}}, color={0,0,127}));
-  connect(uOutDam_min, relDam.x1) annotation (Line(points={{-140,100},{-40,100},
-          {-40,58},{18,58}}, color={0,0,127}));
+  connect(uOutDam_min, minX1.u1)
+    annotation (Line(points={{-140,100},{-120,100},{-120,108},{-62,108}}, color={0,0,127}));
+  connect(maxX1.y, minX1.u2)
+    annotation (Line(points={{-78,110},{-70,110},{-70,96},{-62,96}}, color={0,0,127}));
+  connect(minX1.y, relDam.x1) annotation (Line(points={{-38,102},{-20,102},
+          {-20,58},{18,58}}, color={0,0,127}));
   connect(minRel.y, relDam.f1) annotation (Line(points={{-78,80},{-60,80},{-60,54},
           {18,54}}, color={0,0,127}));
-  connect(relDam.y, swi.u1) annotation (Line(points={{42,50},{60,50},{60,-32},{78,
+  connect(uOutDam_min, greEqu.u)
+    annotation (Line(points={{-140,100},{-120,100},{-120,90},{18,90}}, color={0,0,127}));
+  connect(greEqu.y, swiMax.u2)
+    annotation (Line(points={{42,90},{46,90},{46,50},{50,50}}, color={255,0,255}));
+  connect(maxRel.y, swiMax.u1)
+    annotation (Line(points={{-18,20},{0,20},{0,68},{46,68},{46,58},{50,58}}, color={0,0,127}));
+  connect(relDam.y, swiMax.u3)
+    annotation (Line(points={{42,50},{46,50},{46,42},{50,42}}, color={0,0,127}));
+  connect(swiMax.y, swi.u1) annotation (Line(points={{74,50},{76,50},{76,-32},{78,
           -32}}, color={0,0,127}));
   connect(uOutDam, greThr.u) annotation (Line(points={{-140,50},{-110,50},{-110,
           -40},{-82,-40}}, color={0,0,127}));
@@ -161,6 +187,12 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/SingleZ
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Clamped <code>relDam.x1</code> via <code>minX1</code> and added <code>swiMax</code> to avoid division by zero when <code>uOutDam_min</code> equals 1.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 20, 2021, by Jianjun Hu:<br/>
 First implementation.

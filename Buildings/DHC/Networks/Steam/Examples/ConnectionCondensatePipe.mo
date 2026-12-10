@@ -24,7 +24,10 @@ model ConnectionCondensatePipe "Example model for the steam heating connection b
   parameter Modelica.Units.SI.MassFlowRate m_flow_nominal = Q_flow_nominal/dh_nominal
     "Nominal mass flow rate";
 
-  Modelica.Blocks.Sources.Ramp ram(duration=60, startTime=60) "Ramp signal"
+  Modelica.Blocks.Sources.Ramp ram(
+    height=m_flow_nominal,
+    duration=60,
+    startTime=60) "Ramp signal"
     annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
   Fluid.Sources.MassFlowSource_T souWat(
     redeclare package Medium = MediumWat,
@@ -34,6 +37,7 @@ model ConnectionCondensatePipe "Example model for the steam heating connection b
     annotation (Placement(transformation(extent={{80,-20},{60,0}})));
   Fluid.Sources.MassFlowSource_T souSte(
     redeclare package Medium = MediumSte,
+    T=TSat,
     use_m_flow_in=true,
     nPorts=1)
     "Steam source"
@@ -82,6 +86,12 @@ equation
         "Simulate and plot"),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>T=TSat</code> in <code>souSte</code> and <code>height=m_flow_nominal</code> in <code>ram</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 2, 2022, by Kathryn Hinkelman:<br/>
 First implementation.

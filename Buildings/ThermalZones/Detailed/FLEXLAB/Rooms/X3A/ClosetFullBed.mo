@@ -44,21 +44,21 @@ model ClosetFullBed
   parameter HeatTransfer.Data.OpaqueConstructions.Generic
     slaCon(nLay=3, material={
       Buildings.HeatTransfer.Data.Solids.Generic(
-        x=0.1524,
-        k=1.13,
-        c=1000,
-        d=1400,
-        nSta=5),
+        x=0.2,
+        k=1.8,
+        c=1100,
+        d=2400),
       Buildings.HeatTransfer.Data.Solids.Generic(
         x=0.127,
         k=0.036,
         c=1200,
         d=40),
       Buildings.HeatTransfer.Data.Solids.Generic(
-        x=0.2,
-        k=1.8,
-        c=1100,
-        d=2400)}) "Construction of the slab"
+        x=0.1524,
+        k=1.13,
+        c=1000,
+        d=1400,
+        nSta=5)}) "Construction of the slab"
     annotation (Placement(transformation(extent={{432,-118},{452,-98}})));
     annotation (Documentation(info="<html>
     <p>
@@ -138,6 +138,12 @@ model ClosetFullBed
     </html>",
     revisions = "<html>
     <ul>
+    <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Reversed layer order in <code>slaCon</code> from ground side to room side.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    </li>
     <li>Sep 18, 2013 by Peter Grant:<br/>
     First implementation.</li>
     </ul>

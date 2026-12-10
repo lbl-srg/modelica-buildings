@@ -35,7 +35,7 @@ protected
   parameter Modelica.Units.SI.ReflectionCoefficient rho_1_diff=rho_11_diff + ((
       (1 - rho_11_diff)*Tai_diff)^2*rho_11_diff)/(1 - (rho_11_diff*Tai_diff)^2)
     "Degree of reflection for single pane window";
-  parameter Modelica.Units.SI.ReflectionCoefficient XN2_diff=1 - rho_1_diff^2
+  parameter Real XN2_diff(unit="1", min=0)=1 - rho_1_diff^2
     "Calculation factor to simplify equations";
   parameter Modelica.Units.SI.TransmissionCoefficient Ta2_diff=(Ta1_diff^2)/
       XN2_diff "Energetic dregree of transmission for second pane";
@@ -49,14 +49,14 @@ protected
     "Auxiliary parameter for heat transfer of interior pane of double pane window";
   parameter Real Qsek2_diff=Q21_diff + Q22_diff
     "Overall auxiliary parameter for heat transfer of double pane window";
-  parameter Modelica.Units.SI.TransmissionCoefficient CorG_diff=(Ta2_diff +
-      Qsek2_diff)/g_dir0
+  parameter Real CorG_diff(unit="1", min=0)=(Ta2_diff + Qsek2_diff)/g_dir0
     "Transmission coefficient correction factor for diffuse radiation";
-  parameter Modelica.Units.SI.TransmissionCoefficient CorG_gr=(Ta2_diff +
-      Qsek2_diff)/g_dir0
+  parameter Real CorG_gr(unit="1", min=0)=(Ta2_diff + Qsek2_diff)/g_dir0
     "Transmission coefficient correction factor for irradiations from ground";
 
   //Calculating the correction factor for direct solar radiation
+  Modelica.Units.SI.Angle incCla[n]
+    "Incidence angle clamped to [0, pi/2]";
   Modelica.Units.SI.TransmissionCoefficient[n] Ta_dir
     "Energetic degree of transmission for direct radiation";
   Modelica.Units.SI.TransmissionCoefficient[n] Tai_dir
@@ -69,7 +69,7 @@ protected
     "Part of degree of transmission for single pane window related to T1_dir";
   Modelica.Units.SI.ReflectionCoefficient[n] rho_1_dir
     "Degree of reflection for single pane window";
-  Modelica.Units.SI.ReflectionCoefficient[n] XN2_dir
+  Real XN2_dir[n](each unit="1", each min=0)
     "Calculation factor to simplify equations";
   Modelica.Units.SI.TransmissionCoefficient[n] Ta2_dir
     "Energetic dregree of transmission for second pane";
@@ -81,26 +81,32 @@ protected
     "Coefficient of heat transfer for interior pane of double pane window";
   Real[n] Qsek2_dir
     "Overall coefficient of heat transfer for double pane window";
-  Modelica.Units.SI.TransmissionCoefficient[n] CorG_dir
+  Real CorG_dir[n](each unit="1", each min=0)
     "Transmission coefficient correction factor for direct radiation";
 
 equation
   for i in 1:n loop
-    Ta_dir[i]= (((((A6*Modelica.Units.Conversions.to_deg(inc[i])+A5)*Modelica.Units.Conversions.to_deg(inc[i])+A4)*Modelica.Units.Conversions.to_deg(inc[i])+A3)*
-    Modelica.Units.Conversions.to_deg(inc[i])+A2)*Modelica.Units.Conversions.to_deg(inc[i])+A1)*Modelica.Units.Conversions.to_deg(inc[i])+A0;
-    Tai_dir[i]= 0.907^(1/sqrt(1-(sin(inc[i])/1.515)^2));
-    Ta1_dir[i]= Ta_dir[i]*Tai_dir[i];
-    rho_T1_dir[i]= 1-Ta_dir[i];
-    rho_11_dir[i]= rho_T1_dir[i]/(2-rho_T1_dir[i]);
-    rho_1_dir[i]=rho_11_dir[i]+(((1-rho_11_dir[i])*Tai_dir[i])^2*rho_11_dir[i])/
-    (1-(rho_11_dir[i]*Tai_dir[i])^2);
-    a1_dir[i]= 1-Ta1_dir[i]-rho_1_dir[i];
-    XN2_dir[i]= 1+10^(-20)-rho_1_dir[i]^2;
-    Q21_dir[i]=a1_dir[i]*(1+(Ta1_dir[i]*rho_1_dir[i]/XN2_dir[i]))*UWin/25;
-    Q22_dir[i]= a1_dir[i]*(Ta1_dir[i]/XN2_dir[i])*(1-(UWin/7.7));
-    Qsek2_dir[i]=Q21_dir[i]+Q22_dir[i];
-    Ta2_dir[i]= Ta1_dir[i]^2/XN2_dir[i];
-    CorG_dir[i]= (Ta2_dir[i]+Qsek2_dir[i])/g_dir0;
+    incCla[i] = min(Modelica.Constants.pi/2, max(0, inc[i]));
+    Ta_dir[i] = min(1, max(0,
+      (((((A6*Modelica.Units.Conversions.to_deg(incCla[i]) + A5)
+      *Modelica.Units.Conversions.to_deg(incCla[i]) + A4)
+      *Modelica.Units.Conversions.to_deg(incCla[i]) + A3)
+      *Modelica.Units.Conversions.to_deg(incCla[i]) + A2)
+      *Modelica.Units.Conversions.to_deg(incCla[i]) + A1)
+      *Modelica.Units.Conversions.to_deg(incCla[i]) + A0));
+    Tai_dir[i] = 0.907^(1/sqrt(1 - (sin(incCla[i])/1.515)^2));
+    Ta1_dir[i] = Ta_dir[i]*Tai_dir[i];
+    rho_T1_dir[i] = 1 - Ta_dir[i];
+    rho_11_dir[i] = rho_T1_dir[i]/(2 - rho_T1_dir[i]);
+    rho_1_dir[i] = rho_11_dir[i] + (((1 - rho_11_dir[i])*Tai_dir[i])^2*rho_11_dir[i])/
+      (1 - (rho_11_dir[i]*Tai_dir[i])^2);
+    a1_dir[i] = noEvent(max(0, 1 - Ta1_dir[i] - rho_1_dir[i]));
+    XN2_dir[i] = (1 - rho_1_dir[i]^2) + 10*Modelica.Constants.eps;
+    Q21_dir[i] = a1_dir[i]*(1 + (Ta1_dir[i]*rho_1_dir[i]/XN2_dir[i]))*UWin/25;
+    Q22_dir[i] = a1_dir[i]*(Ta1_dir[i]/XN2_dir[i])*(1 - (UWin/7.7));
+    Qsek2_dir[i] = Q21_dir[i] + Q22_dir[i];
+    Ta2_dir[i] = Ta1_dir[i]^2/XN2_dir[i];
+    CorG_dir[i] = (Ta2_dir[i] + Qsek2_dir[i])/g_dir0;
 
     //Calculating the input thermal energy due to solar radiation
     solarRadWinTrans[i] = ((HDirTil[i]*CorG_dir[i])+(HSkyDifTil[i]*CorG_diff)+
@@ -127,6 +133,13 @@ equation
   </html>",
   revisions="<html>
   <ul>
+  <li>
+  December 9, 2026, by Michael Wetter:<br/>
+  Clamped the direct-beam incidence angle to <code>[0, Modelica.Constants.pi/2]</code> and <code>Ta_dir</code> to <code>[0, 1]</code>, and replaced the underflowing <code>10^(-20)</code> offset in <code>XN2_dir</code> with <code>10*Modelica.Constants.eps</code>.
+  Changed <code>XN2_diff</code>, <code>XN2_dir</code>, <code>CorG_diff</code>, <code>CorG_gr</code>, and <code>CorG_dir</code> to dimensionless <code>Real</code> quantities with <code>min=0</code>.<br/>
+  This is for
+  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
   February 7, 2025, by Jelger Jansen:<br/>
   Removed <code>import</code> statement.

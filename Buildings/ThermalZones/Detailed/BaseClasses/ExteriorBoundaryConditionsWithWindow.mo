@@ -47,7 +47,7 @@ model ExteriorBoundaryConditionsWithWindow
     final A=conPar[:].AWin,
     final fFra=conPar[:].fFra,
     each final linearizeRadiation = linearizeRadiation,
-    final vieFacSky={(Modelica.Constants.pi - conPar[i].til) ./ Modelica.Constants.pi for i in 1:nCon},
+    final vieFacSky={0.5*(1 + Modelica.Math.cos(conPar[i].til)) for i in 1:nCon},
     final absIRSha_air=conPar[:].glaSys.shade.absIR_a,
     final absIRSha_glass=conPar[:].glaSys.shade.absIR_b,
     final tauIRSha_air=conPar[:].glaSys.shade.tauIR_a,
@@ -60,8 +60,7 @@ model ExteriorBoundaryConditionsWithWindow
   SkyRadiationExchange skyRadExcWin(
     final n=nCon,
     final absIR=conPar[:].glaSys.absIRFra,
-    vieFacSky={(Modelica.Constants.pi - conPar[i].til) ./ Modelica.Constants.pi for i in
-            1:nCon},
+    vieFacSky={0.5*(1 + Modelica.Math.cos(conPar[i].til)) for i in 1:nCon},
     final A=conPar[:].AWin .* conPar[:].fFra)
     "Infrared radiative heat exchange between window frame and sky"
     annotation (Placement(transformation(extent={{-140,-280},{-180,-240}})));
@@ -342,6 +341,13 @@ the model
 Buildings.HeatTransfer.Windows.ExteriorHeatTransfer</a>.
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected sky view factor <code>vieFacSky</code> in <code>conExtWin</code> and
+<code>skyRadExcWin</code> to use <code>0.5*(1 + cos(til))</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 9, 2021, by Michael Wetter:<br/>
 Corrected use of <code>each</code> keyword.<br/>

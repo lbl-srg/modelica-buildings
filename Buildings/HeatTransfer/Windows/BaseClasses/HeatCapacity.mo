@@ -39,7 +39,7 @@ model HeatCapacity
     "Temperature of unshaded part of window";
 
   Modelica.Units.SI.Temperature TSha(start=293.15)
-    "Temperature of unshaded part of window";
+    "Temperature of shaded part of window";
 
   Modelica.Units.SI.TemperatureSlope der_TUns(start=0)
     "Time derivative of temperature (= der(T))";
@@ -144,7 +144,7 @@ equation
           fillPattern=FillPattern.Solid)}),
 Documentation(info="<html>
 <p>
-Heat capacitor in which the capacity is scaled based on the input signal <code>u</code>.
+Heat capacitor in which the capacity is scaled based on the input signal <code>ySha</code>.
 </p>
 <p>
 This model is similar to
@@ -152,18 +152,31 @@ This model is similar to
 Modelica.Thermal.HeatTransfer.Components.HeatCapacitor</a>.
 However, it has, depending on the parameterization, either
 one or two heat capacities. Depending on the input signal <code>ySha</code>,
-the size of one of the capacity is decreased, and the size of the other capacity
-is increased.
+the size of one capacity is decreased, and the size of the other capacity
+is increased, according to
+</p>
+<p align=\"center\" style=\"font-style:italic;\">
+  (1 - y<sub>sha</sub>) C dT<sub>uns</sub> &frasl; dt = Q<sub>uns</sub>,<br/>
+  y<sub>sha</sub> C dT<sub>sha</sub> &frasl; dt = Q<sub>sha</sub>.
+</p>
+<p>
 This model is used to add a state variable on the room-facing surface of a window.
-The window implementation in the <code>Buildings</code> library is such that
-there are two parts of a window, one for the unshaded part, and one for the
-shaded part.
-This model allows adding heat capacity to such a window with variable
-areas, while conserving energy when one area shrinks and the other expands
-accordingly.
+The window implementation in the <code>Buildings</code> library separates the window
+into an unshaded part and a shaded part.
+To allow non-differentiable shade control signals <code>ySha</code>, the time derivative
+of <code>ySha</code> is omitted from the energy balance. Consequently, thermal energy is
+strictly conserved when <code>ySha</code> is constant or when <code>TUns</code> equals
+<code>TSha</code>, and it is approximately conserved when <code>ySha</code> varies while
+<code>TUns</code> differs from <code>TSha</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Clarified governing equations and energy conservation assumptions for time-varying <code>ySha</code> in the documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 29, 2016, by Michael Wetter:<br/>
 First implementation.

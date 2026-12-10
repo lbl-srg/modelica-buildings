@@ -27,7 +27,7 @@ block Controller
                                                   controllerType==Buildings.Controls.OBC.CDL.Types.SimpleController.PID));
   parameter Real yMax=1 "Upper limit of output"
     annotation (Dialog(group="Controller"));
-  parameter Real yMin=0.1 "Lower limit of output"
+  parameter Real yMin=0 "Lower limit of output"
     annotation (Dialog(group="Controller"));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uChiWatPum
@@ -178,6 +178,13 @@ When enabled, the bypass valve loop shall be biased to start with the valve
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed default value of <code>yMin</code> from <code>0.1</code> to <code>0</code>
+so the bypass valve can close completely.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 31, 2019, by Jianjun Hu:<br/>
 First implementation.

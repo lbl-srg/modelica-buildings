@@ -117,9 +117,14 @@ protected
     "Check if damper position is greater than 0.95"
     annotation (Placement(transformation(extent={{-120,-180},{-100,-160}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr(
-    final t=0.95, final h=looHys)
+    final t=0.95, final h=0.1)
     "Check if cooling loop signal is greater than 0.95"
     annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrDam(
+    final t=0.95,
+    final h=0.1)
+    "Check if damper position is greater than 0.95 with 0.10 hysteresis"
+    annotation (Placement(transformation(extent={{-60,-180},{-40,-160}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr4(
     final t=floHys,
     final h=0.5*floHys)
@@ -192,8 +197,11 @@ protected
     final delayTime=durTimTem) "Check if it is more than threshold time"
     annotation (Placement(transformation(extent={{-20,70},{0,90}})));
   Buildings.Controls.OBC.CDL.Logical.TrueDelay tim3(
-    final delayTime=durTimFlo) "Check if it is more than threshold time"
-    annotation (Placement(transformation(extent={{-60,-160},{-40,-140}})));
+    final delayTime=durTimFlo) "Check if 3-request low airflow condition persists for threshold time"
+    annotation (Placement(transformation(extent={{70,-70},{90,-50}})));
+  Buildings.Controls.OBC.CDL.Logical.TrueDelay tim4(
+    final delayTime=durTimFlo) "Check if 2-request low airflow condition persists for threshold time"
+    annotation (Placement(transformation(extent={{70,-140},{90,-120}})));
   Buildings.Controls.OBC.CDL.Reals.Greater greEqu(final h=floHys)
     "Check if discharge airflow is less than 50% of setpoint"
     annotation (Placement(transformation(extent={{-60,-80},{-40,-60}})));
@@ -229,10 +237,14 @@ equation
     annotation (Line(points={{-78,80},{-62,80}},   color={0,0,127}));
   connect(and1.y, intSwi1.u2)
     annotation (Line(points={{62,80},{98,80}},   color={255,0,255}));
-  connect(and3.y, swi4.u2)
-    annotation (Line(points={{62,-60},{138,-60}},color={255,0,255}));
-  connect(and4.y, swi5.u2)
-    annotation (Line(points={{62,-130},{98,-130}}, color={255,0,255}));
+  connect(and3.y, tim3.u)
+    annotation (Line(points={{62,-60},{68,-60}}, color={255,0,255}));
+  connect(tim3.y, swi4.u2)
+    annotation (Line(points={{92,-60},{138,-60}}, color={255,0,255}));
+  connect(and4.y, tim4.u)
+    annotation (Line(points={{62,-130},{68,-130}}, color={255,0,255}));
+  connect(tim4.y, swi5.u2)
+    annotation (Line(points={{92,-130},{98,-130}}, color={255,0,255}));
   connect(greThr2.y, tim2.u)
     annotation (Line(points={{-38,80},{-22,80}},   color={255,0,255}));
   connect(tim2.y, and1.u2)
@@ -270,18 +282,18 @@ equation
     annotation (Line(points={{-38,30},{38,30}}, color={255,0,255}));
   connect(booToInt.y, intSwi1.u3) annotation (Line(points={{62,30},{80,30},{80,
           72},{98,72}}, color={255,127,0}));
-  connect(greThr3.y, tim3.u) annotation (Line(points={{-98,-170},{-80,-170},{-80,
-          -150},{-62,-150}}, color={255,0,255}));
   connect(greThr4.y, and5.u1)
-    annotation (Line(points={{-78,-40},{-22,-40}},  color={255,0,255}));
-  connect(tim3.y, and5.u2) annotation (Line(points={{-38,-150},{-30,-150},{-30,-48},
-          {-22,-48}}, color={255,0,255}));
+    annotation (Line(points={{-78,-40},{-22,-40}}, color={255,0,255}));
+  connect(greThr3.y, and5.u2)
+    annotation (Line(points={{-98,-170},{-30,-170},{-30,-48},{-22,-48}}, color={255,0,255}));
   connect(and5.y, and3.u1) annotation (Line(points={{2,-40},{20,-40},{20,-60},{38,
           -60}}, color={255,0,255}));
   connect(and5.y, and4.u1) annotation (Line(points={{2,-40},{20,-40},{20,-130},{
           38,-130}}, color={255,0,255}));
-  connect(greThr3.y, booToInt1.u) annotation (Line(points={{-98,-170},{38,-170}},
-          color={255,0,255}));
+  connect(sampler1.y, greThrDam.u)
+    annotation (Line(points={{-138,-170},{-62,-170}}, color={0,0,127}));
+  connect(greThrDam.y, booToInt1.u)
+    annotation (Line(points={{-38,-170},{38,-170}}, color={255,0,255}));
   connect(booToInt1.y, swi5.u3) annotation (Line(points={{62,-170},{80,-170},{80,
           -138},{98,-138}}, color={255,127,0}));
   connect(twoPreResReq.y, swi5.u1) annotation (Line(points={{62,-100},{80,-100},
@@ -447,6 +459,12 @@ Else if the damper position <code>uDam</code> is less than 95%, send 0 request
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set hysteresis to <code>0.1</code> for single cooling and static pressure reset requests so requests clear below <code>0.85</code>, and applied <code>durTimFlo</code> persistence delays to the complete 2-request and 3-request static pressure conditions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

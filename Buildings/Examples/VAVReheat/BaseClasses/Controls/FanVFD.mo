@@ -7,9 +7,11 @@ block FanVFD "Controller for fan revolution"
     yMax=1,
     Td=60,
     yMin=r_N_min,
+    xi_start=min(1, max(y_start, r_N_min)),
+    y_reset=min(1, max(y_start, r_N_min)),
     k=k,
     Ti=Ti,
-    controllerType=controllerType)
+    controllerType=conTyp)
     "Controller"
     annotation (Placement(transformation(extent={{-10,20},{10,40}})));
   parameter Real xSet_nominal "Nominal setpoint (used for normalization)";
@@ -40,6 +42,17 @@ block FanVFD "Controller for fan revolution"
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uFan
     "Set to true to enable the fan on"
     annotation (Placement(transformation(extent={{-140,40},{-100,80}})));
+protected
+  final parameter Buildings.Controls.OBC.CDL.Types.SimpleController conTyp=
+    if controllerType == Modelica.Blocks.Types.SimpleController.P then
+      Buildings.Controls.OBC.CDL.Types.SimpleController.P
+    elseif controllerType == Modelica.Blocks.Types.SimpleController.PI then
+      Buildings.Controls.OBC.CDL.Types.SimpleController.PI
+    elseif controllerType == Modelica.Blocks.Types.SimpleController.PD then
+      Buildings.Controls.OBC.CDL.Types.SimpleController.PD
+    else
+      Buildings.Controls.OBC.CDL.Types.SimpleController.PID
+    "Controller type converted to CDL enumeration";
 equation
   connect(con.y, swi.u1)
     annotation (Line(points={{12,30},{18,30},{18,8},{38,8}},color={0,0,127}));
@@ -60,6 +73,13 @@ equation
           textColor={0,0,255},
           textString="r_N_min=%r_N_min")}), Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Converted <code>controllerType</code> to the CDL enumeration type and propagated
+<code>y_start</code> and <code>r_N_min</code> to <code>con.xi_start</code> and <code>con.y_reset</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 2, 2021, by Michael Wetter:<br/>
 Changed controller to the version from <code>Buildings.Controls.OBC.CDL</code>,

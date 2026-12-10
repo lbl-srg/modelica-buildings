@@ -56,7 +56,7 @@ model CoolingTowerGroup "Model of multiple identical cooling towers in parallel"
       group="Nominal condition",
       enable=energyDynamics <> Modelica.Fluid.Types.Dynamics.SteadyState));
   final parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal =
-    mConWatUni_flow_nominal*4200*(TConWatSup_nominal-TConWatRet_nominal)
+    mConWatUni_flow_nominal*cp_nominal*(TConWatSup_nominal-TConWatRet_nominal)
     "Cooling tower design load";
 
   parameter Fluid.HeatExchangers.CoolingTowers.Data.Merkel.Generic datCooTow(
@@ -138,6 +138,63 @@ model CoolingTowerGroup "Model of multiple identical cooling towers in parallel"
         extent={{10,-10},{-10,10}},
         rotation=90,
         origin={-20,30})));
+protected
+  parameter Medium.ThermodynamicState staCoo_nominal=Medium.setState_pTX(
+    T=TConWatRet_nominal,
+    p=Medium.p_default,
+    X=Medium.X_default)
+    "State of condenser water at nominal entering temperature";
+  parameter Modelica.Units.SI.SpecificHeatCapacity cp_nominal=
+    Medium.specificHeatCapacityCp(staCoo_nominal)
+    "Specific heat capacity at nominal entering temperature";
+  Buildings.Fluid.HeatExchangers.CoolingTowers.BaseClasses.Merkel perOff(
+    redeclare final package Medium=Medium,
+    final dat=datCooTow,
+    final yMin=yFan_min) if nUni > 1
+    "Thermal performance of unpowered cooling tower cell";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zerFan(final k=0)
+    if nUni > 1
+    "Zero fan speed for unpowered cell";
+  Modelica.Blocks.Sources.RealExpression TCooIn(
+    final y=Medium.temperature(
+      Medium.setState_phX(
+        p=port_a.p,
+        h=inStream(port_a.h_outflow),
+        X=inStream(port_a.Xi_outflow)))) if nUni > 1
+    "Inlet temperature of cooled fluid";
+  Modelica.Blocks.Sources.RealExpression mWatUni_flow(
+    final y=port_a.m_flow/nUni) if nUni > 1
+    "Water mass flow rate per cell";
+  Modelica.Blocks.Sources.RealExpression QOn_flow(
+    final y=coo.Q_flow) if nUni > 1
+    "Heat flow rate of active cell";
+  Buildings.Controls.OBC.CDL.Reals.Subtract dQUni if nUni > 1
+    "Difference between free-convection and active cell heat flow rate";
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter fraOn(
+    final k=-1/nUni) if nUni > 1
+    "Negative fraction of cells commanded on";
+  Buildings.Controls.OBC.CDL.Reals.AddParameter fraOff(
+    final p=1) if nUni > 1
+    "Fraction of cells commanded off";
+  Buildings.Controls.OBC.CDL.Reals.Multiply dQTotUni if nUni > 1
+    "Per-cell heat flow rate adjustment for unpowered cells";
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter normQ(
+    final k=1/Q_flow_nominal) if nUni > 1
+    "Normalized heat flow rate adjustment";
+  Fluid.HeatExchangers.HeaterCooler_u heaOff(
+    redeclare final package Medium=Medium,
+    final m_flow_nominal=mConWatUni_flow_nominal,
+    final Q_flow_nominal=Q_flow_nominal,
+    final dp_nominal=0,
+    final allowFlowReversal=allowFlowReversal,
+    final show_T=false,
+    final energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState) if nUni > 1
+    "Heat transfer adjustment for free-convection cells";
+  Fluid.Sensors.TemperatureTwoPort temSup(
+    redeclare final package Medium=Medium,
+    final m_flow_nominal=mConWatUni_flow_nominal,
+    final allowFlowReversal=allowFlowReversal) if nUni > 1
+    "Leaving condenser water temperature sensor";
 equation
   connect(com.nUniOn, mulP.u2) annotation (Line(points={{-38,100},{40,100},{40,
           86},{58,86}},     color={0,0,127}));
@@ -149,8 +206,29 @@ equation
   connect(mulInl.port_b, coo.port_a)
     annotation (Line(points={{-60,0},{-10,0}},
                                              color={0,127,255}));
-  connect(coo.port_b, mulOut.port_a)
-    annotation (Line(points={{10,0},{60,0}}, color={0,127,255}));
+  if nUni == 1 then
+    connect(coo.port_b, mulOut.port_a)
+      annotation (Line(points={{10,0},{60,0}}, color={0,127,255}));
+    connect(coo.TLvg, TConWatSup) annotation (Line(points={{11,-6},{50,-6},{50,40},
+            {120,40}}, color={0,0,127}));
+  else
+    connect(zerFan.y, perOff.y);
+    connect(weaBus.TWetBul, perOff.TWetBul);
+    connect(mWatUni_flow.y, perOff.m_flow);
+    connect(TCooIn.y, perOff.TCooIn);
+    connect(perOff.Q_flow, dQUni.u1);
+    connect(QOn_flow.y, dQUni.u2);
+    connect(com.nUniOn, fraOn.u);
+    connect(fraOn.y, fraOff.u);
+    connect(fraOff.y, dQTotUni.u1);
+    connect(dQUni.y, dQTotUni.u2);
+    connect(dQTotUni.y, normQ.u);
+    connect(normQ.y, heaOff.u);
+    connect(coo.port_b, heaOff.port_a);
+    connect(heaOff.port_b, temSup.port_a);
+    connect(temSup.port_b, mulOut.port_a);
+    connect(temSup.T, TConWatSup);
+  end if;
   connect(weaBus.TWetBul, coo.TWetBul) annotation (Line(
       points={{100,-40},{-20,-40},{-20,4},{-12,4}},
       color={255,204,51},
@@ -161,8 +239,6 @@ equation
       horizontalAlignment=TextAlignment.Right));
   connect(coo.PFan, mulP.u1)
     annotation (Line(points={{11,8},{40,8},{40,74},{58,74}}, color={0,0,127}));
-  connect(coo.TLvg, TConWatSup) annotation (Line(points={{11,-6},{50,-6},{50,40},
-          {120,40}}, color={0,0,127}));
   connect(y1, preY1.u)
     annotation (Line(points={{-120,100},{-92,100}},
                                                   color={255,0,255}));
@@ -261,6 +337,12 @@ to switch to a free convection regime at zero fan power.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Computed <code>Q_flow_nominal</code> using the medium specific heat capacity <code>cp_nominal</code> instead of a hardcoded constant, and accounted for free-convection heat transfer on unpowered cells when <code>nUni</code> cells are partially staged.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 27, 2026, by Michael Wetter:<br/>
 Refactored for new cooling tower implementation.<br/>

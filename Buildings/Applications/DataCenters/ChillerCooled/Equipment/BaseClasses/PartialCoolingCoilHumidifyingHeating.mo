@@ -84,8 +84,8 @@ partial model PartialCoolingCoilHumidifyingHeating "Partial AHU model "
     annotation (Placement(transformation(extent={{-140,10},{-100,50}}),
       iconTransformation(extent={{-120,30},{-100,50}})));
   Modelica.Blocks.Interfaces.RealInput uFan
-if not inputType == Buildings.Fluid.Types.InputType.Stages
-   "Continuous input signal for the fan"
+    if inputType == Buildings.Fluid.Types.InputType.Continuous
+    "Continuous input signal for the fan"
     annotation (Placement(transformation(extent={{-140,-70},{-100,-30}}),
       iconTransformation(extent={{-120,-50},{-100,-30}})));
   Modelica.Blocks.Interfaces.RealOutput PFan(
@@ -214,6 +214,12 @@ The valve and fan are partial models, and should be redeclared when used in the 
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed conditional declaration of <code>uFan</code> to <code>inputType == Buildings.Fluid.Types.InputType.Continuous</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 23, 2026, by Michael Wetter:<br/>
 Set <code>watVal.from_dp=true</code> to avoid large gains when valve is closed.<br/>

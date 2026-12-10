@@ -120,12 +120,12 @@ model ChillersCompression
     annotation (Placement(transformation(extent={{40,-104},{20,-84}})));
   Fluid.Sensors.TemperatureTwoPort TRet2(
     redeclare final package Medium=MediumLiq,
-    final m_flow_nominal=datChiAirCoo.mChiWat_flow_nominal)
+    final m_flow_nominal=datChiWatCoo.mChiWat_flow_nominal)
     "Return temperature"
     annotation (Placement(transformation(extent={{-30,-110},{-10,-90}})));
   Fluid.Sensors.TemperatureTwoPort TSup2(
     redeclare final package Medium=MediumLiq,
-    final m_flow_nominal=datChiAirCoo.mChiWat_flow_nominal)
+    final m_flow_nominal=datChiWatCoo.mChiWat_flow_nominal)
     "Supply temperature"
     annotation (Placement(transformation(extent={{50,-110},{70,-90}})));
   Fluid.Sources.Boundary_pT supConWat(
@@ -170,14 +170,14 @@ model ChillersCompression
     freqHz=2 / 3000,
     y(final unit="K",
       displayUnit="degC"),
-    offset=chiWatCoo.TChiWatSup_nominal + (chiAirCoo.TChiWatRet_nominal -
+    offset=chiWatCoo.TChiWatSup_nominal + (chiWatCoo.TChiWatRet_nominal -
         chiWatCoo.TChiWatSup_nominal)/2,
     startTime=0)
     "CHW return temperature value"
     annotation (Placement(transformation(extent={{-120,-106},{-100,-86}})));
   Fluid.Sources.Boundary_pT retChiWat1(
     redeclare final package Medium=MediumLiq,
-    p=supChiWat.p + chiAirCoo.dpChiWat_nominal,
+    p=supChiWat.p + chiWatCoo.dpChiWat_nominal,
     use_T_in=true,
     nPorts=1)
     "Boundary conditions of CHW at chiller inlet"
@@ -274,6 +274,12 @@ chiller (component <code>chiWatCoo</code>).
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Referenced water-cooled chiller parameters <code>datChiWatCoo</code> and <code>chiWatCoo</code> in <code>TRet2</code>, <code>TSup2</code>, <code>TChiWatRet1</code>, and <code>retChiWat1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 17, 2025, by Antoine Gautier:<br/>
 Refactored with load-dependent 2D table data chiller model.

@@ -30,7 +30,7 @@ algorithm
   dpdT := Buildings.Media.Refrigerants.R410A.dPressureVap_dTemperature_Tv(T, v);
   dpdv := Buildings.Media.Refrigerants.R410A.dPressureVap_dSpecificVolume_Tv(T, v);
 
-  dv := dp/dpdv + dT*(dpdT/dpdv);
+  dv := (dp - dT*dpdT)/dpdv;
 
 annotation (preferredView="info",Documentation(info="<HTML>
 <p>
@@ -40,6 +40,12 @@ Buildings.Media.Refrigerants.R410A.specificVolumeVap_pT</a>
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected sign of temperature derivative term in <code>dv</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 30, 2016, by Massimo Cimmino:<br/>
 First implementation.

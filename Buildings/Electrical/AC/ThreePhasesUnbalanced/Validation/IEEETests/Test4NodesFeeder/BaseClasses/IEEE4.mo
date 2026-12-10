@@ -20,12 +20,15 @@ partial model IEEE4 "Base model of the IEEE 4 nodes test feeder"
     "Reference RMS voltage node 3 - IEEE results";
   parameter Modelica.Units.SI.Voltage V4_ref[3]={1918,2061,1981}
     "Reference RMS voltage node 4 - IEEE results";
-  parameter Modelica.Units.SI.Angle Theta2_ref[3](each displayUnit="deg") = {-0.3,
-    -120.3,119.6} "Reference voltage phase angle node 2 - IEEE results";
-  parameter Modelica.Units.SI.Angle Theta3_ref[3](each displayUnit="deg") = {-3.7,
-    -123.5,116.4} "Reference voltage phase angle node 3 - IEEE results";
-  parameter Modelica.Units.SI.Angle Theta4_ref[3](each displayUnit="deg") = {-9.1,
-    -128.3,110.9} "Reference voltage phase angle node 4 - IEEE results";
+  parameter Modelica.Units.SI.Angle Theta2_ref[3](each displayUnit="deg") =
+    Modelica.Constants.pi/180.0*{-0.3, -120.3, 119.6}
+    "Reference voltage phase angle node 2 - IEEE results";
+  parameter Modelica.Units.SI.Angle Theta3_ref[3](each displayUnit="deg") =
+    Modelica.Constants.pi/180.0*{-3.7, -123.5, 116.4}
+    "Reference voltage phase angle node 3 - IEEE results";
+  parameter Modelica.Units.SI.Angle Theta4_ref[3](each displayUnit="deg") =
+    Modelica.Constants.pi/180.0*{-9.1, -128.3, 110.9}
+    "Reference voltage phase angle node 4 - IEEE results";
   Modelica.Units.SI.Voltage err_V2[3]=node2.V - V2_ref
     "Error on voltage at node 2";
   Modelica.Units.SI.Voltage err_V3[3]=node3.V - V3_ref
@@ -137,6 +140,12 @@ equation
   annotation ( Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Converted default values of <code>Theta2_ref</code>, <code>Theta3_ref</code>, and <code>Theta4_ref</code> from degrees to radians, and corrected percentage error formula in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 October 1, 2015, by Michael Wetter:<br/>
 Removed <code>loadRL.P_nominal</code> as the power is an input and
 <code>P_nominal</code> is disabled in this configuration.
@@ -178,7 +187,7 @@ can be either voltage amplitudes or phase angles.
 Err<sub>abs</sub> = X<sub>model</sub> - X<sub>ref</sub>
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-Err<sub>%</sub> = Err<sub>abs</sub> / X<sub>ref</sub>
+Err<sub>%</sub> = 100 Err<sub>abs</sub> / X<sub>ref</sub>
 </p>
 
 <p>The variables that store the results of the comparison are listed in the
@@ -212,12 +221,12 @@ table below</p>
 </tr>
 <tr>
   <td><code>err_Theta3[3]</code></td>
-  <td>Error between simulated phase angle at node 2 and reference phase angle</td>
+  <td>Error between simulated phase angle at node 3 and reference phase angle</td>
   <td>[rad], displayed as [deg]</td>
 </tr>
 <tr>
   <td><code>err_Theta4[3]</code></td>
-  <td>Error between simulated phase angle at node 2 and reference phase angle</td>
+  <td>Error between simulated phase angle at node 4 and reference phase angle</td>
   <td>[rad], displayed as [deg]</td>
 </tr>
 <tr>
@@ -242,12 +251,12 @@ table below</p>
 </tr>
 <tr>
   <td><code>err_Theta3_percent[3]</code></td>
-  <td>Relative error between simulated phase angle at node 2 and reference phase angle</td>
+  <td>Relative error between simulated phase angle at node 3 and reference phase angle</td>
   <td>[%]</td>
 </tr>
 <tr>
   <td><code>err_Theta4_percent[3]</code></td>
-  <td>Relative error between simulated phase angle at node 2 and reference phase angle</td>
+  <td>Relative error between simulated phase angle at node 4 and reference phase angle</td>
   <td>[%]</td>
 </tr>
 </table>

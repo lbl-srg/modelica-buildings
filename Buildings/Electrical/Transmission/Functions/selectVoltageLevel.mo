@@ -21,6 +21,13 @@ algorithm
 annotation(Inline = true, Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Aligned voltage boundary inequalities in documentation with the implemented
+algorithm.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 Sept 19, 2014, by Marco Bonvini:<br/>
 Added warning instead of print.
 </li>
@@ -42,20 +49,23 @@ The computation is as follows:
 </tr>
 <!-- ************ -->
 <tr>
-<td><i>0 &le; V &lt; 1 kV</i></td>
+<td><i>0 V &lt; V &le; 1 kV</i></td>
 <td>Low voltage</td>
 </tr>
 <!-- ************ -->
 <tr>
-<td><i>1 kV &le; V &lt; 50 kV</i></td>
+<td><i>1 kV &lt; V &le; 50 kV</i></td>
 <td>Medium voltage</td>
 </tr>
 <!-- ************ -->
 <tr>
-<td><i> V &ge; 50 kV</i></td>
-<td>HIgh voltage</td>
+<td><i>V &gt; 50 kV</i></td>
+<td>High voltage</td>
 </tr>
 </table>
+<p>
+If <i>V &le; 0</i> V, a warning is issued and low voltage is returned.
+</p>
 
 </html>"));
 end selectVoltageLevel;

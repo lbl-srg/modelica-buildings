@@ -38,7 +38,7 @@ model MixedAirHeatMassBalance
     final C_nominal=C_nominal,
     final mSenFac=mSenFac,
     final m_flow_nominal = m_flow_nominal,
-    final prescribedHeatFlowRate = true,
+    final prescribedHeatFlowRate = false,
     final nPorts=nPorts,
     m_flow_small=1E-4*abs(m_flow_nominal),
     allowFlowReversal=true,
@@ -341,6 +341,13 @@ The model assumes a completely mixed air volume.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>prescribedHeatFlowRate = false</code> on <code>vol</code> because
+surface convection on <code>vol.heatPort</code> depends on room air temperature.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>
 Changed <code>homotopyInitialization</code> to a constant.<br/>

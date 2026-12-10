@@ -37,6 +37,7 @@ protected
   Integer state[Modelica.Math.Random.Generators.Xorshift1024star.nState]
     "State of the random number generator";
   discrete Real ran(min=0, max=1) "Random number";
+  Boolean wasOcc "Occupancy state at previous event";
 
 initial equation
   t0 = time;
@@ -46,25 +47,23 @@ initial equation
 
   on = false;
   ran = 0.5;
+  wasOcc = false;
 
 equation
   pArriv = Modelica.Math.exp(AArriv*ill + BArriv)/(1+Modelica.Math.exp(AArriv*ill + BArriv));
   pInter = Modelica.Math.exp(AInter*ill + BInter)/(1+Modelica.Math.exp(AInter*ill + BInter));
   sampleTrigger = sample(t0,samplePeriod);
-  when {occ, sampleTrigger} then
+  when {occ, not occ, sampleTrigger} then
+    wasOcc = occ;
     (ran, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(pre(state));
-    if sampleTrigger then
-      if occ then
-        if not pre(on) then
-          on = ran < pInter;
-        else
-          on = true;
-        end if;
-      else
-        on = false;
-      end if;
-    else
+    if not occ then
+      on = false;
+    elseif not pre(wasOcc) then
       on = ran < pArriv;
+    elseif not pre(on) then
+      on = ran < pInter;
+    else
+      on = true;
     end if;
   end when;
 
@@ -113,6 +112,12 @@ Gunay et al.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected discrete event logic so arrival switching uses <code>pArriv</code> even when coinciding with <code>sampleTrigger</code> and lights switch off immediately upon departure.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

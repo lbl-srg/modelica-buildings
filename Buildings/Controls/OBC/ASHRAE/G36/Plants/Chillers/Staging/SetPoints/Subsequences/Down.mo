@@ -45,7 +45,7 @@ block Down "Generates a stage down signal"
     final quantity="TemperatureDifference",
     displayUnit="degC")=1
       "Hysteresis deadband for temperature"
-    annotation(Evaluate=true, Dialog(enable=have_WSE));
+    annotation(Evaluate=true);
 
   parameter Real faiSafDpDif(
     final unit="Pa",
@@ -141,7 +141,8 @@ protected
     final have_senDpChiWatRemWir=have_senDpChiWatRemWir,
     final nRemSen=nRemSen,
     final faiSafTruDelay=faiSafTruDelay,
-    final TDif=TDif,
+    final TDif=faiSafTDif,
+    final TDifHys=TDifHys,
     final dpDif=faiSafDpDif)
     "Failsafe condition of the next lower stage"
     annotation (Placement(transformation(extent={{-80,40},{-60,60}})));
@@ -210,6 +211,16 @@ protected
     "Logical and"
     annotation (Placement(transformation(extent={{40,-70},{60,-50}})));
 
+  Buildings.Controls.OBC.CDL.Logical.TrueDelay truDel(
+    final delayTime=parLoaRatDelay,
+    final delayOnInit=true) if have_WSE
+    "Delays a true signal"
+    annotation (Placement(transformation(extent={{60,-100},{80,-80}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And and3 if have_WSE
+    "Inhibits WSE stage-down when failsafe condition is active"
+    annotation (Placement(transformation(extent={{60,-40},{80,-20}})));
+
 equation
   connect(TChiWatSupSet, faiSafCon.TChiWatSupSet) annotation (Line(points={{-200,
           -40},{-160,-40},{-160,59},{-82,59}},color={0,0,127}));
@@ -265,7 +276,13 @@ equation
     annotation (Line(points={{22,-60},{38,-60}}, color={255,0,255}));
   connect(uWseSta, and2.u2) annotation (Line(points={{-200,-130},{30,-130},{30,-68},
           {38,-68}}, color={255,0,255}));
-  connect(and2.y, logSwi.u3) annotation (Line(points={{62,-60},{80,-60},{80,-8},
+  connect(and2.y, truDel.u) annotation (Line(points={{62,-60},{66,-60},{66,-76},
+          {54,-76},{54,-90},{58,-90}}, color={255,0,255}));
+  connect(truDel.y, and3.u2) annotation (Line(points={{82,-90},{86,-90},{86,-52},
+          {54,-52},{54,-38},{58,-38}}, color={255,0,255}));
+  connect(not1.y, and3.u1) annotation (Line(points={{-18,50},{0,50},{0,-30},{58,
+          -30}}, color={255,0,255}));
+  connect(and3.y, logSwi.u3) annotation (Line(points={{82,-30},{88,-30},{88,-8},
           {98,-8}}, color={255,0,255}));
   annotation (defaultComponentName = "staDow",
         Icon(graphics={
@@ -315,10 +332,14 @@ WSE is enabled, and
 </li>
 <li>
 The predicted WSE return temperature <code>TWsePre</code> is sufficiently under the
-chilled water supply temperature setpoint <code>TChiWatSupSet</code> for defined periods of time, and
+chilled water supply temperature setpoint <code>TChiWatSupSet</code> for at least
+<code>parLoaRatDelay</code>,
 </li>
 <li>
-Maximum cooling tower fan speed <code>uTowFanSpeMax</code> is below 100%
+Maximum cooling tower fan speed <code>uTowFanSpeMax</code> is below 100%, and
+</li>
+<li>
+Failsafe condition is not <code>true</code>.
 </li>
 </ul>
 <p>
@@ -328,6 +349,12 @@ and can be used for both primary-only plants with and without a WSE.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added enable delay <code>truDel</code> and failsafe inhibit <code>not1.y</code> to the waterside economizer stage-down branch, and propagated <code>faiSafTDif</code> and <code>TDifHys</code> to <code>faiSafCon</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 02, 2020, by Milica Grahovac:<br/>
 First implementation.

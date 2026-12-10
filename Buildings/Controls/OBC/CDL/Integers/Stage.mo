@@ -46,26 +46,24 @@ protected
     "Check if the input value is greater than the lower bound";
 
 initial equation
-  upperThreshold = 0;
-  lowerThreshold = 0;
-  pre(checkUpper) = false;
-  pre(checkLower) = true;
-  tNext =time + holdDuration;
-  pre(y)=pre_y_start;
+  upperThreshold = if (pre_y_start >= n) then 1 + 2*h else staThr[min(n, max(1, pre_y_start + 1))];
+  lowerThreshold = if (pre_y_start <= 1) then -2*h else staThr[max(1, min(n, pre_y_start))];
+  tNext = time + holdDuration;
+  pre(y) = pre_y_start;
 
 equation
-  checkUpper = not pre(checkUpper) and (u > (pre(upperThreshold) + h)) or pre(checkUpper) and (u >= (pre(upperThreshold) - h));
-  checkLower = not pre(checkLower) and (u > (pre(lowerThreshold) + h)) or pre(checkLower) and (u >= (pre(lowerThreshold) - h));
+  checkUpper = u > (pre(upperThreshold) + h);
+  checkLower = u >= (pre(lowerThreshold) - h);
 
   when (time >= pre(tNext) and (checkUpper or not checkLower)) then
-    tNext =time + holdDuration;
-    y =if (u >= staThr[n])
+    tNext = time + holdDuration;
+    y = if (u >= staThr[n])
       then
         n
       else
         sum({(if ((u < staThr[i]) and (u >= staThr[i - 1])) then i - 1 else 0) for i in 2:n});
-    upperThreshold = if (y == n) then staThr[n] else staThr[y + 1];
-    lowerThreshold = if (y == 0) then pre(lowerThreshold) else staThr[y];
+    upperThreshold = if (y == n) then 1 + 2*h else staThr[min(n, y + 1)];
+    lowerThreshold = if (y <= 1) then -2*h else staThr[max(1, min(n, y))];
   end when;
 
 annotation (defaultComponentName="sta",
@@ -128,6 +126,12 @@ Once the output changes, it cannot change for at least <codE>holdDuration</code>
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>upperThreshold</code>, <code>lowerThreshold</code>, <code>checkUpper</code>, and <code>checkLower</code> to prevent lockup and spurious hold-timer resets at boundary stages.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 3, 2023, by Michael Wetter:<br/>
 Revised implementation.

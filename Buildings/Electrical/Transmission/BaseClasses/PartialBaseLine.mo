@@ -13,7 +13,7 @@ partial model PartialBaseLine "Partial cable line dispersion model"
     annotation(Evaluate=true, Dialog(tab="Model", group="Assumptions"));
   parameter Buildings.Electrical.Types.Load modelMode=Buildings.Electrical.Types.Load.FixedZ_steady_state
     "Select between steady state and dynamic model"
-    annotation(Evaluate=true, Dialog(tab="Model", group="Assumptions", enable = use_C), choices(choice=Buildings.Electrical.Types.Load.FixedZ_steady_state
+    annotation(Evaluate=true, Dialog(tab="Model", group="Assumptions"), choices(choice=Buildings.Electrical.Types.Load.FixedZ_steady_state
         "Steady state", choice=Buildings.Electrical.Types.Load.FixedZ_dynamic "Dynamic"));
   parameter Boolean use_T = false
     "If true, enables the input for the temperature of the cable" annotation(Evaluate = true, Dialog(tab="Model", group="Thermal"));
@@ -39,7 +39,7 @@ partial model PartialBaseLine "Partial cable line dispersion model"
   final parameter Modelica.Units.SI.Temperature T_ref=commercialCable.T_ref
     "Reference temperature of the line";
   final parameter Modelica.Units.SI.Temperature M=commercialCable.M
-    "Temperature constant (R_actual = R*(M + T_heatPort)/(M + T_ref))";
+    "Temperature constant (R_actual = R*(to_degC(M) + to_degC(T_heatPort))/(to_degC(M) + to_degC(T_ref)))";
   final parameter Modelica.Units.SI.Resistance R=commercialCable.lineResistance(
       l,
       f_n,
@@ -51,14 +51,18 @@ partial model PartialBaseLine "Partial cable line dispersion model"
     "Inductance of the cable due to mutual and self inductance"
     annotation (Evaluate = true);
   final parameter Modelica.Units.SI.Capacitance C=
+    if use_C then
       commercialCable.lineCapacitance(
-      l,
-      f_n,
-      commercialCable) "Capacitance of the cable" annotation (Evaluate = true);
+        l,
+        f_n,
+        commercialCable)
+    else
+      0 "Capacitance of the cable" annotation (Evaluate = true);
   Buildings.HeatTransfer.Sources.PrescribedTemperature cableTemp
     "Temperature of the cable"
     annotation (Placement(transformation(extent={{-60,12},{-40,32}})));
-  Modelica.Blocks.Interfaces.RealInput T if use_T "Temperature of the cable"
+  Modelica.Blocks.Interfaces.RealInput T(unit="K", displayUnit="degC") if use_T
+    "Temperature of the cable"
    annotation (
      Placement(transformation(extent={{-42,28},{-2,68}}), iconTransformation(
         extent={{-10,-10},{10,10}},
@@ -68,7 +72,7 @@ partial model PartialBaseLine "Partial cable line dispersion model"
     "Temperature of the cable"
     annotation (Placement(transformation(extent={{-92,12},{-72,32}})));
 protected
-  Modelica.Blocks.Interfaces.RealInput T_in
+  Modelica.Blocks.Interfaces.RealInput T_in(unit="K", displayUnit="degC")
     "Internal variable for conditional temperature";
 equation
   assert(L>=0 and R>=0 and C>=0, "The parameters R,L,C must be positive. Check cable properties and size.");
@@ -158,6 +162,14 @@ show how this can be done.
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>C</code> to zero when <code>use_C</code> is <code>false</code>,
+removed <code>enable = use_C</code> from the dialog annotation of
+<code>modelMode</code>, and added temperature units on <code>T</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 29, 2026, by Michael Wetter:<br/>
 Removed <code>Evaluate=true</code> annotation due to translation error with OpenModelica.<br/>

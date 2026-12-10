@@ -36,7 +36,7 @@ model Distribution1PipeExample
   final parameter Modelica.Units.SI.MassFlowRate m_flow_nominal = sum(mCon_flow_nominal)
   "Nominal mass flow rate in the distribution line";
   final parameter Modelica.Units.SI.PressureDifference dp_nominal =
-  sum(disAutoSize.con.pipDis.dp_nominal) + max(terAutoSize.dpSou_nominal)
+    sum(disAutoSize.con.pipDis.dp_nominal) + disAutoSize.pipEnd.dp_nominal
     "Nominal pressure drop in the distribution line";
   final parameter Modelica.Units.SI.HeatFlowRate QHea_flow_nominal =
       Buildings.DHC.Loads.BaseClasses.getPeakLoad(string="#Peak space heating load",
@@ -159,32 +159,28 @@ model Distribution1PipeExample
         rotation=0,
         origin={41,-100})));
   Buildings.DHC.ETS.BaseClasses.Pump_m_flow pumConAutoSize[nLoa](
-    each dp_nominal=5000,
-    redeclare final package Medium = Medium1,
-    each m_flow_nominal=mLoaHea_flow_nominal) "Distribution network pump"
+    redeclare each final package Medium = Medium1,
+    dp_nominal=terAutoSize.dpSou_nominal,
+    m_flow_nominal=mCon_flow_nominal) "Distribution network pump"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={52,60})));
-  Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator reaRep2(nout=nLoa)
-    "Repeat input to output an array"
-    annotation (Placement(transformation(extent={{94,50},{74,70}})));
-  Modelica.Blocks.Sources.RealExpression mFlowConAutosize(
-  y=terAutoSize[1].val.y_actual*mLoaHea_flow_nominal)
+  Modelica.Blocks.Sources.RealExpression mFlowConAutosize[nLoa](
+    y=terAutoSize.val.phi .* mCon_flow_nominal)
+    "Prescribed connection mass flow rate"
     annotation (Placement(transformation(extent={{120,50},{100,70}})));
   Buildings.DHC.ETS.BaseClasses.Pump_m_flow pumConPlugFlow[nLoa](
-    each dp_nominal=5000,
-    redeclare final package Medium = Medium1,
-    each m_flow_nominal=mLoaHea_flow_nominal) "Distribution network pump"
+    redeclare each final package Medium = Medium1,
+    dp_nominal=terPlugFlow.dpSou_nominal,
+    m_flow_nominal=mCon_flow_nominal) "Distribution network pump"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={52,-40})));
-  Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator reaRep3(nout=nLoa)
-    "Repeat input to output an array"
-    annotation (Placement(transformation(extent={{94,-50},{74,-30}})));
-  Modelica.Blocks.Sources.RealExpression mFlowConPlugFlow(
-  y = terPlugFlow[1].val.y_actual*mLoaHea_flow_nominal)
+  Modelica.Blocks.Sources.RealExpression mFlowConPlugFlow[nLoa](
+    y=terPlugFlow.val.phi .* mCon_flow_nominal)
+    "Prescribed connection mass flow rate"
     annotation (Placement(transformation(extent={{120,-50},{100,-30}})));
 protected
   parameter Medium1.ThermodynamicState sta_default=Medium1.setState_pTX(
@@ -240,18 +236,14 @@ equation
           255}));
   connect(pumConAutoSize.port_b, disAutoSize.ports_aCon) annotation (Line(
         points={{52,50},{52,40}},                 color={0,127,255}));
-  connect(mFlowConAutosize.y, reaRep2.u)
-    annotation (Line(points={{99,60},{96,60}},   color={0,0,127}));
-  connect(reaRep2.y, pumConAutoSize.m_flow_in)
-    annotation (Line(points={{72,60},{64,60}}, color={0,0,127}));
+  connect(mFlowConAutosize.y, pumConAutoSize.m_flow_in)
+    annotation (Line(points={{99,60},{64,60}}, color={0,0,127}));
   connect(pumConPlugFlow.port_a, terPlugFlow.port_bHeaWat) annotation (Line(
         points={{52,-30},{52,-14.3333},{50,-14.3333}}, color={0,127,255}));
   connect(pumConPlugFlow.port_b, disPlugFlow.ports_aCon)
     annotation (Line(points={{52,-50},{52,-60}}, color={0,127,255}));
-  connect(pumConPlugFlow.m_flow_in, reaRep3.y)
-    annotation (Line(points={{64,-40},{72,-40}}, color={0,0,127}));
-  connect(reaRep3.u, mFlowConPlugFlow.y)
-    annotation (Line(points={{96,-40},{99,-40}},   color={0,0,127}));
+  connect(mFlowConPlugFlow.y, pumConPlugFlow.m_flow_in)
+    annotation (Line(points={{99,-40},{64,-40}}, color={0,0,127}));
   connect(pumAutoSize.port_a, supHeaWatAutoSize.ports[2]) annotation (Line(
         points={{-20,30},{-40,30},{-40,11},{-60,11}},
                                                     color={0,127,255}));
@@ -274,6 +266,12 @@ it to the same pipe.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Sized connection pumps with <code>mCon_flow_nominal</code> and <code>dpSou_nominal</code>, vectorized connection flow expressions using each unit valve flow fraction <code>phi</code>, and computed main loop <code>dp_nominal</code> from the main distribution pipes.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 22, 2024, by Ettore Zanetti:<br/>
 First implementation.

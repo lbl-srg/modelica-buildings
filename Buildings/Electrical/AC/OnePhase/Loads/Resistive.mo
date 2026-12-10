@@ -48,16 +48,15 @@ a power factor of one.
 <p>
 The model computes the complex power vector as
 <p align=\"center\" style=\"font-style:italic;\">
-S = P + jQ = V &sdot; i<sup>*</sup>
+S = P + jQ = -V &sdot; i<sup>*</sup>
 </p>
 <p>
 where <i>V</i> is the voltage phasor and <i>i<sup>*</sup></i> is the complex
-conjugate of the current phasor.
+conjugate of the current phasor entering the terminal.
 </p>
 
 <p>
-The load model takes as input the power consumed by the inductive load and
-the power factor <i>pf=cos(&phi;)</i>. The power
+The load model takes as input the power consumed by the resistive load. The power
 can be either fixed using the parameter <code>P_nominal</code>, or
 it is possible to specify a variable power using the inputs <code>y</code> or
 <code>Pow</code>. The different modes can be selected with the parameter
@@ -69,10 +68,10 @@ Buildings.Electrical.Interfaces.Load</a> for more information.
 The equations of the model can be rewritten as
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>1</sub> = (P V<sub>1</sub> + Q V<sub>2</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
+i<sub>1</sub> = -(P V<sub>1</sub> + Q V<sub>2</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>2</sub> = (P V<sub>2</sub> - Q V<sub>1</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
+i<sub>2</sub> = -(P V<sub>2</sub> - Q V<sub>1</sub>)/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>),
 </p>
 
 <p>
@@ -87,10 +86,10 @@ there are nonlinear equations that relate the current to the voltage
 </p>
 
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>1</sub> = P V<sub>1</sub>/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>)
+i<sub>1</sub> = -P V<sub>1</sub>/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>)
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>2</sub> = P V<sub>2</sub>/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>)
+i<sub>2</sub> = -P V<sub>2</sub>/(V<sub>1</sub><sup>2</sup> + V<sub>2</sub><sup>2</sup>)
 </p>
 
 <p>
@@ -121,10 +120,10 @@ voltage can generate events that increase the simulation time. For these reasons
 linearized model assumes a voltage that is equal to the nominal value
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>1</sub> = P V<sub>1</sub>/V<sub>RMS</sub><sup>2</sup>
+i<sub>1</sub> = -P V<sub>1</sub>/V<sub>RMS</sub><sup>2</sup>
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-i<sub>2</sub> = P V<sub>2</sub>/V<sub>RMS</sub><sup>2</sup>
+i<sub>2</sub> = -P V<sub>2</sub>/V<sub>RMS</sub><sup>2</sup>
 </p>
 <p>
 where <i>V<sub>RMS</sub></i> is the Root Mean Square voltage of the AC system.
@@ -158,6 +157,13 @@ The choices are between a null current or the linearized model.
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected current sign conventions and resistive load description in
+documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 29, 2019, by Michael Wetter:<br/>
 Added <code>replaceable</code> for terminal.

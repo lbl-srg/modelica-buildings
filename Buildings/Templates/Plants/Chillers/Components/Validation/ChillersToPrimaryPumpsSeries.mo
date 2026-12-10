@@ -98,7 +98,7 @@ model ChillersToPrimaryPumpsSeries
     annotation(Placement(transformation(extent={{-80,90},{-40,210}})));
   Fluid.FixedResistances.PressureDrop resEva1[nChi](
     redeclare each final package Medium=MediumChiWat,
-    final m_flow_nominal=mChiWatChi_flow_nominal,
+    each final m_flow_nominal=mChiWatPri_flow_nominal,
     final dp_nominal=dpChiWatChi_nominal)
     "Flow resistance for chiller evaporator"
     annotation(Placement(transformation(extent={{-10,-10},{10,10}},
@@ -123,7 +123,7 @@ model ChillersToPrimaryPumpsSeries
     annotation(Placement(transformation(extent={{-30,170},{-10,190}})));
   Fluid.Sensors.TemperatureTwoPort TChiWatChiEnt1[nChi](
     redeclare each final package Medium=MediumChiWat,
-    final m_flow_nominal=mChiWatChi_flow_nominal)
+    each final m_flow_nominal=mChiWatPri_flow_nominal)
     "Chiller entering CHW return temperature"
     annotation(Placement(transformation(extent={{-170,110},{-190,130}})));
   Fluid.Sensors.MassFlowRate mChiWatChi_flow1[nChi](
@@ -180,7 +180,7 @@ model ChillersToPrimaryPumpsSeries
     annotation(Placement(transformation(extent={{-80,-50},{-40,70}})));
   Fluid.FixedResistances.PressureDrop resEva2[nChi](
     redeclare each final package Medium=MediumChiWat,
-    final m_flow_nominal=mChiWatChi_flow_nominal,
+    each final m_flow_nominal=mChiWatPri_flow_nominal,
     final dp_nominal=dpChiWatChi_nominal)
     "Flow resistance for chiller evaporator"
     annotation(Placement(transformation(extent={{-10,-10},{10,10}},
@@ -205,7 +205,7 @@ model ChillersToPrimaryPumpsSeries
     annotation(Placement(transformation(extent={{-30,30},{-10,50}})));
   Fluid.Sensors.TemperatureTwoPort TChiWatChiEnt2[nChi](
     redeclare each final package Medium=MediumChiWat,
-    final m_flow_nominal=mChiWatChi_flow_nominal)
+    each final m_flow_nominal=mChiWatPri_flow_nominal)
     "Chiller entering CHW return temperature"
     annotation(Placement(transformation(extent={{-170,-30},{-190,-10}})));
   Fluid.Sensors.MassFlowRate mChiWatChi_flow2[nChi](
@@ -284,7 +284,7 @@ model ChillersToPrimaryPumpsSeries
     annotation(Placement(transformation(extent={{-80,-250},{-40,-130}})));
   Fluid.FixedResistances.PressureDrop resEva3[nChi](
     redeclare each final package Medium=MediumChiWat,
-    final m_flow_nominal=mChiWatChi_flow_nominal,
+    each final m_flow_nominal=mChiWatPri_flow_nominal,
     final dp_nominal=dpChiWatChi_nominal)
     "Flow resistance for chiller evaporator"
     annotation(Placement(transformation(extent={{-10,-10},{10,10}},
@@ -309,7 +309,7 @@ model ChillersToPrimaryPumpsSeries
     annotation(Placement(transformation(extent={{-30,-170},{-10,-150}})));
   Fluid.Sensors.TemperatureTwoPort TChiWatChiEnt3[nChi](
     redeclare each final package Medium=MediumChiWat,
-    final m_flow_nominal=mChiWatChi_flow_nominal)
+    each final m_flow_nominal=mChiWatPri_flow_nominal)
     "Chiller entering CHW return temperature"
     annotation(Placement(transformation(extent={{-170,-230},{-190,-210}})));
   Fluid.Sensors.MassFlowRate mChiWatChi_flow3[nChi](
@@ -374,6 +374,7 @@ model ChillersToPrimaryPumpsSeries
     "WSE entering CHW return temperature"
     annotation(Placement(transformation(extent={{-170,-330},{-190,-310}})));
   Buildings.Templates.Components.Pumps.Single pumEco(
+    redeclare final package Medium=MediumChiWat,
     final dat=datPumChiWatEco,
     final have_var=true,
     final energyDynamics=energyDynamics)
@@ -444,6 +445,15 @@ model ChillersToPrimaryPumpsSeries
     annotation(Placement(transformation(extent={{-10,-10},{10,10}},
       rotation=90,
       origin={-100,150})));
+protected
+  Fluid.FixedResistances.PressureDrop resEcoByp(
+    redeclare final package Medium=MediumChiWat,
+    final m_flow_nominal=mChiWatEco_flow_nominal,
+    final dp_nominal=0)
+    "Zero-resistance return bypass parallel to WSE with HX pump"
+    annotation(Placement(transformation(extent={{-10,-10},{10,10}},
+      rotation=90,
+      origin={-110,-280})));
 equation
   connect(pumChiWatPri1.ports_b, outPumChiWatPri1.ports_a)
     annotation(Line(points={{-10,180},{16,180}},
@@ -714,6 +724,12 @@ equation
   connect(rou1.ports_bRet[nChi + 1], pas.port_a)
     annotation(Line(points={{-80,91.791},{-100,91.791},{-100,140}},
       color={0,127,255}));
+  connect(rou3.ports_bRet[nChi + 1], resEcoByp.port_a)
+    annotation(Line(points={{-80,-248.209},{-110,-248.209},{-110,-270}},
+      color={0,127,255}));
+  connect(resEcoByp.port_b, rou3.ports_aSup[nChi + 1])
+    annotation(Line(points={{-110,-290},{-110,-131.791},{-80,-131.791}},
+      color={0,127,255}));
 annotation(Diagram(coordinateSystem(extent={{-260,-360},{260,360}})),
   experiment(StopTime=2000,
     Tolerance=1e-06),
@@ -743,6 +759,12 @@ annotation(Diagram(coordinateSystem(extent={{-260,-360},{260,360}})),
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Parameterized series evaporator resistances <code>resEva1</code>, <code>resEva2</code>, and <code>resEva3</code> and sensors <code>TChiWatChiEnt1</code>, <code>TChiWatChiEnt2</code>, and <code>TChiWatChiEnt3</code> with <code>mChiWatPri_flow_nominal</code>. Added parallel return bypass <code>resEcoByp</code> and medium redeclaration on <code>pumEco</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

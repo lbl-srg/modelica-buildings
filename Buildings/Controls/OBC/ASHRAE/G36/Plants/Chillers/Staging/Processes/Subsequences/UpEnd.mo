@@ -127,6 +127,7 @@ protected
     annotation (Placement(transformation(extent={{-80,220},{-60,240}})));
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Staging.Processes.Subsequences.CHWIsoVal
     disChiIsoVal(
+    final valTyp=chiIsoValTyp,
     final have_twoPosEndSwi=have_twoPosEndSwiChiVal,
     final nChi=nChi,
     final chaChiWatIsoTim=chaChiWatIsoTim,
@@ -239,10 +240,9 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Latch lat5
     "Use the setpoint when the process requires chiller ON and OFF"
     annotation (Placement(transformation(extent={{180,-170},{200,-150}})));
-  Buildings.Controls.OBC.CDL.Logical.TrueFalseHold chiStaHol[nChi](
-    final trueHoldDuration=fill(delStaCha, nChi))
-    "Hold the chiller commanded status after being changed"
-    annotation (Placement(transformation(extent={{60,250},{80,270}})));
+  Buildings.Controls.OBC.CDL.Logical.Or chiIsoOpe[nChi]
+    "Keep isolation valve open when chiller is operating or commanded on"
+    annotation (Placement(transformation(extent={{20,108},{40,128}})));
   Buildings.Controls.OBC.CDL.Logical.Edge edg
     "Staging up edge"
     annotation (Placement(transformation(extent={{-60,-180},{-40,-160}})));
@@ -442,10 +442,15 @@ equation
           {210,-120},{164,-120},{164,-80},{178,-80}},color={255,0,255}));
   connect(VMinChiWat_setpoint, chiWatByp.u3) annotation (Line(points={{-240,-230},
           {170,-230},{170,-88},{178,-88}}, color={0,0,127}));
-  connect(yChi, chiStaHol.y)
-    annotation (Line(points={{240,260},{82,260}}, color={255,0,255}));
-  connect(chiStaHol.u, enaChi.yChi) annotation (Line(points={{58,260},{-38,260},
-          {-38,238},{-58,238}}, color={255,0,255}));
+  connect(enaChi.yChi, yChi)
+    annotation (Line(points={{-58,238},{-38,238},{-38,260},{240,260}},
+      color={255,0,255}));
+  connect(uChi, chiIsoOpe.u1)
+    annotation (Line(points={{-240,190},{-150,190},{-150,124},{18,124}},
+      color={255,0,255}));
+  connect(enaChi.yChi, chiIsoOpe.u2)
+    annotation (Line(points={{-58,238},{-38,238},{-38,112},{18,112}},
+      color={255,0,255}));
   connect(uStaUp, edg.u) annotation (Line(points={{-240,250},{-116,250},{-116,-170},
           {-62,-170}}, color={255,0,255}));
   connect(edg.y, lat4.clr) annotation (Line(points={{-38,-170},{24,-170},{24,-146},
@@ -464,22 +469,22 @@ equation
           {110,46},{110,30},{138,30}}, color={255,0,255}));
   connect(disChiIsoVal.y1ChiWatIsoVal, chiWatIso.u3) annotation (Line(points={{82,34},
           {130,34},{130,102},{178,102}},     color={255,0,255}));
-  connect(uChi, chiWatIso.u1) annotation (Line(points={{-240,190},{-150,190},{-150,
-          118},{178,118}}, color={255,0,255}));
+  connect(chiIsoOpe.y, chiWatIso.u1) annotation (Line(points={{42,118},{178,118}},
+        color={255,0,255}));
   connect(u1ChiWatIsoValOpe, disChiIsoVal.u1ChiWatIsoValOpe) annotation (Line(
         points={{-240,30},{-126,30},{-126,42},{58,42}}, color={255,0,255}));
   connect(u1ChiWatIsoValClo, disChiIsoVal.u1ChiWatIsoValClo) annotation (Line(
         points={{-240,0},{-120,0},{-120,39},{58,39}}, color={255,0,255}));
-  connect(uChi, disChiIsoVal.uChi) annotation (Line(points={{-240,190},{-150,190},
-          {-150,45},{58,45}}, color={255,0,255}));
+  connect(chiIsoOpe.y, disChiIsoVal.uChi) annotation (Line(points={{42,118},{48,
+          118},{48,45},{58,45}}, color={255,0,255}));
   connect(isoValPos.y, yChiWatIsoVal)
     annotation (Line(points={{202,80},{240,80}}, color={0,0,127}));
   connect(booRep4.y, isoValPos.u2) annotation (Line(points={{82,100},{120,100},{
           120,80},{178,80}}, color={255,0,255}));
   connect(disChiIsoVal.yChiWatIsoVal, isoValPos.u3) annotation (Line(points={{82,
           40},{100,40},{100,72},{178,72}}, color={0,0,127}));
-  connect(uChi, booToRea1.u) annotation (Line(points={{-240,190},{-150,190},{-150,
-          118},{50,118},{50,70},{58,70}}, color={255,0,255}));
+  connect(chiIsoOpe.y, booToRea1.u) annotation (Line(points={{42,118},{50,118},{
+          50,70},{58,70}}, color={255,0,255}));
   connect(booToRea1.y, isoValPos.u1) annotation (Line(points={{82,70},{90,70},{90,
           88},{178,88}}, color={0,0,127}));
   connect(uOnOff, enaChi.uOnOff) annotation (Line(points={{-240,150},{-210,150},
@@ -725,6 +730,12 @@ for more descriptions.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>chiIsoValTyp</code> to <code>disChiIsoVal</code>, removed <code>TrueFalseHold</code> block <code>chiStaHol</code> that suppressed chiller enable commands during the initial hold window, and kept chilled water isolation valves open when chillers are commanded on in <code>enaChi</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 22, 2019, by Jianjun Hu:<br/>
 First implementation.

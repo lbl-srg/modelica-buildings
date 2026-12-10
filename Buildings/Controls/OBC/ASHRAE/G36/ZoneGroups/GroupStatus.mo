@@ -220,7 +220,7 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Divide div1 "Average difference"
     annotation (Placement(transformation(extent={{40,-30},{60,-10}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant totZon(
-    final k=nBuiZon) "Total number of zones"
+    final k=nGroZon) "Total number of zones in the group"
     annotation (Placement(transformation(extent={{-60,110},{-40,130}})));
   Buildings.Controls.OBC.CDL.Conversions.IntegerToReal intToRea "Convert integer to real"
     annotation (Placement(transformation(extent={{-20,110},{0,130}})));
@@ -352,6 +352,30 @@ protected
     final nout=nGroZon,
     final msk=zonGroMsk) "Zone group filter"
     annotation (Placement(transformation(extent={{-100,-310},{-80,-290}})));
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal cloWinRea[nGroZon]
+    "One when window is closed and zero when window is open"
+    annotation (Placement(transformation(extent={{-76,-280},{-64,-268}})));
+  Buildings.Controls.OBC.CDL.Reals.Multiply proUnoHea[nGroZon]
+    "Unoccupied heating setpoint of closed-window zones"
+    annotation (Placement(transformation(extent={{-76,-30},{-64,-10}})));
+  Buildings.Controls.OBC.CDL.Reals.Multiply proUnoCoo[nGroZon]
+    "Unoccupied cooling setpoint of closed-window zones"
+    annotation (Placement(transformation(extent={{-76,-160},{-64,-140}})));
+  Buildings.Controls.OBC.CDL.Reals.Multiply proTem[nGroZon]
+    "Zone temperature of closed-window zones"
+    annotation (Placement(transformation(extent={{-76,-210},{-64,-190}})));
+  Buildings.Controls.OBC.CDL.Conversions.IntegerToReal opeWinRea
+    "Convert number of open windows to Real"
+    annotation (Placement(transformation(extent={{0,90},{12,102}})));
+  Buildings.Controls.OBC.CDL.Reals.Subtract numCloWin
+    "Number of zones in the group with closed windows"
+    annotation (Placement(transformation(extent={{16,100},{28,112}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant oneRea(
+    final k=1) "Minimum denominator"
+    annotation (Placement(transformation(extent={{0,72},{12,84}})));
+  Buildings.Controls.OBC.CDL.Reals.Max denCloWin
+    "Number of closed-window zones bounded below by one"
+    annotation (Placement(transformation(extent={{30,90},{42,102}})));
 equation
   connect(maxTem.y, TZonMax)
     annotation (Line(points={{42,-220},{140,-220}}, color={0,0,127}));
@@ -385,10 +409,20 @@ equation
   connect(sumUnoHea.y, difUnoHea.u1)
     annotation (Line(points={{-38,-20},{-30,-20},{-30,-14},{-22,-14}},
       color={0,0,127}));
-  connect(intToRea.y, div1.u2)
-    annotation (Line(points={{2,120},{20,120},{20,-26},{38,-26}},color={0,0,127}));
-  connect(intToRea.y, div2.u2)
-    annotation (Line(points={{2,120},{20,120},{20,-136},{38,-136}},color={0,0,127}));
+  connect(intToRea.y, numCloWin.u1)
+    annotation (Line(points={{2,120},{14,109}}, color={0,0,127}));
+  connect(totOpeWin.y, opeWinRea.u)
+    annotation (Line(points={{82,-300},{90,-300},{90,96},{-2,96}}, color={255,127,0}));
+  connect(opeWinRea.y, numCloWin.u2)
+    annotation (Line(points={{13,96},{14,103}}, color={0,0,127}));
+  connect(numCloWin.y, denCloWin.u1)
+    annotation (Line(points={{29,106},{29,99}}, color={0,0,127}));
+  connect(oneRea.y, denCloWin.u2)
+    annotation (Line(points={{13,78},{29,93}}, color={0,0,127}));
+  connect(denCloWin.y, div1.u2)
+    annotation (Line(points={{43,96},{43,-26},{38,-26}}, color={0,0,127}));
+  connect(denCloWin.y, div2.u2)
+    annotation (Line(points={{43,96},{43,-136},{38,-136}}, color={0,0,127}));
   connect(difUnoHea.y, div1.u1)
     annotation (Line(points={{2,-20},{10,-20},{10,-14},{38,-14}}, color={0,0,127}));
   connect(difUnoCoo.y, div2.u1)
@@ -468,8 +502,12 @@ equation
     annotation (Line(points={{-78,20},{-62,20}}, color={255,0,255}));
   connect(THeaSetOff, THeaSetOffFil.u)
     annotation (Line(points={{-140,-20},{-102,-20}}, color={0,0,127}));
-  connect(THeaSetOffFil.y, sumUnoHea.u)
-    annotation (Line(points={{-78,-20},{-62,-20}}, color={0,0,127}));
+  connect(THeaSetOffFil.y, proUnoHea.u1)
+    annotation (Line(points={{-78,-20},{-77,-16}}, color={0,0,127}));
+  connect(cloWinRea.y, proUnoHea.u2)
+    annotation (Line(points={{-63,-274},{-77,-24}}, color={0,0,127}));
+  connect(proUnoHea.y, sumUnoHea.u)
+    annotation (Line(points={{-63,-20},{-62,-20}}, color={0,0,127}));
   connect(u1EndSetBac, uEndSetBacFil.u)
     annotation (Line(points={{-140,-60},{-102,-60}}, color={255,0,255}));
   connect(uEndSetBacFil.y, endSetBac.u)
@@ -480,8 +518,12 @@ equation
     annotation (Line(points={{-78,-90},{-62,-90}}, color={255,0,255}));
   connect(TCooSetOff, TCooSetOffFil.u)
     annotation (Line(points={{-140,-150},{-102,-150}}, color={0,0,127}));
-  connect(TCooSetOffFil.y, sumUnoCoo.u)
-    annotation (Line(points={{-78,-150},{-62,-150}}, color={0,0,127}));
+  connect(TCooSetOffFil.y, proUnoCoo.u1)
+    annotation (Line(points={{-78,-150},{-77,-146}}, color={0,0,127}));
+  connect(cloWinRea.y, proUnoCoo.u2)
+    annotation (Line(points={{-63,-274},{-77,-154}}, color={0,0,127}));
+  connect(proUnoCoo.y, sumUnoCoo.u)
+    annotation (Line(points={{-63,-150},{-62,-150}}, color={0,0,127}));
   connect(u1EndSetUp, uEndSetUpFil.u)
     annotation (Line(points={{-142,-180},{-102,-180}}, color={255,0,255}));
   connect(uEndSetUpFil.y, endSetUp.u)
@@ -490,10 +532,16 @@ equation
     annotation (Line(points={{-140,-220},{-102,-220}}, color={0,0,127}));
   connect(TZonFil.y, maxTem.u)
     annotation (Line(points={{-78,-220},{18,-220}}, color={0,0,127}));
-  connect(TZonFil.y, sumTem.u) annotation (Line(points={{-78,-220},{-70,-220},{-70,
-          -200},{-62,-200}}, color={0,0,127}));
+  connect(TZonFil.y, proTem.u1) annotation (Line(points={{-78,-220},{-77,-196}},
+      color={0,0,127}));
+  connect(cloWinRea.y, proTem.u2)
+    annotation (Line(points={{-63,-274},{-77,-204}}, color={0,0,127}));
+  connect(proTem.y, sumTem.u)
+    annotation (Line(points={{-63,-200},{-62,-200}}, color={0,0,127}));
   connect(TZonFil.y, minTem.u) annotation (Line(points={{-78,-220},{-70,-220},{-70,
           -260},{18,-260}}, color={0,0,127}));
+  connect(uWinFil.y, cloWinRea.u)
+    annotation (Line(points={{-78,-300},{-77,-274}}, color={255,0,255}));
   connect(uWinFil.y, not1.u)
     annotation (Line(points={{-78,-300},{-62,-300}}, color={255,0,255}));
   connect(not1.y, booToInt2.u)
@@ -687,8 +735,8 @@ cooling setpoint,
 <code>TZon</code>: zone temperature,
 </li>
 <li>
-<code>uWin</code>: True when the window is open, false when the window is close
-or the zone does not have window status sensor.
+<code>u1Win</code>: <code>true</code> when the window is closed or the zone does not
+have a window status sensor, and <code>false</code> when the window is open.
 </li>
 </ul>
 <p>
@@ -755,6 +803,15 @@ value,
 </ul>
 </html>",revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Divided group temperature differences by the number of closed-window zones in
+the group rather than <code>nBuiZon</code>, excluded open-window zones from the
+group-average temperature calculations for <code>ySetBac</code> and <code>ySetUp</code>,
+and corrected the documentation of <code>u1Win</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 10 15, 2020, by Jianjun Hu:<br/>
 First implementation.

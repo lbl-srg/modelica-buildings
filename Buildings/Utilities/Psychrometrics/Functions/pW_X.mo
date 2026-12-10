@@ -9,12 +9,8 @@ function pW_X "Water vapor pressure for given humidity ratio"
   output Modelica.Units.SI.Pressure p_w(displayUnit="Pa")
     "Water vapor pressure";
 
-protected
-  Modelica.Units.SI.MassFraction x_w(nominal=0.01)
-    "Water mass fraction per mass of dry air";
 algorithm
-  x_w := X_w/(1 - X_w);
-  p_w := p*x_w/(0.62198 + x_w);
+  p_w := p*X_w/(0.62198*(1 - X_w) + X_w);
   annotation (
     Inline=true,
     smoothOrder=99,
@@ -25,6 +21,12 @@ Function to compute the water vapor partial pressure for a given humidity ratio.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Reformulated <code>p_w</code> directly in terms of <code>X_w</code> to avoid <code>MassFraction</code> bound violation on dry-air humidity ratio and removable singularity at <code>X_w = 1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 9, 2012 by Michael Wetter:<br/>
 Added <code>smoothOrder=99</code> and <code>displayUnit</code> for pressure.

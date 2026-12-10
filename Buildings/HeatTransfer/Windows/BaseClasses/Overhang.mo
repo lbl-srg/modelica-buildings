@@ -38,6 +38,7 @@ model Overhang
 protected
   constant Modelica.Units.SI.Angle delSolAzi=0.005
     "Half-width of transition interval between left and right formulation for overhang";
+  constant Real delta=1e-6 "Small number to avoid division by zero";
 
   final parameter Modelica.Units.SI.Area AWin=hWin*wWin "Window area";
   parameter Modelica.Units.SI.Length tmpH[4](each fixed=false)
@@ -57,6 +58,10 @@ protected
   Modelica.Units.SI.Length y2[4]
     "Window height (vertical distance corresponding to x2)";
   Real shdwTrnglRtio "Ratio of y1 and x1";
+  Real cosVerAzi "Cosine of wall solar azimuth, bounded away from zero";
+  Real sinVerAzi "Sine of wall solar azimuth, bounded away from zero";
+  Real sinAlt "Sine of solar altitude, bounded away from zero";
+  Real cosAlt "Cosine of solar altitude, bounded away from zero";
   Modelica.Units.SI.Area area[4]
     "Shaded areas of the sections used in superposition";
   Modelica.Units.SI.Area shdArea "Shaded area calculated from equations";
@@ -93,15 +98,31 @@ equation
     w = Buildings.Utilities.Math.Functions.spliceFunction(
             pos=wL,
             neg=wR,
-            x=solAzi.solAzi-azi,
-            deltax=delSolAzi);
+            x=Modelica.Math.sin(solAzi.solAzi - azi),
+            deltax=Modelica.Math.sin(delSolAzi));
     tmpW[1] = w + wWin;
     tmpW[2] = w;
     tmpW[3] = w;
     tmpW[4] = w + wWin;
-    y1*Modelica.Math.cos(verAzi) = dep*Modelica.Math.tan(alt);
-    x1 = dep*Modelica.Math.tan(verAzi);
-    shdwTrnglRtio*x1 = y1;
+    cosVerAzi = Buildings.Utilities.Math.Functions.smoothMax(
+      x1=Modelica.Math.cos(verAzi),
+      x2=delta,
+      deltaX=delta/10);
+    sinVerAzi = Buildings.Utilities.Math.Functions.smoothMax(
+      x1=Modelica.Math.sin(verAzi),
+      x2=delta,
+      deltaX=delta/10);
+    sinAlt = Buildings.Utilities.Math.Functions.smoothMax(
+      x1=Modelica.Math.sin(alt),
+      x2=delta,
+      deltaX=delta/10);
+    cosAlt = Buildings.Utilities.Math.Functions.smoothMax(
+      x1=Modelica.Math.cos(alt),
+      x2=delta,
+      deltaX=delta/10);
+    y1 = dep*sinAlt/(cosAlt*cosVerAzi);
+    x1 = dep*sinVerAzi/cosVerAzi;
+    shdwTrnglRtio = sinAlt/(cosAlt*sinVerAzi);
     for i in 1:4 loop
       y2[i] = tmpH[i];
       // For the equation below, Dymola generated the following code in MixedAirFreeResponse.
@@ -122,7 +143,7 @@ equation
         tmpH[i],
         del_L)*Buildings.Utilities.Math.Functions.smoothMin(
         x1=x2[i],
-        x2=y1,
+        x2=x1,
         deltaX=del_L)/2) + Buildings.Utilities.Math.Functions.smoothMax(
         x1=shdwTrnglRtio*(Buildings.Utilities.Math.Functions.smoothMin(
           x1=x1,
@@ -152,7 +173,7 @@ equation
       deltax=0.01);
     crShdArea=Buildings.Utilities.Math.Functions.smoothMax(x1=crShdArea1,
                                                            x2=crShdArea2,
-                                                           deltaX=0.01);
+                                                           deltaX=0.0001*AWin);
     fraSun = Buildings.Utilities.Math.Functions.smoothMin(
         x1=Buildings.Utilities.Math.Functions.smoothMax(x1=1-crShdArea/AWin,x2=0,deltaX=0.01),
         x2=1.0,
@@ -160,6 +181,10 @@ equation
   else
     w = 0;
     tmpW=fill(0.0, 4);
+    cosVerAzi = 0;
+    sinVerAzi = 0;
+    sinAlt = 0;
+    cosAlt = 0;
     y1 = 0;
     x1 = 0;
     shdwTrnglRtio = 0;
@@ -172,8 +197,8 @@ equation
     crShdArea1 = 0;
     crShdArea2 = 0;
     crShdArea  = 0;
-    fraSun     = 0;
-   end if;
+    fraSun     = 1;
+  end if;
 
   connect(weaBus.solTim, solAzi.solTim) annotation (Line(
       points={{-102,0},{-80,0},{-80,-4},{-62,-4}},
@@ -276,6 +301,12 @@ to calculate the shaded fraction of the window.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>fraSun</code> to one when <code>haveOverhang</code> is <code>false</code>, used periodic sine of azimuth difference in <code>w</code>, guarded <code>y1</code>, <code>x1</code>, and <code>shdwTrnglRtio</code> against trigonometric singularities, replaced <code>y1</code> with <code>x1</code> in <code>area</code>, and scaled smoothing width of <code>crShdArea</code> by <code>AWin</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 19, 2026, by Jianjun Hu:<br/>
 Changed the class type from block to model.<br/>

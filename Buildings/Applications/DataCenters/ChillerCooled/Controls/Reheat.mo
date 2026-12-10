@@ -18,7 +18,7 @@ model Reheat "Model that implements an on and off controller for a reheater"
     annotation (Placement(transformation(extent={{-140,30},{-100,70}}),
                 iconTransformation(extent={{-140,30},{-100,70}})));
   Modelica.Blocks.Interfaces.RealInput dT(
-    final quantity="ThermodynamicTemperature",
+    final quantity="TemperatureDifference",
     final unit="K")
     "Temperature difference"
     annotation (Placement(transformation(extent={{-140,-70},{-100,-30}}),
@@ -108,6 +108,12 @@ In addition, a deadband and waiting time is used to avoid frequent switching.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>quantity</code> attribute of input <code>dT</code> to <code>TemperatureDifference</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 12, 2017 by Yangyang Fu:<br/>
 First implementation.

@@ -27,7 +27,7 @@ model PartialHeatPumpHeatExchanger
     final min=0,
     final max=1)=0.3
     "Minimum condenser mass flow rate (ratio to nominal)"
-    annotation (Dialog(enable=have_varFloCon or have_varFloEva));
+    annotation (Dialog(enable=have_varFloCon));
   parameter Modelica.Units.SI.Temperature TDisWatMin
     "District water minimum temperature" annotation (Dialog(group="DHC system"));
   parameter Modelica.Units.SI.Temperature TDisWatMax
@@ -77,7 +77,7 @@ model PartialHeatPumpHeatExchanger
       p=MediumBui.p_default,
       T=MediumBui.T_default)) "Specific heat capacity of the fluid";
   constant Modelica.Units.SI.SpecificHeatCapacity cpSer_default=
-    MediumBui.specificHeatCapacityCp(MediumSer.setState_pTX(
+    MediumSer.specificHeatCapacityCp(MediumSer.setState_pTX(
       p=MediumSer.p_default,
       T=MediumSer.T_default)) "Specific heat capacity of the fluid";
   // Heat pump for heating water production
@@ -94,8 +94,7 @@ model PartialHeatPumpHeatExchanger
     "CHW HX primary mass flow rate"
     annotation (Dialog(group="Nominal condition"));
   final parameter Modelica.Units.SI.MassFlowRate m2HexChi_flow_nominal(min=0)=
-       abs(QChiWat_flow_nominal/cpSer_default/(THeaWatSup_nominal -
-    THeaWatRet_nominal)) "CHW HX secondary mass flow rate"
+       mChiWat_flow_nominal "CHW HX secondary mass flow rate"
     annotation (Dialog(group="Nominal condition"));
   // Dynamics
   parameter Modelica.Fluid.Types.Dynamics mixingVolumeEnergyDynamics=
@@ -227,7 +226,7 @@ model PartialHeatPumpHeatExchanger
     annotation (Placement(transformation(extent={{-250,250},{-230,270}})));
   Buildings.Fluid.Delays.DelayFirstOrder volChiWat(
     redeclare final package Medium = MediumBui,
-    final m_flow_nominal=m1HexChi_flow_nominal,
+    final m_flow_nominal=mChiWat_flow_nominal,
     tau=60,
     final energyDynamics=mixingVolumeEnergyDynamics,
     T_start=TChiWatSup_nominal,
@@ -315,6 +314,9 @@ model PartialHeatPumpHeatExchanger
   Buildings.Controls.OBC.CDL.Logical.TrueFalseHold enaHea(
     trueHoldDuration=15*60) "Enable heating"
     annotation (Placement(transformation(extent={{-140,150},{-120,170}})));
+  Buildings.Controls.OBC.CDL.Logical.TrueFalseHold enaCoo(
+    trueHoldDuration=15*60) "Enable cooling"
+    annotation (Placement(transformation(extent={{-140,110},{-120,130}})));
   Buildings.DHC.ETS.Combined.Subsystems.HeatPump proHeaWat(
     redeclare final package Medium1 = MediumBui,
     redeclare final package Medium2 = MediumSer,
@@ -376,7 +378,7 @@ model PartialHeatPumpHeatExchanger
     "Heating hot water DeltaT"
     annotation (Placement(transformation(extent={{0,310},{-20,330}})));
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter capFloHHW(
-    final k=cpBui_default) if have_varFloEva or have_varFloCon "Capacity flow rate"
+    final k=cpBui_default) if have_varFloCon "Capacity flow rate"
     annotation (Placement(transformation(extent={{-220,310},{-200,330}})));
   Buildings.DHC.ETS.Combined.Controls.PrimaryVariableFlow conFloConHHW(
     final Q_flow_nominal=QHeaWat_flow_nominal,
@@ -389,7 +391,7 @@ model PartialHeatPumpHeatExchanger
     "Ensure primary overflow"
     annotation (Placement(transformation(extent={{-60,270},{-40,290}})));
   Buildings.Controls.OBC.CDL.Reals.Multiply loaHHW
-    if have_varFloEva or have_varFloCon "Heating load"
+    if have_varFloCon "Heating load"
     annotation (Placement(transformation(extent={{-140,270},{-120,290}})));
 
   Fluid.Sensors.MassFlowRate senMasFlo1HexChi(redeclare package Medium =
@@ -483,7 +485,9 @@ equation
                        color={255,0,255}));
   connect(conTChiWat.y, gai2.u)
     annotation (Line(points={{-128,-200},{-110,-200}}, color={0,0,127}));
-  connect(uCoo, conTChiWat.uEna) annotation (Line(points={{-320,120},{-180,120},
+  connect(uCoo, enaCoo.u)
+    annotation (Line(points={{-320,120},{-142,120}}, color={255,0,255}));
+  connect(enaCoo.y, conTChiWat.uEna) annotation (Line(points={{-118,120},{-180,120},
           {-180,-220},{-144,-220},{-144,-212}}, color={255,0,255}));
   connect(uSHW, enaSHW.u)
     annotation (Line(points={{-320,80},{-142,80}}, color={255,0,255}));
@@ -619,6 +623,12 @@ Energy, Volume 199, 15 May 2020, 117418.
 </html>",
   revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected medium specific heat capacity in <code>cpSer_default</code>, nominal flow rates in <code>m2HexChi_flow_nominal</code> and <code>volChiWat</code>, conditional instantiation of <code>capFloHHW</code> and <code>loaHHW</code>, and short-cycling hold on <code>uCoo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 21, 2024, by Antoine Gautier:<br/>
 Added HX primary flow sensor.<br/>

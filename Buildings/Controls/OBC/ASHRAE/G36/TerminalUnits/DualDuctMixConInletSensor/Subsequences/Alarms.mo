@@ -28,11 +28,11 @@ block Alarms "Generate alarms of dual-duct terminal unit using mixing control wi
     annotation (__cdl(ValueInReference=true));
   parameter Real floHys(
     final quantity="VolumeFlowRate",
-    final unit="m3/s")=0.05
+    final unit="m3/s")=0.01*min(VCooMax_flow, VHeaMax_flow)
     "Near zero flow rate, below which the flow rate or difference will be seen as zero"
     annotation (__cdl(ValueInReference=false), Dialog(tab="Advanced"));
   parameter Real damPosHys(
-    final unit="1")=0.05
+    final unit="1")=0.005
     "Near zero damper position, below which the damper will be seen as closed"
     annotation (__cdl(ValueInReference=false), Dialog(tab="Advanced"));
   parameter Real staTim(
@@ -635,6 +635,12 @@ fan serving the zone is proven on (<code>u1HeaFan=true</code>), generate a Level
 </ul>
 </html>",revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled default <code>floHys</code> with the design maximum airflow rates and reduced default <code>damPosHys</code> to <code>0.005</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>
 Because of the removal of <code>Logical.And3</code> based on ASHRAE 231P,

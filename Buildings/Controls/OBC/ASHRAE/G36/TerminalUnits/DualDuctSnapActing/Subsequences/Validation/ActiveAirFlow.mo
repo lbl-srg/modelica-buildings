@@ -7,9 +7,9 @@ model ActiveAirFlow
     "Output the active airflow setpoint for terminal unit"
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Sin minFlo(
-    final amplitude=0.3,
+    final amplitude=0.2,
     final freqHz=1/3600,
-    final offset=0.2) "Occupied zone minimum flow"
+    final offset=0.3) "Occupied zone minimum flow"
     annotation (Placement(transformation(extent={{-80,-50},{-60,-30}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp opeMod(
     final offset=1,
@@ -48,6 +48,12 @@ for calculating active minimum and maximum airflow setpoint used in dual-duct te
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Adjusted <code>minFlo</code> offset and amplitude so <code>VOccMin_flow</code> remains non-negative.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 7, 2022, by Jianjun Hu:<br/>
 First implementation.

@@ -113,6 +113,9 @@ model ChillerStage
   Buildings.Controls.OBC.CDL.Logical.Or TwoToOne
     "Conditions that turn off the second chiller"
     annotation (Placement(transformation(extent={{-40,-20},{-20,0}})));
+  Buildings.Controls.OBC.CDL.Logical.And andOneToTwo
+    "Enable condition to stage on the second chiller"
+    annotation (Placement(transformation(extent={{-30,-80},{-10,-60}})));
 
 equation
   connect(off.outPort[1],offToOne.inPort)
@@ -122,14 +125,20 @@ equation
   connect(twoToOne.outPort,oneOn.inPort[2])
     annotation (Line(points={{60,-38.5},{60,20},{9.75,20},{9.75,11}},
       color={0,0,0}));
-  connect(oneOn.outPort[2],oneToOff.inPort)
-    annotation (Line(points={{9.875,-10.5},{9.875,-20},{40,-20},{40,56}},
+  connect(oneOn.outPort[1],oneToOff.inPort)
+    annotation (Line(points={{10.125,-10.5},{10.125,-20},{40,-20},{40,56}},
       color={0,0,0}));
-  connect(oneOn.outPort[1],oneToTwo.inPort)
-    annotation (Line(points={{10.125,-10.5},{10.125,-36},{10,-36}},
+  connect(oneOn.outPort[2],oneToTwo.inPort)
+    annotation (Line(points={{9.875,-10.5},{9.875,-36},{10,-36}},
       color={0,0,0}));
-  connect(oneToTwo.condition,thrOneToTwo.y)
-    annotation (Line(points={{-2,-40},{-20,-40},{-20,-70},{-38,-70}},
+  connect(on,andOneToTwo.u1)
+    annotation (Line(points={{-180,60},{-34,60},{-34,-70},{-32,-70}},
+      color={255,0,255}));
+  connect(thrOneToTwo.y,andOneToTwo.u2)
+    annotation (Line(points={{-38,-70},{-34,-70},{-34,-78},{-32,-78}},
+      color={255,0,255}));
+  connect(andOneToTwo.y,oneToTwo.condition)
+    annotation (Line(points={{-8,-70},{-2,-70},{-2,-40}},
       color={255,0,255}));
   connect(dT.y,pro.u1)
     annotation (Line(points={{-118,-10},{-114,-10},{-114,-40},{-150,-40},{-150,-64},
@@ -141,8 +150,8 @@ equation
     color={0,0,127}));
   connect(pro.u2,mFloChiWat)
     annotation (Line(points={{-142,-76},{-180,-76}},color={0,0,127}));
-  connect(oneToTwo.condition, thrTwoToOne.u)
-    annotation (Line(points={{-2,-40},{-108,-40},{-108,-8},{-102,-8}},
+  connect(thrOneToTwo.y, thrTwoToOne.u)
+    annotation (Line(points={{-38,-70},{-38,-40},{-108,-40},{-108,-8},{-102,-8}},
       color={255,0,255}));
   connect(oneOn.active, Or.u1)
     annotation (Line(points={{21,-8.88178e-16},{80,-8.88178e-16},{80,30},{118,30}},
@@ -204,6 +213,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded <code>oneToTwo.condition</code> with <code>on</code> via <code>andOneToTwo</code> and gave <code>oneToOff</code> higher priority than <code>oneToTwo</code> on <code>oneOn</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 6, 2025, by Jianjun Hu:<br/>
 Removed the medium specification.

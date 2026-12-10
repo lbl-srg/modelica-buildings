@@ -352,7 +352,8 @@ block Controller "Controller for cooling only VAV box"
     final kDam=kDam,
     final TiDam=TiDam,
     final TdDam=TdDam,
-    final dTHys=dTHys) "Damper control"
+    final dTHys=dTHys,
+    final iniDam=iniDam) "Damper control"
     annotation (Placement(transformation(extent={{60,-60},{80,-20}})));
   Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ZoneStates zonSta
     "Check if the zone is in cooling state"
@@ -679,6 +680,12 @@ Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.CoolingOnly.Subsequences.Dampers
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>iniDam</code> to subcomponent <code>dam</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

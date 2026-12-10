@@ -66,7 +66,10 @@ model ChillerWSE
     "Rack design pressure drop";
   parameter
     Buildings.Fluid.DataCenters.Racks.Liquid.Data.OCP_1kW_OAM_PG25
-    datRac(PIT_nominal=PRac, m_flow_nominal=mRac_flow_nominal)
+    datRac(
+      PIT_nominal=PRac,
+      m_flow_nominal=mRac_flow_nominal,
+      dp_nominal=dPRac_nominal)
     "Performance data for IT rack"
     annotation (Placement(transformation(extent={{40,-80},{60,-60}})));
 
@@ -191,6 +194,10 @@ model ChillerWSE
     m1_flow_nominal=mCon_flow_nominal,
     m2_flow_nominal=mEva_flow_nominal,
     show_T=true,
+    use_eta_Carnot_nominal=false,
+    COP_nominal=COPc_nominal,
+    TEva_nominal=TPlaSup_nominal,
+    TCon_nominal=max(TTowSup_nominal, TPlaRet_nominal + TLifMin.p - dTTow_nominal),
     QEva_flow_nominal=-(1-fraWSE)*PRac,
     dTEva_nominal=TPlaSup_nominal -TPlaRet_nominal,
     dTCon_nominal=-dTTow_nominal,
@@ -237,8 +244,8 @@ model ChillerWSE
     allowFlowReversal=false,
     addPowerToMedium=false,
     riseTime=5,
-    m_flow_nominal=mWSETow_flow_nominal,
-    dp_nominal=dpHexChi_nominal + pipTowIn.dp_nominal + pipTowOut.dp_nominal)
+    m_flow_nominal=mWSETow_flow_nominal + mCon_flow_nominal,
+    dp_nominal=datCooTow.dp_nominal + pipTowIn.dp_nominal + pipTowOut.dp_nominal)
                                  "Pump for tower loop" annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
@@ -264,13 +271,13 @@ model ChillerWSE
   Fluid.Sensors.TemperatureTwoPort senTTow_b(
     redeclare package Medium = MediumTow,
     allowFlowReversal=false,
-    m_flow_nominal=mWSETow_flow_nominal,
+    m_flow_nominal=mWSETow_flow_nominal + mCon_flow_nominal,
     tau=0) "Outlet water temperature of tower"
     annotation (Placement(transformation(extent={{60,610},{80,630}})));
   Fluid.FixedResistances.Junction jun1(
     redeclare package Medium = MediumTow,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    m_flow_nominal=mWSETow_flow_nominal*{1,1,1},
+    m_flow_nominal=(mWSETow_flow_nominal + mCon_flow_nominal)*{1, 1, 1},
     dp_nominal={0,0,0}) annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=0,
@@ -358,7 +365,7 @@ model ChillerWSE
   Fluid.FixedResistances.Junction jun6(
     redeclare package Medium = MediumTow,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    m_flow_nominal=mWSETow_flow_nominal*{1,1,1},
+    m_flow_nominal=(mWSETow_flow_nominal + mCon_flow_nominal)*{1, 1, 1},
     dp_nominal={0,0,0}) annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=0,
@@ -366,7 +373,7 @@ model ChillerWSE
   Fluid.FixedResistances.Junction jun7(
     redeclare package Medium = MediumTow,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    m_flow_nominal=mWSETow_flow_nominal*{1,1,1},
+    m_flow_nominal=(mWSETow_flow_nominal + mCon_flow_nominal)*{1, 1, 1},
     dp_nominal={0,0,0}) annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=0,
@@ -374,7 +381,7 @@ model ChillerWSE
   Fluid.FixedResistances.Junction jun8(
     redeclare package Medium = MediumTow,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    m_flow_nominal=mWSETow_flow_nominal*{1,1,1},
+    m_flow_nominal=(mWSETow_flow_nominal + mCon_flow_nominal)*{1, 1, 1},
     dp_nominal={0,0,0}) annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=0,
@@ -450,7 +457,7 @@ model ChillerWSE
   Fluid.Sensors.TemperatureTwoPort senTWSEMix(
     redeclare package Medium = MediumTow,
     allowFlowReversal=false,
-    m_flow_nominal=mWSETow_flow_nominal,
+    m_flow_nominal=mWSETow_flow_nominal + mCon_flow_nominal,
     tau=0) "Water temperature cooling tower loop after WSE"
     annotation (Placement(transformation(
         extent={{-10,10},{10,-10}},
@@ -528,7 +535,7 @@ model ChillerWSE
   Fluid.Sensors.TemperatureTwoPort senTTow_a(
     redeclare package Medium = MediumTow,
     allowFlowReversal=false,
-    m_flow_nominal=mWSETow_flow_nominal,
+    m_flow_nominal=mWSETow_flow_nominal + mCon_flow_nominal,
     tau=0) "Inlet water temperature of tower"
     annotation (Placement(transformation(extent={{-80,610},{-60,630}})));
 
@@ -662,11 +669,11 @@ public
     "Pipe model";
   Pipe pipTowIn(
     redeclare package Medium = MediumTow,
-    m_flow_nominal=mWSETow_flow_nominal) "Pipe at tower inlet"
+    m_flow_nominal=mWSETow_flow_nominal + mCon_flow_nominal) "Pipe at tower inlet"
     annotation (Placement(transformation(extent={{-178,610},{-158,630}})));
   Pipe pipTowOut(
     redeclare package Medium = MediumTow,
-    m_flow_nominal=mWSETow_flow_nominal) "Pipe at tower outlet"
+    m_flow_nominal=mWSETow_flow_nominal + mCon_flow_nominal) "Pipe at tower outlet"
     annotation (Placement(transformation(extent={{120,610},{140,630}})));
   Pipe pipCDUIn(
     redeclare package Medium = MediumChi,
@@ -887,8 +894,8 @@ equation
           130,640},{-20,640},{-20,627.1},{-11.9,627.1}}, color={0,0,127}));
   connect(errTFre.y, yFanTow.u) annotation (Line(points={{-418,270},{-416,270},
           {-416,690},{-402,690}}, color={0,0,127}));
-  connect(conTow.y, yTowFan.u2) annotation (Line(points={{82,710},{90,710},{90,
-          690},{98,690}}, color={0,0,127}));
+  connect(yFanTow.y, yTowFan.u2)
+    annotation (Line(points={{-378,690},{98,690}}, color={0,0,127}));
   connect(rac.port_a, valRac.port_b)
     annotation (Line(points={{-10,-100},{-80,-100}}, color={0,127,255}));
   connect(valRac.port_a, senTRac_a.port_b)
@@ -1003,6 +1010,17 @@ Journal of Building Performance Simulation, 7(4):253-270, 2014.<br/>
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>dPRac_nominal</code> to <code>datRac</code> and
+<code>COPc_nominal</code> to <code>chi</code>.
+Sized the cooling tower loop components using
+<code>mWSETow_flow_nominal + mCon_flow_nominal</code> and
+<code>datCooTow.dp_nominal</code>.
+Connected <code>yFanTow.y</code> to <code>yTowFan.u2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 23, 2025, by Michael Wetter:<br/>
 First implementation.

@@ -30,7 +30,7 @@ protected
     sqrt(Modelica.Constants.g_n /(Medium.T_default*conTP) * hOpe)
     "Constant coefficient for buoyancy driven air flow rate";
 
-  parameter Modelica.Units.SI.MassFlowRate m_flow_turbulent=CVal*rho_default*
+  parameter Modelica.Units.SI.MassFlowRate m_flow_turbulent=CVal/3*rho_default*
       sqrt(dp_turbulent)
     "Mass flow rate where regularization to laminar flow occurs for temperature-driven flow";
 
@@ -121,7 +121,7 @@ The mass flow rates at these two air flow paths are
 and, similarly,
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-    V&#775;<sub>ba</sub> = &rho;<sub>0</sub> &nbsp; (-V&#775;<sub>ab,p</sub>/2 + &nbsp; V&#775;<sub>ba,t</sub>),
+    m&#775;<sub>a2</sub> = &rho;<sub>0</sub> &nbsp; (-V&#775;<sub>ab,p</sub>/2 - &nbsp; V&#775;<sub>ba,t</sub>),
 </p>
 <p>
 where we simplified the calculation by using the density <i>&rho;<sub>0</sub></i>.
@@ -144,7 +144,7 @@ V&#775;<sub>ab,t</sub> = C<sub>D</sub> &int;<sub>0</sub><sup>h/2</sup> w v(z) dz
 where <i>v(z)</i> is the velocity at height <i>z</i>. From the Bernoulli equation, we obtain
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-v(z) = (2 g z &Delta;&rho; &frasl; &rho;<sub>0</sub>)<sup>1/2</sup>.
+v(z) = (2 g z |&Delta;&rho;| &frasl; &rho;<sub>0</sub>)<sup>1/2</sup>.
 </p>
 <p>
 The density difference can be written as
@@ -157,11 +157,11 @@ The density difference can be written as
 where we used
 <i>&rho;<sub>a</sub> = p<sub>0</sub> /(R T<sub>a</sub>)</i> and
 <i>T<sub>a</sub> T<sub>b</sub> &asymp; T<sub>0</sub><sup>2</sup></i>.
-Substituting this expression into the integral and integrating from <i>0</i> to <i>z</i> yields
+Assuming <i>T<sub>a</sub> &ge; T<sub>b</sub></i>, substituting this expression into the integral and integrating from <i>0</i> to <i>h/2</i> yields
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
 V&#775;<sub>ab,t</sub> = 1&frasl;3  C<sub>D</sub> w h
-(g h &frasl; (R T<sub>0</sub> &rho;<sub>0</sub>))<sup>1/2</sup> &Delta;p<sup>1/2</sup>.
+(g h |T<sub>a</sub> - T<sub>b</sub>| &frasl; T<sub>0</sub>)<sup>1/2</sup>.
 </p>
 <p>
 The above equation is equivalent to (6) in Brown and Solvason (1962).
@@ -207,6 +207,12 @@ https://nrc-publications.canada.ca/eng/view/ft/?id=081c0ace-7c31-449c-9b3b-e6c14
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected factor <i>1/3</i> in <code>m_flow_turbulent</code> and corrected equations in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>
 Revised implementation to improve computing efficiency if flow exponent is <i>0.5</i>.<br/>

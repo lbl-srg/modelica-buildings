@@ -15,12 +15,14 @@ function nusseltHorizontalCavityEnhanced
   input Real cosTil(min=0) "Cosine of the window tilt";
   output Real Nu(min=0) "Nusselt number";
 protected
+  Modelica.Units.SI.Angle tilAcu "Acute angle of window tilt from horizontal";
   Real k1 "Auxiliary variable";
   Real k2 "Auxiliary variable";
   Real k11 "Auxiliary variable";
   Real k22 "Auxiliary variable";
 algorithm
   // Windows inclined from 0 to 60 deg (eqn. 3.1-42 to 3.1-43)
+  tilAcu :=Modelica.Math.asin(min(1, abs(Modelica.Math.sin(til))));
   k1 :=1 - 1708/Ra/cosTil;
   k2 :=(Ra*cosTil/5830)^(1/3) - 1;
   k11 :=(k1 + Buildings.Utilities.Math.Functions.smoothMax(
@@ -31,7 +33,7 @@ algorithm
     x1=k2,
     x2=-k2,
     deltaX=1E-1))/2;
-  Nu :=1 + 1.44*k11*(1 - 1708*abs(Modelica.Math.sin(1.8*til*180/Modelica.Constants.pi))
+  Nu :=1 + 1.44*k11*(1 - 1708*abs(Modelica.Math.sin(1.8*tilAcu))
     ^(1.6)/Ra/cosTil) + k22;
     annotation (smoothOrder=1, Inline=true,
 Documentation(info="<html>
@@ -49,6 +51,12 @@ shading devices, Technical Report, Oct. 17, 2006.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected angle unit conversion and horizontal tilt symmetry in the correlation for <code>Nu</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 9, 2010, by Michael Wetter:<br/>
 First implementation.

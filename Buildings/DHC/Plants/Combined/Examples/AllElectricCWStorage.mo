@@ -89,9 +89,9 @@ model AllElectricCWStorage
     final datChiHea=datChiHea,
     final datHeaPum=datHeaPum,
     nChi=2,
-    dpChiWatSet_max=(sum(disCoo.lDis) + disCoo.lEnd)*disCoo.dp_length_nominal,
+    dpChiWatSet_max=2*sum(disCoo.lDis)*disCoo.dp_length_nominal + max(loaCoo.ets.dpConVal_nominal),
     nChiHea=2,
-    dpHeaWatSet_max=(sum(disHea.lDis) + disHea.lEnd)*disHea.dp_length_nominal,
+    dpHeaWatSet_max=2*sum(disHea.lDis)*disHea.dp_length_nominal + max(loaHea.ets.dpConVal_nominal),
     nHeaPum=2,
     dInsTan=0.05,
     nCoo=3,
@@ -276,6 +276,13 @@ loads provided as time series.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected nominal two-pipe pressure drop calculation for
+<code>dpChiWatSet_max</code> and <code>dpHeaWatSet_max</code> in <code>pla</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 7, 2023, by David Blum:<br/>
 First implementation.

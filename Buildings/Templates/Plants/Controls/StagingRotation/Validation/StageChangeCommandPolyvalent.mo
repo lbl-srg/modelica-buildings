@@ -92,8 +92,8 @@ equation
   connect(staCoo.y[1], selMod.uStaCoo)
     annotation(Line(points={{-68,40},{-60,40},{-60,32},{58,32}},
       color={255,127,0}));
-  connect(staCoo.y[1], extStaCoo.u)
-    annotation(Line(points={{-68,40},{-60,40},{-60,120},{-54,120}},
+  connect(idxSta.y, extStaCoo.u)
+    annotation(Line(points={{22,0},{40,0},{40,120},{-54,120}},
       color={255,127,0}));
   connect(extStaCoo.y, selMod.staTraCoo)
     annotation(Line(points={{-30,120},{56,120},{56,40},{58,40}},
@@ -107,6 +107,13 @@ annotation(__Dymola_Commands(
   Documentation(
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Connected heating stage index <code>idxSta.y</code> to
+    <code>extStaCoo.u</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     June 10, 2026, by Antoine Gautier:<br />
     First implementation.

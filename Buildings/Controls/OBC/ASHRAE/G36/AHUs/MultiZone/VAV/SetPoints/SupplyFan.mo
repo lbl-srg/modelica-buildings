@@ -213,9 +213,21 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Or or4
     "Cool-down or setup or occupied mode"
     annotation (Placement(transformation(extent={{20,60},{40,80}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant conInt5(
+    final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.freezeProtection)
+    if have_perZonRehBox
+    "Freeze protection setback mode";
+  Buildings.Controls.OBC.CDL.Integers.Equal intEqu5 if have_perZonRehBox
+    "Check if current operation mode is freeze protection setback mode";
+  Buildings.Controls.OBC.CDL.Logical.Or or5 if have_perZonRehBox
+    "Setback, warmup, or freeze protection setback mode";
 
 equation
-  connect(or2.y, or1.u2)
+  connect(uOpeMod, intEqu5.u1);
+  connect(conInt5.y, intEqu5.u2);
+  connect(or2.y, or5.u1);
+  connect(intEqu5.y, or5.u2);
+  connect(or5.y, or1.u2)
     annotation (Line(points={{42,40},{60,40},{60,62},{78,62}},
       color={255,0,255}));
   connect(or1.y, y1SupFan)
@@ -378,7 +390,7 @@ ASHRAE Guideline G36, May 2020.
 <ul>
 <li>Supply fan shall run when system is in the Cool-down, Setup, or Occupied mode</li>
 <li>If there are any VAV-reheat boxes on perimeter zones, supply fan shall also
-run when system is in Setback or Warmup mode</li>
+run when system is in Setback, Freeze Protection Setback, or Warmup mode</li>
 </ul>
 <h4>Static pressure setpoint reset</h4>
 <p>
@@ -413,6 +425,12 @@ that are occupied, etc.).
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Enabled the supply fan during <code>OperationModes.freezeProtection</code> when <code>have_perZonRehBox</code> is <code>true</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 23, 2023, by Jianjun Hu:<br/>
 Added parameter to set the initial fan speed.

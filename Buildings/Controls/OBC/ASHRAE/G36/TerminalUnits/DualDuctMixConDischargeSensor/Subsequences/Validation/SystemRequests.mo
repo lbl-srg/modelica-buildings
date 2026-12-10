@@ -13,7 +13,8 @@ model SystemRequests
     "Generate data for setpoint"
     annotation (Placement(transformation(extent={{-60,100},{-40,120}})));
   Buildings.Controls.OBC.CDL.Discrete.UnitDelay TZonCooSet(
-    final samplePeriod=1800) "Cooling setpoint temperature"
+    final samplePeriod=1800,
+    final y_start=296.15) "Cooling setpoint temperature"
     annotation (Placement(transformation(extent={{-20,100},{0,120}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Sin TZon(
     final freqHz=1/7200,
@@ -40,8 +41,8 @@ model SystemRequests
     annotation (Placement(transformation(extent={{-40,-80},{-20,-60}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp colDamPos(
     final duration=3000,
-    final height=-0.7,
-    final offset=0.7) "Cold-duct damper position"
+    final height=-1,
+    final offset=1) "Cold-duct damper position"
     annotation (Placement(transformation(extent={{-80,-110},{-60,-90}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Pulse booPul(
     final width=0.1,
@@ -56,7 +57,8 @@ model SystemRequests
     "Generate data for setpoint"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
   Buildings.Controls.OBC.CDL.Discrete.UnitDelay TZonHeaSet(
-    final samplePeriod=1800)
+    final samplePeriod=1800,
+    final y_start=293.15)
     "Heating setpoint temperature"
     annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Pulse booPul1(
@@ -74,7 +76,7 @@ model SystemRequests
     annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp hotDamPos(
     final duration=3600,
-    final height=0.7,
+    final height=1,
     startTime=3600)
     "Hot-duct damper position"
     annotation (Placement(transformation(extent={{-40,-150},{-20,-130}})));
@@ -123,6 +125,12 @@ for generating system requests.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set initial temperature outputs <code>y_start</code> on <code>TZonCooSet</code> and <code>TZonHeaSet</code>, and increased peak values of <code>colDamPos</code> and <code>hotDamPos</code> to exercise static pressure reset requests.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 10, 2022, by Jianjun Hu:<br/>
 First implementation.

@@ -201,7 +201,7 @@ algorithm
             x_small=1.0);
   annotation (
     Inline=true,
-    smoothOrder=5);
+    smoothOrder=1);
 end saturationPressure;
 
  redeclare function extends pressure "Gas pressure"
@@ -634,6 +634,12 @@ space dimension</i>. CRC Press. 1998.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>smoothOrder</code> from <code>5</code> to <code>1</code> in <code>saturationPressure</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 9, 2022, by Michael Wetter:<br/>
 Set nominal attribute for <code>BaseProperties.Xi</code>.<br/>

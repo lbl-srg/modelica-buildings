@@ -8,10 +8,15 @@ model Line "Model of an electrical line"
     redeclare replaceable Interfaces.Terminal_p terminal_p,
     commercialCable = Buildings.Electrical.Transmission.Functions.selectCable_low(P_nominal, V_nominal));
 protected
-  replaceable TwoPortRL line(
+  replaceable TwoPortRLC line(
     R=R,
     L=L,
-    mode=modelMode) constrainedby
+    C=if use_C then C else 0,
+    V_nominal=V_nominal,
+    mode=modelMode,
+    useHeatPort=true,
+    M=M,
+    T_ref=T_ref) constrainedby
     Buildings.Electrical.Transmission.BaseClasses.PartialTwoPortRLC(
       useHeatPort=true,
       M=M,
@@ -82,6 +87,14 @@ The resistance <i>R</i> and inductance <i>L</i> computed from
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>line</code> to <code>TwoPortRLC</code> with conditional capacitance
+<code>C</code> and passed <code>useHeatPort=true</code>, <code>M=M</code>, and
+<code>T_ref=T_ref</code> directly on <code>line</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 5, 2026, by Michael Wetter:<br/>
 Passed single-conductor <code>R</code> and <code>L</code> directly to

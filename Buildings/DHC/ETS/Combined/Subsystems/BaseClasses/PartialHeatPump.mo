@@ -139,7 +139,7 @@ model PartialHeatPump
     annotation (Placement(transformation(extent={{80,-70},{60,-50}})));
   Fluid.Sensors.TemperatureTwoPort senTEvaRet(
     redeclare final package Medium = Medium2,
-    final allowFlowReversal=allowFlowReversal1,
+    final allowFlowReversal=allowFlowReversal2,
     final m_flow_nominal=mEva_flow_nominal,
     tau=0)
     "Evaporator return temperature sensor" annotation (Placement(transformation(
@@ -148,7 +148,7 @@ model PartialHeatPump
         origin={-110,-80})));
   Fluid.Sensors.TemperatureTwoPort senTDisSup(
     redeclare final package Medium = Medium2,
-    final allowFlowReversal=allowFlowReversal1,
+    final allowFlowReversal=allowFlowReversal2,
     final m_flow_nominal=mEva_flow_nominal,
     tau=0)
     "District supply temperature sensor" annotation (Placement(transformation(
@@ -314,6 +314,12 @@ the district supply and return flows.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>allowFlowReversal2</code> to evaporator temperature sensors <code>senTEvaRet</code> and <code>senTDisSup</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 3, 2026, by Jianjun Hu:<br/>
 Corrected medium specification in the condenser water pump.<br/>

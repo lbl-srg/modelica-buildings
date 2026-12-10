@@ -30,6 +30,8 @@ block Gain "Identify the gain of a first-order plus time-delay model"
     "Gain"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
 protected
+  constant Real eps=1E-6
+    "Small positive number to avoid division by zero";
   Buildings.Controls.OBC.CDL.Reals.Add Iu
     "Integral of the relay output"
     annotation (Placement(transformation(extent={{-40,-50},{-20,-30}})));
@@ -42,9 +44,27 @@ protected
     annotation (Placement(transformation(extent={{-60,30},{-40,50}})));
   Buildings.Controls.OBC.CDL.Reals.Divide divIyIu "Calculate the gain"
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
-  Buildings.Controls.OBC.CDL.Reals.AddParameter addPar(final p=1E-3)
-    "Block that avoids a divide-by-zero error"
-    annotation (Placement(transformation(extent={{20,-50},{40,-30}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conEps(
+    final k=eps)
+    "Positive lower magnitude bound for denominator"
+    annotation (Placement(transformation(extent={{-40,-80},{-20,-60}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conNegEps(
+    final k=-eps)
+    "Negative upper magnitude bound for denominator"
+    annotation (Placement(transformation(extent={{-40,-110},{-20,-90}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxIu
+    "Guard positive integral against zero"
+    annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
+  Buildings.Controls.OBC.CDL.Reals.Min minIu
+    "Guard negative integral against zero"
+    annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
+  Buildings.Controls.OBC.CDL.Reals.LessThreshold lesZer(
+    final t=0)
+    "Check if relay output integral is negative"
+    annotation (Placement(transformation(extent={{-10,-30},{10,-10}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiIu
+    "Select sign-preserving non-zero denominator"
+    annotation (Placement(transformation(extent={{25,-50},{45,-30}})));
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gaiOnyHig(
     final k=yHig)
     "Product of tOn and yHig"
@@ -60,9 +80,24 @@ equation
           color={255,0,255}));
   connect(divIyIu.u1, Iy.y) annotation (Line(points={{58,6},{20,6},{20,70},{12,
           70}}, color={0,0,127}));
-  connect(Iu.y, addPar.u) annotation (Line(points={{-18,-40},{18,-40}},color={0,0,127}));
-  connect(addPar.y, divIyIu.u2) annotation (Line(points={{42,-40},{50,-40},{50,
-          -6},{58,-6}}, color={0,0,127}));
+  connect(Iu.y, lesZer.u)
+    annotation (Line(points={{-18,-40},{-14,-40},{-14,-20},{-12,-20}}, color={0,0,127}));
+  connect(Iu.y, maxIu.u1)
+    annotation (Line(points={{-18,-40},{-14,-40},{-14,-44},{-12,-44}}, color={0,0,127}));
+  connect(conEps.y, maxIu.u2)
+    annotation (Line(points={{-18,-70},{-14,-70},{-14,-56},{-12,-56}}, color={0,0,127}));
+  connect(Iu.y, minIu.u1)
+    annotation (Line(points={{-18,-40},{-14,-40},{-14,-84},{-12,-84}}, color={0,0,127}));
+  connect(conNegEps.y, minIu.u2)
+    annotation (Line(points={{-18,-100},{-14,-100},{-14,-96},{-12,-96}}, color={0,0,127}));
+  connect(minIu.y, swiIu.u1)
+    annotation (Line(points={{12,-90},{18,-90},{18,-32},{23,-32}}, color={0,0,127}));
+  connect(lesZer.y, swiIu.u2)
+    annotation (Line(points={{12,-20},{20,-20},{20,-40},{23,-40}}, color={255,0,255}));
+  connect(maxIu.y, swiIu.u3)
+    annotation (Line(points={{12,-50},{18,-50},{18,-48},{23,-48}}, color={0,0,127}));
+  connect(swiIu.y, divIyIu.u2)
+    annotation (Line(points={{47,-40},{50,-40},{50,-6},{58,-6}}, color={0,0,127}));
   connect(gaiOnyHig.u, tOn) annotation (Line(points={{-82,0},{-120,0}},
           color={0,0,127}));
   connect(gaiOnyHig.y, Iu.u1) annotation (Line(points={{-58,0},{-50,0},{-50,-34},
@@ -89,6 +124,12 @@ equation
           textColor={0,0,255})}), Diagram(coordinateSystem(preserveAspectRatio=false)),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced constant offset on <code>Iu</code> with a sign-preserving magnitude guard to prevent division by zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 1, 2022, by Sen Huang:<br/>
 First implementation.<br/>

@@ -120,6 +120,12 @@ protected
     final k=1) if not need_heaPreCon
     "Constant one"
     annotation (Placement(transformation(extent={{-20,-50},{0,-30}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant maxTowSpe(
+    final k=1) "Maximum tower fan speed"
+    annotation (Placement(transformation(extent={{40,50},{60,70}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zerSpe(
+    final k=0) "Zero fan speed"
+    annotation (Placement(transformation(extent={{40,-30},{60,-10}})));
 
 equation
   connect(TConWatRet, conPID.u_m)
@@ -134,8 +140,8 @@ equation
     annotation (Line(points={{-58,120},{-20,120},{-20,84},{78,84}}, color={0,0,127}));
   connect(one.y, CWRTSpd.x2)
     annotation (Line(points={{22,60},{40,60},{40,76},{78,76}}, color={0,0,127}));
-  connect(one.y, CWRTSpd.f2)
-    annotation (Line(points={{22,60},{40,60},{40,72},{78,72}}, color={0,0,127}));
+  connect(maxTowSpe.y, CWRTSpd.f2)
+    annotation (Line(points={{62,60},{70,60},{70,72},{78,72}}, color={0,0,127}));
   connect(uChi, swi1.u2)
     annotation (Line(points={{-140,-80},{-62,-80}}, color={255,0,255}));
   connect(one1.y, swi1.u3)
@@ -156,8 +162,8 @@ equation
       color={0,0,127}));
   connect(anyProOn.y, swi.u2)
     annotation (Line(points={{-38,0},{78,0}}, color={255,0,255}));
-  connect(zer.y, swi.u3)
-    annotation (Line(points={{22,120},{60,120},{60,-8},{78,-8}},
+  connect(zerSpe.y, swi.u3)
+    annotation (Line(points={{62,-20},{70,-20},{70,-8},{78,-8}},
       color={0,0,127}));
   connect(fanSpe.y, swi.u1)
     annotation (Line(points={{42,-80},{50,-80},{50,8},{78,8}}, color={0,0,127}));
@@ -224,6 +230,12 @@ receive the same speed signal.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Decoupled maximum fan speed <code>1</code> and off fan speed <code>0</code> from controller output limits <code>yMax</code> and <code>yMin</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>
 First implementation.

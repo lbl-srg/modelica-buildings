@@ -104,7 +104,7 @@ protected
     "Check if it is in occupied, warm-up, or setback mode"
     annotation (Placement(transformation(extent={{0,-120},{20,-100}})));
   Buildings.Controls.OBC.CDL.Reals.Add add2
-    "Sum of minimum flow and cooling maximum flow"
+    "Sum of active minimum flow and active heating maximum flow"
     annotation (Placement(transformation(extent={{20,-60},{40,-40}})));
   Buildings.Controls.OBC.CDL.Utilities.Assert assMes(
     final message="Warning: the sum of minimum flow and heating maximum flow is greater than the cooling maximum flow.")
@@ -112,15 +112,14 @@ protected
     annotation (Placement(transformation(extent={{100,0},{120,20}})));
   Buildings.Controls.OBC.CDL.Reals.Greater gre(
     final h=floHys)
-    "Check if cooling maximum is greater than the sum of minimum and heating maximum flow"
+    "Check if the sum of active minimum and active heating maximum flow exceeds cooling maximum flow"
     annotation (Placement(transformation(extent={{60,0},{80,20}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant heaMax(
-    final k=VHeaMax_flow)
-    "Heating maximum flow"
-    annotation (Placement(transformation(extent={{-20,-80},{0,-60}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notGre
+    "Negate exceedance check for assertion"
+    annotation (Placement(transformation(extent={{82,22},{96,36}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant cooMax(
-    final k=VCooMax_flow)
-    "Cooling maximum flow"
+    final k=VCooMax_flow + 0.5*floHys)
+    "Cooling maximum flow with tolerance"
     annotation (Placement(transformation(extent={{0,0},{20,20}})));
   Buildings.Controls.OBC.CDL.Logical.Or or2
     "Check if it is in occupied, cooldown, or setup mode"
@@ -170,16 +169,18 @@ equation
           {-2,-118}}, color={255,0,255}));
   connect(heaMaxFlo.y, VActHeaMax_flow)
     annotation (Line(points={{122,-110},{160,-110}}, color={0,0,127}));
-  connect(heaMax.y, add2.u2) annotation (Line(points={{2,-70},{10,-70},{10,-56},
-          {18,-56}}, color={0,0,127}));
-  connect(cooMax.y, gre.u1)
-    annotation (Line(points={{22,10},{58,10}}, color={0,0,127}));
-  connect(add2.y, gre.u2) annotation (Line(points={{42,-50},{50,-50},{50,2},{58,
+  connect(heaMaxFlo.y, add2.u2) annotation (Line(points={{122,-110},{130,-110},{
+          130,-70},{10,-70},{10,-56},{18,-56}}, color={0,0,127}));
+  connect(add2.y, gre.u1) annotation (Line(points={{42,-50},{50,-50},{50,10},{58,
+          10}}, color={0,0,127}));
+  connect(cooMax.y, gre.u2) annotation (Line(points={{22,10},{40,10},{40,2},{58,
           2}}, color={0,0,127}));
-  connect(gre.y, assMes.u)
-    annotation (Line(points={{82,10},{98,10}}, color={255,0,255}));
-  connect(VOccMin_flow, add2.u1) annotation (Line(points={{-160,84},{-50,84},{-50,
-          -44},{18,-44}}, color={0,0,127}));
+  connect(gre.y, notGre.u)
+    annotation (Line(points={{82,10},{82,29}}, color={255,0,255}));
+  connect(notGre.y, assMes.u)
+    annotation (Line(points={{97,29},{98,29},{98,10}}, color={255,0,255}));
+  connect(pro.y, add2.u1) annotation (Line(points={{122,90},{130,90},{130,60},{
+          -50,60},{-50,-44},{18,-44}}, color={0,0,127}));
   connect(or3.y, or2.u1)
     annotation (Line(points={{22,140},{38,140}}, color={255,0,255}));
   connect(or2.y, actCooMax.u)
@@ -252,6 +253,12 @@ than the cooling maximum (<code>VCooMax_flow</code>) to avoid oversupplying the 
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Evaluated the diffuser oversupply warning using active setpoints <code>VActMin_flow</code> and <code>VActHeaMax_flow</code>, and allowed equality with <code>VCooMax_flow</code> without triggering a warning.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

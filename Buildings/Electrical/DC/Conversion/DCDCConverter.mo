@@ -15,13 +15,16 @@ model DCDCConverter "DC DC converter"
   Modelica.Units.SI.Power LossPower "Loss power";
 protected
   parameter Real conversionFactor = VLow/VHigh
-    "Ratio of high versus low voltage";
+    "Ratio of low versus high voltage";
   Modelica.Units.SI.Current i1;
   Modelica.Units.SI.Current i2;
   Modelica.Units.SI.Voltage v1;
   Modelica.Units.SI.Voltage v2;
   Modelica.Units.SI.Power P_p "Power at terminal p";
   Modelica.Units.SI.Power P_n "Power at terminal n";
+initial equation
+  assert(abs(VHigh) > 0 and abs(VLow) > 0,
+    "Nominal voltages VHigh and VLow must be non-zero.");
 equation
   Connections.potentialRoot(terminal_n.theta);
   Connections.potentialRoot(terminal_p.theta);
@@ -55,10 +58,10 @@ equation
 
   // Symmetric and linear version
   LossPower = P_p + P_n;
-  if i_n >=0 then
-    i_p = i_n/conversionFactor/(eta - 2);
+  if P_n >= P_p then
+    i_p = -eta*i_n/conversionFactor;
   else
-    i_n = conversionFactor*i_p/(eta - 2);
+    i_n = -eta*conversionFactor*i_p;
   end if;
 
   annotation ( Icon(coordinateSystem(preserveAspectRatio=false,
@@ -140,20 +143,33 @@ equation
     Documentation(info="<html>
 <p>
 This is a DC/DC converter, based on a power balance between the two DC sides.
-The parameter <i>conversionFactor</i> defines the ratio between the two averaged DC voltages.
-The loss of the converter is proportional to the power transmitted at the second DC side.
+The parameters <code>VHigh</code> and <code>VLow</code> define the ratio
+<code>VLow/VHigh</code> between the secondary and primary DC voltages.
+The loss of the converter is proportional to the input power entering the converter.
 The parameter <code>eta</code> is the efficiency of the transfer.
 The loss is computed as
+</p>
 <p align=\"center\" style=\"font-style:italic;\">
 P<sub>loss</sub> = (1-&eta;) P<sub>DC</sub>,
 </p>
 <p>
-where <i>P<sub>DC</sub></i> is the power transmitted. This model is symmetric and the power
+where <i>P<sub>DC</sub></i> is the input power entering the converter. This model is symmetric and the power
 can be transmitted in both directions. The loss is computed depending on the direction
 of the power flow.
+The parameters <code>ground_1</code> and <code>ground_2</code> ground the
+negative conductor on sides 1 and 2, respectively, and should be set to
+<code>false</code> on any side that already has an external ground reference.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected current conversion equation so converter efficiency equals
+<code>eta</code> in both power flow directions, asserted non-zero
+<code>VHigh</code> and <code>VLow</code>, and documented grounding parameters.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 19, 2015, by Michael Wetter:<br/>
 Removed redeclaration of phase system in <code>Terminal_n</code> and

@@ -5,19 +5,22 @@ model FlowSetpoint
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.MinimumFlowBypass.FlowSetpoint
     staUp(
     nChi=3,
-    byPasSetTim=1.5)
+    byPasSetTim=1.5,
+    minFloSet={0.004, 0.005, 0.006})
     "Minimum flow setpoint when there is stage up command"
     annotation (Placement(transformation(extent={{120,170},{140,190}})));
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.MinimumFlowBypass.FlowSetpoint
     onOffStaUp(
     nChi=3,
-    byPasSetTim=1.5)
+    byPasSetTim=0.8,
+    minFloSet={0.004, 0.005, 0.006})
     "Minimum flow setpoint when there is stage up command and the change requires one chiller off and another chiller on"
     annotation (Placement(transformation(extent={{120,-10},{140,10}})));
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.MinimumFlowBypass.FlowSetpoint
     staDow(
     nChi=3,
-    byPasSetTim=1.5)
+    byPasSetTim=1.5,
+    minFloSet={0.004, 0.005, 0.006})
     "Minimum flow setpoint when there is stage down command"
     annotation (Placement(transformation(extent={{120,-170},{140,-150}})));
 
@@ -51,7 +54,7 @@ protected
     "Have chiller on/off during the stage change"
     annotation (Placement(transformation(extent={{-140,-70},{-120,-50}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Pulse enaNexChi(
-    final width=0.8,
+    final width=0.6,
     final period=4)
     "Enable next chiller"
     annotation (Placement(transformation(extent={{-140,-30},{-120,-10}})));
@@ -79,6 +82,17 @@ protected
     final k={true,true,false})
     "Current chiller status"
     annotation (Placement(transformation(extent={{-40,130},{-20,150}})));
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant chiStaPost[3](
+    final k={true,false,true})
+    "Post-switch chiller status for on-off stage up"
+    annotation (Placement(transformation(extent={{-40,30},{-20,50}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator repSubCha(
+    final nout=3)
+    "Replicate sub-process status"
+    annotation (Placement(transformation(extent={{0,10},{20,30}})));
+  Buildings.Controls.OBC.CDL.Logical.Switch swiChi[3]
+    "Chiller status for on-off stage up"
+    annotation (Placement(transformation(extent={{40,10},{60,30}})));
 
 equation
   connect(noOnOff.y, staUp.uOnOff)
@@ -149,8 +163,19 @@ equation
   connect(chiSta.y, staUp.uChi)
     annotation (Line(points={{-18,140},{80,140},{80,184},{118,184}},
       color={255,0,255}));
-  connect(chiSta.y, onOffStaUp.uChi)
-    annotation (Line(points={{-18,140},{80,140},{80,4},{118,4}},
+  connect(not3.y, repSubCha.u)
+    annotation (Line(points={{-78,-20},{-10,-20},{-10,20},{-2,20}},
+      color={255,0,255}));
+  connect(chiStaPost.y, swiChi.u1)
+    annotation (Line(points={{-18,40},{30,40},{30,28},{38,28}},
+      color={255,0,255}));
+  connect(repSubCha.y, swiChi.u2)
+    annotation (Line(points={{22,20},{38,20}}, color={255,0,255}));
+  connect(chiSta.y, swiChi.u3)
+    annotation (Line(points={{-18,140},{30,140},{30,12},{38,12}},
+      color={255,0,255}));
+  connect(swiChi.y, onOffStaUp.uChi)
+    annotation (Line(points={{62,20},{80,20},{80,4},{118,4}},
       color={255,0,255}));
   connect(chiSta.y, staDow.uChi)
     annotation (Line(points={{-18,140},{80,140},{80,-156},{118,-156}},
@@ -202,12 +227,12 @@ with one chiller being enabled and another chiller being disabled.
 </p>
 <ul>
 <li>
-For instance <code>staUp</code>, the plant stages up at moment 1 second,
+For instance <code>staUp</code>, the plant stages up at moment 1 second.
 It stages up from chiller 1 and 2, to also enable chiller 3.
 When in the staging process, all the up devices have been controlled
 <code>uUpsDevSta=true</code> at 1.2 seconds, the minimum flow
-setpoint changes from 0.01 m3/s (sum of minimum flow of chiller 1 and 2)
-to 0.015 m3/s (sum of the minimum flow of all chillers). The staging process
+setpoint changes from 0.01 m3/s (for chillers 1 and 2)
+to 0.018 m3/s (for chillers 1, 2, and 3). The staging process
 takes 1.5 seconds (<code>byPasSetTim</code>).
 </li>
 <li>
@@ -215,24 +240,30 @@ For instance <code>onOffStaUp</code>, the plant stages up at moment 1 second.
 It enables chiller 3 and disables chiller 2.
 When in the staging process, all the up devices have been controlled
 <code>uUpsDevSta=true</code> at 1.2 seconds, the minimum flow
-setpoint changes from 0.01 m3/s (sum of minimum flow of chiller 1 and 2)
-to 0.015 m3/s (sum of the minimum flow of all chillers) at 2.7 seconds.
-When the chiller staging process are done (<code>uSubCha=true</code>), the
-minimum flow setpoint changes back to 0.01 m3/s (sum of minimum flow of
-chiller 1 and 3).
+setpoint ramps from 0.01 m3/s (for chillers 1 and 2)
+to 0.018 m3/s (for chillers 1, 2, and 3) at 2.0 seconds.
+When the chiller switching process is done (<code>uSubCha=true</code>) at 2.4 seconds,
+<code>uChi</code> switches to chillers 1 and 3 and the minimum flow setpoint ramps
+to 0.012 m3/s (for chillers 1 and 3) at 3.2 seconds.
 </li>
 <li>
 For instance <code>staDow</code>, the plant stages down at moment 1 second.
 It stages down from chiller 1 and 2, to disable chiller 2.
 When in the staging process, all the up devices have been controlled
 <code>uUpsDevSta=true</code> at 1.2 seconds, the minimum flow
-setpoint changes from 0.01 m3/s (sum of minimum flow of chiller 1 and 2)
-to 0.005 m3/s (the minimum flow of chiller 1). The staging process
+setpoint changes from 0.01 m3/s (for chillers 1 and 2)
+to 0.004 m3/s (the minimum flow of chiller 1). The staging process
 takes 1.5 seconds (<code>byPasSetTim</code>).
 </li>
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used distinct <code>minFloSet</code> values across chillers and switched <code>onOffStaUp.uChi</code> to chillers 1 and 3 when <code>uSubCha</code> becomes <code>true</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 28, 2019, by Jianjun Hu:<br/>
 First implementation.

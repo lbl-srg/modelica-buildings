@@ -27,6 +27,10 @@ block Proof "Verify two boolean inputs"
         iconTransformation(extent={{100,-70},{140,-30}})));
 
 protected
+  final parameter Real adjustedFeedbackDelay(
+    final quantity="Time",
+    final unit="s")=max(feedbackDelay, debounce)
+    "Adjusted feedback delay";
   Buildings.Controls.OBC.CDL.Logical.Or valInp
     "Output true if the input becomes stable after the delay time"
     annotation (Placement(transformation(extent={{-140,170},{-120,190}})));
@@ -36,8 +40,8 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Or pasDel
     "Output true if the feedback checking time has passed"
     annotation (Placement(transformation(extent={{-142,-10},{-122,10}})));
-  Buildings.Controls.OBC.CDL.Logical.Or cheDif
-    "Output true if the measured input is stable, or the feedback checking time has passed"
+  Buildings.Controls.OBC.CDL.Logical.And cheDif
+    "Output true if the measured input is stable and the feedback delay has passed"
     annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
   Buildings.Controls.OBC.CDL.Logical.And botTru
     "Output true if both valid measured input and the setpoint input are true"
@@ -69,7 +73,8 @@ protected
     "Output true if the setpoint input is false but the valid measured input is true"
     annotation (Placement(transformation(extent={{80,-200},{100,-180}})));
   Buildings.Controls.OBC.CDL.Logical.TrueDelay delChe1(
-    final delayTime=feedbackDelay + debounce)
+    final delayTime=adjustedFeedbackDelay,
+    final delayOnInit=true)
     "Delay the difference check"
     annotation (Placement(transformation(extent={{-180,-50},{-160,-30}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger booToInt
@@ -95,7 +100,8 @@ protected
     "Output true if there is no stable measured input"
     annotation (Placement(transformation(extent={{160,110},{180,130}})));
   Buildings.Controls.OBC.CDL.Logical.TrueDelay delChe2(
-    final delayTime=feedbackDelay + debounce)
+    final delayTime=adjustedFeedbackDelay,
+    final delayOnInit=true)
     "Delay the difference check"
     annotation (Placement(transformation(extent={{-220,-10},{-200,10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant conFal(
@@ -112,7 +118,7 @@ protected
     "Output true if there is no stable measured input"
     annotation (Placement(transformation(extent={{160,-130},{180,-110}})));
   Buildings.Controls.OBC.CDL.Logical.Timer pasDeb(
-    final t=feedbackDelay + debounce)
+    final t=adjustedFeedbackDelay + debounce)
     "Check if the debounce time has passed"
     annotation (Placement(transformation(extent={{-40,140},{-20,160}})));
   Buildings.Controls.OBC.CDL.Logical.Latch holTru
@@ -124,8 +130,11 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Or equInp
     "Output true if the measured input equal to the set point"
     annotation (Placement(transformation(extent={{20,10},{40,30}})));
-  Buildings.Controls.OBC.CDL.Logical.Edge samInpEdg
-    "Output a rising edge when both inputs are same"
+  Buildings.Controls.OBC.CDL.Logical.Or clrFal
+    "Clear locked-false latch when inputs match or locked-true condition holds"
+    annotation (Placement(transformation(extent={{160,10},{180,30}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrTru
+    "Clear locked-true latch when inputs match or locked-false condition holds"
     annotation (Placement(transformation(extent={{160,-30},{180,-10}})));
   Buildings.Controls.OBC.CDL.Logical.And valEqu
     "Output true if the measured input is valid and equal to the set point"
@@ -232,9 +241,9 @@ equation
           20},{18,20}},  color={255,0,255}));
   connect(equSta.y, equInp.u2) annotation (Line(points={{-38,-130},{-10,-130},{-10,
           12},{18,12}},  color={255,0,255}));
-  connect(samInpEdg.y, holTru.clr) annotation (Line(points={{182,-20},{190,-20},
+  connect(clrFal.y, holTru.clr) annotation (Line(points={{182,20},{190,20},
           {190,114},{198,114}}, color={255,0,255}));
-  connect(samInpEdg.y, holTru1.clr) annotation (Line(points={{182,-20},{190,-20},
+  connect(clrTru.y, holTru1.clr) annotation (Line(points={{182,-20},{190,-20},
           {190,-126},{198,-126}}, color={255,0,255}));
   connect(invInp.y, cheStaMea.u2)
     annotation (Line(points={{22,180},{80,180},{80,120},{158,120}}, color={255,0,255}));
@@ -246,8 +255,14 @@ equation
           {-10,172},{-2,172}}, color={255,0,255}));
   connect(equInp.y, valEqu.u1) annotation (Line(points={{42,20},{60,20},{60,-20},
           {118,-20}}, color={255,0,255}));
-  connect(valEqu.y, samInpEdg.u)
+  connect(valEqu.y, clrFal.u1) annotation (Line(points={{142,-20},{150,-20},{150,
+          20},{158,20}}, color={255,0,255}));
+  connect(cheDif2.y, clrFal.u2) annotation (Line(points={{142,-80},{154,-80},{154,
+          12},{158,12}}, color={255,0,255}));
+  connect(valEqu.y, clrTru.u1)
     annotation (Line(points={{142,-20},{158,-20}}, color={255,0,255}));
+  connect(cheDif1.y, clrTru.u2) annotation (Line(points={{142,150},{150,150},{150,
+          -28},{158,-28}}, color={255,0,255}));
   connect(valInp.y, valEqu.u2) annotation (Line(points={{-118,180},{-100,180},{-100,
           -28},{118,-28}}, color={255,0,255}));
 annotation (
@@ -401,8 +416,8 @@ problem.
 To use this block, proceed as follows:
 Set the parameter <code>feedbackDelay &ge; 0</code> to specify how long the
 feedback of the controlled device is allowed to take to report
-its measured operational signal <code>u_s</code>
-after a set point change <code>u_m</code>.
+its measured operational signal <code>u_m</code>
+after a set point change <code>u_s</code>.
 Set the parameter <code>debounce &ge; 0</code>
 to specify how long the measured
 signal <code>u_m</code> need to remain constant for it to be considered
@@ -419,20 +434,21 @@ to the outputs of this block.
 Any output being <code>true</code> indicates a problem.
 </p>
 <p>
-The block has two timers that each start whenever the corresponding input changes.
-One timer, called <code>feedbackDelay+debounce</code> timer, starts
-whenever the set point <code>u_s</code> change, and it runs for a time equal to
-<code>feedbackDelay+debounce</code>.
-The other timer, called <code>debounce</code> timer, starts whenever
+The block uses timers that start whenever the corresponding input changes.
+One timer, called the <code>feedbackDelay</code> timer, starts
+whenever the set point <code>u_s</code> changes, and it runs for a time equal to
+<code>max(feedbackDelay, debounce)</code>.
+A second timer, called the <code>debounce</code> timer, starts whenever
 the measured signal <code>u_m</code> changes, and it runs for a time equal to
 <code>debounce</code>.
-The block starts verifying the inputs whenever the <code>feedbackDelay+debounce</code> timer
-lapsed, or the <code>debounce</code> timer lapsed,
-(and hence the measurement is stable,) whichever is first.
+The block checks whether the two inputs are equal once both the <code>feedbackDelay</code> timer
+and the <code>debounce</code> timer have elapsed.
+A third timer runs for <code>max(feedbackDelay, debounce) + debounce</code> while <code>u_m</code> is unstable
+to detect an unstable measurement signal.
 </p>
 <p>
 Both outputs being <code>true</code> indicates that the measured signal <code>u_m</code>
-is not stable within <code>feedbackDelay+debounce</code> time.
+is not stable within <code>max(feedbackDelay, debounce) + debounce</code> time.
 Exactly one output being <code>true</code> indicates
 that the measured signal <code>u_m</code> is stable, but
 <code>u_s &ne; u_m</code>. In this case,
@@ -452,14 +468,13 @@ when it is commanded on.
 <h4>Detailed description</h4>
 <p>
 The block works as follows.
-Any change in set point <code>u_s</code> starts the <code>feedbackDelay+debounce</code> timer, and
+Any change in set point <code>u_s</code> starts the <code>feedbackDelay</code> timer, and
 any change in measured signal <code>u_m</code> starts the <code>debounce</code> timer.
 </p>
 <p>
-As soon as the <code>feedbackDelay+debounce</code> timer
-or the <code>debounce</code> timer lapsed,
-whichever happens first,
-the controller continuously performs these checks:
+Once the <code>feedbackDelay</code> timer has elapsed and <code>u_m</code> is stable,
+or if <code>u_m</code> remains unstable for <code>max(feedbackDelay, debounce) + debounce</code>,
+the controller performs these checks:
 </p>
 <ol>
 <li>
@@ -492,6 +507,14 @@ Else,<br/>
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>cheDif</code> from logical <code>Or</code> to logical <code>And</code>,
+enforced <code>max(feedbackDelay, debounce)</code> with <code>delayOnInit = true</code> on feedback delay timers,
+updated latch clearing logic for fault transitions, and revised documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 28, 2023, by Michael Wetter:<br/>
 Revised documentation.

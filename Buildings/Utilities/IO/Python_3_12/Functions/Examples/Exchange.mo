@@ -79,7 +79,7 @@ initial algorithm
     nIntRea=1,
     nStrWri=0,
     strWri={""});
-  assert((6-yI1[1]) < 1e-5, "Error in function i1_i1");
+  assert(abs(6-yI1[1]) == 0, "Error in function i1_i1");
 
   // In the call below, yR1 is a dummy variable, as exchange returns (Real[1], Integer[2])
   (yR1,yI2) := Buildings.Utilities.IO.Python_3_12.Functions.exchange(
@@ -110,7 +110,7 @@ initial algorithm
     nIntRea=0,
     nStrWri=0,
     strWri={""});
-  assert(abs(yR2[1]-0.6) + abs(yI2[2]-4) < 1E-5, "Error in function r1i1_r2");
+  assert(abs(yR2[1]-0.6) + abs(yR2[2]-4) < 1E-5, "Error in function r1i1_r2");
 
   // From Modelica, write a number to a text file, and from Python, read the text file
   // and return the number.
@@ -161,6 +161,12 @@ the simulation if the return value is different from the expected value.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected unit test assertions for <code>i1_i1</code> and <code>r1i1_r2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>
 Updated to Python 3.12.

@@ -1,26 +1,27 @@
 within Buildings.Electrical.AC.OnePhase.Storage;
 model Battery "Simple model of a battery"
- extends Buildings.Electrical.Interfaces.PartialAcDcParameters;
+  extends Buildings.Electrical.Interfaces.PartialAcDcParameters(
+    eta_DCAC(min=Modelica.Constants.eps));
  replaceable package PhaseSystem =
       Buildings.Electrical.PhaseSystems.OnePhase constrainedby
     Buildings.Electrical.PhaseSystems.PartialPhaseSystem "Phase system"
     annotation (choicesAllMatching=true);
   parameter Modelica.Units.SI.Efficiency etaCha(max=1) = 0.9
     "Efficiency during charging";
-  parameter Modelica.Units.SI.Efficiency etaDis(max=1) = 0.9
+  parameter Modelica.Units.SI.Efficiency etaDis(min=Modelica.Constants.eps, max=1) = 0.9
     "Efficiency during discharging";
   parameter Real SOC_start(start=0.1) "Initial charge";
-  parameter Modelica.Units.SI.Energy EMax(min=0, displayUnit="kW.h")
+  parameter Modelica.Units.SI.Energy EMax(min=Modelica.Constants.eps, displayUnit="kW.h")
     "Maximum available charge";
-  parameter Modelica.Units.SI.Voltage V_nominal(start=110)
-    "Nominal voltage (V_nominal >= 0)";
+  parameter Modelica.Units.SI.Voltage V_nominal(min=Modelica.Constants.eps, start=110)
+    "Nominal voltage (V_nominal > 0)";
   parameter Boolean linearized=false
     "If =true introduce a linearization in the load";
   parameter Buildings.Electrical.Types.InitMode initMode(
-  min=Buildings.Electrical.Types.InitMode.zero_current,
-  max=Buildings.Electrical.Types.InitMode.linearized) = Buildings.Electrical.Types.InitMode.zero_current
-    "Initialization mode for homotopy operator"  annotation(Dialog(tab = "Initialization"));
- Modelica.Blocks.Interfaces.RealInput P(unit="W")
+    min=Buildings.Electrical.Types.InitMode.zero_current,
+    max=Buildings.Electrical.Types.InitMode.linearized) = Buildings.Electrical.Types.InitMode.linearized
+    "Initialization mode for homotopy operator" annotation(Dialog(tab = "Initialization"));
+  Modelica.Blocks.Interfaces.RealInput P(unit="W")
     "Power stored in battery (if positive), or extracted from battery (if negative)"
     annotation (Placement(transformation(extent={{-20,-20},{20,20}},
         rotation=270,
@@ -28,7 +29,7 @@ model Battery "Simple model of a battery"
         iconTransformation(extent={{-20,-20},{20,20}},
         rotation=270,
         origin={0,100})));
-  Modelica.Blocks.Interfaces.RealOutput SOC "State of charge"
+  Modelica.Blocks.Interfaces.RealOutput SOC(unit="1") "State of charge"
     annotation (Placement(transformation(extent={{100,50},{120,70}})));
   replaceable Buildings.Electrical.AC.OnePhase.Interfaces.Terminal_p
      terminal "Generalized terminal"
@@ -41,18 +42,15 @@ protected
     final etaCha=etaCha,
     final etaDis=etaDis) "Charge model"
     annotation (Placement(transformation(extent={{40,50},{60,70}})));
-  replaceable Buildings.Electrical.AC.OnePhase.Loads.Resistive bat
-    constrainedby Buildings.Electrical.Interfaces.Load(
-    final initMode = initMode,
-    final mode=Buildings.Electrical.Types.Load.VariableZ_P_input,
-    final V_nominal=V_nominal,
-    final linearized=linearized) "Power exchanged with battery pack"
+  replaceable Buildings.Electrical.AC.OnePhase.Loads.Resistive bat(
+    initMode = initMode, mode = Buildings.Electrical.Types.Load.VariableZ_P_input, V_nominal = V_nominal, linearized = linearized)
+    constrainedby Buildings.Electrical.Interfaces.Load(initMode = initMode, mode = Buildings.Electrical.Types.Load.VariableZ_P_input, V_nominal = V_nominal, linearized = linearized) "Power exchanged with battery pack"
     annotation (Placement(transformation(extent={{40,-10},{60,10}})));
   Modelica.Blocks.Math.Gain gain(final k=-1)
     "Gain that invert sign of the power (P<0 -> the load is consumed)"
     annotation (Placement(transformation(extent={{20,10},{40,30}})));
 
-  Modelica.Blocks.Math.Gain acdc_con_dis(final k = 2 - eta_DCAC)
+  Modelica.Blocks.Math.Gain acdc_con_dis(final k=1/eta_DCAC)
     "Losses when P < 0"
     annotation (Placement(transformation(extent={{-68,10},{-48,30}})));
   Buildings.Utilities.Math.Splice spl(deltax=1e-2)
@@ -176,10 +174,22 @@ be written to the simulation log file.
 The model also does not limit the current through the battery. The user should
 provide a control so that only a reasonable amount of power is exchanged,
 and that the state of charge remains between zero and one.
+Reactive power exchanged at the AC terminal is zero, so inherited parameter
+<code>pf</code> is not used.
 </p>
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Passed load modifiers directly on <code>bat</code> so power is exchanged at the
+AC terminal, corrected discharge conversion gain <code>acdc_con_dis.k</code> to
+<code>1/eta_DCAC</code>, and added positive lower bounds on
+<code>eta_DCAC</code>, <code>etaDis</code>, <code>EMax</code>, and
+<code>V_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2021, by Michael Wetter:<br/>
 Corrected wrong unit string.<br/>

@@ -55,7 +55,7 @@ block MixingValveControl
     final k=k,
     final Ti=Ti,
     final yMax=1,
-    final yMin=-1,
+    final yMin=0,
     final reverseActing=true,
     final y_reset=0)
     if typDis == Buildings.DHC.Loads.BaseClasses.Types.DistributionType.ChangeOver
@@ -65,8 +65,8 @@ block MixingValveControl
     controllerType=Buildings.Controls.OBC.CDL.Types.SimpleController.PI,
     final k=k,
     final Ti=Ti,
-    final yMax=1,
-    final yMin=-1,
+    final yMax=if typDis == Buildings.DHC.Loads.BaseClasses.Types.DistributionType.ChilledWater then 0 else 1,
+    final yMin=if typDis == Buildings.DHC.Loads.BaseClasses.Types.DistributionType.HeatingWater then 0 else -1,
     final reverseActing=true)
     if typDis <> Buildings.DHC.Loads.BaseClasses.Types.DistributionType.ChangeOver
     "PI controller tracking supply temperature"
@@ -93,6 +93,20 @@ block MixingValveControl
     "Evaluate the integer input u to check if its value changes"
     annotation (Placement(transformation(extent={{-80,70},{-60,90}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Reals.Switch swiSet(
+    y(final unit="K",
+      displayUnit="degC"))
+    if typDis == Buildings.DHC.Loads.BaseClasses.Types.DistributionType.ChangeOver
+    "Set point switch for change-over mode"
+    annotation (Placement(transformation(extent={{-100,-56},{-86,-42}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiMes(
+    y(final unit="K",
+      displayUnit="degC"))
+    if typDis == Buildings.DHC.Loads.BaseClasses.Types.DistributionType.ChangeOver
+    "Measurement switch for change-over mode"
+    annotation (Placement(transformation(extent={{-100,-86},{-86,-72}})));
+
 equation
   connect(modChaOve,toBoo.u)
     annotation (Line(points={{-120,80},{-90,80},{-90,40},{-12,40}},color={255,127,0}));
@@ -110,18 +124,35 @@ equation
     annotation (Line(points={{-48,-60},{-20,-60},{-20,-46},{-12,-46}},color={0,0,127}));
   connect(negPar.y,opp.u)
     annotation (Line(points={{12,-40},{18,-40}},color={0,0,127}));
-  connect(resConTSup.u_s,TSupSet)
-    annotation (Line(points={{-72,-60},{-90,-60},{-90,-20},{-120,-20}},color={0,0,127}));
-  connect(TSupMes,resConTSup.u_m)
-    annotation (Line(points={{-120,-90},{-60,-90},{-60,-72}},color={0,0,127}));
+  connect(TSupMes, swiSet.u1)
+    annotation (Line(points={{-120,-90},{-106,-90},{-106,-43.4},{-101.4,-43.4}}, color={0,0,127}));
+  connect(toBoo.y, swiSet.u2)
+    annotation (Line(points={{12,40},{20,40},{20,56},{-104,56},{-104,-49},{-101.4,-49}}, color={255,0,255}));
+  connect(TSupSet, swiSet.u3)
+    annotation (Line(points={{-120,-20},{-108,-20},{-108,-54.6},{-101.4,-54.6}}, color={0,0,127}));
+  connect(swiSet.y, resConTSup.u_s)
+    annotation (Line(points={{-84.6,-49},{-78,-49},{-78,-60},{-72,-60}}, color={0,0,127}));
+  connect(TSupSet, swiMes.u1)
+    annotation (Line(points={{-120,-20},{-108,-20},{-108,-73.4},{-101.4,-73.4}}, color={0,0,127}));
+  connect(toBoo.y, swiMes.u2)
+    annotation (Line(points={{12,40},{20,40},{20,56},{-104,56},{-104,-79},{-101.4,-79}}, color={255,0,255}));
+  connect(TSupMes, swiMes.u3)
+    annotation (Line(points={{-120,-90},{-106,-90},{-106,-84.6},{-101.4,-84.6}}, color={0,0,127}));
+  connect(swiMes.y, resConTSup.u_m)
+    annotation (Line(points={{-84.6,-79},{-60,-79},{-60,-72}}, color={0,0,127}));
   connect(swi.y,yVal)
     annotation (Line(points={{92,0},{120,0}},color={0,0,127}));
   connect(modChaOve,cha.u)
     annotation (Line(points={{-120,80},{-82,80}},color={255,127,0}));
   connect(cha.y,resConTSup.trigger)
     annotation (Line(points={{-58,80},{-40,80},{-40,60},{-80,60},{-80,-76},{-66,-76},{-66,-72}},color={255,0,255}));
-  connect(opp.y,swi.u1)
-    annotation (Line(points={{42,-40},{50,-40},{50,8},{68,8}},color={0,0,127}));
+  if typDis == Buildings.DHC.Loads.BaseClasses.Types.DistributionType.ChangeOver then
+    connect(posPar.y, swi.u1)
+      annotation (Line(points={{12,-80},{50,-80},{50,8},{68,8}}, color={0,0,127}));
+  else
+    connect(opp.y, swi.u1)
+      annotation (Line(points={{42,-40},{50,-40},{50,8},{68,8}}, color={0,0,127}));
+  end if;
   connect(posPar.y,swi.u3)
     annotation (Line(points={{12,-80},{60,-80},{60,-8},{68,-8}},color={0,0,127}));
   connect(TSupSet,conTSup.u_s)
@@ -153,10 +184,10 @@ Change-over: the controller tracks either a minimum or a maximum
 supplied temperature depending on the actual value of the integer input
 <code>modChaOve</code> (1 for heating, 2 for cooling).
 The model instantiates only one PI block to limit the number of state
-variables in large models. Therefore the PI gain
-is independent from the change-over mode: the reverse action is modeled
-by taking the opposite value of the PI block output. Eventually the
-integral part is reset whenever the change-over mode is switched.
+variables in large models. Therefore, the PI gain
+is independent of the change-over mode, and the direct action in cooling mode is modeled
+by swapping the set point and measured temperature inputs to the PI block. The
+controller output is reset whenever the change-over mode switches.
 </li>
 </ul>
 <p>
@@ -168,6 +199,12 @@ for a simulation with change-over.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Restricted output limits of <code>conTSup</code> and <code>resConTSup</code> so anti-windup engages when <code>yVal</code> reaches zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>
 First implementation.

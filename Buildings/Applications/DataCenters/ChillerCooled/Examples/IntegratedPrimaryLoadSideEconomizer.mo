@@ -55,7 +55,11 @@ model IntegratedPrimaryLoadSideEconomizer
     annotation (Placement(transformation(extent={{-160,14},{-140,34}})));
 
   Modelica.Blocks.Sources.RealExpression cooLoaChi(
-    y=-chiWSE.port_a2.m_flow*4180*(chiWSE.TCHWSupWSE - TCHWSupSet.y))
+    y=-chiWSE.port_a2.m_flow*4180*(
+      (if cooModCon.y == Integer(
+        Buildings.Applications.DataCenters.Types.CoolingModes.FullMechanical)
+      then TCHWRet.T
+      else chiWSE.TCHWSupWSE) - TCHWSupSet.y))
     "Cooling load in chillers"
     annotation (Placement(transformation(extent={{-320,130},{-300,150}})));
 equation
@@ -229,6 +233,12 @@ are not implemented in this example.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used <code>TCHWRet.T</code> instead of <code>chiWSE.TCHWSupWSE</code> in <code>cooLoaChi</code> during full mechanical cooling mode when the waterside economizer is bypassed.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 16, 2022, by Michael Wetter:<br/>
 Corrected control to avoid cooling tower pumps to operate when plant is off, because

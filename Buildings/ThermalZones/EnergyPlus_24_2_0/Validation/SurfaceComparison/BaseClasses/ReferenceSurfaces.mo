@@ -17,7 +17,7 @@ model ReferenceSurfaces
 
   Buildings.ThermalZones.EnergyPlus_24_2_0.OutputVariable TGarAir(
     name="Zone Mean Air Temperature",
-    key="LIVING ZONE",
+    key="GARAGE ZONE",
     y(unit="K")) "Garage air temperature"
     annotation (Placement(transformation(extent={{-80,-20},{-60,0}})));
   Buildings.ThermalZones.EnergyPlus_24_2_0.OutputVariable TIntWalLivSur(
@@ -55,6 +55,12 @@ for some interior and exterior walls.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>key</code> of <code>TGarAir</code> from <code>LIVING ZONE</code> to <code>GARAGE ZONE</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 21, 2021, by Baptiste Ravache:<br/>
 First implementation.

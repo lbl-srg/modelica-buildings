@@ -23,12 +23,12 @@ model PartialPV "Base model for a PV system"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
 
 protected
-  Modelica.Blocks.Sources.RealExpression solarPower(y=A*fAct*eta*G)
+  Modelica.Blocks.Sources.RealExpression solarPower(y=A*fAct*eta*max(0, G))
     "Solar energy converted at the PV panel"
     annotation (Placement(transformation(extent={{91,-10},{71,10}})));
 
 equation
-  assert(solarPower.y>=0, "Solar power must be positive");
+  assert(G >= -1e-3, "Solar irradiation G must be non-negative.");
 
   annotation (
     Icon(coordinateSystem(
@@ -111,6 +111,13 @@ equation
           textString="P")}),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Clamped small negative solar irradiation undershoots in <code>solarPower</code>
+and added numerical tolerance on the non-negativity check of <code>G</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 7, 2019, by Michael Wetter:<br/>
 Removed connector between <code>solarPower.y</code> and <code>P</code>

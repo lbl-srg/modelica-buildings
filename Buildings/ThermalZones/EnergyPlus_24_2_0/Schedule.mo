@@ -75,6 +75,16 @@ protected
   Real yEP[nY]
     "Output of exchange function";
 
+  pure function passthrough
+    "Return u while preserving dependency on tNext for sorting"
+    input Real u "Value written to EnergyPlus";
+    input Real tNext "Next synchronization time from EnergyPlus";
+    output Real y "Value written to EnergyPlus";
+  algorithm
+    y := u;
+    annotation (Inline=false);
+  end passthrough;
+
 initial equation
   assert(
     not usePrecompiledFMU,
@@ -84,12 +94,17 @@ initial equation
     isSynchronized=building.isSynchronized);
 
 equation
+  if unit == Buildings.ThermalZones.EnergyPlus_24_2_0.Types.Units.HumidityAbsolute then
+    assert(
+      u < 1,
+      "In " + getInstanceName() + ": Absolute humidity mass fraction must be less than 1, received u = " + String(u) + ".");
+  end if;
   yEP=Buildings.ThermalZones.EnergyPlus_24_2_0.BaseClasses.exchange(
     adapter=adapter,
     nY=nY,
-    u={u,round(time,1E-3)},
+    u={if unit == Buildings.ThermalZones.EnergyPlus_24_2_0.Types.Units.HumidityAbsolute then u/(1 - u) else u, round(time,1E-3)},
     dummy=nObj);
-  y=yEP[1];
+  y=passthrough(u=u, tNext=yEP[1]);
   nObj=synBui.synchronize.done;
   annotation (
     defaultComponentName="sch",
@@ -186,6 +201,12 @@ will cause the value to be sent to EnergyPlus without any unit conversion.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed output <code>y</code> to return <code>u</code> while keeping its sorting dependency on <code>yEP</code>, and converted moist-air mass fraction <code>u</code> to dry-air humidity ratio when <code>unit</code> equals <code>HumidityAbsolute</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 18, 2021, by Michael Wetter:<br/>
 Refactor synchronization of constructors.<br/>

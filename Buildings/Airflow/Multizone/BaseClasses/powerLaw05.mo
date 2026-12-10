@@ -12,7 +12,7 @@ function powerLaw05
   input Real d "Polynomial coefficient";
   input Modelica.Units.SI.PressureDifference dp_turbulent(min=0)
     "Pressure difference where regularization starts";
-  input Modelica.Units.SI.PressureDifference sqrt_dp_turbulent(min=0)
+  input Real sqrt_dp_turbulent(min=0)
     "Square root of dp_turbulent (exposed as it usually is a parameter expression)";
   output Modelica.Units.SI.VolumeFlowRate V_flow "Volume flow rate";
 protected
@@ -77,6 +77,12 @@ Buildings.Airflow.Multizone.BaseClasses.powerLawFixedM</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed type of <code>sqrt_dp_turbulent</code> from <code>Modelica.Units.SI.PressureDifference</code> to <code>Real</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>
 First implementation.<br/>

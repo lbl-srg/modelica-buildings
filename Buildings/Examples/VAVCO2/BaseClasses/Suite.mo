@@ -202,8 +202,8 @@ equation
       points={{208,110},{208,120},{210,120},{210,120}},
       color={0,127,255},
       smooth=Smooth.None));
-  connect(pRoo.p, feeBac.u2) annotation (Line(
-      points={{255,150},{272,150},{272,162}},
+  connect(pRoo.p, feeBac.u1) annotation (Line(
+      points={{255,150},{240,150},{240,170},{264,170}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(roo50.portRoo2, pRoo.port) annotation (Line(
@@ -234,8 +234,8 @@ equation
       points={{208,90},{208,56},{208,56},{208,20},{200,20},{200,20}},
       color={0,127,255},
       smooth=Smooth.None));
-  connect(p, feeBac.u1) annotation (Line(
-      points={{-118,180},{240,180},{240,170},{264,170}},
+  connect(p, feeBac.u2) annotation (Line(
+      points={{-118,180},{272,180},{272,162}},
       color={0,0,127},
       smooth=Smooth.None));
   connect(dPRoo, feeBac.y) annotation (Line(
@@ -558,6 +558,12 @@ equation
 Model of a suite consisting of five rooms for the MIT system model.
 </p></html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Swapped connections to <code>feeBac</code> so that <code>dPRoo</code> outputs room pressure minus atmospheric pressure.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 12, 2019, by Michael Wetter:<br/>
 Removed control volume in all junctions, as this leads to much faster simulation

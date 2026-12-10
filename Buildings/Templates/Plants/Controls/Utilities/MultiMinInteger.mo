@@ -1,6 +1,6 @@
 within Buildings.Templates.Plants.Controls.Utilities;
 block MultiMinInteger "Output the minimum element of the input vector"
-  parameter Integer nin=nin
+  parameter Integer nin(min=0)=0
     "Size of input array"
     annotation (Evaluate=true,
     Dialog(connectorSizing=true),HideResult=true);
@@ -60,6 +60,13 @@ Outputs the minimum element of the input vector.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced circular default binding on <code>nin</code> with
+<code>nin(min=0)=0</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Refactored using CDL Elementary Blocks.

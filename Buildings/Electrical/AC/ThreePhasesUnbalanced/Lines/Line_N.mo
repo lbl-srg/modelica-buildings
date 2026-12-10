@@ -4,8 +4,10 @@ model Line_N "Model of an electrical line with neutral cable"
     terminal_p(phase(v(each nominal = V_nominal))),
     terminal_n(phase(v(each nominal = V_nominal))));
   extends Buildings.Electrical.Transmission.BaseClasses.PartialBaseLine(
-  V_nominal(start = 480),
-  commercialCable = Buildings.Electrical.Transmission.Functions.selectCable_low(P_nominal, V_nominal));
+    V_nominal(start = 480),
+    commercialCable = Buildings.Electrical.Transmission.Functions.selectCable_low(
+      P_nominal/sqrt(3),
+      V_nominal));
   OnePhase.Lines.TwoPortRL phase1(
     final useHeatPort=true,
     final T_ref=T_ref,
@@ -38,7 +40,25 @@ model Line_N "Model of an electrical line with neutral cable"
     final R=R,
     final L=L) "Impedance of the neutral cable"
     annotation (Placement(transformation(extent={{-10,-70},{10,-50}})));
+protected
+  OnePhase.Loads.Impedance cap_n[4](
+    each final inductive=false,
+    each final R=0,
+    each final C=C/2) if use_C and C > 0
+    "Shunt half-capacitance at terminal_n";
+  OnePhase.Loads.Impedance cap_p[4](
+    each final inductive=false,
+    each final R=0,
+    each final C=C/2) if use_C and C > 0
+    "Shunt half-capacitance at terminal_p";
 equation
+
+  if use_C and C > 0 then
+    for i in 1:4 loop
+      connect(terminal_n.phase[i], cap_n[i].terminal);
+      connect(terminal_p.phase[i], cap_p[i].terminal);
+    end for;
+  end if;
 
   connect(cableTemp.port, phase1.heatPort) annotation (Line(
       points={{-40,22},{-26,22},{-26,10},{6.66134e-16,10},{6.66134e-16,20}},
@@ -135,12 +155,22 @@ and provides functionalities to parametrize the values of <i>R</i>, <i>L</i> and
 using either commercial cables or default values.
 </p>
 <p>
-The resistance <i>R</i> and inductance <i>L</i> computed from
-<code>commercialCable</code> are single-conductor quantities assigned to each
-phase and neutral conductor.
+The resistance <i>R</i>, inductance <i>L</i>, and capacitance <i>C</i> computed
+from <code>commercialCable</code> are single-conductor quantities assigned to
+each phase and neutral conductor. When <code>use_C = true</code> and
+<code>C &gt; 0</code>, each conductor includes half of the shunt capacitance at
+each terminal.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Divided <code>P_nominal</code> by <code>sqrt(3)</code> in automatic three-phase
+cable selection and added conditional shunt capacitance when
+<code>use_C = true</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 5, 2026, by Michael Wetter:<br/>
 Passed single-conductor <code>R</code> and <code>L</code> directly to each

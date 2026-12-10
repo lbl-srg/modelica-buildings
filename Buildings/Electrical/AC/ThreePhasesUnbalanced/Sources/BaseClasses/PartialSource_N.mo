@@ -8,6 +8,8 @@ partial model PartialSource_N "Partial model for a three-phase AC unbalanced vol
     "Connector for three-phase unbalanced systems with neutral cable"
     annotation (Placement(transformation(extent={{90,-10},{110,10}})));
 equation
+  Connections.branch(terminal.phase[1].theta, terminal.phase[4].theta);
+  terminal.phase[1].theta = terminal.phase[4].theta;
 
   connect(ground.terminal, terminal.phase[4]) annotation (Line(
       points={{20,-40},{20,0},{100,0}},
@@ -24,6 +26,13 @@ The neutral cable is connected to the ground reference.
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added reference angle branch between <code>terminal.phase[1].theta</code> and
+<code>terminal.phase[4].theta</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 25, 2014, by Marco Bonvini:<br/>
 Revised model and documentation.

@@ -12,6 +12,7 @@ model HeatPumpHeatExchanger
     final TCon_nominal=THotWatSup_nominal,
     final TEva_nominal=TDisWatMin - dT_nominal,
     dT_nominal=dT_nominal,
+    heaPum(dTCon_nominal=THotWatSup_nominal - TColWat_nominal),
     final Q1_flow_nominal=QHotWat_flow_nominal,
     final allowFlowReversal1=allowFlowReversalBui,
     final allowFlowReversal2=allowFlowReversalSer,
@@ -120,16 +121,22 @@ Buildings.DHC.ETS.Combined.Subsystems.HeatPump</a>.
 The condensor water mass flow rate is computed based on the domestic hot water
 heating load (input <code>QReqHotWat_flow</code>) where the temperature of water is boosted from the
 domestic cold water temperature (input <code>TColWat</code>) to the desired domestic hot water
-distribution temperature (parameter <code>THotWatSup_nominal</code>), according
+distribution temperature (input <code>THotWatSupSet</code>), according
 to the following equation:
 <p align=\"center\" style=\"font-style:italic;\">
-<code>QReqHotWat_flow</code> = m&#775; cp (<code>THotWatSup_nominal</code> - <code>TColWat</code>)
+<code>QReqHotWat_flow</code> = m&#775; cp (<code>THotWatSupSet</code> - <code>TColWat</code>)
 </p>
 </li>
 </ul>
 </html>",
   revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set nominal condenser temperature lift <code>dTCon_nominal</code> of <code>proHotWat.heaPum</code> to <code>THotWatSup_nominal - TColWat_nominal</code> and updated <code>THotWatSupSet</code> in the documented load equation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 27, 2024, by David Blum:<br/>
 Update icon.<br/>

@@ -341,7 +341,7 @@ model FourPipe
       hWin={hWin},
       fFra={0.1},
       til={Buildings.Types.Tilt.Wall},
-      azi={Buildings.Types.Azimuth.N}),
+      azi={Buildings.Types.Azimuth.S}),
     nConPar=3,
     datConPar(
       layers={conFlo, conIntWal, conFur},
@@ -695,6 +695,12 @@ The room height is <i>2.74</i> meters.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected exterior wall and window azimuth of <code>MixedAir</code> from north to south.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 20, 2025, by Karthik Devaprasad:<br/>
 Updated PI controller parameters on controller instances. Added schematic of generic

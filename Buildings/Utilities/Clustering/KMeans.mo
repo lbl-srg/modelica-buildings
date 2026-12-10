@@ -24,6 +24,7 @@ protected
   Real inertia "Minimum inertia of the samples since first run";
   Integer id "Id of the random integer generator";
   Integer k_iter "Index of k-means iteration";
+  Integer k_try "Index of initial centroid selection attempt";
   Real min_dis "Minimum distance between a sample (or a centroid) and a cluster centroid";
   Real dis "Distance between a sample (or a centroid) and a cluster centroid";
   Integer n "Random integer";
@@ -41,12 +42,14 @@ algorithm
     old_centroids[1,:] := data[n,:];
     for i in 2:n_clusters loop
       min_dis := 0;
-      while min_dis < Modelica.Constants.eps loop
+      k_try := 0;
+      while min_dis <= 0 and k_try < max(max_iter, 10*n_samples) loop
+        k_try := k_try + 1;
         n := Modelica.Math.Random.Utilities.impureRandomInteger(id,1,n_samples);
         old_centroids[i,:] := data[n,:];
-        min_dis := Modelica.Math.Vectors.norm(old_centroids[i,:]-old_centroids[1,:], p=2)^2;
+        min_dis := Modelica.Math.Vectors.norm(old_centroids[i,:]-old_centroids[1,:], p=2);
         for j in 2:i-1 loop
-          dis := Modelica.Math.Vectors.norm(old_centroids[i,:]-old_centroids[j,:], p=2)^2;
+          dis := Modelica.Math.Vectors.norm(old_centroids[i,:]-old_centroids[j,:], p=2);
           min_dis := min(dis, min_dis);
         end for;
       end while;
@@ -54,9 +57,9 @@ algorithm
 
     // ---- k-means iterations
     k_iter := 0;
-    relDelta_centroids := 2*relTol;
-    absDelta_centroids := 2*absTol;
-    while k_iter < max_iter and (relDelta_centroids > relTol or absDelta_centroids > absTol) loop
+    relDelta_centroids := Modelica.Constants.inf;
+    absDelta_centroids := Modelica.Constants.inf;
+    while k_iter < max_iter and (relDelta_centroids > relTol and absDelta_centroids > absTol) loop
       k_iter := k_iter + 1;
 
       // Find centroid closest to each data point
@@ -132,6 +135,12 @@ modifying the constant <code>seed</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected convergence check in <code>while</code> loop to stop when either <code>relTol</code> or <code>absTol</code> is satisfied, and bounded initial centroid sampling while avoiding unscaled comparison of squared distances against <code>Modelica.Constants.eps</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 15, 2026, by Michael Wetter:<br/>
 Corrected computation of distance to use <code>new_centroids</code> instead of <code>centroids</code>

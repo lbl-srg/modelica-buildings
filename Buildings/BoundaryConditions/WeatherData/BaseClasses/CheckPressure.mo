@@ -10,7 +10,7 @@ block CheckPressure
     final quantity="Pressure",
     final unit="Pa") "Atmospheric pressure"
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
-  constant Modelica.Units.SI.Pressure PMin=3100 "Minimum allowed pressure";
+  constant Modelica.Units.SI.Pressure PMin=31000 "Minimum allowed pressure";
   constant Modelica.Units.SI.Pressure PMax=120000 "Maximum allowed pressure";
 equation
   pAtm = PIn;
@@ -25,6 +25,12 @@ This component ensures that the interpolated pressure is between <i>31,000</i> P
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>PMin</code> from 3,100 Pa to 31,000 Pa.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>
 Added <code>noEvent</code> and removed output connector.<br/>

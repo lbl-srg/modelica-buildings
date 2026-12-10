@@ -49,7 +49,7 @@ record HeatPump
   parameter Modelica.Units.SI.MassFlowRate mChiWat_flow_nominal(min=0, start=0)
     "CHW mass flow rate"
     annotation(Dialog(group="Nominal condition",
-      enable=typMod==Buildings.Templates.Components.Types.HeatPumpCapability.Reversible));
+      enable=typMod <> Buildings.Templates.Components.Types.HeatPumpCapability.HeatingOnly));
   parameter Modelica.Units.SI.PressureDifference dpChiWatPhp_nominal(start=0)
     "Pressure drop at design CHW mass flow rate"
     annotation(Dialog(group="Nominal condition",
@@ -65,20 +65,20 @@ record HeatPump
   parameter Modelica.Units.SI.HeatFlowRate capCoo_nominal(start=0)
     "Cooling capacity"
     annotation(Dialog(group="Nominal condition",
-      enable=typMod==Buildings.Templates.Components.Types.HeatPumpCapability.Reversible));
+      enable=typMod <> Buildings.Templates.Components.Types.HeatPumpCapability.HeatingOnly));
   parameter Modelica.Units.SI.Temperature TChiWatSup_nominal(min=253.15, start=
         Buildings.Templates.Data.Defaults.TChiWatSup)
     "(Lowest) CHW supply temperature"
     annotation(Dialog(group="Nominal condition",
-      enable=typMod==Buildings.Templates.Components.Types.HeatPumpCapability.Reversible));
+      enable=typMod <> Buildings.Templates.Components.Types.HeatPumpCapability.HeatingOnly));
   final parameter Modelica.Units.SI.Temperature TChiWatRet_nominal =
-    if typMod==Buildings.Templates.Components.Types.HeatPumpCapability.Reversible
+    if typMod <> Buildings.Templates.Components.Types.HeatPumpCapability.HeatingOnly
     then TChiWatSup_nominal + abs(capCoo_nominal) / cpChiWat_default /
       mChiWat_flow_nominal
     else Buildings.Templates.Data.Defaults.TChiWatRet
     "CHW return temperature"
     annotation(Dialog(group="Nominal condition",
-      enable=typMod==Buildings.Templates.Components.Types.HeatPumpCapability.Reversible));
+      enable=typMod <> Buildings.Templates.Components.Types.HeatPumpCapability.HeatingOnly));
   parameter Modelica.Units.SI.HeatFlowRate capHeaShc_nominal(start=0)
     "Heating capacity in SHC mode"
     annotation(Dialog(group="Nominal condition",
@@ -117,7 +117,7 @@ record HeatPump
         Buildings.Templates.Data.Defaults.TOutHpCoo)
     "OAT or source fluid supply temperature (condenser entering) in cooling mode"
     annotation(Dialog(group="Nominal condition",
-      enable=typMod==Buildings.Templates.Components.Types.HeatPumpCapability.Reversible));
+      enable=typMod <> Buildings.Templates.Components.Types.HeatPumpCapability.HeatingOnly));
   parameter Modelica.Units.SI.MassFlowRate mSouWwCoo_flow_nominal(min=0, start=
         mChiWat_flow_nominal)
     "Source fluid mass flow rate in cooling mode"
@@ -156,8 +156,8 @@ record HeatPump
     tabUppBou=[
       TSouHea_nominal - 10, THeaWatSup_nominal + 5;
       TSouHea_nominal + 20, THeaWatSup_nominal + 5],
-    use_TConOutForTab=false,
-    use_TEvaOutForTab=true)
+    use_TConOutForTab=true,
+    use_TEvaOutForTab=false)
     constrainedby Buildings.Fluid.HeatPumps.ModularReversible.Data.TableData2DLoadDep.GenericHeatPump
     "Performance data in heating mode – 2-pipe heat pump"
     annotation(Dialog(group="Performance data",
@@ -233,6 +233,15 @@ annotation(defaultComponentPrefixes="parameter",
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Enabled nominal chilled-water parameters and computed
+<code>TChiWatRet_nominal</code> for polyvalent heat pumps.
+Corrected default values of <code>perHea.use_TConOutForTab</code> and
+<code>perHea.use_TEvaOutForTab</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Added the <code>typMod</code> parameter and the performance data records

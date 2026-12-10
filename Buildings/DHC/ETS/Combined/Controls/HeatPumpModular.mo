@@ -213,6 +213,16 @@ model HeatPumpModular "Modular heat pump controller"
     y(final unit="K", displayUnit="degC"))
     "Offset to slightly decrease the set point"
     annotation (Placement(transformation(extent={{-270,-30},{-250,-10}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.Not notCoo
+    "True if cooling is not requested"
+    annotation (Placement(transformation(extent={{66,130},{76,140}})));
+  Buildings.Controls.OBC.CDL.Logical.Or heaDomOrNoCoo
+    "True if cooling is not requested or heating dominates"
+    annotation (Placement(transformation(extent={{84,130},{94,140}})));
+  Buildings.Controls.OBC.CDL.Logical.And selHea
+    "Select heating compressor control signal"
+    annotation (Placement(transformation(extent={{98,145},{108,155}})));
 equation
   connect(uCoo,heaOrCoo.u2)
     annotation (Line(points={{-300,120},{-194,120},{-194,182},{-142,182}},
@@ -242,8 +252,18 @@ equation
           70,150},{78,150}},   color={0,0,127}));
   connect(movAveCoo.y, heaDom.u2) annotation (Line(points={{62,120},{70,120},{
           70,142},{78,142}},   color={0,0,127}));
-  connect(heaDom.y, swi.u2)
-    annotation (Line(points={{102,150},{110,150}}, color={255,0,255}));
+  connect(uCoo, notCoo.u)
+    annotation (Line(points={{-300,120},{-184,120},{-184,135},{65,135}}, color={255,0,255}));
+  connect(notCoo.y, heaDomOrNoCoo.u1)
+    annotation (Line(points={{77,135},{83,135}}, color={255,0,255}));
+  connect(heaDom.y, heaDomOrNoCoo.u2)
+    annotation (Line(points={{102,150},{104,150},{104,131},{83,131}}, color={255,0,255}));
+  connect(hea.y, selHea.u1)
+    annotation (Line(points={{-158,200},{96,200},{96,150},{97,150}}, color={255,0,255}));
+  connect(heaDomOrNoCoo.y, selHea.u2)
+    annotation (Line(points={{95,135},{96,135},{96,146},{97,146}}, color={255,0,255}));
+  connect(selHea.y, swi.u2)
+    annotation (Line(points={{109,150},{110,150}}, color={255,0,255}));
   connect(conHea.y, swi.u1) annotation (Line(points={{12,150},{20,150},{20,186},
           {108,186},{108,158},{110,158}},      color={0,0,127}));
   connect(conCoo.y, swi.u3) annotation (Line(points={{12,100},{106,100},{106,
@@ -341,6 +361,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Conditioned mode selection switch <code>swi</code> on active heating and cooling requests <code>hea.y</code> and <code>uCoo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 15, 2025, by Michael Wetter:<br/>
 Refactored implementation.<br/>

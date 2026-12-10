@@ -109,7 +109,8 @@ model AirToWater
     if cfg.have_heaWat
     "Sum of HW plant requests from zone equipment"
     annotation(Placement(transformation(extent={{210,-90},{190,-70}})));
-  Buildings.Controls.OBC.CDL.Integers.MultiSum reqResHeaWatAirHan(nin=1)
+  Buildings.Controls.OBC.CDL.Integers.MultiSum reqResHeaWatAirHan(
+    final nin=nAirHan)
     if cfg.have_heaWat
     "Sum of HW reset requests from AHU"
     annotation(Placement(transformation(extent={{210,110},{190,130}})));
@@ -331,7 +332,7 @@ equation
     annotation(Line(points={{260,140},{240,140},{240,200},{212,200}},
       color={255,204,51},
       thickness=0.5));
-  connect(busAirHan.reqResHeaWat, reqResHeaWatAirHan.u[1:1])
+  connect(busAirHan.reqResHeaWat, reqResHeaWatAirHan.u)
     annotation(Line(points={{260,140},{240,140},{240,120},{212,120}},
       color={255,204,51},
       thickness=0.5));
@@ -513,6 +514,14 @@ annotation(defaultComponentName="ctl",
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Sized <code>reqResHeaWatAirHan</code> with <code>final nin=nAirHan</code> and
+connected <code>busAirHan.reqResHeaWat</code> to
+<code>reqResHeaWatAirHan.u</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Refactored for plants with polyvalent heat pumps.<br/>

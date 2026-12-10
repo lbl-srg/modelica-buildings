@@ -158,8 +158,10 @@ model HeatPumpModular "Base subsystem with modular heat recovery heat pump"
     final dTCon_nominal=dat.dTCon_nominal,
     final dTEva_nominal=dat.dTEva_nominal,
     final QHea_flow_nominal=dat.QHeaDes_flow_nominal,
-    final TConHea_nominal=dat.THeaConLvg_nominal,
-    final TEvaHea_nominal=dat.THeaEvaLvg_nominal,
+    final TConHea_nominal=if dat.datHea.use_TConOutForTab then dat.THeaConLvg_nominal
+      else dat.THeaConLvg_nominal - dat.dTCon_nominal,
+    final TEvaHea_nominal=if dat.datHea.use_TEvaOutForTab then dat.THeaEvaLvg_nominal
+      else dat.THeaEvaLvg_nominal + dat.dTEva_nominal,
     final TConCoo_nominal=dat.TCooConLvg_nominal,
     final TEvaCoo_nominal=dat.TCooEvaLvg_nominal,
     mCon_flow_nominal=dat.mCon_flow_nominal,
@@ -311,19 +313,19 @@ model HeatPumpModular "Base subsystem with modular heat recovery heat pump"
     annotation (Placement(transformation(extent={{-240,90},{-200,130}}),
         iconTransformation(extent={{-140,-40},{-100,0}})));
 
-  Fluid.Sensors.TemperatureTwoPort           senTHeaWatRet(
+  Fluid.Sensors.TemperatureTwoPort senTHeaWatRet(
     redeclare package Medium = Medium,
-    allowFlowReversal=true,
+    final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=dat.mCon_flow_nominal)
     "Return heating water temperature to heat pump"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={-170,60})));
-  Fluid.Sensors.TemperatureTwoPort           senTChiWatRet(
+  Fluid.Sensors.TemperatureTwoPort senTChiWatRet(
     redeclare package Medium = Medium,
-    allowFlowReversal=true,
-    final m_flow_nominal=dat.mCon_flow_nominal)
+    final allowFlowReversal=allowFlowReversal,
+    final m_flow_nominal=dat.mEva_flow_nominal)
     "Return chilled water temperature to chiller, prior to chiller valve"
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
@@ -691,6 +693,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Aligned <code>heaPum.TConHea_nominal</code> and <code>heaPum.TEvaHea_nominal</code> with performance table temperature axes, set <code>senTChiWatRet.m_flow_nominal</code> to <code>dat.mEva_flow_nominal</code>, and propagated <code>allowFlowReversal</code> to return sensors.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 27, 2024, by David Blum:<br/>
 Update icon and fix port orientation to align with convention.<br/>

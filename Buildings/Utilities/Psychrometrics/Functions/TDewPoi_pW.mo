@@ -1,6 +1,6 @@
 within Buildings.Utilities.Psychrometrics.Functions;
 function TDewPoi_pW
-  "Function to compute the water vapor partial pressure for a given dew point temperature of moist air"
+  "Function to compute the dew point temperature for a given water vapor partial pressure of moist air"
   extends Modelica.Icons.Function;
 
   input Modelica.Units.SI.Pressure p_w(displayUnit="Pa", min=200)
@@ -9,7 +9,7 @@ function TDewPoi_pW
 
 protected
   function pW_TDewPoi_inversion
-    "Internal function to solve eps=f(NTU, Z) for NTU for cross flow unmixed"
+    "Internal function to invert pW_TDewPoi for dew point temperature"
     extends Modelica.Math.Nonlinear.Interfaces.partialScalarFunction;
 
     input Modelica.Units.SI.Pressure p_w(displayUnit="Pa", min=200)
@@ -23,7 +23,7 @@ algorithm
   T := Modelica.Math.Nonlinear.solveOneNonlinearEquation(
       f=function pW_TDewPoi_inversion(p_w=p_w),
       u_min=200,
-      u_max=400);
+      u_max=500);
   annotation (
     Documentation(info="<html>
 <p>
@@ -38,6 +38,12 @@ temperatures.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Increased upper bracket <code>u_max</code> to <i>500</i> K to cover the documented <i>0</i>&deg;C to <i>200</i>&deg;C range, and corrected description string.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 28, 2020, by Michael Wetter:<br/>
 Replaced call to <code>Media.Common.OneNonLinearEquation</code> to use

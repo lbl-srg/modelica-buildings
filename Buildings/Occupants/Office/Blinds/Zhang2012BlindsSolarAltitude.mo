@@ -22,7 +22,7 @@ model Zhang2012BlindsSolarAltitude
     final min=0,
     final max=1,
     final unit="1")
-    "State of blinds, 1 being up, 0 being down"
+    "State of blinds, 1 being blinds down"
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
 
   Real pUp(
@@ -63,14 +63,16 @@ equation
   when sampleTrigger then
     (ran, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(pre(state));
     if occ then
-      if not pre(isOpen) then // blindState is either 0 or 1.
+      if pre(isOpen) then
         pUp = 0;
-        pDown = Modelica.Math.exp(ADown*solarAltitude+BDown)/(Modelica.Math.exp(ADown*solarAltitude+BDown)+1);
-        isOpen = ran < pDown;
+        pDown = Modelica.Math.exp(ADown*solarAltitude+BDown)/(
+          Modelica.Math.exp(ADown*solarAltitude+BDown)+1);
+        isOpen = not (ran < pDown);
       else
-        pUp = Modelica.Math.exp(AUp*solarAltitude+BUp)/(Modelica.Math.exp(AUp*solarAltitude+BUp)+1);
+        pUp = Modelica.Math.exp(AUp*solarAltitude+BUp)/(
+          Modelica.Math.exp(AUp*solarAltitude+BUp)+1);
         pDown = 0;
-        isOpen = ran >= pUp;
+        isOpen = ran < pUp;
       end if;
     else
       pUp = 0;
@@ -112,6 +114,12 @@ in Sheffield, England.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected swapped Markov transition branches for <code>pUp</code> and <code>pDown</code>, and updated description of <code>blindState</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

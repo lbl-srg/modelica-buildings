@@ -10,10 +10,16 @@ partial block PartialConvertTime
   Modelica.Units.SI.Time calTimAux "Calendar time";
 
 protected
+  constant Modelica.Units.SI.Time oneYear=365*24*3600
+    "Length of one year";
+  constant Modelica.Units.SI.Time epsTim=1E-2
+    "Tolerance for period length check";
+
   parameter Modelica.Units.SI.Time lenWea=weaDatEndTim - weaDatStaTim
     "Length of weather data";
 
-  parameter Boolean canRepeatWeatherFile = abs(mod(lenWea, 365*24*3600)) < 1E-2
+  parameter Boolean canRepeatWeatherFile = lenWea >= oneYear - epsTim and
+    abs(lenWea - integer(lenWea/oneYear + 0.5)*oneYear) < epsTim
     "=true, if the weather file can be repeated, since it has the length of a year or a multiple of it";
 
   discrete Modelica.Units.SI.Time tNext
@@ -22,18 +28,20 @@ protected
   Integer k "Period index";
 
 initial equation
-  k = integer(modTimAux/lenWea)+1;
-  tNext = if canRepeatWeatherFile then k * lenWea else time;
+  k = if canRepeatWeatherFile then
+    integer((modTimAux - weaDatStaTim)/(if canRepeatWeatherFile then lenWea else oneYear)) + 1
+    else 0;
+  tNext = if canRepeatWeatherFile then weaDatStaTim + k * lenWea else time;
 
 equation
   // simulation time stamp went over the end time of the weather file
   // (last time stamp of the weather file + average increment)
   when (canRepeatWeatherFile and modTimAux > pre(tNext)) then
     k = pre(k) + 1;
-    tNext = k * lenWea;
+    tNext = weaDatStaTim + k * lenWea;
   end when;
 
-  calTimAux = if canRepeatWeatherFile then modTimAux - tNext + lenWea else modTimAux;
+  calTimAux = if canRepeatWeatherFile then modTimAux - tNext + weaDatEndTim else modTimAux;
 
   annotation (
     defaultComponentName="conTim",
@@ -44,6 +52,12 @@ or a multiple of it, if this is the length of the weather file.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Anchored periodic time wrapping at <code>weaDatStaTim</code> and used a symmetric multiple check for <code>canRepeatWeatherFile</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 18, 2026, by Jianjun Hu:<br/>
 Improved ill-posed integer rounding.<br/>

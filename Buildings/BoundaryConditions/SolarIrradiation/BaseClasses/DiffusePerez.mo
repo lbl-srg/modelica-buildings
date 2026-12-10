@@ -49,8 +49,8 @@ equation
     bMin,
     Modelica.Math.cos(zen),
     0.01);
-  HSkyDifTil = HDifHor*(0.5*(1 - briCof1)*(1 + Modelica.Math.cos(til)) +
-    briCof1*a/b + briCof2*Modelica.Math.sin(til));
+  HSkyDifTil = max(0, HDifHor*(0.5*(1 - briCof1)*(1 + Modelica.Math.cos(til)) +
+    briCof1*a/b + briCof2*Modelica.Math.sin(til)));
   HGroDifTil = HGloHor*0.5*rho*(1 - Modelica.Math.cos(til));
 
   annotation (
@@ -79,6 +79,12 @@ Solar Energy, 44(5):271-289.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Bounded <code>HSkyDifTil</code> from below by zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 27, 2018, by Michael Wetter:<br/>
 Corrected <code>displayUnit</code>.<br/>

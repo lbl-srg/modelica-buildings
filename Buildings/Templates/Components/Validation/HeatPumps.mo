@@ -282,7 +282,7 @@ model HeatPumps
     height=4,
     duration=500,
     offset=datHpWw.TSouHea_nominal,
-    startTime=2400)
+    startTime=10499400)
     "Source fluid supply temperature value"
     annotation(Placement(transformation(extent={{-120,-50},{-100,-30}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp TSouCoo(
@@ -290,7 +290,7 @@ model HeatPumps
     height=-4,
     duration=500,
     offset=datHpWw.TSouCoo_nominal,
-    startTime=1400)
+    startTime=10498400)
     "Source fluid supply temperature value"
     annotation(Placement(transformation(extent={{-120,-90},{-100,-70}})));
   Buildings.Controls.OBC.CDL.Reals.Switch TSouAct
@@ -620,6 +620,12 @@ annotation(Diagram(coordinateSystem(extent={{-200,-220},{200,220}}, grid={2,2}))
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Shifted <code>startTime</code> of <code>TSouHea</code> and <code>TSouCoo</code> into the simulation time window.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     August 21, 2025, by Antoine Gautier:<br />
     Refactored with load-dependent 2D table data heat pump model.<br />

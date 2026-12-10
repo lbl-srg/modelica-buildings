@@ -49,14 +49,16 @@ model MultiZone "Multiple thermal zone models"
         iconTransformation(extent={{-92,-10},{-72,10}})));
 
 equation
-  for iZon in 1:nZon-1 loop
+  for iZon in 1:nZon loop
     for iFlo in 1:nFlo-1 loop
-      connect(theZon[iZon, iFlo].heaPorFlo, theZon[iZon,
-          if iFlo == nFlo then 1 else iFlo+1].heaPorCei)
+      connect(theZon[iZon, iFlo].heaPorFlo, theZon[iZon, iFlo+1].heaPorCei)
         annotation (Line(points={{0,-20.4},{0,-20},{12,-20},{12,20},{0,20}},
           color={191,0,0}));
-      connect(theZon[iZon, iFlo].heaPorWal1, theZon[if iZon == nZon then 1
-          else iZon+1, iFlo].heaPorWal2)
+    end for;
+  end for;
+  for iZon in 1:nZon-1 loop
+    for iFlo in 1:nFlo loop
+      connect(theZon[iZon, iFlo].heaPorWal1, theZon[iZon+1, iFlo].heaPorWal2)
         annotation (Line(points={{-20,0},{-26,0},{-26,24},{14,24},{14,0},{20,0}},
           color={191,0,0}));
     end for;
@@ -149,6 +151,12 @@ of internal heat gain in each zone.
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Separated loop bounds for inter-floor and inter-zone heat port connections in <code>theZon</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed parameter <code>lat</code> as this is now obtained from the weather data reader.<br/>

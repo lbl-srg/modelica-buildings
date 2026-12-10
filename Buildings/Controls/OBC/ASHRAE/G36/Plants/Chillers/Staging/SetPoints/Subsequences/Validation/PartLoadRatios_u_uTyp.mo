@@ -57,7 +57,7 @@ protected
     annotation (Placement(transformation(extent={{-420,220},{-400,240}})));
 
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant staTyp4[3](
-    final k={1,2,3})
+    final k={2,2,3})
     "Stage types"
     annotation (Placement(transformation(extent={{-420,-270},{-400,-250}})));
 
@@ -520,7 +520,7 @@ equation
                                        color={0,0,127}));
   connect(capMin1[2].y, PLRs5.uCapMin) annotation (Line(points={{-358,-90},{-90,
           -90},{-90,-145},{-42,-145}}, color={0,0,127}));
-  connect(capMin1[1].y, PLRs5.uUpCapMin) annotation (Line(points={{-358,-90},{
+  connect(capMin1[3].y, PLRs5.uUpCapMin) annotation (Line(points={{-358,-90},{
           -90,-90},{-90,-147},{-42,-147}},
                                        color={0,0,127}));
   connect(capDes[3].y, PLRs2.uCapDes) annotation (Line(points={{-358,310},{140,310},
@@ -569,6 +569,12 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Staging.SetPoints.Subsequences
 </html>", revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>capMin1[3].y</code> to <code>PLRs5.uUpCapMin</code> and updated <code>staTyp4</code> to exercise variable speed centrifugal staging part load ratios.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 January 03, 2020, by Milica Grahovac:<br/>
 First implementation.
 </li>
@@ -592,5 +598,5 @@ Icon(graphics={
           Text(
           extent={{-256,-372},{308,-446}},
           textColor={127,127,127},
-          textString="Stage types: 1 - positive displacement, 2 - variable speed centrifugal, 3 - constant speed centrifugal")}));
+          textString="Stage types: 1 and 2 - variable speed centrifugal, 3 - constant speed centrifugal")}));
 end PartLoadRatios_u_uTyp;

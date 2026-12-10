@@ -13,7 +13,7 @@ model Change
     annotation (Placement(transformation(extent={{-40,0},{-20,20}})));
 
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Staging.SetPoints.Subsequences.Change
-    cha2
+    cha2(final nSta=10)
     "Controls for stage up/stage down signal interaction"
     annotation (Placement(transformation(extent={{-40,-180},{-20,-160}})));
 
@@ -325,6 +325,12 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Staging.SetPoints.Subsequences
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>nSta=10</code> on <code>cha2</code> so <code>uAvaUp</code> stays within its declared upper bound.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 15, 2020, by Milica Grahovac:<br/>
 First implementation.

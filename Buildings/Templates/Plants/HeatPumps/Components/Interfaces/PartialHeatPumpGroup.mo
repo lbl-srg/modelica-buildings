@@ -209,7 +209,9 @@ model PartialHeatPumpGroup
     "HW default specific heat capacity";
   final parameter MediumHeaWat.ThermodynamicState staHeaWat_default =
     MediumHeaWat.setState_pTX(
-      T=THeaWatSupHp_nominal,
+      T=if have_hp then THeaWatSupHp_nominal
+        elseif have_php then dat.THeaWatSupPhp_nominal
+        else MediumHeaWat.T_default,
       p=MediumHeaWat.p_default,
       X=MediumHeaWat.X_default)
     "HW default state";
@@ -218,7 +220,9 @@ model PartialHeatPumpGroup
     "CHW default specific heat capacity";
   final parameter MediumChiWat.ThermodynamicState staChiWat_default =
     MediumChiWat.setState_pTX(
-      T=TChiWatSupHp_nominal,
+      T=if have_hp and is_rev then TChiWatSupHp_nominal
+        elseif have_php then dat.TChiWatSupPhp_nominal
+        else MediumChiWat.T_default,
       p=MediumChiWat.p_default,
       X=MediumChiWat.X_default)
     "CHW default state";
@@ -227,7 +231,11 @@ model PartialHeatPumpGroup
     "Source fluid default specific heat capacity";
   final parameter MediumSou.ThermodynamicState staSou_default =
     MediumSou.setState_pTX(
-      T=TSouHeaHp_nominal, p=MediumSou.p_default, X=MediumSou.X_default)
+      T=if have_hp then TSouHeaHp_nominal
+        elseif have_php then dat.TSouHeaPhp_nominal
+        else MediumSou.T_default,
+      p=MediumSou.p_default,
+      X=MediumSou.X_default)
     "Source fluid default state";
   // Diagnostics
   parameter Boolean show_T = false
@@ -562,6 +570,12 @@ annotation(Diagram(coordinateSystem(extent={{-200,-200},{200,200}})),
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded temperature arguments in <code>staHeaWat_default</code>, <code>staChiWat_default</code>, and <code>staSou_default</code> for polyvalent-only and non-reversible configurations.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Refactored to support polyvalent heat pumps.<br/>

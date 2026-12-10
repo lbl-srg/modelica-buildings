@@ -57,11 +57,12 @@ model StorageTankWithExternalHeatExchanger
     redeclare package Medium1 = MediumDom,
     redeclare package Medium2 = MediumHea,
     final allowFlowReversal1=allowFlowReversalDom,
+    final allowFlowReversal2=allowFlowReversalHea,
     m1_flow_nominal=dat.mDom_flow_nominal,
     m2_flow_nominal=dat.mHex_flow_nominal,
-    dp1_nominal=dat.dpHexHea_nominal,
+    dp1_nominal=dat.dpHexDom_nominal,
     from_dp2=true,
-    dp2_nominal=dat.dpHexDom_nominal,
+    dp2_nominal=dat.dpHexHea_nominal,
     eps=eps)
     annotation (Placement(transformation(extent={{-60,44},{-40,64}})));
   Buildings.Fluid.FixedResistances.Junction junTop(
@@ -82,8 +83,11 @@ model StorageTankWithExternalHeatExchanger
     "Fluid temperature at the bottom of the tank"
     annotation (Placement(transformation(extent={{40,-30},{60,-10}})));
 
-  Buildings.DHC.Loads.HotWater.BaseClasses.HeatExchangerPumpController conPum(final mDom_flow_nominal=dat.mDom_flow_nominal,
-      final dpPum_nominal=dat.dpHexHea_nominal)
+  Buildings.DHC.Loads.HotWater.BaseClasses.HeatExchangerPumpController conPum(
+    final mDom_flow_nominal=dat.mDom_flow_nominal,
+    final dpPum_nominal=dat.dpHexHea_nominal,
+    final k=k,
+    final Ti=Ti)
     "Controller for pump of heat exchanger"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
   Buildings.DHC.Loads.HotWater.BaseClasses.TankChargingController conCha "Controller for tank charge signal"
@@ -98,7 +102,7 @@ model StorageTankWithExternalHeatExchanger
     annotation (Placement(transformation(extent={{30,-40},{10,-60}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTemRet(
     redeclare package Medium = MediumHea,
-    final allowFlowReversal=allowFlowReversalDom,
+    final allowFlowReversal=allowFlowReversalHea,
     m_flow_nominal=dat.mHex_flow_nominal)
     "Temperature sensor for return heating water from heat exchanger"
     annotation (Placement(transformation(extent={{-20,-60},{0,-40}})));
@@ -223,6 +227,12 @@ Buildings.DHC.ETS.Combined.Subsystems.HeatPumpDHWTank</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected swapped nominal pressure drops <code>dp1_nominal</code> and <code>dp2_nominal</code> in <code>hex</code>, propagated <code>allowFlowReversalHea</code> to <code>hex</code> and <code>senTemRet</code>, and propagated <code>k</code> and <code>Ti</code> to <code>conPum</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 5, 2023, by Michael Wetter:<br/>
 First implementation.

@@ -15,7 +15,7 @@ model AirToWaterReversibleHeatRecovery
     "Plant parameters"
     annotation(Placement(transformation(extent={{-180,120},{-160,140}})));
   parameter Modelica.Units.SI.PressureDifference dpTer_nominal(
-    displayUnit="Pa") = 3E4
+    displayUnit="Pa") = 2.5E4
     "Liquid pressure drop across terminal unit at design conditions";
   parameter Modelica.Units.SI.PressureDifference dpValve_nominal(
     displayUnit="Pa") = dpTer_nominal
@@ -388,6 +388,14 @@ annotation(__Dymola_Commands(
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Reduced <code>dpTer_nominal</code> from <code>3E4</code> to
+    <code>2.5E4</code> so that <code>loaCoo.dpBal1_nominal</code> and
+    <code>loaHea.dpBal1_nominal</code> remain nonnegative.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     December 2, 2025, by Antoine Gautier:<br />
     Updated load model.<br />

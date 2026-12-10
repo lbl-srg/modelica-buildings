@@ -76,7 +76,9 @@ partial model PartialOutdoorReliefReturnSection
       final typDamRet=typDamRet,
       final typDamRel=typDamRel,
       final typFanRel=typFanRel,
-      final typFanRet=typFanRet)
+      final typFanRet=typFanRet,
+      final nFanRel=nFanRel,
+      final nFanRet=nFanRet)
     "Design and operating parameters"
     annotation (Placement(transformation(extent={{150,110},{170,130}})));
 
@@ -420,6 +422,15 @@ the air economizer,
 </li>
 <li>
 the relief or return fan.
+</li>
+</ul>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>nFanRel</code> and <code>nFanRet</code> to <code>dat</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
 </li>
 </ul>
 </html>"));

@@ -83,6 +83,8 @@ protected
 
  final parameter Real T03(min=0, final unit="K3")=T0^3
     "3rd power of temperature T0";
+ final parameter Real T04(min=0, final unit="K4")=T0^4
+    "4th power of temperature T0";
  Real T4(min=1E8, start=293.15^4, nominal=1E10, final unit="K4")
     "4th power of temperature";
   Modelica.Units.SI.RadiantPower E_air
@@ -103,10 +105,10 @@ equation
   // radiosity plus the radiosity that is transmitted from the
   // other surface.
     if linearize then
-      T4 = T03 * TSha_internal;
+      T4 = 4*T03*TSha_internal - 3*T04;
     else
       if homotopyInitialization then
-        T4 = homotopy(actual=(TSha_internal)^4, simplified=T03 * TSha_internal);
+        T4 = homotopy(actual=(TSha_internal)^4, simplified=4*T03*TSha_internal - 3*T04);
       else
         T4 = TSha_internal^4;
       end if;
@@ -227,6 +229,12 @@ that is absorbed by the shade.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected linearized emissive power <code>T4</code> to use the first-order Taylor expansion around <code>T0</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>
 Changed <code>homotopyInitialization</code> to a constant.<br/>

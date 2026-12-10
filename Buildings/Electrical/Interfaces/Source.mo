@@ -12,8 +12,8 @@ model Source "Partial model of a generic source."
      annotation (Evaluate=true, Dialog(group="Reference Parameters"));
   Modelica.Units.SI.Power S[PhaseSystem.n]=PhaseSystem.phasePowers_vi(terminal.v,
       terminal.i) "Complex power S[1] = P, S[2]= Q";
-  Modelica.Units.SI.Angle phi=PhaseSystem.phase(terminal.v) - PhaseSystem.phase(
-      -terminal.i) "Phase shift with respect to reference angle";
+  Modelica.Units.SI.Angle phi=PhaseSystem.phase(zeros(PhaseSystem.n) - S)
+    "Phase angle between voltage and delivered current";
   replaceable Buildings.Electrical.Interfaces.Terminal terminal(
     redeclare final replaceable package PhaseSystem = PhaseSystem)
     "Generalized terminal"
@@ -30,6 +30,14 @@ equation
   end if;
   annotation ( Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Computed phase angle <code>phi</code> from delivered complex power
+<code>zeros(PhaseSystem.n) - S</code> to avoid branch-cut jumps on shifted
+phases and bias at zero current.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 26, 2016, by Michael Wetter:<br/>
 Updated documentation for

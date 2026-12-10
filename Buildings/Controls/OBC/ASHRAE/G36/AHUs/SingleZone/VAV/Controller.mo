@@ -644,7 +644,8 @@ block Controller
     final unit="K",
     displayUnit="degC",
     final quantity="ThermodynamicTemperature")
-    if ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.DifferentialDryBulb
+    if (ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.DifferentialDryBulb
+     or ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.FixedDryBulbWithDifferentialDryBulb)
     "Used only for fixed plus differential dry bulb temperature high limit cutoff"
     annotation (Placement(transformation(extent={{-300,-160},{-260,-120}}),
         iconTransformation(extent={{-240,-160},{-200,-120}})));
@@ -930,7 +931,9 @@ block Controller
     final dTHys=THys) if venStd == Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.ASHRAE62_1
     "Output the minimum outdoor airflow rate setpoint, when using ASHRAE 62.1"
     annotation (Placement(transformation(extent={{-20,240},{0,260}})));
-  Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ZoneStates zonSta "Zone state"
+  Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ZoneStates zonSta(
+    final uHigh=looHys,
+    final uLow=0.2*looHys) "Zone state"
     annotation (Placement(transformation(extent={{-20,320},{0,340}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant conInt(
     final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.unoccupied)
@@ -974,6 +977,7 @@ block Controller
     final TdCooCoi=TdCooCoi) "Controller for cooling coil valve"
     annotation (Placement(transformation(extent={{60,40},{80,60}})));
   Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.SetPoints.FreezeProtection frePro(
+    final have_frePro=have_frePro,
     final buiPreCon=buiPreCon,
     final freSta=freSta,
     final heaCoi=heaCoi,
@@ -1027,6 +1031,18 @@ block Controller
     "Control of relief fan when it is part of AHU"
     annotation (Placement(transformation(extent={{60,-220},{80,-200}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Integers.Max maxHotWatPlaReq
+    if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
+    "Maximum of freeze protection and plant hot water requests";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zerRelDam(
+    final k=0)
+    if have_ahuRelFan and buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReliefFan
+    "Zero relief damper position when supply fan is off";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiRelDam
+    if have_ahuRelFan and buiPreCon == Buildings.Controls.OBC.ASHRAE.G36.Types.PressureControl.ReliefFan
+    "Close relief damper when supply fan is off";
+
 equation
   connect(modSetPoi.tNexOcc, tNexOcc) annotation (Line(points={{-202,376},{-280,
           376}}, color={0,0,127}));
@@ -1066,13 +1082,13 @@ equation
           {-280,-80}},        color={0,0,127}));
   connect(conEco.TAirRet, TAirRet) annotation (Line(points={{58,177},{50,177},{50,
           -140},{-280,-140}}, color={0,0,127}));
-  connect(switch.y, cooCoiVal.u1SupFan) annotation (Line(points={{-98,-60},{0,-60},
+  connect(frePro.y1SupFan, cooCoiVal.u1SupFan) annotation (Line(points={{-98,-60},{0,-60},
           {0,42},{58,42}}, color={255,0,255}));
   connect(zonSta.yZonSta, cooCoiVal.uZonSta) annotation (Line(points={{2,330},{14,
           330},{14,46},{58,46}}, color={255,127,0}));
   connect(cooCoiVal.TAirSup, TAirSup) annotation (Line(points={{58,54},{-54,54},
           {-54,-10},{-280,-10}}, color={0,0,127}));
-  connect(switch.y, conEco.u1SupFan) annotation (Line(points={{-98,-60},{0,-60},
+  connect(frePro.y1SupFan, conEco.u1SupFan) annotation (Line(points={{-98,-60},{0,-60},
           {0,149},{58,149}}, color={255,0,255}));
   connect(heaPI.y, setPoiVAV.uHea) annotation (Line(points={{-108,430},{-60,430},
           {-60,401},{-22,401}},color={0,0,127}));
@@ -1148,9 +1164,9 @@ equation
           {192,110},{280,110}}, color={0,0,127}));
   connect(frePro.ySupFan, ySupFan) annotation (Line(points={{162,-125.2},{208,-125.2},
           {208,40},{280,40}}, color={0,0,127}));
-  connect(switch.y, relDam.u1SupFan) annotation (Line(points={{-98,-60},{0,-60},
+  connect(frePro.y1SupFan, relDam.u1SupFan) annotation (Line(points={{-98,-60},{0,-60},
           {0,-277},{58,-277}}, color={255,0,255}));
-  connect(switch.y, retFan.u1SupFan) annotation (Line(points={{-98,-60},{0,-60},
+  connect(frePro.y1SupFan, retFan.u1SupFan) annotation (Line(points={{-98,-60},{0,-60},
           {0,-368},{58,-368}}, color={255,0,255}));
   connect(relDam.yRelDam, yRelDam)
     annotation (Line(points={{82,-270},{280,-270}}, color={0,0,127}));
@@ -1192,7 +1208,9 @@ equation
           -418},{100,-488},{198,-488}}, color={255,127,0}));
   connect(frePro.yFreProSta, freProMod.u) annotation (Line(points={{162,-145},{180,
           -145},{180,-170},{106,-170},{106,-460},{118,-460}}, color={255,127,0}));
-  connect(frePro.yHotWatPlaReq, intSwi.u1) annotation (Line(points={{162,-147},{
+  connect(frePro.yHotWatPlaReq, maxHotWatPlaReq.u1);
+  connect(plaReq.yHotWatPlaReq, maxHotWatPlaReq.u2);
+  connect(maxHotWatPlaReq.y, intSwi.u1) annotation (Line(points={{162,-147},{
           170,-147},{170,-472},{198,-472}}, color={255,127,0}));
   connect(frePro.yAla, yAla) annotation (Line(points={{162,-149},{188,-149},{188,
           -210},{280,-210}}, color={255,127,0}));
@@ -1260,13 +1278,16 @@ equation
           {118,-218},{118,-141},{138,-141}}, color={255,0,255}));
   connect(relFanCon.yRelFan, frePro.uRelFan) annotation (Line(points={{82,-213},
           {88,-213},{88,-143},{138,-143}}, color={0,0,127}));
-  connect(switch.y, relFanCon.u1SupFan) annotation (Line(points={{-98,-60},{0,-60},
+  connect(frePro.y1SupFan, relFanCon.u1SupFan) annotation (Line(points={{-98,-60},{0,-60},
           {0,-213},{58,-213}}, color={255,0,255}));
   connect(dpBui, relFanCon.dpBui) annotation (Line(points={{-280,-228},{12,-228},
           {12,-207},{58,-207}}, color={0,0,127}));
-  connect(relFanCon.yDam, yRelDam) annotation (Line(points={{82,-207},{122,-207},
+  connect(relFanCon.yDam, swiRelDam.u1);
+  connect(frePro.y1SupFan, swiRelDam.u2);
+  connect(zerRelDam.y, swiRelDam.u3);
+  connect(swiRelDam.y, yRelDam) annotation (Line(points={{82,-207},{122,-207},
           {122,-270},{280,-270}}, color={0,0,127}));
-    annotation (Dialog(enable=have_frePro),
+    annotation (
             defaultComponentName="conVAV",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-400},{200,400}}),
         graphics={
@@ -1364,7 +1385,8 @@ equation
         Text(
           extent={{-196,-128},{-164,-148}},
           textColor={0,0,127},
-          visible=ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.DifferentialDryBulb,
+          visible=(ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.DifferentialDryBulb
+                or ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.FixedDryBulbWithDifferentialDryBulb),
           textString="TAirRet"),
         Text(
           extent={{110,322},{196,302}},
@@ -1652,6 +1674,12 @@ for more detailed description.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>have_frePro</code> to <code>frePro</code> and <code>looHys</code> to <code>zonSta</code>, enabled <code>TAirRet</code> for <code>FixedDryBulbWithDifferentialDryBulb</code>, connected <code>frePro.y1SupFan</code> to downstream subsequences and relief damper gating, and took the maximum of freeze-protection and plant hot-water requests.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 3, 2026, by Jianjun Hu:<br/>
 Added missing attributes.<br/>

@@ -171,10 +171,10 @@ equation
   connect(tan.port_b, junSup.port_3)
     annotation (Line(points={{0,-10},{50,-10},{50,50}},
                                                      color={0,127,255}));
-  connect(tan.heaPorTop, senTemTop.port)
-    annotation (Line(points={{2,7.4},{2,30},{20,30}}, color={191,0,0}));
-  connect(tan.heaPorBot, senTemBot.port)
-    annotation (Line(points={{2,-7.4},{2,-30},{20,-30}}, color={191,0,0}));
+  connect(tan.heaPorVol[1], senTemTop.port)
+    annotation (Line(points={{0,0},{2,30},{20,30}}, color={191,0,0}));
+  connect(tan.heaPorVol[nSeg], senTemBot.port)
+    annotation (Line(points={{0,0},{2,-30},{20,-30}}, color={191,0,0}));
   connect(senTemTop.T, TTan[1]) annotation (Line(points={{41,30},{70,30},{70,-90},
           {110,-90},{110,-92.5}}, color={0,0,127}));
   connect(senTemBot.T, TTan[2]) annotation (Line(points={{41,-30},{70,-30},{70,-87.5},
@@ -226,6 +226,12 @@ CHW network, or by a chiller that is local to the energy transfer station that c
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>senTemTop</code> and <code>senTemBot</code> to <code>tan.heaPorVol[1]</code> and <code>tan.heaPorVol[nSeg]</code> instead of exterior heat ports outside the tank insulation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 5, 2024, by Michael Wetter:<br/>
 Corrected wrong use of <code>displayUnit</code>.

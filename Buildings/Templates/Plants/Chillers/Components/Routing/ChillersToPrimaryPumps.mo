@@ -156,6 +156,7 @@ model ChillersToPrimaryPumps
     final m_flow_nominal=mChiWatPri_flow_nominal,
     final energyDynamics=energyDynamics,
     final tau=tau,
+    final allowFlowReversal=allowFlowReversal,
     final have_comLeg=typArrPumChiWatPri ==
       Buildings.Templates.Components.Types.PumpArrangement.Headered,
     icon_dy=0)
@@ -164,7 +165,8 @@ model ChillersToPrimaryPumps
     "Hydronic routing  - Supply side - Parallel arrangement"
     annotation(Placement(transformation(extent={{-10,110},{10,130}})));
   Buildings.Templates.Components.Routing.PassThroughFluid rouRet(
-    redeclare final package Medium=MediumChiWat)
+    redeclare final package Medium=MediumChiWat,
+    final allowFlowReversal=allowFlowReversal)
     "CHW return line"
     annotation(Placement(transformation(extent={{160,-130},{140,-110}})));
   Buildings.Templates.Components.Routing.SingleToMultiple rouRetChiPar(
@@ -173,6 +175,7 @@ model ChillersToPrimaryPumps
     final m_flow_nominal=mChiWatPri_flow_nominal,
     final energyDynamics=energyDynamics,
     final tau=tau,
+    final allowFlowReversal=allowFlowReversal,
     icon_dy=0)
     if typArrChi ==
       Buildings.Templates.Plants.Chillers.Types.ChillerArrangement.Parallel
@@ -183,6 +186,7 @@ model ChillersToPrimaryPumps
     final have_sen=typEco <>
       Buildings.Templates.Plants.Chillers.Types.Economizer.None,
     final m_flow_nominal=mChiWatPri_flow_nominal,
+    final allowFlowReversal=allowFlowReversal,
     final typ=Buildings.Templates.Components.Types.SensorTemperature.InWell)
     "CHW return temperature before optional WSE"
     annotation(Placement(transformation(extent={{10,-10},{-10,10}},
@@ -194,6 +198,7 @@ model ChillersToPrimaryPumps
     final m_flow_nominal=mChiWatPri_flow_nominal,
     final energyDynamics=energyDynamics,
     final tau=tau,
+    final allowFlowReversal=allowFlowReversal,
     icon_dy=0)
     if typArrChi ==
       Buildings.Templates.Plants.Chillers.Types.ChillerArrangement.Series
@@ -204,6 +209,7 @@ model ChillersToPrimaryPumps
     final have_sen=typEco <>
       Buildings.Templates.Plants.Chillers.Types.Economizer.None,
     final m_flow_nominal=mChiWatPri_flow_nominal,
+    final allowFlowReversal=allowFlowReversal,
     final typ=Buildings.Templates.Components.Types.SensorTemperature.InWell)
     "CHW return temperature after optional WSE"
     annotation(Placement(transformation(extent={{-10,-10},{10,10}},
@@ -212,6 +218,7 @@ model ChillersToPrimaryPumps
   Buildings.Templates.Components.Sensors.Temperature TChiWatPlaRet(
     redeclare final package Medium=MediumChiWat,
     final m_flow_nominal=mChiWatPri_flow_nominal,
+    final allowFlowReversal=allowFlowReversal,
     final have_sen=have_senTChiWatPlaRet,
     final typ=Buildings.Templates.Components.Types.SensorTemperature.InWell)
     "Plant CHW return temperature (after bypass or common leg)"
@@ -219,13 +226,16 @@ model ChillersToPrimaryPumps
       rotation=0,
       origin={80,-100})));
   Buildings.Templates.Components.Routing.PassThroughFluid rouRetChiSer(
-    redeclare final package Medium=MediumChiWat)
+    redeclare final package Medium=MediumChiWat,
+    final allowFlowReversal=allowFlowReversal)
     if typArrChi ==
       Buildings.Templates.Plants.Chillers.Types.ChillerArrangement.Series
     "Hydronic routing to chiller return - Series arrangement"
     annotation(Placement(transformation(extent={{10,-82},{-10,-62}})));
   Buildings.Templates.Components.Routing.PassThroughFluid rouSupRetSer[nChi -
-    1](redeclare final package Medium=MediumChiWat)
+    1](
+    redeclare each final package Medium=MediumChiWat,
+    each final allowFlowReversal=allowFlowReversal)
     if nChi > 1
       and typArrChi ==
         Buildings.Templates.Plants.Chillers.Types.ChillerArrangement.Series
@@ -544,6 +554,12 @@ annotation(defaultComponentName="int",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Propagated <code>allowFlowReversal</code> to internal hydronic routing and temperature sensor components.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

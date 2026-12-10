@@ -2,7 +2,7 @@ within Buildings.Applications.DataCenters.ChillerCooled.Equipment;
 model WatersideEconomizer "Waterside economizer"
   extends Buildings.Applications.DataCenters.ChillerCooled.Equipment.BaseClasses.PartialPlantParallel(
     final num=1,
-    val2(each final dpFixed_nominal=dp2_nominal),
+    val2(each final dpFixed_nominal=if use_controller then 0 else dp2_nominal),
     val1(each final dpFixed_nominal=dp1_nominal),
     final yValve_start={yValWSE_start});
   extends Buildings.Fluid.Interfaces.LumpedVolumeDeclarations(
@@ -48,11 +48,12 @@ model WatersideEconomizer "Waterside economizer"
     redeclare final replaceable package Medium1 = Medium1,
     redeclare final replaceable package Medium2 = Medium2,
     final dpThrWayVal_nominal=dpThrWayVal_nominal,
+    final dpValve_nominal=dpThrWayVal_nominal,
     final use_controller=use_controller,
     final m1_flow_nominal=m1_flow_nominal,
     final m2_flow_nominal=m2_flow_nominal,
     final dp1_nominal=0,
-    final dp2_nominal=0,
+    final dp2_nominal=if use_controller then dp2_nominal else 0,
     final controllerType=controllerType,
     final k=k,
     final Ti=Ti,
@@ -143,6 +144,12 @@ around the setpoint.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Assigned <code>dp2_nominal</code> to <code>heaExc</code> instead of <code>val2</code> when <code>use_controller</code> is <code>true</code>, and propagated <code>dpThrWayVal_nominal</code> to <code>heaExc.dpValve_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 9, 2021, by Kathryn Hinkelman:<br/>
 Moved nominal pressure differences to <code>dpFixed_nominal</code> at isolation valves

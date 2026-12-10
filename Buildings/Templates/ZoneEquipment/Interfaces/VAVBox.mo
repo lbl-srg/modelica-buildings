@@ -86,8 +86,14 @@ protected
     final typ=damVAV.typ,
     final m_flow_nominal=dat.damVAV.m_flow_nominal,
     final dp_nominal=dat.damVAV.dp_nominal,
-    final dpFixed_nominal=if damVAV.typ == Buildings.Templates.Components.Types.Damper.None
-      then 0 else dat.coiHea.dpAir_nominal)
+    final dpFixed_nominal=dat.damVAV.dpFixed_nominal +
+      (if damVAV.typ == Buildings.Templates.Components.Types.Damper.None
+        or coiHea.typ == Buildings.Templates.Components.Types.Coil.None
+        or dat.coiHea.mAir_flow_nominal <= Modelica.Constants.eps
+        then 0
+        else dat.coiHea.dpAir_nominal *
+          (dat.damVAV.m_flow_nominal /
+            max(Modelica.Constants.eps, dat.coiHea.mAir_flow_nominal))^2))
     "Local record for VAV damper with lumped flow resistance";
   parameter Buildings.Templates.Components.Data.Coil datCoiHea(
     final typ=coiHea.typ,
@@ -100,6 +106,7 @@ protected
     final TWatEnt_nominal=dat.coiHea.TWatEnt_nominal,
     final TAirEnt_nominal=dat.coiHea.TAirEnt_nominal,
     final dpAir_nominal=if damVAV.typ == Buildings.Templates.Components.Types.Damper.None
+      and coiHea.typ <> Buildings.Templates.Components.Types.Coil.None
       then dat.coiHea.dpAir_nominal else 0)
     "Local record for coil with lumped flow resistance";
 equation
@@ -138,6 +145,12 @@ This partial class provides a standard interface for VAV terminal unit templates
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected lumped air resistance calculation in <code>datDamVAV</code> and <code>datCoiHea</code> to account for <code>dat.damVAV.dpFixed_nominal</code>, exclude disabled coils, and scale coil pressure drop by the squared nominal mass flow rate ratio.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 5, 2023, by Antoine Gautier:<br/>
 Refactored with a record class for configuration parameters.<br/>

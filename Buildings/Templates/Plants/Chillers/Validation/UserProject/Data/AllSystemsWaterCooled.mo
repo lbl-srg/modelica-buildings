@@ -53,8 +53,10 @@ class AllSystemsWaterCooled
       TWetBulCooEnt_nominal=Buildings.Templates.Data.Defaults.TWetBulTowEnt,
       dTAppCoo_nominal=Buildings.Templates.Data.Defaults.TConWatSup -
         Buildings.Templates.Data.Defaults.TWetBulTowEnt,
-      VChiWatEco_flow_nominal=sum(pla.ctl.VChiWatChi_flow_nominal[1:2]),
-      VConWatEco_flow_nominal=sum(pla.ctl.VConWatChi_flow_nominal[1:2]),
+      VChiWatEco_flow_nominal=sum(
+        pla.ctl.VChiWatChi_flow_nominal[1:min(2, pla.cfg.nChi)]),
+      VConWatEco_flow_nominal=sum(
+        pla.ctl.VConWatChi_flow_nominal[1:min(2, pla.cfg.nChi)]),
       dpChiWatEco_nominal=Buildings.Templates.Data.Defaults.dpChiWatEco,
       hLevAlaCoo_max=0.3,
       hLevAlaCoo_min=0.05,
@@ -97,7 +99,7 @@ class AllSystemsWaterCooled
           or pla.cfg.typDisChiWat ==
             Buildings.Templates.Plants.Chillers.Types.Distribution.Variable1Only
           then pla.ctl.dpChiWatLocSet_max else 0),
-        pla.cfg.nChi)),
+        pla.cfg.nPumChiWatPri)),
     pumChiWatSec(
       dp_nominal=fill(pla.ctl.dpChiWatLocSet_max, pla.cfg.nPumChiWatSec)),
     coo(
@@ -118,10 +120,12 @@ class AllSystemsWaterCooled
           then Buildings.Templates.Data.Defaults.dpConWatStaTow else 0,
         pla.cfg.nCoo)),
     pumConWat(
-      dp_nominal=1.5 * (pla.chi.dpConChi_nominal +
-        pla.coo.dpConWatFriCoo_nominal + pla.coo.dpConWatStaCoo_nominal)),
+      dp_nominal=fill(
+        1.5 * (max(pla.chi.dpConChi_nominal) +
+          max(pla.coo.dpConWatFriCoo_nominal + pla.coo.dpConWatStaCoo_nominal)),
+        pla.cfg.nPumConWat)),
     eco(
-      cap_nominal=0.6 * sum(pla.ctl.capChi_nominal[1:2]),
+      cap_nominal=0.6 * sum(pla.ctl.capChi_nominal[1:min(2, pla.cfg.nChi)]),
       TChiWatEnt_nominal=Buildings.Templates.Data.Defaults.TChiWatEcoEnt,
       TConWatEnt_nominal=Buildings.Templates.Data.Defaults.TConWatEcoEnt,
       dpChiWat_nominal=Buildings.Templates.Data.Defaults.dpChiWatEco,
@@ -135,5 +139,15 @@ annotation(Documentation(
   This class provides system parameters for the validation of water-cooled
   chiller plant models.
 </p>
+</html>",
+  revisions="<html>
+<ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Matched array dimensions in <code>pla.pumChiWatPri.dp_nominal</code> and <code>pla.pumConWat.dp_nominal</code> to pump counts and bounded economizer array slices by <code>pla.cfg.nChi</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
+</ul>
 </html>"));
 end AllSystemsWaterCooled;

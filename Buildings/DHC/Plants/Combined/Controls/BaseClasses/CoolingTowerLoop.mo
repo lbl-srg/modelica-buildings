@@ -543,7 +543,7 @@ is lower than <i>2.5&nbsp;%</i> of design condition for <i>5&nbsp;</i>min.
 The lag pump is enabled whenever the pump speed command (common to all pumps)
 is higher than <i>80&nbsp;%</i> for <i>5&nbsp;</i>min.
 The lag pump is disabled whenever the pump speed command
-is lower than <i>80&nbsp;%</i> for <i>5&nbsp;</i>min or the lead pump
+is lower than <i>40&nbsp;%</i> for <i>5&nbsp;</i>min or the lead pump
 is disabled.
 </p>
 <p>
@@ -559,7 +559,7 @@ side (plant side) of the HX minus <i>1&nbsp;</i>K.
 (This loop keeps the primary and secondary HX flow rates close to each other
 and prevents pump speed runaway when target CT supply temperature setpoint
 cannot be met.)
-The output of each loop is mapped to the minimum pump speed at <i>80&nbsp;%</i>
+The output of each loop is mapped to the minimum pump speed at <i>0&nbsp;%</i>
 to <i>100&nbsp;%</i> at <i>100&nbsp;%</i>.
 The minimum pump speed is provided as a parameter for each pump stage since
 different speeds are required for each stage to maintain minimum tower flow.
@@ -580,6 +580,12 @@ to switch to a free convection regime at zero fan power.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected documentation of lag pump staging threshold and pump speed mapping.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

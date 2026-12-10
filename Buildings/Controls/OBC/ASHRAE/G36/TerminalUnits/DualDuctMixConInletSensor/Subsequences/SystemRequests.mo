@@ -159,9 +159,14 @@ protected
     final h=damPosHys)
     "Check if damper position is greater than 0.95"
     annotation (Placement(transformation(extent={{-160,60},{-140,80}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrCooDam1(
+    final t=0.95,
+    final h=0.1)
+    "Check if cold-duct damper position is greater than 0.95 with 0.1 hysteresis"
+    annotation (Placement(transformation(extent={{-120,50},{-100,70}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr(
     final t=0.95,
-    final h=looHys)
+    final h=0.1)
     "Check if cooling loop signal is greater than 0.95"
     annotation (Placement(transformation(extent={{-80,240},{-60,260}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr4(
@@ -260,9 +265,14 @@ protected
     final h=damPosHys)
     "Check if damper position is greater than 0.95"
     annotation (Placement(transformation(extent={{-180,-340},{-160,-320}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrHeaDam1(
+    final t=0.95,
+    final h=0.1)
+    "Check if hot-duct damper position is greater than 0.95 with 0.1 hysteresis"
+    annotation (Placement(transformation(extent={{-140,-350},{-120,-330}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr10(
     final t=0.95,
-    final h=looHys) "Check if heating loop signal is greater than 0.95"
+    final h=0.1) "Check if heating loop signal is greater than 0.95"
     annotation (Placement(transformation(extent={{-80,-160},{-60,-140}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr11(
     final t=floHys,
@@ -422,6 +432,8 @@ equation
           292},{78,292}},    color={255,127,0}));
   connect(uCooDam, greThr3.u)
     annotation (Line(points={{-220,70},{-162,70}}, color={0,0,127}));
+  connect(uCooDam, greThrCooDam1.u) annotation (Line(points={{-220,70},{-170,70},
+          {-170,60},{-122,60}}, color={0,0,127}));
   connect(VColDuc_flow_Set, gai1.u) annotation (Line(points={{-220,200},{-160,200},
           {-160,170},{-142,170}}, color={0,0,127}));
   connect(VColDuc_flow_Set, gai2.u) annotation (Line(points={{-220,200},{-160,200},
@@ -440,8 +452,8 @@ equation
           180}}, color={255,0,255}));
   connect(and5.y, and4.u1) annotation (Line(points={{-18,200},{0,200},{0,110},{18,
           110}},     color={255,0,255}));
-  connect(greThr3.y, booToInt1.u) annotation (Line(points={{-138,70},{18,70}},
-          color={255,0,255}));
+  connect(greThrCooDam1.y, booToInt1.u) annotation (Line(points={{-98,60},{0,60},
+          {0,70},{18,70}}, color={255,0,255}));
   connect(booToInt1.y, swi5.u3) annotation (Line(points={{42,70},{60,70},{60,102},
           {78,102}},        color={255,127,0}));
   connect(twoPreResReq.y, swi5.u1) annotation (Line(points={{42,140},{60,140},{60,
@@ -512,6 +524,8 @@ equation
           {60,-108},{78,-108}}, color={255,127,0}));
   connect(uHeaDam, greThr9.u)
     annotation (Line(points={{-220,-330},{-182,-330}}, color={0,0,127}));
+  connect(uHeaDam, greThrHeaDam1.u) annotation (Line(points={{-220,-330},{-190,
+          -330},{-190,-340},{-142,-340}}, color={0,0,127}));
   connect(VHotDuc_flow_Set, gai3.u) annotation (Line(points={{-220,-200},{-180,-200},
           {-180,-230},{-162,-230}}, color={0,0,127}));
   connect(VHotDuc_flow_Set, gai4.u) annotation (Line(points={{-220,-200},{-180,-200},
@@ -530,8 +544,8 @@ equation
           {18,-220}}, color={255,0,255}));
   connect(and10.y, and9.u1) annotation (Line(points={{-18,-200},{0,-200},{0,-290},
           {18,-290}}, color={255,0,255}));
-  connect(greThr9.y,booToInt5. u) annotation (Line(points={{-158,-330},{18,-330}},
-          color={255,0,255}));
+  connect(greThrHeaDam1.y, booToInt5.u) annotation (Line(points={{-118,-340},{0,
+          -340},{0,-330},{18,-330}}, color={255,0,255}));
   connect(booToInt5.y,swi2. u3) annotation (Line(points={{42,-330},{60,-330},{60,
           -298},{78,-298}}, color={255,127,0}));
   connect(twoPreResReq1.y, swi2.u1) annotation (Line(points={{42,-260},{60,-260},
@@ -725,7 +739,7 @@ send 3 requests (<code>yZonCooTemResReq=3</code>).
 Else if the zone temperature <code>TZon</code> exceeds the zone cooling setpoint
 <code>TCooSet</code> by 2 &deg;C (3 &deg;F) for 2 minutes and after suppression
 period (<code>uAftSupCoo=true</code>) due to setpoint change per G36 Part 5.1.20,
-send 2 requests (<code>yZonCooTemResReq=3</code>).
+send 2 requests (<code>yZonCooTemResReq=2</code>).
 </li>
 <li>
 Else if the cooling loop <code>uCoo</code> is greater than 95%, send 1 request
@@ -749,7 +763,7 @@ Else if the measured airflow <code>VColDucDis_flow</code> is less than 70% of se
 </li>
 <li>
 Else if the damper position <code>uCooDam</code> is greater than 95%, send 1 request
-(<code>yColDucPreResReq=1</code>) until <code>uDam</code> is less than 85%.
+(<code>yColDucPreResReq=1</code>) until <code>uCooDam</code> is less than 85%.
 </li>
 <li>
 Else if the damper position <code>uCooDam</code> is less than 95%, send 0 request
@@ -768,7 +782,7 @@ send 3 requests (<code>yZonHeaTemResReq=3</code>).
 Else if the zone temperature <code>TZon</code> is below the zone heating setpoint
 <code>THeaSet</code> by 2 &deg;C (3 &deg;F) for 2 minutes and after suppression
 period (<code>uAftSupHea=true</code>) due to setpoint change per G36 Part 5.1.20,
-send 2 requests (<code>yZonHeaTemResReq=3</code>).
+send 2 requests (<code>yZonHeaTemResReq=2</code>).
 </li>
 <li>
 Else if the heating loop <code>uHea</code> is greater than 95%, send 1 request
@@ -814,6 +828,12 @@ Else if the heating loop is less than 15%, send 0 requests.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set hysteresis to <code>0.1</code> for single temperature and static pressure reset requests, and corrected documentation typos.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

@@ -28,7 +28,7 @@ model SupplyBranch "Supply branch of a dual duct system"
     "Mass flow rate cold air deck";
 
   parameter Modelica.Units.SI.Volume VRoo "Room volume";
-  Controls.RoomMixingBox con(m_flow_min=VRoo*3*1.2/3600)
+  Controls.RoomMixingBox con(m_flow_min=mAirHot_flow_nominal)
     "Room temperature controller"
     annotation (Placement(transformation(extent={{-40,0},{-20,20}})));
   VAVReheat.BaseClasses.Controls.ControlBus controlBus
@@ -299,5 +299,20 @@ equation
         Line(
           points={{200,-60},{104,-60}},
           color={0,0,255},
-          smooth=Smooth.None)}));
+          smooth=Smooth.None)}),
+    Documentation(info="<html>
+<p>
+This model represents the supply air branch of a dual-duct terminal unit
+with hot-deck and cold-deck dampers, flow mixer, and room mixing box controller.
+</p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed minimum airflow rate <code>m_flow_min</code> in <code>con</code> to <code>mAirHot_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
+</html>"));
 end SupplyBranch;

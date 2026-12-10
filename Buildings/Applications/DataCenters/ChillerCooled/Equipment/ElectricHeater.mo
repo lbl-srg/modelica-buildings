@@ -47,6 +47,7 @@ model ElectricHeater "Model for electric heater"
     final T_start=T_start,
     final tau=tau,
     final from_dp=from_dp,
+    final n=n,
     final linearizeFlowResistance=linearizeFlowResistance,
     final deltaM=deltaM,
     final m_flow_small=m_flow_small,
@@ -155,6 +156,12 @@ which is accomplished by commanding it to heat the incoming fluid to <i>0</i>&de
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated flow exponent <code>n</code> to <code>hea</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 6, 2024, by Michael Wetter:<br/>
 Changed setpoint if component is off to avoid confusing result.<br/>

@@ -68,7 +68,7 @@ model OneElement "Thermal Zone with one element for exterior walls"
     iconTransformation(extent={{-260,140},{-240,160}})));
 
   Modelica.Blocks.Interfaces.RealInput QLat_flow(final unit="W")
- if use_moisture_balance and ATot >0
+ if use_moisture_balance and VAir > 0
     "Latent heat gains for the room"
     annotation (Placement(transformation(extent={{-280,-150},{-240,-110}}),
         iconTransformation(extent={{-260,-130},{-240,-110}})));
@@ -274,11 +274,11 @@ protected
     final k(unit="kg/J") = 1/h_fg,
     u(final unit="W"),
     y(final unit="kg/s"))
-    if use_moisture_balance and ATot >0 "Water flow rate due to latent heat gain"
+    if use_moisture_balance and VAir > 0 "Water flow rate due to latent heat gain"
     annotation (Placement(transformation(extent={{-200,-100},{-180,-80}})));
 
   Modelica.Thermal.HeatTransfer.Sources.PrescribedHeatFlow conQLat_flow
- if use_moisture_balance and ATot >0
+ if use_moisture_balance and VAir > 0
     "Converter for latent heat flow rate"
     annotation (Placement(transformation(extent={{-202,-130},{-182,-110}})));
 equation
@@ -532,6 +532,12 @@ The image below shows the RC-network of this model.
   </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Conditioned <code>QLat_flow</code>, <code>mWat_flow</code>, and <code>conQLat_flow</code> on <code>VAir &gt; 0</code> to match <code>volMoiAir</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 7, 2022, by Michael Wetter:<br/>
 Removed <code>massDynamics</code>.<br/>

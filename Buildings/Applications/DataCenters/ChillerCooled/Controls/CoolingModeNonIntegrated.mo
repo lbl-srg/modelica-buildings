@@ -64,7 +64,7 @@ model CoolingModeNonIntegrated
   Modelica.StateGraph.Transition con2(
     enableTimer=true,
     waitTime=tWai,
-    condition=TWetBul <= TSwi - deaBan and numOnChi == 1)
+    condition=TWetBul <= TSwi - deaBan and numOnChi < 2)
     "Fire condition 2: fully mechanical cooling to free cooling"
     annotation (
       Placement(transformation(
@@ -113,17 +113,17 @@ The FMC mode is activated when
 </p>
 <ul>
 <li>
-<i>T<sub>WetBulb</sub>&ge; T<sub>WetBulb,tran</sub></i>, or
+<i>T<sub>WetBulb</sub> &gt; T<sub>WetBulb,tran</sub> + deaBan</i>, or
 </li>
 <li>
-<i>T<sub>CHWST</sub>&ge;T<sub>CHWSTSet</sub> + deaBan,</i>
+<i>T<sub>CHWST</sub> &gt; T<sub>CHWSTSet</sub> + deaBan,</i>
 </li>
 </ul>
 <p>and the FC mode is activated when
 </p>
 <ul>
 <li>
-<i>T<sub>WetBulb</sub>&lt; T<sub>WetBulb,tran</sub></i>, and
+<i>T<sub>WetBulb</sub> &le; T<sub>WetBulb,tran</sub> - deaBan</i>, and
 </li>
 <li>
 <i>numOnChi&lt;2,</i>
@@ -138,6 +138,12 @@ the chilled water supply temperature setpoint,and <i>numOnChi</i> is the number 
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>con2</code> condition from <code>numOnChi == 1</code> to <code>numOnChi &lt; 2</code> and aligned the documentation inequalities with the transition conditions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 30, 2017, by Yangyang Fu:<br/>
 First implementation.

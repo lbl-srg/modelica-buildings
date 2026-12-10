@@ -10,7 +10,7 @@ block HeatExchangerPumpController
 
   parameter Real k=0.1 "Proportioanl gain of circulation pump controller";
   parameter Real Ti=60 "Integrator time constant of circulation pump controller";
-  parameter Real yMin(min=0) = 0.3 "Minimum controller output when pump is on";
+  parameter Real yMin(min=0) = 0.03 "Minimum controller output when pump is on";
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput mDom_flow(
     final unit="kg/s")
@@ -46,7 +46,7 @@ block HeatExchangerPumpController
     controllerType=Buildings.Controls.OBC.CDL.Types.SimpleController.PI,
     k=k,
     Ti=Ti,
-    yMin=0.03,
+    yMin=yMin,
     y_reset=0)
     "PI controller for pump"
     annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
@@ -120,8 +120,8 @@ This controller outputs the set point for the head of the heat exchanger pump
 on the heating side. The set point is calculated using a PI controller that tracks
 the set point for the leaving domestic hot water temperature,
 with a minimum controller output equal to <code>yMin</code>.
-By default, <code>yMin=0.3</code>, which corresponds to a mass flow rate
-of <i>10%</i> of the design flow rate.
+By default, <code>yMin=0.03</code>, which corresponds to a mass flow rate
+of about <i>10%</i> of the design flow rate.
 </p>
 <p>
 If the measured domestic hot water flow rate is close to zero, then the
@@ -130,6 +130,12 @@ domestic hot water flow rate.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>yMin</code> to <code>conPI</code> and updated its default value to <code>0.03</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 4, 2023, by Michael Wetter:<br/>
 First implementation.

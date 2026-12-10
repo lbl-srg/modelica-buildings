@@ -49,7 +49,7 @@ protected
   final constant Real eps_time(final unit="s") = 1 "Small value for time";
   final constant Integer firstYear = 2010
     "First year that is supported, i.e. the first year in timeStampsNewYear[:]";
-  final constant Integer lastYear = firstYear + size(timeStampsNewYear,1) - 1;
+  final constant Integer lastYear = firstYear + size(isLeapYear, 1) - 1;
   constant Modelica.Units.SI.Time timeStampsNewYear[42]={1262304000.0,
     1293840000.0,1325376000.0,1356998400.0,1388534400.0,1420070400.0,
     1451606400.0,1483228800.0,1514764800.0,1546300800.0,1577836800.0,
@@ -101,8 +101,8 @@ protected
   Boolean firstDaySampling(fixed=true, start=true)
     "=true if the day is sampled the first time";
 initial equation
-  hourSampleStart = integer(time/3600)*3600 - offset;
-  daySampleStart  = integer(time/(3600*24))*3600*24 - offset;
+  hourSampleStart = floor((time + offset + timOff)/3600)*3600 - offset - timOff;
+  daySampleStart  = floor((time + offset + timOff)/(3600*24))*3600*24 - offset - timOff;
 
   hour = integer(floor(rem(unixTimeStampLocal,3600*24)/3600));
   daysSinceEpoch = integer(floor(unixTimeStampLocal/3600/24));
@@ -170,85 +170,85 @@ initial algorithm
       timOff :=timeStampsNewYear[14];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2024 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2024 then
-      timOff := timeStampsNewYear[14];
+      timOff := timeStampsNewYear[15];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2025 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2025 then
-      timOff := timeStampsNewYear[15];
+      timOff := timeStampsNewYear[16];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2026 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2026 then
-      timOff := timeStampsNewYear[16];
+      timOff := timeStampsNewYear[17];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2027 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2027 then
-      timOff := timeStampsNewYear[17];
+      timOff := timeStampsNewYear[18];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2028 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2028 then
-      timOff := timeStampsNewYear[18];
+      timOff := timeStampsNewYear[19];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2029 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2029 then
-      timOff := timeStampsNewYear[19];
+      timOff := timeStampsNewYear[20];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2030 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2030 then
-      timOff := timeStampsNewYear[20];
+      timOff := timeStampsNewYear[21];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2031 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2031 then
-      timOff := timeStampsNewYear[21];
+      timOff := timeStampsNewYear[22];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2032 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2032 then
-      timOff := timeStampsNewYear[22];
+      timOff := timeStampsNewYear[23];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2033 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2033 then
-      timOff := timeStampsNewYear[23];
+      timOff := timeStampsNewYear[24];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2034 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2034 then
-      timOff := timeStampsNewYear[24];
+      timOff := timeStampsNewYear[25];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2035 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2035 then
-      timOff := timeStampsNewYear[25];
+      timOff := timeStampsNewYear[26];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2036 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2036 then
-      timOff := timeStampsNewYear[26];
+      timOff := timeStampsNewYear[27];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2037 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2037 then
-      timOff := timeStampsNewYear[27];
+      timOff := timeStampsNewYear[28];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2038 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2038 then
-      timOff := timeStampsNewYear[28];
+      timOff := timeStampsNewYear[29];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2039 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2039 then
-      timOff := timeStampsNewYear[29];
+      timOff := timeStampsNewYear[30];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2040 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2040 then
-      timOff := timeStampsNewYear[30];
+      timOff := timeStampsNewYear[31];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2041 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2041 then
-      timOff := timeStampsNewYear[31];
+      timOff := timeStampsNewYear[32];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2042 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2042 then
-      timOff := timeStampsNewYear[32];
+      timOff := timeStampsNewYear[33];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2043 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2043 then
-      timOff := timeStampsNewYear[33];
+      timOff := timeStampsNewYear[34];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2044 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2044 then
-      timOff := timeStampsNewYear[34];
+      timOff := timeStampsNewYear[35];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2045 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2045 then
-      timOff := timeStampsNewYear[35];
+      timOff := timeStampsNewYear[36];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2046 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2046 then
-      timOff := timeStampsNewYear[36];
+      timOff := timeStampsNewYear[37];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2047 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2047 then
-      timOff := timeStampsNewYear[37];
+      timOff := timeStampsNewYear[38];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2048 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2048 then
-      timOff := timeStampsNewYear[38];
+      timOff := timeStampsNewYear[39];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2049 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2049 then
-      timOff := timeStampsNewYear[39];
+      timOff := timeStampsNewYear[40];
   elseif zerTim == Buildings.Utilities.Time.Types.ZeroTime.NY2050 or
     zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef == 2050 then
-      timOff := timeStampsNewYear[40];
+      timOff := timeStampsNewYear[41];
   else
     timOff :=0;
     // this code should not be reachable
@@ -282,7 +282,7 @@ initial algorithm
    Possibly your startTime is negative?");
 
   assert(time + offset + timOff < timeStampsNewYear[size(timeStampsNewYear,1)],
-    if zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef >= lastYear then
+    if zerTim == Buildings.Utilities.Time.Types.ZeroTime.Custom and yearRef > lastYear then
       "Could not initialize date in the CalendarTime block.
    You selected a custom time=0 reference.
    The maximum value for yearRef is then " + String(lastYear) +
@@ -325,7 +325,7 @@ equation
   hourSampleTrigger =sample(hourSampleStart, 3600);
   when hourSampleTrigger then
     if pre(firstHourSampling) then
-      hour = integer(floor(rem(unixTimeStampLocal,3600*24)/3600));
+      hour = integer(floor(rem(unixTimeStampLocal + eps_time, 3600*24)/3600));
     else
       hour = if (pre(hour) == 23) then 0 else (pre(hour) + 1);
     end if;
@@ -335,7 +335,7 @@ equation
   daySampleTrigger =sample(daySampleStart, 86400);
   when daySampleTrigger then
     if pre(firstDaySampling) then
-      daysSinceEpoch = integer(floor(unixTimeStampLocal/3600/24));
+      daysSinceEpoch = integer(floor((unixTimeStampLocal + eps_time)/(3600*24)));
       weekDay=integer(rem(4+daysSinceEpoch-1,7)+1);
 
     else
@@ -351,23 +351,23 @@ equation
       yearIndex = pre(yearIndex);
       year = pre(year);
     end if;
-    assert(yearIndex<=size(timeStampsNewYear,1),
+    assert(yearIndex <= size(isLeapYear, 1),
       "Index out of range for epoch vector: timeStampsNewYear needs to be extended beyond the year "
-        + String(firstYear+size(timeStampsNewYear,1)));
+        + String(lastYear));
 
     // update the month when passing the last day of the current month
-    if unixTimeStampLocal - ( pre(epochLastMonth) + (if pre(month)==2 and isLeapYear[yearIndex] then 1 + dayInMonth[pre(month)] else dayInMonth[pre(month)])*3600*24)  > -eps_time then
+    if unixTimeStampLocal - ( pre(epochLastMonth) + (if pre(month)==2 and isLeapYear[min(yearIndex, size(isLeapYear, 1))] then 1 + dayInMonth[pre(month)] else dayInMonth[pre(month)])*3600*24)  > -eps_time then
       month = if pre(month) == 12 then 1 else pre(month) + 1;
       // Use floor(0.1 + ...) to avoid floating point errors when accumulating epochLastMonth.
       epochLastMonth = floor(0.1 + pre(epochLastMonth) +
-        (if pre(month)==2 and isLeapYear[yearIndex]
+        (if pre(month)==2 and isLeapYear[min(yearIndex, size(isLeapYear, 1))]
           then 1 + dayInMonth[pre(month)] else dayInMonth[pre(month)])*3600*24);
     else
       month = pre(month);
       epochLastMonth = pre(epochLastMonth);
     end if;
 
-    day = integer(1+floor((unixTimeStampLocal-epochLastMonth)/3600/24));
+    day = integer(1 + floor((unixTimeStampLocal + eps_time - epochLastMonth)/(3600*24)));
 
     firstDaySampling = false;
   end when;
@@ -379,6 +379,12 @@ equation
     defaultComponentName="calTim",
   Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>timeStampsNewYear</code> indices for years 2024 to 2050, corrected <code>lastYear</code> and <code>yearIndex</code> bound check, aligned <code>hourSampleStart</code> and <code>daySampleStart</code> with local time, and added <code>eps_time</code> rounding guard when sampling <code>hour</code>, <code>daysSinceEpoch</code>, and <code>day</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 8, 2024, by Jelger Jansen:<br/>
 Allow reference years later than 2020 and extend functionality to year 2050.<br/>
@@ -434,7 +440,7 @@ such as <code>floor()</code> and <code>ceil()</code>.
 </p>
 <h4>Assumption and limitations</h4>
 <p>
-The implementation only supports date computations from year 2010 up to and including 2020.
+The implementation only supports date computations from year 2010 up to and including 2050.
 Daylight saving is not supported.
 </p>
 <h4>Typical use and important parameters</h4>

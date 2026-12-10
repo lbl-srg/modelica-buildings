@@ -30,20 +30,20 @@ model MediumColumnDynamic
     "= true to use the HeatTransfer model"
       annotation (Dialog(tab="Assumptions", group="Heat transfer"));
 
-  // m_flow_nominal is not used by vol, since this component
-  // can only be configured as a dynamic model.
-  // Therefore we set it to about 10 air changes per hour
+  // Set m_flow_nominal to about 10 air changes per hour
   Buildings.Fluid.MixingVolumes.MixingVolume vol(
     final nPorts=2,
     redeclare final package Medium = Medium,
-    final m_flow_nominal=V/360,
+    final m_flow_nominal=V*rho_default/tau,
     final V=V,
     final energyDynamics=energyDynamics,
     final massDynamics=massDynamics,
     final p_start=p_start,
     final T_start=T_start,
     final X_start=X_start,
-    final C_start=C_start) "Air volume in the shaft" annotation (Placement(
+    final C_start=C_start,
+    final C_nominal=C_nominal,
+    final mSenFac=mSenFac) "Air volume in the shaft" annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
@@ -72,6 +72,16 @@ model MediumColumnDynamic
   Modelica.Thermal.HeatTransfer.Interfaces.HeatPort_a heatPort if use_HeatTransfer
     "Heat port to exchange energy with the fluid volume"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
+
+protected
+  constant Modelica.Units.SI.Time tau=360
+    "Nominal time constant corresponding to 10 air changes per hour";
+  parameter Modelica.Units.SI.Density rho_default=Medium.density(
+    Medium.setState_pTX(
+      T=Medium.T_default,
+      p=Medium.p_default,
+      X=Medium.X_default))
+    "Density, used to compute nominal mass flow rate";
 
 equation
   connect(colBot.port_a, vol.ports[1]) annotation (Line(
@@ -159,6 +169,12 @@ at the top of the column.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>C_nominal</code> and <code>mSenFac</code> to <code>vol</code>, and included fluid density in <code>vol.m_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 27, 2024, by Michael Wetter:<br/>
 Removed wrong annotation that used a non-existent parameter.<br/>

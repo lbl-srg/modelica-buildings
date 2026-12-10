@@ -2,7 +2,7 @@ within Buildings.Occupants.Office.Blinds;
 model Newsham1994BlindsSolarIntensity
     "A model to predict occupants' blinds behavior with solar intensity"
     extends Modelica.Blocks.Icons.DiscreteBlock;
-    parameter Real HSet = 233 "Threshold for moving blinds up or down";
+    parameter Real HSet(unit="W/m2") = 233 "Threshold for moving blinds up or down";
   parameter Modelica.Units.SI.Time samplePeriod=120 "Sample period";
 
     Modelica.Blocks.Interfaces.RealInput H(unit="W/m2") "Solar intensity at the room-side of the window"
@@ -25,13 +25,13 @@ protected
 
 initial equation
     t0 = time;
-    blindState = 0;
+    blindState = if occ then 0 else 1;
 
 equation
     sampleTrigger = sample(t0,samplePeriod);
     when sampleTrigger then
       if occ then
-        if H < HSet then
+        if H > HSet then
           blindState = 1;
         else
           blindState = 0;
@@ -56,7 +56,7 @@ and occupancy.
 <h4>Dynamics</h4>
 <p>
 When the space is unoccupied, the blinds are always down. When the
-space is occupied, if the solar intensity is above the threshold, the blinds are up.
+space is occupied, if the solar intensity is above the threshold, the blinds are down.
 </p>
 <h4>References</h4>
 <p>
@@ -71,6 +71,12 @@ study in an office building in Toronto.
 </html>",
   revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected inverted solar intensity threshold comparison for <code>blindState</code>, added unit to <code>HSet</code>, and initialized <code>blindState</code> consistently when unoccupied.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

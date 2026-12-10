@@ -4,19 +4,19 @@ block SelectModeState
   parameter Boolean have_chiWat
     "Set to true for plants that provide CHW"
     annotation(Evaluate=true);
-  parameter Integer nStaHp(start=nHp)
+  parameter Integer nStaHp(start=nHp) = nHp
     "Number of stages in HP staging matrix"
     annotation(Evaluate=true,
       Dialog(enable=nPhp == 0));
   parameter Real staHp[:, :](
     each final unit="1",
     each final min=0,
-    each final max=1) = {min(iSta, nHp) / nHp for _ in 1:nHp, iSta in 1:nStaHp}
+    each final max=1) = {min(iSta, nHp) / max(1, nHp) for _ in 1:nHp, iSta in 1:nStaHp}
     "HP staging matrix – Equipment required for each stage"
     annotation(Evaluate=true,
       Dialog(enable=nPhp == 0));
   final parameter Real traStaHp[:, :] =
-    {staHp[i, j] for i in 1:nStaHp, j in 1:nHp}
+    {staHp[j, i] for i in 1:size(staHp, 2), j in 1:size(staHp, 1)}
     "Transpose of staging matrix";
   parameter Integer nHp
     "Number of reversible heat pumps"
@@ -636,6 +636,12 @@ annotation(defaultComponentName="selMod",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Added default binding equation for <code>nStaHp</code>, guarded division by <code>nHp</code> in <code>staHp</code>, and indexed <code>traStaHp</code> using the dimensions of <code>staHp</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     First implementation.<br />

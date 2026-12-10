@@ -154,6 +154,16 @@ protected
   Buildings.Controls.OBC.CDL.Integers.Equal ifSetBac
     "Check if current operation mode is setback mode"
     annotation (Placement(transformation(extent={{-120,-200},{-100,-180}})));
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant freProMod(
+    final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.freezeProtection)
+    "Freeze protection mode"
+    annotation (Placement(transformation(extent={{-160,-230},{-140,-210}})));
+  Buildings.Controls.OBC.CDL.Integers.Equal ifFrePro
+    "Check if current operation mode is freeze protection mode"
+    annotation (Placement(transformation(extent={{-120,-230},{-100,-210}})));
+  Buildings.Controls.OBC.CDL.Logical.Or or4
+    "Check if it is warm-up, setback, or freeze protection"
+    annotation (Placement(transformation(extent={{5,-50},{25,-30}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant heaMaxAir(
     final k=VHeaMax_flow)
     "Heating maximum airflow"
@@ -187,6 +197,10 @@ equation
           -130,-198},{-122,-198}}, color={255,127,0}));
   connect(setBacMod.y, ifSetBac.u1)
     annotation (Line(points={{-138,-190},{-122,-190}}, color={255,127,0}));
+  connect(freProMod.y, ifFrePro.u1)
+    annotation (Line(points={{-138,-220},{-122,-220}}, color={255,127,0}));
+  connect(uOpeMod, ifFrePro.u2) annotation (Line(points={{-220,150},{-130,150},{
+          -130,-228},{-122,-228}}, color={255,127,0}));
   connect(ifOcc.y, or3.u1) annotation (Line(points={{-98,190},{-60,190},{-60,170},
           {-22,170}}, color={255,0,255}));
   connect(ifCooDow.y, or3.u2) annotation (Line(points={{-98,90},{-70,90},{-70,162},
@@ -213,8 +227,12 @@ equation
           0},{38,0}}, color={255,0,255}));
   connect(ifWarUp.y, or2.u1) annotation (Line(points={{-98,-80},{-50,-80},{-50,-40},
           {-22,-40}}, color={255,0,255}));
-  connect(or2.y, heaMaxFlo.u)
-    annotation (Line(points={{2,-40},{38,-40}}, color={255,0,255}));
+  connect(or2.y, or4.u1)
+    annotation (Line(points={{2,-40},{3,-40}}, color={255,0,255}));
+  connect(ifFrePro.y, or4.u2) annotation (Line(points={{-98,-220},{0,-220},{0,-48},
+          {3,-48}}, color={255,0,255}));
+  connect(or4.y, heaMaxFlo.u)
+    annotation (Line(points={{27,-40},{38,-40}}, color={255,0,255}));
   connect(ifSetBac.y, or2.u2) annotation (Line(points={{-98,-190},{-40,-190},{-40,
           -48},{-22,-48}}, color={255,0,255}));
   connect(heaMinFlo.y, add2.u1) annotation (Line(points={{62,0},{80,0},{80,-14},
@@ -229,7 +247,7 @@ equation
           {38,-86}}, color={0,0,127}));
   connect(occModInd.y, pro2.u1) annotation (Line(points={{2,130},{10,130},{10,-74},
           {38,-74}}, color={0,0,127}));
-  connect(or2.y, cooMaxFlo.u) annotation (Line(points={{2,-40},{20,-40},{20,-140},
+  connect(or4.y, cooMaxFlo.u) annotation (Line(points={{27,-40},{30,-40},{30,-140},
           {38,-140}}, color={255,0,255}));
   connect(ifCooDow.y, heaMaxFlo1.u) annotation (Line(points={{-98,90},{-70,90},{
           -70,-180},{38,-180}}, color={255,0,255}));
@@ -307,7 +325,7 @@ of ASHRAE Guideline 36, May 2020.
 <p>The setpoints shall vary depending on the mode of the zone group.</p>
 <table summary=\"summary\" border=\"1\">
 <tr><th>Setpoint</th> <th>Occupied</th><th>Cooldown</th>
-<th>Setup</th><th>Warm-up</th><th>Setback</th><th>Unoccupied</th></tr>
+<th>Setup</th><th>Warm-up</th><th>Setback / Freeze protection</th><th>Unoccupied</th></tr>
 <tr><td>Cooling maximum (<code>VActCooMax_flow</code>)</td><td><code>VCooMax_flow</code></td>
 <td><code>VCooMax_flow</code></td><td><code>VCooMax_flow</code></td>
 <td>0</td><td>0</td><td>0</td></tr>
@@ -325,6 +343,12 @@ of ASHRAE Guideline 36, May 2020.
 <br/>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added freeze protection mode to set active heating airflow setpoints <code>VActHeaMin_flow</code> and <code>VActHeaMax_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

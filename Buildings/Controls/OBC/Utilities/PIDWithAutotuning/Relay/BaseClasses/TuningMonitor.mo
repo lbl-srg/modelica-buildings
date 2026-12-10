@@ -27,111 +27,119 @@ block TuningMonitor "Monitor the tuning process"
 
 protected
   Buildings.Controls.OBC.CDL.Reals.Max tMax
-    "Maximum value of the length for the on and Off period "
-    annotation (Placement(transformation(origin={-50,-10}, extent = {{-80, 60}, {-60, 80}})));
+    "Maximum value of the length for the on and off period"
+    annotation (Placement(transformation(origin={-50,-10}, extent={{-80,60},{-60,80}})));
   Buildings.Controls.OBC.CDL.Reals.Greater greThr
-    "Check if either the length for the on period or the length for the off period are larger than 0"
-    annotation (Placement(transformation(origin={-40,10}, extent = {{-40, 40}, {-20, 60}})));
+    "Check if either the length for the on period or the length for the off period is larger than 0"
+    annotation (Placement(transformation(origin={-40,10}, extent={{-40,40},{-20,60}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant minLen(
     final k=eps)
     "Minimum value for the horizon length"
     annotation (Placement(transformation(extent={{-140,90},{-120,110}})));
-  Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler samAddtOntOff
-    "Sample the minimum period when the minimum period is greater than 0"
-    annotation (Placement(transformation(extent={{-40,-20},{-20,0}})));
-  Buildings.Controls.OBC.CDL.Reals.Greater tInc(
-    u1(unit="s"),
-    u2(unit="s"))
-    "Check if either the length for the on period or the length for the off period increases after they both become positive"
+  Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler samtOn
+    "Sample the on period when both periods become positive"
+    annotation (Placement(transformation(extent={{-60,10},{-40,30}})));
+  Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler samtOff
+    "Sample the off period when both periods become positive"
+    annotation (Placement(transformation(extent={{-60,-50},{-40,-30}})));
+  Buildings.Controls.OBC.CDL.Reals.Subtract subOn
+    "Difference between current and sampled on period"
+    annotation (Placement(transformation(extent={{-20,20},{0,40}})));
+  Buildings.Controls.OBC.CDL.Reals.Subtract subOff
+    "Difference between current and sampled off period"
+    annotation (Placement(transformation(extent={{-20,-50},{0,-30}})));
+  Buildings.Controls.OBC.CDL.Reals.Abs absOn
+    "Absolute change of the on period"
+    annotation (Placement(transformation(extent={{10,20},{30,40}})));
+  Buildings.Controls.OBC.CDL.Reals.Abs absOff
+    "Absolute change of the off period"
+    annotation (Placement(transformation(extent={{10,-50},{30,-30}})));
+  Buildings.Controls.OBC.CDL.Reals.Greater chaOn
+    "Check if the length for the on period changes after both periods become positive"
     annotation (Placement(transformation(extent={{40,20},{60,40}})));
-  Buildings.Controls.OBC.CDL.Reals.Add addtOntOff
-    "Block that calculates the sum of the length for the on period and the length for the off period"
-    annotation (Placement(transformation(extent={{-130,-20},{-110,0}})));
-  Buildings.Controls.OBC.CDL.Reals.Greater tDec(
-    u1(unit="s"),
-    u2(unit="s"))
-    "Check if either the length for the on period or the length for the off period decreases after they both become positive"
-    annotation (Placement(transformation(extent={{40,-70},{60,-50}})));
+  Buildings.Controls.OBC.CDL.Reals.Greater chaOff
+    "Check if the length for the off period changes after both periods become positive"
+    annotation (Placement(transformation(extent={{40,-50},{60,-30}})));
   Buildings.Controls.OBC.CDL.Logical.Or tCha
     "Block that checks if the length for the on period or the length for the off period changes"
-    annotation (Placement(transformation(extent={{80,-10},{100,10}})));
+    annotation (Placement(transformation(extent={{74,-10},{94,10}})));
+  Buildings.Controls.OBC.CDL.Logical.And bothPosAndCha
+    "Check that both periods are positive when a period change is detected"
+    annotation (Placement(transformation(extent={{100,-10},{116,10}})));
   Buildings.Controls.OBC.CDL.Logical.Edge edgTunSta
-   "Detect if the tuning process starts"
+    "Detect if the tuning process starts"
     annotation (Placement(transformation(extent={{120,50},{140,70}})));
   Buildings.Controls.OBC.CDL.Logical.Edge edgTunEnd
-   "Detect if the tuning process ends"
-    annotation (Placement(transformation(extent={{120,-10},{140,10}})));
-  Buildings.Controls.OBC.CDL.Reals.Multiply mul
-   "Calculate the product of two inputs"
-    annotation (Placement(transformation(extent={{-80,-20},{-60,0}})));
+    "Detect if the tuning process ends"
+    annotation (Placement(transformation(extent={{126,-10},{146,10}})));
   Buildings.Controls.OBC.CDL.Reals.Min tMin
-   "Minimum value of the length for the on and Off period"
+    "Minimum value of the length for the on and off period"
     annotation (Placement(transformation(extent={{-130,-90},{-110,-70}})));
   Buildings.Controls.OBC.CDL.Reals.Greater greThr1
     "Check if both the length for the on period and the length for the off period are larger than 0"
     annotation (Placement(transformation(extent={{-80,-90},{-60,-70}})));
-  Buildings.Controls.OBC.CDL.Reals.Subtract sub "Find the input difference"
-    annotation (Placement(transformation(extent={{0,20},{20,40}})));
-  Buildings.Controls.OBC.CDL.Reals.Subtract sub1 "Find the input difference"
-    annotation (Placement(transformation(extent={{0,-70},{20,-50}})));
 
 equation
-  connect(tMax.u1, tOn) annotation (Line(points={{-132,66},{-150,66},{-150,80},{
-          -180,80}}, color={0,0,127}));
-  connect(tMax.u2, tOff) annotation (Line(points={{-132,54},{-140,54},{-140,-80},
-          {-180,-80}},color={0,0,127}));
-  connect(addtOntOff.u2, tOff) annotation (Line(points={{-132,-16},{-140,-16},{-140,
-          -80},{-180,-80}}, color={0,0,127}));
-  connect(addtOntOff.u1, tOn) annotation (Line(points={{-132,-4},{-150,-4},{-150,
-          80},{-180,80}}, color={0,0,127}));
-  connect(edgTunSta.y, triSta) annotation (Line(points={{142,60},{180,60}},
-         color={255,0,255}));
-  connect(tCha.y, edgTunEnd.u) annotation (Line(points={{102,0},{118,0}},
-          color={255,0,255}));
-  connect(edgTunEnd.y, triEnd) annotation (Line(points={{142,0},{180,0}},
-          color={255,0,255}));
-  connect(tMin.u1, tOn) annotation (Line(points={{-132,-74},{-150,-74},{-150,80},
-          {-180,80}}, color={0,0,127}));
-  connect(tMin.u2, tOff) annotation (Line(points={{-132,-86},{-140,-86},{-140,-80},
-          {-180,-80}}, color={0,0,127}));
-  connect(greThr.y, edgTunSta.u)
-    annotation (Line(points={{-58,60},{118,60}}, color={255,0,255}));
-  connect(greThr1.y, samAddtOntOff.trigger) annotation (Line(points={{-58,-80},{
-          -30,-80},{-30,-22}}, color={255,0,255}));
-  connect(addtOntOff.y, mul.u1) annotation (Line(points={{-108,-10},{-100,-10},{
-          -100,-4},{-82,-4}}, color={0,0,127}));
-  connect(mul.u2, tMin.y) annotation (Line(points={{-82,-16},{-100,-16},{-100,-80},
-          {-108,-80}},color={0,0,127}));
-  connect(samAddtOntOff.u, mul.y) annotation (Line(points={{-42,-10},{-58,-10}},
-          color={0,0,127}));
-  connect(tInc.y, tCha.u1) annotation (Line(points={{62,30},{70,30},{70,0},{78,0}},
-        color={255,0,255}));
-  connect(tDec.y, tCha.u2) annotation (Line(points={{62,-60},{70,-60},{70,-8},{78,
-          -8}}, color={255,0,255}));
-  connect(samAddtOntOff.y, sub.u2) annotation (Line(points={{-18,-10},{-10,-10},
-          {-10,24},{-2,24}}, color={0,0,127}));
-  connect(mul.y, sub.u1) annotation (Line(points={{-58,-10},{-50,-10},{-50,36},{
-          -2,36}}, color={0,0,127}));
-  connect(samAddtOntOff.y, sub1.u1) annotation (Line(points={{-18,-10},{-10,-10},
-          {-10,-54},{-2,-54}}, color={0,0,127}));
-  connect(mul.y, sub1.u2) annotation (Line(points={{-58,-10},{-50,-10},{-50,-66},
-          {-2,-66}}, color={0,0,127}));
+  connect(tMax.u1, tOn)
+    annotation (Line(points={{-132,66},{-150,66},{-150,80},{-180,80}}, color={0,0,127}));
+  connect(tMax.u2, tOff)
+    annotation (Line(points={{-132,54},{-140,54},{-140,-80},{-180,-80}}, color={0,0,127}));
+  connect(tMin.u1, tOn)
+    annotation (Line(points={{-132,-74},{-150,-74},{-150,80},{-180,80}}, color={0,0,127}));
+  connect(tMin.u2, tOff)
+    annotation (Line(points={{-132,-86},{-140,-86},{-140,-80},{-180,-80}}, color={0,0,127}));
   connect(tMax.y, greThr.u1)
     annotation (Line(points={{-108,60},{-82,60}}, color={0,0,127}));
+  connect(minLen.y, greThr.u2)
+    annotation (Line(points={{-118,100},{-90,100},{-90,52},{-82,52}}, color={0,0,127}));
+  connect(greThr.y, edgTunSta.u)
+    annotation (Line(points={{-58,60},{118,60}}, color={255,0,255}));
+  connect(edgTunSta.y, triSta)
+    annotation (Line(points={{142,60},{180,60}}, color={255,0,255}));
   connect(tMin.y, greThr1.u1)
     annotation (Line(points={{-108,-80},{-82,-80}}, color={0,0,127}));
-  connect(minLen.y, greThr.u2) annotation (Line(points={{-118,100},{-90,100},{-90,
-          52},{-82,52}}, color={0,0,127}));
-  connect(minLen.y, greThr1.u2) annotation (Line(points={{-118,100},{-90,100},{-90,
-          -88},{-82,-88}}, color={0,0,127}));
-  connect(sub.y, tInc.u1)
-    annotation (Line(points={{22,30},{38,30}}, color={0,0,127}));
-  connect(sub1.y, tDec.u1)
-    annotation (Line(points={{22,-60},{38,-60}}, color={0,0,127}));
-  connect(minLen.y, tInc.u2) annotation (Line(points={{-118,100},{30,100},{30,22},
-          {38,22}}, color={0,0,127}));
-  connect(minLen.y, tDec.u2) annotation (Line(points={{-118,100},{30,100},{30,-68},
-          {38,-68}}, color={0,0,127}));
+  connect(minLen.y, greThr1.u2)
+    annotation (Line(points={{-118,100},{-90,100},{-90,-88},{-82,-88}}, color={0,0,127}));
+  connect(tOn, samtOn.u)
+    annotation (Line(points={{-180,80},{-150,80},{-150,20},{-62,20}}, color={0,0,127}));
+  connect(greThr1.y, samtOn.trigger)
+    annotation (Line(points={{-58,-80},{-50,-80},{-50,8}}, color={255,0,255}));
+  connect(tOff, samtOff.u)
+    annotation (Line(points={{-180,-80},{-140,-80},{-140,-40},{-62,-40}}, color={0,0,127}));
+  connect(greThr1.y, samtOff.trigger)
+    annotation (Line(points={{-58,-80},{-50,-80},{-50,-52}}, color={255,0,255}));
+  connect(tOn, subOn.u1)
+    annotation (Line(points={{-180,80},{-150,80},{-150,36},{-22,36}}, color={0,0,127}));
+  connect(samtOn.y, subOn.u2)
+    annotation (Line(points={{-38,20},{-30,20},{-30,24},{-22,24}}, color={0,0,127}));
+  connect(tOff, subOff.u1)
+    annotation (Line(points={{-180,-80},{-140,-80},{-140,-34},{-22,-34}}, color={0,0,127}));
+  connect(samtOff.y, subOff.u2)
+    annotation (Line(points={{-38,-40},{-30,-40},{-30,-46},{-22,-46}}, color={0,0,127}));
+  connect(subOn.y, absOn.u)
+    annotation (Line(points={{2,30},{8,30}}, color={0,0,127}));
+  connect(subOff.y, absOff.u)
+    annotation (Line(points={{2,-40},{8,-40}}, color={0,0,127}));
+  connect(absOn.y, chaOn.u1)
+    annotation (Line(points={{32,30},{38,30}}, color={0,0,127}));
+  connect(minLen.y, chaOn.u2)
+    annotation (Line(points={{-118,100},{34,100},{34,22},{38,22}}, color={0,0,127}));
+  connect(absOff.y, chaOff.u1)
+    annotation (Line(points={{32,-40},{38,-40}}, color={0,0,127}));
+  connect(minLen.y, chaOff.u2)
+    annotation (Line(points={{-118,100},{34,100},{34,-48},{38,-48}}, color={0,0,127}));
+  connect(chaOn.y, tCha.u1)
+    annotation (Line(points={{62,30},{68,30},{68,0},{72,0}}, color={255,0,255}));
+  connect(chaOff.y, tCha.u2)
+    annotation (Line(points={{62,-40},{68,-40},{68,-8},{72,-8}}, color={255,0,255}));
+  connect(greThr1.y, bothPosAndCha.u1)
+    annotation (Line(points={{-58,-80},{96,-80},{96,0},{98,0}}, color={255,0,255}));
+  connect(tCha.y, bothPosAndCha.u2)
+    annotation (Line(points={{96,0},{96,-8},{98,-8}}, color={255,0,255}));
+  connect(bothPosAndCha.y, edgTunEnd.u)
+    annotation (Line(points={{118,0},{124,0}}, color={255,0,255}));
+  connect(edgTunEnd.y, triEnd)
+    annotation (Line(points={{148,0},{180,0}}, color={255,0,255}));
 annotation (defaultComponentName = "tunMon",
         Diagram(
            coordinateSystem(
@@ -149,6 +157,13 @@ annotation (defaultComponentName = "tunMon",
           textColor={0,0,255})}),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Monitored changes in <code>tOn</code> and <code>tOff</code> directly in units of seconds
+and gated <code>triEnd</code> detection with <code>greThr1.y</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 31, 2026, by Michael Wetter:<br/>
 Corrected unit propagation error that causes Dymola 2026x to not show certain units.<br/>

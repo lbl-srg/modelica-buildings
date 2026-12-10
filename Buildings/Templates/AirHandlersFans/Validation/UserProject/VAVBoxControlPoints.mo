@@ -75,6 +75,7 @@ equation
   connect(setMinOA_62_1.VAdjAreBreZon_flow, bus.VAdjAreBreZon_flow);
   connect(setMinOA_62_1.VMinOA_flow, bus.VMinOA_flow);
 
+  connect(bus.y1Win, setMinOA_T24.u1Win);
   connect(setMinOA_T24.VZonAbsMin_flow, bus.VZonAbsMin_flow);
   connect(setMinOA_T24.VZonDesMin_flow, bus.VZonDesMin_flow);
   connect(setMinOA_T24.VOccZonMin_flow, bus.VOccZonMin_flow);
@@ -83,7 +84,7 @@ equation
 
   connect(cooDowTim.y, sta.cooDowTim);
   connect(warUpTim.y, sta.warUpTim);
-  connect(bus.u1Win, sta.u1Win);
+  connect(bus.y1Win, sta.u1Win);
   connect(bus.TZon, sta.TZon);
   connect(bus.TZonHeaOccSet, sta.TOccHeaSet);
   connect(bus.TZonCooOccSet, sta.TOccCooSet);
@@ -101,6 +102,8 @@ equation
 
   connect(uOpeMod.y, setMinOA_62_1.uOpeMod) annotation (Line(points={{62,20},{80,
           20},{80,35},{98,35}}, color={255,127,0}));
+  connect(uOpeMod.y, setMinOA_T24.uOpeMod) annotation (Line(points={{62,20},{80,
+          20},{80,-5},{98,-5}}, color={255,127,0}));
   annotation (
     defaultComponentName="conPoiDum",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},
@@ -112,5 +115,16 @@ This class generates signals typically provided by the terminal
 unit controller.
 It is aimed for validation purposes only.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>sta.u1Win</code> and <code>setMinOA_T24.u1Win</code> to
+<code>bus.y1Win</code> and connected <code>uOpeMod.y</code> to
+<code>setMinOA_T24.uOpeMod</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end VAVBoxControlPoints;

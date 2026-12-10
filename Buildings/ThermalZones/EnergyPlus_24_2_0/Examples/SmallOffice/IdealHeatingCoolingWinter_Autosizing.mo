@@ -4,6 +4,7 @@ model IdealHeatingCoolingWinter_Autosizing
   extends IdealHeatingCoolingWinter(
     redeclare Buildings.ThermalZones.EnergyPlus_24_2_0.Examples.SmallOffice.BaseClasses.Floor_Autosizing_MultipleSystems flo,
     coo(
+      conPID(reverseActing=fill(false, 5)),
       Q_flow_nominal=-{
         flo.sou.sizCoo.QSen_flow,
         flo.eas.sizCoo.QSen_flow,
@@ -11,6 +12,7 @@ model IdealHeatingCoolingWinter_Autosizing
         flo.wes.sizCoo.QSen_flow,
         flo.cor.sizCoo.QSen_flow}),
     hea(
+      conPID(reverseActing=fill(true, 5)),
       Q_flow_nominal={
         flo.sou.sizHea.QSen_flow,
         flo.eas.sizHea.QSen_flow,
@@ -47,6 +49,13 @@ are used to specify the set points for the controllers.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>conPID.reverseActing</code> explicitly on <code>hea</code> and <code>coo</code> so
+zero autosized heating capacity in an unsized zone does not invert heating control action.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 22, 2026, by Michael Wetter:<br/>
 Tightened tolerance to 1E-7 to reduce computation time in Optimica.

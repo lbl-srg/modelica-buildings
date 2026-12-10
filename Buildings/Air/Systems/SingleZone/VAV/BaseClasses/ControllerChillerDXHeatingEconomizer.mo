@@ -237,6 +237,9 @@ protected
     final k=TSetSupAir)
     "Set point for supply air temperature"
     annotation (Placement(transformation(extent={{-40,-60},{-20,-40}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiHea
+    "Switch heating coil off when fan is off"
+    annotation (Placement(transformation(extent={{70,44},{90,64}})));
 
 equation
   connect(TSetSupAirConst.y,conCooVal. u_s)    annotation (Line(points={{-19,-50},
@@ -245,8 +248,14 @@ equation
           -80},{-120,-80}}, color={0,0,127}));
   connect(conEco.TRet, TRoo) annotation (Line(points={{39,72},{-22,72},{-22,20},
           {-86,20},{-86,-80},{-120,-80}}, color={0,0,127}));
-  connect(conSup.yHea, yHea) annotation (Line(points={{-39,86},{88,86},{88,54},{
-          110,54}}, color={0,0,127}));
+  connect(conSup.yHea, swiHea.u1) annotation (Line(points={{-39,86},{60,86},{60,
+          62},{68,62}}, color={0,0,127}));
+  connect(orFan.y, swiHea.u2) annotation (Line(points={{62,104},{64,104},{64,54},
+          {68,54}}, color={255,0,255}));
+  connect(con.y, swiHea.u3) annotation (Line(points={{-38,-20},{-30,-20},{-30,
+          -10},{-6,-10},{-6,46},{68,46}}, color={0,0,127}));
+  connect(swiHea.y, yHea) annotation (Line(points={{92,54},{110,54}},
+          color={0,0,127}));
   connect(conEco.yOutAirFra, yOutAirFra) annotation (Line(points={{61,70},{80,70},
           {80,20},{110,20}}, color={0,0,127}));
   connect(conCooVal.y, yCooCoiVal) annotation (Line(points={{21,-20},{40,-20},{40,-20},{110,-20}},
@@ -315,6 +324,12 @@ heating coil and a cooling coil.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added switch <code>swiHea</code> so that <code>yHea</code> is zero whenever the supply fan is off.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 28, 2024, by David Blum:<br/>
 Adjust heating hysteresis to avoid chattering.

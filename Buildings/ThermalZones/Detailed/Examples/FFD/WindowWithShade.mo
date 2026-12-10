@@ -20,6 +20,11 @@ model WindowWithShade
             Buildings.Types.Tilt.Wall,
             Buildings.Types.Tilt.Floor,
             Buildings.Types.Tilt.Ceiling},
+        azi={
+            Buildings.Types.Azimuth.N,
+            Buildings.Types.Azimuth.S,
+            Buildings.Types.Azimuth.S,
+            Buildings.Types.Azimuth.S},
         boundaryCondition={
             Buildings.ThermalZones.Detailed.Types.CFDBoundaryConditions.Temperature,
             Buildings.ThermalZones.Detailed.Types.CFDBoundaryConditions.Temperature,
@@ -75,6 +80,12 @@ model WindowWithShade
 <p><b>Note</b>: The current version of the FFD program does not support a moving boundary. Thus, the shade can only be at a fixed position as determined by the parameter <code>uSha_fixed={0.5,0.5}</code>. </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Specified surface azimuth angles <code>azi</code> in <code>datConExt</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 13, 2013, by Wangda Zuo:<br/>
 First implementation.

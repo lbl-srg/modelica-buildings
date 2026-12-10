@@ -30,6 +30,7 @@ protected
   Integer state[Modelica.Math.Random.Generators.Xorshift1024star.nState]
     "State of the random number generator";
   discrete Real ran(min=0, max=1) "Random number";
+  Boolean wasOcc "Occupancy state at previous event";
 
 initial equation
   t0 = time;
@@ -39,20 +40,24 @@ initial equation
 
   on = false;
   ran = 0.5;
+  wasOcc = false;
 
 equation
-  p = Modelica.Math.exp(B+M*Modelica.Math.log10(ill))/(1 - Modelica.Math.exp(B+M*Modelica.Math.log10(ill)))*100;
+  p = if noEvent(ill <= Modelica.Constants.small) then
+    (if M < 0 then 1 elseif M > 0 then 0
+      else 1/(1 + Modelica.Math.exp(min(500, -B))))
+    else 1/(1 + Modelica.Math.exp(
+      min(500, -(B + M*Modelica.Math.log10(max(Modelica.Constants.small, ill))))));
   sampleTrigger = sample(t0, samplePeriod);
-  when {occ, sampleTrigger} then
+  when {occ, not occ, sampleTrigger} then
+    wasOcc = occ;
     (ran, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(pre(state));
-    if sampleTrigger then
-      if occ then
-        on = pre(on);
-      else
-        on = false;
-      end if;
-    else
+    if not occ then
+      on = false;
+    elseif not pre(wasOcc) then
       on = ran < p;
+    else
+      on = pre(on);
     end if;
   end when;
   annotation (Icon(graphics={
@@ -91,6 +96,12 @@ function illustrated in the paper.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected logistic probability expression for <code>p</code>, guarded <code>log10</code> against non-positive <code>ill</code>, and fixed arrival and departure event logic.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

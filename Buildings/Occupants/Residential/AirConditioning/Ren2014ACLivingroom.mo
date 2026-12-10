@@ -39,6 +39,8 @@ model Ren2014ACLivingroom
     max=1) "Probability of turning off the AC";
 
 protected
+  constant Modelica.Units.SI.Time tau0 = 3600
+    "Reference time step of the Weibull regression";
   parameter Modelica.Units.SI.Time t0(final fixed=false)
     "First sample time instant";
   output Boolean sampleTrigger "True, if sample time instant";
@@ -61,9 +63,6 @@ initial equation
 equation
   sampleTrigger = sample(t0,samplePeriod);
   when sampleTrigger then
-    pOff = if TIn <= u1 then 1 - Modelica.Math.exp(-((u1-TIn)/L1)^k1*samplePeriod) else 0;
-    pOn = if TIn >= u2 then 1 - Modelica.Math.exp(-((TIn-u2)/L2)^k2*samplePeriod) else 0;
-
     // Call only weibull1DOff, but swap arguments if pre(on) == false, which effectively
     // renders a call to weibull1DON.
     // This is done to have only one state for the random number generator.
@@ -72,16 +71,22 @@ equation
       u=if pre(on) then u1 else TIn,
       L=if pre(on) then L1 else L2,
       k=if pre(on) then k1 else k2,
-      dt=samplePeriod,
+      dt=samplePeriod/tau0,
       stateIn=pre(state));
 
     if occ then
+      pOff = if TIn <= u1 then
+        1 - Modelica.Math.exp(-((max(0, u1 - TIn))/L1)^k1*(samplePeriod/tau0)) else 0;
+      pOn = if TIn >= u2 then
+        1 - Modelica.Math.exp(-((max(0, TIn - u2))/L2)^k2*(samplePeriod/tau0)) else 0;
       if pre(on) then
         on = not dummy;
       else
         on = dummy;
       end if;
     else
+      pOff = 0;
+      pOn = 0;
       on = false;
     end if;
   end when;
@@ -116,6 +121,13 @@ The model parameters are regressed from the field study in China in 2014.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Normalized <code>samplePeriod</code> by the reference time step <code>tau0</code> in the Weibull
+transition equations and set <code>pOn</code> and <code>pOff</code> to zero when <code>occ</code> is <code>false</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

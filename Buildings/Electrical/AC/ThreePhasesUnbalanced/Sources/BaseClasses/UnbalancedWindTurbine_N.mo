@@ -112,11 +112,18 @@ This model is a class extended by three-phase unbalanced
 wind turbine power sources with neutral cable connection.
 </p>
 <p>
-The neutral cable is connected to the ground reference.
+Each plugged single-phase wind turbine source is connected between its phase
+conductor and the fourth neutral conductor.
 </p>
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected documentation of neutral conductor connection.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 26, 2016, by Michael Wetter:<br/>
 Added adapter for

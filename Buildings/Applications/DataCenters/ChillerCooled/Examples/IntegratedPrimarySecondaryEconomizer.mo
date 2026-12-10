@@ -54,7 +54,11 @@ model IntegratedPrimarySecondaryEconomizer
     then 1 else 0) "On/off signal for valve 5"
     annotation (Placement(transformation(extent={{-60,32},{-40,52}})));
   Modelica.Blocks.Sources.RealExpression cooLoaChi(
-    y=-chiWSE.port_a2.m_flow*4180*(chiWSE.TCHWSupWSE - TCHWSupSet.y))
+    y=-chiWSE.port_a2.m_flow*4180*(
+      (if cooModCon.y == Integer(
+        Buildings.Applications.DataCenters.Types.CoolingModes.FullMechanical)
+      then TCHWRet.T
+      else chiWSE.TCHWSupWSE) - TCHWSupSet.y))
     "Cooling load in chillers"
     annotation (Placement(transformation(extent={{-260,122},{-240,142}})));
   Buildings.Applications.BaseClasses.Equipment.FlowMachine_y secPum(
@@ -272,6 +276,12 @@ differential pressure reset control are not implemented in this example.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used <code>TCHWRet.T</code> instead of <code>chiWSE.TCHWSupWSE</code> in <code>cooLoaChi</code> during full mechanical cooling mode when the waterside economizer is bypassed.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 3, 2024, by Jianjun Hu:<br/>
 Added plant on signal to pumps control.

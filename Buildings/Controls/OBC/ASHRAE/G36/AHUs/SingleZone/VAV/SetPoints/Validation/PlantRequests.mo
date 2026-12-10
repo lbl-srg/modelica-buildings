@@ -46,9 +46,9 @@ model PlantRequests
     final k=0) "Cooling coil position"
     annotation (Placement(transformation(extent={{-80,30},{-60,50}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp supTem2(
-    final height=7,
-    final offset=273.15 + 13,
-    final duration=3600) "Supply air temperature"
+    final height=15,
+    final offset=273.15 + 21,
+    final duration=3600) "Cooling supply air temperature setpoint"
     annotation (Placement(transformation(extent={{-40,10},{-20,30}})));
 
 equation
@@ -62,13 +62,13 @@ equation
           10,40},{10,60},{58,60}}, color={0,0,127}));
   connect(heaCoi.y, plaReq.uHeaCoi_actual) annotation (Line(points={{-58,0},{30,
           0},{30,51},{58,51}}, color={0,0,127}));
-  connect(supTemSet1.y, plaReq.TSupCoo) annotation (Line(points={{-18,60},{0,60},
-          {0,65},{58,65}}, color={0,0,127}));
+  connect(supTem2.y, plaReq.TSupCoo) annotation (Line(points={{-18,20},{20,20},
+          {20,65},{58,65}}, color={0,0,127}));
   connect(supTemSet.y, plaReq1.TSupCoo) annotation (Line(points={{-18,-60},{0,
           -60},{0,-65},{58,-65}},
                              color={0,0,127}));
-  connect(supTem2.y, plaReq.TSupHeaEco) annotation (Line(points={{-18,20},{20,20},
-          {20,55},{58,55}}, color={0,0,127}));
+  connect(supTemSet1.y, plaReq.TSupHeaEco) annotation (Line(points={{-18,60},{0,60},
+          {0,55},{58,55}}, color={0,0,127}));
 
 annotation (
   experiment(StopTime=3600, Tolerance=1e-6),
@@ -83,6 +83,12 @@ for air handling unit serving single zone.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>supTemSet1.y</code> to <code>plaReq.TSupHeaEco</code> and updated <code>supTem2</code> for <code>plaReq.TSupCoo</code> so that <code>TSupCoo</code> exceeds <code>TSupHeaEco</code> and hot-water reset requests are exercised.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 6, by Jianjun Hu:<br/>
 First implementation.

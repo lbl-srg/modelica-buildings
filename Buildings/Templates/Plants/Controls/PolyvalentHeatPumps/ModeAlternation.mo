@@ -58,21 +58,21 @@ block ModeAlternation
     annotation(Placement(transformation(extent={{-140,50},{-120,70}})));
   Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator repHea(
     final nout=nPhp)
-    "Replicate heating count change to all units"
+    "Replicate heating count increase to all units"
     annotation(Placement(transformation(extent={{-100,130},{-80,150}})));
   Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator repCoo(
     final nout=nPhp)
-    "Replicate cooling count change to all units"
+    "Replicate cooling count increase to all units"
     annotation(Placement(transformation(extent={{-100,90},{-80,110}})));
   Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator repShc(
     final nout=nPhp)
-    "Replicate SHC count change to all units"
+    "Replicate SHC count decrease to all units"
     annotation(Placement(transformation(extent={{-100,50},{-80,70}})));
   Buildings.Controls.OBC.CDL.Logical.And andHea[nPhp]
-    "True at a heating-only to/from SHC mode switch"
+    "True at a switch from SHC to heating-only mode"
     annotation(Placement(transformation(extent={{-40,130},{-20,150}})));
   Buildings.Controls.OBC.CDL.Logical.And andCoo[nPhp]
-    "True at a cooling-only to/from SHC mode switch"
+    "True at a switch from SHC to cooling-only mode"
     annotation(Placement(transformation(extent={{-40,90},{-20,110}})));
   Buildings.Controls.OBC.CDL.Logical.Or orSin[nPhp]
     "Units enabled in heating or cooling mode"
@@ -88,30 +88,118 @@ block ModeAlternation
     annotation(Placement(transformation(extent={{-140,-110},{-120,-90}})));
   Buildings.Templates.Plants.Controls.StagingRotation.BaseClasses.RemoveFromStagingOrder remHeaRes(
     final nUni=nPhp)
-    "Restrictive heating order: remove units previously enabled in cooling mode"
+    "Heating order at SHC-to-heating switch: remove units previously enabled in cooling mode"
     annotation(Placement(transformation(extent={{-92,-70},{-72,-50}})));
   Buildings.Templates.Plants.Controls.StagingRotation.BaseClasses.RemoveFromStagingOrder remHeaSwi(
     final nUni=nPhp)
-    "Heating order at mode switch: also remove units previously enabled in SHC mode"
+    "Restrictive heating order: also remove units previously enabled in SHC mode"
     annotation(Placement(transformation(extent={{-40,-90},{-20,-70}})));
   Buildings.Templates.Plants.Controls.StagingRotation.BaseClasses.RemoveFromStagingOrder remCooRes(
     final nUni=nPhp)
-    "Restrictive cooling order: remove units previously enabled in heating mode"
+    "Cooling order at SHC-to-cooling switch: remove units previously enabled in heating mode"
     annotation(Placement(transformation(extent={{-92,-30},{-72,-10}})));
   Buildings.Templates.Plants.Controls.StagingRotation.BaseClasses.RemoveFromStagingOrder remCooSwi(
     final nUni=nPhp)
-    "Cooling order at mode switch: also remove units previously enabled in SHC mode"
+    "Restrictive cooling order: also remove units previously enabled in SHC mode"
     annotation(Placement(transformation(extent={{-40,-50},{-20,-30}})));
   Buildings.Templates.Plants.Controls.StagingRotation.BaseClasses.RemoveFromStagingOrder remShc(
     final nUni=nPhp)
-    "SHC order: remove units currently enabled in heating or cooling mode"
+    "SHC order: prioritize units previously in SHC and remove units enabled in heating or cooling mode"
     annotation(Placement(transformation(extent={{-40,10},{-20,30}})));
   Buildings.Controls.OBC.CDL.Integers.Switch swiHea[nPhp]
-    "Apply the mode-switch heating order at a mode switch, the restrictive one otherwise"
+    "Apply SHC-to-heating switch order when nHea increases and nShc decreases, restrictive order otherwise"
     annotation(Placement(transformation(extent={{100,130},{120,150}})));
   Buildings.Controls.OBC.CDL.Integers.Switch swiCoo[nPhp]
-    "Apply the mode-switch cooling order at a mode switch, the restrictive one otherwise"
+    "Apply SHC-to-cooling switch order when nCoo increases and nShc decreases, restrictive order otherwise"
     annotation(Placement(transformation(extent={{30,90},{50,110}})));
+protected
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant posRea[nPhp](
+    final k={i for i in 1:nPhp})
+    "Position indices within runtime staging order"
+    annotation(Placement(transformation(extent={{-150,-150},{-130,-130}})));
+  Buildings.Controls.OBC.CDL.Routing.IntegerVectorReplicator repIdx(
+    final nin=nPhp,
+    final nout=nPhp)
+    "Replicate sorted unit indices"
+    annotation(Placement(transformation(extent={{-124,-150},{-104,-130}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanVectorReplicator repPriHea(
+    final nin=nPhp,
+    final nout=nPhp)
+    "Replicate previous heating flags"
+    annotation(Placement(transformation(extent={{-98,-150},{-78,-130}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanExtractor extPriHea[nPhp](
+    each final nin=nPhp)
+    "Extract previous heating flag at each runtime position"
+    annotation(Placement(transformation(extent={{-72,-150},{-52,-130}})));
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal penPriHea[nPhp](
+    each final realTrue=0,
+    each final realFalse=nPhp)
+    "Penalty for units not previously in heating-only mode"
+    annotation(Placement(transformation(extent={{-46,-150},{-26,-130}})));
+  Buildings.Controls.OBC.CDL.Reals.Add scoPriHea[nPhp]
+    "Priority score for heating-only mode"
+    annotation(Placement(transformation(extent={{-20,-150},{0,-130}})));
+  Buildings.Controls.OBC.CDL.Reals.Sort sorPriHea(
+    final nin=nPhp,
+    final ascending=true)
+    "Sort positions with existing heating-only units first"
+    annotation(Placement(transformation(extent={{6,-150},{26,-130}})));
+  Buildings.Controls.OBC.CDL.Routing.IntegerExtractor extOrdHea[nPhp](
+    each final nin=nPhp)
+    "Runtime order with existing heating-only units prioritized"
+    annotation(Placement(transformation(extent={{32,-150},{52,-130}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanVectorReplicator repPriCoo(
+    final nin=nPhp,
+    final nout=nPhp)
+    "Replicate previous cooling flags"
+    annotation(Placement(transformation(extent={{58,-150},{78,-130}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanExtractor extPriCoo[nPhp](
+    each final nin=nPhp)
+    "Extract previous cooling flag at each runtime position"
+    annotation(Placement(transformation(extent={{84,-150},{104,-130}})));
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal penPriCoo[nPhp](
+    each final realTrue=0,
+    each final realFalse=nPhp)
+    "Penalty for units not previously in cooling-only mode"
+    annotation(Placement(transformation(extent={{110,-150},{130,-130}})));
+  Buildings.Controls.OBC.CDL.Reals.Add scoPriCoo[nPhp]
+    "Priority score for cooling-only mode"
+    annotation(Placement(transformation(extent={{136,-150},{156,-130}})));
+  Buildings.Controls.OBC.CDL.Reals.Sort sorPriCoo(
+    final nin=nPhp,
+    final ascending=true)
+    "Sort positions with existing cooling-only units first"
+    annotation(Placement(transformation(extent={{6,-124},{26,-104}})));
+  Buildings.Controls.OBC.CDL.Routing.IntegerExtractor extOrdCoo[nPhp](
+    each final nin=nPhp)
+    "Runtime order with existing cooling-only units prioritized"
+    annotation(Placement(transformation(extent={{32,-124},{52,-104}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanVectorReplicator repPriShc(
+    final nin=nPhp,
+    final nout=nPhp)
+    "Replicate previous SHC flags"
+    annotation(Placement(transformation(extent={{58,-124},{78,-104}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanExtractor extPriShc[nPhp](
+    each final nin=nPhp)
+    "Extract previous SHC flag at each runtime position"
+    annotation(Placement(transformation(extent={{84,-124},{104,-104}})));
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal penPriShc[nPhp](
+    each final realTrue=0,
+    each final realFalse=nPhp)
+    "Penalty for units not previously in SHC mode"
+    annotation(Placement(transformation(extent={{110,-124},{130,-104}})));
+  Buildings.Controls.OBC.CDL.Reals.Add scoPriShc[nPhp]
+    "Priority score for SHC mode"
+    annotation(Placement(transformation(extent={{136,-124},{156,-104}})));
+  Buildings.Controls.OBC.CDL.Reals.Sort sorPriShc(
+    final nin=nPhp,
+    final ascending=true)
+    "Sort positions with existing SHC units first"
+    annotation(Placement(transformation(extent={{6,-98},{26,-78}})));
+  Buildings.Controls.OBC.CDL.Routing.IntegerExtractor extOrdShc[nPhp](
+    each final nin=nPhp)
+    "Runtime order with existing SHC units prioritized"
+    annotation(Placement(transformation(extent={{32,-98},{52,-78}})));
 equation
   connect(nHea, chaHea.u)
     annotation(Line(points={{-180,140},{-142,140}},
@@ -122,14 +210,14 @@ equation
   connect(nShc, chaShc.u)
     annotation(Line(points={{-180,60},{-142,60}},
       color={255,127,0}));
-  connect(chaHea.y, repHea.u)
-    annotation(Line(points={{-118,140},{-102,140}},
+  connect(chaHea.up, repHea.u)
+    annotation(Line(points={{-118,146},{-102,146},{-102,140}},
       color={255,0,255}));
-  connect(chaCoo.y, repCoo.u)
-    annotation(Line(points={{-118,100},{-102,100}},
+  connect(chaCoo.up, repCoo.u)
+    annotation(Line(points={{-118,106},{-102,106},{-102,100}},
       color={255,0,255}));
-  connect(chaShc.y, repShc.u)
-    annotation(Line(points={{-118,60},{-102,60}},
+  connect(chaShc.down, repShc.u)
+    annotation(Line(points={{-118,54},{-102,54},{-102,60}},
       color={255,0,255}));
   connect(repHea.y, andHea.u1)
     annotation(Line(points={{-78,140},{-42,140}},
@@ -158,8 +246,92 @@ equation
   connect(u1Coo, orSin.u2)
     annotation(Line(points={{-180,-60},{-150,-60},{-150,12},{-142,12}},
       color={255,0,255}));
-  connect(uIdxSor, remHeaRes.uIdxSor)
-    annotation(Line(points={{-180,-140},{-100,-140},{-100,-54},{-94,-54}},
+  connect(uIdxSor, repIdx.u)
+    annotation(Line(points={{-180,-140},{-126,-140}},
+      color={255,127,0}));
+  connect(preHea.y, repPriHea.u)
+    annotation(Line(points={{-118,-20},{-106,-20},{-106,-140},{-100,-140}},
+      color={255,0,255}));
+  connect(repPriHea.y, extPriHea.u)
+    annotation(Line(points={{-76,-140},{-74,-140}},
+      color={255,0,255}));
+  connect(uIdxSor, extPriHea.index)
+    annotation(Line(points={{-180,-140},{-62,-140},{-62,-152}},
+      color={255,127,0}));
+  connect(extPriHea.y, penPriHea.u)
+    annotation(Line(points={{-50,-140},{-48,-140}},
+      color={255,0,255}));
+  connect(posRea.y, scoPriHea.u1)
+    annotation(Line(points={{-128,-140},{-22,-140},{-22,-134}},
+      color={0,0,127}));
+  connect(penPriHea.y, scoPriHea.u2)
+    annotation(Line(points={{-24,-140},{-22,-140},{-22,-146}},
+      color={0,0,127}));
+  connect(scoPriHea.y, sorPriHea.u)
+    annotation(Line(points={{2,-140},{4,-140}},
+      color={0,0,127}));
+  connect(repIdx.y, extOrdHea.u)
+    annotation(Line(points={{-102,-140},{30,-140}},
+      color={255,127,0}));
+  connect(sorPriHea.yIdx, extOrdHea.index)
+    annotation(Line(points={{28,-146},{42,-146},{42,-152}},
+      color={255,127,0}));
+  connect(preCoo.y, repPriCoo.u)
+    annotation(Line(points={{-118,-60},{56,-60},{56,-140}},
+      color={255,0,255}));
+  connect(repPriCoo.y, extPriCoo.u)
+    annotation(Line(points={{80,-140},{82,-140}},
+      color={255,0,255}));
+  connect(uIdxSor, extPriCoo.index)
+    annotation(Line(points={{-180,-140},{94,-140},{94,-152}},
+      color={255,127,0}));
+  connect(extPriCoo.y, penPriCoo.u)
+    annotation(Line(points={{106,-140},{108,-140}},
+      color={255,0,255}));
+  connect(posRea.y, scoPriCoo.u1)
+    annotation(Line(points={{-128,-140},{134,-140},{134,-134}},
+      color={0,0,127}));
+  connect(penPriCoo.y, scoPriCoo.u2)
+    annotation(Line(points={{132,-140},{134,-140},{134,-146}},
+      color={0,0,127}));
+  connect(scoPriCoo.y, sorPriCoo.u)
+    annotation(Line(points={{158,-140},{160,-140},{160,-114},{4,-114}},
+      color={0,0,127}));
+  connect(repIdx.y, extOrdCoo.u)
+    annotation(Line(points={{-102,-140},{30,-140},{30,-114}},
+      color={255,127,0}));
+  connect(sorPriCoo.yIdx, extOrdCoo.index)
+    annotation(Line(points={{28,-120},{42,-120},{42,-126}},
+      color={255,127,0}));
+  connect(preShc.y, repPriShc.u)
+    annotation(Line(points={{-118,-100},{56,-100},{56,-114}},
+      color={255,0,255}));
+  connect(repPriShc.y, extPriShc.u)
+    annotation(Line(points={{80,-114},{82,-114}},
+      color={255,0,255}));
+  connect(uIdxSor, extPriShc.index)
+    annotation(Line(points={{-180,-140},{94,-140},{94,-126}},
+      color={255,127,0}));
+  connect(extPriShc.y, penPriShc.u)
+    annotation(Line(points={{106,-114},{108,-114}},
+      color={255,0,255}));
+  connect(posRea.y, scoPriShc.u1)
+    annotation(Line(points={{-128,-140},{134,-140},{134,-108}},
+      color={0,0,127}));
+  connect(penPriShc.y, scoPriShc.u2)
+    annotation(Line(points={{132,-114},{134,-114},{134,-120}},
+      color={0,0,127}));
+  connect(scoPriShc.y, sorPriShc.u)
+    annotation(Line(points={{158,-114},{160,-114},{160,-88},{4,-88}},
+      color={0,0,127}));
+  connect(repIdx.y, extOrdShc.u)
+    annotation(Line(points={{-102,-140},{30,-140},{30,-88}},
+      color={255,127,0}));
+  connect(sorPriShc.yIdx, extOrdShc.index)
+    annotation(Line(points={{28,-94},{42,-94},{42,-100}},
+      color={255,127,0}));
+  connect(extOrdHea.y, remHeaRes.uIdxSor)
+    annotation(Line(points={{54,-140},{-100,-140},{-100,-54},{-94,-54}},
       color={255,127,0}));
   connect(preCoo.y, remHeaRes.u1)
     annotation(Line(points={{-118,-60},{-110,-60},{-110,-66},{-94,-66}},
@@ -170,8 +342,8 @@ equation
   connect(preShc.y, remHeaSwi.u1)
     annotation(Line(points={{-118,-100},{-50,-100},{-50,-86},{-42,-86}},
       color={255,0,255}));
-  connect(uIdxSor, remCooRes.uIdxSor)
-    annotation(Line(points={{-180,-140},{-100,-140},{-100,-14},{-94,-14}},
+  connect(extOrdCoo.y, remCooRes.uIdxSor)
+    annotation(Line(points={{54,-114},{-100,-114},{-100,-14},{-94,-14}},
       color={255,127,0}));
   connect(preHea.y, remCooRes.u1)
     annotation(Line(points={{-118,-20},{-110,-20},{-110,-26},{-94,-26}},
@@ -182,8 +354,8 @@ equation
   connect(preShc.y, remCooSwi.u1)
     annotation(Line(points={{-118,-100},{-60,-100},{-60,-46},{-42,-46}},
       color={255,0,255}));
-  connect(uIdxSor, remShc.uIdxSor)
-    annotation(Line(points={{-180,-140},{-100,-140},{-100,26},{-42,26}},
+  connect(extOrdShc.y, remShc.uIdxSor)
+    annotation(Line(points={{54,-88},{-100,-88},{-100,26},{-42,26}},
       color={255,127,0}));
   connect(orSin.y, remShc.u1)
     annotation(Line(points={{-118,20},{-60,20},{-60,14},{-42,14}},
@@ -230,43 +402,46 @@ annotation(defaultComponentName="selModPhp",
     info="<html>
 <h5>Heating-only</h5>
 <p>
-  When a stage transition yields a change in both the number of staged units
-  in heating mode and the number of staged units in SHC mode, i.e., a unit
-  switches from/to heating-only to/from SHC mode: the units previously enabled
-  in cooling mode are removed from the staging order for the heating enable
-  logic. The heating enable logic can thus disable a unit previously enabled
-  in either heating or SHC mode, or enable a unit previously enabled in SHC
-  mode or disabled.
+  Within each candidate group, units previously enabled in heating-only mode
+  are prioritized ahead of other units while preserving runtime order. When a
+  stage transition increases the number of staged units in heating-only mode
+  and decreases the number of staged units in SHC mode, the units previously
+  enabled in cooling-only mode are removed from the staging order for the
+  heating enable logic. Existing heating-only units are therefore retained and
+  a unit switches from SHC mode to heating-only mode.
 </p>
 <p>
-  At any other time, the units previously enabled in cooling or SHC mode are
-  removed from the staging order for the heating enable logic. The heating
-  enable logic can thus only disable a unit previously enabled in heating
-  mode, or enable a unit previously disabled.
+  At any other time, including switches from heating-only mode to SHC mode, the
+  units previously enabled in cooling-only or SHC mode are removed from the
+  staging order for the heating enable logic. The heating enable logic can thus
+  only disable a unit previously enabled in heating-only mode, or enable a unit
+  previously disabled.
 </p>
 <h5>Cooling-only</h5>
 <p>
-  When a stage transition yields a change in both the number of staged units
-  in cooling mode and the number of staged units in SHC mode, i.e., a unit
-  switches from/to cooling-only to/from SHC mode: the units previously enabled
-  in heating mode are removed from the staging order for the cooling enable
-  logic. The cooling enable logic can thus disable a unit previously enabled
-  in either cooling or SHC mode, or enable a unit previously enabled in SHC
-  mode or disabled.
+  Within each candidate group, units previously enabled in cooling-only mode
+  are prioritized ahead of other units while preserving runtime order. When a
+  stage transition increases the number of staged units in cooling-only mode
+  and decreases the number of staged units in SHC mode, the units previously
+  enabled in heating-only mode are removed from the staging order for the
+  cooling enable logic. Existing cooling-only units are therefore retained and
+  a unit switches from SHC mode to cooling-only mode.
 </p>
 <p>
-  At any other time, the units previously enabled in heating or SHC mode are
-  removed from the staging order for the cooling enable logic. The cooling
-  enable logic can thus only disable a unit previously enabled in cooling
-  mode, or enable a unit previously disabled.
+  At any other time, including switches from cooling-only mode to SHC mode, the
+  units previously enabled in heating-only or SHC mode are removed from the
+  staging order for the cooling enable logic. The cooling enable logic can thus
+  only disable a unit previously enabled in cooling-only mode, or enable a unit
+  previously disabled.
 </p>
 <h5>SHC</h5>
 <p>
-  At any time, the units currently enabled in heating or cooling mode are
-  removed from the staging order for the SHC enable logic. The SHC enable
-  logic can thus only disable a unit enabled in SHC mode, or enable a disabled
-  unit. It cannot disable a unit that has been enabled in heating or cooling
-  mode.
+  At any time, units previously enabled in SHC mode are prioritized ahead of
+  other units while preserving runtime order, and the units currently enabled
+  in heating-only or cooling-only mode are removed from the staging order for
+  the SHC enable logic. Running SHC units are therefore retained during
+  single-mode stage-downs, and the SHC enable logic cannot disable a unit that
+  has been enabled in heating-only or cooling-only mode.
 </p>
 <h4>Details</h4>
 <h5>Staging logic requirement</h5>
@@ -302,6 +477,12 @@ annotation(defaultComponentName="selModPhp",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Prioritized units already operating in each mode and restricted <code>andHea</code> and <code>andCoo</code> to SHC-to-single-mode transitions so running SHC and single-mode units are not hot-swapped.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     First implementation.<br />

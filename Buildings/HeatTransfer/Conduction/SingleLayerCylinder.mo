@@ -61,7 +61,10 @@ initial equation
   assert(0 < r_a,   "Error: Model requires 0 < r_a.");
   r[1] = r_a;
   for i in 2:nSta+1 loop
-     r[i]= r[i-1] + ( r_b - r_a)  * (1-griFac)/(1-griFac^(nSta)) * griFac^(i-2);
+    r[i] = r[i-1] + (if abs(griFac - 1) > Modelica.Constants.eps then
+      (r_b - r_a)*(1 - griFac)/(1 - griFac^nSta)*griFac^(i - 2)
+    else
+      (r_b - r_a)/nSta);
   end for;
 
   // Radii to the center of the domain
@@ -185,10 +188,11 @@ temperature and heat flow rate of the heat ports.
 If the heat capacity of the material is set to zero, then steady-state heat flow is computed using
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-   Q = 2 &pi; k (T<sub>a</sub>-T<sub>b</sub>)&frasl; ln(r<sub>a</sub> &frasl; r<sub>b</sub>),
+   Q = 2 &pi; k h (T<sub>a</sub>-T<sub>b</sub>) &frasl; ln(r<sub>b</sub> &frasl; r<sub>a</sub>),
 </p>
 <p>
 where
+<i>h</i> is the height of the cylinder,
 <i>r<sub>a</sub></i> is the internal radius,
 <i>r<sub>b</sub></i> is the external radius,
 <i>T<sub>a</sub></i> is the temperature at port a and
@@ -207,6 +211,12 @@ and not the variable <code>T[1]</code>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded radial grid calculation of <code>r</code> against division by zero when <code>griFac</code> equals one, and corrected the steady-state conduction equation in the documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 27, 2019, by Michael Wetter:<br/>
 Removed assertion on geometry.<br/>

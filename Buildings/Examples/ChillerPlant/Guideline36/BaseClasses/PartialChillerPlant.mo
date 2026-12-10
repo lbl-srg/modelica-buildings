@@ -37,7 +37,7 @@ partial model PartialChillerPlant "Partial model of the chiller plant for the cl
   Buildings.Fluid.Movers.SpeedControlled_y conWatPum1(
     redeclare package Medium = MediumW,
     final energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    per(pressure(V_flow={0,mCon_flow_nominal,2*mCon_flow_nominal}/1.2,
+    per(pressure(V_flow={0,mCon_flow_nominal,2*mCon_flow_nominal}/1000,
                      dp={2*dpCon_nominal,dpCon_nominal,0})))
     "Condenser water pump"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
@@ -45,7 +45,7 @@ partial model PartialChillerPlant "Partial model of the chiller plant for the cl
   Buildings.Fluid.Movers.SpeedControlled_y conWatPum2(
     redeclare package Medium = MediumW,
     final energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    per(pressure(V_flow={0,mCon_flow_nominal,2*mCon_flow_nominal}/1.2,
+    per(pressure(V_flow={0,mCon_flow_nominal,2*mCon_flow_nominal}/1000,
                      dp={2*dpCon_nominal,dpCon_nominal,0})))
     "Condenser water pump"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
@@ -163,7 +163,7 @@ partial model PartialChillerPlant "Partial model of the chiller plant for the cl
   Buildings.Fluid.Movers.SpeedControlled_y chiWatPum1(
     redeclare package Medium = MediumW,
     final energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    per(pressure(V_flow={0,mChi_flow_nominal,2*mChi_flow_nominal}/1.2,
+    per(pressure(V_flow={0,mChi_flow_nominal,2*mChi_flow_nominal}/1000,
                      dp={2*dpChi_nominal,dpChi_nominal,0})))
     "Chilled water pump"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
@@ -171,7 +171,7 @@ partial model PartialChillerPlant "Partial model of the chiller plant for the cl
   Buildings.Fluid.Movers.SpeedControlled_y chiWatPum2(
     redeclare package Medium = MediumW,
     final energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    per(pressure(V_flow={0,mChi_flow_nominal,2*mChi_flow_nominal}/1.2,
+    per(pressure(V_flow={0,mChi_flow_nominal,2*mChi_flow_nominal}/1000,
                      dp={2*dpChi_nominal,dpChi_nominal,0})))
     "Chilled water pump"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
@@ -524,6 +524,12 @@ Buildings.Examples.ChillerPlant.Guideline36.ClosedLoop</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced air density with water density in nominal volumetric flow rate of <code>conWatPum1</code>, <code>conWatPum2</code>, <code>chiWatPum1</code>, and <code>chiWatPum2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 28, 2026, by Jianjun Hu:<br/>
 Set <code>from_dp=true</code> for all the valves.

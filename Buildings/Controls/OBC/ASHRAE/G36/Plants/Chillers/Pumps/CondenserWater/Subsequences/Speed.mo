@@ -20,7 +20,7 @@ block Speed
     annotation (Dialog(group="Setpoint according to stage"));
   parameter Integer desChiNum[nChiSta] = {0, 1, 2}
     "Design number of chiller that should be ON, according to current chiller stage"
-    annotation (Dialog(group="Setpoint according to stage", enable=fixSpe));
+    annotation (Dialog(group="Setpoint according to stage", enable=fixSpe and not have_WSE));
 
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput uChiSta
     "Current chiller stage index that does not include the WSE"
@@ -41,8 +41,10 @@ block Speed
       iconTransformation(extent={{100,40},{140,80}})));
 
 protected
+  final parameter Boolean use_chiNum = fixSpe and not have_WSE
+    "True if operating pump count equals operating chiller count";
   Buildings.Controls.OBC.CDL.Routing.IntegerExtractor conWatPumOn(
-    final nin=nPlaSta) if not fixSpe
+    final nin=nPlaSta) if not use_chiNum
     "Number of condenser water pump should be on"
     annotation (Placement(transformation(extent={{20,-30},{40,-10}})));
   Buildings.Controls.OBC.CDL.Routing.RealExtractor conWatPumSpe(
@@ -54,57 +56,57 @@ protected
     "Condenser water pump speed setpoint"
     annotation (Placement(transformation(extent={{40,10},{60,30}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant conInt1[nPlaSta](
-    final k=desConWatPumNum) if not fixSpe
+    final k=desConWatPumNum) if not use_chiNum
     "Number of condenser water pump should be on"
     annotation (Placement(transformation(extent={{-20,-30},{0,-10}})));
-  Buildings.Controls.OBC.CDL.Conversions.IntegerToReal intToRea if not fixSpe
+  Buildings.Controls.OBC.CDL.Conversions.IntegerToReal intToRea if not use_chiNum
     "Convert integer to real number"
     annotation (Placement(transformation(extent={{-120,90},{-100,110}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant con3[nPlaSta](
-    final k=staVec) if not fixSpe
+    final k=staVec) if not use_chiNum
     "Chiller stage vector, element value like x.5 means chiller stage x plus WSE"
     annotation (Placement(transformation(extent={{-40,50},{-20,70}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea(
     final realTrue=0.5) if have_WSE
     "Convert boolean input to real output"
     annotation (Placement(transformation(extent={{-120,-50},{-100,-30}})));
-  Buildings.Controls.OBC.CDL.Reals.Add add2 if not fixSpe
+  Buildings.Controls.OBC.CDL.Reals.Add add2 if not use_chiNum
     "Add two real inputs"
     annotation (Placement(transformation(extent={{-80,90},{-60,110}})));
   Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator reaRep(
-    final nout=nPlaSta) if not fixSpe
+    final nout=nPlaSta) if not use_chiNum
     "Replicate real input"
     annotation (Placement(transformation(extent={{-40,90},{-20,110}})));
-  Buildings.Controls.OBC.CDL.Reals.Subtract sub1[nPlaSta] if not fixSpe
+  Buildings.Controls.OBC.CDL.Reals.Subtract sub1[nPlaSta] if not use_chiNum
     "Add two real inputs"
     annotation (Placement(transformation(extent={{0,70},{20,90}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greEquThr[nPlaSta](
-    final t=fill(-0.1, nPlaSta)) if not fixSpe
+    final t=fill(-0.1, nPlaSta)) if not use_chiNum
     "Identify current stage"
     annotation (Placement(transformation(extent={{40,70},{60,90}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger booToInt[nPlaSta]
-    if not fixSpe
+    if not use_chiNum
     "Convert boolean to integer"
     annotation (Placement(transformation(extent={{80,70},{100,90}})));
   Buildings.Controls.OBC.CDL.Integers.MultiSum mulSumInt(
-    final nin=nPlaSta) if not fixSpe
+    final nin=nPlaSta) if not use_chiNum
     "Current stage index"
     annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant con4(
-    final k=0) if not have_WSE
+    final k=0) if not have_WSE and not use_chiNum
     "Constant zero"
     annotation (Placement(transformation(extent={{-120,-10},{-100,10}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant conInt[nChiSta](
-    final k=desChiNum) if fixSpe
+    final k=desChiNum) if use_chiNum
     "Number of chiller should be enabled"
     annotation (Placement(transformation(extent={{-20,-70},{0,-50}})));
   Buildings.Controls.OBC.CDL.Routing.IntegerExtractor conWatPumOn1(
-    final nin=nChiSta) if fixSpe
+    final nin=nChiSta) if use_chiNum
     "Number of condenser water pump should be on"
     annotation (Placement(transformation(extent={{20,-70},{40,-50}})));
   Buildings.Controls.OBC.CDL.Integers.AddParameter addPar(
     final p=1)
-    if fixSpe
+    if use_chiNum
     "Change the chiller stage index to the index for downstream selection"
     annotation (Placement(transformation(extent={{-80,-90},{-60,-70}})));
 
@@ -251,6 +253,12 @@ Note that this sequence is for the plants with the condenser water pumps are equ
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used plant stage table <code>desConWatPumNum</code> for <code>yConWatPumNum</code> when <code>fixSpe</code> and <code>have_WSE</code> are both true.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 28, 2019, by Jianjun Hu:<br/>
 First implementation.

@@ -111,12 +111,12 @@ model TestCellFullBed
   <td>6</td>
   <td>This east wall connects to test cell X3B. This model contains an air gap instead of a model
   of the wall. It is intended to be connected to the wall model in X3B.</td>
-  <td>surBou[2]</td>
+  <td>surBou[5]</td>
   <td></td>
   </tr>
   </table>
   <p>
-  Because wall section 6 was moved from datConBou[2] to surBou[2] the reference for other constructions in
+  Because wall section 6 was moved from datConBou[2] to surBou[5] the reference for other constructions in
   datConBou have changed as well. These changes are documented in the following table.
   </p>
   <table border =\"1\" summary=\"Description of changes to construction locations\">
@@ -124,7 +124,7 @@ model TestCellFullBed
   <th>Wall Section Number</th>
   <th>Physical Description</th>
   <th>Location in TestCell</th>
-  <th>Location in TestCelNoDiv</th>
+  <th>Location in TestCellFullBed</th>
   </tr>
   <tr>
   <td>4</td>
@@ -150,23 +150,29 @@ model TestCellFullBed
   </p>
   <table border =\"1\" summary=\"Description of intended connections including TestCell model\">
   <tr>
-  <th>Location in TestCell</th>
+  <th>Location in TestCellFullBed</th>
   <th>Description of External Connection</th>
   <th>Location in External Model</th>
   <th>Rationale</th>
   </tr>
   <tr>
-  <td>surf_surBou[2]</td>
+  <td>surf_surBou[5]</td>
   <td>Dividing wall modeled in ThermalZones.Detailed.FLEXLAB.Rooms.X3B.TestCell</td>
   <td>X3B.TestCell.surf_conBou[1]</td>
   <td>X3B.TestCell.surf_conBou[1] is the location of the cell dividing wall in the neighboring test cell. Connecting
-  X3A.TestCellNoCelDiv.surf_surBou[2] to this port models heat transfer from the wall in ThermalZones.Detailed.FLEXLAB.Rooms.X3B.TestCell to the air in this
+  X3A.TestCellFullBed.surf_surBou[5] to this port models heat transfer from the wall in ThermalZones.Detailed.FLEXLAB.Rooms.X3B.TestCell to the air in this
   space.</td>
   </tr>
   </table>
   </html>",
   revisions = "<html>
   <ul>
+  <li>
+  December 9, 2026, by Michael Wetter:<br/>
+  Corrected documentation references from <code>surBou[2]</code> and <code>surf_surBou[2]</code> to <code>surBou[5]</code> and <code>surf_surBou[5]</code>.<br/>
+  This is for
+  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>Sept 18, 2013 by Peter Grant:<br/>
   First implementation.</li>
   </ul>

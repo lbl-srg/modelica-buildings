@@ -85,6 +85,10 @@ protected
     each fixed=false) "Product (eps[i]+tau[i])*A[i] for all surfaces";
   final parameter Real sumEpsTauA(unit="m2", fixed=false)
     "Sum(epsTauA)";
+  final parameter Real epsTauAWinInv[NWin](
+    each unit="1/m2",
+    each fixed=false)
+    "Inverse of epsTauA for windows";
 initial equation
   // The next loops builds arrays that simplify
   // the model equations.
@@ -162,6 +166,9 @@ initial equation
   AFlo = sum( (if is_flo[i] then A[i] else 0) for i in 1:NTot);
   epsTauA = (eps .+ tau).*A;
   sumEpsTauA = sum(epsTauA[i] for i in 1:NTot);
+  for j in 1:NWin loop
+    epsTauAWinInv[j] = if epsTauA[j+NOpa] > 1E-10 then 1/epsTauA[j+NOpa] else 0;
+  end for;
 
   // Coefficients for distribution of diffuse solar irradiation inside the room.
   for i in 1:NTot loop
@@ -260,8 +267,8 @@ equation
   end if;
   // Windows
   for j in 1:NWin loop
-    JOutConExtWin[j] = -Q_flow[j+NOpa];
-    HOutConExtWin[j] = if (AConExtWinGla[j] > 1E-10) then JOutConExtWin[j] / AConExtWinGla[j] else 0;
+    HOutConExtWin[j] = -Q_flow[j+NOpa]*epsTauAWinInv[j];
+    JOutConExtWin[j] = AConExtWinGla[j]*HOutConExtWin[j];
   end for;
 
   annotation (
@@ -342,7 +349,7 @@ Hence, the diffuse radiation that is absorbed by each area is
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
  Q<sup>i</sup><sub>dif</sub> = H<sub>dif</sub> &nbsp; (&epsilon;<sup>i</sup>+&tau;<sup>i</sup>) &nbsp; A<sup>i</sup>
-&frasl; &sum;<sub>j=1</sub><sup>N</sup> &nbsp; A<sup>j</sup>,
+&frasl; &sum;<sub>j=1</sub><sup>N</sup> &nbsp; (&epsilon;<sup>j</sup>+&tau;<sup>j</sup>) &nbsp; A<sup>j</sup>,
 </p>
 <p>
 where the sum is over all areas. Hence, this calculation treats the wall
@@ -389,11 +396,9 @@ Q<sup>i</sup> = Q<sup>i</sup><sub>dif</sub> + Q<sup>i</sup><sub>dir</sub>.
 For opaque surfaces, the heat flow rate
 <i>Q<sup>i</sup></i>
 is set to be equal to the heat flow rate at the heat port.
-For the glass of the windows, the heat flow rate
-<i>Q<sup>i</sup></i> is set to the radiosity
-<i>J<sub>out</sub><sup>i</sup></i>
-that will strike the glass or the window shade as diffuse solar
-radiation.
+For the glass of the windows, the radiosity that will strike the glass or
+the window shade as diffuse solar radiation is
+<i>J<sub>out</sub><sup>i</sup> = Q<sup>i</sup> &frasl; (&epsilon;<sup>i</sup>+&tau;<sup>i</sup>)</i>.
 </p>
 <h4>Main assumptions</h4>
 <p>
@@ -415,6 +420,14 @@ which it is diffusely distributed to the other surfaces.
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Divided window solar heat flow by <code>eps + tau</code> in
+<code>HOutConExtWin</code> and <code>JOutConExtWin</code> and corrected diffuse
+solar distribution denominator in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 11, 2026, by Michael Wetter:<br/>
 Corrected sign of <code>JOutConExtWin</code> so that the room-side solar irradiation

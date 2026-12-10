@@ -8,9 +8,16 @@ model BuildingTimeSeriesWithETS
       final have_hotWat=false,
       final filNam=filNam,
       T_aChiWat_nominal=TChiWatSup_nominal,
-      T_bChiWat_nominal=TChiWatRet_nominal),
-      mBui_flow_nominal=-QCoo_flow_nominal/(cp*dT_nominal),
-          ets(
+      T_bChiWat_nominal=TChiWatRet_nominal,
+      disFloCoo(
+        pumFlo(
+          energyDynamics=energyDynamics,
+          use_riseTime=use_riseTime),
+        pumSpe(
+          energyDynamics=energyDynamics,
+          use_riseTime=use_riseTime))),
+    mBui_flow_nominal=-QCoo_flow_nominal/(cp*dT_nominal),
+    ets(
       QChiWat_flow_nominal=QCoo_flow_nominal));
 
   final parameter Modelica.Units.SI.HeatFlowRate QCoo_flow_nominal=
@@ -54,6 +61,12 @@ where the space cooling loads are provided as time series.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>energyDynamics</code> and <code>use_riseTime</code> to secondary chilled water pump in <code>bui.disFloCoo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Michael Wetter:<br/>
 Removed unused parameter <code>riseTime</code>.

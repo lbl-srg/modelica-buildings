@@ -138,7 +138,7 @@ block PlantReset
     "Constant"
     annotation (Placement(transformation(extent={{-50,-90},{-30,-70}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant resDpMax(
-    final k=resDp_max)
+    final k=max(1E-7, resDp_max))
     "Constant"
     annotation (Placement(transformation(extent={{-50,-10},{-30,10}})));
   Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator rep(
@@ -158,7 +158,7 @@ block PlantReset
     "Constant"
     annotation (Placement(transformation(extent={{-110,-30},{-90,-10}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant resTSupMin(
-    final k=resTSup_min)
+    final k=min(1 - 1E-7, resTSup_min))
     "Constant"
     annotation (Placement(transformation(extent={{-50,-50},{-30,-30}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TSupSetNom(
@@ -315,6 +315,14 @@ each ∆p setpoint changes per percent loop output will differ.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Bounded internal support points in <code>resDpMax</code> and <code>resTSupMin</code>
+away from zero-width interpolation intervals when <code>resDp_max = 0</code> or
+<code>resTSup_min = 1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 7, 2024, by Antoine Gautier:<br/>
 Updated hold logic during staging after refactoring trim and respond block.<br/>

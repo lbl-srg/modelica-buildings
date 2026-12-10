@@ -4,7 +4,7 @@ model HeaterAndFixtureDirectHeatExchangerWithElectricHeat
   extends Modelica.Icons.Example;
   package Medium = Buildings.Media.Water "Medium model";
   Buildings.Fluid.Sources.Boundary_pT           souCol(
-    nPorts=3,
+    nPorts=4,
     redeclare package Medium = Medium,
     T(displayUnit="degC") = 283.15)
               "Source of domestic cold water"
@@ -32,7 +32,7 @@ model HeaterAndFixtureDirectHeatExchangerWithElectricHeat
   Buildings.Fluid.Sources.Boundary_pT sinDis(
     redeclare package Medium = Medium,
     T(displayUnit="degC"),
-    nPorts=3)              "Sink of district network water" annotation (
+    nPorts=2)              "Sink of district network water" annotation (
       Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
@@ -113,8 +113,8 @@ equation
           {26,-8},{26,-30},{-70,-30},{-70,-40}}, color={0,127,255}));
   connect(theMixValNoEle.port_col, souCol.ports[3]) annotation (Line(points={{70,
           -10},{62,-10},{62,-32},{-1.33333,-32},{-1.33333,-40}}, color={0,127,255}));
-  connect(genNoEle.port_aDom, sinDis.ports[3]) annotation (Line(points={{32,4},{
-          24,4},{24,-28},{-71.3333,-28},{-71.3333,-40}}, color={0,127,255}));
+  connect(genNoEle.port_aDom, souCol.ports[4]) annotation (Line(points={{32,4},{
+          24,4},{24,-28},{2,-28},{2,-40}}, color={0,127,255}));
   annotation (__Dymola_Commands(
       file="modelica://Buildings/Resources/Scripts/Dymola/DHC/Loads/HotWater/Examples/HeaterAndFixtureDirectHeatExchangerWithElectricHeat.mos" "Simulate and plot"),
       Documentation(info="<html>
@@ -127,6 +127,12 @@ heater are shown.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>genNoEle.port_aDom</code> to domestic cold water source <code>souCol</code> instead of district sink <code>sinDis</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 Nov 15, 2023, by David Blum:<br/>
 First implementation.

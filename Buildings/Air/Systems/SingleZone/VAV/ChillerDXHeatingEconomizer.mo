@@ -125,7 +125,7 @@ model ChillerDXHeatingEconomizer
   Buildings.Fluid.Movers.FlowControlled_m_flow fanSup(
     final m_flow_nominal=mAir_flow_nominal,
     final nominalValuesDefineDefaultPressureCurve=true,
-    final dp_nominal=875,
+    final dp_nominal=max(dp_nominal, Modelica.Constants.small),
     final per(final etaHydMet=Buildings.Fluid.Movers.BaseClasses.Types.HydraulicEfficiencyMethod.NotProvided,
         final etaMotMet=Buildings.Fluid.Movers.BaseClasses.Types.MotorEfficiencyMethod.NotProvided),
     final energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
@@ -145,7 +145,10 @@ model ChillerDXHeatingEconomizer
     "Heating efficiency"
     annotation (Placement(transformation(extent={{120,100},{140,120}})));
   Buildings.Fluid.Sources.Outside out(
-    final C=fill(0.0004, MediumA.nC),
+    final C=fill(
+      400E-6*Modelica.Media.IdealGases.Common.SingleGasesData.CO2.MM/
+      Modelica.Media.IdealGases.Common.SingleGasesData.Air.MM,
+      MediumA.nC),
     final nPorts=3,
     redeclare package Medium = MediumA)
     "Boundary conditions for outside air"
@@ -169,7 +172,7 @@ model ChillerDXHeatingEconomizer
     final allowFlowReversal2=false,
     final m1_flow_nominal=mChiEva_flow_nominal,
     final show_T=true,
-    final T_a1_nominal=279.15,
+    final T_a1_nominal=TSupChi_nominal,
     final T_a2_nominal=298.15)
     "Cooling coil"
     annotation (Placement(transformation(extent={{110,44},{90,24}})));
@@ -190,6 +193,8 @@ model ChillerDXHeatingEconomizer
     final m_flow_nominal=mChiEva_flow_nominal,
     final addPowerToMedium=false,
     final per(
+      etaHydMet=Buildings.Fluid.Movers.BaseClasses.Types.HydraulicEfficiencyMethod.Efficiency_VolumeFlowRate,
+      etaMotMet=Buildings.Fluid.Movers.BaseClasses.Types.MotorEfficiencyMethod.Efficiency_VolumeFlowRate,
       efficiency(eta={1}),
       motorEfficiency(eta={0.9}),
       motorCooledByFluid=false),
@@ -277,6 +282,12 @@ model ChillerDXHeatingEconomizer
   Modelica.Blocks.Interfaces.RealOutput y_actual "Actual supply fan speed"
     annotation (Placement(transformation(extent={{200,162},{220,182}})));
 protected
+  Modelica.Blocks.Math.Gain norFanFlo(
+    final k(final unit="s/kg")=1/mAir_flow_nominal,
+    u(final unit="kg/s"),
+    y(final unit="1"))
+    "Normalized supply fan mass flow rate"
+    annotation (Placement(transformation(extent={{20,162},{40,182}})));
   model IdealValve
     extends Modelica.Blocks.Icons.Block;
     replaceable package Medium = Modelica.Media.Interfaces.PartialMedium
@@ -456,8 +467,10 @@ equation
   connect(senTraSub.port_a, returnAir)   annotation (Line(points={{40,-40},{192,
           -40},{192,-20},{202,-20}},              color={0,127,255}));
 
-  connect(fanSup.y_actual, y_actual) annotation (Line(points={{-9,47},{0,47},{0,
-          172},{210,172}}, color={0,0,127}));
+  connect(fanSup.m_flow_actual, norFanFlo.u) annotation (Line(points={{-9,45},{0,
+          45},{0,172},{18,172}}, color={0,0,127}));
+  connect(norFanFlo.y, y_actual) annotation (Line(points={{41,172},{210,172}},
+          color={0,0,127}));
   annotation (defaultComponentName="chiDXHeaEco",
   Icon(coordinateSystem(preserveAspectRatio=false, extent={{-200,-220},
             {200,180}}), graphics={
@@ -632,6 +645,15 @@ feedback control of damper positions. The cooling coil is a dry coil model.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>etaHydMet</code> and <code>etaMotMet</code> in <code>pumChiWat.per</code>,
+propagated <code>dp_nominal</code> to <code>fanSup</code> and computed <code>y_actual</code> from <code>fanSup.m_flow_actual</code>,
+converted <code>out.C</code> from mole fraction to mass fraction,
+and propagated <code>TSupChi_nominal</code> to <code>cooCoi.T_a1_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

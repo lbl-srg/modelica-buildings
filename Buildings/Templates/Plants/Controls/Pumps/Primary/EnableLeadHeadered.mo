@@ -42,10 +42,10 @@ block EnableLeadHeadered
     "Return true if valve is commanded closed"
     annotation (Placement(transformation(extent={{-30,-50},{-10,-30}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold opeParMod[nValIso](
-    each final t=0)
+    each final t=0.01)
     if typValIso == Buildings.Templates.Plants.Controls.Types.Actuator.Modulating
       and typCon == Buildings.Templates.Plants.Controls.Types.EquipmentConnection.Parallel
-    "Return true if valve commanded > 0 % open"
+    "Return true if valve commanded > 1 % open"
     annotation (Placement(transformation(extent={{-80,-50},{-60,-30}})));
   Buildings.Controls.OBC.CDL.Logical.Latch lat
     "Clear enable signal if disable conditions are met"
@@ -141,7 +141,7 @@ The lead primary pump is disabled when all equipment isolation valves are comman
 </p>
 <p>
 For modulating valves, the \"valve commanded open\"
-condition is evaluated based on a command signal <i>&gt;&nbsp;0&nbsp;%</i>.
+condition is evaluated based on a command signal <i>&gt;&nbsp;1&nbsp;%</i>.
 The \"valve commanded closed\" condition is evaluated as the negation of the previous condition.
 </p>
 <h5>
@@ -155,7 +155,7 @@ The lead primary pump is disabled when all equipment isolation valves are comman
 </p>
 <p>
 For modulating valves, the \"valve commanded closed\"
-condition is evaluated based on a command signal <i>&lt;&nbsp;100&nbsp;%</i>.
+condition is evaluated based on a command signal <i>&lt;&nbsp;99&nbsp;%</i>.
 The \"valve commanded open\" condition is evaluated as the negation of the previous condition.
 </p>
 <h4>Details</h4>
@@ -197,6 +197,12 @@ for HVAC Systems. Atlanta, GA.
 </ul>
 </html>", revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Changed the open threshold of <code>opeParMod</code> from <code>0</code> to <code>0.01</code> and updated the documentation for parallel and series modulating valve thresholds.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     March 29, 2024, by Antoine Gautier:<br />
     First implementation.

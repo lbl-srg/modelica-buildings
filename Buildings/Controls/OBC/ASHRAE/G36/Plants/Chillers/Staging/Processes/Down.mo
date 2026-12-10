@@ -248,6 +248,7 @@ protected
     final minFloSet=minFloSet,
     final maxFloSet=maxFloSet,
     final aftByPasSetTim=aftByPasSetTim,
+    final chiIsoValTyp=chiIsoValTyp,
     final have_twoPosEndSwiChiVal=have_twoPosEndSwiChiVal,
     final relFloThr=relFloThr,
     final byPasSetTim=byPasSetTim,
@@ -257,6 +258,7 @@ protected
     annotation (Placement(transformation(extent={{40,200},{60,240}})));
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Staging.Processes.Subsequences.CHWIsoVal
     disChiIsoVal(
+    final valTyp=chiIsoValTyp,
     final have_twoPosEndSwi=have_twoPosEndSwiChiVal,
     final nChi=nChi,
     final chaChiWatIsoTim=chaChiWatIsoTim,
@@ -408,6 +410,9 @@ protected
     annotation (Placement(transformation(extent={{160,170},{180,190}})));
   Buildings.Controls.OBC.CDL.Logical.Or or2 "Process ends"
     annotation (Placement(transformation(extent={{-100,300},{-80,320}})));
+  Buildings.Controls.OBC.CDL.Logical.Or chiIsoReq[nChi]
+    "Keep isolation valve commanded open while chiller requests chilled water"
+    annotation (Placement(transformation(extent={{162,90},{176,104}})));
 
 equation
   connect(nexChi.yEnaSmaChi,dowSta. nexEnaChi)
@@ -686,8 +691,16 @@ equation
         points={{-300,40},{-100,40},{-100,69},{178,69}}, color={255,0,255}));
   connect(u1ChiWatIsoValOpe, disChiIsoVal.u1ChiWatIsoValOpe) annotation (Line(
         points={{-300,80},{-100,80},{-100,72},{178,72}}, color={255,0,255}));
-  connect(logSwi1.y, disChiIsoVal.uChi) annotation (Line(points={{162,100},{170,
-          100},{170,75},{178,75}}, color={255,0,255}));
+  connect(u1ChiWatIsoValClo, dowSta.u1ChiWatIsoValClo) annotation (Line(
+        points={{-300,40},{-100,40},{-100,208},{38,208}}, color={255,0,255}));
+  connect(u1ChiWatIsoValOpe, dowSta.u1ChiWatIsoValOpe) annotation (Line(
+        points={{-300,80},{-100,80},{-100,211},{38,211}}, color={255,0,255}));
+  connect(logSwi1.y, chiIsoReq.u1) annotation (Line(points={{162,100},{162,98}},
+        color={255,0,255}));
+  connect(uChiWatReq, chiIsoReq.u2) annotation (Line(points={{-300,-10},{-200,-10},
+          {-200,86},{160,86},{160,94},{162,94}}, color={255,0,255}));
+  connect(chiIsoReq.y, disChiIsoVal.uChi) annotation (Line(points={{177,97},{178,
+          97},{178,75}}, color={255,0,255}));
   connect(isoValPos.y, yChiWatIsoVal)
     annotation (Line(points={{262,130},{300,130}}, color={0,0,127}));
   connect(disChiIsoVal.yChiWatIsoVal, isoValPos.u3) annotation (Line(points={{202,70},
@@ -968,6 +981,12 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.MinimumFlowBypass.FlowSetpoint
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>chiIsoValTyp</code> to <code>dowSta</code> and <code>disChiIsoVal</code>, connected <code>u1ChiWatIsoValOpe</code> and <code>u1ChiWatIsoValClo</code> to <code>dowSta</code>, and held the disabled chiller isolation valve open while <code>uChiWatReq</code> is true.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 23, 2019, by Jianjun Hu:<br/>
 First implementation.

@@ -21,16 +21,32 @@ equation
       points={{-19,-12},{18,-12},{18,-14},{55,-14}},
       color={0,127,0},
       smooth=Smooth.None));
-  connect(TAir.y, outRad.TBlaSky) annotation (Line(
-      points={{-59,10},{-52,10},{-52,-8},{-42,-8}},
+  connect(TSky.y, outRad.TBlaSky) annotation (Line(
+      points={{-59,-30},{-50,-30},{-50,-8},{-42,-8}},
       color={0,0,127},
       smooth=Smooth.None));
-  connect(TSky.y, outRad.TOut) annotation (Line(
-      points={{-59,-30},{-50,-30},{-50,-16},{-42,-16}},
+  connect(TAir.y, outRad.TOut) annotation (Line(
+      points={{-59,10},{-52,10},{-52,-16},{-42,-16}},
       color={0,0,127},
       smooth=Smooth.None));
-    annotation (
-experiment(Tolerance=1e-6, StopTime=1.0),
-__Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/HeatTransfer/Radiosity/Examples/OutdoorRadiosity.mos"
-        "Simulate and plot"));
+  annotation (
+    experiment(
+      Tolerance=1e-6,
+      StopTime=1.0),
+    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/HeatTransfer/Radiosity/Examples/OutdoorRadiosity.mos"
+        "Simulate and plot"),
+    Documentation(info="<html>
+<p>
+This model tests the outdoor radiosity model.
+</p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected swapped connections of <code>TSky.y</code> and <code>TAir.y</code> to <code>outRad.TBlaSky</code> and <code>outRad.TOut</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
+</html>"));
 end OutdoorRadiosity;

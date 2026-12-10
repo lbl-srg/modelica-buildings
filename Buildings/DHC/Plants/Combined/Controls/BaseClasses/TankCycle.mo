@@ -111,7 +111,9 @@ block TankCycle "Block that determines the tank cycle flag"
     final k=2)
     "Index"
     annotation (Placement(transformation(extent={{0,40},{20,60}})));
-  Buildings.Controls.OBC.CDL.Logical.Not criFlo2
+  Buildings.Controls.OBC.CDL.Reals.LessThreshold criFlo2(
+    final t=-1E-3*mConWatHexCoo_flow_nominal,
+    final h=1E-3*mConWatHexCoo_flow_nominal/2)
     "Flow criterion for second tank cycle"
     annotation (Placement(transformation(extent={{-100,-130},{-80,-110}})));
   Buildings.DHC.Plants.Combined.Controls.BaseClasses.IntegerArrayHold hol(
@@ -131,8 +133,18 @@ block TankCycle "Block that determines the tank cycle flag"
     "Reverted back to cycling index"
     annotation (Placement(transformation(extent={{100,-130},{120,-110}})));
 
-initial equation
-  pre(idxCycTan)=idxIni.y;
+protected
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant tru(
+    final k=true)
+    "Constant true to start initialization timer"
+    annotation (Placement(transformation(extent={{60,26},{74,40}})));
+  Buildings.Controls.OBC.CDL.Logical.Timer timIni(
+    final t=1e-3)
+    "Initialization timer to transfer idxIni to feedback loop"
+    annotation (Placement(transformation(extent={{80,26},{94,40}})));
+  Buildings.Controls.OBC.CDL.Integers.Switch swiIni
+    "Select idxIni at initialization and intSwi afterwards"
+    annotation (Placement(transformation(extent={{102,-10},{116,10}})));
 
 equation
   connect(criTem1.y, allCriTem1.u)
@@ -183,16 +195,24 @@ equation
           {38,-92}}, color={255,127,0}));
   connect(intSwi1.y, intSwi.u3) annotation (Line(points={{62,-100},{70,-100},{70,
           -8},{78,-8}}, color={255,127,0}));
-  connect(criFlo1.y, criFlo2.u) annotation (Line(points={{-118,120},{-110,120},{
-          -110,-120},{-102,-120}},  color={255,0,255}));
+  connect(mConWatOutTan_flow, criFlo2.u) annotation (Line(points={{-180,120},{
+          -160,120},{-160,-120},{-102,-120}}, color={0,0,127}));
   connect(hol.y[1], idxCycTan)
     annotation (Line(points={{142,0},{180,0}}, color={255,127,0}));
   connect(criFlo1.y, allCri1.u2) annotation (Line(points={{-118,120},{-110,120},
           {-110,-60},{-50,-60},{-50,-48},{-42,-48}}, color={255,0,255}));
   connect(criFlo2.y, allCri2.u2) annotation (Line(points={{-78,-120},{-50,-120},
           {-50,-88},{-42,-88}}, color={255,0,255}));
-  connect(intSwi.y, hol.u[1])
-    annotation (Line(points={{102,0},{118,0}}, color={255,127,0}));
+  connect(tru.y, timIni.u)
+    annotation (Line(points={{75,33},{79,33}}, color={255,0,255}));
+  connect(intSwi.y, swiIni.u1)
+    annotation (Line(points={{102,0},{101,6}}, color={255,127,0}));
+  connect(timIni.passed, swiIni.u2)
+    annotation (Line(points={{95,27},{101,0}}, color={255,0,255}));
+  connect(idxIni.y, swiIni.u3)
+    annotation (Line(points={{122,120},{126,120},{126,16},{101,16},{101,-6}}, color={255,127,0}));
+  connect(swiIni.y, hol.u[1])
+    annotation (Line(points={{117,0},{118,0}}, color={255,127,0}));
   connect(hol.y[1], intGreThr.u) annotation (Line(points={{142,0},{150,0},{150,-20},
           {90,-20},{90,-40},{98,-40}}, color={255,127,0}));
   connect(intGreThr.y, pre1.u) annotation (Line(points={{122,-40},{130,-40},{
@@ -268,6 +288,14 @@ The minimum runtime of each tank cycle is fixed at <i>30&nbsp;</i>min.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Routed initial tank cycle <code>idxIni.y</code> into <code>hol.u[1]</code> at
+initialization and replaced <code>criFlo2</code> with a negative mass flow rate
+threshold.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

@@ -17,9 +17,10 @@ model TwoRoomsWithStorage
     "Nominal supply temperature for radiators";
   parameter Modelica.Units.SI.Temperature TRet_nominal=273.15 + 40 + 5
     "Nominal return temperature for radiators";
-  parameter Modelica.Units.SI.Temperature dTRad_nominal=TSup_nominal -
-      TRet_nominal "Nominal temperature difference for radiator loop";
-  parameter Modelica.Units.SI.Temperature dTBoi_nominal=20
+  parameter Modelica.Units.SI.TemperatureDifference dTRad_nominal(min=0)=
+      TSup_nominal - TRet_nominal
+    "Nominal temperature difference for radiator loop";
+  parameter Modelica.Units.SI.TemperatureDifference dTBoi_nominal(min=0)=20
     "Nominal temperature difference for boiler loop";
   parameter Modelica.Units.SI.MassFlowRate mRad_flow_nominal=scaFacRad*
       Q_flow_nominal/dTRad_nominal/4200
@@ -211,15 +212,15 @@ model TwoRoomsWithStorage
     redeclare package Medium = MediumW,
     Q_flow_nominal=scaFacRad*Q_flow_nominal/nRoo,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    T_a_nominal=323.15,
-    T_b_nominal=313.15) "Radiator"
+    T_a_nominal=TSup_nominal,
+    T_b_nominal=TRet_nominal) "Radiator"
     annotation (Placement(transformation(extent={{392,390},{412,410}})));
   Buildings.Fluid.HeatExchangers.Radiators.RadiatorEN442_2 rad2(
     redeclare package Medium = MediumW,
     Q_flow_nominal=scaFacRad*Q_flow_nominal/nRoo,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    T_a_nominal=323.15,
-    T_b_nominal=313.15) "Radiator"
+    T_a_nominal=TSup_nominal,
+    T_b_nominal=TRet_nominal) "Radiator"
     annotation (Placement(transformation(extent={{392,120},{412,140}})));
   Buildings.Fluid.Actuators.Valves.ThreeWayEqualPercentageLinear thrWayVal(
     redeclare package Medium = MediumW,
@@ -501,7 +502,7 @@ model TwoRoomsWithStorage
      when TRoo > TRooFre and TOut > TOutFre and TOut < TRoo - dT then
        yF   := 1;
        yHex := 0;
-     elsewhen  TOut < TOutFre-dT or TOut > TRoo then
+     elsewhen TRoo < TRooFre - dT or TOut < TOutFre - dT or TOut > TRoo then
        yF   := 0;
        yHex := 1;
      end when;
@@ -1160,7 +1161,7 @@ The boiler and pump are switched on when the temperature
 at the top of the tank is less then 1 Kelvin above the setpoint temperature
 for the supply water temperature of the radiator loop.
 The boiler and pump are switched off when the temperature at the bottom
-of the tank reaches 55 degree Celsius.
+of the tank reaches 60 degrees Celsius.
 The state transition of the finite state machine
 is such that first the pump of the boiler is switched on.
 Ten seconds later, the boiler will be switched on.
@@ -1205,6 +1206,12 @@ Buildings.Examples.HydronicHeating.TwoRoomsWithStorage.CoolingControl</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added room low-temperature termination condition in <code>CoolingControl</code>, changed <code>dTRad_nominal</code> and <code>dTBoi_nominal</code> to temperature differences, propagated <code>TSup_nominal</code> and <code>TRet_nominal</code> to <code>rad1</code> and <code>rad2</code>, and updated tank shutoff temperature in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 15, 2023, by Michael Wetter:<br/>
 Changed tank to tank with enhanced stratification, and added junctions at the tank inlet and outlet.

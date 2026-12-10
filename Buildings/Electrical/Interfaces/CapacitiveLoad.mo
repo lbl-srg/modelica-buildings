@@ -24,9 +24,18 @@ protected
     "Electric charge";
   Modelica.Units.SI.Admittance[2] Y "Admittance";
   Modelica.Units.SI.AngularVelocity omega "Angular velocity";
-  Modelica.Units.SI.Power Q=P*tan(-acos(pf_internal))
+  Real pf_reg(unit="1")=Buildings.Utilities.Math.Functions.smoothMax(
+    x1=pf_internal,
+    x2=1e-5,
+    deltaX=2.5e-6)
+    "Regularized power factor bounded away from zero";
+  Modelica.Units.SI.Power Q=-P*Modelica.Fluid.Utilities.regRoot(
+    1 - pf_reg^2,
+    delta=1e-6)/pf_reg
     "Reactive power (negative because capacitive load)";
 equation
+  assert(pf_internal >= -1e-5 and pf_internal <= 1 + 1e-5,
+    "Power factor must be within [0, 1].");
   connect(pf_in, pf_internal);
 
   if not use_pf_in then
@@ -35,6 +44,12 @@ equation
 
   annotation (Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Regularized calculation of reactive power <code>Q</code> to avoid singularities at zero and unity power factor.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 06, 2014, by Marco Bonvini:<br/>
 Added power factor input <code>pf_in</code> and updated documentation.

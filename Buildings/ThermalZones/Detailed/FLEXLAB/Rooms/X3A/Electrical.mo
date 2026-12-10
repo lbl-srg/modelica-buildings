@@ -40,21 +40,21 @@ model Electrical "Model of the electrical room attached to test cell X3A"
   parameter HeatTransfer.Data.OpaqueConstructions.Generic
     slaCon(nLay=3, material={
       Buildings.HeatTransfer.Data.Solids.Generic(
-        x=0.1524,
-        k=1.13,
-        c=1000,
-        d=1400,
-        nSta=5),
+        x=0.2,
+        k=1.8,
+        c=1100,
+        d=2400),
       Buildings.HeatTransfer.Data.Solids.Generic(
         x=0.127,
         k=0.036,
         c=1200,
         d=40),
       Buildings.HeatTransfer.Data.Solids.Generic(
-        x=0.2,
-        k=1.8,
-        c=1100,
-        d=2400)}) "Construction of the slab"
+        x=0.1524,
+        k=1.13,
+        c=1000,
+        d=1400,
+        nSta=5)}) "Construction of the slab"
     annotation (Placement(transformation(extent={{428,-118},{448,-98}})));
   annotation(Documentation(info="<html>
   <p>
@@ -103,8 +103,8 @@ model Electrical "Model of the electrical room attached to test cell X3A"
   <td>West exterior door and wall</td>
   <td>Door: datConExt[3]<br/>
   Wall: datConExt[2]</td>
-  <td>  Door: eleExt<br/>
-  Wall: extDooUn</td>
+  <td>  Door: extDooUn<br/>
+  Wall: eleExt</td>
   </tr>
   </table>
   <p>
@@ -135,6 +135,12 @@ model Electrical "Model of the electrical room attached to test cell X3A"
   </html>",
   revisions = "<html>
   <ul>
+  <li>
+  December 9, 2026, by Michael Wetter:<br/>
+  Reversed layer order in <code>slaCon</code> from ground side to room side.<br/>
+  This is for
+  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
   October 13, 2021, by Michael Wetter:<br/>
   Added missing <code>parameter</code> keyword.<br/>

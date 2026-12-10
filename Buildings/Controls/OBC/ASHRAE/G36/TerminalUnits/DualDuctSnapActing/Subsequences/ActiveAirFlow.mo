@@ -106,6 +106,9 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Or or4
     "Check if it is in occupied, warm-up, or setback mode"
     annotation (Placement(transformation(extent={{60,-120},{80,-100}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxHeaFlo
+    "Active heating maximum flow"
+    annotation (Placement(transformation(extent={{124,-120},{136,-100}})));
 
 equation
   connect(occMod.y, ifOcc.u1)
@@ -146,7 +149,9 @@ equation
           {18,-110}},color={255,0,255}));
   connect(ifWarUp.y, or1.u2) annotation (Line(points={{-38,-70},{-20,-70},{-20,-118},
           {18,-118}}, color={255,0,255}));
-  connect(heaMaxFlo.y, VActHeaMax_flow)
+  connect(heaMaxFlo.y, maxHeaFlo.u1);
+  connect(pro.y, maxHeaFlo.u2);
+  connect(maxHeaFlo.y, VActHeaMax_flow)
     annotation (Line(points={{122,-110},{160,-110}}, color={0,0,127}));
   connect(or3.y, or2.u1)
     annotation (Line(points={{42,130},{58,130}}, color={255,0,255}));
@@ -208,13 +213,20 @@ The implementation is according to the Section 5.11.4 of ASHRAE Guideline 36, Ma
 <td>0</td><td>0</td><td>0</td></tr>
 <tr><td>Minimum (<code>VActMin_flow</code>)</td><td><code>VOccMin_flow</code></td><td>0</td>
 <td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>Heating maximum (<code>VActHeaMax_flow</code>)</td><td><code>VHeaMax_flow</code></td>
+<tr><td>Heating maximum (<code>VActHeaMax_flow</code>)</td><td>max(<code>VHeaMax_flow</code>, <code>VOccMin_flow</code>)</td>
 <td>0</td><td>0</td><td><code>VHeaMax_flow</code></td><td><code>VHeaMax_flow</code></td>
 <td>0</td></tr>
 </table>
 <br/>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Computed <code>VActHeaMax_flow</code> in occupied mode as the maximum of
+<code>VHeaMax_flow</code> and <code>VOccMin_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

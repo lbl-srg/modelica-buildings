@@ -43,6 +43,7 @@ model PartialHeatPump
     typ=typ,
     typMod=typMod,
     cpHeaWat_default=cpHeaWat_default,
+    cpChiWatPhp_default=cpChiWat_default,
     cpSou_default=cpSou_default)
     "Design and operating parameters"
     annotation(Placement(transformation(extent={{70,140},{90,160}})),
@@ -226,6 +227,12 @@ Text(extent={{-60,0},{60,-40}},
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Propagated <code>cpChiWat_default</code> to <code>dat.cpChiWatPhp_default</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Added the <code>typMod</code> parameter and the replaceable CHW medium

@@ -39,7 +39,7 @@ protected
       "Convective sensible internal heat gain";
     parameter Modelica.Units.SI.HeatFlux qLat_flow "Latent internal heat gain";
     Buildings.ThermalZones.EnergyPlus_24_2_0.Examples.SingleFamilyHouse.Unconditioned bui(
-      m_flow_nominal=bui.VRoo*10*0.3/3600,
+      m_flow_nominal=bui.VRoo*1.2*10/3600,
       qIntGai(
         final k={qRad_flow,qSen_flow,qLat_flow}),
       bou(
@@ -74,6 +74,12 @@ Simple test case for one building with one thermal zone with different inputs fo
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Included air density in <code>bui.m_flow_nominal</code> to match the ventilation mass flow rate.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 30, 2020, by Michael Wetter:<br/>
 First implementation.

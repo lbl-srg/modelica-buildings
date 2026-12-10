@@ -489,6 +489,15 @@ block Alarms "Generate alarms of series fan-powered terminal unit with variable-
     if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
     "Logical and"
     annotation (Placement(transformation(extent={{40,-320},{60,-300}})));
+
+protected
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant havWatCoi(
+    final k=heaCoi == Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased)
+    "True if there is a hot-water heating coil"
+    annotation (Placement(transformation(extent={{0,-230},{20,-210}})));
+  Buildings.Controls.OBC.CDL.Logical.And and20
+    "Enable leaking valve alarm only when there is a hot-water coil"
+    annotation (Placement(transformation(extent={{22,-190},{36,-170}})));
 equation
   connect(VActSet_flow, gai.u) annotation (Line(points={{-260,330},{-220,330},{
           -220,380},{-202,380}}, color={0,0,127}));
@@ -730,8 +739,12 @@ equation
           {-10,-78},{-2,-78}}, color={255,0,255}));
   connect(leaValAla.y, leaValAla1.u1)
     annotation (Line(points={{-18,-180},{-2,-180}}, color={255,0,255}));
-  connect(leaValAla1.y, truDel6.u)
-    annotation (Line(points={{22,-180},{38,-180}}, color={255,0,255}));
+  connect(leaValAla1.y, and20.u1)
+    annotation (Line(points={{22,-180},{22,-180}}, color={255,0,255}));
+  connect(havWatCoi.y, and20.u2)
+    annotation (Line(points={{22,-220},{22,-186}}, color={255,0,255}));
+  connect(and20.y, truDel6.u)
+    annotation (Line(points={{37,-180},{38,-180}}, color={255,0,255}));
   connect(gre2.y, leaValAla1.u2) annotation (Line(points={{-118,-210},{-10,-210},
           {-10,-188},{-2,-188}}, color={255,0,255}));
   connect(and7.y, and19.u1)
@@ -915,13 +928,20 @@ fan serving the zone is proven on (<code>u1Fan=true</code>), generate a Level
 </p>
 <h4>Leaking valve</h4>
 <p>
-If the valve position (<code>uVal</code>) is 0% for 15 minutes (<code>valCloTim</code>),
+If there is a hot-water coil, the valve position (<code>uVal</code>) is 0% for 15 minutes (<code>valCloTim</code>),
 discharging air temperature <code>TDis</code> is above AHU supply temperature
 <code>TSup</code> by 3 &deg;C (5 &deg;F), and the fan serving the zone is proven
 on (<code>u1Fan=true</code>), generate a Level 4 alarm.
 </p>
 </html>",revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Disabled the leaking-valve alarm <code>yLeaValAla</code> and warning assertion
+<code>assMes6</code> when <code>heaCoi</code> is not <code>WaterBased</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>
 Because of the removal of <code>Logical.And3</code> based on ASHRAE 231P,

@@ -286,6 +286,10 @@ protected
     annotation (Placement(transformation(extent={{-180,290},{-160,310}})));
   CDL.Logical.Not winOpe if have_winSen "Window is open"
     annotation (Placement(transformation(extent={{-240,220},{-220,240}})));
+  Buildings.Controls.OBC.CDL.Reals.Max max2
+    if have_CO2Sen and have_parFanPowUni and not have_SZVAV
+    "Ensure CO2 reset upper airflow bound is at least VMin_flow"
+    annotation (Placement(transformation(extent={{-100,-230},{-80,-210}})));
 equation
   connect(addPar.y, lin.x1) annotation (Line(points={{-198,-40},{-180,-40},{-180,
           -52},{-162,-52}}, color={0,0,127}));
@@ -329,8 +333,12 @@ equation
           -150},{-240,-254},{-222,-254}}, color={0,0,127}));
   connect(difCooMax.y, maxFloCO2.u3) annotation (Line(points={{-198,-260},{-190,
           -260},{-190,-228},{-162,-228}},color={0,0,127}));
-  connect(maxFloCO2.y, occMinAirSet.f2) annotation (Line(points={{-138,-220},{-60,
-          -220},{-60,-128},{-22,-128}},  color={0,0,127}));
+  connect(maxFloCO2.y, max2.u1)
+    annotation (Line(points={{-138,-220},{-102,-214}}, color={0,0,127}));
+  connect(zonMinFlo.y, max2.u2) annotation (Line(points={{-258,70},{-250,70},{
+          -250,-226},{-102,-226}}, color={0,0,127}));
+  connect(max2.y, occMinAirSet.f2) annotation (Line(points={{-78,-220},{-60,
+          -220},{-60,-128},{-22,-128}}, color={0,0,127}));
   connect(lin.y, co2Con.u2) annotation (Line(points={{-138,-60},{-120,-60},{-120,
           -46},{-82,-46}}, color={0,0,127}));
   connect(booToRea.y, co2Con.u1) annotation (Line(points={{-138,30},{-120,30},{-120,
@@ -699,6 +707,13 @@ the design breathing zone outdoor airflow setpoint.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Bounded the CO2 reset upper airflow limit for parallel fan-powered terminal units
+from below by <code>VMin_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 12, 2020, by Jianjun Hu:<br/>
 First implementation.

@@ -272,7 +272,7 @@ partial model PartialChillerPlant
     final typValCooInlIso=typValCooInlIso,
     final typValCooOutIso=typValCooOutIso)
     "Configuration parameters";
-  parameter Buildings.Templates.Plants.Chillers.Data.ChillerPlant dat
+  parameter Buildings.Templates.Plants.Chillers.Data.ChillerPlant dat(cfg=cfg)
     "Design and operating parameters";
   final parameter Modelica.Units.SI.MassFlowRate mChiWatPri_flow_nominal = sum(
     dat.pumChiWatPri.m_flow_nominal)
@@ -667,6 +667,12 @@ annotation(defaultComponentName="plaChiWat",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Propagated configuration record <code>cfg</code> to <code>dat</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

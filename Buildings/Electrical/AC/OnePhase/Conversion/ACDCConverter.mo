@@ -22,14 +22,18 @@ protected
       terminal_p.i) "Power transmitted at pin p (secondary)";
   Modelica.Units.SI.Power P_n[2](each start=0) = PhaseSystem_n.phasePowers_vi(
     terminal_n.v, terminal_n.i) "Power transmitted at pin n (primary)";
+initial equation
+  assert(eta > 0, "Converter efficiency eta must be strictly positive.");
 equation
   //voltage relation
   v_p = v_n*conversionFactor;
 
-  // Power losses
-  PLoss = (1-eta)*
-    Buildings.Utilities.Math.Functions.spliceFunction(P_p[1], P_n[1], i_p, deltax=0.1);
-  P_n + P_p = {PLoss, 0};
+  // Nonsingular AC current phasor and power losses
+  terminal_n.i = -conversionFactor*v_n*terminal_p.i[1]*
+    Buildings.Utilities.Math.Functions.spliceFunction(
+      eta, 1/eta, P_p[1] - P_n[1], deltax=0.1)*
+    terminal_n.v/(terminal_n.v*terminal_n.v + 1e-12);
+  PLoss = P_n[1] + sum(P_p);
 
   if ground_AC then
     Connections.potentialRoot(terminal_n.theta);
@@ -147,6 +151,13 @@ Modelica.Electrical.QuasiStatic.SinglePhase.Utilities.IdealACDCConverter</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used total DC active power <code>sum(P_p)</code> in the active power balance and
+set AC reactive power <code>P_n[2]</code> to zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 23, 2026, by Michael Wetter:<br/>
 Removed <code>stateSelect</code> attribute on algebraic terminal currents.<br/>

@@ -7,7 +7,7 @@ model Table_m_flow
       xd=dpMea_nominal,
       yd=mMea_flow_nominal,
       d=d),
-    final m_flow_nominal=max(abs(dpMea_nominal[1]), abs(dpMea_nominal[end])));
+    final m_flow_nominal=max(abs(mMea_flow_nominal[1]), abs(mMea_flow_nominal[end])));
 
   parameter Modelica.Units.SI.PressureDifference dpMea_nominal[:](each displayUnit="Pa")
     "Pressure difference of test points"
@@ -100,6 +100,12 @@ National Institute of Standards and Technology, NIST TN 1887, Sep. 2015. doi:
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected assignment of <code>m_flow_nominal</code> to use <code>mMea_flow_nominal</code> instead of <code>dpMea_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 2, 2022, by Michael Wetter:<br/>
 Revised implementation.<br/>

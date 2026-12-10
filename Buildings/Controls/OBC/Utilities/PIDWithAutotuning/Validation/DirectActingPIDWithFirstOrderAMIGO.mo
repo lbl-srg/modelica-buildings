@@ -9,7 +9,7 @@ model DirectActingPIDWithFirstOrderAMIGO
       yHig=1,
       yLow=0,
       deaBan=0.1,
-      yRef=0.8,
+      yRef=0.2,
       reverseActing=false)
     "PID controller with an autotuning feature"
     annotation (Placement(transformation(extent={{-20,-30},{0,-10}})));
@@ -132,6 +132,12 @@ However, direct-acting PID controllers are considered.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>yRef</code> on <code>PIDWitTun</code> to match the steady-state operating point of the direct-acting plant.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 1, 2023, by Sen Huang:<br/>
 <br>First implementation.<br/>

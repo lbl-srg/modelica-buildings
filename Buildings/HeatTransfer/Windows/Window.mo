@@ -118,7 +118,7 @@ model Window "Model for a window"
 
   Buildings.HeatTransfer.Windows.BaseClasses.HeatCapacity capGla(
     final haveShade=glaSys.haveExteriorShade or glaSys.haveInteriorShade,
-    C=AGla*glaSys.glass[1].x*matGla.d*matGla.c,
+    C=AGla*matGla.x*matGla.d*matGla.c,
     der_TUns(fixed=true),
     der_TSha(fixed=glaSys.haveExteriorShade or glaSys.haveInteriorShade))
       if not steadyState
@@ -521,6 +521,12 @@ Validation of the window model of the Modelica Buildings library.</a>
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used room-facing glass thickness <code>matGla.x</code> instead of exterior pane thickness <code>glaSys.glass[1].x</code> in <code>capGla</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 11, 2021, by Michael Wetter:<br/>
 Added start value for <code>frame.dT</code> to avoid a warning about missing start value in OCT

@@ -12,11 +12,17 @@ Copper cable with a cross-sectional area of 10mm^2.
 This type of cable has the following properties
 </p>
 <pre>
-RCha = 1.810-003 // Characteristic resistance [Ohm/m]
+RCha = 1.81e-003 // Characteristic resistance [Ohm/m]
 XCha = 0.076e-003 // Characteristic reactance [Ohm/m]
 </pre>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected exponent notation of <code>RCha</code> in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 24, 2014, by Marco Bonvini:<br/>
 Revised structure of the record, now the temperature constant <code>M</code>

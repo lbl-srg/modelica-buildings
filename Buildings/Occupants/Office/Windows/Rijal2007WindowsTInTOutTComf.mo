@@ -64,7 +64,7 @@ equation
           p = Modelica.Math.exp(AIn*(TIn - 273.15)+AOut*(TOut - 273.15)+B)/(Modelica.Math.exp(AIn*(TIn - 273.15)+AOut*(TOut - 273.15)+B) + 1);
           on = ran < p;
         else
-          p = -0.3;
+          p = 1;
           on = true;
         end if;
       elseif TIn < TComf-2 then
@@ -72,11 +72,11 @@ equation
           p = Modelica.Math.exp(AIn*(TIn - 273.15)+AOut*(TOut - 273.15)+B)/(Modelica.Math.exp(AIn*(TIn - 273.15)+AOut*(TOut - 273.15)+B) + 1);
           on = ran < p;
         else
-          p = -0.5;
+          p = 0;
           on = false;
         end if;
       else
-        p = -0.1;
+        p = if pre(on) then 1 else 0;
         on = pre(on);
       end if;
     else
@@ -136,6 +136,12 @@ Aberdeen on the north-east coast of Scotland (three NV and three AC).
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced negative sentinel values assigned to <code>p</code> with valid probabilities in <code>[0, 1]</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

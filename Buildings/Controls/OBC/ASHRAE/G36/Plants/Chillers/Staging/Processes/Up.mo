@@ -276,6 +276,7 @@ protected
     final have_WSE=have_WSE,
     final fixSpe=have_fixSpeConWatPum,
     final nChi=nChi,
+    final nConWatPum=nConWatPum,
     final nPlaSta=nPlaSta,
     final nChiSta=nChiSta,
     final staVec=staVec,
@@ -294,6 +295,7 @@ protected
     annotation (Placement(transformation(extent={{60,-150},{80,-130}})));
   Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Staging.Processes.Subsequences.CHWIsoVal
     enaChiIsoVal(
+    final valTyp=chiIsoValTyp,
     final have_twoPosEndSwi=have_twoPosEndSwiChiVal,
     final nChi=nChi,
     final chaChiWatIsoTim=chaChiWatIsoTim)
@@ -305,6 +307,7 @@ protected
     final have_airCoo=have_airCoo,
     final have_parChi=have_parChi,
     final delStaCha=delStaCha,
+    final chiIsoValTyp=chiIsoValTyp,
     final have_twoPosEndSwiChiVal=have_twoPosEndSwiChiVal,
     final chaChiWatIsoTim=chaChiWatIsoTim,
     final maxFloSet=maxFloSet,
@@ -381,8 +384,8 @@ protected
   Buildings.Controls.OBC.CDL.Logical.And and4
     "Logical and"
     annotation (Placement(transformation(extent={{160,150},{180,170}})));
-  Buildings.Controls.OBC.CDL.Logical.Or or1 if have_airCoo
-    "To be disabled when it is air chilled"
+  Buildings.Controls.OBC.CDL.Logical.And and2 if have_airCoo
+    "Trigger isolation valve opening during air-cooled stage-up"
     annotation (Placement(transformation(extent={{20,-180},{40,-160}})));
   Buildings.Controls.OBC.CDL.Logical.Not disPla "Disabled plant"
     annotation (Placement(transformation(extent={{-200,-300},{-180,-280}})));
@@ -400,6 +403,16 @@ protected
     annotation (Placement(transformation(extent={{-140,-190},{-120,-170}})));
   Buildings.Controls.OBC.CDL.Logical.Or or5 "Ending process"
     annotation (Placement(transformation(extent={{-200,160},{-180,180}})));
+  Buildings.Controls.OBC.CDL.Logical.MultiOr mulOr2(final nin=nChi)
+    if not have_airCoo
+    "Check if any chiller is commanded on"
+    annotation (Placement(transformation(extent={{-140,-124},{-120,-104}})));
+  Buildings.Controls.OBC.CDL.Logical.Or or6 if not have_airCoo
+    "Any chiller commanded or proven on"
+    annotation (Placement(transformation(extent={{-40,-64},{-20,-44}})));
+  Buildings.Controls.OBC.CDL.Logical.Or or7 if not have_airCoo
+    "Enable lead condenser water pump at step 4 or when chiller is active"
+    annotation (Placement(transformation(extent={{20,-64},{40,-44}})));
 
 equation
   connect(lat.y,chiDemRed.uDemLim)
@@ -524,8 +537,23 @@ equation
   connect(mulOr.y, conWatPumCon.uLeaChiSta)
     annotation (Line(points={{-118,-54},{44,-54},{44,-57},{58,-57}},
       color={255,0,255}));
-  connect(mulOr.y, conWatPumCon.uLeaChiEna)
-    annotation (Line(points={{-118,-54},{58,-54}},
+  connect(endUp.yChi, mulOr2.u)
+    annotation (Line(points={{42,-251},{46,-251},{46,-230},{-152,-230},{-152,-114},{-142,-114}},
+      color={255,0,255}));
+  connect(mulOr.y, or6.u1)
+    annotation (Line(points={{-118,-54},{-42,-54}},
+      color={255,0,255}));
+  connect(mulOr2.y, or6.u2)
+    annotation (Line(points={{-118,-114},{-50,-114},{-50,-62},{-42,-62}},
+      color={255,0,255}));
+  connect(lat2.y, or7.u1)
+    annotation (Line(points={{182,70},{190,70},{190,14},{12,14},{12,-54},{18,-54}},
+      color={255,0,255}));
+  connect(or6.y, or7.u2)
+    annotation (Line(points={{-18,-54},{-8,-54},{-8,-62},{18,-62}},
+      color={255,0,255}));
+  connect(or7.y, conWatPumCon.uLeaChiEna)
+    annotation (Line(points={{42,-54},{58,-54}},
       color={255,0,255}));
   connect(mulOr1.y, conWatPumCon.uLeaConWatReq)
     annotation (Line(points={{-58,-90},{-10,-90},{-10,-60},{58,-60}},
@@ -614,10 +642,10 @@ equation
           {-142,-54}}, color={255,0,255}));
   connect(uChi, endUp.uChi) annotation (Line(points={{-260,80},{-206,80},{-206,-253},
           {18,-253}},       color={255,0,255}));
-  connect(con.y, or1.u1) annotation (Line(points={{-178,30},{-96,30},{-96,-170},
+  connect(lat.y, and2.u1) annotation (Line(points={{-118,150},{-100,150},{-100,-170},
           {18,-170}}, color={255,0,255}));
-  connect(or1.y, enaChiIsoVal.uUpsDevSta) annotation (Line(points={{42,-170},{50,
-          -170},{50,-205},{58,-205}},    color={255,0,255}));
+  connect(and2.y, enaChiIsoVal.uUpsDevSta) annotation (Line(points={{42,-170},{50,
+          -170},{50,-205},{58,-205}}, color={255,0,255}));
   connect(lat2.y, enaHeaCon.uUpsDevSta) annotation (Line(points={{182,70},{190,70},
           {190,14},{-20,14},{-20,-136},{58,-136}}, color={255,0,255}));
   connect(uPla, disPla.u)
@@ -645,8 +673,8 @@ equation
           {120,-206},{120,-168},{198,-168}},       color={255,0,255}));
   connect(enaChiIsoVal.yChaChiWatIsoVal, lat5.u) annotation (Line(points={{82,-194},
           {90,-194},{90,-220},{98,-220}}, color={255,0,255}));
-  connect(enaChiIsoVal.yChaChiWatIsoVal, swi1.u2) annotation (Line(points={{82,-194},
-          {90,-194},{90,40},{198,40}},   color={255,0,255}));
+  connect(lat5.y, swi1.u2) annotation (Line(points={{122,-220},{130,-220},{130,
+          40},{198,40}}, color={255,0,255}));
   connect(u1ChiWatIsoValClo, endUp.u1ChiWatIsoValClo) annotation (Line(points={{
           -260,-220},{-172,-220},{-172,-266},{18,-266}}, color={255,0,255}));
   connect(u1ChiWatIsoValOpe, endUp.u1ChiWatIsoValOpe) annotation (Line(points={{
@@ -683,7 +711,7 @@ equation
           14},{-156,-180},{-142,-180}}, color={255,0,255}));
   connect(uEnaPla, or4.u2) annotation (Line(points={{-260,-40},{-168,-40},{-168,
           -188},{-142,-188}}, color={255,0,255}));
-  connect(or4.y, or1.u2) annotation (Line(points={{-118,-180},{0,-180},{0,-178},
+  connect(or4.y, and2.u2) annotation (Line(points={{-118,-180},{0,-180},{0,-178},
           {18,-178}}, color={255,0,255}));
   connect(uEndPro, or5.u1) annotation (Line(points={{-260,140},{-220,140},{-220,
           170},{-202,170}}, color={255,0,255}));
@@ -949,6 +977,13 @@ for more descriptions.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>nConWatPum</code> to <code>conWatPumCon</code> and <code>chiIsoValTyp</code> to <code>enaChiIsoVal</code> and <code>endUp</code>.
+Connected latched signal <code>lat5.y</code> to <code>swi1.u2</code>, gated air-cooled isolation valve trigger with <code>lat.y</code>, and enabled <code>conWatPumCon.uLeaChiEna</code> during stage-up step 4.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 23, 2019, by Jianjun Hu:<br/>
 First implementation.

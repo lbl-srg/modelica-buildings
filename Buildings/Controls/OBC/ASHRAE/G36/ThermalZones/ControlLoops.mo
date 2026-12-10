@@ -84,8 +84,8 @@ protected
     "Check if the zone temperature is lower than the cooling setpoint"
     annotation (Placement(transformation(extent={{-40,10},{-20,30}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal zerCoo(
-    final realTrue=0,
-    final realFalse=1)
+    final realTrue=1,
+    final realFalse=0)
     "Output zero control signal when the cooling loop should be disabled"
     annotation (Placement(transformation(extent={{80,50},{100,70}})));
   Buildings.Controls.OBC.CDL.Reals.Multiply cooConSig
@@ -99,8 +99,8 @@ protected
     "Check if the controller output has been near zero for a threshold time"
     annotation (Placement(transformation(extent={{0,-90},{20,-70}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal zerHea(
-    final realTrue=0,
-    final realFalse=1)
+    final realTrue=1,
+    final realFalse=0)
     "Output zero control signal when the heating loop should be disabled"
     annotation (Placement(transformation(extent={{80,-90},{100,-70}})));
   Buildings.Controls.OBC.CDL.Reals.Multiply heaConSig
@@ -120,6 +120,12 @@ protected
   Buildings.Controls.OBC.CDL.Logical.And disHeaCon
     "Check if disable heating control loop"
     annotation (Placement(transformation(extent={{40,-90},{60,-70}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch latCoo
+    "Hold cooling loop enabled state until disabled"
+    annotation (Placement(transformation(extent={{60,80},{80,100}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch latHea
+    "Hold heating loop enabled state until disabled"
+    annotation (Placement(transformation(extent={{60,-60},{80,-40}})));
 
 equation
   connect(TZon, enaHeaLoo.u1) annotation (Line(points={{-180,0},{-140,0},{-140,-120},
@@ -134,8 +140,10 @@ equation
           100},{-82,100}}, color={0,0,127}));
   connect(TZon,conCoo. u_m)
     annotation (Line(points={{-180,0},{-70,0},{-70,88}}, color={0,0,127}));
-  connect(enaCooLoo.y,conCoo. trigger)
-    annotation (Line(points={{-98,20},{-76,20},{-76,88}}, color={255,0,255}));
+  connect(enaCooLoo.y, latCoo.u)
+    annotation (Line(points={{-98,20},{54,20},{54,94},{58,94}}, color={255,0,255}));
+  connect(latCoo.y, conCoo.trigger)
+    annotation (Line(points={{82,90},{86,90},{86,120},{-76,120},{-76,88}}, color={255,0,255}));
   connect(enaCooLoo.y, colZon.u)
     annotation (Line(points={{-98,20},{-42,20}}, color={255,0,255}));
   connect(conCoo.y, cooConSig.u1) annotation (Line(points={{-58,100},{110,100},{
@@ -146,8 +154,10 @@ equation
           {-70,-60},{-70,-52}}, color={0,0,127}));
   connect(enaHeaLoo.y, holZon.u)
     annotation (Line(points={{-98,-120},{-42,-120}}, color={255,0,255}));
-  connect(enaHeaLoo.y,conHea. trigger) annotation (Line(points={{-98,-120},{-76,
-          -120},{-76,-52}}, color={255,0,255}));
+  connect(enaHeaLoo.y, latHea.u) annotation (Line(points={{-98,-120},{54,
+          -120},{54,-46},{58,-46}}, color={255,0,255}));
+  connect(latHea.y, conHea.trigger) annotation (Line(points={{82,-50},{86,-50},{
+          86,-20},{-76,-20},{-76,-52}}, color={255,0,255}));
   connect(conHea.y, heaConSig.u1) annotation (Line(points={{-58,-40},{110,-40},{
           110,-64},{118,-64}}, color={0,0,127}));
   connect(zerCon.y, disCoo.u)
@@ -160,8 +170,10 @@ equation
     annotation (Line(points={{-18,-80},{-2,-80}}, color={255,0,255}));
   connect(disCoo.y, disCooCon.u1)
     annotation (Line(points={{22,60},{38,60}}, color={255,0,255}));
-  connect(disCooCon.y, zerCoo.u)
-    annotation (Line(points={{62,60},{78,60}}, color={255,0,255}));
+  connect(disCooCon.y, latCoo.clr)
+    annotation (Line(points={{62,60},{62,84},{58,84}}, color={255,0,255}));
+  connect(latCoo.y, zerCoo.u)
+    annotation (Line(points={{82,90},{76,90},{76,60},{78,60}}, color={255,0,255}));
   connect(colZon.y, disCooCon.u2) annotation (Line(points={{-18,20},{30,20},{30,
           52},{38,52}}, color={255,0,255}));
   connect(zerCoo.y, cooConSig.u2) annotation (Line(points={{102,60},{110,60},{110,
@@ -170,8 +182,10 @@ equation
     annotation (Line(points={{22,-80},{38,-80}}, color={255,0,255}));
   connect(holZon.y, disHeaCon.u2) annotation (Line(points={{-18,-120},{30,-120},
           {30,-88},{38,-88}}, color={255,0,255}));
-  connect(disHeaCon.y, zerHea.u)
-    annotation (Line(points={{62,-80},{78,-80}}, color={255,0,255}));
+  connect(disHeaCon.y, latHea.clr)
+    annotation (Line(points={{62,-80},{62,-56},{58,-56}}, color={255,0,255}));
+  connect(latHea.y, zerHea.u)
+    annotation (Line(points={{82,-50},{76,-50},{76,-80},{78,-80}}, color={255,0,255}));
   connect(zerHea.y, heaConSig.u2) annotation (Line(points={{102,-80},{110,-80},{
           110,-76},{118,-76}}, color={0,0,127}));
   connect(cooConSig.y, yCoo)
@@ -258,6 +272,14 @@ by the operator.
 </ol>
 </html>",revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Latched the cooling and heating loop enable states using <code>latCoo</code> and
+<code>latHea</code> so that <code>conCoo</code> and <code>conHea</code> only reset
+when transitioning from disabled to enabled.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

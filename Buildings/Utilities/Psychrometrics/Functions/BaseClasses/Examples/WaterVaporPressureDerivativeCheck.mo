@@ -13,7 +13,7 @@ model WaterVaporPressureDerivativeCheck
 initial equation
   y=y_comp;
 equation
-  X_w =  1.001 + 0.999/2*time^3;
+  X_w = 0.5 + 0.499*time^3;
   p = 101325+300*time^3;
 
   y=Buildings.Utilities.Psychrometrics.Functions.pW_X(X_w=X_w, p=p);
@@ -36,6 +36,12 @@ is not correct, the model will stop with an assert statement.
 </p>
 </html>",   revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected trajectory of <code>X_w</code> so it remains within <i>(0, 1)</i> and avoids the singularity at <code>X_w = 1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 22, 2016, by Michael Wetter:<br/>
 Changed accuarcy test in assertion to use the relative error because the

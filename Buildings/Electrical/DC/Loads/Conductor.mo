@@ -4,30 +4,38 @@ model Conductor "Model of a generic DC load"
      redeclare package PhaseSystem = PhaseSystems.TwoConductor,
      redeclare Interfaces.Terminal_n terminal);
 protected
+  Modelica.Units.SI.Voltage dV
+    "Voltage difference between positive and negative conductors";
   Modelica.Units.SI.Voltage absDV
     "Absolute value of the voltage difference between the two conductors (used by the linearized model)";
+  Real polSign(unit="1")
+    "Polarity sign of the DC voltage difference";
 equation
 
-  absDV = abs(terminal.v[1]-terminal.v[2]);
+  dV = terminal.v[1] - terminal.v[2];
+  absDV = abs(dV);
+  polSign = if dV >= 0 then 1.0 else -1.0;
 
   if linearized then
 
-    // Linearized version of the model
-    if absDV <= (8/9)*V_nominal then
-      terminal.i[1] + P*(2/(0.8*V_nominal) - (terminal.v[1]-terminal.v[2])/(0.8*V_nominal)^2) = 0;
+    // Odd-symmetric piecewise-linearized version of the model
+    if absDV <= 0.4*V_nominal then
+      terminal.i[1] + P*((75/16)*dV/V_nominal^2) = 0;
+    elseif absDV <= (8/9)*V_nominal then
+      terminal.i[1] + polSign*P*(2/(0.8*V_nominal) - absDV/(0.8*V_nominal)^2) = 0;
     elseif absDV >= (12/11)*V_nominal then
-      terminal.i[1] + P*(2/(1.2*V_nominal) - (terminal.v[1]-terminal.v[2])/(1.2*V_nominal)^2) = 0;
+      terminal.i[1] + polSign*P*(2/(1.2*V_nominal) - absDV/(1.2*V_nominal)^2) = 0;
     else
-      terminal.i[1] + P*(2/V_nominal - (terminal.v[1]-terminal.v[2])/V_nominal^2) = 0;
+      terminal.i[1] + polSign*P*(2/V_nominal - absDV/V_nominal^2) = 0;
     end if;
 
   else
     // Full nonlinear version of the model
     // PhaseSystem.activePower(terminal.v, terminal.i) + P = 0;
     if initMode == Buildings.Electrical.Types.InitMode.zero_current then
-      i[1] = - homotopy(actual= P/(v[1] - v[2]),  simplified= 0);
+      i[1] = - homotopy(actual= P/(v[1] - v[2]), simplified= 0);
     else
-      i[1] = - homotopy(actual= P/(v[1] - v[2]),  simplified= P*(2/V_nominal - (v[1]-v[2])/V_nominal^2));
+      i[1] = - homotopy(actual= P/(v[1] - v[2]), simplified= (v[1] - v[2])*P/V_nominal^2);
     end if;
 
   end if;
@@ -113,12 +121,12 @@ The points are at <i>0.8 V<sub>nom</sub></i> and <i>1.2 V<sub>nom</sub></i>.
 <table summary=\"equations\" border = \"1\" cellspacing=\"0\" cellpadding=\"2\" style=\"border-collapse:collape;\">
 <tr><th>Equation</th><th>Condition</th></tr>
 <tr>
-<td>i &#8771; P<sub>LOAD</sub> (2/(0.8 V<sub>nom</sub>) - V/(0.8 V<sub>nom</sub><sup>2</sup>))</td>
+<td>i &#8771; P<sub>LOAD</sub> (2/(0.8 V<sub>nom</sub>) - V/(0.8 V<sub>nom</sub>)<sup>2</sup>)</td>
 <td>V &lt; 8/9&sdot; V<sub>nom</sub></td>
 </tr>
 
 <tr>
-<td>i &#8771; P<sub>LOAD</sub> (2/(1.2  V<sub>nom</sub>) - V/(1.2 V<sub>nom</sub><sup>2</sup>))</td>
+<td>i &#8771; P<sub>LOAD</sub> (2/(1.2 V<sub>nom</sub>) - V/(1.2 V<sub>nom</sub>)<sup>2</sup>)</td>
 <td>V &ge; 12/11&sdot; V<sub>nom</sub></td>
 </tr>
 
@@ -130,6 +138,14 @@ The points are at <i>0.8 V<sub>nom</sub></i> and <i>1.2 V<sub>nom</sub></i>.
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Made piecewise-linearized DC load odd-symmetric for negative DC polarity with a
+continuous passive region near zero voltage, used passive linear conductance in
+homotopy initialization, and corrected parentheses in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>May 14, 2015, by Marco Bonvini:<br/>
 Changed parent class to <a href=\"modelica://Buildings.Electrical.Interfaces.ResistiveLoad\">
 Buildings.Electrical.Interfaces.ResistiveLoad</a> in order

@@ -12,6 +12,7 @@ model DirectTiltedSurface "Direct solar irradiation on a tilted surface"
     annotation (Placement(transformation(extent={{100,-50},{120,-30}})));
 
 protected
+  constant Real delta=1e-4 "Small value for horizon smoothing";
   SolarGeometry.IncidenceAngle incAng(
     final azi=azi,
     final til=til) "Incidence angle"
@@ -19,6 +20,16 @@ protected
   Buildings.BoundaryConditions.SolarIrradiation.BaseClasses.DirectTiltedSurface
     HDirTil "Direct irradition on tilted surface"
     annotation (Placement(transformation(extent={{0,-20},{40,20}})));
+  Modelica.Blocks.Math.Cos cosZen "Cosine of solar zenith angle"
+    annotation (Placement(transformation(extent={{-50,30},{-30,50}})));
+  Modelica.Blocks.Sources.RealExpression HDirTilHor(
+    y=Buildings.Utilities.Math.Functions.regStep(
+      x=cosZen.y - delta,
+      y1=HDirTil.HDirTil,
+      y2=0,
+      x_small=delta))
+    "Direct irradiation gated for sun above horizon"
+    annotation (Placement(transformation(extent={{60,-10},{80,10}})));
 
 equation
   connect(incAng.y, HDirTil.incAng) annotation (Line(
@@ -35,9 +46,15 @@ equation
   connect(incAng.y, inc) annotation (Line(
       points={{-29,-20},{-20,-20},{-20,-40},{110,-40}},
       color={0,0,127}));
-  connect(HDirTil.HDirTil, H) annotation (Line(
-      points={{42,1.22125e-15},{72,1.22125e-15},{72,5.55112e-16},{110,
-          5.55112e-16}},
+  connect(weaBus.solZen, cosZen.u) annotation (Line(
+      points={{-100,0},{-80,0},{-80,40},{-52,40}},
+      color={255,204,51},
+      thickness=0.5), Text(
+      string="%first",
+      index=-1,
+      extent={{-6,3},{-6,3}}));
+  connect(HDirTilHor.y, H) annotation (Line(
+      points={{81,0},{110,0}},
       color={0,0,127}));
 
   connect(weaBus, incAng.weaBus) annotation (Line(
@@ -57,6 +74,12 @@ For a definition of the parameters, see the
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated direct solar irradiation <code>H</code> to zero when the sun is at or below the horizon.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 15, 2026, by Jianjun Hu:<br/>
 Changed the class type from block to model.<br/>

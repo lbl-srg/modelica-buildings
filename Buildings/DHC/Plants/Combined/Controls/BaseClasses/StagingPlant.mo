@@ -235,7 +235,7 @@ block StagingPlant
     "Compute cooling stage"
     annotation (Placement(transformation(extent={{50,144},{70,164}})));
   Buildings.Controls.OBC.CDL.Reals.Greater cmpOPLRLimUp(
-    final h=-1E-4*(QChiWatChi_flow_nominal + QChiWatCasCoo_flow_nominal_approx)/2)
+    final h=1E-4*abs(QChiWatChi_flow_nominal + QChiWatCasCoo_flow_nominal_approx)/2)
     "Check OPLR limit"
     annotation (Placement(transformation(extent={{-80,110},{-60,130}})));
   Buildings.Controls.OBC.CDL.Logical.Timer timOPLRExcLim(t=15*60)
@@ -255,7 +255,7 @@ block StagingPlant
     "Number of HRC required for cooling"
     annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
   Buildings.Controls.OBC.CDL.Reals.Greater cmpOPLRLimUp1(
-    final h=1E-1)
+    final h=1E-4*abs(QHeaWat_flow_nominal)/2)
     "Check OPLR limit"
     annotation (Placement(transformation(extent={{-80,-130},{-60,-110}})));
   Buildings.Controls.OBC.CDL.Logical.Timer timOPLRExcLim1(final t=15*60)
@@ -267,7 +267,7 @@ block StagingPlant
     "Compute heating stage"
     annotation (Placement(transformation(extent={{50,-130},{70,-110}})));
   Buildings.Controls.OBC.CDL.Reals.Less cmpOPLRLimDow(
-    final h=1E-1)
+    final h=1E-4*abs(QHeaWat_flow_nominal)/2)
     "Check OPLR limit"
     annotation (Placement(transformation(extent={{-80,-170},{-60,-150}})));
   Buildings.Controls.OBC.CDL.Logical.Timer timOPLRExcLim2(
@@ -275,7 +275,7 @@ block StagingPlant
     "Timer for OPLR exceeding limit"
     annotation (Placement(transformation(extent={{-50,-170},{-30,-150}})));
   Buildings.Controls.OBC.CDL.Reals.Less cmpOPLRLimDow1(
-    h=-1E-4*(QChiWatChi_flow_nominal + QChiWatCasCoo_flow_nominal_approx)/2)
+    final h=1E-4*abs(QChiWatChi_flow_nominal + QChiWatCasCoo_flow_nominal_approx)/2)
     "Check OPLR limit"
     annotation (Placement(transformation(extent={{-80,70},{-60,90}})));
   Buildings.Controls.OBC.CDL.Logical.Timer timOPLRExcLim3(
@@ -343,6 +343,28 @@ block StagingPlant
     "Total capacity at current stages times stage-up PLR limit"
     annotation (Placement(transformation(extent={{-160,-20},{-140,0}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Integers.Subtract numChiHeaHea
+    "Number of HRC operating in cascading heating or direct HR mode"
+    annotation (Placement(transformation(extent={{156,-110},{174,-90}})));
+  Buildings.Controls.OBC.CDL.Logical.Or cmdChiHeaOrCoo[nChiHea]
+    "Command HRC On when required for heating/direct HR or cascading cooling"
+    annotation (Placement(transformation(extent={{232,-110},{246,-90}})));
+  Buildings.Controls.OBC.CDL.Integers.GreaterEqualThreshold staCooAct(
+    final t=1)
+    "Return true when cooling stage >= 1"
+    annotation (Placement(transformation(extent={{-180,174},{-164,190}})));
+  Buildings.Controls.OBC.CDL.Logical.And enaFaiCoo
+    "Enable cooling failsafe when cooling enabled and stage >= 1"
+    annotation (Placement(transformation(extent={{-162,174},{-148,190}})));
+  Buildings.Controls.OBC.CDL.Integers.GreaterEqualThreshold staHeaAct(
+    final t=1)
+    "Return true when heating stage >= 1"
+    annotation (Placement(transformation(extent={{-180,-256},{-164,-240}})));
+  Buildings.Controls.OBC.CDL.Logical.And enaFaiHea
+    "Enable heating failsafe when heating enabled and stage >= 1"
+    annotation (Placement(transformation(extent={{-162,-256},{-148,-240}})));
+
 equation
   connect(dTChiWatPos.y, loaChiWat.u2) annotation (Line(points={{-188,80},{-186,
           80},{-186,114},{-182,114}}, color={0,0,127}));
@@ -369,8 +391,12 @@ equation
     annotation (Line(points={{-158,-120},{-152,-120}}, color={0,0,127}));
   connect(rep5.y, cmdChiHea.u)
     annotation (Line(points={{202,-100},{208,-100}}, color={255,127,0}));
-  connect(cmdChiHea.y, y1ChiHea)
-    annotation (Line(points={{232,-100},{260,-100}}, color={255,0,255}));
+  connect(cmdChiHea.y, cmdChiHeaOrCoo.u1)
+    annotation (Line(points={{232,-100},{231,-100}}, color={255,0,255}));
+  connect(modHeaCoo.y1Coo, cmdChiHeaOrCoo.u2)
+    annotation (Line(points={{202,6},{220,6},{220,-108},{231,-108}}, color={255,0,255}));
+  connect(cmdChiHeaOrCoo.y, y1ChiHea)
+    annotation (Line(points={{247,-100},{260,-100}}, color={255,0,255}));
   connect(modHeaCoo.y1HeaCoo, y1HeaCooChiHea) annotation (Line(points={{202,-6},
           {220,-6},{220,-40},{260,-40}},  color={255,0,255}));
   connect(numChiHea.y, nChiHeaHeaAndCoo.u2)
@@ -405,9 +431,15 @@ equation
                                   color={255,0,255}));
   connect(and3.y, timErrExcLim.u)
     annotation (Line(points={{-118,210},{-112,210}}, color={255,0,255}));
-  connect(u1Coo, and3.u2) annotation (Line(points={{-260,160},{-146,160},{-146,
+  connect(staCoo.preIdxSta, staCooAct.u)
+    annotation (Line(points={{72,148},{130,148},{130,182},{-182,182}}, color={255,127,0}));
+  connect(staCooAct.y, enaFaiCoo.u1)
+    annotation (Line(points={{-163,182},{-163,182}}, color={255,0,255}));
+  connect(u1Coo, enaFaiCoo.u2)
+    annotation (Line(points={{-260,160},{-166,160},{-166,176},{-163,176}}, color={255,0,255}));
+  connect(enaFaiCoo.y, and3.u2) annotation (Line(points={{-147,182},{-146,182},{-146,
           202},{-142,202}}, color={255,0,255}));
-  connect(u1Coo, and2.u2) annotation (Line(points={{-260,160},{-146,160},{-146,
+  connect(enaFaiCoo.y, and2.u2) annotation (Line(points={{-147,182},{-146,182},{-146,
           252},{-142,252}}, color={255,0,255}));
   connect(cmdChi.y, y1Chi)
     annotation (Line(points={{232,120},{260,120}}, color={255,0,255}));
@@ -486,10 +518,16 @@ equation
           -80,-228},{-80,-260},{-72,-260}}, color={255,0,255}));
   connect(timErrExcLim3.passed, or3.u2) annotation (Line(points={{-88,-288},{
           -80,-288},{-80,-268},{-72,-268}}, color={255,0,255}));
-  connect(u1Hea, and4.u2) annotation (Line(points={{-260,140},{-234,140},{-234,
-          -240},{-144,-240},{-144,-228},{-142,-228}}, color={255,0,255}));
-  connect(u1Hea, and1.u2) annotation (Line(points={{-260,140},{-234,140},{-234,
-          -240},{-144,-240},{-144,-288},{-142,-288}}, color={255,0,255}));
+  connect(staHea.preIdxSta, staHeaAct.u)
+    annotation (Line(points={{72,-126},{90,-126},{90,-248},{-182,-248}}, color={255,127,0}));
+  connect(staHeaAct.y, enaFaiHea.u1)
+    annotation (Line(points={{-163,-248},{-163,-248}}, color={255,0,255}));
+  connect(u1Hea, enaFaiHea.u2)
+    annotation (Line(points={{-260,140},{-234,140},{-234,-254},{-163,-254}}, color={255,0,255}));
+  connect(enaFaiHea.y, and4.u2) annotation (Line(points={{-147,-248},{-144,-248},{-144,
+          -228},{-142,-228}}, color={255,0,255}));
+  connect(enaFaiHea.y, and1.u2) annotation (Line(points={{-147,-248},{-144,-248},{-144,
+          -288},{-142,-288}}, color={255,0,255}));
   connect(timOPLRExcLim1.passed, or4.u1) annotation (Line(points={{-28,-128},{
           -20,-128},{-20,-120},{8,-120}}, color={255,0,255}));
   connect(or3.y, or4.u2) annotation (Line(points={{-48,-260},{0,-260},{0,-128},
@@ -516,8 +554,12 @@ equation
           {160,6},{178,6}},   color={255,127,0}));
   connect(hol.y[3], modHeaCoo.nHeaCoo) annotation (Line(points={{152,0},{160,0},
           {160,-6},{178,-6}}, color={255,127,0}));
-  connect(hol.y[4], rep5.u) annotation (Line(points={{152,0},{160,0},{160,-100},
-          {178,-100}},color={255,127,0}));
+  connect(hol.y[4], numChiHeaHea.u1)
+    annotation (Line(points={{152,0},{154,0},{154,-94},{155,-94}}, color={255,127,0}));
+  connect(hol.y[2], numChiHeaHea.u2)
+    annotation (Line(points={{152,0},{154,0},{154,-106},{155,-106}}, color={255,127,0}));
+  connect(numChiHeaHea.y, rep5.u)
+    annotation (Line(points={{175,-100},{178,-100}}, color={255,127,0}));
   connect(movAve.y, QCooReq_flow) annotation (Line(points={{-128,120},{-100,120},
           {-100,180},{260,180}}, color={0,0,127}));
   connect(dpChiWat, errDpChiWat.u2) annotation (Line(points={{-260,260},{-220,
@@ -683,6 +725,17 @@ Failsafe conditions: the failsafe stage up conditions are not true.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Indexed <code>y1ChiHea</code> to enable high-index cascading-cooling units
+together with low-index heating and direct heat recovery units.
+Gated failsafe stage-up conditions <code>and1</code>, <code>and2</code>,
+<code>and3</code>, and <code>and4</code> with active stage indices, and scaled
+hysteresis <code>h</code> on <code>cmpOPLRLimUp</code>, <code>cmpOPLRLimDow1</code>,
+<code>cmpOPLRLimUp1</code>, and <code>cmpOPLRLimDow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 25, 2025, by Jianjun Hu:<br/>
 Reimplemented it to comply with CDL specification.

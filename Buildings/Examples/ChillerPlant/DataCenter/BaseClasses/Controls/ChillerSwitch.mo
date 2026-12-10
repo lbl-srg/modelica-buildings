@@ -17,7 +17,7 @@ block ChillerSwitch "Control unit for enabling/disabling chiller"
     displayUnit="degC") "Set temperature of chiller" annotation (Placement(
         transformation(extent={{-140,-80},{-100,-40}}), iconTransformation(
           extent={{-120,-60},{-100,-40}})));
-  parameter Modelica.Units.SI.Temperature deaBan
+  parameter Modelica.Units.SI.TemperatureDifference deaBan(min=0)
     "Dead band of temperature to prevent chiller short cycling";
   Modelica.Blocks.Logical.Hysteresis hysteresis(uLow=0, uHigh=deaBan)
     annotation (Placement(transformation(extent={{20,-10},{40,10}})));
@@ -63,6 +63,12 @@ The chiller is disabled when
 where <i>T<sub>Chi_CHWST</sub></i> is chiller chilled water supply temperature, <i>T<sub>ChiSet</sub></i> is set temperature for chilled water leaving chiller, and <i>T<sub>DeaBan</sub></i> is dead band to prevent short cycling.
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed type of <code>deaBan</code> to <code>Modelica.Units.SI.TemperatureDifference</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 20, 2011, by Wangda Zuo:<br/>
 Add comments, change variable names, and merge to library.

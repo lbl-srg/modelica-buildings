@@ -60,7 +60,7 @@ between DC and AC.
 </p>
 <p>
 This active power is equal to <i>P</i>,
-while the reactive power is equal to <i>Q = P &nbsp; tan(acos(pf)) </i>
+while the reactive power is equal to <i>Q = -P &nbsp; tan(acos(pf))</i>,
 where <i>pf</i> is the power factor.
 </p>
 <p>
@@ -72,6 +72,12 @@ Buildings.Electrical.AC.OnePhase.Sources.PVSimpleOriented</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected sign of reactive power <i>Q</i> in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 23, 2022, by Michael Wetter:<br/>
 Corrected documentation string for parameter <code>A</code>.

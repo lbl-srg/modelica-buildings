@@ -35,7 +35,10 @@ model LoadTwoWayValve
     if typ == Buildings.Fluid.HydronicConfigurations.Types.Control.Heating
     then 20 + 273.15 else 26 + 273.15
     "Air entering temperature at design conditions";
-  parameter Modelica.Units.SI.MassFraction phiAirEnt_nominal = 0.5
+  parameter Real phiAirEnt_nominal(
+    min=0,
+    max=1,
+    final unit="1") = 0.5
     "Air entering relative humidity at design conditions"
     annotation(Dialog(enable=typ <>
       Buildings.Fluid.HydronicConfigurations.Types.Control.Heating));
@@ -102,7 +105,7 @@ model LoadTwoWayValve
     redeclare final package MediumLiq=MediumLiq,
     final typ=typ,
     final mLiq_flow_nominal=mLiq_flow_nominal,
-    final dpLiq_nominal=0,
+    final dpLiq_nominal=if con.use_lumFloRes then 0 else dpTer_nominal,
     final mAir_flow_nominal=mAir_flow_nominal,
     final TAirEnt_nominal=TAirEnt_nominal,
     final phiAirEnt_nominal=phiAirEnt_nominal,
@@ -253,6 +256,12 @@ is used to modulate the flow rate through the load component.
 </html>",
     revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Declared <code>phiAirEnt_nominal</code> as a dimensionless relative humidity and assigned <code>dpTer_nominal</code> to <code>loa.dpLiq_nominal</code> when <code>con.use_lumFloRes</code> is false.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 8, 2025, by Antoine Gautier:<br/>
 First implementation.

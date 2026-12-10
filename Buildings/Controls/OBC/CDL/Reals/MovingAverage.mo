@@ -18,6 +18,10 @@ protected
     final unit="s",
     fixed=false)
     "Start time";
+  final parameter Real eps_time(
+    final quantity="Time",
+    final unit="s")=min(1E-3, 1E-4*delta)
+    "Small value to prevent division by zero at initial time";
   Real mu
     "Internal integrator variable";
   Real muDel
@@ -43,7 +47,7 @@ equation
   if mode then
     y=(mu-muDel)/delta;
   else
-    y=(mu-muDel)/(time-tStart+1E-3);
+    y=(mu-muDel)/(time-tStart+eps_time);
   end if;
   annotation (
     defaultComponentName="movAve",
@@ -107,15 +111,16 @@ y =   -  &int;   u(s) ds
 where <i>&delta;</i> is a parameter that determines the time window over
 which the input is averaged.
 For
-<i> t &lt; &delta;</i> seconds, it outputs
-</P>
+<i>t - t<sub>0</sub> &lt; &delta;</i>, it outputs
+</p>
 <pre>
            1      t
-y =   --------    &int;   u(s) ds
-      t-t<sub>0</sub>+10<sup>-10</sup>   t<sub>0</sub>
+y =   ---------   &int;   u(s) ds
+      t-t<sub>0</sub>+&epsilon;     t<sub>0</sub>
 </pre>
 <p>
-where <i>t<sub>0</sub></i> is the initial time.
+where <i>t<sub>0</sub></i> is the initial time and
+<i>&epsilon; = min(10<sup>-3</sup>, 10<sup>-4</sup> &delta;)</i> prevents division by zero.
 </p>
 <p>
 This block can for example be used to output the moving
@@ -133,6 +138,12 @@ for example.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled denominator regularization <code>eps_time</code> with <code>delta</code> and updated documentation equation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 27, 2022, by Jianjun Hu:<br/>
 Renamed the block name from MovingMean to MovingAverage.<br/>

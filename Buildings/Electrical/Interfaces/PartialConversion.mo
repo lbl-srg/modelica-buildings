@@ -2,10 +2,10 @@ within Buildings.Electrical.Interfaces;
 model PartialConversion
   "Model representing a generic two port system for conversion"
   extends Buildings.Electrical.Interfaces.PartialTwoPort;
-  Modelica.Units.SI.Voltage v_p "Voltage drop between the two positive pins";
-  Modelica.Units.SI.Voltage v_n "Voltage drop between the two negative pins";
-  Modelica.Units.SI.Current i_p "Current flowing through the positive pins";
-  Modelica.Units.SI.Current i_n "Current flowing through the negative pins";
+  Modelica.Units.SI.Voltage v_p "System voltage at terminal_p";
+  Modelica.Units.SI.Voltage v_n "System voltage at terminal_n";
+  Modelica.Units.SI.Current i_p "System current at terminal_p";
+  Modelica.Units.SI.Current i_n "System current at terminal_n";
 equation
   i_p = PhaseSystem_p.systemCurrent(terminal_p.i);
   i_n = PhaseSystem_n.systemCurrent(terminal_n.i);
@@ -15,6 +15,13 @@ equation
 
   annotation (Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected description strings of <code>v_p</code>, <code>v_n</code>,
+<code>i_p</code>, and <code>i_n</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 15, 2014, by Marco Bonvini:<br/>
 Created documentation.

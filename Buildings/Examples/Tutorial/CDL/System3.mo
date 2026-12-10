@@ -89,15 +89,13 @@ Buildings.Controls.OBC.CDL.Reals.PID</a>,
 which we configured as a PI-controller.
 </p>
 <p>
-We set the controller logic to reverse action. That is because the tracking
-error is conventionally computed as the difference between the set point value
-and the sensed value. In our example, if the return temperature is lower than the set point,
-i.e., if the tracking error is positive, the valve control signal must tend toward zero,
-i.e., the valve bypass port must open.
-That means that the unbounded control signal must tend toward negative values so
-that the bounded output signal tends toward its minimum value. Binding a positive
-tracking error to a negative unbounded control signal or to the minimum value
-of the output signal requires a reverse action logic.
+We set the controller logic to direct action by setting <code>reverseActing=false</code>.
+The tracking error is computed as the difference between the set point value and the sensed value.
+When the return temperature is lower than the set point, the tracking error is positive and
+the valve control signal must tend toward zero to open the bypass port.
+The unbounded control signal therefore tends toward negative values so that the bounded output signal
+approaches its minimum value.
+Mapping a positive tracking error to a negative unbounded control signal requires direct action logic.
 </p>
 <p>
 Additionally we set the proportional gain to <i>0.1</i> as then, in absence of the integral action,
@@ -173,6 +171,12 @@ of at least <i>60</i>&deg;C as shown below.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected documentation of direct control action for <code>conBoiRet</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 18, 2020, by Michael Wetter:<br/>
 First implementation.

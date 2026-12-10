@@ -207,6 +207,9 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Or or2
     "Check if either the temperature or the enthalpy condition is satisfied"
     annotation (Placement(transformation(extent={{-60,182},{-40,202}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notOr2
+    "Negate cutoff exceedance to obtain economizer enable condition"
+    annotation (Placement(transformation(extent={{-20,182},{0,202}})));
 equation
   connect(TOut, sub1.u1)
     annotation (Line(points={{-280,252},{-240,252},{-240,236},{-202,236}},color={0,0,127}));
@@ -284,8 +287,10 @@ equation
           {190,42},{260,42}}, color={0,0,127}));
   connect(minRetDamSwitch.y, yRetDam_min) annotation (Line(points={{82,-168},{210,
           -168},{210,-78},{260,-78}}, color={0,0,127}));
-  connect(or2.y, truFalHol.u) annotation (Line(points={{-38,192},{18,192}},
-                     color={255,0,255}));
+  connect(or2.y, notOr2.u)
+    annotation (Line(points={{-38,192},{-22,192}}, color={255,0,255}));
+  connect(notOr2.y, truFalHol.u)
+    annotation (Line(points={{2,192},{18,192}}, color={255,0,255}));
   connect(hysOutTem.y, or2.u1)
     annotation (Line(points={{-138,230},{-80,230},{-80,192},{-62,192}},
                                                     color={255,0,255}));
@@ -471,6 +476,12 @@ after a <code>disDel</code> time delay.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Negated high-limit cutoff exceedance signal <code>or2.y</code> before <code>truFalHol</code> so the economizer is enabled below the cutoff and disabled above it.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 13, 2017, by Michael Wetter:<br/>
 Added freeze protection that tracks mixed air temperature.

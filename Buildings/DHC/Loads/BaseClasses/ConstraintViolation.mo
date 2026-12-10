@@ -13,8 +13,7 @@ block ConstraintViolation
     iconTransformation(extent={{-140,-20},{-100,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput y(
     final unit="1",
-    start=0,
-    fixed=true)
+    start=0)
     "Fraction of time when the constraint is violated"
     annotation (Placement(transformation(extent={{100,-20},{140,20}}),
     iconTransformation(extent={{100,-20},{140,20}})));
@@ -65,6 +64,12 @@ is not within <i>u<sub>min</sub> &le; u<sub>i</sub> &le; u<sub>max</sub></i>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed <code>fixed=true</code> from algebraic output <code>y</code> to avoid overdetermined initialization.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2020, by Michael Wetter:<br/>
 Added documentation.

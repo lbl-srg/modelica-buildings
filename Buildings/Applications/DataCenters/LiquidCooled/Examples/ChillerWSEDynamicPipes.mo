@@ -26,7 +26,7 @@ model ChillerWSEDynamicPipes
       dIns=0.01,
       kIns=0.04,
       cPip=500,
-      rhoPip=800);
+      rhoPip=8000);
     // Introduce dp_nominal as this is used in the base class to size the pumps,
     // but the model Buildings.Fluid.FixedResistances.PlugFlowPipe
     // has no such top-level parameter
@@ -62,6 +62,12 @@ every <i>2</i> minutes between <i>50%</i> and <i>70%</i> of the design thermal p
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected steel pipe wall density <code>rhoPip</code> in <code>MyPlugFlowPipe</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 20, 2026, by Michael Wetter:<br/>
 First implementation.

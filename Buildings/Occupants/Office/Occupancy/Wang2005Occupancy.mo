@@ -17,7 +17,7 @@ model Wang2005Occupancy
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
 
 protected
-  discrete Real mu;
+  discrete Modelica.Units.SI.Time mu;
   discrete Modelica.Units.SI.Time tNext;
   discrete Modelica.Units.SI.Time hold_time;
   discrete Real r(min=0, max=1) "Generated random number";
@@ -27,7 +27,7 @@ protected
 initial equation
   (r, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(
     Modelica.Math.Random.Generators.Xorshift1024star.initialState(localSeed, globalSeed));
-  mu = zero_mu;
+  mu = if occ then one_mu else zero_mu;
   hold_time = -mu*Modelica.Math.log(1 - r);
   // Use max of 1 second to avoid cornercase of very tiny sampling
   tNext = time + max(1, hold_time);
@@ -64,6 +64,12 @@ single person offices at a large office building from 12/29/1998 to 12/20/1999.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Initialized <code>mu</code> based on initial <code>occ</code> state and declared <code>mu</code> with type <code>Modelica.Units.SI.Time</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

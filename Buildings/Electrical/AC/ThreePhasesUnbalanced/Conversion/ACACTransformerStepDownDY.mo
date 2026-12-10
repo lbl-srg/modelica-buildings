@@ -204,6 +204,12 @@ equation
     Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected winding configuration and parameter names in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 October 3, 2014, by Marco Bonvini:<br/>
 Revised documentation.
 </li>
@@ -214,7 +220,7 @@ First implementation.
 </ul>
 </html>", info="<html>
 <p>
-This is a simplified equivalent transformer model with Y-Delta connection
+This is a simplified equivalent transformer model with Delta-Y connection
 (voltage step down).
 The model accounts for winding Joule losses and leakage reactances
 that are represented by a series of a resistance <i>R</i> and an
@@ -225,9 +231,9 @@ effects of the secondary and primary side of the transformer.
 The model is parameterized using the following parameters
 </p>
 <ul>
-<li><code>Vhigh</code> - RMS voltage at primary side,</li>
-<li><code>Vlow</code> - RMS voltage at secondary side,</li>
-<li><code>VAbase</code> - apparent nominal power of the transformer,</li>
+<li><code>VHigh</code> - RMS voltage at primary side,</li>
+<li><code>VLow</code> - RMS voltage at secondary side,</li>
+<li><code>VABase</code> - apparent nominal power of the transformer,</li>
 <li><code>XoverR</code> - ratio between reactance and resistance, and</li>
 <li><code>Zperc</code> - the short circuit impedance.</li>
 </ul>

@@ -419,10 +419,72 @@ protected
     final k=fill(-1, 3)) "Dummy stage"
     annotation (Placement(transformation(extent={{-180,160},{-160,180}})));
 
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant zero(
+    final k=0) "Stage 0"
+    annotation (Placement(transformation(extent={{-220,0},{-200,20}})));
+
+  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold intGreThrCur(
+    final t=0) "Check if chiller stage is greater than zero"
+    annotation (Placement(transformation(extent={{-140,36},{-120,56}})));
+
+  Buildings.Controls.OBC.CDL.Logical.And andStaZer
+    "Check if staging down from lowest available chiller stage to stage 0"
+    annotation (Placement(transformation(extent={{-80,10},{-60,30}})));
+
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrCapDes(
+    final t=small) "Check if current stage design capacity is positive"
+    annotation (Placement(transformation(extent={{-140,-80},{-120,-60}})));
+
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zeroRea(
+    final k=0) "Zero operating part load ratio at stage 0"
+    annotation (Placement(transformation(extent={{-140,-104},{-120,-84}})));
+
+  Buildings.Controls.OBC.CDL.Reals.Switch swiOpe
+    "Zero operating part load ratio when current stage design capacity is zero"
+    annotation (Placement(transformation(extent={{-80,-60},{-60,-40}})));
+
+  Buildings.Controls.OBC.CDL.Reals.Max max4 if anyVsdCen
+    "Maximum output to avoid zero denominator when chiller lifts coincide"
+    annotation (Placement(transformation(extent={{-50,-400},{-30,-380}})));
+
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant vsdCenTyp(
+    final k=2) if anyVsdCen
+    "Stage type with variable speed centrifugal chillers"
+    annotation (Placement(transformation(extent={{-20,40},{0,60}})));
+
+  Buildings.Controls.OBC.CDL.Integers.Equal intEquVsdUp if anyVsdCen
+    "Check if current stage is variable speed centrifugal"
+    annotation (Placement(transformation(extent={{60,60},{80,80}})));
+
+  Buildings.Controls.OBC.CDL.Integers.Equal intEquVsdDow if anyVsdCen
+    "Check if next stage down is variable speed centrifugal"
+    annotation (Placement(transformation(extent={{20,-20},{40,0}})));
+
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conOutOfSco(
+    final k=-1) if anyVsdCen
+    "Out-of-scope sentinel value"
+    annotation (Placement(transformation(extent={{80,-280},{100,-260}})));
+
+  Buildings.Controls.OBC.CDL.Reals.Switch swiVsdUp if anyVsdCen
+    "Select variable speed SPLR when current stage type is 2"
+    annotation (Placement(transformation(extent={{124,48},{144,68}})));
+
+  Buildings.Controls.OBC.CDL.Reals.Switch swiVsdDow if anyVsdCen
+    "Select variable speed SPLR when next lower stage type is 2"
+    annotation (Placement(transformation(extent={{28,-254},{48,-234}})));
+
 equation
   connect(intEqu.u2, conSpeCenTyp.y) annotation (Line(points={{58,162},{10,162},
           {10,140},{2,140}}, color={255,127,0}));
-  connect(opePlrSta.y, yOpe) annotation (Line(points={{-178,-50},{0,-50},{0,-40},
+  connect(uCapDes, greThrCapDes.u) annotation (Line(points={{-400,-80},{-142,-80},
+          {-142,-70}}, color={0,0,127}));
+  connect(opePlrSta.y, swiOpe.u1) annotation (Line(points={{-178,-50},{-100,-50},
+          {-100,-42},{-82,-42}}, color={0,0,127}));
+  connect(greThrCapDes.y, swiOpe.u2) annotation (Line(points={{-118,-70},{-96,-70},
+          {-96,-50},{-82,-50}}, color={255,0,255}));
+  connect(zeroRea.y, swiOpe.u3) annotation (Line(points={{-118,-94},{-92,-94},
+          {-92,-58},{-82,-58}}, color={0,0,127}));
+  connect(swiOpe.y, yOpe) annotation (Line(points={{-58,-50},{0,-50},{0,-40},
           {400,-40}}, color={0,0,127}));
   connect(posDisTyp.y, intEqu1.u2) annotation (Line(points={{2,80},{10,80},{10,102},
           {58,102}}, color={255,127,0}));
@@ -444,7 +506,11 @@ equation
           -416},{-82,-416}},  color={0,0,127}));
   connect(const.y, div.u1) annotation (Line(points={{-178,-350},{-40,-350},{-40,
           -354},{-22,-354}}, color={0,0,127}));
-  connect(sub2.y, div.u2) annotation (Line(points={{-58,-410},{-40,-410},{-40,-366},
+  connect(smaNum.y, max4.u1) annotation (Line(points={{-338,-44},{-320,-44},{-320,
+          -384},{-52,-384}}, color={0,0,127}));
+  connect(sub2.y, max4.u2) annotation (Line(points={{-58,-410},{-54,-410},{-54,-396},
+          {-52,-396}}, color={0,0,127}));
+  connect(max4.y, div.u2) annotation (Line(points={{-28,-390},{-24,-390},{-24,-366},
           {-22,-366}}, color={0,0,127}));
   connect(const1.y, mult0.u2) annotation (Line(points={{-178,-470},{-160,-470},{
           -160,-456},{-142,-456}}, color={0,0,127}));
@@ -506,11 +572,17 @@ equation
           {158,-168}}, color={0,0,127}));
   connect(const5.y, swi4.u1) annotation (Line(points={{122,-140},{140,-140},{140,
           -152},{158,-152}}, color={0,0,127}));
-  connect(u, intEqu4.u2) annotation (Line(points={{-400,240},{-330,240},{-330,2},
-          {-142,2}},                        color={255,127,0}));
-  connect(one.y, intEqu4.u1) annotation (Line(points={{-338,140},{-320,140},{-320,
-          10},{-142,10}},                     color={255,127,0}));
-  connect(intEqu4.y, swi4.u2) annotation (Line(points={{-118,10},{20,10},{20,-160},
+  connect(uDown, intEqu4.u2) annotation (Line(points={{-400,40},{-340,40},{-340,2},
+          {-142,2}}, color={255,127,0}));
+  connect(zero.y, intEqu4.u1) annotation (Line(points={{-198,10},{-142,10}},
+          color={255,127,0}));
+  connect(u, intGreThrCur.u) annotation (Line(points={{-400,240},{-330,240},{-330,
+          46},{-142,46}}, color={255,127,0}));
+  connect(intGreThrCur.y, andStaZer.u1) annotation (Line(points={{-118,46},{-96,46},
+          {-96,20},{-82,20}}, color={255,0,255}));
+  connect(intEqu4.y, andStaZer.u2) annotation (Line(points={{-118,10},{-96,10},
+          {-96,12},{-82,12}}, color={255,0,255}));
+  connect(andStaZer.y, swi4.u2) annotation (Line(points={{-58,20},{20,20},{20,-160},
           {158,-160}}, color={255,0,255}));
   connect(one.y, maxInt.u2) annotation (Line(points={{-338,140},{-320,140},{-320,
           264},{-302,264}}, color={255,127,0}));
@@ -584,10 +656,30 @@ equation
           -220,-134},{-202,-134}},  color={0,0,127}));
   connect(min.y, movMea.u) annotation (Line(points={{282,-370},{290,-370},{290,-320},
           {298,-320}}, color={0,0,127}));
-  connect(movMea.y, swi3.u3) annotation (Line(points={{322,-320},{340,-320},{340,
-          -300},{50,-300},{50,-238},{58,-238}}, color={0,0,127}));
-  connect(movMea.y, swi1.u3) annotation (Line(points={{322,-320},{340,-320},{340,
-          -260},{150,-260},{150,62},{158,62}}, color={0,0,127}));
+  connect(intSwi1[1].y, intEquVsdUp.u1) annotation (Line(points={{-58,150},{-50,150},
+          {-50,70},{58,70}}, color={255,127,0}));
+  connect(vsdCenTyp.y, intEquVsdUp.u2) annotation (Line(points={{2,50},{10,50},
+          {10,62},{58,62}}, color={255,127,0}));
+  connect(intSwi1[3].y, intEquVsdDow.u1) annotation (Line(points={{-58,150},{-40,150},
+          {-40,-10},{18,-10}}, color={255,127,0}));
+  connect(vsdCenTyp.y, intEquVsdDow.u2) annotation (Line(points={{2,50},{10,50},
+          {10,-18},{18,-18}}, color={255,127,0}));
+  connect(movMea.y, swiVsdDow.u1) annotation (Line(points={{322,-320},{340,-320},{340,
+          -300},{18,-300},{18,-236},{26,-236}}, color={0,0,127}));
+  connect(intEquVsdDow.y, swiVsdDow.u2) annotation (Line(points={{42,-10},{46,-10},
+          {46,-180},{22,-180},{22,-244},{26,-244}}, color={255,0,255}));
+  connect(conOutOfSco.y, swiVsdDow.u3) annotation (Line(points={{102,-270},{110,-270},
+          {110,-288},{22,-288},{22,-252},{26,-252}}, color={0,0,127}));
+  connect(swiVsdDow.y, swi3.u3) annotation (Line(points={{50,-244},{54,-244},{54,
+          -238},{58,-238}}, color={0,0,127}));
+  connect(movMea.y, swiVsdUp.u1) annotation (Line(points={{322,-320},{340,-320},{340,
+          -260},{116,-260},{116,66},{122,66}}, color={0,0,127}));
+  connect(intEquVsdUp.y, swiVsdUp.u2) annotation (Line(points={{82,70},{102,70},
+          {102,58},{122,58}}, color={255,0,255}));
+  connect(conOutOfSco.y, swiVsdUp.u3) annotation (Line(points={{102,-270},{120,-270},
+          {120,50},{122,50}}, color={0,0,127}));
+  connect(swiVsdUp.y, swi1.u3) annotation (Line(points={{146,58},{152,58},{152,
+          62},{158,62}}, color={0,0,127}));
   connect(uTyp, extCurTyp.u)
     annotation (Line(points={{-400,300},{-122,300}}, color={255,127,0}));
   connect(uTyp, extUpTyp.u) annotation (Line(points={{-400,300},{-140,300},{
@@ -658,27 +750,36 @@ section 5.20.4.10 and stage part load ratios (SPLR, up or down) per section 5.20
 of Guideline 36-2021.
 </p>
 <p>
-OPLR is a ratio of the current capacity requirement to a given design or minimal
-stage capacity, such as:
+An operating part load ratio (OPLR) is the ratio of the cooling capacity
+requirement <code>uCapReq</code> to the design capacity of a given stage:
 </p>
 <ul>
 <li>
-Current stage design OPLR(<sub>y</sub>).
+Current stage OPLR <code>yOpe = uCapReq / uCapDes</code> (zero when <code>uCapDes</code> is zero).
 </li>
 <li>
-Current stage minimal OPLR(<sub>yMin</sub>).
+Next available higher stage OPLR <code>yOpeUp = uCapReq / uUpCapDes</code>.
 </li>
 <li>
-Next available higher stage nominal OPLR(<sub>yUp</sub>).
-</li>
-<li>
-Next available higher stage minimal OPLR(<sub>yUpMin</sub>).
+Next available lower stage OPLR <code>yOpeDow = uCapReq / uDowCapDes</code>.
 </li>
 </ul>
 <p>
-SPLRup <code>yStaUp</code> or SPLRdown <code>yStaDown</code> value depends on the
-stage type <code>staTyp</code> as indicated in the table below.
-Note that the rules are prioritized by stage type column, from left to right
+A minimum operating part load ratio is the ratio of the minimal stage capacity to
+the design stage capacity:
+</p>
+<ul>
+<li>
+Current stage minimal OPLR <code>yOpeMin = uCapMin / uCapDes</code>.
+</li>
+<li>
+Next available higher stage minimal OPLR <code>yOpeUpMin = uUpCapMin / uUpCapDes</code>.
+</li>
+</ul>
+<p>
+SPLRup <code>yStaUp</code> or SPLRdown <code>yStaDow</code> value depends on the
+stage type <code>uTyp</code> as indicated in the table below.
+Note that the rules are prioritized by stage type column, from left to right.
 </p>
 <p>
 The stage type is determined by the
@@ -696,19 +797,19 @@ subsequence based on the type of chillers staged.
 <td>Next Available Up</td>
 <td>yStaUp=conSpeCenMult</td>
 <td>N/A</td>
-<td>>N/A</td>
+<td>N/A</td>
 </tr>
 <tr>
 <td>Current</td>
-<td>yStaDown=conSpeCenMult</td>
+<td>yStaDow=conSpeCenMult</td>
 <td>yStaUp=posDisMult</td>
 <td>yStaUp=f(uLif, uLifMin, uLifMax)</td>
 </tr>
 <tr>
 <td>Next Available Down</td>
 <td>N/A</td>
-<td>yStaDown=posDisMult</td>
-<td>yStaDown=f(uLif, uLifMin, uLifMax)</td>
+<td>yStaDow=posDisMult</td>
+<td>yStaDow=f(uLif, uLifMin, uLifMax)</td>
 </tr>
 </table>
 <p>
@@ -719,6 +820,12 @@ simulation interruption, accompanied with a warning.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Checked <code>u &gt; 0</code> and <code>uDown == 0</code> for the stage-0 <code>yStaDow</code> override, verified stage type 2 before selecting variable speed SPLR, guarded lift range division against zero denominator, set <code>yOpe</code> to zero when <code>uCapDes</code> is zero, and corrected minimal OPLR definitions in the documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 03, 2020, by Milica Grahovac:<br/>
 First implementation.

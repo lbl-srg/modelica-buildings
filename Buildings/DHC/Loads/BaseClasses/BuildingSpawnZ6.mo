@@ -15,7 +15,8 @@ model BuildingSpawnZ6
     "Number of conditioned thermal zones";
   parameter Real facMulTerUni[nZon]={5 for i in 1:nZon}
     "Multiplier factor for terminal units";
-  parameter Modelica.Units.SI.MassFlowRate mLoa_flow_nominal[nZon]=fill(1, nZon)
+  parameter Modelica.Units.SI.MassFlowRate mLoa_flow_nominal[nZon]=fill(1,
+      nZon) ./ facMulTerUni
     "Load side mass flow rate at nominal conditions (single terminal unit)"
     annotation (Dialog(group="Nominal condition"));
   parameter Modelica.Units.SI.HeatFlowRate QHea_flow_nominal[nZon]=fill(2000,
@@ -265,6 +266,12 @@ is unconditionned, with a free floating temperature.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Scaled <code>mLoa_flow_nominal</code> by <code>facMulTerUni</code> to match single terminal unit capacities.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 15, 2021, by Michael Wetter:<br/>
 Added parameter <code>epwName</code>.<br/>

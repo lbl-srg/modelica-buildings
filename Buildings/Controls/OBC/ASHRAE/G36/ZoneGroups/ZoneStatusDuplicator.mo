@@ -151,7 +151,7 @@ block ZoneStatusDuplicator "Duplicate zone status output"
     annotation (Placement(transformation(extent={{40,-460},{80,-420}}),
       iconTransformation(extent={{100,-190},{140,-150}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput y1Win[nZonGro,nZon]
-    "True when the window is open, false when the window is close or the zone does not have window status sensor"
+    "Window status, normally closed (true), when windows open, it becomes false. For zone without sensor, it is true"
     annotation (Placement(transformation(extent={{40,-540},{80,-500}}),
         iconTransformation(extent={{100,-210},{140,-170}})));
 
@@ -369,6 +369,12 @@ equation
           extent={{-40,-540},{40,100}})),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected description of <code>y1Win</code> to match the Boolean convention of <code>u1Win</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 23, 2021, by Baptiste Ravache:<br/>
 First implementation.

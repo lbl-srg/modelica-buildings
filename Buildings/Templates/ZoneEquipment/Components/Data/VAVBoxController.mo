@@ -40,8 +40,7 @@ record VAVBoxController "Record for VAV terminal unit controller"
     stdVen==Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.ASHRAE62_1));
   parameter Real effAirDisHea(
     final unit="1",
-    final min=0,
-    final max=1)=0.8
+    final min=Modelica.Constants.eps)=0.8
     "Zone air distribution effectiveness during heating"
     annotation(Dialog(group="Ventilation",
     enable=(typ==Buildings.Templates.ZoneEquipment.Types.Controller.G36VAVBoxReheat or
@@ -49,8 +48,7 @@ record VAVBoxController "Record for VAV terminal unit controller"
     stdVen==Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.ASHRAE62_1));
   parameter Real effAirDisCoo(
     final unit="1",
-    final min=0,
-    final max=1)=1.0
+    final min=Modelica.Constants.eps)=1.0
     "Zone air distribution effectiveness during cooling"
     annotation(Dialog(group="Ventilation",
     enable=(typ==Buildings.Templates.ZoneEquipment.Types.Controller.G36VAVBoxReheat or
@@ -79,11 +77,12 @@ record VAVBoxController "Record for VAV terminal unit controller"
 
   parameter Modelica.Units.SI.VolumeFlowRate VAirHeaSet_flow_max(
     final min=0,
-    start=0.3 * VAirCooSet_flow_max)
+    start=0.3 * VAirCooSet_flow_max) =
+    if typ == Buildings.Templates.ZoneEquipment.Types.Controller.G36VAVBoxCoolingOnly
+    then 0 else 0.3 * VAirCooSet_flow_max
     "Zone maximum heating airflow setpoint"
     annotation (Dialog(group="Airflow",
-    enable=(typ==Buildings.Templates.ZoneEquipment.Types.Controller.G36VAVBoxCoolingOnly or
-    typ==Buildings.Templates.ZoneEquipment.Types.Controller.G36VAVBoxReheat)));
+    enable=typ==Buildings.Templates.ZoneEquipment.Types.Controller.G36VAVBoxReheat));
 
   parameter Modelica.Units.SI.VolumeFlowRate VAirHeaSet_flow_min(
     final min=0)=0
@@ -97,5 +96,17 @@ VAV box controllers within
 <a href=\"modelica://Buildings.Templates.ZoneEquipment.Components.Controls\">
 Buildings.Templates.ZoneEquipment.Components.Controls</a>.
 </p>
+</html>",
+    revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated bounds on <code>effAirDisHea</code> and <code>effAirDisCoo</code>, and
+added a default binding and updated dialog condition for
+<code>VAirHeaSet_flow_max</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end VAVBoxController;

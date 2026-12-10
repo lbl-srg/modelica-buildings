@@ -38,69 +38,41 @@ protected
     "Intermediate constant";
   constant Real k2=2*Modelica.Constants.pi/365.25
     "Intermediate constant";
-  parameter Real staTim(
-    final quantity="Time",
-    final unit="s",
-    fixed=false)
-    "Simulation start time";
+  constant Real invPi(
+    final unit="1/rad")=1/Modelica.Constants.pi
+    "Inverse of pi for angle normalization";
+  constant Real radToSec(
+    final unit="s/rad")=43200/Modelica.Constants.pi
+    "Conversion factor from solar hour angle in radians to seconds";
   parameter Real timDifLocCiv(
     final quantity="Time",
     final unit="s",
     fixed=false)
     "Time difference between local and civil time";
 
-  Real eqnTim(
-    final quantity="Time",
-    final unit="s")
-    "Equation of time";
-  Real timCor(
-    final quantity="Time",
-    final unit="s")
-    "Time correction";
-  Real decAng(
-    final quantity="Angle",
-    final unit="rad",
-    displayUnit="deg")
-    "Declination angle";
-  Real Bt
-    "Intermediate variable to calculate equation of time";
-  Real cosHou
-    "Cosine of hour angle";
-
-
-  function nextHourAngle
-    "Calculate the hour angle when the sun rises or sets next time"
+  function solarCosHourAngle
+    "Calculate cosine of sunset hour angle and solar time correction at time t"
     input Real t(
       final quantity="Time",
       final unit="s")
-      "Current simulation time";
+      "Timestamp at which solar position is evaluated";
     input Real timDifLocCiv(
-    final quantity="Time",
-    final unit="s")
-    "Time difference between local and civil time";
+      final quantity="Time",
+      final unit="s")
+      "Time difference between local and civil time";
     input Real lat(
       final quantity="Angle",
       final unit="rad",
       displayUnit="deg")
       "Latitude";
-    output Real houAng(
-      final quantity="Angle",
-      final unit="rad",
-      displayUnit="deg")
-      "Solar hour angle";
-    output Real tNext(
-      final quantity="Time",
-      final unit="s")
-      "Timesnap when sun rises or sets next time";
+    output Real cosHou
+      "Unclamped value of -tan(lat)*tan(decAng)";
     output Real timCor(
       final quantity="Time",
       final unit="s")
       "Time correction";
 
   protected
-    Integer iDay;
-    Boolean compute
-      "Flag, set to false when the sun rise or sets ";
     Real Bt
       "Intermediate variable to calculate equation of time";
     Real eqnTim(
@@ -112,27 +84,17 @@ protected
       final unit="rad",
       displayUnit="deg")
       "Declination angle";
-    Real cosHou
-      "Cosine of hour angle";
 
   algorithm
-    iDay := 1;
-    compute := true;
-    while compute loop
-      tNext := t+iDay*86400;
-      Bt := Modelica.Constants.pi*((tNext+86400)/86400-81)/182;
-      eqnTim := 60*(9.87*Modelica.Math.sin(
-        2*Bt)-7.53*Modelica.Math.cos(Bt)-1.5*Modelica.Math.sin(Bt));
-      timCor := eqnTim+timDifLocCiv;
-      decAng := Modelica.Math.asin(
-        -k1*Modelica.Math.cos(
-          (tNext/86400+10)*k2));
-      cosHou :=-Modelica.Math.tan(lat)*Modelica.Math.tan(decAng);
-      compute := abs(cosHou) > 1;
-      iDay := iDay+1;
-    end while;
-    houAng := Modelica.Math.acos(cosHou);
-  end nextHourAngle;
+    Bt := Modelica.Constants.pi*((t+86400)/86400-81)/182;
+    eqnTim := 60*(9.87*Modelica.Math.sin(
+      2*Bt)-7.53*Modelica.Math.cos(Bt)-1.5*Modelica.Math.sin(Bt));
+    timCor := eqnTim+timDifLocCiv;
+    decAng := Modelica.Math.asin(
+      -k1*Modelica.Math.cos(
+        (t/86400+10)*k2));
+    cosHou := -Modelica.Math.tan(lat)*Modelica.Math.tan(decAng);
+  end solarCosHourAngle;
 
   function computeSunRise
     "Output the next sunrise time"
@@ -140,10 +102,6 @@ protected
       final quantity="Time",
       final unit="s")
       "Current simulation time";
-    input Real staTim(
-      final quantity="Time",
-      final unit="s")
-      "Simulation start time";
     input Real timDifLocCiv(
       final quantity="Time",
       final unit="s")
@@ -153,47 +111,87 @@ protected
       final unit="rad",
       displayUnit="deg")
       "Latitude";
+    input Real tMin(
+      final quantity="Time",
+      final unit="s")
+      "Minimum time threshold that next sunrise must exceed";
     output Real nextSunRise(
       final quantity="Time",
       final unit="s");
 
   protected
+    Integer iDay
+      "Solar day index";
+    Integer nIter
+      "Iteration counter";
+    Boolean found
+      "Flag, set to true when the next sunrise is found";
+    Real tMid(
+      final quantity="Time",
+      final unit="s")
+      "Approximate local solar midnight at start of solar day";
+    Real tNoon(
+      final quantity="Time",
+      final unit="s")
+      "Approximate local solar noon of solar day";
+    Real tEst(
+      final quantity="Time",
+      final unit="s")
+      "Estimated sunrise timestamp";
+    Real cosHouMid
+      "Cosine of hour angle at solar midnight";
+    Real cosHouNoon
+      "Cosine of hour angle at solar noon";
+    Real cosHouEst
+      "Cosine of hour angle at estimated sunrise";
+    Real s0
+      "Estimated fraction of morning half-day at sunrise";
     Real houAng(
       final quantity="Angle",
       final unit="rad",
       displayUnit="deg")
       "Solar hour angle";
-    Real tNext(
-      final quantity="Time",
-      final unit="s")
-      "Timesnap when sun rises next time";
     Real timCor(
       final quantity="Time",
       final unit="s")
       "Time correction";
-    Real sunRis(
-      final quantity="Time",
-      final unit="s")
-      "Sunrise of the same day as input time";
-    Real cosHou(
-      final quantity="Time",
-      final unit="s")
-      "Cosine of hour angle";
 
   algorithm
-    (houAng,tNext,timCor) := nextHourAngle(
-      t=t,
-      timDifLocCiv=timDifLocCiv,
-      lat=lat);
-    sunRis :=(12-houAng*24/(2*Modelica.Constants.pi)-timCor/3600)*3600+floor(
-      tNext/86400)*86400;
-    //If simulation start time has passed the sunrise of the initial day, output
-    //the sunrise of the next day.
-    if staTim > sunRis then
-      nextSunRise := sunRis+86400;
-    else
-      nextSunRise := sunRis;
-    end if;
+    iDay := integer(floor((t+timDifLocCiv)/86400))-1;
+    nIter := 0;
+    found := false;
+    nextSunRise := t+86400;
+    while (not found) and (nIter < 400) loop
+      tMid := iDay*86400-timDifLocCiv;
+      tNoon := (iDay+0.5)*86400-timDifLocCiv;
+      (cosHouMid,timCor) := solarCosHourAngle(
+        t=tMid,
+        timDifLocCiv=timDifLocCiv,
+        lat=lat);
+      (cosHouNoon,timCor) := solarCosHourAngle(
+        t=tNoon,
+        timDifLocCiv=timDifLocCiv,
+        lat=lat);
+      if (cosHouMid > -1+1e-10) and (cosHouNoon < 1-1e-10) then
+        if cosHouMid >= 1 then
+          s0 := 1;
+        elseif cosHouNoon <= -1 then
+          s0 := 0;
+        else
+          s0 := 1-invPi*Modelica.Math.acos(0.5*(cosHouMid+cosHouNoon));
+        end if;
+        tEst := tMid+s0*43200;
+        (cosHouEst,timCor) := solarCosHourAngle(
+          t=tEst,
+          timDifLocCiv=timDifLocCiv,
+          lat=lat);
+        houAng := Modelica.Math.acos(min(1-1e-12, max(-1+1e-12, cosHouEst)));
+        nextSunRise := (iDay+0.5)*86400-houAng*radToSec-timCor;
+        found := nextSunRise > tMin;
+      end if;
+      iDay := iDay+1;
+      nIter := nIter+1;
+    end while;
   end computeSunRise;
 
   function computeSunSet
@@ -202,10 +200,6 @@ protected
       final quantity="Time",
       final unit="s")
       "Current simulation time";
-    input Real staTim(
-      final quantity="Time",
-      final unit="s")
-      "Simulation start time";
     input Real timDifLocCiv(
       final quantity="Time",
       final unit="s")
@@ -215,97 +209,117 @@ protected
       final unit="rad",
       displayUnit="deg")
       "Latitude";
+    input Real tMin(
+      final quantity="Time",
+      final unit="s")
+      "Minimum time threshold that next sunset must exceed";
     output Real nextSunSet(
       final quantity="Time",
       final unit="s");
 
   protected
+    Integer iDay
+      "Solar day index";
+    Integer nIter
+      "Iteration counter";
+    Boolean found
+      "Flag, set to true when the next sunset is found";
+    Real tNoon(
+      final quantity="Time",
+      final unit="s")
+      "Approximate local solar noon of solar day";
+    Real tMidNext(
+      final quantity="Time",
+      final unit="s")
+      "Approximate local solar midnight at end of solar day";
+    Real tEst(
+      final quantity="Time",
+      final unit="s")
+      "Estimated sunset timestamp";
+    Real cosHouNoon
+      "Cosine of hour angle at solar noon";
+    Real cosHouMidNext
+      "Cosine of hour angle at next solar midnight";
+    Real cosHouEst
+      "Cosine of hour angle at estimated sunset";
+    Real s0
+      "Estimated fraction of afternoon half-day at sunset";
     Real houAng(
       final quantity="Angle",
       final unit="rad",
       displayUnit="deg")
       "Solar hour angle";
-    Real tNext(
-      final quantity="Time",
-      final unit="s")
-      "Timesnap when sun sets next time";
     Real timCor(
       final quantity="Time",
       final unit="s")
       "Time correction";
-    Real sunSet(
-      final quantity="Time",
-      final unit="s")
-      "Sunset of the same day as input time";
-    Real cosHou(
-      final quantity="Time",
-      final unit="s")
-      "Cosine of hour angle";
 
   algorithm
-    (houAng,tNext,timCor) := nextHourAngle(
-      t=t,
-      timDifLocCiv=timDifLocCiv,
-      lat=lat);
-    sunSet :=(12+houAng*24/(2*Modelica.Constants.pi)-timCor/3600)*3600+floor(
-      tNext/86400)*86400;
-    //If simulation start time has passed the sunset of the initial day, output
-    //the sunset of the next day.
-    if staTim > sunSet then
-      nextSunSet := sunSet+86400;
-    else
-      nextSunSet := sunSet;
-    end if;
+    iDay := integer(floor((t+timDifLocCiv)/86400))-1;
+    nIter := 0;
+    found := false;
+    nextSunSet := t+86400;
+    while (not found) and (nIter < 400) loop
+      tNoon := (iDay+0.5)*86400-timDifLocCiv;
+      tMidNext := (iDay+1)*86400-timDifLocCiv;
+      (cosHouNoon,timCor) := solarCosHourAngle(
+        t=tNoon,
+        timDifLocCiv=timDifLocCiv,
+        lat=lat);
+      (cosHouMidNext,timCor) := solarCosHourAngle(
+        t=tMidNext,
+        timDifLocCiv=timDifLocCiv,
+        lat=lat);
+      if (cosHouNoon < 1-1e-10) and (cosHouMidNext > -1+1e-10) then
+        if cosHouNoon <= -1 then
+          s0 := 1;
+        elseif cosHouMidNext >= 1 then
+          s0 := 0;
+        else
+          s0 := invPi*Modelica.Math.acos(0.5*(cosHouNoon+cosHouMidNext));
+        end if;
+        tEst := tNoon+s0*43200;
+        (cosHouEst,timCor) := solarCosHourAngle(
+          t=tEst,
+          timDifLocCiv=timDifLocCiv,
+          lat=lat);
+        houAng := Modelica.Math.acos(min(1-1e-12, max(-1+1e-12, cosHouEst)));
+        nextSunSet := (iDay+0.5)*86400+houAng*radToSec-timCor;
+        found := nextSunSet > tMin;
+      end if;
+      iDay := iDay+1;
+      nIter := nIter+1;
+    end while;
   end computeSunSet;
 
 initial equation
-  staTim=time;
-  timDifLocCiv=lon*43200/Modelica.Constants.pi-timZon;
+  timDifLocCiv=lon*radToSec-timZon;
   nextSunRise=computeSunRise(
-    t=time-86400,
-    staTim=staTim,
+    t=time,
     timDifLocCiv=timDifLocCiv,
-    lat=lat);
-
-  //In the polar cases where the sun is up during initialization, the next sunset
-  //actually occurs before the next sunrise
-  if cosHou <-1 then
-    nextSunSet=computeSunSet(
-      t=time-86400,
-      staTim=staTim,
-      timDifLocCiv=timDifLocCiv,
-      lat=lat)-86400;
-  else
-    nextSunSet=computeSunSet(
-      t=time-86400,
-      staTim=staTim,
-      timDifLocCiv=timDifLocCiv,
-      lat=lat);
-  end if;
+    lat=lat,
+    tMin=time);
+  nextSunSet=computeSunSet(
+    t=time,
+    timDifLocCiv=timDifLocCiv,
+    lat=lat,
+    tMin=time);
 
 equation
-  Bt=Modelica.Constants.pi*((time+86400)/86400-81)/182;
-  eqnTim=60*(9.87*Modelica.Math.sin(
-    2*Bt)-7.53*Modelica.Math.cos(Bt)-1.5*Modelica.Math.sin(Bt));
-  timCor=eqnTim+timDifLocCiv;
-  decAng=Modelica.Math.asin(
-    -k1*Modelica.Math.cos(
-      (time/86400+10)*k2));
-  cosHou=-Modelica.Math.tan(lat)*Modelica.Math.tan(decAng);
   //When time passes the current sunrise/sunset, output the next sunrise/sunset
   when time >= pre(nextSunRise) then
     nextSunRise=computeSunRise(
       t=time,
-      staTim=staTim,
       timDifLocCiv=timDifLocCiv,
-      lat=lat);
+      lat=lat,
+      tMin=time+60);
   end when;
   when time >= pre(nextSunSet) then
     nextSunSet=computeSunSet(
       t=time,
-      staTim=staTim,
       timDifLocCiv=timDifLocCiv,
-      lat=lat);
+      lat=lat,
+      tMin=time+60);
   end when;
   sunUp=nextSunSet < nextSunRise;
   annotation (
@@ -331,6 +345,12 @@ Buildings.Controls.OBC.CDL.Utilities.Validation.SunRiseSet</a>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Anchored solar declination and event search in <code>computeSunRise</code> and <code>computeSunSet</code> to local solar midnight and solar noon with strict future-time filtering.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 4, 2022, by Michael Wetter:<br/>
 Changed implementation to avoid NaN in OpenModelica.<br/>

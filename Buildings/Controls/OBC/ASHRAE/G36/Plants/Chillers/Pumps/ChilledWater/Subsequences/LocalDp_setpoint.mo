@@ -102,6 +102,13 @@ protected
   Buildings.Controls.OBC.CDL.Logical.MultiOr mulOr(final nin=nPum)
     "Check if there is any pump enabled"
     annotation (Placement(transformation(extent={{-120,-10},{-100,10}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant minDpSet[nSen](
+    final k=fill(1e-3, nSen))
+    "Minimum positive divisor to avoid division by zero"
+    annotation (Placement(transformation(extent={{-120,-100},{-100,-80}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxDpSet[nSen]
+    "Bound remote pressure setpoint away from zero"
+    annotation (Placement(transformation(extent={{-90,-90},{-70,-70}})));
 
 equation
   connect(conPID.y, maxRemDP.u)
@@ -132,8 +139,13 @@ equation
     annotation (Line(points={{-98,0},{-82,0}}, color={255,0,255}));
   connect(uChiWatPum, mulOr.u)
     annotation (Line(points={{-160,0},{-122,0}}, color={255,0,255}));
-  connect(dpChiWatSet_remote, div.u2) annotation (Line(points={{-160,-80},{-80,-80},
-          {-80,-66},{-62,-66}},         color={0,0,127}));
+  connect(dpChiWatSet_remote, maxDpSet.u1)
+    annotation (Line(points={{-160,-80},{-92,-80},{-92,-76}}, color={0,0,127}));
+  connect(minDpSet.y, maxDpSet.u2)
+    annotation (Line(points={{-98,-90},{-92,-90},{-92,-84}}, color={0,0,127}));
+  connect(maxDpSet.y, div.u2)
+    annotation (Line(points={{-68,-80},{-64,-80},{-64,-66},{-62,-66}},
+      color={0,0,127}));
   connect(locDpSet.y, dpChiWatSet_local)
     annotation (Line(points={{122,20},{160,20}}, color={0,0,127}));
   connect(booRep.y, conPID.uEna)
@@ -189,6 +201,12 @@ loop output.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded the denominator of <code>div</code> against zero <code>dpChiWatSet_remote</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2019, by Jianjun Hu:<br/>
 First implementation.

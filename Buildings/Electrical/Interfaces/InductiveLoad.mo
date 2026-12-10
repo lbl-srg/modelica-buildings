@@ -24,13 +24,18 @@ protected
     "Magnetic flux";
   Modelica.Units.SI.Impedance Z[2] "Impedance of the load";
   Modelica.Units.SI.AngularVelocity omega "Angular frequency";
-  Modelica.Units.SI.Power Q=P*tan(acos(
-    Buildings.Utilities.Math.Functions.smoothMin(
-      x1=pf_internal,
-      x2=0.99999,
-      deltaX=0.0000025)))
+  Real pf_reg(unit="1")=Buildings.Utilities.Math.Functions.smoothMax(
+    x1=pf_internal,
+    x2=1e-5,
+    deltaX=2.5e-6)
+    "Regularized power factor bounded away from zero";
+  Modelica.Units.SI.Power Q=P*Modelica.Fluid.Utilities.regRoot(
+    1 - pf_reg^2,
+    delta=1e-6)/pf_reg
     "Reactive power (positive because inductive load)";
 equation
+  assert(pf_internal >= -1e-5 and pf_internal <= 1 + 1e-5,
+    "Power factor must be within [0, 1].");
   connect(pf_in, pf_internal);
 
   if not use_pf_in then
@@ -39,6 +44,14 @@ equation
 
   annotation (Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Reformulated reactive power <code>Q</code> using regularized square root and
+bounded denominator <code>pf_reg</code> to yield zero reactive power at unity
+power factor and avoid division by zero at zero power factor.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 4, 2024, by Michael Wetter:<br/>
 Reformulated calculation of reactive power to bound argument of tangent away from &pi;,

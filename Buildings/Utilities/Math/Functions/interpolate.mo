@@ -14,14 +14,18 @@ protected
   Integer i "Integer to select data interval";
 
 algorithm
-  i := 1;
-  for j in 1:size(xd, 1) - 1 loop
-    if u > xd[j] then
-      i := j;
-    end if;
-  end for;
+  assert(size(xd, 1) >= 1, "Support point vector xd must not be empty.");
+  if size(xd, 1) == 1 then
+    z := yd[1] + (u - xd[1])*d[1];
+  else
+    i := 1;
+    for j in 1:size(xd, 1) - 1 loop
+      if u > xd[j] then
+        i := j;
+      end if;
+    end for;
 
-  z :=Buildings.Utilities.Math.Functions.cubicHermiteLinearExtrapolation(
+    z := Buildings.Utilities.Math.Functions.cubicHermiteLinearExtrapolation(
       x=u,
       x1=xd[i],
       x2=xd[i + 1],
@@ -29,6 +33,7 @@ algorithm
       y2=yd[i + 1],
       y1d=d[i],
       y2d=d[i + 1]);
+  end if;
 
   annotation (smoothOrder = 1,
     Documentation(info="<html>
@@ -63,6 +68,12 @@ National Institute of Standards and Technology, NIST TN 1887, Sep. 2015. doi:
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added branch for single support point when <code>size(xd, 1) == 1</code> to avoid out-of-bounds array indexing.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 29, 2024, by Hongxiang Fu:<br/>
 Moved to

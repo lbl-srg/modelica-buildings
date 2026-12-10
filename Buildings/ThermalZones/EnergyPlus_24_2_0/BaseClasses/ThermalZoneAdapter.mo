@@ -335,7 +335,7 @@ equation
     yEP=Buildings.ThermalZones.EnergyPlus_24_2_0.BaseClasses.exchange(
       adapter=adapter,
       nY=nY,
-      u={T,X_w/(1.-X_w),pre(mInlet_flow),TAveInlet,QGaiRadAve_flow,round(time,1E-3)},
+      u={T,X_w/(1.-X_w),pre(mInlet_flow),pre(TAveInlet),QGaiRadAve_flow,round(time,1E-3)},
       dummy=AFlo);
     // Assign return values of EnergyPlus
     TRad=yEP[1];
@@ -370,6 +370,13 @@ of its class <code>adapter</code>, of EnergyPlus.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Applied <code>pre</code> to <code>TAveInlet</code> in the synchronization call to match
+<code>pre(mInlet_flow)</code> and prevent discrete algebraic loops.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 22, 2026, by Michael Wetter:<br/>
 Corrected miss-placed bracket in the computation of the average inlet temperature to the zone.<br/>

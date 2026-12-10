@@ -54,7 +54,7 @@ partial model PartialPumpMultiple
             -40},{-90,40}})));
   Modelica.Fluid.Interfaces.FluidPorts_b ports_b[nPum](
     redeclare each final package Medium = Medium,
-     each m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0),
+     each m_flow(max=if allowFlowReversal then +Modelica.Constants.inf else 0),
      each h_outflow(start = Medium.h_default, nominal = Medium.h_default),
     each p(start=Medium.p_default))
      "Vectorized fluid connector b (positive design flow direction is from port(s)_a to port(s)_b)"
@@ -76,6 +76,12 @@ both headered pumps and dedicated pumps.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed flow bound on <code>ports_b.m_flow</code> from <code>min=0</code> to <code>max=0</code> when <code>allowFlowReversal</code> is false.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 28, 2023, by Antoine Gautier:<br/>
 First implementation.

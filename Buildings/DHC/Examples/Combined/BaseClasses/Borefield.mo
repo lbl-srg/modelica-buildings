@@ -47,10 +47,16 @@ model Borefield "Geothermal borefield model"
     "Rate at which heat is extracted from soil"
     annotation (Placement(transformation(extent={{100,-50},{120,-30}}),
       iconTransformation(extent={{100,-64},{140,-24}})));
+protected
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gaiExt(
+    final k=-1)
+    "Gain to output heat extracted from soil as positive"
+    annotation (Placement(transformation(extent={{60,-50},{80,-30}})));
 equation
-  connect(gaiQ_flow.y, Q_flow) annotation (Line(points={{1,80},{14,80},{14,54},{
-          96,54},{96,-40},{110,-40}},
-                                    color={0,0,127}));
+  connect(gaiQ_flow.y, gaiExt.u) annotation (Line(points={{1,80},{14,80},{14,54},
+          {48,54},{48,-40},{58,-40}}, color={0,0,127}));
+  connect(gaiExt.y, Q_flow) annotation (Line(points={{82,-40},{110,-40}},
+          color={0,0,127}));
   annotation (Documentation(info="<html>
 <p>
 This model represents a borefield composed of 350 boreholes,
@@ -77,6 +83,12 @@ double U-tube parallel configuration.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Negated <code>gaiQ_flow.y</code> so output <code>Q_flow</code> is positive when heat is extracted from soil.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 17, 2024, by Michael Wetter:<br/>
 Updated model due to removal of parameter <code>dynFil</code>.<br/>

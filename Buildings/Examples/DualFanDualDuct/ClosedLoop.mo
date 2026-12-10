@@ -69,16 +69,16 @@ model ClosedLoop "Closed loop model of a dual-fan dual-duct system"
     linearized=linearizeFlowResistance) "Filter"
     annotation (Placement(transformation(extent={{60,-50},{80,-30}})));
   Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU preHeaCoi(
-    redeclare package Medium1 = MediumA,
-    redeclare package Medium2 = MediumW,
-    allowFlowReversal2=false,
-    dp2_nominal=6000,
-    m1_flow_nominal=m_flow_nominal,
-    m2_flow_nominal=mWatPre_flow_nominal,
-    dp1_nominal=0,
-    Q_flow_nominal=mAirOut_flow_nominal*1006*(TMixHea_nominal - TSupCol_nominal),
-    T_a1_nominal=281.65,
-    T_a2_nominal=323.15,
+    redeclare package Medium1 = MediumW,
+    redeclare package Medium2 = MediumA,
+    allowFlowReversal1=false,
+    dp1_nominal=6000,
+    m1_flow_nominal=mWatPre_flow_nominal,
+    m2_flow_nominal=m_flow_nominal,
+    dp2_nominal=0,
+    Q_flow_nominal=m_flow_nominal*1006*(TSupCol_nominal - TMixHea_nominal),
+    T_a1_nominal=318.15,
+    T_a2_nominal=TMixHea_nominal,
     configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.ParallelFlow)
     "Preheat coil"
     annotation (Placement(transformation(extent={{100,-56},{120,-36}})));
@@ -175,7 +175,7 @@ model ClosedLoop "Closed loop model of a dual-fan dual-duct system"
   Buildings.Fluid.Actuators.Valves.TwoWayLinear valCoo(
     redeclare package Medium = MediumW,
     CvData=Buildings.Fluid.Types.CvTypes.OpPoint,
-    m_flow_nominal=m_flow_nominal*1000*15/4200/10,
+    m_flow_nominal=mWatCol_flow_nominal,
     dpValve_nominal=6000,
     from_dp=true,
     dpFixed_nominal=6000,
@@ -272,6 +272,7 @@ model ClosedLoop "Closed loop model of a dual-fan dual-duct system"
     from_dp=true) "West-facing thermal zone"
     annotation (Placement(transformation(extent={{1102,46},{1170,114}})));
   Buildings.Examples.VAVReheat.BaseClasses.Controls.FanVFD conFanRet(
+    con(reverseActing=false),
     xSet_nominal(
       final unit="Pa",
       displayUnit="Pa") = 30,
@@ -383,14 +384,14 @@ model ClosedLoop "Closed loop model of a dual-fan dual-duct system"
     redeclare package Medium2 = MediumA,
     m1_flow_nominal=mWatHot_flow_nominal,
     m2_flow_nominal=mAirHot_flow_nominal,
-    Q_flow_nominal=mAirHot_flow_nominal*1000*(12 - 45),
+    Q_flow_nominal=mAirHot_flow_nominal*1006*(40 - 12),
     configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.CounterFlow,
     dp2_nominal=0,
     from_dp2=from_dp,
     linearizeFlowResistance2=linearizeFlowResistance,
     dp1_nominal=0,
-    T_a1_nominal=285.15,
-    T_a2_nominal=318.15) "Heating coil for hot deck"
+    T_a1_nominal=318.15,
+    T_a2_nominal=285.15) "Heating coil for hot deck"
     annotation (Placement(transformation(extent={{370,4},{350,-16}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort TCoiHea(
     redeclare package Medium = MediumA,
@@ -457,7 +458,7 @@ model ClosedLoop "Closed loop model of a dual-fan dual-duct system"
     CvData=Buildings.Fluid.Types.CvTypes.OpPoint,
     dpValve_nominal=6000,
     from_dp=true,
-    m_flow_nominal=mWatPre_flow_nominal,
+    m_flow_nominal=mWatHot_flow_nominal,
     dpFixed_nominal=6000,
     use_strokeTime=false) "Heating coil valve" annotation (Placement(
         transformation(
@@ -553,7 +554,7 @@ model ClosedLoop "Closed loop model of a dual-fan dual-duct system"
     reverseActing=false) "Controller for mixed air temperature"
     annotation (Placement(transformation(extent={{-150,110},{-130,130}})));
 equation
-  connect(fil.port_b, preHeaCoi.port_a1)
+  connect(fil.port_b, preHeaCoi.port_a2)
                                       annotation (Line(
       points={{80,-40},{100,-40}},
       color={0,127,255},
@@ -691,7 +692,7 @@ equation
       points={{14,22.8},{24,22.8},{24,-40},{30,-40}},
       color={0,127,255},
       smooth=Smooth.None));
-  connect(preHeaCoi.port_b1, TPreHeaCoi.port_a)
+  connect(preHeaCoi.port_b2, TPreHeaCoi.port_a)
                                              annotation (Line(
       points={{120,-40},{134,-40}},
       color={0,127,255},
@@ -865,7 +866,7 @@ equation
       color={0,127,255},
       smooth=Smooth.None));
 
-  connect(pumPreHea.port_b, preHeaCoi.port_a2) annotation (Line(
+  connect(pumPreHea.port_b, preHeaCoi.port_a1) annotation (Line(
       points={{120,-80},{120,-52}},
       color={0,127,255},
       smooth=Smooth.None));
@@ -887,7 +888,7 @@ equation
       points={{98,-130},{110,-130}},
       color={0,127,255},
       smooth=Smooth.None));
-  connect(splCol2.port_1, preHeaCoi.port_b2) annotation (Line(
+  connect(splCol2.port_1, preHeaCoi.port_b1) annotation (Line(
       points={{88,-120},{88,-52},{100,-52}},
       color={0,127,255},
       smooth=Smooth.None));
@@ -1244,6 +1245,12 @@ shading devices, Technical Report, Oct. 17, 2006.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set direct-acting control on <code>conFanRet</code>, corrected nominal parameters and medium stream assignments of <code>preHeaCoi</code> and <code>heaCoi</code>, and updated nominal mass flow rates of <code>valHea</code> and <code>valCoo</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 4, 2024, by Michael Wetter:<br/>
 Corrected wrong use of <code>displayUnit</code> attribute.

@@ -55,43 +55,84 @@ protected
     iPerSta := integer(t/period);
     iPerSto := iPerSta;
 
-    // First, assume that the first entry is occupied
-    nexStaInd := 1;
-    nexStoInd := 2;
-    // nRow is an even number
-    for
-     i in 1:2:nRow-1 loop
-   if t >= occupancy[i] + iPerSta*period then
-     nexStaInd := i+2;
-   end if;
-    end for;
-    for
-     i in 2:2:nRow loop
-   if t >= occupancy[i] + iPerSto*period then
-     nexStoInd := i+2;
-   end if;
-    end for;
-    if nexStaInd > nRow then
-    nexStaInd := 1;
-    iPerSta :=iPerSta + 1;
-    end if;
-    if nexStoInd > nRow then
-    nexStoInd := 2;
-    iPerSto :=iPerSto + 1;
-    end if;
-    tOcc := occupancy[nexStaInd] + iPerSta*period;
-    tNonOcc := occupancy[nexStoInd] + iPerSto*period;
+    if occupancy[1] <= Modelica.Constants.eps*period and
+       occupancy[nRow] >= (1 - Modelica.Constants.eps)*period then
+      if nRow == 2 then
+        tNext := (iPerSta + 1)*period;
+        tOcc := tNext;
+        tNonOcc := tNext;
+        occupied := firstEntryOccupied;
+      else
+        // Switches at 0 and period coincide and cancel out.
+        // The active switches are occupancy[2:nRow-1] with inverted initial state.
+        nexStaInd := 2;
+        nexStoInd := 3;
+        for i in 2:2:nRow - 2 loop
+          if t >= occupancy[i] + iPerSta*period then
+            nexStaInd := i + 2;
+          end if;
+        end for;
+        for i in 3:2:nRow - 1 loop
+          if t >= occupancy[i] + iPerSto*period then
+            nexStoInd := i + 2;
+          end if;
+        end for;
+        if nexStaInd > nRow - 1 then
+          nexStaInd := 2;
+          iPerSta := iPerSta + 1;
+        end if;
+        if nexStoInd > nRow - 1 then
+          nexStoInd := 3;
+          iPerSto := iPerSto + 1;
+        end if;
+        tOcc := occupancy[nexStaInd] + iPerSta*period;
+        tNonOcc := occupancy[nexStoInd] + iPerSto*period;
+        occupied := tNonOcc < tOcc;
+        if firstEntryOccupied then
+          (nexStaInd, nexStoInd) := switchInteger(nexStaInd, nexStoInd);
+          (iPerSta, iPerSto)     := switchInteger(iPerSta,   iPerSto);
+          (tOcc, tNonOcc)        := switchReal(tOcc,         tNonOcc);
+          occupied := not occupied;
+        end if;
+        tNext := min(tOcc, tNonOcc);
+      end if;
+    else
+      // First, assume that the first entry is occupied
+      nexStaInd := 1;
+      nexStoInd := 2;
+      // nRow is an even number
+      for i in 1:2:nRow - 1 loop
+        if t >= occupancy[i] + iPerSta*period then
+          nexStaInd := i + 2;
+        end if;
+      end for;
+      for i in 2:2:nRow loop
+        if t >= occupancy[i] + iPerSto*period then
+          nexStoInd := i + 2;
+        end if;
+      end for;
+      if nexStaInd > nRow then
+        nexStaInd := 1;
+        iPerSta := iPerSta + 1;
+      end if;
+      if nexStoInd > nRow then
+        nexStoInd := 2;
+        iPerSto := iPerSto + 1;
+      end if;
+      tOcc := occupancy[nexStaInd] + iPerSta*period;
+      tNonOcc := occupancy[nexStoInd] + iPerSto*period;
 
-    occupied := tNonOcc < tOcc;
-    // Now, correct if the first entry is vaccant instead of occupied
-    if not firstEntryOccupied then
-     (nexStaInd, nexStoInd) := switchInteger(nexStaInd, nexStoInd);
-     (iPerSta, iPerSto)     := switchInteger(iPerSta,   iPerSto);
-     (tOcc, tNonOcc)        := switchReal(tOcc,      tNonOcc);
-   occupied := not occupied;
-    end if;
+      occupied := tNonOcc < tOcc;
+      // Now, correct if the first entry is vacant instead of occupied
+      if not firstEntryOccupied then
+        (nexStaInd, nexStoInd) := switchInteger(nexStaInd, nexStoInd);
+        (iPerSta, iPerSto)     := switchInteger(iPerSta,   iPerSto);
+        (tOcc, tNonOcc)        := switchReal(tOcc,         tNonOcc);
+        occupied := not occupied;
+      end if;
 
-   tNext :=min(tOcc, tNonOcc);
+      tNext := min(tOcc, tNonOcc);
+    end if;
   end getOutput;
 
 encapsulated function switchInteger "Switch two Integer arguments"
@@ -192,6 +233,12 @@ The period always starts at <i>t=0</i> seconds.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>getOutput</code> when <code>occupancy[1]</code> equals zero and <code>occupancy[nRow]</code> equals <code>period</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 7, 2025, by Jelger Jansen:<br/>
 Removed <code>import</code> statement.

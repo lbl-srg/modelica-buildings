@@ -99,7 +99,7 @@ model Economizers
       rotation=-90,
       origin={-60,60})));
   Fluid.Sources.Boundary_pT bouConWatSup(
-    redeclare final package Medium=MediumChiWat,
+    redeclare final package Medium=MediumConWat,
     p=bouConWatRet.p + dpConWatEco_nominal,
     T=TConWatEcoEnt_nominal,
     final nPorts=2)
@@ -259,6 +259,12 @@ annotation(experiment(StopTime=2000,
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Changed medium redeclaration of <code>bouConWatSup</code> to <code>MediumConWat</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

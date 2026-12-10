@@ -2,8 +2,8 @@ within Buildings.Applications.DataCenters.ChillerCooled.Equipment;
 model IntegratedPrimaryPlantSide
   "Integrated waterside economizer on the plant side in a primary-only chilled water System"
   extends Buildings.Applications.DataCenters.ChillerCooled.Equipment.BaseClasses.PartialIntegratedPrimary(
-    final m_flow_nominal={m1_flow_chi_nominal,m2_flow_chi_nominal,m1_flow_chi_nominal,
-      m2_flow_chi_nominal,numChi*m2_flow_chi_nominal,m2_flow_chi_nominal},
+    final m_flow_nominal={m1_flow_chi_nominal,m2_flow_chi_nominal,m1_flow_wse_nominal,
+      m2_flow_wse_nominal,numChi*m2_flow_chi_nominal,m2_flow_wse_nominal},
     rhoStd = {Medium1.density_pTX(101325, 273.15+4, Medium1.X_default),
             Medium2.density_pTX(101325, 273.15+4, Medium2.X_default),
             Medium1.density_pTX(101325, 273.15+4, Medium1.X_default),
@@ -13,7 +13,14 @@ model IntegratedPrimaryPlantSide
 
   Fluid.FixedResistances.Junction jun3(
     redeclare package Medium = Medium2,
-    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
+    energyDynamics=if energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState
+      then Modelica.Fluid.Types.Dynamics.SteadyState
+      else Modelica.Fluid.Types.Dynamics.FixedInitial,
+    p_start=p2_start,
+    T_start=T2_start,
+    X_start=X2_start,
+    C_start=C2_start,
+    C_nominal=C2_nominal,
     m_flow_nominal={numChi*m2_flow_chi_nominal,-numChi*m2_flow_chi_nominal,
         m2_flow_wse_nominal},
     dp_nominal={0,0,0}) "Junction"
@@ -87,6 +94,12 @@ The details about how to switch among different cooling modes are shown as:
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>m_flow_nominal[3]</code>, <code>m_flow_nominal[4]</code>, and <code>m_flow_nominal[6]</code> to waterside economizer nominal flow rates, and propagated <code>Medium2</code> initialization and steady-state settings to <code>jun3</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 27, 2023, by Michael Wetter:<br/>
 Changed <code>jun3</code> to use dynamic energy balance rather than

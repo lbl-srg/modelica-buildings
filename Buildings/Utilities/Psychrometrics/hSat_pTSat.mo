@@ -1,12 +1,13 @@
 within Buildings.Utilities.Psychrometrics;
-model hSat_pTSat
+block hSat_pTSat
   "Calculate saturation enthalpy given a saturation (dry bulb) temperature"
   extends Modelica.Blocks.Icons.Block;
 
   Modelica.Blocks.Interfaces.RealInput p(
     final quantity="Pressure",
     final unit="Pa",
-    displayUnit="bar") = 101325
+    displayUnit="bar",
+    start=101325)
     "Pressure of the fluid"
     annotation (Placement(transformation(extent={{-120,30},{-100,50}}),
         iconTransformation(extent={{-120,30},{-100,50}})));
@@ -46,6 +47,12 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed class from <code>model</code> to <code>block</code> and replaced the binding equation on <code>p</code> with a <code>start</code> attribute.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 17, 2017, by Michael O'Keefe:<br/>
 First implementation.

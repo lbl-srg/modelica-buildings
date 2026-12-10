@@ -279,8 +279,7 @@ protected
     annotation (Placement(transformation(extent={{260,140},{280,160}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi3 "Air damper position"
     annotation (Placement(transformation(extent={{280,-30},{300,-10}})));
-  Buildings.Controls.OBC.CDL.Reals.Less les(
-    final h=floHys)
+  Buildings.Controls.OBC.CDL.Reals.Less les
     "Check if the discharge airflow rate is less than minimum outdoor airflow setpoint"
     annotation (Placement(transformation(extent={{-260,-310},{-240,-290}})));
   Buildings.Controls.OBC.CDL.Logical.TrueDelay truDel7(
@@ -354,6 +353,18 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Or or2
     "Check if the airflow setpoint should be overridden"
     annotation (Placement(transformation(extent={{100,240},{120,260}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold hasMinOA(
+    final t=max(1e-6, 1e-4*floHys),
+    final h=0.5*max(1e-6, 1e-4*floHys))
+    "Check if minimum outdoor airflow setpoint is positive";
+  Buildings.Controls.OBC.CDL.Logical.Not noMinOA
+    "True if minimum outdoor airflow setpoint is zero";
+  Buildings.Controls.OBC.CDL.Logical.And lesMinOA
+    "True if primary airflow is below positive minimum outdoor airflow setpoint";
+  Buildings.Controls.OBC.CDL.Logical.Or clrFanLat1
+    "Clear fan latch when minimum outdoor airflow setpoint is zero or in unoccupied mode";
+  Buildings.Controls.OBC.CDL.Logical.Or clrFanLat2
+    "Clear fan latch";
 
 equation
   connect(uCoo, lin.u)
@@ -457,7 +468,11 @@ equation
     annotation (Line(points={{242,90},{270,90},{270,138}}, color={0,0,127}));
   connect(VOAMin_flow, les.u2)
     annotation (Line(points={{-340,-308},{-262,-308}}, color={0,0,127}));
-  connect(les.y, truDel7.u)
+  connect(VOAMin_flow, hasMinOA.u);
+  connect(hasMinOA.y, noMinOA.u);
+  connect(les.y, lesMinOA.u1);
+  connect(hasMinOA.y, lesMinOA.u2);
+  connect(lesMinOA.y, truDel7.u)
     annotation (Line(points={{-238,-300},{-202,-300}}, color={255,0,255}));
   connect(truDel7.y, lat.u)
     annotation (Line(points={{-178,-300},{-102,-300}}, color={255,0,255}));
@@ -469,7 +484,11 @@ equation
           -348},{-202,-348}}, color={0,0,127}));
   connect(gre.y, truDel1.u)
     annotation (Line(points={{-178,-340},{-162,-340}}, color={255,0,255}));
-  connect(truDel1.y, lat.clr) annotation (Line(points={{-138,-340},{-120,-340},{
+  connect(noMinOA.y, clrFanLat1.u1);
+  connect(isUno.y, clrFanLat1.u2);
+  connect(truDel1.y, clrFanLat2.u1);
+  connect(clrFanLat1.y, clrFanLat2.u2);
+  connect(clrFanLat2.y, lat.clr) annotation (Line(points={{-138,-340},{-120,-340},{
           -120,-306},{-102,-306}}, color={255,0,255}));
   connect(greThr2.y, logSwi.u2) annotation (Line(points={{-238,-130},{-56,-130},
           {-56,-280},{98,-280}}, color={255,0,255}));
@@ -789,6 +808,13 @@ when <code>oveFloSet</code> equals to 3, force the zone airflow setpoint
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Cleared the parallel fan latch <code>lat</code> when <code>VOAMin_flow</code> is zero
+or in unoccupied mode, and removed additive hysteresis on <code>les</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 24, 2023, by Jianjun Hu:<br/>
 Added AHU supply fan status for damper position reset.<br/>

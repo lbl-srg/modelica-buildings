@@ -6,7 +6,7 @@ model SpecificEnthalpy_TDryBulPhi
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp phi(
     duration=1,
-    height=1,
+    height=0.999,
     offset=0.001)
     "Relative humidity"
     annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
@@ -35,6 +35,12 @@ Buildings.Controls.OBC.CDL.Psychrometrics.SpecificEnthalpy_TDryBulPhi</a>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>height</code> of relative humidity ramp <code>phi</code> to <code>0.999</code> so that relative humidity stays within <code>[0, 1]</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 29, 2020, by Michael Wetter:<br/>
 Renamed model and updated for new input of the psychrometric blocks.<br/>

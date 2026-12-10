@@ -44,8 +44,6 @@ model ASHRAE2006
     "Controller for terminal unit"
     annotation (Placement(transformation(extent={{580,40},{600,60}})));
 
-  Buildings.Controls.OBC.CDL.Logical.Or or2
-    annotation (Placement(transformation(extent={{-100,-250},{-80,-230}})));
   Controls.SupplyAirTemperature conTSup
     "Supply air temperature and economizer controller"
     annotation (Placement(transformation(extent={{-60,-230},{-40,-210}})));
@@ -104,6 +102,16 @@ model ASHRAE2006
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={490,30})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.Not notFreSta
+    "True when freeze stat is not tripped"
+    annotation (Placement(transformation(extent={{-136,-250},{-116,-230}})));
+  Buildings.Controls.OBC.CDL.Logical.And andFan
+    "Enable fan and supply temperature control when fan is commanded on and no freeze trip is active"
+    annotation (Placement(transformation(extent={{-100,-250},{-80,-230}})));
+  Buildings.Controls.OBC.CDL.Logical.And andEco
+    "Enable economizer when economizer mode is active and no freeze trip is active"
+    annotation (Placement(transformation(extent={{-100,100},{-80,120}})));
 equation
   connect(controlBus, modeSelector.cb) annotation (Line(
       points={{-240,-340},{-152,-340},{-152,-303.182},{-196.818,-303.182}},
@@ -169,13 +177,11 @@ equation
       points={{-70.6667,141.467},{-70.6667,120},{-240,120},{-240,-340}},
       color={255,204,51},
       thickness=0.5));
-  connect(modeSelector.yFan, conFanSup.uFan) annotation (Line(points={{-179.091,
-          -305.455},{260,-305.455},{260,-60},{228,-60},{228,6},{238,6}},
-                                                                 color={255,0,
-          255}));
+  connect(andFan.y, conFanSup.uFan) annotation (Line(points={{-78,-240},{260,
+          -240},{260,-60},{228,-60},{228,6},{238,6}}, color={255,0,255}));
   connect(conFanSup.y, fanSup.y) annotation (Line(points={{261,0},{280,0},{280,
           -20},{310,-20},{310,-28}}, color={0,0,127}));
-  connect(or2.u2, modeSelector.yFan) annotation (Line(points={{-102,-248},{-120,
+  connect(andFan.u2, modeSelector.yFan) annotation (Line(points={{-102,-248},{-120,
           -248},{-120,-305.455},{-179.091,-305.455}},
                                      color={255,0,255}));
   connect(VAVBox.y_actual, pSetDuc.u) annotation (Line(points={{762,40},{770,40},
@@ -189,11 +195,14 @@ equation
           -81.3333,158.667}},
       color={0,0,127},
       pattern=LinePattern.Dash));
-  connect(or2.y, conTSup.uEna) annotation (Line(points={{-78,-240},{-70,-240},{
+  connect(andFan.y, conTSup.uEna) annotation (Line(points={{-78,-240},{-70,-240},{
           -70,-226},{-62,-226}},
                                color={255,0,255}));
-  connect(modeSelector.yEco, conEco.uEna) annotation (Line(points={{-179.091,
-          -314.545},{-160,-314.545},{-160,100},{-73.3333,100},{-73.3333,137.333}},
+  connect(modeSelector.yEco, andEco.u2) annotation (Line(points={{-179.091,
+          -314.545},{-160,-314.545},{-160,102},{-102,102}},
+        color={255,0,255}));
+  connect(andEco.y, conEco.uEna) annotation (Line(points={{-78,110},{-73.3333,
+          110},{-73.3333,137.333}},
         color={255,0,255}));
   connect(TMix.T, conEco.TMix) annotation (Line(points={{40,-29},{40,166},{-90,
           166},{-90,148},{-81.3333,148}}, color={0,0,127}));
@@ -218,9 +227,14 @@ equation
                                           color={0,0,127}));
   connect(damExh.port_a, TRet.port_b) annotation (Line(points={{-30,-10},{-26,-10},
           {-26,140},{90,140}}, color={0,127,255}));
-  connect(freSta.y, or2.u1) annotation (Line(points={{-38,-80},{-20,-80},{-20,-100},
-          {-108,-100},{-108,-240},{-102,-240}},
+  connect(freSta.y, notFreSta.u) annotation (Line(points={{-38,-80},{-20,-80},{
+          -20,-100},{-144,-100},{-144,-240},{-138,-240}},
                                    color={255,0,255}));
+  connect(notFreSta.y, andFan.u1) annotation (Line(points={{-114,-240},{-102,-240}},
+        color={255,0,255}));
+  connect(notFreSta.y, andEco.u1) annotation (Line(points={{-114,-240},{-110,-240},
+          {-110,110},{-102,110}},
+        color={255,0,255}));
   connect(conTSup.yHea, sysHysHea.u) annotation (Line(points={{-38,-214},{-32,
           -214},{-32,-140},{-12,-140}},
                                 color={0,0,127}));
@@ -231,11 +245,10 @@ equation
           {160,-210},{208,-210}},       color={0,0,127}));
   connect(sysHysCoo.yPum, pumCooCoi.y) annotation (Line(points={{62,-247},{200,
           -247},{200,-120},{192,-120}}, color={0,0,127}));
-  connect(sysHysCoo.sysOn, modeSelector.yFan) annotation (Line(points={{38,-234},
-          {20,-234},{20,-305.455},{-179.091,-305.455}}, color={255,0,255}));
-  connect(sysHysHea.sysOn, modeSelector.yFan) annotation (Line(points={{-12,
-          -134},{-18,-134},{-18,-306},{-98,-306},{-98,-305.455},{-179.091,
-          -305.455}}, color={255,0,255}));
+  connect(sysHysCoo.sysOn, andFan.y) annotation (Line(points={{38,-234},{20,-234},
+          {20,-240},{-78,-240}}, color={255,0,255}));
+  connect(sysHysHea.sysOn, andFan.y) annotation (Line(points={{-12,-134},{-18,
+          -134},{-18,-240},{-78,-240}}, color={255,0,255}));
   connect(yFreHeaCoi.y, swiFreStaPum.u1) annotation (Line(points={{-118,-120},{
           -80,-120},{-80,-112},{38,-112}}, color={0,0,127}));
   connect(yFreHeaCoi.y, swiFreStaVal.u1) annotation (Line(points={{-118,-120},{
@@ -360,6 +373,13 @@ ASHRAE, Atlanta, GA, 2006.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Disabled <code>conFanSup</code>, <code>conTSup</code>, <code>conEco</code>,
+<code>sysHysCoo</code>, and <code>sysHysHea</code> when <code>freSta.y</code> is <code>true</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 5, 2026, by Jianjun Hu:<br/>
 Corrected wrong value assignment of <code>ratVMinVAV_flow</code>.<br/>

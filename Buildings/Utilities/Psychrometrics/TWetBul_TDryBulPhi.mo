@@ -50,7 +50,7 @@ protected
 equation
   if approximateWetBulb then
     TDryBul_degC = TDryBul - 273.15;
-    rh_per       = 100*phi;
+    rh_per       = noEvent(max(0, 100*phi));
     TWetBul      = 273.15 + uniCon1 * TDryBul_degC
        * Modelica.Math.atan(0.151977 * sqrt(rh_per + 8.313659))
        + uniConK * (Modelica.Math.atan(TDryBul_degC + rh_per)
@@ -68,7 +68,7 @@ equation
       phi =  1);
     XiDryBul =Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi(
       p =    p,
-      pSat = Buildings.Utilities.Psychrometrics.Functions.saturationPressureLiquid(TDryBul),
+      pSat = Buildings.Utilities.Psychrometrics.Functions.saturationPressure(TDryBul),
       phi =  phi);
     (TWetBul-Buildings.Utilities.Psychrometrics.Constants.T_ref) * (
               (1-XiDryBul) * Buildings.Utilities.Psychrometrics.Constants.cpAir +
@@ -172,6 +172,12 @@ DOI: 10.1175/JAMC-D-11-0143.1
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced <code>saturationPressureLiquid</code> with <code>saturationPressure</code> for <code>XiDryBul</code>, and guarded <code>rh_per</code> against negative values.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 18, 2024, by Michael Wetter:<br/>
 Added <code>start</code> and <code>nominal</code> attributes

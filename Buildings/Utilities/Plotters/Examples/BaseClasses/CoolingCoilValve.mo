@@ -17,7 +17,7 @@ block CoolingCoilValve "Cooling coil valve position control sequence"
       273.15 "Recorded outdoor air temperature cooling threshold"
     annotation (Evaluate=true, Dialog(group="Enable"));
 
-  parameter Modelica.Units.SI.Temperature TOutDelta=2*(5/9) - 32*(5/9) + 273.15
+  parameter Modelica.Units.SI.Temperature TOutDelta=2*(5/9)
     "Recorded outdoor air temperature cooling threshold hysteresis delta"
     annotation (Evaluate=true, Dialog(group="Enable"));
 
@@ -275,6 +275,12 @@ the ALC EIKON control sequence implementation in one of LBNL buildings.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected unit conversion of temperature difference <code>TOutDelta</code> from degrees Fahrenheit to kelvin.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>
 Because of the removal of <code>Logical.And3</code> based on ASHRAE 231P,

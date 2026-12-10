@@ -35,10 +35,17 @@ algorithm
 
   // Convert the dummy data to real glass
   for iD in 1:HEM loop
+    for j in 1:N loop
+      traRef[TRA, N + 1 - j, N + 1 - j, iD, 1:NSta] := dTraRef[TRA, j, j, iD, 1:NSta];
+      traRef[Ra, N + 1 - j, N + 1 - j, iD, 1:NSta] := dTraRef[Rb, j, j, iD, 1:NSta]
+        "swap the front and back reflectance";
+      traRef[Rb, N + 1 - j, N + 1 - j, iD, 1:NSta] := dTraRef[Ra, j, j, iD, 1:NSta]
+        "swap the front and back reflectance";
+    end for;
     for i in 1:N - 1 loop
       for j in i + 1:N loop
         traRef[TRA, N + 1 - i, N + 1 - j, iD, 1:NSta] := dTraRef[TRA, i, j, iD, 1:NSta];
-        traRef[Ra, N + 1 - i, N + 1 - j, iD, 1:NSta] := dTraRef[Rb, i, j, iD, 1:NSta]
+        traRef[Ra, N + 1 - j, N + 1 - i, iD, 1:NSta] := dTraRef[Rb, j, i, iD, 1:NSta]
           "swap the front and back reflectance";
         traRef[Rb, N + 1 - i, N + 1 - j, iD, 1:NSta] := dTraRef[Ra, i, j, iD, 1:NSta]
           "swap the front and back reflectance";
@@ -54,6 +61,12 @@ Pane <code>1</code> is facing outside and pane <code>N</code> is facing the room
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Copied single-pane diagonal elements into <code>traRef</code> and corrected swapped indices when assigning <code>dTraRef[Rb, j, i, iD, 1:NSta]</code> to <code>traRef[Ra, N + 1 - j, N + 1 - i, iD, 1:NSta]</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 23, 2022, by Jianjun Hu:<br/>
 Added default value to the output variable.

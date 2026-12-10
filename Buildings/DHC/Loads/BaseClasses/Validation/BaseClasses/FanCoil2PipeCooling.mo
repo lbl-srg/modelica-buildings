@@ -94,6 +94,8 @@ model FanCoil2PipeCooling
   Fluid.Sources.Boundary_pT retAir(
     redeclare package Medium=Medium2,
     use_T_in=true,
+    X={w_aLoaCoo_nominal/(1 + w_aLoaCoo_nominal),
+      1 - w_aLoaCoo_nominal/(1 + w_aLoaCoo_nominal)},
     nPorts=1)
     "Source for return air"
     annotation (Placement(transformation(extent={{10,-10},{-10,10}},rotation=0,origin={112,0})));
@@ -223,6 +225,12 @@ Buildings.DHC.Loads.BaseClasses.SimpleRoomODE</a>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set mass fraction <code>X</code> on <code>retAir</code> from <code>w_aLoaCoo_nominal</code> to match <code>hexWetNtu</code> nominal humidity ratio.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>
 First implementation.

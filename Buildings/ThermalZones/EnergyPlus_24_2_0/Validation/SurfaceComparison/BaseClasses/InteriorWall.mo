@@ -7,11 +7,6 @@ model InteriorWall "Model of an interior wall with Spawn-controlled surface cond
 
   parameter Modelica.Units.SI.Area A "Wall area";
 
-  replaceable parameter Buildings.HeatTransfer.Data.OpaqueConstructions.Generic
-    layers "Construction definition from Data.OpaqueConstructions"
-  annotation (choicesAllMatching=true, Placement(transformation(extent={{60,60},
-          {80,80}})));
-
   Buildings.ThermalZones.EnergyPlus_24_2_0.ZoneSurface sur_a(surfaceName=surNam_a)
     "Wall surface (port a)"
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
@@ -20,7 +15,10 @@ model InteriorWall "Model of an interior wall with Spawn-controlled surface cond
     annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
   Buildings.HeatTransfer.Conduction.MultiLayer walCon(
     A=A,
-    layers=layers) "Wall conduction"
+    layers=layers,
+    steadyStateInitial=steadyStateInitial,
+    T_a_start=T_a_start,
+    T_b_start=T_b_start) "Wall conduction"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
@@ -97,6 +95,12 @@ equation
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed duplicate declaration of <code>layers</code> and propagated initialization parameters to <code>walCon</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 21, 2021, by Baptiste Ravache:<br/>
 First implementation.

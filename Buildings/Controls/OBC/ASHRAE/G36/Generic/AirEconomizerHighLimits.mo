@@ -275,7 +275,7 @@ protected
     "Cut off outdoor air enthalpy"
     annotation (Placement(transformation(extent={{380,30},{400,50}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant con4(
-    final k=66000)
+    final k=47000)
     if eneStd == Buildings.Controls.OBC.ASHRAE.G36.Types.EnergyStandard.ASHRAE90_1
     "Enthalpy cutoff value, J/kg"
     annotation (Placement(transformation(extent={{220,70},{240,90}})));
@@ -474,7 +474,7 @@ protected
     "Cut off temperature"
     annotation (Placement(transformation(extent={{200,-1240},{220,-1220}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea(
-    final realTrue=66000)
+    final realTrue=47000)
     if eneStd == Buildings.Controls.OBC.ASHRAE.G36.Types.EnergyStandard.California_Title_24
     "Outdoor air enthalpy cutoff"
     annotation (Placement(transformation(extent={{220,-20},{240,0}})));
@@ -599,14 +599,20 @@ protected
     "Smaller input"
     annotation (Placement(transformation(extent={{360,-1170},{380,-1150}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant noAshCli(
-    final k=ashCliZon == Buildings.Controls.OBC.ASHRAE.G36.Types.ASHRAEClimateZone.Not_Specified)
+    final k=(eneStd == Buildings.Controls.OBC.ASHRAE.G36.Types.EnergyStandard.ASHRAE90_1)
+      and (ashCliZon == Buildings.Controls.OBC.ASHRAE.G36.Types.ASHRAEClimateZone.Not_Specified)
+      and not (ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.FixedEnthalpyWithFixedDryBulb
+        or ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.DifferentialEnthalpyWithFixedDryBulb))
     "No ASHRAE climate zone"
     annotation (Placement(transformation(extent={{320,940},{340,960}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant noTit24Cli(
-    final k=tit24CliZon == Buildings.Controls.OBC.ASHRAE.G36.Types.Title24ClimateZone.Not_Specified)
+    final k=(eneStd == Buildings.Controls.OBC.ASHRAE.G36.Types.EnergyStandard.California_Title_24)
+      and (tit24CliZon == Buildings.Controls.OBC.ASHRAE.G36.Types.Title24ClimateZone.Not_Specified)
+      and not (ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.FixedEnthalpyWithFixedDryBulb
+        or ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.DifferentialEnthalpyWithFixedDryBulb))
     "No Title 24 climate zone"
     annotation (Placement(transformation(extent={{320,900},{340,920}})));
-  Buildings.Controls.OBC.CDL.Logical.And noCli
+  Buildings.Controls.OBC.CDL.Logical.Or noCli
     "Climate zone is not specified"
     annotation (Placement(transformation(extent={{360,940},{380,960}})));
   Buildings.Controls.OBC.CDL.Logical.Not not4
@@ -1158,7 +1164,7 @@ Guideline 36, May 2020.
 </tr>
 <tr>
 <td>Fixed enthalpy with fixed dry bulb</td><td>All</td>
-<td>outdoor air temperature is higher than 24 &deg;C or the enthalpy is higher than 66 kJ/kg (<code>TCut=24&deg;C</code> or <code>hCut=66kJ/kg</code>)</td>
+<td>outdoor air temperature is higher than 24 &deg;C or the enthalpy is higher than 47 kJ/kg referenced to 0 &deg;C (<code>TCut=24&deg;C</code> or <code>hCut=47kJ/kg</code>)</td>
 </tr>
 <tr>
 <td>Differential enthalpy with fixed dry bulb</td><td>All</td>
@@ -1203,7 +1209,7 @@ Guideline 36, May 2020.
 </tr>
 <tr>
 <td>Fixed enthalpy with fixed dry bulb</td><td>All</td>
-<td>outdoor air temperature is higher than 24 &deg;C or the enthalpy is higher than 66 kJ/kg (<code>TCut=24&deg;C</code> or <code>hCut=66kJ/kg</code>)</td>
+<td>outdoor air temperature is higher than 24 &deg;C or the enthalpy is higher than 47 kJ/kg referenced to 0 &deg;C (<code>TCut=24&deg;C</code> or <code>hCut=47kJ/kg</code>)</td>
 </tr>
 <tr>
 <td rowspan=\"4\">Fixed dry bulb with differential dry bulb</td><td>1, 3, 5, 11 to 16</td>
@@ -1229,6 +1235,13 @@ But it is possible to use in practice. See Section 3.1.6.2 in Guideline 36.
 </p>
 </html>",revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected fixed enthalpy cutoff <code>hCut</code> in <code>con4</code> and <code>booToRea</code> from 66000 J/kg to 47000 J/kg to match the 0 &deg;C enthalpy datum of Modelica moist air media.
+Corrected missing climate zone check in <code>noAshCli</code>, <code>noTit24Cli</code>, and <code>noCli</code> to check the climate zone of the active <code>eneStd</code> when climate-dependent limits are selected.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 22, 2022, by Jianjun Hu:<br/>
 First implementation.

@@ -165,10 +165,11 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Or or2
     "Check if there is cooling/heating demand limit being imposed"
     annotation (Placement(transformation(extent={{-280,-40},{-260,-20}})));
-  Buildings.Controls.OBC.CDL.Logical.Edge edg "If demand limit is imposed"
+  Buildings.Controls.OBC.CDL.Logical.Edge edg(
+    final pre_u_start=true) "If demand limit is imposed"
     annotation (Placement(transformation(extent={{-220,-10},{-200,10}})));
   Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler cooSetFre
-    "Freeze current cooling setpoint when demand limit is imposed"
+    "Freeze cooling setpoint adjustment when demand limit is imposed"
     annotation (Placement(transformation(extent={{-160,140},{-140,160}})));
   Buildings.Controls.OBC.CDL.Logical.Not not3 "Logical not"
     annotation (Placement(transformation(extent={{-100,-40},{-80,-20}})));
@@ -205,7 +206,7 @@ protected
     "Output product of the two inputs"
     annotation (Placement(transformation(extent={{80,20},{100,40}})));
   Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler heaSetFre
-    "Freeze current heating setpoint when demand limit is imposed"
+    "Freeze heating setpoint adjustment when demand limit is imposed"
     annotation (Placement(transformation(extent={{-160,-80},{-140,-60}})));
   Buildings.Controls.OBC.CDL.Logical.Or or4
     "Check if heating demand limit level is imposed"
@@ -240,14 +241,16 @@ protected
     final t=300)
     "Check whether the zone has been unpopulated for 5 minutes continuously during occupied mode"
     annotation (Placement(transformation(extent={{-220,-280},{-200,-260}})));
-  Buildings.Controls.OBC.CDL.Logical.TrueFalseHold truHol(
-    final falseHoldDuration=0,
-    final trueHoldDuration=60)
-    "When the zone is unpopulated by more than threshold time and then becomes populated, hold the change by short period"
+  Buildings.Controls.OBC.CDL.Logical.Timer popTim(
+    final t=60)
+    "Check whether the zone has been populated for 1 minute continuously"
+    annotation (Placement(transformation(extent={{-220,-320},{-200,-300}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrUnp
+    "Clear unpopulated setback when leaving occupied mode or populated for 1 minute"
+    annotation (Placement(transformation(extent={{-160,-320},{-140,-300}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch unpLat
+    "Hold unpopulated setback state"
     annotation (Placement(transformation(extent={{-100,-280},{-80,-260}})));
-  Buildings.Controls.OBC.CDL.Logical.Edge edg1
-    "Instant when the zone becomes more than 5 minutes"
-    annotation (Placement(transformation(extent={{-40,-280},{-20,-260}})));
   Buildings.Controls.OBC.CDL.Reals.AddParameter heaSetDec(
     final p=-0.5)
     "Heating setpoint decrease due to continuously unpopulated under occupied mode"
@@ -256,12 +259,6 @@ protected
     final p=0.5)
     "Cooling setpoint increase due to continuously unpopulated under occupied mode"
     annotation (Placement(transformation(extent={{100,-280},{120,-260}})));
-  Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler cooSetSam
-    "Sample current cooling setpoint when zone becomes unpopulated by 5 minutes"
-    annotation (Placement(transformation(extent={{40,-280},{60,-260}})));
-  Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler heaSetSam
-    "Sample current heating setpoint when zone becomes unpopulated by 5 minutes"
-    annotation (Placement(transformation(extent={{40,-320},{60,-300}})));
   Buildings.Controls.OBC.CDL.Reals.Add add1 "Adjusted heating setpoint"
     annotation (Placement(transformation(extent={{140,240},{160,260}})));
   Buildings.Controls.OBC.CDL.Reals.Add add2 "Adjusted cooling setpoint"
@@ -418,12 +415,6 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Switch swi1
     "Switch between occupied and unoccupied heating setpoint"
     annotation (Placement(transformation(extent={{-300,440},{-280,460}})));
-  Buildings.Controls.OBC.CDL.Reals.Switch swi2
-    "Adjustment shall only affect occupied set point"
-    annotation (Placement(transformation(extent={{-120,360},{-100,340}})));
-  Buildings.Controls.OBC.CDL.Reals.Switch swi3
-    "Setpoint can only be adjusted in occupied mode"
-    annotation (Placement(transformation(extent={{220,260},{240,240}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi4
     "If there is no cooling adjustment, zero adjust"
     annotation (Placement(transformation(extent={{-280,320},{-260,340}})));
@@ -545,6 +536,33 @@ protected
     annotation (Placement(transformation(extent={{160,-140},{180,-120}})));
   Buildings.Controls.OBC.CDL.Logical.Not winOpe if have_winSen "Window is open"
     annotation (Placement(transformation(extent={{-380,-420},{-360,-400}})));
+  Buildings.Controls.OBC.CDL.Logical.Not demLimAct
+    "True if demand limit is active"
+    annotation (Placement(transformation(extent={{190,-20},{210,0}})));
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant conFalIni(
+    final k=false) "Constant false"
+    annotation (Placement(transformation(extent={{-260,20},{-240,40}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch latDemEdg
+    "True after first post-initialization demand limit onset"
+    annotation (Placement(transformation(extent={{-190,20},{-170,40}})));
+  Buildings.Controls.OBC.CDL.Discrete.TriggeredMax iniCooAdj
+    "Hold initial cooling setpoint adjustment"
+    annotation (Placement(transformation(extent={{-230,360},{-210,380}})));
+  Buildings.Controls.OBC.CDL.Discrete.TriggeredMax iniHeaAdj
+    "Hold initial heating setpoint adjustment"
+    annotation (Placement(transformation(extent={{110,280},{130,300}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiCooFre
+    "Select post-initialization or initial frozen cooling adjustment"
+    annotation (Placement(transformation(extent={{-230,320},{-210,340}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiHeaFre
+    "Select post-initialization or initial frozen heating adjustment"
+    annotation (Placement(transformation(extent={{110,200},{130,220}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiCooAdj
+    "Select live or frozen cooling setpoint adjustment"
+    annotation (Placement(transformation(extent={{-230,290},{-210,310}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiHeaAdj
+    "Select live or frozen heating setpoint adjustment"
+    annotation (Placement(transformation(extent={{110,240},{130,260}})));
 equation
   connect(uOpeMod, intEqu.u1)
     annotation (Line(points={{-440,630},{-320,630},{-320,610},{-302,610}},
@@ -564,13 +582,13 @@ equation
   connect(conInt2.y, intEqu2.u2)
     annotation (Line(points={{-158,580},{-140,580},{-140,582},{-122,582}},
       color={255,127,0}));
-  connect(TOccCooSet, swi.u1) annotation (Line(points={{-440,530},{-360,530},{-360,
+  connect(swi17.y, swi.u1) annotation (Line(points={{-158,-540},{-360,-540},{-360,
           538},{-302,538}}, color={0,0,127}));
-  connect(TUnoCooSet, swi.u3) annotation (Line(points={{-440,490},{-360,490},{-360,
+  connect(swi9.y, swi.u3) annotation (Line(points={{122,-540},{-350,-540},{-350,
           522},{-302,522}}, color={0,0,127}));
-  connect(TOccHeaSet, swi1.u1) annotation (Line(points={{-440,450},{-360,450},{-360,
+  connect(swi18.y, swi1.u1) annotation (Line(points={{-158,-600},{-356,-600},{-356,
           458},{-302,458}}, color={0,0,127}));
-  connect(TUnoHeaSet, swi1.u3) annotation (Line(points={{-440,410},{-360,410},{-360,
+  connect(swi8.y, swi1.u3) annotation (Line(points={{122,-600},{-346,-600},{-346,
           442},{-302,442}}, color={0,0,127}));
   connect(or9.y, swi.u2)
     annotation (Line(points={{2,610},{20,610},{20,560},{-320,560},{-320,530},
@@ -589,33 +607,58 @@ equation
   connect(con.y, swi4.u3)
     annotation (Line(points={{-318,290},{-300,290},{-300,322},{-282,322}},
       color={0,0,127}));
-  connect(swi4.y, add2.u2)
-    annotation (Line(points={{-258,330},{-220,330},{-220,344},{-202,344}},
-      color={0,0,127}));
-  connect(swi.y, add2.u1)
-    annotation (Line(points={{-278,530},{-220,530},{-220,356},{-202,356}},
-      color={0,0,127}));
-  connect(add2.y, swi2.u1)
-    annotation (Line(points={{-178,350},{-160,350},{-160,342},{-122,342}},
-      color={0,0,127}));
-  connect(swi.y, swi2.u3)
-    annotation (Line(points={{-278,530},{-220,530},{-220,380},{-160,380},{-160,358},
-          {-122,358}}, color={0,0,127}));
-  connect(swi6.y, add1.u2)
-    annotation (Line(points={{102,250},{120,250},{120,244},{138,244}},
-      color={0,0,127}));
-  connect(add1.y, swi3.u1)
-    annotation (Line(points={{162,250},{180,250},{180,242},{218,242}},
-      color={0,0,127}));
-  connect(swi1.y, add1.u1)
-    annotation (Line(points={{-278,450},{120,450},{120,256},{138,256}},
-      color={0,0,127}));
-  connect(swi1.y, swi3.u3)
-    annotation (Line(points={{-278,450},{120,450},{120,280},{180,280},{180,258},
-          {218,258}}, color={0,0,127}));
-  connect(intEqu2.y, swi3.u2)
-    annotation (Line(points={{-98,590},{-60,590},{-60,380},{200,380},{200,250},{
-          218,250}}, color={255,0,255}));
+  connect(or5.y, demLimAct.u)
+    annotation (Line(points={{182,-10},{188,-10}}, color={255,0,255}));
+  connect(demLimAct.y, edg.u)
+    annotation (Line(points={{212,-10},{216,-10},{216,10},{-222,0}}, color={255,0,255}));
+  connect(edg.y, latDemEdg.u)
+    annotation (Line(points={{-198,0},{-194,34},{-192,34}}, color={255,0,255}));
+  connect(conFalIni.y, latDemEdg.clr)
+    annotation (Line(points={{-238,30},{-192,26}}, color={255,0,255}));
+  connect(conFalIni.y, iniCooAdj.trigger)
+    annotation (Line(points={{-238,30},{-220,30},{-220,358}}, color={255,0,255}));
+  connect(conFalIni.y, iniHeaAdj.trigger)
+    annotation (Line(points={{-238,30},{120,30},{120,278}}, color={255,0,255}));
+  connect(swi4.y, iniCooAdj.u)
+    annotation (Line(points={{-258,330},{-240,330},{-240,370},{-232,370}}, color={0,0,127}));
+  connect(swi4.y, cooSetFre.u)
+    annotation (Line(points={{-258,330},{-240,330},{-240,150},{-162,150}}, color={0,0,127}));
+  connect(cooSetFre.y, swiCooFre.u1)
+    annotation (Line(points={{-138,150},{-234,150},{-234,338},{-232,338}}, color={0,0,127}));
+  connect(latDemEdg.y, swiCooFre.u2)
+    annotation (Line(points={{-168,30},{-236,30},{-236,330},{-232,330}}, color={255,0,255}));
+  connect(iniCooAdj.y, swiCooFre.u3)
+    annotation (Line(points={{-208,370},{-204,370},{-204,322},{-232,322}}, color={0,0,127}));
+  connect(swi4.y, swiCooAdj.u1)
+    annotation (Line(points={{-258,330},{-240,330},{-240,308},{-232,308}}, color={0,0,127}));
+  connect(or5.y, swiCooAdj.u2)
+    annotation (Line(points={{182,-10},{-238,-10},{-238,300},{-232,300}}, color={255,0,255}));
+  connect(swiCooFre.y, swiCooAdj.u3)
+    annotation (Line(points={{-208,330},{-204,330},{-204,292},{-232,292}}, color={0,0,127}));
+  connect(swiCooAdj.y, add2.u2)
+    annotation (Line(points={{-208,300},{-204,300},{-204,344},{-202,344}}, color={0,0,127}));
+  connect(TOccCooSet, add2.u1)
+    annotation (Line(points={{-440,530},{-220,530},{-220,356},{-202,356}}, color={0,0,127}));
+  connect(swi6.y, iniHeaAdj.u)
+    annotation (Line(points={{102,250},{106,250},{106,290},{108,290}}, color={0,0,127}));
+  connect(swi6.y, heaSetFre.u)
+    annotation (Line(points={{102,250},{106,250},{106,-70},{-162,-70}}, color={0,0,127}));
+  connect(heaSetFre.y, swiHeaFre.u1)
+    annotation (Line(points={{-138,-70},{104,-70},{104,218},{108,218}}, color={0,0,127}));
+  connect(latDemEdg.y, swiHeaFre.u2)
+    annotation (Line(points={{-168,30},{102,30},{102,210},{108,210}}, color={255,0,255}));
+  connect(iniHeaAdj.y, swiHeaFre.u3)
+    annotation (Line(points={{132,290},{134,290},{134,202},{108,202}}, color={0,0,127}));
+  connect(swi6.y, swiHeaAdj.u1)
+    annotation (Line(points={{102,250},{106,250},{106,258},{108,258}}, color={0,0,127}));
+  connect(or5.y, swiHeaAdj.u2)
+    annotation (Line(points={{182,-10},{100,-10},{100,250},{108,250}}, color={255,0,255}));
+  connect(swiHeaFre.y, swiHeaAdj.u3)
+    annotation (Line(points={{132,210},{134,210},{134,242},{108,242}}, color={0,0,127}));
+  connect(swiHeaAdj.y, add1.u2)
+    annotation (Line(points={{132,250},{136,250},{136,244},{138,244}}, color={0,0,127}));
+  connect(TOccHeaSet, add1.u1)
+    annotation (Line(points={{-440,450},{120,450},{120,256},{138,256}}, color={0,0,127}));
   connect(uCooDemLimLev, intGreThr.u)
     annotation (Line(points={{-440,130},{-360,130},{-360,-10},{-342,-10}},
       color={255,127,0}));
@@ -627,9 +670,6 @@ equation
       color={255,0,255}));
   connect(intGreThr.y, or2.u1)
     annotation (Line(points={{-318,-10},{-300,-10},{-300,-30},{-282,-30}},
-      color={255,0,255}));
-  connect(or2.y, edg.u)
-    annotation (Line(points={{-258,-30},{-240,-30},{-240,0},{-222,0}},
       color={255,0,255}));
   connect(intEqu3.y, booToRea.u)
     annotation (Line(points={{-78,110},{-42,110}}, color={255,0,255}));
@@ -666,14 +706,14 @@ equation
   connect(booToRea.y, pro.u2)
     annotation (Line(points={{-18,110},{0,110},{0,92},{70,92},{70,104},{78,104}},
       color={0,0,127}));
-  connect(cooSetFre.y, addPar2.u)
-    annotation (Line(points={{-138,150},{-100,150},{-100,132},{20,132},{20,110},
+  connect(swi.y, addPar2.u)
+    annotation (Line(points={{-278,530},{-100,530},{-100,132},{20,132},{20,110},
           {38,110}}, color={0,0,127}));
-  connect(cooSetFre.y, addPar1.u)
-    annotation (Line(points={{-138,150},{-100,150},{-100,132},{20,132},{20,70},{
+  connect(swi.y, addPar1.u)
+    annotation (Line(points={{-278,530},{-100,530},{-100,132},{20,132},{20,70},{
           38,70}}, color={0,0,127}));
-  connect(cooSetFre.y, addPar3.u)
-    annotation (Line(points={{-138,150},{-100,150},{-100,132},{20,132},{20,30},{
+  connect(swi.y, addPar3.u)
+    annotation (Line(points={{-278,530},{-100,530},{-100,132},{20,132},{20,30},{
           38,30}}, color={0,0,127}));
   connect(booToRea1.y, pro1.u2)
     annotation (Line(points={{-18,70},{0,70},{0,52},{72,52},{72,64},{78,64}},
@@ -684,8 +724,8 @@ equation
   connect(addPar2.y, pro.u1)
     annotation (Line(points={{62,110},{70,110},{70,116},{78,116}},
       color={0,0,127}));
-  connect(cooSetFre.y, pro6.u2)
-    annotation (Line(points={{-138,150},{-100,150},{-100,132},{70,132},{70,144},
+  connect(swi.y, pro6.u2)
+    annotation (Line(points={{-278,530},{-100,530},{-100,132},{70,132},{70,144},
           {78,144}}, color={0,0,127}));
   connect(booToRea6.y, pro6.u1)
     annotation (Line(points={{62,150},{70,150},{70,156},{78,156}},
@@ -738,17 +778,17 @@ equation
   connect(booToRea7.y, pro7.u1)
     annotation (Line(points={{62,-70},{70,-70},{70,-64},{78,-64}},
       color={0,0,127}));
-  connect(heaSetFre.y, pro7.u2)
-    annotation (Line(points={{-138,-70},{-100,-70},{-100,-88},{70,-88},{70,-76},
+  connect(swi1.y, pro7.u2)
+    annotation (Line(points={{-278,450},{-100,450},{-100,-88},{70,-88},{70,-76},
           {78,-76}}, color={0,0,127}));
-  connect(heaSetFre.y, addPar6.u)
-    annotation (Line(points={{-138,-70},{-100,-70},{-100,-88},{20,-88},{20,-110},
+  connect(swi1.y, addPar6.u)
+    annotation (Line(points={{-278,450},{-100,450},{-100,-88},{20,-88},{20,-110},
           {38,-110}}, color={0,0,127}));
-  connect(heaSetFre.y, addPar5.u)
-    annotation (Line(points={{-138,-70},{-100,-70},{-100,-88},{20,-88},{20,-150},
+  connect(swi1.y, addPar5.u)
+    annotation (Line(points={{-278,450},{-100,450},{-100,-88},{20,-88},{20,-150},
           {38,-150}}, color={0,0,127}));
-  connect(heaSetFre.y, addPar4.u)
-    annotation (Line(points={{-138,-70},{-100,-70},{-100,-88},{20,-88},{20,-190},
+  connect(swi1.y, addPar4.u)
+    annotation (Line(points={{-278,450},{-100,450},{-100,-88},{20,-88},{20,-190},
           {38,-190}}, color={0,0,127}));
   connect(addPar6.y, pro3.u1)
     annotation (Line(points={{62,-110},{70,-110},{70,-104},{78,-104}},
@@ -780,47 +820,44 @@ equation
   connect(or5.y, swi11.u2)
     annotation (Line(points={{182,-10},{200,-10},{200,-130},{218,-130}},
       color={255,0,255}));
-  connect(swi2.y, cooSetFre.u)
-    annotation (Line(points={{-98,350},{-80,350},{-80,180},{-180,180},{-180,150},
-          {-162,150}}, color={0,0,127}));
-  connect(swi2.y, swi10.u1)
-    annotation (Line(points={{-98,350},{-80,350},{-80,180},{200,180},{200,98},
+  connect(swi.y, swi10.u1)
+    annotation (Line(points={{-278,530},{-80,530},{-80,180},{200,180},{200,98},
       {218,98}}, color={0,0,127}));
-  connect(swi3.y, heaSetFre.u)
-    annotation (Line(points={{242,250},{260,250},{260,186},{-186,186},{-186,-70},
-          {-162,-70}}, color={0,0,127}));
-  connect(swi3.y, swi11.u1)
-    annotation (Line(points={{242,250},{260,250},{260,186},{-186,186},{-186,-48},
+  connect(swi1.y, swi11.u1)
+    annotation (Line(points={{-278,450},{-186,450},{-186,-48},
           {208,-48},{208,-122},{218,-122}}, color={0,0,127}));
   connect(u1Occ, not4.u)
     annotation (Line(points={{-440,-270},{-342,-270}}, color={255,0,255}));
   connect(conTru.y, not4.u)
     annotation (Line(points={{-358,-350},{-350,-350},{-350,-270},{-342,-270}},
       color={255,0,255}));
+  connect(u1Occ, popTim.u)
+    annotation (Line(points={{-440,-270},{-400,-270},{-400,-310},{-222,-310}}, color={255,0,255}));
+  connect(conTru.y, popTim.u)
+    annotation (Line(points={{-358,-350},{-350,-350},{-350,-310},{-222,-310}},
+      color={255,0,255}));
   connect(and10.y, tim.u)
     annotation (Line(points={{-258,-270},{-222,-270}}, color={255,0,255}));
-  connect(truHol.y, edg1.u)
-    annotation (Line(points={{-78,-270},{-42,-270}}, color={255,0,255}));
-  connect(edg1.y, cooSetSam.trigger)
-    annotation (Line(points={{-18,-270},{0,-270},{0,-288},{50,-288},{50,-282}},
-      color={255,0,255}));
-  connect(edg1.y, heaSetSam.trigger)
-    annotation (Line(points={{-18,-270},{0,-270},{0,-330},{50,-330},{50,-322}},
-      color={255,0,255}));
-  connect(cooSetSam.y, cooSetInc.u)
-    annotation (Line(points={{62,-270},{98,-270}}, color={0,0,127}));
-  connect(heaSetSam.y, heaSetDec.u)
-    annotation (Line(points={{62,-310},{98,-310}}, color={0,0,127}));
+  connect(not5.y, clrUnp.u1)
+    annotation (Line(points={{-258,-390},{-170,-390},{-170,-306},{-162,-306}}, color={255,0,255}));
+  connect(popTim.passed, clrUnp.u2)
+    annotation (Line(points={{-198,-318},{-162,-318}}, color={255,0,255}));
+  connect(clrUnp.y, unpLat.clr)
+    annotation (Line(points={{-138,-310},{-110,-310},{-110,-276},{-102,-276}}, color={255,0,255}));
+  connect(swi10.y, cooSetInc.u)
+    annotation (Line(points={{242,90},{264,90},{264,-244},{84,-244},{84,-270},{98,-270}}, color={0,0,127}));
+  connect(swi11.y, heaSetDec.u)
+    annotation (Line(points={{242,-130},{260,-130},{260,-240},{80,-240},{80,-310},{98,-310}}, color={0,0,127}));
   connect(cooSetInc.y, swi12.u1)
     annotation (Line(points={{122,-270},{136,-270},{136,-262},{158,-262}},
       color={0,0,127}));
   connect(heaSetDec.y, swi13.u1)
     annotation (Line(points={{122,-310},{136,-310},{136,-302},{158,-302}},
       color={0,0,127}));
-  connect(truHol.y, swi12.u2)
+  connect(unpLat.y, swi12.u2)
     annotation (Line(points={{-78,-270},{-60,-270},{-60,-250},{140,-250},{140,-270},
           {158,-270}},  color={255,0,255}));
-  connect(truHol.y, swi13.u2)
+  connect(unpLat.y, swi13.u2)
     annotation (Line(points={{-78,-270},{-60,-270},{-60,-250},{140,-250},{140,-310},
           {158,-310}}, color={255,0,255}));
   connect(swi11.y, swi13.u3)
@@ -835,12 +872,6 @@ equation
   connect(not4.y, and10.u2)
     annotation (Line(points={{-318,-270},{-308,-270},{-308,-278},{-282,-278}},
       color={255,0,255}));
-  connect(swi11.y, heaSetSam.u)
-    annotation (Line(points={{242,-130},{260,-130},{260,-240},{20,-240},{20,-310},
-          {38,-310}}, color={0,0,127}));
-  connect(swi10.y, cooSetSam.u)
-    annotation (Line(points={{242,90},{264,90},{264,-244},{24,-244},{24,-270},{38,
-          -270}}, color={0,0,127}));
   connect(have_occSenCon.y, swi20.u2)
     annotation (Line(points={{182,-350},{200,-350},{200,-270},{218,-270}},
       color={255,0,255}));
@@ -914,11 +945,10 @@ equation
   connect(conFal.y, swi15.u2)
     annotation (Line(points={{-358,-470},{-340,-470},{-340,-410},{-260,-410},{-260,
           -432},{-80,-432},{-80,-450},{-62,-450}}, color={255,0,255}));
-  connect(swi22.y, cooSetLim.u)
-    annotation (Line(points={{122,-450},{136,-450},{136,-500},{-260,-500},{-260,
-          -520},{-242,-520}}, color={0,0,127}));
-  connect(swi21.y, heaSetLim.u)
-    annotation (Line(points={{182,-470},{200,-470},{200,-496},{-264,-496},{-264,
+  connect(add2.y, cooSetLim.u)
+    annotation (Line(points={{-178,350},{-260,350},{-260,-520},{-242,-520}}, color={0,0,127}));
+  connect(add1.y, heaSetLim.u)
+    annotation (Line(points={{162,250},{200,250},{200,-496},{-264,-496},{-264,
           -580},{-242,-580}}, color={0,0,127}));
   connect(cooSetLim.y, swi17.u1)
     annotation (Line(points={{-218,-520},{-192,-520},{-192,-532},{-182,-532}},
@@ -926,58 +956,54 @@ equation
   connect(heaSetLim.y, swi18.u1)
     annotation (Line(points={{-218,-580},{-192,-580},{-192,-592},{-182,-592}},
       color={0,0,127}));
-  connect(swi22.y, swi17.u3)
-    annotation (Line(points={{122,-450},{136,-450},{136,-500},{-198,-500},{-198,
-          -548},{-182,-548}}, color={0,0,127}));
-  connect(swi21.y, swi18.u3)
-    annotation (Line(points={{182,-470},{200,-470},{200,-496},{-204,-496},{-204,
-          -608},{-182,-608}}, color={0,0,127}));
-  connect(intEqu2.y, swi17.u2)
-    annotation (Line(points={{-98,590},{-60,590},{-60,380},{280,380},{280,-220},
-          {-300,-220},{-300,-540},{-182,-540}}, color={255,0,255}));
-  connect(intEqu2.y, swi18.u2)
-    annotation (Line(points={{-98,590},{-60,590},{-60,380},{280,380},{280,-220},
-          {-300,-220},{-300,-600},{-182,-600}}, color={255,0,255}));
-  connect(swi17.y, les.u1)
-    annotation (Line(points={{-158,-540},{18,-540}}, color={0,0,127}));
+  connect(TOccCooSet, swi17.u3)
+    annotation (Line(points={{-440,530},{-198,530},{-198,-548},{-182,-548}}, color={0,0,127}));
+  connect(TOccHeaSet, swi18.u3)
+    annotation (Line(points={{-440,450},{-204,450},{-204,-608},{-182,-608}}, color={0,0,127}));
+  connect(cooSetAdjCon.y, swi17.u2)
+    annotation (Line(points={{-318,330},{-300,330},{-300,-540},{-182,-540}}, color={255,0,255}));
+  connect(heaSetAdjCon.y, swi18.u2)
+    annotation (Line(points={{-38,250},{-300,250},{-300,-600},{-182,-600}}, color={255,0,255}));
+  connect(TUnoCooSet, les.u1)
+    annotation (Line(points={{-440,490},{-400,490},{-400,-540},{18,-540}}, color={0,0,127}));
+  connect(swi17.y, les.u2)
+    annotation (Line(points={{-158,-540},{0,-540},{0,-548},{18,-548}}, color={0,0,127}));
   connect(les.y, swi9.u2)
     annotation (Line(points={{42,-540},{98,-540}}, color={255,0,255}));
-  connect(swi18.y, gre.u1)
-    annotation (Line(points={{-158,-600},{18,-600}}, color={0,0,127}));
+  connect(TUnoHeaSet, gre.u1)
+    annotation (Line(points={{-440,410},{-406,410},{-406,-600},{18,-600}}, color={0,0,127}));
+  connect(swi18.y, gre.u2)
+    annotation (Line(points={{-158,-600},{0,-600},{0,-608},{18,-608}}, color={0,0,127}));
   connect(gre.y, swi8.u2)
     annotation (Line(points={{42,-600},{98,-600}}, color={255,0,255}));
   connect(swi17.y, swi9.u1)
     annotation (Line(points={{-158,-540},{-100,-540},{-100,-520},{80,-520},{80,-532},
-          {98,-532}},       color={0,0,127}));
+          {98,-532}}, color={0,0,127}));
   connect(swi18.y, swi8.u1)
     annotation (Line(points={{-158,-600},{-100,-600},{-100,-580},{80,-580},{80,-592},
           {98,-592}}, color={0,0,127}));
-  connect(TUnoCooSet, les.u2) annotation (Line(points={{-440,490},{-400,490},{-400,
-          -560},{0,-560},{0,-548},{18,-548}}, color={0,0,127}));
   connect(TUnoCooSet, swi9.u3) annotation (Line(points={{-440,490},{-400,490},{-400,
           -560},{80,-560},{80,-548},{98,-548}}, color={0,0,127}));
-  connect(TUnoHeaSet, gre.u2) annotation (Line(points={{-440,410},{-406,410},{-406,
-          -620},{0,-620},{0,-608},{18,-608}}, color={0,0,127}));
   connect(TUnoHeaSet, swi8.u3) annotation (Line(points={{-440,410},{-406,410},{-406,
           -620},{80,-620},{80,-608},{98,-608}}, color={0,0,127}));
-  connect(swi9.y, addPar.u)
-    annotation (Line(points={{122,-540},{140,-540},{140,-580},{158,-580}},
+  connect(swi22.y, addPar.u)
+    annotation (Line(points={{122,-450},{140,-450},{140,-580},{158,-580}},
       color={0,0,127}));
   connect(gre2.y, swi7.u2)
     annotation (Line(points={{242,-580},{278,-580}}, color={255,0,255}));
-  connect(swi8.y, gre2.u1) annotation (Line(points={{122,-600},{206,-600},{206,-580},
+  connect(swi21.y, gre2.u1) annotation (Line(points={{182,-470},{206,-470},{206,-580},
           {218,-580}}, color={0,0,127}));
   connect(addPar.y, gre2.u2) annotation (Line(points={{182,-580},{200,-580},{200,
           -588},{218,-588}}, color={0,0,127}));
-  connect(swi8.y, swi7.u3)
-    annotation (Line(points={{122,-600},{260,-600},{260,-588},{278,-588}},
+  connect(swi21.y, swi7.u3)
+    annotation (Line(points={{182,-470},{260,-470},{260,-588},{278,-588}},
       color={0,0,127}));
   connect(addPar.y, swi7.u1)
     annotation (Line(points={{182,-580},{200,-580},{200,-560},{260,-560},{260,-572},
-          {278,-572}},        color={0,0,127}));
+          {278,-572}}, color={0,0,127}));
   connect(swi7.y, THeaSet) annotation (Line(points={{302,-580},{320,-580},{320,-100},
           {360,-100}}, color={0,0,127}));
-  connect(swi9.y, TCooSet) annotation (Line(points={{122,-540},{300,-540},{300,0},
+  connect(swi22.y, TCooSet) annotation (Line(points={{122,-450},{300,-450},{300,0},
           {360,0}}, color={0,0,127}));
   connect(reaToInt.y, yAla)
     annotation (Line(points={{182,-390},{360,-390}}, color={255,127,0}));
@@ -1009,10 +1035,8 @@ equation
           -136},{158,-136}}, color={0,0,127}));
   connect(add8.y, swi11.u3) annotation (Line(points={{182,-130},{190,-130},{190,
           -138},{218,-138}}, color={0,0,127}));
-  connect(or9.y, swi2.u2) annotation (Line(points={{2,610},{20,610},{20,400},{-140,
-          400},{-140,350},{-122,350}}, color={255,0,255}));
-  connect(tim.passed, truHol.u) annotation (Line(points={{-198,-278},{-160,-278},
-          {-160,-270},{-102,-270}}, color={255,0,255}));
+  connect(tim.passed, unpLat.u) annotation (Line(points={{-198,-278},{-160,-278},
+          {-160,-266},{-102,-266}}, color={255,0,255}));
   connect(cooSetAdj, swi4.u1) annotation (Line(points={{-440,310},{-360,310},{-360,
           350},{-300,350},{-300,338},{-282,338}}, color={0,0,127}));
   connect(heaSetAdjCon.y, swi6.u2)
@@ -1380,6 +1404,14 @@ shall prevail in order from highest to lowest priority.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected setpoint limit hierarchy, unoccupied setpoint bounds, demand-limit
+local adjustment freezing and initialization, local heating adjustment mode gating,
+and occupancy sensor unpopulated setback timing.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 3, 2020, by Jianjun Hu:<br/>
 Upgraded according to G36 official release.

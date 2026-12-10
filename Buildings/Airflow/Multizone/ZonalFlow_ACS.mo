@@ -36,7 +36,9 @@ equation
 //    + "\n rho_nominal            = " + String(rho_default));
   end when;
   V_flow = V * ACS;
-  m_flow / V_flow = if useDefaultProperties then rho_default else (Medium.density(sta_a1_inflow) + Medium.density(sta_a2_inflow))/2;
+  m_flow = V_flow * (if useDefaultProperties
+    then rho_default
+    else (Medium.density(sta_a1_inflow) + Medium.density(sta_a2_inflow))/2);
   // assign variable in base class
   port_a1.m_flow = m_flow;
   port_a2.m_flow = m_flow;
@@ -63,6 +65,12 @@ where <code>ACS</code> is an input and the volume <code>V</code> is a parameter.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Rewrote equation for <code>m_flow</code> to avoid division by zero when <code>ACS</code> is zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 18, 2014, by Michael Wetter:<br/>
 Removed parameter <code>forceErrorControlOnFlow</code> as it was not used.

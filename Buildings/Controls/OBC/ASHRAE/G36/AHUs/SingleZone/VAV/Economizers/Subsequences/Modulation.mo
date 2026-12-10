@@ -115,12 +115,25 @@ block Modulation "Outdoor and return air damper position modulation sequence for
     annotation (Placement(transformation(extent={{-100,70},{-80,90}})));
 
 protected
+  final parameter Real uMaxLim(
+    final unit="1") = min(
+      if have_heaCoi then 1 - 1e-4 else 1,
+      max(uMin + 1e-4, uMax))
+    "Regularized upper control loop signal limit to avoid zero-span interpolation";
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant outDamMinLimSig(
     final k=uMin) "Minimal control loop signal for the outdoor air damper"
     annotation (Placement(transformation(extent={{-60,-88},{-40,-68}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant retDamMaxLimSig(
-    final k=uMax) "Maximal control loop signal for the return air damper"
+    final k=uMaxLim) "Maximal control loop signal for the return air damper"
     annotation (Placement(transformation(extent={{-60,-34},{-40,-14}})));
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant valLim(
+    final k=(uMax > uMin) and (not have_heaCoi or uMax < 1))
+    "Check validity of controller output limits"
+    annotation (Placement(transformation(extent={{-60,-114},{-40,-94}})));
+  Buildings.Controls.OBC.CDL.Utilities.Assert assMes(
+    final message="Warning: Limits must satisfy uMin < uMax, and uMax < 1 when have_heaCoi is true.")
+    "Warning when controller output limits are degenerate"
+    annotation (Placement(transformation(extent={{-26,-114},{-6,-94}})));
 
   Buildings.Controls.OBC.CDL.Reals.Line outDamPos(
     final limitBelow=true,
@@ -207,6 +220,8 @@ equation
     annotation (Line(points={{46,-40},{130,-40}}, color={0,0,127}));
   connect(u1SupFan, uTSup.trigger) annotation (Line(points={{-140,-110},{-96,-110},
           {-96,68}}, color={255,0,255}));
+  connect(valLim.y, assMes.u)
+    annotation (Line(points={{-38,-104},{-28,-104}}, color={255,0,255}));
 
 annotation (
     defaultComponentName = "mod",
@@ -315,6 +330,12 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/SingleZ
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Regularized <code>uMax</code> in <code>retDamMaxLimSig</code> and added <code>assMes</code> to prevent division by zero in <code>Line</code> blocks when <code>uMin</code> equals <code>uMax</code> or when <code>uMax</code> equals 1 with <code>have_heaCoi</code> enabled.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 29, 2019, by Kun Zhang:<br/>
 Reimplemented economizer modulation control sequence.

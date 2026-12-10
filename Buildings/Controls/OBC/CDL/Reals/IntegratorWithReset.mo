@@ -78,17 +78,25 @@ equation
 Block that outputs
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-y(t) = y<sub>start</sub> + &int;<sub>t<sub>0</sub></sub><sup>t</sup> u(s) ds.
+y(t) = y(t<sub>0</sub>) + k &int;<sub>t<sub>0</sub></sub><sup>t</sup> u(s) ds,
 </p>
 <p>
+where <i>t<sub>0</sub></i> is initially the simulation start time with
+<i>y(t<sub>0</sub>)</i> equal to <code>y_start</code>.
 Whenever the input signal <code>trigger</code> changes from <code>false</code>
-to <code>true</code>,
-the integrator is reset by setting <i>y<sub>start</sub></i>
-to the value of the input signal <code>y_reset_in</code>.
+to <code>true</code> at time <i>t<sub>r</sub></i>,
+the integrator is reset by setting <i>t<sub>0</sub> = t<sub>r</sub></i> and
+<i>y(t<sub>0</sub>)</i> to the value of the input signal <code>y_reset_in</code>.
 </p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected integral equation and reset description for <code>k</code> and <code>y_reset_in</code> in the documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 8, 2023, by Michael Wetter:<br/>
 Updated documentation.

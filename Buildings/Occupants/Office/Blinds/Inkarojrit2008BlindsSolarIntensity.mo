@@ -46,7 +46,7 @@ initial equation
     localSeed = localSeed,
     globalSeed = globalSeed);
 
-    blindState = 0;
+    blindState = if occ then 0 else 1;
     p = 0;
     ran = false;
 
@@ -55,8 +55,11 @@ equation
     when sampleTrigger then
       (ran, state) = Buildings.Occupants.BaseClasses.binaryVariableGeneration(p, stateIn=pre(state));
       if occ then
-        p = 1 - Modelica.Math.exp(A1*Modelica.Math.log10(H) + A2*LSen + B)/(
-          Modelica.Math.exp(A1*Modelica.Math.log10(H) + A2*LSen + B) + 1);
+        p = if noEvent(H > Modelica.Constants.small) then
+          1/(1 + Modelica.Math.exp(min(500, -(A1*Modelica.Math.log10(
+            max(Modelica.Constants.small, H)) + A2*LSen + B))))
+          else (if A1 > 0 then 0 elseif A1 < 0 then 1
+            else 1/(1 + Modelica.Math.exp(min(500, -(A2*LSen + B)))));
         if ran then
           blindState = 1;
         else
@@ -99,6 +102,12 @@ from 113 naturally ventilated buildings.
 </html>",
   revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected inverted blind-lowering probability <code>p</code>, guarded <code>log10</code> against non-positive <code>H</code>, and initialized <code>blindState</code> consistently when unoccupied.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

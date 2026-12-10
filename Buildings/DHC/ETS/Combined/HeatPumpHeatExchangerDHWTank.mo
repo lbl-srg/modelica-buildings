@@ -31,7 +31,7 @@ model HeatPumpHeatExchangerDHWTank
     annotation (Placement(transformation(extent={{30,24},{50,44}})));
   parameter Buildings.DHC.Loads.HotWater.Data.GenericDomesticHotWaterWithHeatExchanger
     datWatHea "Performance data"
-    annotation (Placement(transformation(extent={{36,48},{48,60}})));
+    annotation (Dialog(enable=have_hotWat), Placement(transformation(extent={{36,48},{48,60}})));
   Buildings.DHC.Loads.HotWater.ThermostaticMixingValve theMixVal(
     redeclare package Medium = MediumBui,
     mMix_flow_nominal=QHotWat_flow_nominal/cpBui_default/(THotWatSup_nominal - TColWat_nominal))
@@ -40,14 +40,41 @@ model HeatPumpHeatExchangerDHWTank
     annotation (Placement(transformation(extent={{-20,50},{-40,72}})));
   Buildings.DHC.ETS.BaseClasses.Junction dcwSpl(
       redeclare final package Medium = MediumBui, final m_flow_nominal=
-        datWatHea.mDom_flow_nominal*{1,-1,-1})
-                                             "Splitter for domestic cold water"
+        datWatHea.mDom_flow_nominal*{1,-1,-1}) if have_hotWat
+      "Splitter for domestic cold water"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={-10,0})));
   Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai(
-    k=1/QHotWat_flow_nominal) if have_hotWat
+    final k(final unit="W/K")=cpBui_default*theMixVal.mMix_flow_nominal,
+    u(final unit="K"),
+    y(final unit="W")) if have_hotWat
+    "Nominal heat flow rate per unit temperature difference"
+    annotation (Placement(transformation(extent={{-120,50},{-100,70}})));
+protected
+  Buildings.Controls.OBC.CDL.Reals.Subtract delT(
+    u1(final unit="K", displayUnit="degC"),
+    u2(final unit="K", displayUnit="degC"),
+    y(final unit="K")) if have_hotWat
+    "Temperature difference across domestic hot water draw"
+    annotation (Placement(transformation(extent={{-180,50},{-160,70}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant dTSma(
+    final k(final unit="K")=0.1,
+    y(final unit="K")) if have_hotWat
+    "Minimum temperature difference to avoid division by zero"
+    annotation (Placement(transformation(extent={{-180,20},{-160,40}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxDelT(
+    u1(final unit="K"),
+    u2(final unit="K"),
+    y(final unit="K")) if have_hotWat
+    "Bounded temperature difference"
+    annotation (Placement(transformation(extent={{-150,50},{-130,70}})));
+  Buildings.Controls.OBC.CDL.Reals.Divide div1(
+    u1(final unit="W"),
+    u2(final unit="W"),
+    y(final unit="1")) if have_hotWat
+    "Normalized mixed water mass flow rate"
     annotation (Placement(transformation(extent={{-80,50},{-60,70}})));
 equation
 
@@ -83,10 +110,21 @@ equation
   connect(THotWatSupSet, theMixVal.TMixSet) annotation (Line(points={{-320,-40},
           {-32,-40},{-32,32},{-6,32},{-6,64},{-14,64},{-14,63.2},{-19,63.2}},
                                                             color={0,0,127}));
-  connect(QReqHotWat_flow, gai.u) annotation (Line(points={{-320,-120},{-288,-120},
-          {-288,60},{-82,60}},
-                         color={0,0,127}));
-  connect(gai.y, theMixVal.yMixSet) annotation (Line(points={{-58,60},{-48,60},
+  connect(THotWatSupSet, delT.u1)
+    annotation (Line(points={{-320,-40},{-200,-40},{-200,66},{-182,66}}, color={0,0,127}));
+  connect(TColWat, delT.u2)
+    annotation (Line(points={{-320,-80},{-196,-80},{-196,54},{-182,54}}, color={0,0,127}));
+  connect(delT.y, maxDelT.u1)
+    annotation (Line(points={{-158,60},{-152,66}}, color={0,0,127}));
+  connect(dTSma.y, maxDelT.u2)
+    annotation (Line(points={{-158,30},{-154,30},{-154,54},{-152,54}}, color={0,0,127}));
+  connect(maxDelT.y, gai.u)
+    annotation (Line(points={{-128,60},{-122,60}}, color={0,0,127}));
+  connect(QReqHotWat_flow, div1.u1) annotation (Line(points={{-320,-120},{-288,-120},
+          {-288,80},{-88,80},{-88,66},{-82,66}}, color={0,0,127}));
+  connect(gai.y, div1.u2)
+    annotation (Line(points={{-98,60},{-90,60},{-90,54},{-82,54}}, color={0,0,127}));
+  connect(div1.y, theMixVal.yMixSet) annotation (Line(points={{-58,60},{-48,60},
           {-48,78},{-6,78},{-6,70},{-12,70},{-12,69.8},{-19,69.8}},
                                                   color={0,0,127}));
   connect(enaSHW.y, proHotWat.uEna) annotation (Line(points={{-118,80},{-108,80},
@@ -126,18 +164,24 @@ Buildings.DHC.ETS.Combined.Subsystems.HeatPumpDHWTank</a>.
 The mass flow rate of water leaving the domestic hot water heat exchanger is computed based on the domestic hot water
 heating load (input <code>QReqHotWat_flow</code>) combined with the operation of a thermostatic
 mixing valve used to mix down the temperature of hot water leaving the domestic hot water heat exchanger
-to the temperature distributed to fixtures (parameter <code>THotWatSup_nominal</code>)
+to the temperature distributed to fixtures (input <code>THotWatSupSet</code>)
 using domestic cold water at the cold water temperature (input <code>TColWat</code>).
 The desired water flow rate leaving the thermostatic mixing valve
 is determined according to the following equation:
 <p align=\"center\" style=\"font-style:italic;\">
-<code>QReqHotWat_flow</code> = m&#775; cp (<code>THotWatSup_nominal</code> - <code>TColWat</code>)
+<code>QReqHotWat_flow</code> = m&#775; cp (<code>THotWatSupSet</code> - <code>TColWat</code>)
 </p>
 </li>
 </ul>
 </html>",
   revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Made <code>dcwSpl</code> conditional on <code>have_hotWat</code> and computed <code>theMixVal.yMixSet</code> from <code>THotWatSupSet</code> and <code>TColWat</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 27, 2024, by David Blum:<br/>
 Update icon.<br/>

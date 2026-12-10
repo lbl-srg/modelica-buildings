@@ -501,6 +501,12 @@ block Controller "Controller for constant-volume series fan-powered terminal uni
     if venStd == Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.California_Title_24
     "Output the minimum outdoor airflow rate setpoint, when using Title 24"
     annotation (Placement(transformation(extent={{-120,120},{-100,140}})));
+protected
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant zerReq(
+    final k=0)
+    if heaCoi <> Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
+    "Zero request when heating coil is not water-based"
+    annotation (Placement(transformation(extent={{160,-120},{180,-100}})));
 equation
   connect(TZon, timSup.TZon) annotation (Line(points={{-260,320},{-222,320},{-222,
           296},{-202,296}}, color={0,0,127}));
@@ -600,6 +606,10 @@ equation
           -153},{212,-153},{212,-90},{260,-90}}, color={255,127,0}));
   connect(sysReq.yHotWatPlaReq, yHotWatPlaReq) annotation (Line(points={{182,
           -158},{218,-158},{218,-130},{260,-130}}, color={255,127,0}));
+  connect(zerReq.y, yHeaValResReq) annotation (Line(points={{182,-110},{212,
+          -110},{212,-90},{260,-90}}, color={255,127,0}));
+  connect(zerReq.y, yHotWatPlaReq) annotation (Line(points={{182,-110},{218,
+          -110},{218,-130},{260,-130}}, color={255,127,0}));
   connect(ala.yLowFloAla, yLowFloAla) annotation (Line(points={{182,-241},{200,
           -241},{200,-170},{260,-170}},
                                   color={255,127,0}));
@@ -627,8 +637,8 @@ equation
                                   color={255,127,0}));
   connect(damVal.y1Fan, setOve.u1Fan) annotation (Line(points={{42,1},{54,1},{54,
           -79},{78,-79}}, color={255,0,255}));
-  connect(damVal.y1Fan, ala.u1FanCom) annotation (Line(points={{42,1},{54,1},{
-          54,-245},{158,-245}},
+  connect(setOve.y1Fan, ala.u1FanCom) annotation (Line(points={{102,-76},{138,
+          -76},{138,-245},{158,-245}},
                              color={255,0,255}));
   connect(damVal.THeaDisSet, ala.TDisSet) annotation (Line(points={{42,11},{58,
           11},{58,-261},{158,-261}},
@@ -938,6 +948,12 @@ Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.SeriesFanCVF.Subsequences.Overri
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected zero fallback requests to <code>yHeaValResReq</code> and <code>yHotWatPlaReq</code> when <code>heaCoi</code> is not water-based, and connected post-override fan command <code>setOve.y1Fan</code> to <code>ala.u1FanCom</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

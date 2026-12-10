@@ -25,7 +25,7 @@ protected
 
 initial equation
   pre(entryTime)=time;
-  pre(passed)=t <= 0;
+  pre(passed)=u and (t <= 0);
 
 equation
   when u then
@@ -139,6 +139,12 @@ the output <code>passed</code> remains <code>false</code>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Initialized <code>pre(passed)</code> to require <code>u</code> to be <code>true</code> when <code>t &le; 0</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 12, 2020, by Michael Wetter:<br/>
 Reformulated to remove dependency to <code>Modelica.Units.SI</code>.<br/>

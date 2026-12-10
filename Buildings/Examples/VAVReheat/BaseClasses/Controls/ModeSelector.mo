@@ -10,7 +10,7 @@ model ModeSelector "Finite State Machine for the operational modes"
     nOut=4) "Unoccupied off mode, no coil protection"
     annotation (Placement(transformation(extent={{-20,20},{0,40}})));
   State unOccNigSetBac(
-    nOut=2,
+    nOut=3,
     mode=Buildings.Examples.VAVReheat.BaseClasses.Controls.OperationModes.unoccupiedNightSetBack,
     nIn=1) "Unoccupied night set back"
     annotation (Placement(transformation(extent={{80,20},{100,40}})));
@@ -25,7 +25,8 @@ model ModeSelector "Finite State Machine for the operational modes"
     "Set point for room air temperature during heating mode";
   parameter Modelica.Units.SI.Temperature TRooSetCooOcc=299.15
     "Set point for room air temperature during cooling mode";
-  Modelica.StateGraph.Transition t1(condition=delTRooOnOff/2 < -TRooMinErrHea.y,
+  Modelica.StateGraph.Transition t1(
+    condition=not occupied.y and (delTRooOnOff/2 < -TRooMinErrHea.y),
     enableTimer=true,
     waitTime=30*60)
     annotation (Placement(transformation(extent={{50,70},{30,90}})));
@@ -50,7 +51,7 @@ model ModeSelector "Finite State Machine for the operational modes"
     annotation (Placement(transformation(extent={{118,20},{138,40}})));
   State occ(
     mode=Buildings.Examples.VAVReheat.BaseClasses.Controls.OperationModes.occupied,
-    nIn=3,
+    nIn=4,
     nOut=1)
     "Occupied mode"
     annotation (Placement(transformation(extent={{60,-100},{80,-80}})));
@@ -58,8 +59,8 @@ model ModeSelector "Finite State Machine for the operational modes"
     annotation (Placement(transformation(extent={{-80,140},{-60,160}})));
   Modelica.Blocks.Math.Feedback TRooMinErrHea "Room control error for heating"
     annotation (Placement(transformation(extent={{-40,170},{-20,190}})));
-  Modelica.StateGraph.Transition t3(condition=TRooMin.y + delTRooOnOff/2 >
-        TRooSetHeaOcc or occupied.y)
+  Modelica.StateGraph.Transition t3(
+    condition=TRooMin.y > TRooSetHeaOcc or occupied.y)
     annotation (Placement(transformation(extent={{10,-100},{30,-80}})));
   Modelica.Blocks.Routing.BooleanPassThrough occupied
     "outputs true if building is occupied"
@@ -71,16 +72,16 @@ model ModeSelector "Finite State Machine for the operational modes"
     mode=Buildings.Examples.VAVReheat.BaseClasses.Controls.OperationModes.unoccupiedPreCool,
     nOut=1) "Pre-cooling mode"
     annotation (Placement(transformation(extent={{-40,-140},{-20,-120}})));
-  Modelica.StateGraph.Transition t7(condition=TRooMin.y - delTRooOnOff/2 <
-        TRooSetCooOcc or occupied.y)
+  Modelica.StateGraph.Transition t7(
+    condition=TRooAve.y < TRooSetCooOcc or occupied.y)
     annotation (Placement(transformation(extent={{10,-140},{30,-120}})));
   Modelica.Blocks.Routing.RealPassThrough TRooAve "Average room temperature"
     annotation (Placement(transformation(extent={{-80,110},{-60,130}})));
   Modelica.Blocks.Sources.BooleanExpression booleanExpression(
-    y=occThrSho.y and (TRooAve.y < TRooSetHeaOcc))
+    y=not occupied.y and occThrSho.y and (TRooAve.y < TRooSetHeaOcc - delTRooOnOff/2))
     "Test that outputs true if room temperature is below occupied heating and system should be switched on soon"
     annotation (Placement(transformation(extent={{-204,-226},{-100,-192}})));
-  PreCoolingStarter preCooSta(TRooSetCooOcc=TRooSetCooOcc)
+  PreCoolingStarter preCooSta(TRooSetCooOcc=TRooSetCooOcc + delTRooOnOff/2)
     "Model to start pre-cooling"
     annotation (Placement(transformation(extent={{-140,-160},{-120,-140}})));
   Modelica.StateGraph.TransitionWithSignal t9
@@ -116,6 +117,10 @@ model ModeSelector "Finite State Machine for the operational modes"
   Modelica.Blocks.Math.BooleanToInteger modIni(integerTrue=Integer(Buildings.Examples.VAVReheat.BaseClasses.Controls.OperationModes.unoccupiedOff))
     "Initial operation mode"
     annotation (Placement(transformation(extent={{-160,10},{-180,30}})));
+protected
+  Modelica.StateGraph.Transition t10(condition=occupied.y)
+    "Transition from night setback to occupied mode"
+    annotation (Placement(transformation(extent={{98,-30},{118,-10}})));
 equation
   connect(start.outPort, unOccOff.inPort[1]) annotation (Line(
       points={{-38.5,30},{-29.75,30},{-29.75,30.6667},{-21,30.6667}},
@@ -344,6 +349,14 @@ equation
           {-66,-209},{-94.8,-209}}, color={255,0,255}));
   connect(t5.condition, booleanExpression.y) annotation (Line(points={{128,18},
           {128,-209},{-94.8,-209}}, color={255,0,255}));
+  connect(unOccNigSetBac.outPort[3], t10.inPort) annotation (Line(
+      points={{100.5,29.5},{104,29.5},{104,-20},{104,-20}},
+      color={0,0,0},
+      smooth=Smooth.None));
+  connect(t10.outPort, occ.inPort[4]) annotation (Line(
+      points={{109.5,-20},{120,-20},{120,-91},{59,-91}},
+      color={0,0,0},
+      smooth=Smooth.None));
   annotation (Diagram(coordinateSystem(preserveAspectRatio=true, extent={{-220,
             -220},{220,220}})), Icon(coordinateSystem(
           preserveAspectRatio=true, extent={{-220,-220},{220,220}}), graphics={
@@ -354,5 +367,21 @@ equation
           fillColor={215,215,215}), Text(
           extent={{-176,80},{192,-84}},
           textColor={0,0,255},
-          textString="%name")}));
+          textString="%name")}),
+    Documentation(info="<html>
+<p>
+Finite state machine that selects the operational mode of the HVAC system.
+</p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected pre-cooling exit condition in <code>t7</code> to use <code>TRooAve.y</code>,
+separated deadbands in <code>preCooSta</code>, <code>booleanExpression</code>, and <code>t3</code>,
+and added transition <code>t10</code> from <code>unOccNigSetBac</code> to <code>occ</code> when <code>occupied.y</code> becomes true.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
+</html>"));
 end ModeSelector;

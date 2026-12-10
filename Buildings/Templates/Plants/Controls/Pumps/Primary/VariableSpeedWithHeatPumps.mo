@@ -50,9 +50,9 @@ block VariableSpeedWithHeatPumps
     "Number of primary CHW pumps"
     annotation(Evaluate=true,
       Dialog(group="Plant configuration",
-        enable=have_chiWat and have_pumPriHdr
+        enable=have_chiWat and (have_pumPriHdr
           or nPhp > 0
-          or nHp > 0 and have_pumChiWatPriDedHp));
+          or have_pumChiWatPriDedHp_internal)));
   parameter Real yPumHeaWatPriHdrSet(max=2, min=0, start=1, unit="1")
     "Primary HW pump speed providing design flow – Headered pumps"
     annotation(Dialog(
@@ -177,7 +177,7 @@ block VariableSpeedWithHeatPumps
     annotation(Placement(transformation(extent={{200,-140},{240,-100}}),
       iconTransformation(extent={{100,-100},{140,-60}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput yPumChiWatPriDedHp[nHp]
-    if have_chiWat and nHp > 0 and have_pumChiWatPriDedHp
+    if have_pumChiWatPriDedHp_internal
     "HP dedicated primary CHW pump speed command"
     annotation(Placement(transformation(extent={{200,-180},{240,-140}}),
       iconTransformation(extent={{100,-140},{140,-100}})));
@@ -187,7 +187,7 @@ block VariableSpeedWithHeatPumps
     annotation(Placement(transformation(extent={{-240,-240},{-200,-200}}),
       iconTransformation(extent={{-140,-20},{-100,20}})));
   Buildings.Controls.OBC.CDL.Reals.Switch setPumChiWatPriDedHp[nHp]
-    if have_chiWat and nHp > 0 and have_pumChiWatPriDedHp
+    if have_pumChiWatPriDedHp_internal
     "Set prescribed speed when pump is enabled"
     annotation(Placement(transformation(extent={{170,-170},{190,-150}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer(final k=0)
@@ -247,9 +247,7 @@ block VariableSpeedWithHeatPumps
   Generic.ControlDifferentialPressure ctlDpChiWat(
     final have_senDpRemWir=have_senDpChiWatRemWir,
     final k=kCtlDpChiWat,
-    final nPum=nPumChiWatPri + (if nHp > 0
-      and not have_pumPriHdr
-      and not have_pumChiWatPriDedHp then nHp else 0),
+    final nPum=nPumChiWatPri + (if have_pumPriComDedHp then nHp else 0),
     final nSenDpRem=nSenDpChiWatRem,
     final Ti=TiCtlDpChiWat,
     final y_min=if have_chiWat then yPumChiWatPri_min else yPumHeaWatPri_min)
@@ -374,7 +372,7 @@ block VariableSpeedWithHeatPumps
     annotation(Placement(transformation(extent={{-240,200},{-200,240}}),
       iconTransformation(extent={{-140,80},{-100,120}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u1PumChiWatPriDedHp_actual[nHp]
-    if have_pumChiWatPriDedHp and have_pumPriCtlDp and nHp > 0
+    if have_pumChiWatPriDedHp_internal and have_pumPriCtlDp
     "Primary CHW pump status – HP dedicated pumps"
     annotation(Placement(transformation(extent={{-240,160},{-200,200}}),
       iconTransformation(extent={{-140,-120},{-100,-80}})));
@@ -394,7 +392,7 @@ block VariableSpeedWithHeatPumps
     annotation(Placement(transformation(extent={{-240,-100},{-200,-60}}),
       iconTransformation(extent={{-140,140},{-100,180}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u1PumChiWatPriDedHp[nHp]
-    if have_chiWat and nHp > 0 and have_pumChiWatPriDedHp
+    if have_pumChiWatPriDedHp_internal
     "Primary CHW pump start command – HP dedicated pumps"
     annotation(Placement(transformation(extent={{-240,-140},{-200,-100}}),
       iconTransformation(extent={{-140,-60},{-100,-20}})));
@@ -495,6 +493,13 @@ block VariableSpeedWithHeatPumps
     if nPhp > 0
     "Replicate signal"
     annotation(Placement(transformation(extent={{50,-230},{70,-210}})));
+protected
+  final parameter Boolean have_pumChiWatPriDedHp_internal = have_chiWat
+    and not have_pumPriHdr
+    and nHp > 0
+    and (not have_heaWat or have_pumChiWatPriDedHp)
+    "True if HP has dedicated primary CHW pumps"
+    annotation(Evaluate=true);
 equation
   connect(setPumChiWatPriDedHp.y, yPumChiWatPriDedHp)
     annotation(Line(points={{192,-160},{220,-160}},
@@ -843,6 +848,12 @@ HP when the dedicated pump is enabled")}),
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Corrected conditional instantiation of dedicated chilled water pump connectors and <code>ctlDpChiWat.nPum</code> for cooling-only plants via <code>have_pumChiWatPriDedHp_internal</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Renamed from <code>VariableSpeed</code> and refactored to support plants

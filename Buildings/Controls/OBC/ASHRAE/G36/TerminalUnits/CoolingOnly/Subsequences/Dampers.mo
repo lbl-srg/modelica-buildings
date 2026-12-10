@@ -223,6 +223,9 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Or or1
     "Check if the airflow setpoint should be overridden"
     annotation (Placement(transformation(extent={{-40,-90},{-20,-70}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch fanOffSwi
+    "Close damper when AHU supply fan is off"
+    annotation (Placement(transformation(extent={{184,-160},{204,-140}})));
 
 equation
   connect(conInt.y, cooSta.u1)
@@ -321,8 +324,14 @@ equation
           color={255,0,255}));
   connect(swi2.y, yDam)
     annotation (Line(points={{242,-260},{280,-260}}, color={0,0,127}));
-  connect(conPID.y, swi2.u3) annotation (Line(points={{172,-110},{180,-110},{
-          180,-268},{218,-268}}, color={0,0,127}));
+  connect(conPID.y, fanOffSwi.u1)
+    annotation (Line(points={{172,-110},{178,-110},{178,-142},{182,-142}}, color={0,0,127}));
+  connect(u1Fan, fanOffSwi.u2)
+    annotation (Line(points={{-280,-150},{182,-150}}, color={255,0,255}));
+  connect(con.y, fanOffSwi.u3)
+    annotation (Line(points={{-198,220},{-190,220},{-190,-158},{182,-158}}, color={0,0,127}));
+  connect(fanOffSwi.y, swi2.u3)
+    annotation (Line(points={{206,-150},{212,-150},{212,-268},{218,-268}}, color={0,0,127}));
   connect(conInt5.y, intEqu4.u2) annotation (Line(points={{-98,-280},{-80,-280},
           {-80,-268},{-62,-268}}, color={255,127,0}));
   connect(conInt4.y, intEqu3.u2) annotation (Line(points={{-98,-240},{-80,-240},
@@ -492,6 +501,12 @@ when <code>oveDamPos</code> equals to 2, force the damper to full open by settin
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Commanded damper position <code>yDam</code> to <code>0</code> when AHU supply fan status <code>u1Fan</code> is <code>false</code> and no damper override is active.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 24, 2023, by Jianjun Hu:<br/>
 Added AHU supply fan status for damper position reset.<br/>

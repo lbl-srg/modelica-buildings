@@ -543,7 +543,7 @@ We configured the controller as
 </p>
 <pre>
   Buildings.Controls.OBC.CDL.Reals.PID conPIDBoi(
-    controllerType=Buildings.Controls.OBC.CDL.Types.SimpleController.P,
+    controllerType=Buildings.Controls.OBC.CDL.Types.SimpleController.PI,
     k=0.1,
     Ti=120,
     Td=1,
@@ -560,12 +560,11 @@ proportional gain, and finally changing it to a PI-controller and tuning the
 integral time constant.
 </p>
 <p>
-Note that we also set <code>reverseActing=false</code> because
-if, for a constant set point, the measured
-temperature increases, the valve control signal needs to decrease towards <i>y=0</i>,
-because in this condition, the boiler inlet temperature is not yet high enough.
-Once it is high enough, the control error will be negative and the valve
-can open.
+Note that we also set <code>reverseActing=false</code> for direct control action.
+For a constant set point, when the measured boiler inlet temperature is below the set point,
+the valve control signal decreases toward <i>y=0</i> to open the bypass port.
+As the measured temperature increases above the set point, the control error becomes negative
+and the valve control signal increases toward <i>y=1</i> to admit return water from the radiator loop.
 </p>
 </li>
 <li>
@@ -609,6 +608,12 @@ Buildings.Examples.Tutorial.Boiler.System4</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected documentation of direct control action and controller type for <code>conPIDBoi</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 14, 2026, by Michael Wetter:<br/>
 Added prescribed temperature model for boiler heat loss.<br/>

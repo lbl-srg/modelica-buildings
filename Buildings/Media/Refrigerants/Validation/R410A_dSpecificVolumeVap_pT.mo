@@ -72,9 +72,9 @@ equation
   dv_T_num = Buildings.Media.Refrigerants.R410A.specificVolumeVap_pT(p, T+0.5*dT)
     - Buildings.Media.Refrigerants.R410A.specificVolumeVap_pT(p, T-0.5*dT);
 
-  dvdp_num = dv_p / dp;
+  dvdp_num = dv_p_num / dp;
 
-  dvdT_num = dv_T / dT;
+  dvdT_num = dv_T_num / dT;
   annotation (    __Dymola_Commands(file= "modelica://Buildings/Resources/Scripts/Dymola/Media/Refrigerants/Validation/R410A_dSpecificVolumeVap_pT.mos"
         "Simulate and plot"),
     experiment(
@@ -90,6 +90,12 @@ evaluation of the derivatives.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used numerical increments <code>dv_p_num</code> and <code>dv_T_num</code> to compute <code>dvdp_num</code> and <code>dvdT_num</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 25, 2017, by Massimo Cimmino:<br/>
 First implementation.

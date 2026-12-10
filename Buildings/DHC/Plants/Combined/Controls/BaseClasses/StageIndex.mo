@@ -114,6 +114,17 @@ block StageIndex
     "Stage down if disabled"
     annotation (Placement(transformation(extent={{-160,-130},{-140,-110}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Logical.Not notSta0
+    "True when stage 0 is not active"
+    annotation (Placement(transformation(extent={{-150,20},{-130,40}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrEdg
+    "Clear latched enable rising edge when disabled or after leaving stage 0"
+    annotation (Placement(transformation(extent={{-140,46},{-120,66}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch latEdg
+    "Latch rising edge of enable signal while waiting for minimum stage 0 runtime"
+    annotation (Placement(transformation(extent={{-118,70},{-104,90}})));
+
 initial equation
   preIdxSta=0;
 
@@ -176,8 +187,18 @@ equation
     annotation (Line(points={{161,0},{200,0}},color={255,127,0}));
   connect(u1, edg.u) annotation (Line(points={{-200,60},{-170,60},{-170,80},{
           -132,80}}, color={255,0,255}));
-  connect(edg.y, or2.u1)
-    annotation (Line(points={{-108,80},{-102,80}}, color={255,0,255}));
+  connect(sta0.active, notSta0.u)
+    annotation (Line(points={{-110,29},{-152,29},{-152,30}}, color={255,0,255}));
+  connect(not1.y, clrEdg.u1)
+    annotation (Line(points={{-78,-40},{-74,-40},{-74,56},{-142,56}}, color={255,0,255}));
+  connect(notSta0.y, clrEdg.u2)
+    annotation (Line(points={{-128,30},{-124,30},{-124,48},{-142,48}}, color={255,0,255}));
+  connect(edg.y, latEdg.u)
+    annotation (Line(points={{-108,80},{-119,80}}, color={255,0,255}));
+  connect(clrEdg.y, latEdg.clr)
+    annotation (Line(points={{-118,56},{-119,74}}, color={255,0,255}));
+  connect(latEdg.y, or2.u1)
+    annotation (Line(points={{-103,80},{-102,80}}, color={255,0,255}));
   connect(or2.y, and2.u1) annotation (Line(points={{-78,80},{-70,80},{-70,10},{
           -62,10}}, color={255,0,255}));
   connect(calPre.y, preIdxSta)
@@ -231,6 +252,13 @@ when stage <code>#i</code> has been active for the minimum runtime and the Enabl
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Latched rising edge of <code>u1</code> with <code>latEdg</code> while waiting for
+minimum stage <code>#0</code> runtime <code>tim0</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

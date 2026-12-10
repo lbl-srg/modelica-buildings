@@ -123,6 +123,18 @@ block AHU "Outdoor airflow related calculations at the AHU level"
     "Avoid divide by zero"
     annotation (Placement(transformation(extent={{80,-50},{100,-30}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Reals.Max maxDesOutAir
+    "Avoid divide by zero when design total outdoor airflow rate is zero"
+    annotation (Placement(transformation(extent={{130,-40},{150,-20}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant minPriFlo(
+    final k=1E-6)
+    "Positive lower bound to avoid divide by zero"
+    annotation (Placement(transformation(extent={{-120,-70},{-100,-50}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxUncGai
+    "Ensure positive floor when uncorrected design outdoor airflow rate is zero"
+    annotation (Placement(transformation(extent={{-100,-30},{-86,-10}})));
+
 equation
   connect(VSumAdjPopBreZon_flow, add2.u1) annotation (Line(points={{-240,90},{-200,
           90},{-200,86},{-182,86}}, color={0,0,127}));
@@ -144,7 +156,11 @@ equation
           -34},{38,-34}}, color={0,0,127}));
   connect(uncDesOutAir.y, gaiDivZer.u) annotation (Line(points={{-158,10},{-140,
           10},{-140,-20},{-122,-20}}, color={0,0,127}));
-  connect(gaiDivZer.y, max1.u1) annotation (Line(points={{-98,-20},{-90,-20},{-90,
+  connect(gaiDivZer.y, maxUncGai.u1)
+    annotation (Line(points={{-98,-20},{-102,-14}}, color={0,0,127}));
+  connect(minPriFlo.y, maxUncGai.u2)
+    annotation (Line(points={{-98,-60},{-98,-26},{-102,-26}}, color={0,0,127}));
+  connect(maxUncGai.y, max1.u1) annotation (Line(points={{-84,-20},{-84,
           -34},{-82,-34}}, color={0,0,127}));
   connect(VSumZonPri_flow, max1.u2) annotation (Line(points={{-240,-40},{-160,-40},
           {-160,-46},{-82,-46}}, color={0,0,127}));
@@ -160,15 +176,19 @@ equation
     annotation (Line(points={{202,30},{240,30}}, color={0,0,127}));
   connect(min2.y, norVOutMin.u1) annotation (Line(points={{202,30},{210,30},{210,
           -20},{120,-20},{120,-54},{158,-54}}, color={0,0,127}));
-  connect(desOutAir.y, norVOutMin.u2) annotation (Line(points={{142,60},{150,60},
-          {150,-66},{158,-66}}, color={0,0,127}));
+  connect(desOutAir.y, maxDesOutAir.u1)
+    annotation (Line(points={{142,60},{128,60},{128,-24}}, color={0,0,127}));
+  connect(neaZer.y, maxDesOutAir.u2)
+    annotation (Line(points={{22,-70},{126,-70},{126,-36},{128,-36}}, color={0,0,127}));
+  connect(maxDesOutAir.y, norVOutMin.u2) annotation (Line(points={{152,-30},{154,-30},
+          {154,-66},{158,-66}}, color={0,0,127}));
   connect(norVOutMin.y, effOutAir_normalized)
     annotation (Line(points={{182,-60},{240,-60}}, color={0,0,127}));
   connect(norVOut.y, outAir_normalized)
     annotation (Line(points={{182,-100},{240,-100}}, color={0,0,127}));
   connect(VAirOut_flow, norVOut.u1) annotation (Line(points={{-240,-110},{-160,
           -110},{-160,-94},{158,-94}}, color={0,0,127}));
-  connect(desOutAir.y, norVOut.u2) annotation (Line(points={{142,60},{150,60},{150,
+  connect(maxDesOutAir.y, norVOut.u2) annotation (Line(points={{152,-30},{154,-30},{154,
           -106},{158,-106}}, color={0,0,127}));
   connect(sysVenEff.y, max2.u1) annotation (Line(points={{62,-40},{70,-40},{70,-34},
           {78,-34}}, color={0,0,127}));
@@ -297,6 +317,12 @@ but no larger than the design total outdoor airflow rate <code>VDesTotOutAir_flo
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded divisions by <code>VDesTotOutAir_flow</code> and <code>VUncDesOutAir_flow</code> against zero values.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 6, 2024, by Michael Wetter:<br/>
 Corrected wrong annotation.

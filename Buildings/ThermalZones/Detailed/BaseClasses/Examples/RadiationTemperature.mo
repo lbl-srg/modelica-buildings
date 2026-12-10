@@ -3,6 +3,9 @@ model RadiationTemperature "Test model for the radiation temperature"
   extends Modelica.Icons.Example;
   extends
     Buildings.ThermalZones.Detailed.BaseClasses.Examples.BaseClasses.PartialInfraredRadiation(
+    datConExtWin(
+      each glaSys=Buildings.HeatTransfer.Data.GlazingSystems.SingleClear3(
+        haveInteriorShade=true)),
     bouConExt(each T=289.15),
     bouConExtWin(each T=290.15),
     bouConExtWinFra(each T=285.15),
@@ -122,5 +125,15 @@ __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/ThermalZon
 <p>
 Test model for the radiative temperature of the room.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Enabled <code>haveInteriorShade</code> in <code>datConExtWin</code> to match
+<code>radTem.haveShade</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end RadiationTemperature;

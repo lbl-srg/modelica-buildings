@@ -62,6 +62,13 @@ model ChilledWaterBypass
     final k=1/(numChi*mMin_flow))
     "Normalize the measured mass flowrate"
     annotation (Placement(transformation(extent={{-60,-60},{-40,-40}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiOut
+    "Switch to close bypass valve when all chillers are off"
+    annotation (Placement(transformation(extent={{84,-10},{96,10}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer(
+    final k=0)
+    "Zero valve opening when off"
+    annotation (Placement(transformation(extent={{60,-80},{80,-60}})));
 
 equation
   connect(chiOn, booToInt.u)
@@ -74,8 +81,14 @@ equation
     annotation (Line(points={{22,-30},{64,-30},{64,-12}},color={255,0,255}));
   connect(numChiOn.y, intToRea.u)
     annotation (Line(points={{-38,50},{-22,50}}, color={255,127,0}));
-  connect(bypValCon.y, y)
-    annotation (Line(points={{82,0},{120,0}},  color={0,0,127}));
+  connect(bypValCon.y, swiOut.u1)
+    annotation (Line(points={{82,0},{82,8},{83,8}}, color={0,0,127}));
+  connect(intGreThr.y, swiOut.u2)
+    annotation (Line(points={{22,-30},{82,-30},{82,0},{83,0}}, color={255,0,255}));
+  connect(zer.y, swiOut.u3)
+    annotation (Line(points={{82,-70},{83,-70},{83,-8}}, color={0,0,127}));
+  connect(swiOut.y, y)
+    annotation (Line(points={{97,0},{120,0}}, color={0,0,127}));
   connect(intToRea.y, mFloSetSca.u)
     annotation (Line(points={{2,50},{18,50}}, color={0,0,127}));
   connect(mFloSetSca.y, bypValCon.u_s)
@@ -105,6 +118,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Forced bypass valve command <code>y</code> to zero via <code>swiOut</code> when all chillers are off.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 27, 2023, by Michael Wetter:<br/>
 Removed connection to itself.

@@ -133,6 +133,33 @@ block ReliefFan "Sequence for control of relief fan in AHU"
     "Convert boolean to real"
     annotation (Placement(transformation(extent={{160,30},{180,50}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToReaSup
+    "Convert supply fan status to real"
+    annotation (Placement(transformation(extent={{-200,22},{-180,42}})));
+  Buildings.Controls.OBC.CDL.Reals.Multiply enaCon
+    "Zero pressure loop output when supply fan is off"
+    annotation (Placement(transformation(extent={{-114,160},{-94,180}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant minSpe(
+    final k=relFanSpe_min)
+    "Relief fan minimum speed"
+    annotation (Placement(transformation(extent={{40,-20},{60,0}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxSpe
+    "Enforce relief fan minimum speed"
+    annotation (Placement(transformation(extent={{100,-44},{120,-24}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notSupFan
+    "Supply fan is off"
+    annotation (Placement(transformation(extent={{-160,-40},{-140,-20}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrDam
+    "Clear damper latch when timer passes or supply fan is off"
+    annotation (Placement(transformation(extent={{10,-10},{30,10}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrFan
+    "Clear fan latch when stage-down timer passes or supply fan is off"
+    annotation (Placement(transformation(extent={{-16,-146},{4,-126}})));
+  Buildings.Controls.OBC.CDL.Logical.And enaDamOut
+    "Close relief damper when supply fan is off"
+    annotation (Placement(transformation(extent={{130,30},{150,50}})));
+
 equation
   connect(dpBui, movMea.u)
     annotation (Line(points={{-260,140},{-222,140}}, color={0,0,127}));
@@ -144,32 +171,48 @@ equation
           158}}, color={0,0,127}));
   connect(conOne.y, conP.u_s)
     annotation (Line(points={{-158,170},{-142,170}}, color={0,0,127}));
-  connect(conP.y, greThr.u) annotation (Line(points={{-118,170},{-100,170},{-100,
+  connect(u1SupFan, booToReaSup.u)
+    annotation (Line(points={{-260,32},{-202,32}}, color={255,0,255}));
+  connect(conP.y, enaCon.u1)
+    annotation (Line(points={{-118,176},{-116,176}}, color={0,0,127}));
+  connect(booToReaSup.y, enaCon.u2)
+    annotation (Line(points={{-178,32},{-122,32},{-122,164},{-116,164}}, color={0,0,127}));
+  connect(enaCon.y, greThr.u) annotation (Line(points={{-92,170},{-88,170},{-88,
           60},{-82,60}}, color={0,0,127}));
   connect(greThr.y, and2.u1) annotation (Line(points={{-58,60},{-40,60},{-40,40},
           {-22,40}}, color={255,0,255}));
-  connect(conP.y, lesThr.u) annotation (Line(points={{-118,170},{-100,170},{-100,
-          0},{-82,0}},   color={0,0,127}));
+  connect(enaCon.y, lesThr.u) annotation (Line(points={{-92,170},{-88,170},{-88,
+          0},{-82,0}}, color={0,0,127}));
   connect(lesThr.y, tim.u)
     annotation (Line(points={{-58,0},{-22,0}},   color={255,0,255}));
-  connect(tim.passed, lat.clr) annotation (Line(points={{2,-8},{20,-8},{20,34},{
-          38,34}}, color={255,0,255}));
+  connect(u1SupFan, notSupFan.u)
+    annotation (Line(points={{-260,32},{-220,32},{-220,-30},{-162,-30}}, color={255,0,255}));
+  connect(tim.passed, clrDam.u1)
+    annotation (Line(points={{2,-8},{8,-8},{8,0}}, color={255,0,255}));
+  connect(notSupFan.y, clrDam.u2)
+    annotation (Line(points={{-138,-30},{4,-30},{4,-8},{8,-8}}, color={255,0,255}));
+  connect(clrDam.y, lat.clr)
+    annotation (Line(points={{32,0},{34,0},{34,34},{38,34}}, color={255,0,255}));
   connect(and2.y, lat.u)
     annotation (Line(points={{2,40},{38,40}}, color={255,0,255}));
   connect(u1SupFan, and2.u2)
     annotation (Line(points={{-260,32},{-22,32}}, color={255,0,255}));
-  connect(conP.y, greThr2.u) annotation (Line(points={{-118,170},{-100,170},{-100,
+  connect(enaCon.y, greThr2.u) annotation (Line(points={{-92,170},{-88,170},{-88,
           -100},{-82,-100}}, color={0,0,127}));
   connect(greThr2.y, upTim.u)
     annotation (Line(points={{-58,-100},{-42,-100}}, color={255,0,255}));
-  connect(conP.y, lesThr3.u) annotation (Line(points={{-118,170},{-100,170},{-100,
+  connect(enaCon.y, lesThr3.u) annotation (Line(points={{-92,170},{-88,170},{-88,
           -160},{-82,-160}}, color={0,0,127}));
   connect(lesThr3.y, dowTim.u)
     annotation (Line(points={{-58,-160},{-42,-160}}, color={255,0,255}));
   connect(upTim.passed, lat1.u)
     annotation (Line(points={{-18,-108},{-2,-108}}, color={255,0,255}));
-  connect(dowTim.passed, lat1.clr) annotation (Line(points={{-18,-168},{-10,-168},
-          {-10,-114},{-2,-114}}, color={255,0,255}));
+  connect(dowTim.passed, clrFan.u1)
+    annotation (Line(points={{-18,-168},{-18,-136}}, color={255,0,255}));
+  connect(notSupFan.y, clrFan.u2)
+    annotation (Line(points={{-138,-30},{-130,-30},{-130,-144},{-18,-144}}, color={255,0,255}));
+  connect(clrFan.y, lat1.clr)
+    annotation (Line(points={{6,-136},{6,-114},{-2,-114}}, color={255,0,255}));
   connect(lat.y, relDam.u1)
     annotation (Line(points={{62,40},{98,40}}, color={255,0,255}));
   connect(u1SupFan, relFan.u1) annotation (Line(points={{-260,32},{-220,32},{-220,
@@ -182,12 +225,20 @@ equation
     annotation (Line(points={{62,-60},{98,-60}}, color={255,0,255}));
   connect(booToRea2.y, pro1.u2) annotation (Line(points={{122,-60},{140,-60},{140,
           -46},{158,-46}}, color={0,0,127}));
-  connect(conP.y, pro1.u1) annotation (Line(points={{-118,170},{-100,170},{-100,
-          -34},{158,-34}}, color={0,0,127}));
+  connect(enaCon.y, maxSpe.u1) annotation (Line(points={{-92,170},{-88,170},{-88,
+          -28},{98,-28}}, color={0,0,127}));
+  connect(minSpe.y, maxSpe.u2)
+    annotation (Line(points={{62,-10},{80,-10},{80,-40},{98,-40}}, color={0,0,127}));
+  connect(maxSpe.y, pro1.u1)
+    annotation (Line(points={{122,-34},{158,-34}}, color={0,0,127}));
   connect(movMea.y, yDpBui)
     annotation (Line(points={{-198,140},{240,140}}, color={0,0,127}));
-  connect(relDam.y, booToRea1.u)
-    annotation (Line(points={{122,40},{158,40}}, color={255,0,255}));
+  connect(relDam.y, enaDamOut.u1)
+    annotation (Line(points={{122,40},{128,40}}, color={255,0,255}));
+  connect(u1SupFan, enaDamOut.u2)
+    annotation (Line(points={{-260,32},{126,32}}, color={255,0,255}));
+  connect(enaDamOut.y, booToRea1.u)
+    annotation (Line(points={{152,40},{158,40}}, color={255,0,255}));
   connect(booToRea1.y, yDam)
     annotation (Line(points={{182,40},{240,40}}, color={0,0,127}));
   connect(pro1.y, yRelFan)
@@ -273,6 +324,13 @@ by 5 minutes, shut off the relief fan.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Enforced minimum operating fan speed <code>relFanSpe_min</code> via <code>maxSpe</code> when the relief fan is on.
+Zeroed the pressure control loop output via <code>enaCon</code>, cleared latches <code>lat</code> and <code>lat1</code>, and closed <code>yDam</code> via <code>enaDamOut</code> when <code>u1SupFan</code> is false.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 5, 2024, by Michael Wetter:<br/>
 Corrected wrong use of <code>displayUnit</code>.

@@ -175,9 +175,15 @@ protected
     final t=0.95,
     final h=damPosHys)
     "Check if damper position is greater than 0.95"
+    annotation (Placement(transformation(extent={{-120,-30},{-100,-10}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThrDam(
+    final t=0.95,
+    final h=0.1)
+    "Check if damper position is greater than 0.95 with 0.1 hysteresis"
     annotation (Placement(transformation(extent={{-120,-60},{-100,-40}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr(
-    final t=0.95, final h=looHys)
+    final t=0.95,
+    final h=0.1)
     "Check if cooling loop signal is greater than 0.95"
     annotation (Placement(transformation(extent={{-60,120},{-40,140}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr4(
@@ -251,8 +257,11 @@ protected
     final delayTime=durTimTem) "Check if it is more than threshold time"
     annotation (Placement(transformation(extent={{-20,170},{0,190}})));
   Buildings.Controls.OBC.CDL.Logical.TrueDelay tim3(
-    final delayTime=durTimFlo) "Check if it is more than threshold time"
-    annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
+    final delayTime=durTimFlo) "Check if 3-request low-flow condition persists for threshold time"
+    annotation (Placement(transformation(extent={{80,50},{100,70}})));
+  Buildings.Controls.OBC.CDL.Logical.TrueDelay tim6(
+    final delayTime=durTimFlo) "Check if 2-request low-flow condition persists for threshold time"
+    annotation (Placement(transformation(extent={{70,-20},{90,0}})));
   Buildings.Controls.OBC.CDL.Reals.Greater greEqu(
     final h=floHys)
     "Check if discharge airflow is less than 50% of setpoint"
@@ -298,7 +307,7 @@ protected
     annotation (Placement(transformation(extent={{0,-190},{20,-170}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr5(
     final t=0.95,
-    final h=valPosHys) if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
+    final h=0.1) if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
     "Check if valve position is greater than 0.95"
     annotation (Placement(transformation(extent={{-140,-230},{-120,-210}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToInteger booToInt2
@@ -314,22 +323,6 @@ protected
     if heaCoi==Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil.WaterBased
     "Convert boolean to integer"
     annotation (Placement(transformation(extent={{0,-280},{20,-260}})));
-  Buildings.Controls.OBC.CDL.Discrete.Sampler sampler(
-    final samplePeriod=samplePeriod)
-    "Sample input signal, as the output signal will go to the trim and respond which also samples at samplePeriod"
-    annotation (Placement(transformation(extent={{-160,120},{-140,140}})));
-  Buildings.Controls.OBC.CDL.Discrete.Sampler sampler1(
-    final samplePeriod=samplePeriod)
-    "Sample input signal, as the output signal will go to the trim and respond which also samples at samplePeriod"
-    annotation (Placement(transformation(extent={{-160,-60},{-140,-40}})));
-  Buildings.Controls.OBC.CDL.Discrete.Sampler sampler2(
-    final samplePeriod=samplePeriod)
-    "Sample input signal, as the output signal will go to the trim and respond which also samples at samplePeriod"
-    annotation (Placement(transformation(extent={{-160,-20},{-140,0}})));
-  Buildings.Controls.OBC.CDL.Discrete.Sampler sampler3(
-    final samplePeriod=samplePeriod)
-    "Sample input signal, as the output signal will go to the trim and respond which also samples at samplePeriod"
-    annotation (Placement(transformation(extent={{-160,70},{-140,90}})));
 
 equation
   connect(sub2.y, greThr1.u)
@@ -340,10 +333,14 @@ equation
     annotation (Line(points={{-78,180},{-62,180}}, color={0,0,127}));
   connect(and1.y, intSwi1.u2)
     annotation (Line(points={{62,180},{98,180}}, color={255,0,255}));
-  connect(and3.y, swi4.u2)
-    annotation (Line(points={{62,60},{138,60}},  color={255,0,255}));
-  connect(and4.y, swi5.u2)
-    annotation (Line(points={{62,-10},{98,-10}},   color={255,0,255}));
+  connect(and3.y, tim3.u)
+    annotation (Line(points={{62,60},{78,60}}, color={255,0,255}));
+  connect(tim3.y, swi4.u2)
+    annotation (Line(points={{102,60},{138,60}}, color={255,0,255}));
+  connect(and4.y, tim6.u)
+    annotation (Line(points={{62,-10},{68,-10}}, color={255,0,255}));
+  connect(tim6.y, swi5.u2)
+    annotation (Line(points={{92,-10},{98,-10}}, color={255,0,255}));
   connect(greThr2.y, tim2.u)
     annotation (Line(points={{-38,180},{-22,180}}, color={255,0,255}));
   connect(tim2.y, and1.u2)
@@ -381,17 +378,15 @@ equation
     annotation (Line(points={{-38,130},{38,130}}, color={255,0,255}));
   connect(booToInt.y, intSwi1.u3) annotation (Line(points={{62,130},{80,130},{80,
           172},{98,172}},    color={255,127,0}));
-  connect(greThr3.y, tim3.u) annotation (Line(points={{-98,-50},{-80,-50},{-80,-30},
-          {-62,-30}},        color={255,0,255}));
   connect(greThr4.y, and5.u1)
     annotation (Line(points={{-98,80},{-22,80}},    color={255,0,255}));
-  connect(tim3.y, and5.u2) annotation (Line(points={{-38,-30},{-30,-30},{-30,72},
+  connect(greThr3.y, and5.u2) annotation (Line(points={{-98,-20},{-30,-20},{-30,72},
           {-22,72}},  color={255,0,255}));
   connect(and5.y, and3.u1) annotation (Line(points={{2,80},{20,80},{20,60},{38,
           60}},  color={255,0,255}));
   connect(and5.y, and4.u1) annotation (Line(points={{2,80},{20,80},{20,-10},{38,
           -10}},     color={255,0,255}));
-  connect(greThr3.y, booToInt1.u) annotation (Line(points={{-98,-50},{38,-50}},
+  connect(greThrDam.y, booToInt1.u) annotation (Line(points={{-98,-50},{38,-50}},
           color={255,0,255}));
   connect(booToInt1.y, swi5.u3) annotation (Line(points={{62,-50},{80,-50},{80,
           -18},{98,-18}},   color={255,127,0}));
@@ -453,27 +448,21 @@ equation
           {-102,226}}, color={0,0,127}));
   connect(TZon, sub3.u1) annotation (Line(points={{-200,160},{-140,160},{-140,186},
           {-102,186}}, color={0,0,127}));
-  connect(uCoo, sampler.u)
-    annotation (Line(points={{-200,130},{-162,130}}, color={0,0,127}));
-  connect(sampler.y, greThr.u)
-    annotation (Line(points={{-138,130},{-62,130}}, color={0,0,127}));
-  connect(uDam, sampler1.u)
-    annotation (Line(points={{-200,-50},{-162,-50}}, color={0,0,127}));
-  connect(sampler1.y, greThr3.u)
-    annotation (Line(points={{-138,-50},{-122,-50}}, color={0,0,127}));
-  connect(VDis_flow, sampler2.u)
-    annotation (Line(points={{-200,-10},{-162,-10}}, color={0,0,127}));
-  connect(sampler2.y, greEqu.u2) annotation (Line(points={{-138,-10},{-80,-10},{
+  connect(uCoo, greThr.u)
+    annotation (Line(points={{-200,130},{-62,130}}, color={0,0,127}));
+  connect(uDam, greThr3.u) annotation (Line(points={{-200,-50},{-160,-50},{-160,
+          -20},{-122,-20}}, color={0,0,127}));
+  connect(uDam, greThrDam.u)
+    annotation (Line(points={{-200,-50},{-122,-50}}, color={0,0,127}));
+  connect(VDis_flow, greEqu.u2) annotation (Line(points={{-200,-10},{-80,-10},{
           -80,42},{-62,42}}, color={0,0,127}));
-  connect(sampler2.y, greEqu1.u2) annotation (Line(points={{-138,-10},{-80,-10},
+  connect(VDis_flow, greEqu1.u2) annotation (Line(points={{-200,-10},{-80,-10},
           {-80,2},{-62,2}}, color={0,0,127}));
-  connect(VSet_flow, sampler3.u)
-    annotation (Line(points={{-200,80},{-162,80}}, color={0,0,127}));
-  connect(sampler3.y, greThr4.u)
-    annotation (Line(points={{-138,80},{-122,80}}, color={0,0,127}));
-  connect(sampler3.y, gai1.u) annotation (Line(points={{-138,80},{-130,80},{-130,
+  connect(VSet_flow, greThr4.u)
+    annotation (Line(points={{-200,80},{-122,80}}, color={0,0,127}));
+  connect(VSet_flow, gai1.u) annotation (Line(points={{-200,80},{-130,80},{-130,
           50},{-122,50}}, color={0,0,127}));
-  connect(sampler3.y, gai2.u) annotation (Line(points={{-138,80},{-130,80},{-130,
+  connect(VSet_flow, gai2.u) annotation (Line(points={{-200,80},{-130,80},{-130,
           10},{-122,10}}, color={0,0,127}));
 
 annotation (
@@ -672,6 +661,12 @@ If the hot water valve position <code>uVal</code> is less than 95%, send 0 reque
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set hysteresis to <code>0.1</code> on 1-request comparators <code>greThr</code>, <code>greThrDam</code>, and <code>greThr5</code>, removed upstream <code>Sampler</code> blocks, and applied <code>durTimFlo</code> delay to the combined 2-request and 3-request static pressure conditions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

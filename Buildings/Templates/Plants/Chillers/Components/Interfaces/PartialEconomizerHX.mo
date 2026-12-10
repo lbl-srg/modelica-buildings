@@ -24,6 +24,7 @@ partial model PartialEconomizerHX
     redeclare final package Medium=MediumConWat,
     final typ=Buildings.Templates.Components.Types.Valve.TwoWayTwoPosition,
     final allowFlowReversal=allowFlowReversal,
+    final linearized=linearized,
     final dat=datValConWatIso,
     final text_flip=true)
     "WSE CW isolation valve"
@@ -68,6 +69,12 @@ annotation(Documentation(
 </html>",
   revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Propagated <code>linearized</code> to <code>valConWatIso</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

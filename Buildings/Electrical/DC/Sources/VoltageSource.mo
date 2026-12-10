@@ -9,7 +9,7 @@ model VoltageSource "Model of a generoic DC voltage source"
   Modelica.Electrical.Analog.Interfaces.NegativePin n "Negative pin"
     annotation (Placement(transformation(extent={{-110,-10},{-90,10}})));
 equation
-  terminal.v[1] = V_in_internal;
+  terminal.v[1] - terminal.v[2] = V_in_internal;
   terminal.v[2] = n.v;
   sum(terminal.i) + n.i = 0;
   annotation (Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},
@@ -44,6 +44,12 @@ This model represents a simple DC voltage source with variable voltage.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Imposed voltage difference <code>terminal.v[1] - terminal.v[2] = V_in_internal</code> across the DC terminal.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 14, 2014, by Marco Bonvini:<br/>
 Added model and documentation.

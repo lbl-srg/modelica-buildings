@@ -46,7 +46,7 @@ This component calculates the output according to two piecewise linear function 
 <tr>
 <td>
 <i>x<sub>0</sub> &le; u &le; x<sub>1</sub>:</i></td>
-    <td><i>y<sub>1</sub> = y<sub>10</sub> + u (y<sub>11</sub>-y<sub>10</sub>)/(x<sub>1</sub>-x<sub>0</sub>)</i><br/>
+    <td><i>y<sub>1</sub> = y<sub>10</sub> + (u-x<sub>0</sub>) (y<sub>11</sub>-y<sub>10</sub>)/(x<sub>1</sub>-x<sub>0</sub>)</i><br/>
         <i>y<sub>2</sub> = y<sub>20</sub></i></td>
 </tr>
 <tr>
@@ -58,6 +58,12 @@ This component calculates the output according to two piecewise linear function 
 </table>
 </HTML>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected interpolation formula for <code>y[1]</code> in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 20, 2011, by Wangda Zuo:<br/>
 Add comments and merge to library.

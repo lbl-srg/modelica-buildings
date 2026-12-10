@@ -19,8 +19,9 @@ model SeriesVariableFlowAgentControl
     "Library paths of the files with thermal loads as time series";
   parameter Modelica.Units.SI.Length diameter=sqrt(4*datDes.mPipDis_flow_nominal/1000/1.5/Modelica.Constants.pi)
     "Pipe diameter (without insulation)";
-  parameter Modelica.Units.SI.Height lDisPip=200 "Distribution pipes length";
-  parameter Modelica.Units.SI.Radius rPip=diameter/2 "Pipe external radius";
+  parameter Modelica.Units.SI.Length lDisPip=200 "Distribution pipes length";
+  parameter Modelica.Units.SI.Radius rPip=diameter/2 + dis.thickness + dis.dIns
+    "Pipe external radius";
   parameter Modelica.Units.SI.Radius thiGroLay=0.5
     "Dynamic ground layer thickness";
   Modelica.Blocks.Sources.Constant masFloDisPla(
@@ -70,7 +71,7 @@ model SeriesVariableFlowAgentControl
         rotation=90,
         origin={80,128})));
   Fluid.FixedResistances.BuriedPipes.PipeGroundCoupling pipeGroundCouplingMulti[nBui + 3](
-    each lPip=lDisPip,
+    lPip=cat(1, datDes.lDis, {datDes.lEnd, lDisPip, lDisPip}),
     each rPip=rPip,
     each thiGroLay=thiGroLay,
     each nSeg=1,
@@ -240,6 +241,12 @@ equation
       Tolerance=1e-06),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected pipe lengths in <code>pipeGroundCouplingMulti</code>, outer radius <code>rPip</code>, and type of <code>lDisPip</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 20, 2023, by Ettore Zanetti:<br/>
 First implementation.

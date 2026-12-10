@@ -42,7 +42,7 @@ block Speed_primary_localDp
     annotation (Placement(transformation(extent={{-180,-90},{-140,-50}}),
       iconTransformation(extent={{-140,-80},{-100,-40}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput yChiWatPumSpe(
-    final min=minPumSpe,
+    final min=0,
     final max=maxPumSpe,
     final unit="1") "Chilled water pump speed"
     annotation (Placement(transformation(extent={{140,-90},{180,-50}}),
@@ -80,6 +80,12 @@ protected
   Buildings.Controls.OBC.CDL.Logical.MultiOr mulOr(final nin=nPum)
     "Check if there is any pump enabled"
     annotation (Placement(transformation(extent={{-120,-80},{-100,-60}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant minDpSet(final k=1e-3)
+    "Minimum positive divisor to avoid division by zero"
+    annotation (Placement(transformation(extent={{-140,-50},{-120,-30}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxDpSet
+    "Bound local pressure setpoint away from zero"
+    annotation (Placement(transformation(extent={{-120,-30},{-100,-10}})));
 
 equation
   connect(zer.y, pumSpe.x1)
@@ -113,8 +119,12 @@ equation
     annotation (Line(points={{-160,-70},{-122,-70}},color={255,0,255}));
   connect(mulOr.y, conPID.uEna) annotation (Line(points={{-98,-70},{-54,-70},{-54,
           28}}, color={255,0,255}));
-  connect(dpChiWatSet_local, div.u2) annotation (Line(points={{-160,-20},{-120,-20},
-          {-120,-6},{-102,-6}}, color={0,0,127}));
+  connect(dpChiWatSet_local, maxDpSet.u1)
+    annotation (Line(points={{-160,-20},{-122,-20},{-122,-14}}, color={0,0,127}));
+  connect(minDpSet.y, maxDpSet.u2)
+    annotation (Line(points={{-118,-40},{-122,-40},{-122,-26}}, color={0,0,127}));
+  connect(maxDpSet.y, div.u2)
+    annotation (Line(points={{-98,-20},{-102,-20},{-102,-6}}, color={0,0,127}));
 annotation (
   defaultComponentName="chiPumSpe",
   Icon(coordinateSystem(extent={{-100,-100},{100,100}}),
@@ -177,6 +187,12 @@ from each of the remote loops.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>min</code> attribute of <code>yChiWatPumSpe</code> to zero and guarded the denominator of <code>div</code> against zero <code>dpChiWatSet_local</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2019, by Jianjun Hu:<br/>
 First implementation.

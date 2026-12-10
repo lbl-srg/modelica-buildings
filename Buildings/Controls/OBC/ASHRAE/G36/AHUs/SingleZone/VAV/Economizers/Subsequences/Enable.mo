@@ -190,8 +190,10 @@ protected
     "Negation for check of freeze protection status"
     annotation (Placement(transformation(extent={{-44,-10},{-24,10}})));
   Buildings.Controls.OBC.CDL.Logical.Or or2
-    "Check if either the temperature or the enthalpy condition is satisfied"
+    "Check if either the temperature or the enthalpy cutoff is exceeded"
     annotation (Placement(transformation(extent={{40,210},{60,230}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notOut
+    "Enable economizer when neither temperature nor enthalpy exceeds high limit";
 
 equation
   connect(maxOutDam.y, yOutDam_max)
@@ -248,7 +250,8 @@ equation
           {38,212}}, color={255,0,255}));
   connect(entSubst.y, or2.u2) annotation (Line(points={{-38,200},{0,200},{0,212},
           {38,212}}, color={255,0,255}));
-  connect(or2.y, truFalHol.u) annotation (Line(points={{62,220},{118,220}},
+  connect(or2.y, notOut.u);
+  connect(notOut.y, truFalHol.u) annotation (Line(points={{62,220},{118,220}},
                       color={255,0,255}));
   connect(not3.y, andFrePro.u2) annotation (Line(points={{-22,0},{-16,0},{-16,
           32},{-12,32}}, color={255,0,255}));
@@ -354,11 +357,11 @@ Buildings.Controls.OBC.ASHRAE.G36.Types.ZoneStates</a>.
 </ul>
 <p>
 The economizer is disabled whenever the outdoor air conditions
-exceed the economizer high limit cutoff setpoint plus the hysteresis low limit parameter
-(<code>TOutHigLimCutLow</code> or <code>hOutHigLimCutLow</code>) as shown in the figure.
+exceed the economizer high limit cutoff setpoint plus the hysteresis high limit parameter
+(<code>TOutHigLimCutHig</code> or <code>hOutHigLimCutHig</code>) as shown in the figure.
 And the economizer is enabled whenever the outdoor air conditions are below the economizer
-high limit cutoff setpoint plus the hysteresis high limit parameter (<code>TOutHigLimCutHig</code> or 
-<code>hOutHigLimCutHig</code>). This sequence allows for all device types listed in
+high limit cutoff setpoint plus the hysteresis low limit parameter (<code>TOutHigLimCutLow</code> or 
+<code>hOutHigLimCutLow</code>). This sequence allows for all device types listed in
 ASHRAE 90.1-2013 and Title 24-2013.
 </p>
 <p>
@@ -384,6 +387,12 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/SingleZ
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Negated the outdoor air high-limit cutoff condition <code>or2.y</code> so the economizer is enabled below cutoff and disabled above cutoff.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>
 Because of the removal of <code>Logical.And3</code> based on ASHRAE 231P,

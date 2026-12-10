@@ -91,6 +91,21 @@ block SumZone "Sum of the zone level setpoints calculation"
     "Maximum CO2 loop signal"
     annotation (Placement(transformation(extent={{40,-110},{60,-90}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator occGroRep[nGro](
+    final nout=fill(nZon, nGro)) if have_CO2Sen
+    "Replicate occupied group status";
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter groZonOcc[nGro, nZon](
+    final k=zonGroMat) if have_CO2Sen
+    "Zone membership in occupied groups";
+  Buildings.Controls.OBC.CDL.Reals.MatrixMax zonOcc(
+    final rowMax=false,
+    final nRow=nGro,
+    final nCol=nZon) if have_CO2Sen
+    "Occupied indicator for each zone";
+  Buildings.Controls.OBC.CDL.Reals.Multiply mulCO2[nZon] if have_CO2Sen
+    "CO2 control loop signal of zones in occupied groups";
+
 equation
   connect(uOpeMod, intEqu1.u1)
     annotation (Line(points={{-140,100},{-60,100},{-60,70},{-42,70}}, color={255,127,0}));
@@ -118,7 +133,12 @@ equation
     annotation (Line(points={{102,40},{140,40}}, color={0,0,127}));
   connect(mulSum1.y, VSumZonDesMin_flow)
     annotation (Line(points={{102,-30},{140,-30}}, color={0,0,127}));
-  connect(uCO2, mulMax.u)
+  connect(booToRea.y, occGroRep.u);
+  connect(occGroRep.y, groZonOcc.u);
+  connect(groZonOcc.y, zonOcc.u);
+  connect(zonOcc.y, mulCO2.u1);
+  connect(uCO2, mulCO2.u2);
+  connect(mulCO2.y, mulMax.u)
     annotation (Line(points={{-140,-100},{38,-100}}, color={0,0,127}));
   connect(mulMax.y, yMaxCO2)
     annotation (Line(points={{62,-100},{140,-100}}, color={0,0,127}));
@@ -184,7 +204,8 @@ Sum of the zone design minimum outdoor airflow setpoint <code>VZonDesMin_flow</c
 for all zones in all zone groups that are in occupied mode.
 </li>
 <li>
-Maximum zone level CO2 control loop signal <code>yMaxCO2</code>.
+Maximum zone level CO2 control loop signal <code>yMaxCO2</code>
+for all zones in all zone groups that are in occupied mode.
 </li>
 </ol>
 <p>
@@ -196,6 +217,12 @@ description.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Filtered <code>uCO2</code> by occupied zone groups before computing <code>yMaxCO2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 12, 2022, by Jianjun Hu:<br/>
 First implementation.

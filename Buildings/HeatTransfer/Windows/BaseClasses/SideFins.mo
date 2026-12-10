@@ -86,7 +86,7 @@ equation
       x1=Modelica.Math.tan(alt),
       x2=delta,
       deltaX=delta/10);
-    tanLambda = alt_t / verAzi_t;
+    tanLambda = alt_t / (verAzi_t * verAzi_c);
     y2 = dep*alt_t/verAzi_c;
     x2 = dep*verAzi_t;
     for i in 1:4 loop
@@ -157,7 +157,7 @@ equation
     crShdArea1 = 0;
     crShdArea2 = 0;
     crShdArea  = 0;
-    fraSun     = 0;
+    fraSun     = 1;
   end if;
   annotation ( Icon(graphics={Bitmap(extent={{-92,92},{92,-92}},
             fileName="modelica://Buildings/Resources/Images/HeatTransfer/Windows/BaseClasses/SideFins.png")}),
@@ -224,6 +224,12 @@ to calculate the shaded fraction of the window.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected shadow slope <code>tanLambda</code> and set <code>fraSun</code> to one when <code>haveSideFins</code> is <code>false</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 5, 2012, by Michael Wetter:<br/>
 Changed definitions of side fin height <code>h</code> to be

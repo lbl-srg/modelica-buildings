@@ -2,11 +2,11 @@ within Buildings.HeatTransfer.Windows.BaseClasses.Examples;
 model Shade "Test model for exterior shade heat transfer"
   extends Modelica.Icons.Example;
   parameter Modelica.Units.SI.Area A=1 "Window surface area";
-  parameter Boolean linearize = true "Set to true to linearize emissive power";
+  parameter Boolean linearize=false "Set to true to linearize emissive power";
 
   Buildings.HeatTransfer.Windows.BaseClasses.ShadeRadiation extShaRad(
     A=A,
-    linearize=false,
+    linearize=linearize,
     absIR_air=0.3,
     absIR_glass=0.3,
     tauIR_air=0.3,
@@ -21,14 +21,14 @@ model Shade "Test model for exterior shade heat transfer"
   Modelica.Blocks.Sources.Constant TOut(k=273.15) "Outside temperature"
     annotation (Placement(transformation(extent={{-160,-100},{-140,-80}})));
   Buildings.HeatTransfer.Radiosity.OpaqueSurface radOut(A=A, absIR=0.8,
-    linearize=false) "Model for outside radiosity"
+    linearize=linearize) "Model for outside radiosity"
     annotation (Placement(transformation(extent={{-104,-72},{-84,-52}})));
   Buildings.HeatTransfer.Sources.PrescribedTemperature TRadOut
     "Outside radiative temperature"
     annotation (Placement(transformation(extent={{-114,-100},{-94,-80}})));
 
   Buildings.HeatTransfer.Radiosity.OpaqueSurface radIn(A=A, absIR=0.8,
-    linearize=false) "Model for inside radiosity"
+    linearize=linearize) "Model for inside radiosity"
     annotation (Placement(transformation(extent={{102,-62},{82,-42}})));
   Modelica.Blocks.Sources.Constant TRoo(k=293.15) "Room temperature"
     annotation (Placement(transformation(extent={{160,-80},{140,-60}})));
@@ -46,7 +46,7 @@ model Shade "Test model for exterior shade heat transfer"
 
   Buildings.HeatTransfer.Windows.BaseClasses.ShadeRadiation extNonShaRad(
     A=A,
-    linearize=false,
+    linearize=linearize,
     thisSideHasShade=false,
     absIR_air=0,
     absIR_glass=0,
@@ -254,6 +254,12 @@ This is because the shade has a different emissive power than the glass, which c
 energy balance.
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>linearize</code> to <code>extShaRad</code>, <code>radOut</code>, <code>radIn</code>, and <code>extNonShaRad</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 27, 2013, by Michael Wetter:<br/>
 Changed model because the outflowing radiosity has been changed to be a non-negative quantity.

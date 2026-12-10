@@ -14,7 +14,8 @@ model SystemRequests
     "Generate data for setpoint"
     annotation (Placement(transformation(extent={{-60,120},{-40,140}})));
   Buildings.Controls.OBC.CDL.Discrete.UnitDelay TZonCooSet(
-    final samplePeriod=1800) "Cooling setpoint temperature"
+    final samplePeriod=1800,
+    final y_start=296.15) "Cooling setpoint temperature"
     annotation (Placement(transformation(extent={{-20,120},{0,140}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Sin TZon(
     final freqHz=1/7200,
@@ -57,7 +58,8 @@ model SystemRequests
     "Generate data for setpoint"
     annotation (Placement(transformation(extent={{-80,-70},{-60,-50}})));
   Buildings.Controls.OBC.CDL.Discrete.UnitDelay TZonHeaSet(
-    final samplePeriod=1800)
+    final samplePeriod=1800,
+    final y_start=293.15)
     "Heating setpoint temperature"
     annotation (Placement(transformation(extent={{-40,-70},{-20,-50}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Pulse booPul1(
@@ -154,6 +156,12 @@ for generating system requests.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Initialized <code>y_start</code> on <code>TZonCooSet</code> and <code>TZonHeaSet</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 10, 2022, by Jianjun Hu:<br/>
 First implementation.

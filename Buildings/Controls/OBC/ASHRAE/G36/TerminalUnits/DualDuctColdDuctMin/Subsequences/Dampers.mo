@@ -197,7 +197,7 @@ block Dampers
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr2(
     final t=looHys,
     final h=0.5*looHys)
-    "Check if it is cooling state"
+    "Check if it is heating state"
     annotation (Placement(transformation(extent={{-280,-190},{-260,-170}})));
   Buildings.Controls.OBC.CDL.Reals.Line lin1
     "Active airflow setpoint for heating"
@@ -293,6 +293,10 @@ block Dampers
     annotation (Placement(transformation(extent={{20,120},{40,140}})));
   Buildings.Controls.OBC.CDL.Reals.Max max2 "Nominal flow"
     annotation (Placement(transformation(extent={{80,140},{100,160}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.Not not1
+    "In deadband state"
+    annotation (Placement(transformation(extent={{-120,70},{-100,90}})));
 equation
   connect(uCoo, lin.u)
     annotation (Line(points={{-340,220},{-162,220}}, color={0,0,127}));
@@ -358,8 +362,8 @@ equation
     annotation (Line(points={{-98,-80},{-62,-80}},   color={255,0,255}));
   connect(greThr2.y, and1.u2) annotation (Line(points={{-258,-180},{-80,-180},{-80,
           -88},{-62,-88}},   color={255,0,255}));
-  connect(VActMin_flow, swi2.u1) annotation (Line(points={{-340,-10},{-20,-10},{
-          -20,-72},{-2,-72}},   color={0,0,127}));
+  connect(conZer3.y, swi2.u1) annotation (Line(points={{22,0},{-20,0},{
+          -20,-72},{-2,-72}}, color={0,0,127}));
   connect(and1.y, swi2.u2)
     annotation (Line(points={{-38,-80},{-2,-80}},   color={255,0,255}));
   connect(lin1.y, swi2.u3) annotation (Line(points={{-38,-150},{-20,-150},{-20,-88},
@@ -414,7 +418,9 @@ equation
           -270},{204,-92}}, color={255,0,255}));
   connect(greThr1.y, or1.u1) annotation (Line(points={{-258,190},{-240,190},{-240,
           -250},{-62,-250}}, color={255,0,255}));
-  connect(or2.y, or1.u2) annotation (Line(points={{-178,80},{-160,80},{-160,-258},
+  connect(or2.y, not1.u)
+    annotation (Line(points={{-178,80},{-122,80}}, color={255,0,255}));
+  connect(not1.y, or1.u2) annotation (Line(points={{-98,80},{-90,80},{-90,-258},
           {-62,-258}}, color={255,0,255}));
   connect(or1.y, booToRea1.u)
     annotation (Line(points={{-38,-250},{18,-250}}, color={255,0,255}));
@@ -624,8 +630,8 @@ The cooling damper shall be controlled to maintain the set point.
 <ul>
 <li>
 If the hot-deck supply air temperature <code>THotSup</code> from the heating air handler
-is less than room temperature <code>TZon</code>, heating supply airflow setpoint shall be
-no higher than the minimum.
+is less than room temperature <code>TZon</code>, the heating supply airflow setpoint shall be
+zero.
 </li>
 </ul>
 </li>
@@ -651,6 +657,12 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/TerminalUnit
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Negated <code>or2.y</code> before <code>or1.u2</code> so the heating damper modulates during heating state and closes during deadband state. Set <code>VHotDucDis_flow_Set</code> to zero in <code>swi2</code> when <code>THotSup</code> is below <code>TZon</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

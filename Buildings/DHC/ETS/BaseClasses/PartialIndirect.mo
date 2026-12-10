@@ -38,25 +38,25 @@ model PartialIndirect
     annotation (Dialog(group="Heat exchanger"));
   parameter Boolean use_Q_flow_nominal=true
     "Set to true to specify Q_flow_nominal and temeratures, or to false to specify effectiveness"
-    annotation (Dialog(group="Heat exchanger"));
+    annotation (Evaluate=true, Dialog(group="Heat exchanger"));
   parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal
     "Nominal heat transfer (positive for heat transfer from district to building)"
     annotation (Dialog(group="Heat exchanger"));
   parameter Modelica.Units.SI.Temperature T_a1_nominal(
     final min=273.15,
-    final max=373.15)
+    final max=373.15)=MediumSer.T_default
     "Nominal temperature at port a1 (district supply)"
-    annotation (Dialog(group="Heat exchanger"));
+    annotation (Dialog(group="Heat exchanger", enable=use_Q_flow_nominal));
   parameter Modelica.Units.SI.Temperature T_a2_nominal(
     final min=273.15,
-    final max=373.15)
+    final max=373.15)=MediumBui.T_default
     "Nominal temperature at port a2 (building return)"
-    annotation (Dialog(group="Heat exchanger"));
+    annotation (Dialog(group="Heat exchanger", enable=use_Q_flow_nominal));
   parameter Modelica.Units.SI.Efficiency eta(
     final min=0,
     final max=1)=0.8
-    "Constant effectiveness"
-    annotation (Dialog(group="Heat exchanger"));
+    "Nominal effectiveness"
+    annotation (Dialog(group="Heat exchanger", enable=not use_Q_flow_nominal));
    //Controller parameters
   parameter Modelica.Blocks.Types.SimpleController controllerType=Modelica.Blocks.Types.SimpleController.PI
     "Type of controller"
@@ -127,9 +127,11 @@ model PartialIndirect
     final dp1_nominal=dp1_nominal,
     final dp2_nominal=dp2_nominal,
     final configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.CounterFlow,
-    final Q_flow_nominal=Q_flow_nominal,
-    final T_a1_nominal=T_a1_nominal,
-    final T_a2_nominal=T_a2_nominal)
+    final use_Q_flow_nominal=use_Q_flow_nominal,
+    Q_flow_nominal(fixed=false),
+    T_a1_nominal(fixed=false),
+    T_a2_nominal(fixed=false),
+    eps_nominal(fixed=false))
     "Heat exchanger"
     annotation (Placement(transformation(extent={{0,-200},{20,-220}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTDisRet(
@@ -181,6 +183,14 @@ protected
   final parameter Modelica.Units.SI.SpecificHeatCapacity cp_default=MediumSer.specificHeatCapacityCp(
     sta_default)
     "Specific heat capacity of the fluid";
+initial equation
+  if use_Q_flow_nominal then
+    hex.Q_flow_nominal = Q_flow_nominal;
+    hex.T_a1_nominal = T_a1_nominal;
+    hex.T_a2_nominal = T_a2_nominal;
+  else
+    hex.eps_nominal = eta;
+  end if;
 equation
   connect(senTDisSup.port_b, senMasFlo.port_a)
     annotation (Line(points={{-200,-280},{-160,-280}}, color={0,127,255}));
@@ -207,11 +217,11 @@ equation
   connect(con.y, conVal.y)
     annotation (Line(points={{-108,-220},{-90,-220},{-90,-268}},
                                                            color={0,0,127}));
-  connect(senTDisSup.T,dTDis. u2)
+  connect(senTDisSup.T, dTDis.u2)
     annotation (Line(points={{-210,-269},{-210,-120},{18,-120}},
                       color={0,0,127}));
-  connect(senTBuiRet.T,dTDis. u1)
-    annotation (Line(points={{-208,211},{-208,240},{0,240},{0,-108},{18,-108}},
+  connect(senTDisRet.T, dTDis.u1)
+    annotation (Line(points={{190,-269},{190,-96},{0,-96},{0,-108},{18,-108}},
                                   color={0,0,127}));
   connect(senMasFlo.m_flow, pro.u2)
     annotation (Line(points={{-150,-269},{-150,-140},{100,-140},{100,-126},{118,
@@ -252,6 +262,12 @@ Chapter 5: End User Interface. In <i>District Cooling Guide</i>, Second Edition 
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>senTDisRet.T</code> instead of <code>senTBuiRet.T</code> to <code>dTDis.u1</code> and propagated <code>use_Q_flow_nominal</code> and <code>eta</code> to <code>hex</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 11, 2024, by Michael Wetter:<br/>
 Corrected wrong <code>displayUnit</code> string.

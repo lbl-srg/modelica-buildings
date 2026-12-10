@@ -1,7 +1,7 @@
 within Buildings.Airflow.Multizone.Examples;
 model OneEffectiveAirLeakageArea "Model with an effective air leakage area"
   extends Modelica.Icons.Example;
-  package Medium = Buildings.Media.Air;
+  package Medium = Buildings.Media.Specialized.Air.PerfectGas;
 
   Buildings.Fluid.MixingVolumes.MixingVolume volA(
     redeclare package Medium = Medium,
@@ -77,6 +77,12 @@ and because heat is exchanged with <code>volB</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>Medium</code> to <code>Buildings.Media.Specialized.Air.PerfectGas</code> so that heat addition drives thermal expansion.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 26, 2021 by Michael Wetter:<br/>
 Updated comments for

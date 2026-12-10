@@ -88,7 +88,7 @@ parameter Real scaDpFanRet_nominal = 1
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));
   Buildings.Fluid.Movers.FlowControlled_dp fan32(
     redeclare package Medium = Medium,
-    per(pressure(final V_flow={0,11.08,14.9}, dp={1508,743,100})),
+    per(pressure(final V_flow=scaM_flow*{0,11.08,14.9}, dp=scaDpFanSup_nominal*{1508,743,100})),
     use_riseTime=false,
     init=Modelica.Blocks.Types.Init.InitialState,
     m_flow_nominal=mMIT_flow,
@@ -96,7 +96,7 @@ parameter Real scaDpFanRet_nominal = 1
     annotation (Placement(transformation(extent={{130,-18},{146,-2}})));
   Buildings.Fluid.Movers.FlowControlled_dp fan56(
     redeclare package Medium = Medium,
-    per(pressure(final V_flow={2.676,11.05}, dp={600,100})),
+    per(pressure(final V_flow=scaM_flow*{2.676,11.05}, dp=scaDpFanRet_nominal*{600,100})),
     use_riseTime=false,
     init=Modelica.Blocks.Types.Init.InitialState,
     m_flow_nominal=mMIT_flow,
@@ -107,9 +107,9 @@ parameter Real scaDpFanRet_nominal = 1
     startTime=6*3600,
     width=50) "On/off signal for plant"
     annotation (Placement(transformation(extent={{-90,60},{-70,80}})));
-  Modelica.Blocks.Math.Gain dp32(k=150) "Gain for fan"
+  Modelica.Blocks.Math.Gain dp32(k=scaDpFanSup_nominal*150) "Gain for fan"
     annotation (Placement(transformation(extent={{90,100},{110,120}})));
-  Modelica.Blocks.Math.Gain dp56(k=60) "Gain for fan"
+  Modelica.Blocks.Math.Gain dp56(k=scaDpFanRet_nominal*60) "Gain for fan"
     annotation (Placement(transformation(extent={{90,70},{110,90}})));
   Modelica.Blocks.Logical.Switch switch1
     annotation (Placement(transformation(extent={{20,100},{40,120}})));
@@ -226,6 +226,13 @@ of the supply fan and pressure raise of the return fan is arbitrary.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>scaM_flow</code>, <code>scaDpFanSup_nominal</code>, and <code>scaDpFanRet_nominal</code>
+to <code>fan32</code>, <code>fan56</code>, <code>dp32</code>, and <code>dp56</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 12, 2019, by Michael Wetter:<br/>
 Simplified computation of on/off signal.

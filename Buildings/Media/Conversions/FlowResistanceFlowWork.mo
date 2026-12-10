@@ -199,7 +199,7 @@ adjust the mass flow rate according to
 m&#775; &frasl; m&#775;<sub>0</sub> = c<sub>p,0</sub> &frasl; c<sub>p</sub>,
 </p>
 <p>
-and use for the flow work the equation <i>W = V&#775; &Delta;p / rho</i>.
+and use for the flow work the equation <i>W&#775; = V&#775; &Delta;p = m&#775; &Delta;p &frasl; &rho;</i>.
 </p>
 <p>
 This function uses these equations to compute the ratio of the the flow work that
@@ -312,6 +312,12 @@ Package with functions that convert between different representations of flow re
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected flow work equation in the documentation of <code>flowWork_equalHeatFlowRate</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 11, 2026, by Michael Wetter:<br/>
 First implementation.

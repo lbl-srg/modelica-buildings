@@ -74,26 +74,32 @@ protected
       ^2, delta=0.1) "Apparent power at terminal p";
   Modelica.Units.SI.Power S_n=Modelica.Fluid.Utilities.regRoot(P_n[1]^2 + P_n[2]
       ^2, delta=0.1) "Apparent power at terminal n";
+  Modelica.Units.SI.Power PIn=
+    Buildings.Utilities.Math.Functions.spliceFunction(
+      Modelica.Fluid.Utilities.regRoot(P_n[1]^2, delta=0.01), 0, P_n[1], deltax=0.1) +
+    Buildings.Utilities.Math.Functions.spliceFunction(
+      Modelica.Fluid.Utilities.regRoot(P_p[1]^2, delta=0.01), 0, P_p[1], deltax=0.1)
+    "Active power entering the transformer";
+  Modelica.Units.SI.Power POut=
+    Buildings.Utilities.Math.Functions.spliceFunction(
+      Modelica.Fluid.Utilities.regRoot(P_n[1]^2, delta=0.01), 0, -P_n[1], deltax=0.1) +
+    Buildings.Utilities.Math.Functions.spliceFunction(
+      Modelica.Fluid.Utilities.regRoot(P_p[1]^2, delta=0.01), 0, -P_p[1], deltax=0.1)
+    "Active power leaving the transformer";
   Modelica.Units.SI.AngularVelocity omega "Angular velocity";
   Modelica.Units.SI.Current Im[2] "Magnetization current";
   Modelica.Units.SI.Angle theRef "Absolute angle of rotating reference system";
 equation
-  assert(sqrt(P_p[1]^2 + P_p[2]^2) <= VABase*1.01,
-    "The load power of the transformer is higher than VABase");
+  assert(P_p[1]^2 + P_p[2]^2 <= (VABase*1.01)^2,
+    "The load power of the transformer is higher than VABase",
+    AssertionLevel.warning);
 
   // Angular velocity
   theRef = PhaseSystem_p.thetaRef(terminal_p.theta);
   omega = der(theRef);
 
   // Efficiency
-  eta = Buildings.Utilities.Math.Functions.smoothMin(
-        x1=
-        Modelica.Fluid.Utilities.regRoot(P_p[1]^2 + P_p[2]^2, delta=0.01)/
-        Modelica.Fluid.Utilities.regRoot(P_n[1]^2 + P_n[2]^2 + 1e-6, delta=0.01),
-        x2=
-        Modelica.Fluid.Utilities.regRoot(P_n[1]^2 + P_n[2]^2, delta=0.01)/
-        Modelica.Fluid.Utilities.regRoot(P_p[1]^2 + P_p[2]^2 + 1e-6, delta=0.01),
-        deltaX = 0.01);
+  eta = POut/(PIn + 1e-6);
 
   // Ideal transformation
   V2 = V1/N;
@@ -102,6 +108,8 @@ equation
 
   // Magnetization current
   if magEffects then
+    assert(Rm > 0 and Lm > 0,
+      "Rm and Lm must be strictly positive when magEffects = true.");
     Im = Buildings.Electrical.PhaseSystems.OnePhase.divide(V1, Zrm) +
          Buildings.Electrical.PhaseSystems.OnePhase.divide(V1, Zlm);
   else
@@ -380,6 +388,16 @@ The magnetization losses can be enabled or disabled using the boolean flag <code
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Computed efficiency <code>eta</code> from active power rather than apparent power.
+Changed overload check to a differentiable squared comparison with
+<code>AssertionLevel.warning</code>.
+Added assertion for positive <code>Rm</code> and <code>Lm</code> when
+<code>magEffects</code> is enabled.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 23, 2026, by Michael Wetter:<br/>
 Removed <code>stateSelect</code> attribute on algebraic terminal currents.<br/>

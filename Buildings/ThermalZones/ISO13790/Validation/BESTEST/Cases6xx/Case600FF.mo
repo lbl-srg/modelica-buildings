@@ -20,7 +20,7 @@ model Case600FF
     nOrientations=4,
     surTil={1.5707963267949,1.5707963267949,1.5707963267949,1.5707963267949},
     surAzi={3.1415926535898,-1.5707963267949,0,1.5707963267949},
-    gFac=0.789,
+    gFac=0.769,
     coeFac={1,-0.189,0.644,-0.596},
     redeclare package Medium = Buildings.Media.Air)
                 "Thermal zone"
@@ -68,6 +68,12 @@ Case 600FF is a light-weight building.
 The room temperature is free floating.
 </p>
 </html>", revisions="<html><ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated <code>zonHVAC.gFac</code> to 0.769 in accordance with ASHRAE Standard 140-2020.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 5, 2025, by Jianjun Hu:<br/>
 Replaced the moving average calculation with CDL block.

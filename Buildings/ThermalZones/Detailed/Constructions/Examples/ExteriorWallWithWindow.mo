@@ -31,7 +31,8 @@ model ExteriorWallWithWindow "Test model for an exterior wall with a window"
     glaSys=glaSys,
     A=A,
     hWin=hWin,
-    wWin=wWin) "Data for construction with window"
+    wWin=wWin,
+    fFra=fFra) "Data for construction with window"
     annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
 
   ConstructionWithWindow conExt[1](
@@ -77,7 +78,7 @@ model ExteriorWallWithWindow "Test model for an exterior wall with a window"
         rotation=270,
         origin={-74,-130})));
   HeatTransfer.Radiosity.IndoorRadiosity indRad(
-    A=AWin,
+    A=AGla,
     linearize=linearizeRadiation) "Model for indoor radiosity"
     annotation (Placement(transformation(extent={{-122,-100},{-102,-80}})));
   Modelica.Blocks.Sources.Constant QAbs[1,size(glaSys.glass, 1)](each k=0)
@@ -91,7 +92,7 @@ model ExteriorWallWithWindow "Test model for an exterior wall with a window"
     annotation (Placement(transformation(extent={{60,40},{80,60}})));
 
   Buildings.HeatTransfer.Windows.InteriorHeatTransferConvective intShaCon[1](
-    each A=A,
+    each A=AWin,
     each fFra=fFra,
     each til=conPar.til,
     each haveExteriorShade=glaSys.haveExteriorShade,
@@ -286,6 +287,12 @@ This model tests the exterior constructions with windows.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>AWin</code> to <code>intShaCon</code>, <code>AGla</code> to <code>indRad</code>, and <code>fFra</code> to <code>conPar</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed assignment of parameter <code>lat</code> as this is now obtained from the weather data reader.<br/>

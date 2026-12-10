@@ -2,8 +2,10 @@ within Buildings.Applications.DataCenters.ChillerCooled.Equipment.BaseClasses;
 partial model PartialParallelElectricEIR
   "Partial model for electric chiller parallel"
   extends Buildings.Applications.DataCenters.ChillerCooled.Equipment.BaseClasses.PartialPlantParallel(
-    val2(each final dpFixed_nominal=dp2_nominal),
-    val1(each final dpFixed_nominal=dp1_nominal));
+    val2(each final dpFixed_nominal=if n2 > 1.99999999 and n2 < 2.00000001
+      then dp2_nominal else 0),
+    val1(each final dpFixed_nominal=if n1 > 1.99999999 and n1 < 2.00000001
+      then dp1_nominal else 0));
 
   parameter Modelica.Units.SI.Time tau1=30
     "Time constant at nominal flow in chillers" annotation (Dialog(
@@ -81,12 +83,14 @@ partial model PartialParallelElectricEIR
       each final allowFlowReversal2=allowFlowReversal2,
       each final show_T=show_T,
       each final from_dp1=from_dp1,
-      each final dp1_nominal=0,
+      each final dp1_nominal=if n1 > 1.99999999 and n1 < 2.00000001
+        then 0 else dp1_nominal,
       each final n1=n1,
       each final linearizeFlowResistance1=linearizeFlowResistance1,
       each final deltaM1=deltaM1,
       each final from_dp2=from_dp2,
-      each final dp2_nominal=0,
+      each final dp2_nominal=if n2 > 1.99999999 and n2 < 2.00000001
+        then 0 else dp2_nominal,
       each final n2=n2,
       each final linearizeFlowResistance2=linearizeFlowResistance2,
       each final deltaM2=deltaM2,
@@ -141,6 +145,12 @@ The model has <code>num</code> identical chillers.
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Assigned <code>dp1_nominal</code> and <code>dp2_nominal</code> to <code>chi</code> instead of <code>val1</code> and <code>val2</code> when <code>n1</code> or <code>n2</code> differs from <code>2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 3, 2022, by Michael Wetter:<br/>
 Moved <code>massDynamics</code> to <code>Advanced</code> tab,

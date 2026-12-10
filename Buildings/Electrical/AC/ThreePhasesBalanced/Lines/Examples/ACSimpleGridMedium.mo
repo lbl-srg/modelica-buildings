@@ -10,8 +10,8 @@ model ACSimpleGridMedium "Test model for a network model with medium voltage"
     V_nominal=15000)
     "Network model that represents the connection between the source and the load"
     annotation (Placement(transformation(extent={{20,-10},{0,10}})));
-  ThreePhasesBalanced.Loads.Inductive load(mode=Types.Load.VariableZ_P_input,
-    P_nominal=250000,
+  ThreePhasesBalanced.Loads.Inductive load(
+    mode=Types.Load.VariableZ_P_input,
     V_nominal=15000) "Load connected to the network"
     annotation (Placement(transformation(extent={{-28,10},{-48,30}})));
   ThreePhasesBalanced.Sources.FixedVoltage E(V=15000, f=60) "Voltage source"
@@ -47,6 +47,13 @@ __Dymola_Commands(file=
 Documentation(revisions="<html>
 <ul>
 <li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed unused <code>P_nominal</code> binding on <code>load</code> and updated
+documentation to match <code>StopTime</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+<li>
 September 23, 2014, by Marco Bonvini:<br/>
 Documentation and example added.
 </li>
@@ -58,11 +65,10 @@ a source to a load (using a medium voltage cable). In this simple case the netwo
 that are connected by a commercial line cable.
 </p>
 <p>
-At the beginning of the simulation the load consumes power while at the
-end it produces power. The voltage at the load at the beginning is lower
-than the nominal RMS voltage (15 kV) while at the end of the simulation it is higher.
-The voltage drop and increase are due to the presence of the cable between
-the source and the load.
+The load consumes 2000 W for the first 0.5 s, after which its power consumption
+decreases linearly to 750 W at 1.0 s. Because of the cable impedance between
+the source and the load, the RMS voltage at the load is lower than the nominal
+15 kV and rises toward 15 kV as the consumed power decreases.
 </p>
 <p>
 The network uses cables of the type <code>MediumVoltageCables.Annealed_Al_30</code> with

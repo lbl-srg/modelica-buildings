@@ -12,9 +12,13 @@ model GainSurface "Surface node heat flow"
   Modelica.Blocks.Interfaces.RealOutput surGai(final unit="W") "Heat gain to surface node"
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
 
+protected
+  constant Modelica.Units.SI.CoefficientOfHeatTransfer hSur=9.1
+    "Heat transfer coefficient between mass and surface nodes";
+
 equation
   AMas  = facMas*AFlo;
-  surGai= (1 - AMas/ATot - HWinGai/(9.1*ATot))*(0.5*intSenGai + solGai);
+  surGai= (1 - AMas/ATot - HWinGai/(hSur*ATot))*(0.5*intSenGai + solGai);
 
   annotation (defaultComponentName="phiSur",Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Rectangle(
@@ -40,6 +44,12 @@ can be found in the documentation of <a href=\"modelica://Buildings.ThermalZones
 Buildings.ThermalZones.ISO13790.Zone5R1C.Zone</a>
 </p>
 </html>", revisions="<html><ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Introduced typed constant <code>hSur</code> for unit consistency in <code>surGai</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 Mar 16, 2022, by Alessandro Maccarini:<br/>
 First implementation.

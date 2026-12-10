@@ -159,10 +159,11 @@ block G36VAVMultiZone
     final VUncDesOutAir_flow=VOutUnc_flow_nominal,
     final VDesTotOutAir_flow=VOutTot_flow_nominal,
     final VAbsOutAir_flow=VOutAbsMin_flow_nominal,
-    final VDesOutAir_flow=VOutAbsMin_flow_nominal,
+    final VDesOutAir_flow=VOutMin_flow_nominal,
     final pMaxSet=pAirSupSet_rel_max,
     final supFanSpe_min=yFanSup_min,
     final retFanSpe_min=yFanRet_min,
+    final relFanSpe_min=yFanRel_min,
     final TSupCoo_min=TAirSupSet_min,
     final TSupCoo_max=TAirSupSet_max,
     final TOut_min=TOutRes_min,
@@ -229,7 +230,7 @@ block G36VAVMultiZone
     "Sum up signals"
     annotation (Placement(transformation(extent={{-140,50},{-120,70}})));
 
-  Buildings.Controls.OBC.CDL.Logical.Sources.Constant u1FreSta(k=false)
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant u1FreSta(k=true)
     "RFE: Freezestat and freezestat reset are currently not modeled"
     annotation (Placement(transformation(extent={{-140,-90},{-120,-70}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant u1SofSwiRes(k=false)
@@ -518,6 +519,15 @@ for HVAC Systems. Atlanta, GA.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>VOutMin_flow_nominal</code> to <code>ctl.VDesOutAir_flow</code> and
+<code>yFanRel_min</code> to <code>ctl.relFanSpe_min</code>.
+Changed <code>u1FreSta.k</code> to <code>true</code> to match the normally-closed
+freezestat contact convention.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 16, 2026, by Antoine Gautier:<br/>
 Moved zoning parameter declarations into controller data record.<br/>

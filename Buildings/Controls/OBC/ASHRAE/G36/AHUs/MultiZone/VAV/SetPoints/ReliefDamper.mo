@@ -49,19 +49,35 @@ protected
     "Close damper when disabled"
     annotation (Placement(transformation(extent={{-80,-70},{-60,-50}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant dpBuiSetPoi(
-    final k=dpBuiSet) "Building pressure setpoint"
+    final k=dpBuiSet,
+    y(final unit="Pa")) "Building pressure setpoint"
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer(
     final k=0)
     "Zero constant"
     annotation (Placement(transformation(extent={{-30,60},{-10,80}})));
+  Buildings.Controls.OBC.CDL.Reals.Abs absDpSet
+    "Absolute value of building pressure setpoint";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant minDpSet(
+    final k=0.1,
+    y(final unit="Pa"))
+    "Minimum normalization pressure difference";
+  Buildings.Controls.OBC.CDL.Reals.Max maxDpSet
+    "Avoid division by zero";
+  Buildings.Controls.OBC.CDL.Reals.Divide norConErr
+    "Normalized building pressure control error";
 
 equation
   connect(u1SupFan, swi.u2)
     annotation (Line(points={{-120,-30},{58,-30}}, color={255,0,255}));
   connect(dpBuiSetPoi.y, conErr.u2)
     annotation (Line(points={{-58,0},{-40,0},{-40,24},{-22,24}}, color={0,0,127}));
-  connect(conErr.y, conP.u_m)
+  connect(dpBuiSetPoi.y, absDpSet.u);
+  connect(absDpSet.y, maxDpSet.u1);
+  connect(minDpSet.y, maxDpSet.u2);
+  connect(conErr.y, norConErr.u1);
+  connect(maxDpSet.y, norConErr.u2);
+  connect(norConErr.y, conP.u_m)
     annotation (Line(points={{2,30},{20,30},{20,58}},  color={0,0,127}));
   connect(zer.y, conP.u_s)
     annotation (Line(points={{-8,70},{8,70}}, color={0,0,127}));
@@ -110,6 +126,12 @@ Close damper when disabled.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Normalized the building pressure control error by <code>dpBuiSet</code> before feeding <code>conP.u_m</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 20, 2021, by Jianjun Hu:<br/>
 First implementation.

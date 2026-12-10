@@ -62,8 +62,8 @@ partial model PartialDistribution2Medium
         else
           0),
     h_outflow(
-      start=MediumRet.h_default,
-      nominal=MediumRet.h_default))
+      start=MediumSup.h_default,
+      nominal=MediumSup.h_default))
     "Distribution supply outlet port"
     annotation (Placement(transformation(extent={{90,-10},{110,10}}),iconTransformation(extent={{180,-20},{220,20}})));
   annotation (
@@ -78,6 +78,12 @@ one-pipe or two-pipe hydraulic distribution.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>start</code> and <code>nominal</code> attributes of <code>port_bDisSup.h_outflow</code> from <code>MediumRet.h_default</code> to <code>MediumSup.h_default</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 2, 2022, by Antoine Gautier and Kathryn Hinkelman:<br/>
 First implementation.

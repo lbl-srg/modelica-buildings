@@ -13,7 +13,7 @@ block pW_X "Water vapor pressure for given humidity ratio"
 
   output Modelica.Units.SI.MassFraction x_w(
     min=0,
-    max=1,
+    max=Modelica.Constants.inf,
     nominal=0.1,
     start=0.001) "Water mass fraction per mass of dry air";
 
@@ -34,6 +34,12 @@ and the value provided by the input connector is used instead.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed upper bound of one on dry-air humidity ratio <code>x_w</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 3, 2014, by Michael Wetter:<br/>
 Changed assignment of nominal value to avoid in OpenModelica the warning

@@ -13,7 +13,7 @@ block SkyClearness "Sky clearness"
     annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
   Modelica.Blocks.Interfaces.RealInput HDirNor(quantity=
         "RadiantEnergyFluenceRate", unit="W/m2")
-    "Horizontal global solar radiation"
+    "Direct normal solar radiation"
     annotation (Placement(transformation(extent={{-140,40},{-100,80}})));
   Modelica.Blocks.Interfaces.RealOutput skyCle
     "Sky clearness. skyCle=1: overast sky; skyCle=8: clear sky"
@@ -65,6 +65,12 @@ is such that the regularization is usually not triggered.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected description string of input connector <code>HDirNor</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 4, 2024, by Michael Wetter:<br/>
 Corrected <code>displayUnit</code>.<br/>

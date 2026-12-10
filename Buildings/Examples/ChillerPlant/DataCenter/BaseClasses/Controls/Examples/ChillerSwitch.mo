@@ -3,13 +3,13 @@ model ChillerSwitch "Test model for ChillerSwitch"
   extends Modelica.Icons.Example;
   Modelica.Blocks.Sources.Sine TSet(
     f=0.0002,
-    offset=12,
+    offset=273.15 + 12,
     amplitude=8)
     annotation (Placement(transformation(extent={{-60,-20},{-40,0}})));
   Modelica.Blocks.Sources.Sine CHWST(
     f=0.0001,
     amplitude=5,
-    offset=15)
+    offset=273.15 + 15)
     annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
   Buildings.Examples.ChillerPlant.DataCenter.BaseClasses.Controls.ChillerSwitch
     chiSwi(deaBan(displayUnit="K") = 3)
@@ -32,6 +32,12 @@ equation
       Tolerance=1e-6),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Converted temperature offsets of <code>TSet</code> and <code>CHWST</code> from degrees Celsius to Kelvin.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 20, 2011, by Wangda Zuo:<br/>
 Added <code>.mos</code> file and merged to library.

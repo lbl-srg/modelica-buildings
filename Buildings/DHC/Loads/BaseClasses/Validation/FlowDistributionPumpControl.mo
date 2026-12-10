@@ -190,8 +190,8 @@ model FlowDistributionPumpControl
     dp_nominal=dp_nominal,
     dpMin=dpSet,
     mUni_flow_nominal=mCon_flow_nominal,
-    nPorts_a1=5,
-    nPorts_b1=5)
+    nPorts_a1=nLoa,
+    nPorts_b1=nLoa)
     "Distribution system with pump controlled at constant speed"
     annotation (Placement(transformation(extent={{-10,70},{10,90}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant THeaWatSup(
@@ -268,10 +268,10 @@ equation
           -100,80},{-10,80}},                                                                        color={0,127,255}));
   connect(disCstSpe.port_b,sinHeaWat.ports[3])
     annotation (Line(points={{10,80},{120,80},{120,1.33333},{140,1.33333}},  color={0,127,255}));
-  connect(disCstSpe.ports_b1[1:5],terUniHea2.port_aHeaWat)
+  connect(disCstSpe.ports_b1,terUniHea2.port_aHeaWat)
     annotation (Line(points={{-10,87.6},{-20,87.6},{-20,120},{-10,120},{-10,
           119.667}},                                                                  color={0,127,255}));
-  connect(terUniHea2.port_bHeaWat,disCstSpe.ports_a1[1:5])
+  connect(terUniHea2.port_bHeaWat,disCstSpe.ports_a1)
     annotation (Line(points={{10,119.667},{20,119.667},{20,87.6},{10,87.6}},color={0,127,255}));
   connect(terUniHea2.mReqHeaWat_flow,disCstSpe.mReq_flow)
     annotation (Line(points={{10.8333,124.667},{26,124.667},{26,60},{-20,60},{
@@ -327,6 +327,12 @@ circuit, upstream of the last terminal unit.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced hardcoded port size <code>5</code> in <code>disCstSpe</code> and its connections with <code>nLoa</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 10, 2026, by Antoine Gautier:<br/>
 Replaced the Δp-controlled pump with a speed-controlled pump.

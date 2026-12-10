@@ -125,11 +125,11 @@ model GroupStatus
     final k=0) "Zone 2 next occupancy time"
     annotation (Placement(transformation(extent={{40,60},{60,80}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant con(
-    final k=1800)
+    final k=1440)
     "Constant"
     annotation (Placement(transformation(extent={{-20,170},{0,190}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant con1(
-    final k=2100)
+    final k=1440)
     "Constant"
     annotation (Placement(transformation(extent={{-20,60},{0,80}})));
 
@@ -230,6 +230,13 @@ down to only processing zone 1 and 3
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>k=1440</code> on <code>con</code> and <code>con1</code> to match the
+unoccupied duration of <code>zonOcc1</code> and <code>zonOcc3</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 16, 2020, by Jianjun Hu:<br/>
 First implementation.

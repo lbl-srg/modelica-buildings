@@ -45,11 +45,14 @@ protected
   final parameter Integer HEM=radDat.HEM "Index of hemispherical integration";
   constant Integer NoShade=1 "Index for data for no shade";
   constant Integer Shade=2 "Index for data with shade";
-  final parameter Real coeAbsEx[2, radDat.N, radDat.HEM + 2, NSta](each fixed=false);
-  final parameter Real coeRefExtPan1[radDat.HEM + 2, NSta](each fixed=false)
+  final parameter Real coeAbsEx[2, radDat.N, radDat.NDIR + 3, NSta](each fixed=false)
+    "Angular absorptivity of glass for exterior radiation";
+  final parameter Real coeAbsExHem[2, radDat.N, NSta](each fixed=false)
+    "Hemispherical absorptivity of glass for exterior radiation";
+  final parameter Real coeRefExtPan1[radDat.NDIR + 3, NSta](each fixed=false)
     "Reflectivity of pane 1";
   final parameter Real coeAbsIn[2, radDat.N, NSta](each fixed=false);
-  final parameter Real coeAbsDevExtIrrIntSha[radDat.HEM + 2, NSta](each fixed=false)
+  final parameter Real coeAbsDevExtIrrIntSha[radDat.NDIR + 3, NSta](each fixed=false)
     "Absorptivity of interior shading device for exterior radiation";
   final parameter Real coeAbsDevExtIrrExtSha=1 - radDat.traRefShaDev[1, 1] -
       radDat.traRefShaDev[2, 1]
@@ -68,23 +71,27 @@ protected
 initial equation
   //**************************************************************
   // Assign coefficients.
-  // Data dimension changes from Original ([1 : HEM]) to New ([2 : HEM+1])
-  // with 2 dummy variable for interpolation.
+  // Data dimension changes from Original ([1 : NDIR]) to New ([2 : NDIR+1])
+  // with dummy variables at 1, NDIR+2 and NDIR+3 for interpolation.
   //**************************************************************
   // Glass
   for i in 1:N loop
     coeAbsIn[NoShade, i, 1:NSta] =  radDat.absIntIrrNoSha[i, 1:NSta];
+    coeAbsExHem[NoShade, i, 1:NSta] =  radDat.absExtIrrNoSha[i, HEM, 1:NSta];
     // Properties for glass with shading
     if haveInteriorShade then
       coeAbsIn[Shade, i, 1:NSta] =  radDat.absIntIrrIntSha[i, 1:NSta];
+      coeAbsExHem[Shade, i, 1:NSta] =  radDat.absExtIrrIntSha[i, HEM, 1:NSta];
     elseif haveExteriorShade then
       coeAbsIn[Shade, i, 1:NSta] =  radDat.absIntIrrExtSha[i, 1:NSta];
+      coeAbsExHem[Shade, i, 1:NSta] =  radDat.absExtIrrExtSha[i, HEM, 1:NSta];
     else
       // No Shade
       coeAbsIn[Shade, i, 1:NSta] =  zeros(NSta);
+      coeAbsExHem[Shade, i, 1:NSta] =  zeros(NSta);
     end if;
 
-    for j in 1:HEM loop
+    for j in 1:NDIR loop
       // Properties for glass without shading
       coeAbsEx[NoShade, i, j + 1, 1:NSta] =  radDat.absExtIrrNoSha[i, j, 1:NSta];
       // Properties for glass with shading
@@ -97,28 +104,31 @@ initial equation
         coeAbsEx[Shade, i, j + 1, 1:NSta] =  zeros(NSta);
       end if;
     end for;
-    // Dummy variables at 1 and HEM+2
+    // Dummy variables at 1, NDIR+2 and NDIR+3
     for k in NoShade:Shade loop
       coeAbsEx[k, i, 1, 1:NSta] =  coeAbsEx[k, i, 2, 1:NSta];
-      coeAbsEx[k, i, HEM + 2, 1:NSta] =  coeAbsEx[k, i, HEM + 1, 1:NSta];
+      coeAbsEx[k, i, NDIR + 2, 1:NSta] =  coeAbsEx[k, i, NDIR + 1, 1:NSta];
+      coeAbsEx[k, i, NDIR + 3, 1:NSta] =  coeAbsEx[k, i, NDIR + 1, 1:NSta];
     end for;
   end for;
 
   // Glass Pane 1: Reflectivity
-  for j in 1:HEM loop
+  for j in 1:NDIR loop
     coeRefExtPan1[j + 1, 1:NSta] =  radDat.traRef[2, 1, N, j, 1:NSta];
   end for;
 
   // Interior shades
-  for j in 1:HEM loop
+  for j in 1:NDIR loop
     coeAbsDevExtIrrIntSha[j + 1, 1:NSta] =  radDat.devAbsExtIrrIntShaDev[j, 1:NSta];
   end for;
 
-  // Dummy variables at 1 and HEM+2
+  // Dummy variables at 1, NDIR+2 and NDIR+3
   coeRefExtPan1[1, 1:NSta] =  coeRefExtPan1[2, 1:NSta];
-  coeRefExtPan1[HEM + 2, 1:NSta] =  coeRefExtPan1[HEM + 1, 1:NSta];
+  coeRefExtPan1[NDIR + 2, 1:NSta] =  coeRefExtPan1[NDIR + 1, 1:NSta];
+  coeRefExtPan1[NDIR + 3, 1:NSta] =  coeRefExtPan1[NDIR + 1, 1:NSta];
   coeAbsDevExtIrrIntSha[1, 1:NSta] =  coeAbsDevExtIrrIntSha[2, 1:NSta];
-  coeAbsDevExtIrrIntSha[HEM + 2, 1:NSta] =  coeAbsDevExtIrrIntSha[HEM + 1, 1:NSta];
+  coeAbsDevExtIrrIntSha[NDIR + 2, 1:NSta] =  coeAbsDevExtIrrIntSha[NDIR + 1, 1:NSta];
+  coeAbsDevExtIrrIntSha[NDIR + 3, 1:NSta] =  coeAbsDevExtIrrIntSha[NDIR + 1, 1:NSta];
 
 algorithm
   absRad[NoShade, 1,     1:NSta] := zeros(NSta);
@@ -131,8 +141,8 @@ algorithm
   // **************************************************************
   for i in 1:N loop
     absRad[NoShade, i + 1, 1:NSta] := AWin*(1 - uSha_internal)*
-       (HDif*coeAbsEx[NoShade, i, HEM + 1, 1:NSta] + HRoo*coeAbsIn[NoShade, i, 1:NSta]);
-    absRad[Shade, i + 1, 1:NSta] := AWin*uSha_internal*(HDif*coeAbsEx[Shade, i, HEM + 1, 1:NSta]
+       (HDif*coeAbsExHem[NoShade, i, 1:NSta] + HRoo*coeAbsIn[NoShade, i, 1:NSta]);
+    absRad[Shade, i + 1, 1:NSta] := AWin*uSha_internal*(HDif*coeAbsExHem[Shade, i, 1:NSta]
        + HRoo*coeAbsIn[Shade, i, 1:NSta]);
   end for;
 
@@ -168,13 +178,13 @@ algorithm
       absRad[NoShade, i + 1, iSta] := absRad[NoShade, i + 1, iSta] +
         AWin*HDir*(1 - uSha_internal)*
           Buildings.HeatTransfer.Windows.BaseClasses.smoothInterpolation(
-          {coeAbsEx[NoShade, i, k, iSta] for k in 1:(HEM + 2)}, x);
+          {coeAbsEx[NoShade, i, k, iSta] for k in 1:(NDIR + 3)}, x);
 
       // Glass with shading: add absorbed direct radiation
       absRad[Shade, i + 1, iSta] := absRad[Shade, i + 1, iSta]
                                  + AWin*HDir*uSha_internal
         *Buildings.HeatTransfer.Windows.BaseClasses.smoothInterpolation(
-           {coeAbsEx[Shade, i, k, iSta] for k in 1:(HEM + 2)}, x);
+           {coeAbsEx[Shade, i, k, iSta] for k in 1:(NDIR + 3)}, x);
     end for;
   end for;
 
@@ -184,7 +194,7 @@ algorithm
       absRad[Shade, N + 2, iSta] := absRad[Shade, N + 2, iSta]
                                   + AWin*HDir*uSha_internal
           *Buildings.HeatTransfer.Windows.BaseClasses.smoothInterpolation(
-              {coeAbsDevExtIrrIntSha[k, iSta] for k in 1:(HEM + 2)}, x);
+              {coeAbsDevExtIrrIntSha[k, iSta] for k in 1:(NDIR + 3)}, x);
     end for;
   end if;
 
@@ -193,8 +203,9 @@ algorithm
     for iSta in 1:NSta loop
       absRad[Shade, 1, iSta] := absRad[Shade, 1, iSta]
                               + AWin*HDir*uSha_internal*coeAbsDevExtIrrExtSha
+                              *radDat.traRefShaDev[1, 1]
                               *Buildings.HeatTransfer.Windows.BaseClasses.smoothInterpolation(
-          {coeRefExtPan1[k, iSta] for k in 1:(HEM + 2)}, x);
+          {coeRefExtPan1[k, iSta] for k in 1:(NDIR + 3)}, x);
     end for;
   end if;
 
@@ -280,6 +291,12 @@ Dissertation. University of California at Berkeley. 2004.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Multiplied back-reflected direct solar radiation on exterior shades by <code>radDat.traRefShaDev[1, 1]</code>, and excluded hemispherical values from the angular interpolation arrays.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 22, 2016, by Michael Wetter:<br/>
 Added range for loop variable for JModelica.<br/>

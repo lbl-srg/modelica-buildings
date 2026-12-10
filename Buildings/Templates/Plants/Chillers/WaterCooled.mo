@@ -36,10 +36,7 @@ model WaterCooled
     final energyDynamics=energyDynamics,
     final tau=tau,
     final allowFlowReversal=allowFlowReversal,
-    final text_flip=true,
-    typValCooInlIso=if nChi == 2 and nCoo == 2
-      then Buildings.Templates.Components.Types.Valve.None
-      else Buildings.Templates.Components.Types.Valve.TwoWayTwoPosition)
+    final text_flip=true)
     "Coolers"
     annotation(Dialog(group="Coolers"),
       Placement(transformation(extent={{-118,34},{-282,94}})));
@@ -77,27 +74,29 @@ model WaterCooled
   Buildings.Templates.Components.Sensors.Temperature TConWatRet(
     redeclare final package Medium=MediumCon,
     final m_flow_nominal=mCon_flow_nominal,
+    final allowFlowReversal=allowFlowReversal,
     final typ=Buildings.Templates.Components.Types.SensorTemperature.InWell,
     icon_pipe=Buildings.Templates.Components.Types.IntegrationPoint.Return)
     "CW return temperature (from chillers to coolers)"
-    annotation(Placement(transformation(extent={{-10,-10},{10,10}},
+    annotation(Placement(transformation(extent={{10,-10},{-10,10}},
       rotation=0,
       origin={-80,40})));
   Buildings.Templates.Components.Sensors.Temperature TConWatSup(
     redeclare final package Medium=MediumCon,
     final m_flow_nominal=mCon_flow_nominal,
+    final allowFlowReversal=allowFlowReversal,
     final typ=Buildings.Templates.Components.Types.SensorTemperature.InWell,
     icon_pipe=Buildings.Templates.Components.Types.IntegrationPoint.Supply)
     "CW supply temperature (from coolers to chillers)"
-    annotation(Placement(transformation(extent={{10,-10},{-10,10}},
+    annotation(Placement(transformation(extent={{-10,-10},{10,10}},
       rotation=0,
       origin={-160,-192})));
 equation
   /* Control point connection - start */
   connect(bus, coo.bus);
   connect(bus.pumConWat, pumConWat.bus);
-  connect(TConWatRet.y, bus.TConWatSup);
-  connect(TConWatSup.y, bus.TConWatRet);
+  connect(TConWatRet.y, bus.TConWatRet);
+  connect(TConWatSup.y, bus.TConWatSup);
   /* Control point connection - stop */
   connect(inlPumConWat.ports_b, pumConWat.ports_a)
     annotation(Line(points={{-90,-192},{-90,-192}},
@@ -115,21 +114,21 @@ equation
     annotation(Line(points={{-70,-192},{-70,-192}},
       color={0,0,0},
       thickness=0.5));
-  connect(outConChi.port_b, TConWatRet.port_b)
+  connect(outConChi.port_b, TConWatRet.port_a)
     annotation(Line(points={{-60,0},{-60,40},{-70,40}},
       color={0,0,0},
       thickness=0.5,
       pattern=LinePattern.Dash));
-  connect(TConWatRet.port_a, coo.port_a)
+  connect(TConWatRet.port_b, coo.port_a)
     annotation(Line(points={{-90,40},{-140,40},{-140,64},{-190,64}},
       color={0,0,0},
       thickness=0.5,
       pattern=LinePattern.Dash));
-  connect(coo.port_b, TConWatSup.port_b)
+  connect(coo.port_b, TConWatSup.port_a)
     annotation(Line(points={{-210,64},{-210,-192},{-170,-192}},
       color={0,0,0},
       thickness=0.5));
-  connect(TConWatSup.port_a, inlPumConWat.port_a)
+  connect(TConWatSup.port_b, inlPumConWat.port_a)
     annotation(Line(points={{-150,-192},{-110,-192}},
       color={0,0,0},
       thickness=0.5));
@@ -326,6 +325,12 @@ annotation(Documentation(
 </html>",
   revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Corrected swapped control bus connections and reversed fluid port orientations for <code>TConWatRet</code> and <code>TConWatSup</code>, propagated <code>allowFlowReversal</code>, and removed the special-case override on <code>coo.typValCooInlIso</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

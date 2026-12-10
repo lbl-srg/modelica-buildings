@@ -41,12 +41,19 @@ equation
           smooth=Smooth.None,
           thickness=0.5)}),         Documentation(info="<html>
 <p>
-This model represents a probe that measures the RMS voltage and the angle
-of the voltage phasors at a given point. The probes are connected
-in the Wye (Y) grounded configuration.
+This model represents a probe that measures the RMS line-to-line voltage and
+the angle of the voltage phasors at a given point. The probes are connected in
+the Delta (D) configuration.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected documentation to state that the probes are connected in the Delta (D)
+configuration.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 6, 2014, by Marco Bonvini:<br/>
 First implementation.

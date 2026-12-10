@@ -4,7 +4,7 @@ model DCLines
   extends Modelica.Icons.Example;
   parameter Boolean linearLoads = false
     "Flag that selects between linearized or nonlinear load models";
-  parameter Real L = 10 "Length of each cable";
+  parameter Modelica.Units.SI.Length L = 10 "Length of each cable";
   Modelica.Units.SI.Power Sloads=load1.S[1] + load2.S[1] + load3.S[1] + load4.S[
       1] + load5.S[1] + load6.S[1] + load7.S[1] + load8.S[1] + load9.S[1] +
       load10.S[1] "Sum of the power consumed by the loads";
@@ -246,7 +246,7 @@ model DCLines
     V_nominal=50,
     mode=Types.CableMode.commercial,
     commercialCable=Transmission.LowVoltageCables.PvcAl16(),
-    l=100) "Transmission line"
+    l=L) "Transmission line"
     annotation (Placement(transformation(extent={{2,-108},{22,-88}})));
 
 equation
@@ -423,5 +423,15 @@ This model can be used to test how the linearized loads are affected by the volt
 caused by the lines. The longer the distance between the load and the source,
 the bigger is the voltage drop and thus the error introduced by the linearization.
 </p>
+</html>",
+      revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Declared <code>L</code> as <code>Modelica.Units.SI.Length</code> and propagated <code>l=L</code> to <code>line14</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end DCLines;

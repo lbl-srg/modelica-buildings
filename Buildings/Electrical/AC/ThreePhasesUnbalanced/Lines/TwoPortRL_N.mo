@@ -1,7 +1,6 @@
 within Buildings.Electrical.AC.ThreePhasesUnbalanced.Lines;
 model TwoPortRL_N
   "Model of a resistive-inductive element with two electrical ports and neutral line cable"
-  extends Modelica.Electrical.Analog.Interfaces.ConditionalHeatPort;
   extends Buildings.Electrical.AC.ThreePhasesUnbalanced.Interfaces.TwoPort_N;
   parameter Modelica.Units.SI.Resistance R "Resistance at temperature T_ref";
   parameter Modelica.Units.SI.Resistance Rn
@@ -9,8 +8,13 @@ model TwoPortRL_N
   parameter Modelica.Units.SI.Temperature T_ref=298.15 "Reference temperature"
     annotation (Evaluate=true);
   parameter Modelica.Units.SI.Temperature M=507.65
-    "Temperature constant (R_actual = R*(M + T_heatPort)/(M + T_ref))"
+    "Temperature constant (R_actual = R*(to_degC(M) + to_degC(T_heatPort))/(to_degC(M) + to_degC(T_ref)))"
     annotation (Evaluate=true);
+  parameter Boolean useHeatPort=false "= true, if heatPort is enabled"
+    annotation (Evaluate=true, HideResult=true, choices(checkBox=true));
+  parameter Modelica.Units.SI.Temperature T=T_ref
+    "Fixed device temperature if useHeatPort = false"
+    annotation (Dialog(enable=not useHeatPort));
   parameter Modelica.Units.SI.Inductance L "Inductance";
   parameter Modelica.Units.SI.Inductance Ln "Inductance of neutral cable";
   parameter Modelica.Units.SI.Current i1_start[2]={0,0}
@@ -27,8 +31,15 @@ model TwoPortRL_N
     max=Buildings.Electrical.Types.Load.FixedZ_dynamic) = Buildings.Electrical.Types.Load.FixedZ_steady_state
     "Type of model (e.g., steady state, dynamic, prescribed power consumption, etc.)"
     annotation (Evaluate=true, Dialog(group="Modeling assumption"));
+  Modelica.Thermal.HeatTransfer.Interfaces.HeatPort_a heatPort if useHeatPort
+    "Optional port to which dissipated losses are transported in form of heat"
+    annotation (Placement(transformation(extent={{-10,-110},{10,-90}}),
+      iconTransformation(extent={{-10,-110},{10,-90}})));
+  Modelica.Units.SI.Temperature T_heatPort "Temperature of heatPort";
+  Modelica.Units.SI.Power LossPower "Loss power leaving component via heatPort";
   OnePhase.Lines.TwoPortRL  phase1(
     final T_ref=T_ref,
+    final T=T,
     final M=M,
     final R=R/3,
     final L=L/3,
@@ -38,6 +49,7 @@ model TwoPortRL_N
     annotation (Placement(transformation(extent={{-10,20},{10,40}})));
   OnePhase.Lines.TwoPortRL phase2(
     final T_ref=T_ref,
+    final T=T,
     final M=M,
     final R=R/3,
     final L=L/3,
@@ -47,6 +59,7 @@ model TwoPortRL_N
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   OnePhase.Lines.TwoPortRL phase3(
     final T_ref=T_ref,
+    final T=T,
     final M=M,
     final R=R/3,
     final L=L/3,
@@ -56,6 +69,7 @@ model TwoPortRL_N
     annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
   OnePhase.Lines.TwoPortRL neutral(
     final T_ref=T_ref,
+    final T=T,
     final M=M,
     final mode=mode,
     final useHeatPort=useHeatPort,
@@ -64,6 +78,7 @@ model TwoPortRL_N
     i_start=-i1_start - i2_start - i3_start) "neutral cable RL model"
     annotation (Placement(transformation(extent={{-10,-66},{10,-46}})));
 equation
+  T_heatPort = phase1.T_heatPort;
   // Joule Losses
   LossPower = phase1.LossPower + phase2.LossPower + phase3.LossPower + neutral.LossPower;
 
@@ -190,6 +205,14 @@ The resistance and the inductance of the neutral cable are defined separately us
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced elementary <code>ConditionalHeatPort</code> inheritance with a
+composite conditional <code>heatPort</code> declaration and propagated
+<code>T</code> to each conductor.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 9, 2015, by Marco Bonvini:<br/>
 Added parameter for start value of the current.

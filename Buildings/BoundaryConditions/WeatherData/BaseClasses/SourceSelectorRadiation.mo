@@ -111,7 +111,7 @@ equation
   //---------------------------------------------------------------------------
   // Select global horizontal radiation connector
   if datSou == Buildings.BoundaryConditions.Types.RadiationDataSource.Input_HDirNor_HDifHor then
-    HGloHor = max(0, HDirNor_in_internal*cos(zen)+HDifHor_in_internal)
+    HGloHor = max(0, max(0, HDirNor_in_internal)*max(0, cos(zen)) + max(0, HDifHor_in_internal))
       "Calculate the HGloHor using HDirNor and HDifHor according to (A.4.14) and (A.4.15)";
     HGloHor_in_internal = 0;
   else
@@ -122,7 +122,7 @@ equation
   //---------------------------------------------------------------------------
   // Select diffuse horizontal radiation connector
   if datSou == Buildings.BoundaryConditions.Types.RadiationDataSource.Input_HDirNor_HGloHor then
-    HDifHor = max(0, HGloHor_in_internal - HDirNor_in_internal*cos(zen))
+    HDifHor = max(0, HGloHor_in_internal - max(0, HDirNor_in_internal)*max(0, cos(zen)))
       "Calculate the HGloHor using HDirNor and HDifHor according to (A.4.14) and (A.4.15)";
     HDifHor_in_internal = 0;
   else
@@ -171,6 +171,12 @@ Dissertation. University of California at Berkeley. 2004.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Bounded <code>cos(zen)</code> and input solar irradiances from below by zero when computing <code>HGloHor</code> and <code>HDifHor</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>
 First implementation.

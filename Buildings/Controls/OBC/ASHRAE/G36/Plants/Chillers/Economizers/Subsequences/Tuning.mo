@@ -53,8 +53,8 @@ protected
     final unit="1") = 0.5
     "Tuning parameter maximum limit";
 
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant resVal(
-    final k=0) "Reset value"
+  Buildings.Controls.OBC.CDL.Discrete.TriggeredSampler resVal(
+    final y_start=initTunPar) "Sampled tuning value before counter reset"
     annotation (Placement(transformation(extent={{200,-10},{220,10}})));
 
   Buildings.Controls.OBC.CDL.Reals.MultiSum mulSum(
@@ -201,6 +201,10 @@ equation
           -80},{30,-80},{30,-62}},     color={255,0,255}));
   connect(preRes.y, intWitRes.trigger) annotation (Line(points={{162,60},{170,60},
           {170,-40},{290,-40},{290,-22}},    color={255,0,255}));
+  connect(lim.y, resVal.u) annotation (Line(points={{262,90},{270,90},{270,24},{
+          190,24},{190,0},{198,0}}, color={0,0,127}));
+  connect(intGreEquThr1.y, resVal.trigger) annotation (Line(points={{122,60},{
+          130,60},{130,-20},{210,-20},{210,-12}}, color={255,0,255}));
   connect(resVal.y, intWitRes.y_reset_in) annotation (Line(points={{222,0},{252,
           0},{252,-18},{278,-18}},  color={0,0,127}));
   connect(disCou1.trigger, and3.y)
@@ -291,6 +295,14 @@ get reset to 0 each time any of them reaches that value.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced constant zero reset <code>resVal</code> with a <code>TriggeredSampler</code>
+sampling <code>lim.y</code> on <code>intGreEquThr1.y</code> so counter resets preserve
+the current tuning parameter.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 12, 2019, by Milica Grahovac:<br/>
 Revised for performance.

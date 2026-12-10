@@ -33,7 +33,7 @@ model X3WithRadiantFloor
     annotation (Placement(transformation(extent={{-76,24},{-36,64}})));
   Buildings.ThermalZones.Detailed.FLEXLAB.Rooms.X3A.ClosetFullBed  AClo(redeclare
       package
-      Medium = Air, nPorts=1,
+      Medium = Air, nPorts=2,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial)
     "Closet in test cell X3A"
     annotation (Placement(transformation(extent={{-86,124},{-46,164}})));
@@ -610,7 +610,7 @@ equation
       points={{-144,134},{-81,134}},
       color={0,127,255},
       smooth=Smooth.None));
-  connect(airInCloA.ports[1], AClo.ports[1]) annotation (Line(
+  connect(airInCloA.ports[1], AClo.ports[2]) annotation (Line(
       points={{-122,162},{-122,134},{-81,134}},
       color={0,127,255},
       smooth=Smooth.None));
@@ -974,6 +974,12 @@ is not needed because that test cell is now included in the model.</li>
 </html>",
         revisions="<html>
         <ul>
+        <li>
+        December 9, 2026, by Michael Wetter:<br/>
+        Set <code>nPorts=2</code> in <code>AClo</code> and connected <code>airInCloA.ports[1]</code> to <code>AClo.ports[2]</code> so that supply air enters the closet volume.<br/>
+        This is for
+        <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+        </li>
         <li>
         December 07, 2016, by Thierry S. Nouidui:<br/>
         Changed example to place a state at the surface.

@@ -50,17 +50,24 @@ This model validates setting the initial state of the controller to a specified 
 <p>
 The model sets the initial values <code>xi_start=0.25</code>
 of the integrator for both instances of the controller.
-For the instance <code>limPID</code>, it also sets the initial value of the state of the
-derivative block <code>xd_start=-0.5</code>.
-The derivative block obtains as an input signal the value
-<i>u=-0.5</i> because the set point weight for the derivative action is <code>wd=0</code>.
-Therefore, an initial state of <i>x(t<sub>0</sub>)=-0.5</i> causes the state of the derivative
-block to be at steady-state, because
-<i>dx(t)/dt = (u - x)/T</i>.
+For the instance <code>limPID</code>, the initial derivative output uses its
+default value <code>yd_start=0</code>.
+With constant set point <i>u<sub>s</sub> = 0.75</i> and measurement
+<i>u<sub>m</sub> = 0.5</i>, the derivative block receives the input
+<i>u = 0.25</i> and initializes its internal state to
+<i>x(t<sub>0</sub>) = u(t<sub>0</sub>) - T y<sub>d,start</sub> / k<sub>d</sub> = 0.25</i>.
+Therefore, the derivative block starts at steady state with
+<i>dx(t)/dt = (u - x)/T = 0</i> and zero derivative output.
 </p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated documentation to reflect <code>yd_start</code> and the derivative block initialization in <code>limPID</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 8, 2020, by Michael Wetter:<br/>
 First implementation.

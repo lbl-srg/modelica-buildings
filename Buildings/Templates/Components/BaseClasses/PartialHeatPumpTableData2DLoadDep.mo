@@ -42,9 +42,13 @@ partial model PartialHeatPumpTableData2DLoadDep
     final use_rev=typMod==Buildings.Templates.Components.Types.HeatPumpCapability.Reversible,
     final QCoo_flow_nominal=QCoo_flow_nominal,
     final QHea_flow_nominal=QHea_flow_nominal,
-    final TConHea_nominal=THeaWatSup_nominal,
+    final TConHea_nominal=if dat.perHea.use_TConOutForTab
+      then THeaWatSup_nominal
+      else THeaWatRet_nominal,
     final TEvaHea_nominal=TSouHea_nominal,
-    final TConCoo_nominal=TChiWatSup_nominal,
+    final TConCoo_nominal=if dat.perCoo.use_TEvaOutForTab
+      then TChiWatSup_nominal
+      else TChiWatRet_nominal,
     final TEvaCoo_nominal=TSouCoo_nominal,
     final allowFlowReversalCon=allowFlowReversal,
     final allowFlowReversalEva=allowFlowReversalSou,
@@ -70,9 +74,13 @@ partial model PartialHeatPumpTableData2DLoadDep
     final QHeaShc_flow_nominal=abs(dat.capHeaShc_nominal),
     final QCooShc_flow_nominal=-abs(dat.capCooShc_nominal),
     final dat=dat.perPhp,
-    final TConHea_nominal=THeaWatSup_nominal,
+    final TConHea_nominal=if dat.perPhp.use_TConOutForTab
+      then THeaWatSup_nominal
+      else THeaWatRet_nominal,
     final TEvaHea_nominal=TSouHea_nominal,
-    final TConCoo_nominal=TChiWatSup_nominal,
+    final TConCoo_nominal=if dat.perPhp.use_TEvaOutForTab
+      then TChiWatSup_nominal
+      else TChiWatRet_nominal,
     final TEvaCoo_nominal=TSouCoo_nominal,
     final allowFlowReversalCon=allowFlowReversal,
     final allowFlowReversalEva=allowFlowReversal,
@@ -235,6 +243,14 @@ AO signal, with a dimensionality of zero
 </html>",
     revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Bound <code>TConHea_nominal</code> and <code>TConCoo_nominal</code> in
+<code>hp</code> and <code>php</code> conditionally on
+<code>use_TConOutForTab</code> and <code>use_TEvaOutForTab</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Added polyvalent heat pump model and associated connectors.<br/>

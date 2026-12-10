@@ -14,7 +14,8 @@ block PartialController
     have_senDpHeaWatRemWir=have_senDpHeaWatRemWir,
     nSenDpHeaWatRem=nSenDpHeaWatRem,
     have_senDpChiWatRemWir=have_senDpChiWatRemWir,
-    nSenDpChiWatRem=nSenDpChiWatRem)
+    nSenDpChiWatRem=nSenDpChiWatRem,
+    have_inpSch=have_inpSch)
     "Plant configuration parameters"
     annotation(Evaluate=true,
       Dialog(group="Configuration",
@@ -257,7 +258,7 @@ block PartialController
     annotation(Placement(transformation(extent={{-260,-180},{-220,-140}}),
       iconTransformation(extent={{-466,50},{-426,90}})));
   Buildings.Templates.Components.Interfaces.Bus busPumChiWatSec
-    if cfg.typPumHeaWatSec ==
+    if cfg.typPumChiWatSec ==
       Buildings.Templates.Plants.HeatPumps.Types.PumpsSecondary.Centralized
     "Secondary CHW pump control bus"
     annotation(Placement(transformation(extent={{-260,-220},{-220,-180}}),
@@ -381,6 +382,12 @@ annotation(Icon(coordinateSystem(preserveAspectRatio=false),
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Corrected conditional instantiation of <code>busPumChiWatSec</code> to check <code>cfg.typPumChiWatSec</code> and propagated <code>have_inpSch</code> to <code>cfg</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Refactored for plants with polyvalent heat pumps.<br />

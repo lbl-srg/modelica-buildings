@@ -48,11 +48,20 @@ protected
         rotation=270,
         origin={0,100})));
 equation
-  assert(abs(sum(areaFraction)-1) < Modelica.Constants.eps,
-  "Model that extends Buildings.Electrical.AC.ThreePhasesUnbalanced.Sources.BaseClasses.BaseUnbalancedPV,
+  assert(abs(sum(areaFraction) - 1) < 1e-5,
+    "Model that extends Buildings.Electrical.AC.ThreePhasesUnbalanced.Sources.BaseClasses.BaseUnbalancedPV,
   has an invalid value for the vector areaFraction[:]. The sum of the
   elements has to be equal to 1.0.",
-  level=AssertionLevel.error);
+    level=AssertionLevel.error);
+  assert(plugPhase1 or abs(areaFraction[1]) < 1e-5,
+    "In Buildings.Electrical.AC.ThreePhasesUnbalanced.Sources.BaseClasses.BaseUnbalancedPV, areaFraction[1] must be zero when plugPhase1 is false.",
+    level=AssertionLevel.error);
+  assert(plugPhase2 or abs(areaFraction[2]) < 1e-5,
+    "In Buildings.Electrical.AC.ThreePhasesUnbalanced.Sources.BaseClasses.BaseUnbalancedPV, areaFraction[2] must be zero when plugPhase2 is false.",
+    level=AssertionLevel.error);
+  assert(plugPhase3 or abs(areaFraction[3]) < 1e-5,
+    "In Buildings.Electrical.AC.ThreePhasesUnbalanced.Sources.BaseClasses.BaseUnbalancedPV, areaFraction[3] must be zero when plugPhase3 is false.",
+    level=AssertionLevel.error);
 
   if plugPhase1 then
     connect(pv_phase1.G, G_int)
@@ -199,6 +208,12 @@ a uniform partition <code>areaFraction[3] = {1/3, 1/3, 1/3}</code>.
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Relaxed tolerance for <code>areaFraction</code> summation check and added assertions for unplugged phases.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 25, 2014, by Marco Bonvini:<br/>
 Created model and documentation.

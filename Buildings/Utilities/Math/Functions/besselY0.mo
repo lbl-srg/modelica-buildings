@@ -28,7 +28,6 @@ protected
             47447.26470,
             226.1030244,
             1.0};
-  Real ax = abs(x);
   Real xx;
   Real y;
   Real z;
@@ -36,7 +35,8 @@ protected
   Real coeff2;
 
 algorithm
-  if ax < 8.0 then
+  assert(x > 0, "Argument x must be strictly positive in besselY0.");
+  if x < 8.0 then
     y := x^2;
     coeff1 := R[6];
     coeff2 := S[6];
@@ -46,16 +46,16 @@ algorithm
     end for;
     Y0 := coeff1/coeff2 + 0.636619772*Buildings.Utilities.Math.Functions.besselJ0(x)*log(x);
   else
-    z := 8/ax;
+    z := 8/x;
     y := z^2;
-    xx := ax - 0.785398164;
+    xx := x - 0.785398164;
     coeff1 := P[5];
     coeff2 := Q[5];
     for i in 1:4 loop
       coeff1 := P[5-i] + y*coeff1;
       coeff2 := Q[5-i] + y*coeff2;
     end for;
-    Y0 := sqrt(0.636619772/ax)*(sin(xx)*coeff1 + z*cos(xx)*coeff2);
+    Y0 := sqrt(0.636619772/x)*(sin(xx)*coeff1 + z*cos(xx)*coeff2);
   end if;
 
 annotation (
@@ -72,6 +72,12 @@ University Press (1986): 988 p.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added assertion requiring <code>x &gt; 0</code> and removed <code>abs(x)</code> in asymptotic branch.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 21, 2018 by Massimo Cimmino:<br/>
 First implementation.

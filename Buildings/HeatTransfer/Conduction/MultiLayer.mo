@@ -19,6 +19,13 @@ model MultiLayer
                 Evaluate=true);
 
 protected
+  final parameter Modelica.Units.SI.ThermalResistance RLay[size(layers.material, 1)]={
+    if (layers.material[i].R < Modelica.Constants.eps) then
+      layers.material[i].x/layers.material[i].k/A
+    else
+      layers.material[i].R/A for i in 1:size(layers.material, 1)}
+    "Thermal resistance of each layer";
+
   Buildings.HeatTransfer.Conduction.SingleLayer[nLay] lay(
    final nSta2={layers.nSta[i] for i in 1:nLay},
    each final A=A,
@@ -26,9 +33,9 @@ protected
    final stateAtSurface_b = {if i == nLay then stateAtSurface_b else false for i in 1:nLay},
    material = {layers.material[i] for i in 1:size(layers.material, 1)},
    T_a_start = { T_b_start+(T_a_start-T_b_start) * 1/R *
-    sum(layers.material[k].R for k in i:size(layers.material, 1)) for i in 1:size(layers.material, 1)},
+    sum(RLay[k] for k in i:size(layers.material, 1)) for i in 1:size(layers.material, 1)},
    T_b_start = { T_a_start+(T_b_start-T_a_start) * 1/R *
-    sum(layers.material[k].R for k in 1:i) for i in 1:size(layers.material, 1)},
+    sum(RLay[k] for k in 1:i) for i in 1:size(layers.material, 1)},
    each steadyStateInitial = steadyStateInitial) "Material layer"
     annotation (Placement(transformation(extent={{-20,-10},{0,10}})));
 
@@ -172,6 +179,12 @@ Buildings.HeatTransfer.Examples</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected layer thermal resistances in <code>lay.T_a_start</code> and <code>lay.T_b_start</code> to divide by surface area <code>A</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 16, 2017, by Michael Wetter:<br/>
 Corrected wrong result variable <code>R</code> and <code>UA</code>.

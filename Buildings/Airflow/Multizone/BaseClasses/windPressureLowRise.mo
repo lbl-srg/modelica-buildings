@@ -105,7 +105,7 @@ The attenuation factor is
 <p align=\"center\" style=\"font-style:italic;\">
 C<sub>p</sub> &frasl; C<sub>p0</sub> = ln(1.248 - 0.703 sin(&alpha; &frasl; 2)
       - 1.175 sin<sup>2</sup>(&alpha;)
-      - 0.131 sin<sup>3</sup>(2 &alpha; G)
+      + 0.131 sin<sup>3</sup>(2 &alpha; G)
       + 0.769 cos(&alpha; &frasl; 2)
        +0.071 G<sup>2</sup> * sin<sup>2</sup>(&alpha; &frasl; 2)
        + 0.717 cos<sup>2</sup>(&alpha; &frasl; 2)),
@@ -157,6 +157,12 @@ which generally leads to better numeric performance.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected sign in documentation equation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 16, 2022, by Michael Wetter:<br/>
 Changed argment name to <code>alpha</code> for consistency with figure.

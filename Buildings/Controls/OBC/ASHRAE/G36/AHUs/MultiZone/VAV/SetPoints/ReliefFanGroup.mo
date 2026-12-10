@@ -386,12 +386,52 @@ block ReliefFanGroup
     "Delay true input"
     annotation (Placement(transformation(extent={{40,-258},{60,-238}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Logical.Not notAla[nRelFan]
+    "True if relief fan is not in level 2 alarm while off";
+  Buildings.Controls.OBC.CDL.Logical.And enaFan[nRelFan]
+    "True if relief fan is enabled and available for staging";
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToReaEna[nRelFan]
+    "Available relief fan indicator";
+  Buildings.Controls.OBC.CDL.Logical.And andRun[nRelFan]
+    "Command relief fan on only when enabled and available";
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant negOne[nRelFan](
+    final k=fill(-1, nRelFan))
+    "Negative one for non-operating fans";
+  Buildings.Controls.OBC.CDL.Reals.Switch swiLag[nRelFan]
+    "Assign -1 to non-operating fans for maximum staging order";
+  Buildings.Controls.OBC.CDL.Reals.MultiMax mulMax1(
+    final nin=nRelFan)
+    "Maximum staging order of the running relief fans";
+  Buildings.Controls.OBC.CDL.Reals.Multiply proLoop
+    "Zero pressure control loop output when relief group is disabled";
+  Buildings.Controls.OBC.CDL.Logical.Not notGroEna
+    "True when relief fan group is disabled";
+  Buildings.Controls.OBC.CDL.Logical.And andTim0
+    "Run damper close timer only when relief group is enabled";
+  Buildings.Controls.OBC.CDL.Logical.Not notAllOff
+    "True when at least one relief fan is proven on";
+  Buildings.Controls.OBC.CDL.Logical.And andDowGro
+    "Gate stage-down timer with relief group enable status";
+  Buildings.Controls.OBC.CDL.Logical.And andDowEna
+    "Run stage-down timer only when relief group is enabled and at least one fan is on";
+  Buildings.Controls.OBC.CDL.Logical.Or clrLat
+    "Clear stage 0 damper latch when timer expires or group is disabled";
+  Buildings.Controls.OBC.CDL.Logical.Or clrLat1
+    "Clear stage-down latch when fan turns off or group is disabled";
+  Buildings.Controls.OBC.CDL.Logical.Or clrLat2
+    "Clear stage-up latch when fan turns on or group is disabled";
+
 equation
   connect(u1SupFan, booToRea.u)
     annotation (Line(points={{-540,350},{-502,350}}, color={255,0,255}));
   connect(enaRel.u, booToRea.y)
     annotation (Line(points={{-462,350},{-478,350}}, color={0,0,127}));
-  connect(enaRel.y, gai.u)
+  connect(and4.y, notAla.u);
+  connect(greThr3.y, enaFan.u1);
+  connect(notAla.y, enaFan.u2);
+  connect(enaFan.y, booToReaEna.u);
+  connect(booToReaEna.y, gai.u)
     annotation (Line(points={{-438,350},{-422,350}}, color={0,0,127}));
   connect(dpBui, movMea.u)
     annotation (Line(points={{-540,250},{-502,250}}, color={0,0,127}));
@@ -409,7 +449,10 @@ equation
           color={0,0,127}));
   connect(enaRelGro.y, booToRea1.u)
     annotation (Line(points={{-478,310},{-462,310}}, color={255,0,255}));
-  connect(conP.y, greThr.u) annotation (Line(points={{-358,280},{-340,280},{-340,
+  connect(booToRea1.y, proLoop.u1);
+  connect(conP.y, proLoop.u2);
+  connect(enaRelGro.y, notGroEna.u);
+  connect(proLoop.y, greThr.u) annotation (Line(points={{-358,280},{-340,280},{-340,
           170},{-322,170}}, color={0,0,127}));
   connect(enaRelGro.y, and2.u2) annotation (Line(points={{-478,310},{-470,310},{
           -470,142},{-262,142}}, color={255,0,255}));
@@ -417,11 +460,15 @@ equation
           150},{-262,150}}, color={255,0,255}));
   connect(and2.y, lat.u)
     annotation (Line(points={{-238,150},{-222,150}}, color={255,0,255}));
-  connect(conP.y, lesThr.u) annotation (Line(points={{-358,280},{-340,280},{-340,
+  connect(proLoop.y, lesThr.u) annotation (Line(points={{-358,280},{-340,280},{-340,
           110},{-322,110}}, color={0,0,127}));
-  connect(lesThr.y, tim.u)
+  connect(lesThr.y, andTim0.u1);
+  connect(enaRelGro.y, andTim0.u2);
+  connect(andTim0.y, tim.u)
     annotation (Line(points={{-298,110},{-262,110}}, color={255,0,255}));
-  connect(tim.passed, lat.clr) annotation (Line(points={{-238,102},{-230,102},{-230,
+  connect(tim.passed, clrLat.u1);
+  connect(notGroEna.y, clrLat.u2);
+  connect(clrLat.y, lat.clr) annotation (Line(points={{-238,102},{-230,102},{-230,
           144},{-222,144}}, color={255,0,255}));
   connect(lat.y, booRep.u)
     annotation (Line(points={{-198,150},{-162,150}}, color={255,0,255}));
@@ -433,7 +480,7 @@ equation
           172},{-82,172}},     color={255,0,255}));
   connect(u1RelFan, booToRea2.u) annotation (Line(points={{-540,-170},{-480,-170},
           {-480,-6},{-462,-6}}, color={255,0,255}));
-  connect(enaRel.y, sub2.u1) annotation (Line(points={{-438,350},{-430,350},{-430,
+  connect(booToReaEna.y, sub2.u1) annotation (Line(points={{-438,350},{-430,350},{-430,
           6},{-402,6}},     color={0,0,127}));
   connect(booToRea2.y, sub2.u2)
     annotation (Line(points={{-438,-6},{-402,-6}},   color={0,0,127}));
@@ -477,7 +524,11 @@ equation
           -260},{-230,-260},{-230,-248},{-222,-248}}, color={0,0,127}));
   connect(swi1.y, mulMin1.u)
     annotation (Line(points={{-198,-240},{-142,-240}}, color={0,0,127}));
-  connect(mulMin1.y, reaRep1.u)
+  connect(negOne.y, swiLag.u1);
+  connect(lesThr4.y, swiLag.u2);
+  connect(pro2.y, swiLag.u3);
+  connect(swiLag.y, mulMax1.u);
+  connect(mulMax1.y, reaRep1.u)
     annotation (Line(points={{-118,-240},{-82,-240}},  color={0,0,127}));
   connect(reaRep1.y, sub3.u2) annotation (Line(points={{-58,-240},{-50,-240},{-50,
           -216},{-42,-216}}, color={0,0,127}));
@@ -507,13 +558,15 @@ equation
     annotation (Line(points={{262,-280},{278,-280}}, color={255,0,255}));
   connect(booRep2.y, logSwi1.u2)
     annotation (Line(points={{302,-280},{318,-280}}, color={255,0,255}));
-  connect(mulAnd2.y, lat1.clr) annotation (Line(points={{222,-240},{230,-240},{230,
+  connect(mulAnd2.y, clrLat1.u1);
+  connect(notGroEna.y, clrLat1.u2);
+  connect(clrLat1.y, lat1.clr) annotation (Line(points={{222,-240},{230,-240},{230,
           -286},{238,-286}}, color={255,0,255}));
-  connect(conP.y, lesThr3.u) annotation (Line(points={{-358,280},{-340,280},{-340,
+  connect(proLoop.y, lesThr3.u) annotation (Line(points={{-358,280},{-340,280},{-340,
           -320},{-322,-320}}, color={0,0,127}));
   connect(xor.y, logSwi1.u1) annotation (Line(points={{102,-210},{310,-210},{310,
           -272},{318,-272}}, color={255,0,255}));
-  connect(conP.y, greThr2.u) annotation (Line(points={{-358,280},{-340,280},{-340,
+  connect(proLoop.y, greThr2.u) annotation (Line(points={{-358,280},{-340,280},{-340,
           -100},{-322,-100}}, color={0,0,127}));
   connect(booRep1.y, logSwi.u2)
     annotation (Line(points={{302,-70},{358,-70}}, color={255,0,255}));
@@ -527,9 +580,11 @@ equation
           {70,-60},{118,-60}}, color={255,0,255}));
   connect(u1RelFan, or2.u2) annotation (Line(points={{-540,-170},{70,-170},{70,12},
           {78,12}}, color={255,0,255}));
-  connect(logSwi.y, booToRea3.u)
+  connect(logSwi.y, andRun.u1);
+  connect(enaFan.y, andRun.u2);
+  connect(andRun.y, booToRea3.u)
     annotation (Line(points={{382,-70},{398,-70}}, color={255,0,255}));
-  connect(conP.y, lim.u)
+  connect(proLoop.y, lim.u)
     annotation (Line(points={{-358,280},{78,280}}, color={0,0,127}));
   connect(lim.y, pro.u2) annotation (Line(points={{102,280},{120,280},{120,298},
           {138,298}},color={0,0,127}));
@@ -557,7 +612,12 @@ equation
     annotation (Line(points={{-18,-328},{-2,-328}},  color={255,0,255}));
   connect(lesThr3.y, and3.u1)
     annotation (Line(points={{-298,-320},{-262,-320}}, color={255,0,255}));
-  connect(and3.y, dowTim.u)
+  connect(mulAnd1.y, notAllOff.u);
+  connect(and3.y, andDowGro.u1);
+  connect(enaRelGro.y, andDowGro.u2);
+  connect(andDowGro.y, andDowEna.u1);
+  connect(notAllOff.y, andDowEna.u2);
+  connect(andDowEna.y, dowTim.u)
     annotation (Line(points={{-238,-320},{-222,-320}}, color={255,0,255}));
   connect(uRelFanAla, intEqu2.u1)
     annotation (Line(points={{-540,70},{-402,70}}, color={255,127,0}));
@@ -579,7 +639,7 @@ equation
     annotation (Line(points={{482,80},{520,80}}, color={0,0,127}));
   connect(enaDam.y, logSwi2.u3) annotation (Line(points={{-58,180},{380,180},{380,
           132},{398,132}}, color={255,0,255}));
-  connect(logSwi.y, logSwi2.u1) annotation (Line(points={{382,-70},{390,-70},{390,
+  connect(andRun.y, logSwi2.u1) annotation (Line(points={{382,-70},{390,-70},{390,
           148},{398,148}}, color={255,0,255}));
   connect(upTim.passed, not1.u) annotation (Line(points={{-198,-108},{-160,-108},
           {-160,-130},{-122,-130}}, color={255,0,255}));
@@ -609,7 +669,7 @@ equation
           {-230,-30},{-230,-52},{-162,-52}}, color={0,0,127}));
   connect(swi.y, swi3.u3) annotation (Line(points={{-198,-10},{-190,-10},{-190,-68},
           {-162,-68}},      color={0,0,127}));
-  connect(swi3.y, mulMin.u)
+  connect(swi.y, mulMin.u)
     annotation (Line(points={{-138,-60},{-122,-60}}, color={0,0,127}));
   connect(pre1.y, and3.u2) annotation (Line(points={{22,-328},{40,-328},{40,-350},
           {-280,-350},{-280,-328},{-262,-328}},       color={255,0,255}));
@@ -627,9 +687,11 @@ equation
     annotation (Line(points={{102,-20},{118,-20}}, color={255,0,255}));
   connect(or2.y, truDel.u) annotation (Line(points={{102,20},{110,20},{110,0},{60,
           0},{60,-20},{78,-20}},         color={255,0,255}));
-  connect(mulAnd.y, lat2.clr) annotation (Line(points={{222,-20},{230,-20},{230,
+  connect(mulAnd.y, clrLat2.u1);
+  connect(notGroEna.y, clrLat2.u2);
+  connect(clrLat2.y, lat2.clr) annotation (Line(points={{222,-20},{230,-20},{230,
           -76},{238,-76}}, color={255,0,255}));
-  connect(logSwi.y, mulOr1.u) annotation (Line(points={{382,-70},{390,-70},{390,
+  connect(andRun.y, mulOr1.u) annotation (Line(points={{382,-70},{390,-70},{390,
           100},{280,100},{280,140},{298,140}}, color={255,0,255}));
   connect(mulOr1.y, booRep5.u)
     annotation (Line(points={{322,140},{338,140}}, color={255,0,255}));
@@ -782,6 +844,12 @@ is above Stage 0.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Disabled relief fans when their associated supply fan turns off, excluded disabled and faulted-off fans from staging, zeroed loop output and cleared staging latches when the relief group is disabled, and selected the lag relief fan with maximum staging order during stage-down.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 4, 2024, by Michael Wetter:<br/>
 Corrected wrong use of <code>displayUnit</code>.

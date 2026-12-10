@@ -19,6 +19,8 @@ model JSONWriter "Model for writing results to a json file"
   Modelica.Blocks.Interfaces.RealVectorInput[nin] u "Variables that are saved"
      annotation (Placement(transformation(extent={{-120,20},{-80,-20}})));
 protected
+  constant Modelica.Units.SI.Time tScale = 1 "Time scale for tolerance";
+  parameter Modelica.Units.SI.Time t0(fixed=false) "Simulation start time";
   parameter String insNam = getInstanceName() "Instance name";
   Buildings.Utilities.IO.Files.BaseClasses.JSONWriterObject jsonWri=
       Buildings.Utilities.IO.Files.BaseClasses.JSONWriterObject(
@@ -27,6 +29,8 @@ protected
         outputTime==Buildings.Utilities.IO.Files.BaseClasses.OutputTime.Terminal,
         varKeys)
     "File writer object";
+initial equation
+  t0 = time;
 equation
   if outputTime==Buildings.Utilities.IO.Files.BaseClasses.OutputTime.Terminal then
     Buildings.Utilities.IO.Files.BaseClasses.cacheVals(jsonWri, u);
@@ -39,7 +43,9 @@ equation
   end if;
 
   if outputTime==Buildings.Utilities.IO.Files.BaseClasses.OutputTime.Custom then
-    when time>=customTime then
+    when {time >= customTime,
+          initial() and (t0 >= customTime) and
+          (t0 - customTime <= Modelica.Constants.eps*max(tScale, abs(customTime)))} then
       Buildings.Utilities.IO.Files.BaseClasses.writeJSON(jsonWri, u);
     end when;
   end if;
@@ -85,6 +91,12 @@ If <code>outputTime==OutputTime.Terminal</code>, results are saved when the simu
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Triggered output at initialization when <code>outputTime</code> is <code>Custom</code> and <code>customTime</code> equals the simulation start time.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 9, 2019 by Filip Jorissen:<br/>
 First implementation.

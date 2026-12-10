@@ -178,7 +178,7 @@ model PumpsPrimaryDedicated
         origin={820,-400})));
   Modelica.Fluid.Interfaces.FluidPorts_b ports_bHeaWat[nHp](
     redeclare each final package Medium=Medium,
-    each m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0),
+    each m_flow(max=if allowFlowReversal then +Modelica.Constants.inf else 0),
     each h_outflow(start=Medium.h_default, nominal=Medium.h_default))
     if have_pumChiWatDedHp or is_heaOnlHp
     "HW supply (to primary loop) – HP with dedicated pumps and (heating-only or separate CHW and HW pumps)"
@@ -190,7 +190,7 @@ model PumpsPrimaryDedicated
         origin={-760,400})));
   Modelica.Fluid.Interfaces.FluidPorts_b ports_bChiWat[nHp](
     redeclare each final package Medium=Medium,
-    each m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0),
+    each m_flow(max=if allowFlowReversal then +Modelica.Constants.inf else 0),
     each h_outflow(start=Medium.h_default, nominal=Medium.h_default))
     if have_pumChiWatDedHp
     "CHW supply (to primary loop)"
@@ -358,7 +358,7 @@ model PumpsPrimaryDedicated
         origin={-500,-400})));
   Modelica.Fluid.Interfaces.FluidPorts_b ports_bChiWatSupShc[nPhp](
     redeclare each final package Medium=Medium,
-    each m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0),
+    each m_flow(max=if allowFlowReversal then +Modelica.Constants.inf else 0),
     each h_outflow(start=Medium.h_default, nominal=Medium.h_default))
     if have_php
     "CHW supply – Polyvalent heat pump leaving"
@@ -370,7 +370,7 @@ model PumpsPrimaryDedicated
         origin={-120,400})));
   Modelica.Fluid.Interfaces.FluidPorts_b ports_bHeaWatSupShc[nPhp](
     redeclare each final package Medium=Medium,
-    each m_flow(min=if allowFlowReversal then -Modelica.Constants.inf else 0),
+    each m_flow(max=if allowFlowReversal then +Modelica.Constants.inf else 0),
     each h_outflow(start=Medium.h_default, nominal=Medium.h_default))
     if have_php
     "HW supply – Polyvalent heat pump leaving"
@@ -1091,6 +1091,12 @@ annotation(defaultComponentName="pumPri",
   Documentation(
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Corrected <code>m_flow</code> bounds on outlet ports <code>ports_bHeaWat</code>, <code>ports_bChiWat</code>, <code>ports_bChiWatSupShc</code>, and <code>ports_bHeaWatSupShc</code> when <code>allowFlowReversal</code> is false.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Refactored for plants with polyvalent heat pumps.<br />

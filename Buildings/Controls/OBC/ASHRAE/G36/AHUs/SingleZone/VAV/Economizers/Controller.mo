@@ -165,7 +165,8 @@ block Controller "Single zone VAV AHU economizer control sequence"
     final unit="K",
     displayUnit="degC",
     final quantity="ThermodynamicTemperature")
-    if ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.DifferentialDryBulb
+    if (ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.DifferentialDryBulb
+     or ecoHigLimCon == Buildings.Controls.OBC.ASHRAE.G36.Types.ControlEconomizer.FixedDryBulbWithDifferentialDryBulb)
     "Used only for fixed plus differential dry bulb temperature high limit cutoff"
     annotation (Placement(transformation(extent={{-180,160},{-140,200}}),
         iconTransformation(extent={{-140,150},{-100,190}})));
@@ -200,7 +201,7 @@ block Controller "Single zone VAV AHU economizer control sequence"
     annotation (Placement(transformation(extent={{-180,20},{-140,60}}),
         iconTransformation(extent={{-140,-10},{-100,30}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput VOutMinSet_flow(
-    final min=VOutMin_flow,
+    final min=0,
     final max=VOutDes_flow,
     final unit="m3/s",
     final quantity="VolumeFlowRate")
@@ -208,8 +209,8 @@ block Controller "Single zone VAV AHU economizer control sequence"
     annotation (Placement(transformation(extent={{-180,-10},{-140,30}}),
       iconTransformation(extent={{-140,-40},{-100,0}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput uSupFan_actual(
-    final min=supFanSpe_min,
-    final max=supFanSpe_max,
+    final min=0,
+    final max=1,
     final unit="1")
     "Actual supply fan speed"
     annotation (Placement(transformation(extent={{-180,-40},{-140,0}}),
@@ -422,6 +423,12 @@ for a description.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Enabled <code>TAirRet</code> for <code>FixedDryBulbWithDifferentialDryBulb</code>, and relaxed bounds on <code>VOutMinSet_flow</code> and <code>uSupFan_actual</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 30, 2019, by Kun Zhang:<br/>
 Added fixed plus differential dry bulb temperature high limit cut off.

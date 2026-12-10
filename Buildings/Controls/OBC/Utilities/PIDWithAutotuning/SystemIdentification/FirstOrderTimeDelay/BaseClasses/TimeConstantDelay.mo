@@ -41,7 +41,9 @@ block TimeConstantDelay
     annotation (Placement(transformation(extent={{180,-150},{220,-110}}),
     iconTransformation(extent={{100,-100},{140,-60}})));
 protected
-  Buildings.Controls.OBC.CDL.Reals.Abs absGai "Absoulte value of the gain"
+  constant Real eps=1E-6
+    "Small positive number to avoid division by zero";
+  Buildings.Controls.OBC.CDL.Reals.Abs absGai "Absolute value of the gain"
     annotation (Placement(transformation(extent={{-160,0},{-140,20}})));
   Buildings.Controls.OBC.CDL.Reals.Exp exp
     "Exponential value of the ratio between time constant and the time delay"
@@ -88,24 +90,46 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Log log
     "Natural logarithm of the input"
     annotation (Placement(transformation(extent={{-40,-90},{-20,-70}})));
-  Buildings.Controls.OBC.CDL.Reals.Greater gre1(final h=1e-6)
-    "Check if the input is less than 0"
-    annotation (Placement(transformation(extent={{40,-140},{60,-120}})));
   Buildings.Controls.OBC.CDL.Reals.Max max1
-    "Avoid a negative input for the log function"
+    "Ensure argument of the log function exceeds one"
     annotation (Placement(transformation(extent={{-80,-90},{-60,-70}})));
-  Buildings.Controls.OBC.CDL.Logical.Edge edg
-    "True when an negative input is given for the log function"
-    annotation (Placement(transformation(extent={{100,-140},{120,-120}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant con(final k=1e-6)
-    "Constant"
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant con(
+    final k=eps)
+    "Small positive constant"
     annotation (Placement(transformation(extent={{-160,-110},{-140,-90}})));
-  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai(k=-1)
-    "Opposite of the input"
-    annotation (Placement(transformation(extent={{-20,-130},{0,-110}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant conLogMin(
+    final k=1 + eps)
+    "Lower bound for logarithm input"
+    annotation (Placement(transformation(extent={{-160,-85},{-140,-65}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxGai
+    "Guard absolute gain against zero"
+    annotation (Placement(transformation(extent={{-100,-30},{-80,-10}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxSub1
+    "Guard denominator of div2 against zero"
+    annotation (Placement(transformation(extent={{80,-80},{100,-60}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxRat
+    "Ensure positive delay ratio for output L"
+    annotation (Placement(transformation(extent={{60,125},{80,145}})));
+  Buildings.Controls.OBC.CDL.Reals.AddParameter subOne(
+    final p=-1)
+    "Difference between div2 output and one"
+    annotation (Placement(transformation(extent={{-120,-135},{-100,-115}})));
   Buildings.Controls.OBC.CDL.Reals.Min min1
-    "Detect a negative input"
+    "Minimum of log margin and delay ratio"
     annotation (Placement(transformation(extent={{-80,-150},{-60,-130}})));
+  Buildings.Controls.OBC.CDL.Reals.Min min2
+    "Minimum of absolute gain and sub1 denominator"
+    annotation (Placement(transformation(extent={{-80,-120},{-60,-100}})));
+  Buildings.Controls.OBC.CDL.Reals.Min minAll
+    "Minimum validity margin across all inputs"
+    annotation (Placement(transformation(extent={{-30,-140},{-10,-120}})));
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greVal(
+    final t=eps)
+    "Check if all validity conditions are satisfied"
+    annotation (Placement(transformation(extent={{30,-140},{50,-120}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notVal
+    "True when tuning parameters are invalid"
+    annotation (Placement(transformation(extent={{90,-140},{110,-120}})));
 equation
   connect(absGai.u, k)
     annotation (Line(points={{-162,10},{-200,10}}, color={0,0,127}));
@@ -130,8 +154,12 @@ equation
           78,-16}}, color={0,0,127}));
   connect(add1.u1, mul1.y) annotation (Line(points={{78,-4},{70,-4},{70,60},{62,
           60}}, color={0,0,127}));
-  connect(sub1.y, div2.u2) annotation (Line(points={{62,-70},{80,-70},{80,-76},
-          {118,-76}},color={0,0,127}));
+  connect(sub1.y, maxSub1.u1)
+    annotation (Line(points={{62,-70},{78,-64}}, color={0,0,127}));
+  connect(con.y, maxSub1.u2)
+    annotation (Line(points={{-138,-100},{70,-100},{70,-76},{78,-76}}, color={0,0,127}));
+  connect(maxSub1.y, div2.u2)
+    annotation (Line(points={{102,-70},{118,-76}}, color={0,0,127}));
   connect(div2.u1, add1.y) annotation (Line(points={{118,-64},{110,-64},{110,
           -10},{102,-10}},
                       color={0,0,127}));
@@ -139,17 +167,24 @@ equation
           {38,116}}, color={0,0,127}));
   connect(div3.y, T) annotation (Line(points={{62,110},{200,110}},
         color={0,0,127}));
-  connect(mul2.u2, T) annotation (Line(points={{98,124},{80,124},{80,110},{200,110}},
-          color={0,0,127}));
-  connect(mul2.u1, exp.u) annotation (Line(points={{98,136},{-170,136},{-170,
-          -50},{-162,-50}},
-                       color={0,0,127}));
+  connect(div3.y, mul2.u2)
+    annotation (Line(points={{62,110},{80,110},{80,124},{98,124}}, color={0,0,127}));
+  connect(rat, maxRat.u1)
+    annotation (Line(points={{-200,-50},{-170,-50},{-170,141},{58,141}}, color={0,0,127}));
+  connect(con.y, maxRat.u2)
+    annotation (Line(points={{-138,-100},{-130,-100},{-130,129},{58,129}}, color={0,0,127}));
+  connect(maxRat.y, mul2.u1)
+    annotation (Line(points={{82,135},{98,136}}, color={0,0,127}));
   connect(mul2.y, L) annotation (Line(points={{122,130},{130,130},{130,10},{200,
           10}},  color={0,0,127}));
   connect(sub1.u2, div1.y) annotation (Line(points={{38,-76},{20,-76},{20,-10},
           {2,-10}},color={0,0,127}));
-  connect(absGai.y, div1.u2) annotation (Line(points={{-138,10},{-110,10},{-110,
-          -16},{-22,-16}}, color={0,0,127}));
+  connect(absGai.y, maxGai.u1)
+    annotation (Line(points={{-138,10},{-110,10},{-110,-14},{-102,-14}}, color={0,0,127}));
+  connect(con.y, maxGai.u2)
+    annotation (Line(points={{-138,-100},{-120,-100},{-120,-26},{-102,-26}}, color={0,0,127}));
+  connect(maxGai.y, div1.u2)
+    annotation (Line(points={{-78,-20},{-22,-16}}, color={0,0,127}));
   connect(yHigSig.y, sub1.u1) annotation (Line(points={{-138,70},{-130,70},{
           -130,-64},{38,-64}},
                           color={0,0,127}));
@@ -160,25 +195,28 @@ equation
                                           color={0,0,127}));
   connect(log.u, max1.y)
     annotation (Line(points={{-42,-80},{-58,-80}},   color={0,0,127}));
-  connect(con.y, max1.u2) annotation (Line(points={{-138,-100},{-120,-100},{
-          -120,-86},{-82,-86}},
-                           color={0,0,127}));
-  connect(gre1.y, edg.u)
-    annotation (Line(points={{62,-130},{98,-130}},  color={255,0,255}));
-  connect(edg.y, triFai)
-    annotation (Line(points={{122,-130},{200,-130}}, color={255,0,255}));
-  connect(gre1.u1, gai.y) annotation (Line(points={{38,-130},{20,-130},{20,-120},
-          {2,-120}}, color={0,0,127}));
-  connect(gai.u, con.y) annotation (Line(points={{-22,-120},{-120,-120},{-120,
-          -100},{-138,-100}},
-                        color={0,0,127}));
-  connect(min1.u1, div2.y) annotation (Line(points={{-82,-134},{-100,-134},{
-          -100,-100},{160,-100},{160,-70},{142,-70}},
-                                                    color={0,0,127}));
-  connect(min1.u2, rat) annotation (Line(points={{-82,-146},{-170,-146},{-170,
-          -50},{-200,-50}}, color={0,0,127}));
-  connect(min1.y, gre1.u2) annotation (Line(points={{-58,-140},{30,-140},{30,
-          -138},{38,-138}}, color={0,0,127}));
+  connect(conLogMin.y, max1.u2)
+    annotation (Line(points={{-138,-75},{-120,-75},{-120,-86},{-82,-86}}, color={0,0,127}));
+  connect(div2.y, subOne.u)
+    annotation (Line(points={{142,-70},{160,-70},{160,-125},{-122,-125}}, color={0,0,127}));
+  connect(subOne.y, min1.u1)
+    annotation (Line(points={{-98,-125},{-90,-125},{-90,-134},{-82,-134}}, color={0,0,127}));
+  connect(rat, min1.u2)
+    annotation (Line(points={{-200,-50},{-170,-50},{-170,-146},{-82,-146}}, color={0,0,127}));
+  connect(absGai.y, min2.u1)
+    annotation (Line(points={{-138,10},{-110,10},{-110,-104},{-82,-104}}, color={0,0,127}));
+  connect(sub1.y, min2.u2)
+    annotation (Line(points={{62,-70},{66,-70},{66,-116},{-82,-116}}, color={0,0,127}));
+  connect(min1.y, minAll.u2)
+    annotation (Line(points={{-58,-140},{-44,-140},{-44,-136},{-32,-136}}, color={0,0,127}));
+  connect(min2.y, minAll.u1)
+    annotation (Line(points={{-58,-110},{-44,-110},{-44,-124},{-32,-124}}, color={0,0,127}));
+  connect(minAll.y, greVal.u)
+    annotation (Line(points={{-8,-130},{28,-130}}, color={0,0,127}));
+  connect(greVal.y, notVal.u)
+    annotation (Line(points={{52,-130},{88,-130}}, color={255,0,255}));
+  connect(notVal.y, triFai)
+    annotation (Line(points={{112,-130},{200,-130}}, color={255,0,255}));
   annotation (
         defaultComponentName = "timConDel",
         Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),
@@ -195,6 +233,12 @@ equation
             -160},{180,160}})),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded divisions by zero and logarithm bounds, made <code>triFai</code> stateless across all validity conditions, and corrected equation for <code>T</code> in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 8, 2024, by Michael Wetter:<br/>
 Changed deadband to be consistent within the package.
@@ -213,7 +257,7 @@ This block calculates the time constant and the time delay of a first-order plus
 The time constant, <code>T</code>, is calculated by
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-T = t<sub>on</sub>/(ln((&delta;/|k|-y<sub>hig</sub>+exp(&tau;/(1 - &tau;))(y<sub>hig</sub> + y<sub>low</sub>))/(y<sub>hig</sub>-&delta;/|k|))),
+T = t<sub>on</sub>/(ln((&delta;/|k|-y<sub>low</sub>+exp(&tau;/(1 - &tau;))(y<sub>hig</sub> + y<sub>low</sub>))/(y<sub>hig</sub>-&delta;/|k|))),
 </p>
 <p>
 where <i>y<sub>hig</sub></i> and <i>y<sub>low</sub></i> are constants related to

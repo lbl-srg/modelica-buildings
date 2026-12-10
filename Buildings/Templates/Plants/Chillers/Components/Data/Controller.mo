@@ -169,7 +169,7 @@ record Controller
         Buildings.Templates.Plants.Chillers.Types.Controller.G36
         and cfg.typEco <>
           Buildings.Templates.Plants.Chillers.Types.Economizer.None));
-  parameter Modelica.Units.SI.TemperatureDifference TWetBulCooEnt_nominal(
+  parameter Modelica.Units.SI.Temperature TWetBulCooEnt_nominal(
     min=273.15,
     start=Buildings.Templates.Data.Defaults.TWetBulTowEnt)
     "Design cooling tower wetbulb temperature"
@@ -206,8 +206,8 @@ record Controller
     annotation(Dialog(group="Waterside economizer design information",
       enable=cfg.typCtl ==
         Buildings.Templates.Plants.Chillers.Types.Controller.G36
-        and cfg.typEco ==
-          Buildings.Templates.Plants.Chillers.Types.Economizer.HeatExchangerWithValve));
+        and cfg.typEco <>
+          Buildings.Templates.Plants.Chillers.Types.Economizer.None));
   parameter Modelica.Units.SI.PressureDifference dpChiWatEco_nominal(
     min=0,
     start=Buildings.Templates.Data.Defaults.dpChiWatEco)
@@ -215,8 +215,8 @@ record Controller
     annotation(Dialog(group="Waterside economizer design information",
       enable=cfg.typCtl ==
         Buildings.Templates.Plants.Chillers.Types.Controller.G36
-        and cfg.typEco ==
-          Buildings.Templates.Plants.Chillers.Types.Economizer.HeatExchangerWithValve));
+        and cfg.typEco <>
+          Buildings.Templates.Plants.Chillers.Types.Economizer.None));
   parameter Modelica.Units.SI.Height hLevAlaCoo_max(min=0, start=0.3)
     "Maximum level just below overflow"
     annotation(Dialog(group="Cooling tower level control",
@@ -414,5 +414,15 @@ annotation(defaultComponentName="datCtl",
   <a href=\"modelica://Buildings.Templates.Plants.Chillers.Components.Controls\">
     Buildings.Templates.Plants.Chillers.Components.Controls</a>.
 </p>
+</html>",
+    revisions="<html>
+<ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Declared <code>TWetBulCooEnt_nominal</code> as <code>Modelica.Units.SI.Temperature</code> and enabled <code>VConWatEco_flow_nominal</code> and <code>dpChiWatEco_nominal</code> in the dialog for all waterside economizer configurations.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
+</ul>
 </html>"));
 end Controller;

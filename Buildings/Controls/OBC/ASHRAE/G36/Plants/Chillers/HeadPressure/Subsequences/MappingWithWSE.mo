@@ -95,25 +95,25 @@ protected
     "Head pressure control valve position"
     annotation (Placement(transformation(extent={{0,-90},{20,-70}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi
-    "Switch the maximum tower speed setpoint based on the economizer status"
+    "Switch the maximum tower speed setpoint to 0 when the head pressure control is disabled"
     annotation (Placement(transformation(extent={{80,120},{100,140}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi1
-    "Switch the condenser water pump speed setpoint based on the economizer status"
+    "Switch the condenser water pump speed setpoint to 0 when the head pressure control is disabled"
     annotation (Placement(transformation(extent={{80,20},{100,40}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi2
     "Switch the head pressure control valve setpoint based on the economizer status"
     annotation (Placement(transformation(extent={{80,-140},{100,-120}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi3
-    "Switch the valve setpoint to 0 when the head pressure control  is disabled"
+    "Switch the valve setpoint to 0 when the head pressure control is disabled"
     annotation (Placement(transformation(extent={{140,-170},{160,-150}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer2(final k=0)
     "Constant value"
     annotation (Placement(transformation(extent={{0,-190},{20,-170}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi4
-    "Switch the pump speed setpoint to 0 when the head pressure control  is disabled"
+    "Switch the condenser water pump speed setpoint based on the economizer status"
     annotation (Placement(transformation(extent={{140,50},{160,70}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi5
-    "Switch the maximum tower speed setpoint to 0 when the head pressure control  is disabled"
+    "Switch the maximum tower speed setpoint based on the economizer status"
     annotation (Placement(transformation(extent={{140,170},{160,190}})));
 
 equation
@@ -302,13 +302,24 @@ at 100% loop output.
 </p>
 
 <p>
-3. When the head pressure control loop is disabled (<code>uHeaPreEna</code> = false), 
-the head pressure control valve shall be closed; the maximum tower speed setpoint
-and the condenser water pump speed setpoints become 0.
+3. When the head pressure control loop is disabled (<code>uHeaPreEna</code> = false),
+the head pressure control valve shall be closed. If the waterside economizer is
+disabled (<code>uWSE</code> = false), the maximum tower speed setpoint and the
+condenser water pump speed setpoint also become 0. Otherwise, when
+<code>uWSE</code> = true, they remain 100% and <code>desConWatPumSpe</code>,
+respectively.
 </p>
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated documentation and switch descriptions for <code>swi</code>, <code>swi1</code>,
+<code>swi4</code>, and <code>swi5</code> to match the <code>uWSE</code> override when
+<code>uHeaPreEna</code> is false.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 30, 2019, by Jianjun Hu:<br/>
 First implementation.

@@ -37,6 +37,10 @@ protected
   constant Modelica.Units.SI.SpecificEnergy h_fg=
       Buildings.Media.Air.enthalpyOfCondensingGas(273.15 + 37) "Latent heat of water vapor";
 
+  Modelica.Thermal.HeatTransfer.Sources.PrescribedHeatFlow conQLat_flow
+    "Converter for latent heat flow rate"
+    annotation (Placement(transformation(extent={{-100,10},{-80,30}})));
+
 equation
   connect(mWat_flow.y, vol.mWat_flow) annotation (Line(points={{-79,50},{-52,50}},
                               color={0,0,127}));
@@ -46,6 +50,10 @@ equation
           -16},{-128,-80},{-140,-80}}, color={0,127,255}));
   connect(intLatGai, mWat_flow.u) annotation (Line(points={{-160,50},{-102,50}},
                                                      color={0,0,127}));
+  connect(intLatGai, conQLat_flow.Q_flow)
+    annotation (Line(points={{-160,50},{-120,50},{-120,20},{-100,20}}, color={0,0,127}));
+  connect(conQLat_flow.port, vol.heatPort)
+    annotation (Line(points={{-80,20},{-54,20},{-54,42},{-50,42}}, color={191,0,0}));
     annotation (
     defaultComponentName="zonHVAC",
     Documentation(info="<html>
@@ -58,6 +66,12 @@ also considered.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added <code>conQLat_flow</code> so that <code>intLatGai</code> contributes to the energy balance of <code>vol</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 27, 2026, by Michael Wetter:<br/>
 Added unit specification to avoid warning in Dymola 2025x.

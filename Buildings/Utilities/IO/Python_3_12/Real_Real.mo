@@ -14,7 +14,7 @@ model Real_Real
     "Number of double values to be read from the Python";
   parameter Integer flag = 0
     "Flag for double values (0: use current value, 1: use average over interval, 2: use integral over interval)";
-  final parameter Integer flaDblWri[nDblWri] = fill(flag, nDblWri)
+  parameter Integer flaDblWri[nDblWri] = fill(flag, nDblWri)
     "Flag for double values (0: use current value, 1: use average over interval, 2: use integral over interval)";
 
   parameter Boolean passPythonObject = false
@@ -32,12 +32,24 @@ model Real_Real
   Real uRWri[nDblWri] "Value to be sent to Python";
   Real uRWri_temp[nDblWri] "Internal value";
 protected
+  Boolean hasSampled(start=false, fixed=true)
+    "True after first sampling instant";
   Buildings.Utilities.IO.Python_3_12.Functions.BaseClasses.PythonObject pytObj=
     Buildings.Utilities.IO.Python_3_12.Functions.BaseClasses.PythonObject()
     "Python object, used to avoid instantiating Python in each call, and to pass python object if passPythonObject=true";
 initial equation
-   uRWri    =  pre(uR);
-   uRWri_temp = pre(uR);
+   for i in 1:nDblWri loop
+     if (flaDblWri[i] == 2) then
+       uRWri[i] = 0;
+     else
+       uRWri[i] = pre(uR[i]);
+     end if;
+     if (flaDblWri[i] == 0) then
+       uRWri_temp[i] = pre(uR[i]);
+     else
+       uRWri_temp[i] = 0;
+     end if;
+   end for;
    uRInt    =  zeros(nDblWri);
    uRIntPre =  zeros(nDblWri);
    for i in 1:nDblWri loop
@@ -61,7 +73,7 @@ equation
           uRWri_temp[i] = pre(uR[i]);
           uRWri[i] = pre(uR[i]);                 // Send the current value.
         else
-          if (time > 0) then
+          if pre(hasSampled) then
             uRWri_temp[i] = uRInt[i] - pre(uRIntPre[i]); // Integral over the sampling interval
             if (flaDblWri[i] == 2) then
               uRWri[i] = uRWri_temp[i];
@@ -69,8 +81,12 @@ equation
               uRWri[i] = uRWri_temp[i]/samplePeriod;  // Average value over the sampling interval
             end if;
           else
-            uRWri[i] = pre(uR[i]);
-            uRWri_temp[i] = pre(uR[i]);
+            uRWri_temp[i] = 0;
+            if (flaDblWri[i] == 2) then
+              uRWri[i] = 0;
+            else
+              uRWri[i] = pre(uR[i]);
+            end if;
           end if;
         end if;
       end for;
@@ -90,6 +106,7 @@ equation
       passPythonObject = passPythonObject);
     // Store current value of integral
     uRIntPre= uRInt;
+    hasSampled = true;
   end when;
 
   annotation (defaultComponentName="pyt",
@@ -149,6 +166,12 @@ Otherwise, leave it at its default value <code>passPythonObject = false</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed <code>final</code> prefix from <code>flaDblWri</code>, tracked first sampling instant with <code>hasSampled</code> instead of testing <code>time &gt; 0</code>, and ensured dimensional consistency of <code>uRWri</code> and <code>uRWri_temp</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>
 Updated to Python 3.12.

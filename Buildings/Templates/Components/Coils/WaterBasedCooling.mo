@@ -58,18 +58,21 @@ model WaterBasedCooling "Chilled water coil"
   Buildings.Fluid.FixedResistances.Junction jun(
     redeclare final package Medium = MediumChiWat,
     final m_flow_nominal=mWat_flow_nominal*{1,-1,-1},
-    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
+    energyDynamics=if energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState
+      then Modelica.Fluid.Types.Dynamics.SteadyState
+      else Modelica.Fluid.Types.Dynamics.FixedInitial,
     dp_nominal=fill(0, 3),
-    final portFlowDirection_1=if allowFlowReversal then
+    final portFlowDirection_1=if allowFlowReversalLiq then
       Modelica.Fluid.Types.PortFlowDirection.Bidirectional
       else Modelica.Fluid.Types.PortFlowDirection.Entering,
-    final portFlowDirection_2=if allowFlowReversal then
+    final portFlowDirection_2=if allowFlowReversalLiq then
       Modelica.Fluid.Types.PortFlowDirection.Bidirectional
       else Modelica.Fluid.Types.PortFlowDirection.Leaving,
-    final portFlowDirection_3=if allowFlowReversal then
+    final portFlowDirection_3=if allowFlowReversalLiq then
       Modelica.Fluid.Types.PortFlowDirection.Bidirectional
       else Modelica.Fluid.Types.PortFlowDirection.Leaving)
-    if typVal==Buildings.Templates.Components.Types.Valve.ThreeWayModulating
+    if typVal == Buildings.Templates.Components.Types.Valve.ThreeWayModulating or
+      typVal == Buildings.Templates.Components.Types.Valve.ThreeWayTwoPosition
     "Junction"
     annotation (
       Placement(transformation(
@@ -79,7 +82,8 @@ model WaterBasedCooling "Chilled water coil"
   Buildings.Templates.Components.Routing.PassThroughFluid pas(
     redeclare final package Medium = MediumChiWat,
     final allowFlowReversal=allowFlowReversalLiq)
-    if typVal <> Buildings.Templates.Components.Types.Valve.ThreeWayModulating
+    if typVal <> Buildings.Templates.Components.Types.Valve.ThreeWayModulating and
+      typVal <> Buildings.Templates.Components.Types.Valve.ThreeWayTwoPosition
     "Direct pass through" annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
@@ -123,5 +127,16 @@ The valve position is modulated with the fractional opening
 signal <code>y</code> (real between <code>0</code> and <code>1</code>).
 If no valve is used, no signal is required.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated <code>jun</code> and <code>pas</code> to use
+<code>allowFlowReversalLiq</code>, support <code>ThreeWayTwoPosition</code> valves,
+and propagate steady-state <code>energyDynamics</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end WaterBasedCooling;

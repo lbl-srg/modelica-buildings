@@ -245,6 +245,9 @@ block StageIndex
   Buildings.Controls.OBC.CDL.Logical.And u1LeaClr
     "Clear lead unit enable if opposite mode runtime not met"
     annotation (Placement(transformation(extent={{-230,170},{-210,190}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.And actUnaEna
+    "Active stage unavailable, higher stage available, and lead unit enabled";
 equation
   for i in 1:nSta loop
     for j in 1:nSta loop
@@ -341,11 +344,11 @@ equation
           {-200,-180},{20,-180},{20,-168},{28,-168}}, color={255,0,255}));
   connect(andAva1.y, idxNexHigAva.u1)
     annotation (Line(points={{52,-160},{58,-160}},color={255,0,255}));
-  connect(u1Up, upOrActUna.u1)
-    annotation (Line(points={{-260,0},{-220,0},{-220,-60},{-20,-60},{-20,-120},{-12,-120}},
+  connect(upAndEna.y, upOrActUna.u1)
+    annotation (Line(points={{-88,0},{-20,0},{-20,-120},{-12,-120}},
       color={255,0,255}));
-  connect(staUna.y, upOrActUna.u2)
-    annotation (Line(points={{-128,-160},{-60,-160},{-60,-128},{-12,-128}},color={255,0,255}));
+  connect(actUnaEna.y, upOrActUna.u2)
+    annotation (Line(points={{-28,-40},{-24,-40},{-24,-128},{-12,-128}},color={255,0,255}));
   connect(upOrActUna.y, idxNex.u2)
     annotation (Line(points={{12,-120},{100,-120},{100,-180},{108,-180}},color={255,0,255}));
   connect(andAva1.y, idxNexHigAva.u1)
@@ -373,7 +376,9 @@ equation
     annotation (Line(points={{-128,-160},{-60,-160},{-60,-48},{-52,-48}},color={255,0,255}));
   connect(higAva.y, actUnaHigAva.u1)
     annotation (Line(points={{-128,-80},{-74,-80},{-74,-40},{-52,-40}},color={255,0,255}));
-  connect(actUnaHigAva.y, rep1.u)
+  connect(actUnaHigAva.y, actUnaEna.u1);
+  connect(u1Lea, actUnaEna.u2);
+  connect(actUnaEna.y, rep1.u)
     annotation (Line(points={{-28,-40},{-12,-40}},color={255,0,255}));
   connect(rep1.y, upOrDowOrActUna.u2)
     annotation (Line(points={{12,-40},{30,-40},{30,-8},{38,-8}},color={255,0,255}));
@@ -535,6 +540,14 @@ lead/lag alternate equipment to replace the faulty equipment.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Gated <code>actUnaHigAva</code> with <code>u1Lea</code> via
+<code>actUnaEna</code> and connected <code>upAndEna.y</code> and
+<code>actUnaEna.y</code> to <code>upOrActUna</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>
 Added logic to apply the minimum runtime

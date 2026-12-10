@@ -6,32 +6,35 @@ model ACACTransformerFull "AC AC transformer detailed equivalent circuit (YY)"
       VHigh=VHigh/sqrt(3),
       VLow=VLow/sqrt(3),
       f = f,
-      VABase=VABase,
+      VABase=VABase/3,
       R1=R1,L1=L1,R2=R2,L2=L2,
       magEffects=magEffects,
       Rm=Rm,Lm=Lm,
       ground_1=ground_1,
-      ground_2=ground_2),
+      ground_2=ground_2,
+      phi_1=0),
     redeclare Buildings.Electrical.AC.OnePhase.Conversion.ACACTransformerFull conv2(
       VHigh=VHigh/sqrt(3),
       VLow=VLow/sqrt(3),
       f = f,
-      VABase=VABase,
+      VABase=VABase/3,
       R1=R1,L1=L1,R2=R2,L2=L2,
       magEffects=magEffects,
       Rm=Rm,Lm=Lm,
       ground_1=ground_1,
-      ground_2=ground_2),
+      ground_2=ground_2,
+      phi_1=-2*Modelica.Constants.pi/3),
     redeclare Buildings.Electrical.AC.OnePhase.Conversion.ACACTransformerFull conv3(
       VHigh=VHigh/sqrt(3),
       VLow=VLow/sqrt(3),
       f = f,
-      VABase=VABase,
+      VABase=VABase/3,
       R1=R1,L1=L1,R2=R2,L2=L2,
       magEffects=magEffects,
       Rm=Rm,Lm=Lm,
       ground_1=ground_1,
-      ground_2=ground_2));
+      ground_2=ground_2,
+      phi_1=2*Modelica.Constants.pi/3));
 
   parameter Modelica.Units.SI.Voltage VHigh
     "Rms voltage on side 1 of the transformer (primary side)";
@@ -239,6 +242,14 @@ details on the connections.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Passed per-phase nominal apparent power <code>VABase/3</code> and balanced
+initial voltage angles <code>phi_1</code> to <code>conv1</code>,
+<code>conv2</code>, and <code>conv3</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 3, 2014, by Marco Bonvini:<br/>
 Revised documentation.

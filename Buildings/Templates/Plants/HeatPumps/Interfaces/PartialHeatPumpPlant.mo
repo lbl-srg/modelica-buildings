@@ -27,14 +27,14 @@ partial model PartialHeatPumpPlant
     constrainedby Modelica.Media.Interfaces.PartialMedium
     "Source-side medium"
     annotation(Dialog(
-      enable=typ == Buildings.Templates.Components.Types.HeatPump.WaterToWater),
+      enable=typHp == Buildings.Templates.Components.Types.HeatPump.WaterToWater),
       __ctrlFlow(enable=false));
 
   replaceable package MediumAir = Buildings.Media.Air
     constrainedby Modelica.Media.Interfaces.PartialMedium
     "Air medium"
     annotation(Dialog(
-      enable=typ == Buildings.Templates.Components.Types.HeatPump.AirToWater),
+      enable=typHp == Buildings.Templates.Components.Types.HeatPump.AirToWater),
       __ctrlFlow(enable=false));
 
   // The current implementation only supports plants that at least provide HHW.
@@ -830,6 +830,13 @@ annotation(defaultComponentName="plaHp",
   Documentation(
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Replaced <code>typ</code> with <code>typHp</code> in the dialog enable
+    expressions for <code>MediumSou</code> and <code>MediumAir</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Refactored for plants with polyvalent heat pumps.<br />

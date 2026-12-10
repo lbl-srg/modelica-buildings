@@ -1,14 +1,14 @@
 within Buildings.Templates.Plants.Controls.Utilities.Validation;
 model CountTrue "Validation model"
-  Utilities.FirstTrueIndex couTru(nin=6) "Return number of true elements"
+  Utilities.CountTrue couTru(nin=6) "Return number of true elements"
     annotation (Placement(transformation(extent={{-10,50},{10,70}})));
-  Utilities.FirstTrueIndex couTruAllFal(nin=6)
+  Utilities.CountTrue couTruAllFal(nin=6)
     "Return number of true elements – All elements of input vector are false"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant conAllFal[6](k=fill(false,
         6)) "Constant array"
     annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
-  Buildings.Controls.OBC.CDL.Logical.Sources.Constant con[6](k={false,true,false,
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant con[6](k={false,false,true,
         false,true,false}) "Constant array"
     annotation (Placement(transformation(extent={{-60,50},{-40,70}})));
 equation
@@ -34,6 +34,14 @@ Buildings.Templates.Plants.Controls.Utilities.CountTrue</a>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Instantiated <code>Utilities.CountTrue</code> instead of
+<code>Utilities.FirstTrueIndex</code> in <code>couTru</code> and
+<code>couTruAllFal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 29, 2024, by Antoine Gautier:<br/>
 First implementation.

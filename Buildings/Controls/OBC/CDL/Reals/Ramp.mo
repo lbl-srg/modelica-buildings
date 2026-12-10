@@ -12,7 +12,7 @@ block Ramp "Limit the changing rate of the input"
   parameter Real Td(
     final quantity="Time",
     final unit="s",
-    min=Constants.eps)=raisingSlewRate*0.001
+    min=Constants.eps)=0.001
     "Derivative time constant";
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput u
@@ -27,7 +27,7 @@ block Ramp "Limit the changing rate of the input"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
 
 protected
-  Real thr=(u-y)/Td
+  Real thr=(u-y_internal)/Td
     "Approximation to derivative between input and output";
   Real y_internal
     "Internal variable to track the slew limited value";
@@ -40,15 +40,15 @@ initial equation
   y_internal = u;
 
 equation
-  when active then
-    reinit(y_internal, u);
-  end when;
-  der(y_internal)=smooth(1,
-      noEvent(
-        if thr < fallingSlewRate then
-          fallingSlewRate
-        else
-          if thr > raisingSlewRate then raisingSlewRate else thr));
+  der(y_internal)=if active then
+      smooth(1,
+        noEvent(
+          if thr < fallingSlewRate then
+            fallingSlewRate
+          else
+            if thr > raisingSlewRate then raisingSlewRate else thr))
+    else
+      thr;
   y = if active then y_internal else u;
 
 annotation (defaultComponentName="ram",
@@ -124,8 +124,8 @@ Buildings.Controls.OBC.CDL.Reals.LimitSlewRate</a>. However, the
 <a href=\"modelica://Buildings.Controls.OBC.CDL.Reals.LimitSlewRate\">
 Buildings.Controls.OBC.CDL.Reals.LimitSlewRate</a>
 has a boolean parameter to flag if the rate of change should be limited, while this
-block has the boolean input <code>activate</code> to enable or disable the functionality.
-When the input <code>activate</code> switches to <code>false</code>,
+block has the boolean input <code>active</code> to enable or disable the functionality.
+When the input <code>active</code> switches to <code>false</code>,
 the output <code>y</code> can have a discontinuity.
 </p>
 <h4>Implementation</h4>
@@ -136,6 +136,12 @@ the input is numerically differentiated with derivative time constant <code>Td</
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected default value of <code>Td</code> and removed <code>reinit</code> of <code>y_internal</code> when <code>active</code> becomes <code>true</code> so simultaneous input steps are rate-limited.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 15, 2025, by Jianjun Hu:<br/>
 Updated documentation to clarify the difference with the block

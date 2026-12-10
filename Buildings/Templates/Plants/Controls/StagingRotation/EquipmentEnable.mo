@@ -6,8 +6,10 @@ block EquipmentEnable "Return array of equipment to be enabled at given stage"
     each max=1)
     "Staging matrix – Equipment required for each stage"
     annotation (Evaluate=true);
-  parameter Integer nEquAlt=if nEqu==1 then 1 else
-    max({sum({(if staEqu[i, j] > 0 and staEqu[i, j] < 1 then 1 else 0) for j in 1:nEqu}) for i in 1:nSta})
+  parameter Integer nEquAlt=max(
+    1,
+    sum({(if max({(if staEqu[i, j] > 0 and staEqu[i, j] < 1 then 1 else 0) for i in 1:nSta}) > 0
+      then 1 else 0) for j in 1:nEqu}))
     "Number of lead/lag alternate equipment"
     annotation (Evaluate=true);
   final parameter Integer nSta=size(staEqu, 1)
@@ -123,8 +125,8 @@ equation
           {40,-2},{40,-16},{100,-16},{100,-8},{108,-8}}, color={255,0,255}));
   connect(selEquSta.y1ReqAndAva, ena.u2) annotation (Line(points={{32,0},{36,0},
           {36,-20},{140,-20},{140,-8},{148,-8}},     color={255,0,255}));
-  connect(u1Ava, selSorAva.u1Ava) annotation (Line(points={{-220,-80},{50,-80},
-          {50,-6},{58,-6}}, color={255,0,255}));
+  connect(selEquSta.y1AltAndAva, selSorAva.u1Ava) annotation (Line(points={{32,-2},
+          {50,-2},{50,-6},{58,-6}}, color={255,0,255}));
   connect(ena.y, y1)
     annotation (Line(points={{172,0},{220,0}}, color={255,0,255}));
   annotation (
@@ -189,6 +191,13 @@ is required for all <code>i &lt; size(staEqu, 1)</code>.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>selEquSta.y1AltAndAva</code> to <code>selSorAva.u1Ava</code> and
+computed <code>nEquAlt</code> across all stages with a lower bound of one.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 10, 2026, by Antoine Gautier:<br/>
 Added logic to remove unavailable equipment from staging order.

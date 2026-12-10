@@ -258,7 +258,6 @@ block Controller
     final nConWatPum=nConWatPum,
     final fanSpeMin=fanSpeMin,
     final samplePeriod=samplePeriod,
-    final iniPlaTim=iniPlaTim,
     final TConWatSup_nominal=TConWatSup_nominal,
     final TConWatRet_nominal=TConWatRet_nominal,
     final supWatCon=supWatCon,
@@ -322,6 +321,16 @@ protected
   Buildings.Controls.OBC.CDL.Integers.MultiSum mulSumInt(
     final nin=nConWatPum) "Sum up integer inputs"
     annotation (Placement(transformation(extent={{-40,-270},{-20,-250}})));
+  Buildings.Controls.OBC.CDL.Reals.Limiter limParLoa(
+    final uMin=0,
+    final uMax=1) "Clamp plant part load ratio to [0, 1]"
+    annotation (Placement(transformation(extent={{-90,90},{-70,110}})));
+  Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator repCwrtAct(
+    final nout=nTowCel) "Replicate CWRT control active flag"
+    annotation (Placement(transformation(extent={{-40,10},{-20,30}})));
+  Buildings.Controls.OBC.CDL.Logical.And towAct[nTowCel]
+    "Active tower cell status under CWRT control"
+    annotation (Placement(transformation(extent={{0,4},{20,24}})));
 
 equation
   connect(uWse, not1.u)
@@ -339,8 +348,10 @@ equation
   connect(lowPlrTowMaxSpe.y, plrTowMaxSpe.f1)
     annotation (Line(points={{-98,140},{-70,140},{-70,104},{-22,104}},
       color={0,0,127}));
-  connect(parLoaRat.y, plrTowMaxSpe.u)
-    annotation (Line(points={{-98,100},{-22,100}}, color={0,0,127}));
+  connect(parLoaRat.y, limParLoa.u)
+    annotation (Line(points={{-98,100},{-92,100}}, color={0,0,127}));
+  connect(limParLoa.y, plrTowMaxSpe.u)
+    annotation (Line(points={{-68,100},{-22,100}}, color={0,0,127}));
   connect(hal.y, plrTowMaxSpe.x2)
     annotation (Line(points={{-98,60},{-70,60},{-70,96},{-22,96}},
       color={0,0,127}));
@@ -350,8 +361,8 @@ equation
   connect(uChi, conWatRetSet.uChi)
     annotation (Line(points={{-180,210},{-140,210},{-140,-62},{-42,-62}},
       color={255,0,255}));
-  connect(parLoaRat.y, conWatRetSet.uOpeParLoaRat)
-    annotation (Line(points={{-98,100},{-80,100},{-80,-67},{-42,-67}},
+  connect(limParLoa.y, conWatRetSet.uOpeParLoaRat)
+    annotation (Line(points={{-68,100},{-60,100},{-60,-67},{-42,-67}},
       color={0,0,127}));
   connect(conWatRetSet.TChiWatSupSet, TChiWatSupSet)
     annotation (Line(points={{-42,-73},{-80,-73},{-80,-80},{-180,-80}},
@@ -361,8 +372,14 @@ equation
       color={255,0,255}));
   connect(enaTow.uMaxSpeSet, uMaxSpeSet) annotation (Line(points={{38,29},{-120,
           29},{-120,40},{-180,40}}, color={0,0,127}));
-  connect(enaTow.uTow, uTow)
-    annotation (Line(points={{38,14},{-110,14},{-110,-30},{-180,-30}},
+  connect(and2.y, repCwrtAct.u)
+    annotation (Line(points={{2,210},{6,210},{6,20},{-42,20}}, color={255,0,255}));
+  connect(uTow, towAct.u1)
+    annotation (Line(points={{-180,-30},{-110,-30},{-110,14},{-2,14}}, color={255,0,255}));
+  connect(repCwrtAct.y, towAct.u2)
+    annotation (Line(points={{-18,20},{-10,20},{-10,6},{-2,6}}, color={255,0,255}));
+  connect(towAct.y, enaTow.uTow)
+    annotation (Line(points={{22,14},{38,14}},
       color={255,0,255}));
   connect(conWatRetSet.TConWatRetSet, couTowSpe.TConWatRetSet)
     annotation (Line(points={{-18,-70},{0,-70},{0,-121},{38,-121}},
@@ -631,6 +648,12 @@ for a description.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Clamped plant part load ratio to <code>[0, 1]</code>, kept the 5-minute startup hold time in <code>lesCouTowSpe</code>, and gated <code>enaTow.uTow</code> with active condenser water return temperature control.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>
 First implementation.

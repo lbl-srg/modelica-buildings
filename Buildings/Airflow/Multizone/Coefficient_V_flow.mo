@@ -22,7 +22,7 @@ model Coefficient_V_flow "Power law with coefficient for volume flow rate"
           c=c,
           d=d,
           dp_turbulent=dp_turbulent),
-    final m_flow_nominal=rho_default*C*dp_turbulent,
+    final m_flow_nominal=rho_default*C*dp_turbulent^m,
     final m_flow_small=1E-4*abs(m_flow_nominal));
    extends Buildings.Airflow.Multizone.BaseClasses.PowerLawResistanceParameters(
      m = 0.5);
@@ -93,6 +93,12 @@ Dols and Walton (2002) recommend to use for the flow exponent m=0.6 to m=0.7 if 
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added missing exponent <code>m</code> in computation of <code>m_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>
 Revised implementation to improve computing efficiency if flow exponent is <i>0.5</i>.<br/>

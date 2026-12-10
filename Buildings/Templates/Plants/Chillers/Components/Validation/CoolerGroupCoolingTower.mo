@@ -243,6 +243,13 @@ model CoolerGroupCoolingTower
     "CW pumps control bus"
     annotation(Placement(transformation(extent={{180,-140},{220,-100}}),
       iconTransformation(extent={{-316,184},{-276,224}})));
+protected
+  Buildings.Templates.Components.Interfaces.Bus busCoo
+    "Cooler group control bus"
+    annotation(Placement(transformation(extent={{180,140},{220,180}})));
+  Buildings.Templates.Components.Interfaces.Bus busCoo1
+    "Cooler group control bus"
+    annotation(Placement(transformation(extent={{180,-60},{220,-20}})));
 equation
   connect(pumConWat.ports_a, inlPumConWat.ports_b)
     annotation(Line(points={{-50,-20},{-50,-20}},
@@ -331,17 +338,25 @@ equation
       points={{-230,120},{-220,120},{-220,-60},{-125.366,-60},{-125.366,-80}},
       color={255,204,51},
       thickness=0.5));
-  connect(yCoo.y, busPla.yCoo)
-    annotation(Line(points={{-228,240},{200,240},{200,100}},
+  connect(busCoo, busPla.coo)
+    annotation(Line(points={{200,160},{200,100}},
+      color={255,204,51},
+      thickness=0.5));
+  connect(busCoo1, busPla1.coo)
+    annotation(Line(points={{200,-40},{200,-80}},
+      color={255,204,51},
+      thickness=0.5));
+  connect(yCoo.y, busCoo.y)
+    annotation(Line(points={{-228,240},{200,240},{200,160}},
       color={0,0,127}));
-  connect(y1.y[1], busPla.y1Coo)
-    annotation(Line(points={{-228,200},{180,200},{180,104},{200,104},{200,100}},
+  connect(y1.y[1], busCoo.y1)
+    annotation(Line(points={{-228,200},{180,200},{180,160},{200,160}},
       color={255,0,255}));
-  connect(y1.y[1], busPla1.y1Coo)
-    annotation(Line(points={{-228,200},{180,200},{180,-76},{200,-76},{200,-80}},
+  connect(y1.y[1], busCoo1.y1)
+    annotation(Line(points={{-228,200},{180,200},{180,-40},{200,-40}},
       color={255,0,255}));
-  connect(yCoo.y, busPla1.yCoo)
-    annotation(Line(points={{-228,240},{220,240},{220,-80},{200,-80}},
+  connect(yCoo.y, busCoo1.y)
+    annotation(Line(points={{-228,240},{220,240},{220,-40},{200,-40}},
       color={0,0,127}));
   connect(y1.y[1], booToRea.u)
     annotation(Line(points={{-228,200},{240,200},{240,72}},
@@ -371,6 +386,12 @@ annotation(Diagram(coordinateSystem(extent={{-260,-300},{260,300}})),
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Connected cooler fan speed and enable commands to sub-buses <code>busPla.coo</code> and <code>busPla1.coo</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

@@ -13,8 +13,7 @@ model Network "Single phase AC network"
   parameter Buildings.Electrical.Types.Load modelMode=Types.Load.FixedZ_steady_state
     "Select between steady state and dynamic model" annotation (Dialog(
       tab="Model",
-      group="Assumptions",
-      enable=use_C), choices(choice=Buildings.Electrical.Types.Load.FixedZ_steady_state
+      group="Assumptions"), choices(choice=Buildings.Electrical.Types.Load.FixedZ_steady_state
         "Steady state", choice=Buildings.Electrical.Types.Load.FixedZ_dynamic "Dynamic"));
   Modelica.Units.SI.Voltage VAbs[grid.nNodes] "RMS voltage of the grid nodes";
 equation
@@ -49,6 +48,13 @@ the number of nodes, how they are connected, and the length of each connection.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed <code>enable=use_C</code> from the dialog annotation of
+<code>modelMode</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 24, 2014, by Marco Bonvini:<br/>
 Revised documentation.

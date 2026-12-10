@@ -15,8 +15,8 @@ protected
 
 algorithm
   for iSta in 1:NSta loop
-    rRho :=traRef[Rb, N, 1, HEM, iSta]*refIntShaDev "Part of Equation (4.99)";
-    c :=traIntShaDev*(1 + rRho/(1 - rRho)) "Equation (4.99)";
+    rRho := traRef[Rb, N, 1, HEM, iSta]*refIntShaDev "Part of Equation (4.99)";
+    c := traRefShaDev[1, 1]*(1 + rRho/(1 - rRho)) "Equation (4.99)";
     for i in 1:N loop
       absIntIrrIntSha[i, iSta] := c*absIntIrrNoSha[i, iSta]
         "Equation (A4.100a)";
@@ -30,6 +30,12 @@ Pane <code>1</code> is facing the outside and pane <code>N</code> is facing the 
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used air-side shade transmittance <code>traRefShaDev[1, 1]</code> instead of glass-side transmittance <code>traIntShaDev</code> for interior irradiation entering the shade-glass gap.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 7, 2015, by Michael Wetter:<br/>
 Revised model to allow modeling of electrochromic windows.

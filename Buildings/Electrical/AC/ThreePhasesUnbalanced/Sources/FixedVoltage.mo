@@ -15,8 +15,8 @@ model FixedVoltage "Fixed voltage source"
     "Phase shift between the phase voltages";
   OnePhase.Sources.FixedVoltage vPhase[3](
     each f=f,
-    potentialReference={potentialReference, potentialReference, potentialReference},
-    definiteReference={definiteReference, false, false},
+    each potentialReference=potentialReference,
+    each definiteReference=definiteReference,
     phiSou={phiSou,phiSou - angle120,phiSou + angle120},
     each V=V/sqrt(3)) "Voltage sources on the three-phase"
              annotation (Placement(transformation(extent={{-50,-10},{-30,10}})));
@@ -82,6 +82,12 @@ Proc. of the 7th Modelica Conference, Bielefeld, Germany, March 2008.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>definiteReference</code> to all three phase voltage sources.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 26, 2016, by Michael Wetter:<br/>
 Updated documentation for

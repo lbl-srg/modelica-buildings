@@ -18,10 +18,12 @@ model OpaqueElements "Solar gains through opaque elements"
   final til=surTil,
   final azi=surAzi)
     annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
-  Modelica.Blocks.Math.Gain solRadOpa[n](final k=AWal*alp*UWal*surRes)
-    "Solar radiation on vertical opaque surfaces"
+  Modelica.Blocks.Math.Gain solRadOpa[n](
+    final k(each unit="m2")=AWal*alp*UWal*surRes)
+    "Solar radiation on external opaque surfaces"
     annotation (Placement(transformation(extent={{-10,60},{10,80}})));
-  Modelica.Blocks.Interfaces.RealOutput y "Solar radiation through windows"
+  Modelica.Blocks.Interfaces.RealOutput y(final unit="W")
+    "Solar radiation gains through opaque elements"
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
   BoundaryConditions.SolarIrradiation.DiffusePerez HDifTil [n](
   final til=surTil,
@@ -31,18 +33,21 @@ model OpaqueElements "Solar gains through opaque elements"
     "Total of direct and diffuse radiation on surface"
     annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
   Modelica.Blocks.Math.Add addOpa[n](each k2=-1)
-    "Total solar gains through vertical walls"
+    "Total solar gains through external walls"
     annotation (Placement(transformation(extent={{20,40},{40,60}})));
-  Modelica.Blocks.Math.Gain theRadOpa[n](each k=5*eps*11*0.5)
+  Modelica.Blocks.Math.Gain theRadOpa[n](
+    k(each unit="W/m2")={coeRad*eps*dTSky*0.5*(1 + Modelica.Math.cos(surTil[i])) for i in 1:n})
     "Extra thermal radiation through walls"
     annotation (Placement(transformation(extent={{-10,10},{10,30}})));
   Modelica.Blocks.Math.Add irrRoo
-    "Total of direct and diffuse radiation on the south facade"
+    "Total of direct and diffuse radiation on roof"
     annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
-  Modelica.Blocks.Math.Gain solRadRoo(final k=ARoo*alp*URoo*surRes)
+  Modelica.Blocks.Math.Gain solRadRoo(
+    final k(unit="m2")=ARoo*alp*URoo*surRes)
     "Solar radiation on roof"
     annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
-  Modelica.Blocks.Math.Gain theRadRoo(final k=5*eps*11*1)
+  Modelica.Blocks.Math.Gain theRadRoo(
+    final k(unit="W/m2")=coeRad*eps*dTSky*1)
     "Extra thermal radiation through roof"
     annotation (Placement(transformation(extent={{-10,-90},{10,-70}})));
   Modelica.Blocks.Math.Add addRoo(k2=-1) "Total solar gains through roof"
@@ -50,17 +55,22 @@ model OpaqueElements "Solar gains through opaque elements"
   Modelica.Blocks.Math.MultiSum multiSum(nu=n)
     annotation (Placement(transformation(extent={{48,44},{60,56}})));
   Modelica.Blocks.Math.Add addTot
-    "Total of direct and diffuse radiation on the south facade"
+    "Total solar gains through walls and roof"
     annotation (Placement(transformation(extent={{72,-10},{92,10}})));
 protected
-  Modelica.Blocks.Sources.RealExpression facOpa[n](y=UWal*AWal*surRes) "factor"
+  constant Real coeRad(final unit="W/(m2.K)")=5
+    "Proportionality factor for external radiative heat transfer coefficient";
+  constant Modelica.Units.SI.TemperatureDifference dTSky=11
+    "Average temperature difference between external air and sky";
+  Modelica.Blocks.Sources.RealExpression facOpa[n](
+    y(each unit="m2")=UWal*AWal*surRes) "Factor for external wall thermal radiation"
     annotation (Placement(transformation(extent={{-40,10},{-20,30}})));
   BoundaryConditions.SolarIrradiation.DirectTiltedSurface HDirTilRoo(til=0, azi=
        0) annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
   BoundaryConditions.SolarIrradiation.DiffusePerez HDifTilRof(til=0, azi=0)
     annotation (Placement(transformation(extent={{-80,-80},{-60,-60}})));
-protected
-  Modelica.Blocks.Sources.RealExpression facRoo(y=URoo*ARoo*surRes) "factor"
+  Modelica.Blocks.Sources.RealExpression facRoo(
+    y(unit="m2")=URoo*ARoo*surRes) "Factor for roof thermal radiation"
     annotation (Placement(transformation(extent={{-40,-90},{-20,-70}})));
 equation
   for i in 1:n loop
@@ -163,29 +173,35 @@ equation
 This model calculates the heat flow by solar gains through each opaque building element <i>k</i>. The heat flow is given by
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-&Phi;<sub>sol,k</sub> =F<sub>sh,k </sub>I<sub>sol,k </sub> &alpha;<sub>k</sub> R<sub>se</sub> U<sub>k</sub>
-A<sub>k</sub> - F<sub>f</sub> &Phi;<sub>r,k</sub>
+&Phi;<sub>sol,k</sub> = I<sub>sol,k</sub> &alpha;<sub>k</sub> R<sub>se</sub> U<sub>k</sub>
+A<sub>k</sub> - F<sub>f,k</sub> &Phi;<sub>r,k</sub>
 </p>
 <p>
-where <i>F<sub>sh,k</sub></i> is the shading reduction factor, <i>I<sub>sol,k</sub></i> is the solar irradiance
-per square meter of surface area, <i>&alpha;<sub>k</sub></i> is the dimensionless absportion coefficient for solar radiation of the opaque element,
-<i>R<sub>se</sub></i> is the external surface heat resistance of the opaque element in (m K/W), and <i>A<sub>k</sub></i> is the area of the opaque element.
+where <i>I<sub>sol,k</sub></i> is the solar irradiance
+per square meter of surface area, <i>&alpha;<sub>k</sub></i> is the dimensionless absorption coefficient for solar radiation of the opaque element,
+<i>R<sub>se</sub></i> is the external surface heat resistance of the opaque element in m<sup>2</sup> K/W, and <i>A<sub>k</sub></i> is the area of the opaque element.
 </p>
 <p>
-The view factor between the building element and the sky <i>F<sub>f</sub></i> is set to 1 for roofs and 0.5 for external walls. The extra heat flow due to
+The view factor between the building element and the sky <i>F<sub>f,k</sub></i> is 1 for horizontal roofs and <i>(1 + cos(&beta;<sub>k</sub>))/2</i> for external walls with tilt angle <i>&beta;<sub>k</sub></i>. The extra heat flow due to
 thermal radiation to the sky is given by
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-&Phi;<sub>r,k</sub> =h<sub>r</sub> &#916;T<sub>sky</sub> R<sub>se</sub> U<sub>k</sub> A<sub>k</sub>
+&Phi;<sub>r,k</sub> = h<sub>r</sub> &#916;T<sub>sky</sub> R<sub>se</sub> U<sub>k</sub> A<sub>k</sub>
 </p>
 <p>
-where <i>h<sub>r</sub></i> is the external radiative heat transfer coefficent
-which is approximated as 5 &epsilon; W/m<sup>2</sup>K (where &epsilon; is the emissivity for
-the thermal radiation of the external surface), and &#916;T<sub>sky</sub> is
+where <i>h<sub>r</sub></i> is the external radiative heat transfer coefficient
+which is approximated as 5 &epsilon; W/(m<sup>2</sup> K), &epsilon; is the emissivity for
+thermal radiation of the external surface, and &#916;T<sub>sky</sub> is
 the average temperature difference between the external air temperature and the
 apparent sky temperature.
 </p>
 </html>", revisions="<html><ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added unit attributes on gains and output <code>y</code>, computed sky view factor from <code>surTil</code> in <code>theRadOpa</code>, and corrected unit of <code>R_se</code> in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 Aug 2, 2024, by Alessandro Maccarini:<br/>
 Added units.

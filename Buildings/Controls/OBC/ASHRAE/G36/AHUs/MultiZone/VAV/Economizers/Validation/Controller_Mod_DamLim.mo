@@ -28,7 +28,9 @@ model Controller_Mod_DamLim
 
     final ashCliZon=Buildings.Controls.OBC.ASHRAE.G36.Types.ASHRAEClimateZone.Zone_1B,
 
-    final venStd=Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.ASHRAE62_1)
+    final venStd=Buildings.Controls.OBC.ASHRAE.G36.Types.VentilationStandard.ASHRAE62_1,
+
+    final dpDesMinOutDam=300)
     "Multi zone VAV AHU economizer"
     annotation (Placement(transformation(extent={{100,-60},{120,-20}})));
 
@@ -39,6 +41,10 @@ protected
     final quantity="ThermodynamicTemperature")=297.15
     "Outdoor temperature high limit cutoff";
 
+  final parameter Real VOutDes_flow(
+    final unit="m3/s",
+    final quantity="VolumeFlowRate")=1
+    "Design outdoor airflow rate";
   final parameter Real minVOutSet_flow(
     final unit="m3/s",
     final quantity="VolumeFlowRate")=0.71
@@ -67,13 +73,13 @@ protected
     final k=TOutCutoff - 5) "Outdoor air temperature is slightly below the cutoff"
     annotation (Placement(transformation(extent={{-120,70},{-100,90}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant VOutMinSet_flow(
-    final k=minVOutSet_flow)
+    final k=minVOutSet_flow/VOutDes_flow)
     "Outdoor airflow rate setpoint, example assumes 15cfm/occupant and 100 occupants"
     annotation (Placement(transformation(extent={{-80,90},{-60,110}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp VOut_flow(
-    final offset=VOutMin_flow,
+    final offset=VOutMin_flow/VOutDes_flow,
     final duration=1800,
-    final height=incVOutSet_flow) "Measured outdoor air volumetric airflow"
+    final height=incVOutSet_flow/VOutDes_flow) "Measured outdoor air volumetric airflow"
     annotation (Placement(transformation(extent={{-80,50},{-60,70}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp uTSup(
     final duration=1800,
@@ -175,6 +181,12 @@ Both control loops are enabled during the validation test.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>dpDesMinOutDam</code> on <code>eco1</code> and normalized volumetric airflow inputs by <code>VOutDes_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 5, 2022, by Jianjun Hu:<br/>
 First implementation.

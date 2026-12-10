@@ -43,7 +43,7 @@ block Speed_primary_remoteDp
     annotation (Placement(transformation(extent={{-160,-120},{-120,-80}}),
         iconTransformation(extent={{-140,-100},{-100,-60}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput yChiWatPumSpe(
-    final min=minPumSpe,
+    final min=0,
     final max=maxPumSpe,
     final unit="1") "Chilled water pump speed"
     annotation (Placement(transformation(extent={{120,80},{160,120}}),
@@ -93,6 +93,13 @@ protected
   Buildings.Controls.OBC.CDL.Logical.MultiOr mulOr(final nin=nPum)
     "Check if there is any pump enabled"
     annotation (Placement(transformation(extent={{-100,-10},{-80,10}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant minDpSet[nSen](
+    final k=fill(1e-3, nSen))
+    "Minimum positive divisor to avoid division by zero"
+    annotation (Placement(transformation(extent={{-100,-110},{-80,-90}})));
+  Buildings.Controls.OBC.CDL.Reals.Max maxDpSet[nSen]
+    "Bound remote pressure setpoint away from zero"
+    annotation (Placement(transformation(extent={{-60,-100},{-40,-80}})));
 
 equation
   connect(conPID.y, maxLoo.u)
@@ -133,8 +140,12 @@ equation
       color={255,0,255}));
   connect(uChiWatPum, mulOr.u)
     annotation (Line(points={{-140,0},{-102,0}}, color={255,0,255}));
-  connect(dpChiWatSet_remote, div.u2) annotation (Line(points={{-140,-100},{-40,
-          -100},{-40,-86},{-22,-86}}, color={0,0,127}));
+  connect(dpChiWatSet_remote, maxDpSet.u1)
+    annotation (Line(points={{-140,-100},{-62,-100},{-62,-84}}, color={0,0,127}));
+  connect(minDpSet.y, maxDpSet.u2)
+    annotation (Line(points={{-78,-100},{-62,-100},{-62,-96}}, color={0,0,127}));
+  connect(maxDpSet.y, div.u2)
+    annotation (Line(points={{-38,-90},{-22,-90},{-22,-86}}, color={0,0,127}));
   connect(booRep.y, conPID.uEna)
     annotation (Line(points={{2,-40},{26,-40},{26,-12}}, color={255,0,255}));
 annotation (
@@ -191,6 +202,12 @@ of all DP sensor loops.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>min</code> attribute of <code>yChiWatPumSpe</code> to zero and guarded the denominator of <code>div</code> against zero <code>dpChiWatSet_remote</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2019, by Jianjun Hu:<br/>
 First implementation.

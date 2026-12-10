@@ -14,7 +14,7 @@ model GasConvection
     "Thermophysical properties of gas fill"
    annotation(choicesAllMatching=true);
   parameter Modelica.Units.SI.Area A "Heat transfer area";
-  parameter Modelica.Units.SI.Area h(min=0) = sqrt(A) "Height of window";
+  parameter Modelica.Units.SI.Height h(min=0) = sqrt(A) "Height of window";
 
   parameter Modelica.Units.SI.Angle til(displayUnit="deg")
     "Surface tilt (only 0, 90 and 180 degrees are implemented)";
@@ -200,6 +200,12 @@ shading devices, Technical Report, Oct. 17, 2006.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed type of <code>h</code> from <code>Modelica.Units.SI.Area</code> to <code>Modelica.Units.SI.Height</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>
 Changed <code>homotopyInitialization</code> to a constant.<br/>

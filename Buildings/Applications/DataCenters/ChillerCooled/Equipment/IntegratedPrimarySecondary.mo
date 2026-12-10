@@ -4,7 +4,7 @@ model IntegratedPrimarySecondary
   extends
     Buildings.Applications.DataCenters.ChillerCooled.Equipment.BaseClasses.PartialChillerWSE(
     final numVal=5,
-    final m_flow_nominal={m1_flow_chi_nominal,m2_flow_chi_nominal,m1_flow_chi_nominal,
+    final m_flow_nominal={m1_flow_chi_nominal,m2_flow_chi_nominal,m1_flow_wse_nominal,
       m2_flow_wse_nominal,numChi*m2_flow_chi_nominal},
     rhoStd = {Medium1.density_pTX(101325, 273.15+4, Medium1.X_default),
             Medium2.density_pTX(101325, 273.15+4, Medium2.X_default),
@@ -125,6 +125,7 @@ model IntegratedPrimarySecondary
     final addPowerToMedium=addPowerToMedium,
     final energyDynamics=energyDynamics,
     final use_riseTime=use_riseTime,
+    final use_strokeTime=use_strokeTime,
     final init=initPum,
     final tau=tauPump,
     final m_flow_nominal=m_flow_pum_nominal,
@@ -291,6 +292,12 @@ Otherwise, V5 is off.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>use_strokeTime</code> to <code>pum</code> and set <code>m_flow_nominal[3]</code> to <code>m1_flow_wse_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 26, 2021, by Kathryn Hinkelman:<br/>
 Added junctions and removed <code>kFixed</code> redundancies.<br/>

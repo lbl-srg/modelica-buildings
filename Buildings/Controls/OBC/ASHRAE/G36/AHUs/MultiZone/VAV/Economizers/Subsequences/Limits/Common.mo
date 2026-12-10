@@ -194,6 +194,15 @@ protected
     annotation (Placement(transformation(extent={{-120,-190},{-100,-170}})));
   Buildings.Controls.OBC.CDL.Logical.And and3 "Logical and"
     annotation (Placement(transformation(extent={{-60,-110},{-40,-90}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notSupFan
+    "True when supply fan is off"
+    annotation (Placement(transformation(extent={{-20,-150},{0,-130}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch outDamMaxFanSwi
+    "Set maximum outdoor air damper position to minimum when supply fan is off"
+    annotation (Placement(transformation(extent={{80,40},{100,60}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch retDamMinFanSwi
+    "Set minimum return air damper position to maximum when supply fan is off"
+    annotation (Placement(transformation(extent={{80,-10},{100,10}})));
 
 equation
   connect(minRetDam.y, yRetDam_max) annotation (Line(points={{142,110},{150,110},
@@ -218,8 +227,14 @@ equation
           210},{-30,210},{-30,146},{118,146}},     color={0,0,127}));
   connect(damLimCon.y, minOutDam.u) annotation (Line(points={{-118,190},{-80,190},
           {-80,150},{118,150}},      color={0,0,127}));
-  connect(outDamPosMaxSwitch.y, yOutDam_max) annotation (Line(points={{62,20},{110,
-          20},{110,50},{200,50}}, color={0,0,127}));
+  connect(outDamPhyPosMinSig.y, outDamMaxFanSwi.u1)
+    annotation (Line(points={{-138,80},{0,80},{0,58},{78,58}}, color={0,0,127}));
+  connect(notSupFan.y, outDamMaxFanSwi.u2)
+    annotation (Line(points={{2,-140},{70,-140},{70,50},{78,50}}, color={255,0,255}));
+  connect(outDamPhyPosMaxSig.y, outDamMaxFanSwi.u3)
+    annotation (Line(points={{-138,40},{78,42}}, color={0,0,127}));
+  connect(outDamMaxFanSwi.y, yOutDam_max)
+    annotation (Line(points={{102,50},{200,50}}, color={0,0,127}));
   connect(minOutDam.y, yOutDam_min) annotation (Line(points={{142,150},{160,150},
           {160,100},{200,100}}, color={0,0,127}));
   connect(retDamPhyPosMaxSig.y, retDamPosMinSwitch.u1) annotation (Line(points={{-138,
@@ -238,8 +253,14 @@ equation
           -100},{20,-20},{38,-20}},color={255,0,255}));
   connect(not1.y, outDamPosMaxSwitch.u2) annotation (Line(points={{2,-100},{20,
           -100},{20,20},{38,20}},color={255,0,255}));
-  connect(retDamPosMinSwitch.y, yRetDam_min) annotation (Line(points={{62,-20},{
-          100,-20},{100,0},{200,0}}, color={0,0,127}));
+  connect(retDamPhyPosMaxSig.y, retDamMinFanSwi.u1)
+    annotation (Line(points={{-138,-40},{68,-40},{68,8},{78,8}}, color={0,0,127}));
+  connect(notSupFan.y, retDamMinFanSwi.u2)
+    annotation (Line(points={{2,-140},{70,-140},{70,0},{78,0}}, color={255,0,255}));
+  connect(retDamPhyPosMinSig.y, retDamMinFanSwi.u3)
+    annotation (Line(points={{-138,0},{-120,0},{-120,-8},{78,-8}}, color={0,0,127}));
+  connect(retDamMinFanSwi.y, yRetDam_min)
+    annotation (Line(points={{102,0},{200,0}}, color={0,0,127}));
   connect(retDamPhyPosMaxSig.y, yRetDamPhy_max) annotation (Line(points={{-138,-40},
           {40,-40},{40,-90},{200,-90}}, color={0,0,127}));
   connect(uOpeMod, intEqu.u1)
@@ -247,8 +268,10 @@ equation
   connect(conInt1.y, intEqu.u2)
     annotation (Line(points={{-138,-200},{-130,-200},{-130,-188},{-122,-188}},
       color={255,127,0}));
-  connect(damLimCon.trigger, u1SupFan) annotation (Line(points={{-136,178},{-136,
-          166},{-100,166},{-100,-100},{-200,-100}}, color={255,0,255}));
+  connect(and3.y, damLimCon.trigger)
+    annotation (Line(points={{-38,-100},{-30,-100},{-30,166},{-136,166},{-136,178}}, color={255,0,255}));
+  connect(u1SupFan, notSupFan.u)
+    annotation (Line(points={{-200,-100},{-62,-100},{-62,-140},{-22,-140}}, color={255,0,255}));
   connect(and3.y, not1.u)
     annotation (Line(points={{-38,-100},{-22,-100}}, color={255,0,255}));
   connect(intEqu.y, and3.u2) annotation (Line(points={{-98,-180},{-80,-180},{
@@ -411,6 +434,12 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/MultiZo
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Kept <code>yOutDam_max</code> at <code>outDamPhy_max</code> and <code>yRetDam_min</code> at <code>retDamPhy_min</code> when <code>u1SupFan</code> is <code>true</code> in unoccupied modes, and triggered <code>damLimCon</code> reset on <code>and3.y</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 1, 2023, by Michael Wetter:<br/>
 Changed constants from <code>0</code> to <code>0.0</code> and <code>1</code> to <code>1.0</code>.<br/>

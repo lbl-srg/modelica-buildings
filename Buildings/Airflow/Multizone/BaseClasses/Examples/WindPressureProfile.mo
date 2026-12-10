@@ -21,11 +21,11 @@ protected
   final parameter Modelica.Units.SI.Angle incAngExt[n + 3](each displayUnit=
         "deg") = cat(
     1,
-    {incAngSurNor[n - 1] - (2*Modelica.Constants.pi)},
+    {incAngSurNor[n] - (2*Modelica.Constants.pi)},
     incAngSurNor,
     2*Modelica.Constants.pi .+ {incAngSurNor[1],incAngSurNor[2]})
     "Extended number of incidence angles";
-  final parameter Real CpExt[n+3]=cat(1, {Cp[n-1]}, Cp, {Cp[1], Cp[2]})
+  final parameter Real CpExt[n+3]=cat(1, {Cp[n]}, Cp, {Cp[1], Cp[2]})
     "Extended number of Cp values";
 
   final parameter Real[n+3] deri=
@@ -75,6 +75,12 @@ function.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected periodic index from <code>n - 1</code> to <code>n</code> in <code>incAngExt</code> and <code>CpExt</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 2, 2022, by Michael Wetter:<br/>
 Revised implementation.<br/>

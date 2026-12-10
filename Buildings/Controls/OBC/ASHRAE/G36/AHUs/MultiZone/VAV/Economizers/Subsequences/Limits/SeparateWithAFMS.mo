@@ -269,6 +269,18 @@ protected
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant con4(
     final k=1) "Constant"
     annotation (Placement(transformation(extent={{0,-90},{20,-70}})));
+  Buildings.Controls.OBC.CDL.Reals.Switch swiMinOA
+    "Zero minimum outdoor air loop output when disabled"
+    annotation (Placement(transformation(extent={{20,230},{40,250}})));
+  Buildings.Controls.OBC.CDL.Logical.And enaRetDamMin1
+    "Gate return air damper minimum outdoor air control with loop enable"
+    annotation (Placement(transformation(extent={{80,60},{96,80}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notEnaMinCon
+    "True when minimum outdoor air control loop is disabled"
+    annotation (Placement(transformation(extent={{-20,140},{0,160}})));
+  Buildings.Controls.OBC.CDL.Logical.Or disRetDamMin1
+    "Clear latch when minimum outdoor air control loop is disabled"
+    annotation (Placement(transformation(extent={{82,-20},{96,0}})));
 
 equation
   connect(uOpeMod, intEqu.u1)
@@ -285,8 +297,14 @@ equation
           160},{-36,228}}, color={255,0,255}));
   connect(zer.y, minOutDamPos.x1) annotation (Line(points={{142,270},{150,270},{
           150,248},{158,248}}, color={0,0,127}));
-  connect(conMinOA.y, minOutDamPos.u)
-    annotation (Line(points={{-18,240},{158,240}},color={0,0,127}));
+  connect(conMinOA.y, swiMinOA.u1)
+    annotation (Line(points={{-18,240},{18,248}}, color={0,0,127}));
+  connect(enaMinCon.y, swiMinOA.u2)
+    annotation (Line(points={{-58,160},{10,160},{10,240},{18,240}}, color={255,0,255}));
+  connect(zer.y, swiMinOA.u3)
+    annotation (Line(points={{142,270},{150,270},{150,220},{10,220},{10,232},{18,232}}, color={0,0,127}));
+  connect(swiMinOA.y, minOutDamPos.u)
+    annotation (Line(points={{42,240},{158,240}}, color={0,0,127}));
   connect(minOutDamPhyPosMinSig.y, minOutDamPos.f1) annotation (Line(points={{102,270},
           {110,270},{110,244},{158,244}},   color={0,0,127}));
   connect(con.y, minOutDamPos.x2) annotation (Line(points={{102,210},{110,210},{
@@ -325,10 +343,20 @@ equation
     annotation (Line(points={{22,-10},{58,-10}}, color={255,0,255}));
   connect(gre.y, disRetDamMin.u2) annotation (Line(points={{22,-40},{40,-40},{40,
           -18},{58,-18}}, color={255,0,255}));
-  connect(enaRetDamMin.y, enaDis.u)
-    annotation (Line(points={{82,40},{98,40}}, color={255,0,255}));
-  connect(disRetDamMin.y, enaDis.clr) annotation (Line(points={{82,-10},{90,-10},
-          {90,34},{98,34}}, color={255,0,255}));
+  connect(enaRetDamMin.y, enaRetDamMin1.u1)
+    annotation (Line(points={{82,40},{78,70}}, color={255,0,255}));
+  connect(enaMinCon.y, enaRetDamMin1.u2)
+    annotation (Line(points={{-58,160},{74,160},{74,62},{78,62}}, color={255,0,255}));
+  connect(enaRetDamMin1.y, enaDis.u)
+    annotation (Line(points={{98,70},{98,40}}, color={255,0,255}));
+  connect(enaMinCon.y, notEnaMinCon.u)
+    annotation (Line(points={{-58,160},{-22,150}}, color={255,0,255}));
+  connect(disRetDamMin.y, disRetDamMin1.u1)
+    annotation (Line(points={{82,-10},{80,-10}}, color={255,0,255}));
+  connect(notEnaMinCon.y, disRetDamMin1.u2)
+    annotation (Line(points={{2,150},{54,150},{54,-18},{80,-18}}, color={255,0,255}));
+  connect(disRetDamMin1.y, enaDis.clr)
+    annotation (Line(points={{98,-10},{98,34}}, color={255,0,255}));
   connect(outDamPhyPosMinSig.y, yOutDam_min)
     annotation (Line(points={{-178,-120},{240,-120}}, color={0,0,127}));
   connect(outDamPhyPosMaxSig.y, yOutDam_max)
@@ -347,19 +375,19 @@ equation
           {140,-250},{178,-250}}, color={255,0,255}));
   connect(maxRetDamPos.y, retDamPosMaxSwi.u1) annotation (Line(points={{122,-100},
           {160,-100},{160,-242},{178,-242}}, color={0,0,127}));
-  connect(retDamPhyPosMinSig.y, retDamPosMaxSwi.u3) annotation (Line(points={{-178,
-          -200},{30,-200},{30,-258},{178,-258}}, color={0,0,127}));
+  connect(retDamPhyPosMaxSig.y, retDamPosMaxSwi.u3) annotation (Line(points={{-178,
+          -240},{90,-240},{90,-258},{178,-258}}, color={0,0,127}));
   connect(retDamPosMaxSwi.y, yRetDam_max)
     annotation (Line(points={{202,-250},{240,-250}}, color={0,0,127}));
-  connect(enaDis.y, retDamPosMinSwi.u2) annotation (Line(points={{122,40},{140,40},
-          {140,-200},{178,-200}}, color={255,0,255}));
+  connect(u1SupFan, retDamPosMinSwi.u2) annotation (Line(points={{-240,160},{-210,160},
+          {-210,-200},{178,-200}}, color={255,0,255}));
   connect(retDamPhyPosMinSig.y, retDamPosMinSwi.u1) annotation (Line(points={{-178,
           -200},{30,-200},{30,-192},{178,-192}}, color={0,0,127}));
   connect(retDamPhyPosMaxSig.y, maxRetDamPos.f1) annotation (Line(points={{-178,
           -240},{90,-240},{90,-96},{98,-96}}, color={0,0,127}));
   connect(retDamPhyPosMaxSig.y, retDamPosMinSwi.u3) annotation (Line(points={{-178,
           -240},{90,-240},{90,-208},{178,-208}}, color={0,0,127}));
-  connect(conMinOA.y, maxRetDamPos.u) annotation (Line(points={{-18,240},{50,240},
+  connect(swiMinOA.y, maxRetDamPos.u) annotation (Line(points={{42,240},{50,240},
           {50,-100},{98,-100}}, color={0,0,127}));
   connect(minOutDamPos.y, yMinOutDam)
     annotation (Line(points={{182,240},{240,240}}, color={0,0,127}));
@@ -479,6 +507,12 @@ as the minimum outdoor air loop output rises from 50% to 100%.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Zeroed minimum outdoor air loop output and cleared <code>enaDis</code> when <code>enaMinCon.y</code> is <code>false</code>, and corrected the return air damper limit switches <code>retDamPosMaxSwi</code> and <code>retDamPosMinSwi</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

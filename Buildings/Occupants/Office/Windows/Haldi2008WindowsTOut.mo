@@ -34,14 +34,16 @@ protected
 
 initial equation
   t0 = time;
-  p = Modelica.Math.exp(A*(TOut - 273.15)+B)/(Modelica.Math.exp(A*(TOut - 273.15)+B) + 1);
+  p = if occ then
+    Modelica.Math.exp(A*(TOut - 273.15)+B)/(Modelica.Math.exp(A*(TOut - 273.15)+B) + 1)
+    else 0;
   (ran, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(
     stateIn=Modelica.Math.Random.Generators.Xorshift1024star.initialState(
       localSeed = localSeed,
       globalSeed = globalSeed));
-  on = ran < p;
+  on = occ and (ran < p);
 equation
-  sampleTrigger = sample(t0,samplePeriod);
+  sampleTrigger = sample(t0 + samplePeriod, samplePeriod);
   when sampleTrigger then
     (ran, state) = Modelica.Math.Random.Generators.Xorshift1024star.random(pre(state));
     if occ then
@@ -84,6 +86,13 @@ buildings in 2006. The outdoor air temperature range during the study is 5 ~ 35 
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded initial equations for <code>p</code> and <code>on</code> with <code>occ</code>,
+and shifted first periodic sample to avoid sampling twice at initial time.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>
 Refactored implementation of random number calculations, transfering the local state of

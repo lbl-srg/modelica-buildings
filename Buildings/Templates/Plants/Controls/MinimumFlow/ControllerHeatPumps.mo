@@ -75,7 +75,9 @@ block ControllerHeatPumps
     unit=fill("m3/s", nEqu))
     "Minimum CHW flow rate – Each unit"
     annotation(Dialog(enable=have_chiWat));
-  parameter Real k(min=0) = 1 "Gain of controller";
+  parameter Real k(
+    min=100 * Buildings.Controls.OBC.CDL.Constants.eps) = 1
+    "Gain of controller";
   parameter Modelica.Units.SI.Time Ti(
     min=Buildings.Controls.OBC.CDL.Constants.small) = 0.5
     "Time constant of integrator block";
@@ -227,7 +229,8 @@ block ControllerHeatPumps
     annotation(Placement(transformation(extent={{-200,100},{-160,140}}),
       iconTransformation(extent={{-140,102},{-100,142}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u1PumChiWatPriDedHp_actual[nHp]
-    if have_chiWat and nHp > 0 and not have_pumPriHdr and have_pumChiWatPriDedHp
+    if have_chiWat and nHp > 0 and not have_pumPriHdr
+      and (not have_heaWat or have_pumChiWatPriDedHp)
     "Primary CHW pump status – HP dedicated pumps"
     annotation(Placement(transformation(extent={{-200,-120},{-160,-80}}),
       iconTransformation(extent={{-140,-78},{-100,-38}})));
@@ -466,6 +469,12 @@ annotation(defaultComponentName="ctlFloMin",
   Documentation(
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Enabled <code>u1PumChiWatPriDedHp_actual</code> for cooling-only plants with dedicated primary pumps and tightened the lower bound of <code>k</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Renamed from <code>ControllerDualMode</code> and refactored to support

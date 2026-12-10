@@ -356,7 +356,23 @@ block DampersDualSensors
   Buildings.Controls.OBC.CDL.Reals.Max max2
     "Nominal flow"
     annotation (Placement(transformation(extent={{180,160},{200,180}})));
+protected
+  Buildings.Controls.OBC.CDL.Logical.Latch latHea
+    "True in heating state or in deadband entered from heating state";
+  Buildings.Controls.OBC.CDL.Logical.Not notHea
+    "True in cooling state or in deadband entered from cooling state";
+  Buildings.Controls.OBC.CDL.Logical.And andCooTri
+    "Trigger cooling damper controller when cooling deck is operative and AHU is on";
+  Buildings.Controls.OBC.CDL.Logical.And andHeaTri
+    "Trigger heating damper controller when heating deck is operative and AHU is on";
 equation
+  connect(greThr2.y, latHea.u);
+  connect(greThr1.y, latHea.clr);
+  connect(latHea.y, notHea.u);
+  connect(u1CooAHU, andCooTri.u1);
+  connect(notHea.y, andCooTri.u2);
+  connect(u1HeaAHU, andHeaTri.u1);
+  connect(latHea.y, andHeaTri.u2);
   connect(uCoo, lin.u)
     annotation (Line(points={{-340,250},{-162,250}}, color={0,0,127}));
   connect(conZer.y, lin.x1)
@@ -463,13 +479,13 @@ equation
     annotation (Line(points={{-98,-30},{-62,-30}}, color={255,0,255}));
   connect(falEdg.y, lat1.clr) annotation (Line(points={{-98,10},{-80,10},{-80,-36},
           {-62,-36}}, color={255,0,255}));
-  connect(lat.y, swi2.u2)
+  connect(notHea.y, swi2.u2)
     annotation (Line(points={{-38,50},{18,50}}, color={255,0,255}));
   connect(VActMin_flow, swi2.u1) annotation (Line(points={{-340,-60},{0,-60},{0,
           58},{18,58}}, color={0,0,127}));
   connect(conZer2.y, swi2.u3) annotation (Line(points={{-38,10},{-20,10},{-20,42},
           {18,42}}, color={0,0,127}));
-  connect(lat1.y, swi3.u2)
+  connect(latHea.y, swi3.u2)
     annotation (Line(points={{-38,-30},{18,-30}}, color={255,0,255}));
   connect(VActMin_flow, swi3.u1) annotation (Line(points={{-340,-60},{0,-60},{0,
           -22},{18,-22}}, color={0,0,127}));
@@ -499,15 +515,15 @@ equation
     annotation (Line(points={{-340,-310},{198,-310}}, color={255,0,255}));
   connect(not2.y, heaDamPos.u2) annotation (Line(points={{222,-310},{260,-310},{
           260,-270},{278,-270}}, color={255,0,255}));
-  connect(u1HeaAHU, conHeaDam.trigger) annotation (Line(points={{-340,-310},{180,
+  connect(andHeaTri.y, conHeaDam.trigger) annotation (Line(points={{-340,-310},{180,
           -310},{180,-140},{284,-140},{284,-112}}, color={255,0,255}));
   connect(u1CooAHU, not3.u) annotation (Line(points={{-340,80},{160,80},{160,0},{
           178,0}}, color={255,0,255}));
   connect(not3.y, cooDamPos.u2) annotation (Line(points={{202,0},{220,0},{220,30},
           {278,30}}, color={255,0,255}));
-  connect(u1CooAHU, conCooDam.trigger) annotation (Line(points={{-340,80},{284,80},
+  connect(andCooTri.y, conCooDam.trigger) annotation (Line(points={{-340,80},{284,80},
           {284,188}}, color={255,0,255}));
-  connect(greThr1.y, booToRea.u) annotation (Line(points={{-258,220},{-250,220},
+  connect(notHea.y, booToRea.u) annotation (Line(points={{-258,220},{-250,220},
           {-250,-140},{78,-140}}, color={255,0,255}));
   connect(swi4.y, mul.u1) annotation (Line(points={{102,-70},{160,-70},{160,-64},
           {178,-64}}, color={0,0,127}));
@@ -523,7 +539,7 @@ equation
           270,-278},{278,-278}}, color={0,0,127}));
   connect(conHeaDam.y, mul1.u1) annotation (Line(points={{302,-100},{310,-100},{
           310,-220},{200,-220},{200,-234},{218,-234}}, color={0,0,127}));
-  connect(greThr2.y, booToRea1.u) annotation (Line(points={{-258,-220},{-240,-220},
+  connect(latHea.y, booToRea1.u) annotation (Line(points={{-258,-220},{-240,-220},
           {-240,150},{38,150}}, color={255,0,255}));
   connect(swi.y, mul2.u1) annotation (Line(points={{122,240},{140,240},{140,236},
           {158,236}}, color={0,0,127}));
@@ -779,6 +795,13 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/TerminalUnit
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Tracked the last operative deck continuously for deadband airflow setpoints and kept
+the inactive damper closed during deadband.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

@@ -53,6 +53,10 @@ model InteriorHeatTransferConvective
     hFixed=hFixed)
     "Convection from unshaded part of window to outside or room air"
     annotation (Placement(transformation(extent={{60,0},{40,20}})));
+protected
+  Modelica.Blocks.Sources.Constant uni(final k=1)
+    "Unit signal for unshaded frame area"
+    annotation (Placement(transformation(extent={{80,-70},{60,-50}})));
 equation
   connect(conCoeGla.GCon, proSha.u1) annotation (Line(
       points={{-71,36},{-52,36}},
@@ -74,11 +78,6 @@ equation
   connect(QRadAbs_flow, conSha.QRadAbs_flow) annotation (Line(
       points={{-60,-110},{-60,-40},{-4,-40},{-4,-21}},
       color={0,0,127},
-      smooth=Smooth.None));
-
-  connect(conFra.fluid, air) annotation (Line(
-      points={{30,-88},{-80,-88},{-80,5.55112e-16},{-100,5.55112e-16},{-100,0}},
-      color={191,0,0},
       smooth=Smooth.None));
 
   connect(air, conSha.air) annotation (Line(
@@ -106,8 +105,8 @@ equation
       points={{-69,74},{70,74},{70,18},{61,18}},
       color={0,0,127},
       smooth=Smooth.None));
-  connect(shaSig.yCom, conFra.u) annotation (Line(
-      points={{-69,74},{70,74},{70,-80},{51,-80}},
+  connect(uni.y, conFra.u) annotation (Line(
+      points={{59,-60},{59,-80},{51,-80}},
       color={0,0,127},
       smooth=Smooth.None));
   annotation (defaultComponentName="intConSha",
@@ -125,6 +124,12 @@ This model adds the convective heat transfer coefficient to its base model.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>conFra.u</code> to a constant unit signal instead of <code>shaSig.yCom</code> so that frame convection is not scaled by the unshaded glass fraction, and removed duplicate connection of <code>conFra.fluid</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 2, 2015, by Michael Wetter:<br/>
 Refactored model to allow a temperature dependent convective heat transfer

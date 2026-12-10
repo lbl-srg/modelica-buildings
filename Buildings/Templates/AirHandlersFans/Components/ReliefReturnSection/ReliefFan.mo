@@ -32,9 +32,9 @@ model ReliefFan "Relief fan with two-position relief damper"
     typSin=Buildings.Templates.Components.Types.FanSingle.Propeller)
     "Relief fan"
     annotation (choices(
-      choice(redeclare replaceable Buildings.Templates.Components.Fans.SingleVariable fanRet
+      choice(redeclare replaceable Buildings.Templates.Components.Fans.SingleVariable fanRel
         "Single fan - Variable speed"),
-      choice(redeclare replaceable Buildings.Templates.Components.Fans.ArrayVariable fanRet
+      choice(redeclare replaceable Buildings.Templates.Components.Fans.ArrayVariable fanRel
         "Fan array - Variable speed")), Placement(
         transformation(extent={{-100,-10},{-120,10}})));
 equation
@@ -55,6 +55,15 @@ equation
 This model represents a configuration with an air economizer
 and a relief fan with an actuated relief damper (two-position).
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected component name to <code>fanRel</code> in <code>choices</code> annotation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"), Icon(graphics={
               Line(
           points={{-180,0},{180,0}},

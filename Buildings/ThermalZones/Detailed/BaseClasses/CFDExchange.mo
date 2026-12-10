@@ -163,7 +163,7 @@ protected
   impure function assertStringsAreUnique
     input String descriptiveName
       "Descriptive name of what is tested, such as 'sensor' or 'ports'";
-    input Integer n(min=2) "Number of strings";
+    input Integer n(min=0) "Number of strings";
     input String names[n] "Names";
   protected
     Boolean ideNam[max(0, n-1)]
@@ -216,38 +216,39 @@ CFDExchange has the following sensors:");
     end if;
 end if;
 
-  // Assert that the surface, sensor and ports have a name,
-  // and that that name is unique.
-  // Otherwise, stop with an error.
+  if activateInterface then
+    // Assert that the surface, sensor and ports have a name,
+    // and that that name is unique.
+    // Otherwise, stop with an error.
+    assertStringsAreUnique(descriptiveName="surface",
+                           n=nSur,
+                           names={surIde[i].name for i in 1:nSur});
+    assertStringsAreUnique(descriptiveName="sensor",
+                           n=nSen,
+                           names=sensorName);
+    assertStringsAreUnique(descriptiveName="ports",
+                           n=nPorts,
+                           names=portName);
 
-  assertStringsAreUnique(descriptiveName="surface",
-                         n=nSur,
-                         names={surIde[i].name for i in 1:nSur});
-  assertStringsAreUnique(descriptiveName="sensor",
-                         n=nSen,
-                         names=sensorName);
-  assertStringsAreUnique(descriptiveName="ports",
-                         n=nPorts,
-                         names=portName);
-
-  // Send parameters to the CFD interface
-  sendParameters(
-    cfdFilNam=cfdFilNam,
-    name=surIde[:].name,
-    A=surIde[:].A,
-    til=surIde[:].til,
-    bouCon=surIde[:].bouCon,
-    haveSensor=haveSensor,
-    portName=portName,
-    sensorName=sensorName,
-    haveShade=haveShade,
-    nSur=nSur,
-    nSen=nSen,
-    nConExtWin=nConExtWin,
-    nPorts=nPorts,
-    nXi=nXi,
-    nC=nC,
-    rho_start=rho_start);
+    // Send parameters to the CFD interface
+    sendParameters(
+      cfdFilNam=cfdFilNam,
+      name=surIde[:].name,
+      A=surIde[:].A,
+      til=surIde[:].til,
+      bouCon=surIde[:].bouCon,
+      haveSensor=haveSensor,
+      portName=portName,
+      sensorName=sensorName,
+      haveShade=haveShade,
+      nSur=nSur,
+      nSen=nSen,
+      nConExtWin=nConExtWin,
+      nPorts=nPorts,
+      nXi=nXi,
+      nC=nC,
+      rho_start=rho_start);
+  end if;
 
   // Assignment of parameters and start values
   uInt = zeros(nWri);
@@ -331,6 +332,14 @@ Buildings.ThermalZones.Detailed.UsersGuide.CFD</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Guarded <code>assertStringsAreUnique</code> and <code>sendParameters</code> with
+<code>activateInterface</code> and changed lower bound of <code>n</code> in
+<code>assertStringsAreUnique</code> to zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 2, 2025, by Michael Wetter:<br/>
 Declared functions as <code>impure</code>.

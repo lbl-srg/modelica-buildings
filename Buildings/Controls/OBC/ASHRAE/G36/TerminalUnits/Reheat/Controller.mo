@@ -488,7 +488,8 @@ protected
     final TiDam=TiDam,
     final TdDam=TdDam,
     final dTHys=dTHys,
-    final looHys=looHys) "Damper and valve control"
+    final looHys=looHys,
+    final iniDam=iniDam) "Damper and valve control"
     annotation (Placement(transformation(extent={{0,-52},{20,-12}})));
   Buildings.Controls.OBC.ASHRAE.G36.VentilationZones.Title24.Setpoints minFlo(
     final have_winSen=have_winSen,
@@ -899,6 +900,12 @@ Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.Reheat.Subsequences.Overrides</a
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>iniDam</code> to subsequence <code>damVal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>
 Removed the parameter <code>have_preIndDam</code> to exclude the option of using pressure independent damper.<br/>

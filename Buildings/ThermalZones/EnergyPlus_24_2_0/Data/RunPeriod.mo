@@ -35,7 +35,7 @@ Please note the following points:
 <ul>
 <li>
 If <code>startDayOfYear = Sunday</code>, and the Modelica model
-is simulated starting at <i>t = 1</i> year, e.g, at <i>t = 365</i> days, then the first simulated day is a Saturday because
+is simulated starting at <i>t = 1</i> year, e.g, at <i>t = 365</i> days, then the first simulated day is a Monday because
 <i>52*7=364</i>, and therefore simulating <i>365</i> days shifts the days of the weeks by one.
 </li>
 <li>
@@ -54,6 +54,12 @@ There is no support for leap years, each year has 365 days, also in multi-year s
 </html>",
   revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected weekday example in documentation from Saturday to Monday.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 3, 2024, by Michael Wetter:<br/>
 First implementation.<br/>

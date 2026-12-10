@@ -68,7 +68,7 @@ model SingleZoneFloorWithHeating
     annotation (Placement(transformation(extent={{-60,-60},{-40,-40}})));
   Buildings.ThermalZones.Detailed.Validation.BaseClasses.SingleZoneFloorHeater heaAndConSou(
     redeclare package Medium = Medium,
-    m_flow_nominal=VRooSou*6/3600*1.2,
+    m_flow_nominal=VRooSou*3/3600*1.2,
     VRoo=VRooSou) "Heater and controller for the south zone"
     annotation (Placement(transformation(extent={{-60,-100},{-40,-80}})));
   Buildings.ThermalZones.Detailed.Validation.BaseClasses.SingleZoneFloorHeater heaAndConEas(
@@ -204,9 +204,15 @@ total nominal flowrate of the five-zone floor model. The heating energy is
 calculated via an ideal heater.
 </p>
 </html>",
-revisions="
-<html>
+revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected <code>heaAndConSou.m_flow_nominal</code> so the five-zone nominal mass flow rate
+matches <code>heaAndCon.m_flow_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 10, 2020, by Kun Zhang:<br/>
 First implementation.

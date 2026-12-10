@@ -8,11 +8,8 @@ model SingleLayer "Model for single layer heat conductance"
   // The value T[:].start is used by the solver when finding initial states
   // that satisfy dT/dt=0, which requires solving a system of nonlinear equations
   // if the convection coefficient is a function of temperature.
-  Modelica.Units.SI.Temperature T[nSta](start=if stateAtSurface_a then cat(
-        1,
-        {T_a_start},
-        {(T_a_start + (T_b_start - T_a_start)*UA*sum(RNod[k] for k in 1:i - 1))
-          for i in 2:nSta}) else {(T_a_start + (T_b_start - T_a_start)*UA*sum(
+  Modelica.Units.SI.Temperature T[nSta](start=
+    {(T_a_start + (T_b_start - T_a_start)*UA*sum(
         RNod[k] for k in 1:i)) for i in 1:nSta}, each nominal=300)
     "Temperature at the states";
 
@@ -106,16 +103,9 @@ initial equation
           der(T) = zeros(nSta);
         end if;
       else
-        if stateAtSurface_a then
-          T[1] = T_a_start;
-          for i in 2:nSta loop
-            T[i] =T_a_start + (T_b_start - T_a_start)*UA*sum(RNod[k] for k in 1:i-1);
-          end for;
-        else // stateAtSurface_a == false
-          for i in 1:nSta loop
-            T[i] = T_a_start + (T_b_start - T_a_start)*UA*sum(RNod[k] for k in 1:i);
-          end for;
-        end if;
+        for i in 1:nSta loop
+          T[i] = T_a_start + (T_b_start - T_a_start)*UA*sum(RNod[k] for k in 1:i);
+        end for;
       end if;
     end if;
 
@@ -378,6 +368,12 @@ Buildings.HeatTransfer.Examples</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected upper summation index of <code>RNod</code> in initial state temperatures <code>T</code> when <code>stateAtSurface_a</code> is <code>true</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 27, 2019, by Michael Wetter:<br/>
 Removed assertion on geometry.<br/>

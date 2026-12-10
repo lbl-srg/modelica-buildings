@@ -36,6 +36,7 @@ model WaterCooled
       nChi=2,
       nAirHan=1,
       final energyDynamics=energyDynamics,
+      final allowFlowReversal=allowFlowReversal,
       final dat=datAll.pla,
       show_T=true,
       chi(have_senTChiWatChiSup_select=true, have_senTChiWatChiRet=true))
@@ -86,7 +87,9 @@ model WaterCooled
     timeScale=3600)
     "Fraction of design load"
     annotation(Placement(transformation(extent={{-180,30},{-160,50}})));
-  Fluid.Sensors.MassFlowRate mChiWat_flow(redeclare final package Medium=Medium)
+  Fluid.Sensors.MassFlowRate mChiWat_flow(
+    redeclare final package Medium=Medium,
+    final allowFlowReversal=allowFlowReversal)
     "CHW mass flow rate"
     annotation(Placement(transformation(extent={{-10,-10},{10,10}},
       rotation=-90,
@@ -100,6 +103,7 @@ model WaterCooled
   Buildings.Fluid.FixedResistances.PressureDrop pipChiWat(
     redeclare final package Medium=Medium,
     final m_flow_nominal=pla.mChiWat_flow_nominal,
+    final allowFlowReversal=allowFlowReversal,
     final dp_nominal=Buildings.Templates.Data.Defaults.dpChiWatLocSet_max - max(
       datAll.pla.ctl.dpChiWatRemSet_max))
     "Piping"
@@ -111,15 +115,17 @@ model WaterCooled
     redeclare final package MediumLiq=Medium,
     final typ=Buildings.Fluid.HydronicConfigurations.Types.Control.Cooling,
     final mLiq_flow_nominal=pla.mChiWat_flow_nominal,
+    dpTer_nominal=20e3,
     dpBal1_nominal=datAll.pla.ctl.dpChiWatRemSet_max[1] - loa.dpTer_nominal -
       loa.dpValve_nominal,
     final TLiqEnt_nominal=pla.TChiWatSup_nominal,
     final TLiqLvg_nominal=pla.TChiWatRet_nominal,
+    final allowFlowReversal=allowFlowReversal,
     final energyDynamics=energyDynamics)
     "Cooling load"
     annotation(Placement(transformation(extent={{100,-50},{120,-30}})));
   Fluid.MixingVolumes.MixingVolume vol(
-    redeclare package Medium=MediumChiWat,
+    redeclare final package Medium=Medium,
     final energyDynamics=energyDynamics,
     final m_flow_nominal=pla.mChiWat_flow_nominal,
     V=Buildings.Templates.Data.Defaults.ratVLiqByCap * pla.cap_nominal,
@@ -127,7 +133,7 @@ model WaterCooled
     "Fluid volume in distribution system"
     annotation(Placement(transformation(extent={{-10,-40},{10,-60}})));
 
-  replaceable package MediumChiWat = Media.Water;
+  replaceable package MediumChiWat = Medium;
 equation
   connect(mulInt[1].y, busAirHan.reqResChiWat)
     annotation(Line(points={{-12,60},{-40,60}},
@@ -241,6 +247,12 @@ annotation(__Dymola_Commands(
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Set <code>loa.dpTer_nominal</code> to <code>20e3</code> Pa so <code>loa.dpBal1_nominal</code> is non-negative. Redeclared <code>Medium</code> on <code>vol</code> and propagated <code>allowFlowReversal</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />
     First implementation.

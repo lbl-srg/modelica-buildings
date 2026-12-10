@@ -267,6 +267,18 @@ block Alarms "Zone level alarms"
     "Low temperature alarms"
     annotation (Placement(transformation(extent={{60,50},{80,70}})));
 
+protected
+  Buildings.Controls.OBC.CDL.Integers.Sources.Constant occMod(
+    final k=Buildings.Controls.OBC.ASHRAE.G36.Types.OperationModes.occupied)
+    if have_CO2Sen "Occupied mode"
+    annotation (Placement(transformation(extent={{-180,-260},{-160,-240}})));
+  Buildings.Controls.OBC.CDL.Integers.Equal intEqu2 if have_CO2Sen
+    "Check if current operation mode is occupied mode"
+    annotation (Placement(transformation(extent={{-140,-260},{-120,-240}})));
+  Buildings.Controls.OBC.CDL.Logical.And and7 if have_CO2Sen
+    "Check if in occupied mode and CO2 concentration exceeds setpoint plus 10%"
+    annotation (Placement(transformation(extent={{-100,-250},{-86,-230}})));
+
 equation
   connect(lowTem.y, twoDegLow.u)
     annotation (Line(points={{-148,100},{-122,100}}, color={0,0,127}));
@@ -372,8 +384,16 @@ equation
           -128},{-2,-128}}, color={255,0,255}));
   connect(not5.y, lowTemAla4.u)
     annotation (Line(points={{182,-120},{198,-120}}, color={255,0,255}));
-  connect(greThr1.y, tenMinDur4.u)
-    annotation (Line(points={{-98,-220},{-82,-220}}, color={255,0,255}));
+  connect(occMod.y, intEqu2.u1)
+    annotation (Line(points={{-158,-250},{-142,-250}}, color={255,127,0}));
+  connect(uOpeMod, intEqu2.u2) annotation (Line(points={{-220,-40},{-150,-40},{
+          -150,-258},{-142,-258}}, color={255,127,0}));
+  connect(greThr1.y, and7.u1)
+    annotation (Line(points={{-98,-220},{-102,-236}}, color={255,0,255}));
+  connect(intEqu2.y, and7.u2)
+    annotation (Line(points={{-118,-250},{-102,-244}}, color={255,0,255}));
+  connect(and7.y, tenMinDur4.u)
+    annotation (Line(points={{-85,-240},{-82,-220}}, color={255,0,255}));
   connect(ppmCO2, greThr1.u) annotation (Line(points={{-220,-160},{-180,-160},{-180,
           -220},{-122,-220}}, color={0,0,127}));
   connect(or3.y, and6.u1)
@@ -531,12 +551,20 @@ concentration exceeds 600 ppm, generate a Level 3 alarm. The alarm text shall
 identify the sensor and indicate that it may be out of calibration.
 </li>
 <li>
-If the CO2 concentration exceeds setpoint (<code>CO2Set</code>) plus 10% for more
+In occupied mode, if the CO2 concentration exceeds setpoint (<code>CO2Set</code>) plus 10% for more
 than 10 minutes (<code>timChe</code>), generate a Level 2 alarm.
 </li>
 </ul>
 </html>",revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Restricted the Level 2 high-CO2 alarm to occupied mode so that it does not
+trigger when ventilation is off or suppress the Level 3 unoccupied sensor
+calibration alarm.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>
 First implementation.

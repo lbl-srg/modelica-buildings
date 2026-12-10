@@ -29,8 +29,8 @@ protected
   Modelica.Units.SI.Temperature TEnv[n] "Environment temperature";
   Real TBlaSky4(unit="K4") "Auxiliary variable for radiative heat exchange";
   Real TOut4(unit="K4") "Auxiliary variable for radiative heat exchange";
-  Modelica.Units.SI.CoefficientOfHeatTransfer h[n]
-    "Radiative heat transfer coefficient";
+  Modelica.Units.SI.ThermalConductance h[n]
+    "Radiative thermal conductance";
 
 equation
   TBlaSky4 = TBlaSky^4;
@@ -96,6 +96,13 @@ the ground and neighboring buildings).
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed type of <code>h</code> from <code>CoefficientOfHeatTransfer</code> to
+<code>ThermalConductance</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 13, 2015, by Michael Wetter:<br/>
 Added missing <code>each</code> keywords.

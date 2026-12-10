@@ -119,7 +119,7 @@ model SimpleRoomThreeElements
     extent={{-4,-4},{4,4}},
     rotation=90,
     origin={30,-16})));
-  Modelica.Blocks.Sources.Constant hConWin(k=20*14)
+  Modelica.Blocks.Sources.Constant hConWin(k=25*14)
     "Outdoor coefficient of heat transfer for windows"
     annotation (Placement(
     transformation(
@@ -282,6 +282,12 @@ equation
   buildings - modelling of rooms.</p>
   </html>", revisions="<html>
   <ul>
+  <li>
+  December 9, 2026, by Michael Wetter:<br/>
+  Updated <code>hConWin</code> to include the linearized radiative heat transfer coefficient <code>hRad</code>.<br/>
+  This is for
+  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
   September 6, 2021, by Ettore Zanetti:<br/>
   Changed <code>lat</code> from being a parameter to an input from weather bus.<br/>

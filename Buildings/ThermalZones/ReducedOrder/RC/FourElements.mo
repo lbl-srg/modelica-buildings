@@ -105,9 +105,9 @@ equation
   connect(resRoofFloor.port_a, convRoof.solid)
     annotation (Line(points={{-56,-102},
     {-54,-102},{-54,132},{-12,132},{-12,130}}, color={191,0,0}));
-  connect(resRoofFloor.port_b, resExtWallFloor.port_b)
+  connect(resRoofFloor.port_b, floorRC.port_a)
     annotation (Line(
-    points={{-56,-122},{-56,-132},{-144,-132},{-144,-121}}, color={191,0,0}));
+    points={{-56,-122},{-56,-132},{-10.9091,-132},{-10.9091,-136}}, color={191,0,0}));
   connect(resIntRoof.port_b, intWallRC.port_a)
     annotation (Line(points={{186,0},{186,-10},{168,-10},{168,-40},{182,-40}},
                                                color={191,0,0}));
@@ -192,6 +192,12 @@ equation
   textString="4")}),
   Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Connected <code>resRoofFloor.port_b</code> directly to <code>floorRC.port_a</code> so roof-to-floor radiation remains connected when <code>ATotExt</code> is zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 7, 2022, by Michael Wetter:<br/>
 Removed <code>massDynamics</code>.<br/>

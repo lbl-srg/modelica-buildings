@@ -26,7 +26,7 @@ First implementation.
 
   record Granite = Buildings.HeatTransfer.Data.Soil.Generic (
       k=1.9,
-      d=1920,
+      d=2650,
       c=790) "Granite (k=1.9)"
     annotation (
       defaultComponentPrefixes="parameter",
@@ -43,8 +43,8 @@ First implementation.
   record Basalt =
       Buildings.HeatTransfer.Data.Soil.Generic (
       k=2.3,
-      d=1140,
-      c=1200) "Basalt (k=2.3)"
+      d=2850,
+      c=840) "Basalt (k=2.3)"
     annotation (
       defaultComponentPrefixes="parameter",
       defaultComponentName="datSoi");
@@ -52,16 +52,16 @@ First implementation.
   record Marble =
       Buildings.HeatTransfer.Data.Soil.Generic (
       k=2.7,
-      d=2500,
-      c=1090) "Marble (k=2.7)"
+      d=2650,
+      c=880) "Marble (k=2.7)"
     annotation (
       defaultComponentPrefixes="parameter",
       defaultComponentName="datSoi");
 
   record Sandstone = Buildings.HeatTransfer.Data.Soil.Generic (
       k=2.8,
-      d=540,
-      c=1210) "Sandstone (k=2.8)"
+      d=2200,
+      c=840) "Sandstone (k=2.8)"
     annotation (
       defaultComponentPrefixes="parameter",
       defaultComponentName="datSoi");
@@ -86,6 +86,12 @@ spatial grid.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated mass density <code>d</code> and specific heat capacity <code>c</code> for <code>Granite</code>, <code>Basalt</code>, <code>Marble</code>, and <code>Sandstone</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 9, 2011, by Michael Wetter:<br/>
 First implementation.

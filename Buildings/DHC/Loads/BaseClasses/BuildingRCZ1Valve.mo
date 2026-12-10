@@ -133,7 +133,7 @@ model BuildingRCZ1Valve
     "Outdoor coefficient of heat transfer for walls"
     annotation (Placement(transformation(extent={{-4,-4},{4,4}},rotation=90,origin={4,62})));
   Modelica.Blocks.Sources.Constant hConWin(
-    k=20*14)
+    k=25*14)
     "Outdoor coefficient of heat transfer for windows"
     annotation (Placement(transformation(extent={{4,-4},{-4,4}},rotation=90,origin={6,116})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant minTSet(
@@ -336,6 +336,12 @@ including a mixing valve to control the supply temperature.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Included outdoor radiative heat transfer coefficient in <code>hConWin</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed assignment of parameter <code>lat</code> as this is now obtained from the weather data reader.<br/>

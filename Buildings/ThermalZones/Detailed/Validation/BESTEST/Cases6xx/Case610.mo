@@ -1,13 +1,22 @@
 within Buildings.ThermalZones.Detailed.Validation.BESTEST.Cases6xx;
 model Case610 "Case 600 with south shading"
   extends Buildings.ThermalZones.Detailed.Validation.BESTEST.Cases6xx.Case600(
+  nConExtWin=2,
   roo(
      datConExtWin(
+      layers={matExtWal, matExtWal},
+      each A=4*2.7,
+      glaSys={window600, window600},
+      each wWin=3,
+      each hWin=2,
+      each fFra=1e-10,
+      each til=Z_,
+      each azi=S_,
       ove(
-        wR={0.5},
-        wL={0.5},
-        dep={1},
-        gap={0.5}))),
+        wR={4.5, 0.5},
+        wL={0.5, 4.5},
+        each dep=1,
+        each gap=0.5))),
    staRes(
     annualHea(Min=4.066*3.6e9, Max=4.592*3.6e9, Mean=4.311*3.6e9),
     annualCoo(Min=-4.117*3.6e9, Max=-4.382*3.6e9, Mean=-4.256*3.6e9),
@@ -36,6 +45,12 @@ each window only sees its own overhang.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Split <code>roo.datConExtWin</code> into two south windows with <code>ove</code> extensions <code>wL={0.5, 4.5}</code> and <code>wR={4.5, 0.5}</code> to represent the two windows separated by a 1 m wall pier under the 8 m overhang.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 12, 2023, by Jianjun Hu:<br/>
 Added test acceptance criteria limits.

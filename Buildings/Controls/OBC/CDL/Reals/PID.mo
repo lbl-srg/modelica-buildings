@@ -339,7 +339,7 @@ while the units of <i>T<sub>i</sub></i> and <i>T<sub>d</sub></i> are seconds.
 The actual control output is
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-y = min( y<sub>max</sub>, max( y<sub>min</sub>, y)),
+y = min( y<sub>max</sub>, max( y<sub>min</sub>, y<sub>u</sub>)),
 </p>
 <p>
 where <i>y<sub>min</sub></i> and <i>y<sub>max</sub></i> are limits for the control signal.
@@ -425,7 +425,7 @@ d&frasl;dt x(t) = (e(t)-x(t)) N<sub>d</sub> &frasl; T<sub>d</sub>,
 and
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-d&frasl;dt e(t) &asymp; N<sub>d</sub> (e(t)-x(t)),
+d&frasl;dt e(t) &asymp; (e(t)-x(t)) N<sub>d</sub> &frasl; T<sub>d</sub>,
 </p>
 <p>
 where <i>x(t)</i> is an internal state.
@@ -450,7 +450,7 @@ Select a <strong>PI</strong>-controller and manually adjust the parameters
 The first value of <code>Ti</code> can be selected such that it is in the
 order of the time constant of the oscillations occurring with
 the P-controller. If, e.g., oscillations in the order of <i>100</i> seconds
-occur in the previous step, start with <code>Ti=1/100</code> seconds.
+occur in the previous step, start with <code>Ti=100</code> seconds.
 </li>
 <li>
 If you want to make the reaction of the control loop faster
@@ -479,6 +479,12 @@ American Society of Heating Refrigerating and Air-Conditioning Engineers Inc. At
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected output limiter equation, derivative approximation equation, and tuning guidance for <code>Ti</code> in the documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 13, 2026, by Michael Wetter:<br/>
 Added value for <code>nominal</code> attribute for integrator state <code>I.y</code><br/>

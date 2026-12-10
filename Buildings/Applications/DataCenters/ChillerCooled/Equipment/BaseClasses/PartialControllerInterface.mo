@@ -11,7 +11,7 @@ partial model PartialControllerInterface
     Modelica.Blocks.Types.SimpleController.PID
     "Type of controller"
     annotation(Dialog(tab="Controller",enable=use_controller));
-  parameter Real k(min=0, unit="1") = 1
+  parameter Real k(min=0) = 1
     "Gain of controller"
     annotation(Dialog(tab="Controller",enable=use_controller));
   parameter Modelica.Units.SI.Time Ti(min=Modelica.Constants.small) = 0.5
@@ -113,6 +113,12 @@ partial model PartialControllerInterface
 <p>This module implements a PID controller interface.</p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed incorrect <code>unit=\"1\"</code> attribute from controller gain <code>k</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 30, 2017, by Yangyang Fu:<br/>
 First implementation.

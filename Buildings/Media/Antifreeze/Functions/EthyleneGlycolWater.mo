@@ -304,9 +304,8 @@ Buildings.Media.Antifreeze.EthyleneGlycolWater</a>.
       final unit="1") "Volume fraction of the mixture";
     input Modelica.Units.SI.Temperature T
       "Temperature of antifreeze-water mixture";
-    output Modelica.Units.SI.MassFraction y(
-      min=X_a_min,
-      max=X_a_max) "Mass fraction of the mixture";
+    output Modelica.Units.SI.MassFraction y
+      "Mass fraction of the mixture";
 
   protected
     constant Real delta = 0.01 "Small increment for numerical differentiation";
@@ -422,6 +421,12 @@ See therefore the documentation of that package.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Removed upper bound <code>X_a_max</code> on output <code>y</code> in <code>volumeToMassFraction</code> to match the input range of <code>phi</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 15, 2026, by Michael Wetter:<br/>
 First implementation based on

@@ -10,11 +10,14 @@ model VolumeFlowRate "Volume flow rate sensor"
 
   Buildings.Fluid.Sensors.VolumeFlowRate senVolFlo(
     redeclare final package Medium=Medium,
-    final m_flow_nominal=m_flow_nominal) if have_sen
+    final m_flow_nominal=m_flow_nominal,
+    final m_flow_small=m_flow_small,
+    final allowFlowReversal=allowFlowReversal) if have_sen
     "Volume flow rate sensor"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
-  Buildings.Templates.Components.Routing.PassThroughFluid pas(redeclare final
-      package Medium = Medium) if not have_sen "Pass through"
+  Buildings.Templates.Components.Routing.PassThroughFluid pas(
+    redeclare final package Medium=Medium,
+    final allowFlowReversal=allowFlowReversal) if not have_sen "Pass through"
     annotation (Placement(transformation(extent={{-10,-50},{10,-30}})));
 equation
 
@@ -68,5 +71,15 @@ enabled or disabled with the Boolean parameter <code>have_sen</code>.
 If disabled, the control input variable <code>y</code> is removed
 and the model is a direct fluid pass-through.
 </p>
+</html>",
+      revisions="<html>
+<ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>allowFlowReversal</code> and <code>m_flow_small</code> to <code>senVolFlo</code>, and propagated <code>allowFlowReversal</code> to <code>pas</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
+</ul>
 </html>"));
 end VolumeFlowRate;

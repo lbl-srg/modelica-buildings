@@ -83,6 +83,7 @@ model Floor
     annotation (Placement(transformation(extent={{144,60},{184,100}})));
   Buildings.ThermalZones.EnergyPlus_24_2_0.ThermalZone att(
     redeclare package Medium=Medium,
+    nPorts=2,
     zoneName="Attic",
     T_start=275.15)
     "Attic zone"
@@ -110,6 +111,25 @@ protected
     k={0,0,0})
     "Internal heat gain (computed already in EnergyPlus)"
     annotation (Placement(transformation(extent={{-140,-40},{-120,-20}})));
+  Buildings.Fluid.Sources.MassFlowSource_WeatherData bouAtt(
+    redeclare package Medium=Medium,
+    m_flow=att.V*1.2/3600,
+    nPorts=1)
+    "Outdoor air infiltration of 1 ACH for attic"
+    annotation (Placement(transformation(extent={{220,-60},{240,-40}})));
+  Buildings.Fluid.Sources.Outside outAtt(
+    redeclare package Medium=Medium,
+    nPorts=1)
+    "Outside air boundary condition for attic"
+    annotation (Placement(transformation(extent={{220,-90},{240,-70}})));
+  Buildings.Fluid.FixedResistances.PressureDrop resAtt(
+    redeclare package Medium=Medium,
+    from_dp=true,
+    linearized=true,
+    dp_nominal=10,
+    m_flow_nominal=0.24)
+    "Flow resistance to decouple attic and outside pressure"
+    annotation (Placement(transformation(extent={{280,-90},{260,-70}})));
 
 initial equation
   assert(
@@ -257,6 +277,16 @@ equation
     annotation (Line(points={{142,146},{-60,146},{-60,-30},{-118,-30}},color={0,0,127}));
   connect(att.qGai_flow,qGai_flow.y)
     annotation (Line(points={{298,-30},{240,-30},{240,-80},{-60,-80},{-60,-30},{-118,-30}},color={0,0,127}));
+  connect(weaBus,bouAtt.weaBus)
+    annotation (Line(points={{210,200},{210,-49.8},{220,-49.8}},color={255,204,51},thickness=0.5));
+  connect(weaBus,outAtt.weaBus)
+    annotation (Line(points={{210,200},{210,-79.8},{220,-79.8}},color={255,204,51},thickness=0.5));
+  connect(bouAtt.ports[1],att.ports[2])
+    annotation (Line(points={{240,-50},{322,-50},{322,-59.1}},color={0,127,255}));
+  connect(att.ports[1],resAtt.port_a)
+    annotation (Line(points={{318,-59.1},{318,-80},{280,-80}},color={0,127,255}));
+  connect(resAtt.port_b,outAtt.ports[1])
+    annotation (Line(points={{260,-80},{240,-80}},color={0,127,255}));
   connect(sou.heaPorAir,heaPorSou)
     annotation (Line(points={{164,-24},{140,-24},{140,-36},{116,-36}},color={191,0,0}));
   connect(eas.heaPorAir,heaPorEas)
@@ -417,6 +447,13 @@ Renewable Energy, Office of Building Technologies, Washington, DC, 2009.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added outdoor air infiltration of one air change per hour to <code>att</code> to match
+the EnergyPlus attic infiltration specification.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 23, 2024, by Michael Wetter:<br/>
 Corrected wrong annotation.

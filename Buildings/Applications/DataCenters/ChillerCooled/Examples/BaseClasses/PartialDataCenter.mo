@@ -39,8 +39,8 @@ partial model PartialDataCenter
       /Buildings.Fluid.HeatExchangers.BaseClasses.lmtd(
       6.67,
       11.56,
-      12,
-      25)
+      25,
+      12)
     "Thermal conductance at nominal flow for sensible heat, used to compute time constant";
   parameter Modelica.Units.SI.MassFlowRate mAir_flow_nominal=161.35
     "Nominal air mass flowrate";
@@ -245,7 +245,7 @@ partial model PartialDataCenter
     "Speed controller"
     annotation (Placement(transformation(extent={{-168,-14},{-148,6}})));
   Modelica.Blocks.Sources.RealExpression mPum_flow(
-    y=chiWSE.port_b2.m_flow)
+    y=ahu.port_a1.m_flow)
     "Mass flowrate of variable speed pumps"
     annotation (Placement(transformation(extent={{-220,-6},{-200,14}})));
   Buildings.Controls.Continuous.LimPID pumSpe(
@@ -557,6 +557,12 @@ Taylor, S. T. (2014). How to design &amp; control waterside economizers. ASHRAE 
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Changed <code>mPum_flow</code> to use <code>ahu.port_a1.m_flow</code> and swapped the air temperatures in <code>lmtd</code> when computing <code>UA_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 October 23, 2026, by Michael Wetter:<br/>
 Set <code>val.from_dp=true</code> to avoid large gains when valve is closed,

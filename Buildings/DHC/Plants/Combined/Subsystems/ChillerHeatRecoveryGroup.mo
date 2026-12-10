@@ -448,7 +448,7 @@ protected
     "Heat capacity of source medium in cascading mode";
 initial equation
   TCasHeaLvg_nominal = TCasHeaEnt_nominal +
-    QEvaCasHeaUni_flow_nominal / cpCas / mConWatUni_flow_nominal;
+    QEvaCasHeaUni_flow_nominal / cpCas / mChiWatUni_flow_nominal;
   TCasCooLvg_nominal = TCasCooEnt_nominal +
     QConCasCooUni_flow_nominal / cpCas / mConWatUni_flow_nominal;
   QEvaCasHeaUni_flow_nominal = dat.QEva_flow_nominal *
@@ -464,7 +464,7 @@ initial equation
   COPCasHea_nominal = dat.COP_nominal /
     Buildings.Utilities.Math.Functions.biquadratic(
       a=dat.EIRFunT,
-      x1=Modelica.Units.Conversions.to_degC(TCasCooLvg_nominal),
+      x1=Modelica.Units.Conversions.to_degC(TCasHeaLvg_nominal),
       x2=Modelica.Units.Conversions.to_degC(THeaWatSup_nominal));
   COPCasCoo_nominal = dat.COP_nominal /
     Buildings.Utilities.Math.Functions.biquadratic(
@@ -772,6 +772,12 @@ with the above simplification.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used <code>mChiWatUni_flow_nominal</code> in the initial equation for <code>TCasHeaLvg_nominal</code> and evaluated <code>COPCasHea_nominal</code> at <code>TCasHeaLvg_nominal</code> instead of <code>TCasCooLvg_nominal</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>
 First implementation.

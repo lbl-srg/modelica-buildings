@@ -15,9 +15,9 @@ model FixedVoltage_N "Fixed voltage source with neutral cable"
     "Phase shift between the phase voltages";
   OnePhase.Sources.FixedVoltage vPhase[3](
     each f=f,
-    phiSou={phiSou, phiSou + angle120, phiSou + 2*angle120},
-    potentialReference={potentialReference, potentialReference, potentialReference},
-    definiteReference={definiteReference, false, false},
+    phiSou={phiSou, phiSou - angle120, phiSou + angle120},
+    each potentialReference=potentialReference,
+    each definiteReference=definiteReference,
     each V=V/sqrt(3)) "Voltage sources on the three-phase"
              annotation (Placement(transformation(extent={{-30,-10},{-10,10}})));
 equation
@@ -87,6 +87,13 @@ Proc. of the 7th Modelica Conference, Bielefeld, Germany, March 2008.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected phase angles of <code>vPhase</code> to follow positive-sequence phase
+rotation and propagated <code>definiteReference</code> to all three phases.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 February 26, 2016, by Michael Wetter:<br/>
 Updated documentation for

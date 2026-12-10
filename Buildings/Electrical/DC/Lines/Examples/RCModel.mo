@@ -76,16 +76,22 @@ Buildings.Electrical.DC.Lines.TwoPortRCLine</a> for more details).
 </p>
 <p>
 The capacitance <i>C</i> see an equivalent Thevenin's resistance that is equal to
-<i>R<sub>EQ</sub> = 0.5 R</i> and thus the time constant associated to the capacitance is
+<i>R<sub>EQ</sub> = 0.25 R</i> and thus the time constant associated to the capacitance is
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-&tau; = R<sub>EQ</sub> C = 0.5 R C = 2 seconds,
+&tau; = R<sub>EQ</sub> C = 0.25 R C = 2 seconds,
 </p>
 <p>
 thus the duration of transient period is about 10 seconds.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected equivalent resistance and time constant expressions in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 June 4, 2014, by Marco Bonvini:<br/>
 Added model, documentation and results for regression test.

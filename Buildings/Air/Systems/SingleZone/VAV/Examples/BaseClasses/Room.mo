@@ -142,7 +142,8 @@ model Room
         iconTransformation(extent={{200,-10},{220,10}})));
   Buildings.ThermalZones.Detailed.MixedAir roo(
     redeclare package Medium = MediumA,
-    use_C_flow=true,
+    use_C_flow=MediumA.nC > 0,
+    m_flow_nominal=mAir_flow_nominal,
     nPorts=5,
     hRoo=2.7,
     nConExtWin=nConExtWin,
@@ -195,7 +196,10 @@ model Room
         origin={140,-80})));
   Fluid.Sources.MassFlowSource_WeatherData sinInf(
     redeclare package Medium = MediumA,
-    C=fill(0.0004, 1),
+    C=fill(
+      400E-6*Modelica.Media.IdealGases.Common.SingleGasesData.CO2.MM/
+      Modelica.Media.IdealGases.Common.SingleGasesData.Air.MM,
+      MediumA.nC),
     nPorts=1,
     use_m_flow_in=true)
     "Sink model for air infiltration"
@@ -215,7 +219,10 @@ model Room
   Fluid.Sources.MassFlowSource_WeatherData souInf(
     redeclare package Medium = MediumA,
     use_m_flow_in=true,
-    C=fill(0.0004, 1),
+    C=fill(
+      400E-6*Modelica.Media.IdealGases.Common.SingleGasesData.CO2.MM/
+      Modelica.Media.IdealGases.Common.SingleGasesData.Air.MM,
+      MediumA.nC),
     nPorts=1)
     "Source model for air infiltration"
     annotation (Placement(transformation(extent={{-40,-60},{-20,-40}})));
@@ -255,6 +262,9 @@ protected
   Modelica.Blocks.Math.Product pro4
     "Product for internal gain"
     annotation (Placement(transformation(extent={{0,20},{20,40}})));
+  Modelica.Blocks.Math.Gain gaiCO2[MediumA.nC](each final k=1)
+    "Gain for trace substance mass flow rate"
+    annotation (Placement(transformation(extent={{22,20},{30,40}})));
 
 equation
   connect(mul.y, roo.qGai_flow) annotation (Line(
@@ -342,8 +352,12 @@ equation
           64},{-42,64}}, color={0,0,127}));
   connect(numOcc.y, pro4.u1) annotation (Line(points={{31,160},{40,160},{40,54},
           {-12,54},{-12,36},{-2,36}}, color={0,0,127}));
-  connect(pro4.y, roo.C_flow[1]) annotation (Line(points={{21,30},{26,30},{26,
-          3.64},{31.92,3.64}}, color={0,0,127}));
+  for i in 1:MediumA.nC loop
+    connect(pro4.y, gaiCO2[i].u) annotation (Line(points={{21,30},{21.2,30}},
+          color={0,0,127}));
+  end for;
+  connect(gaiCO2.y, roo.C_flow) annotation (Line(points={{30.4,30},{31.92,30},{
+          31.92,3.64}}, color={0,0,127}));
 
   annotation (
 defaultComponentName="roo",
@@ -361,6 +375,14 @@ the <code>Schedules</code> and <code>Constructions</code> packages.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Propagated <code>mAir_flow_nominal</code> to <code>roo.m_flow_nominal</code>,
+converted infiltration trace substance concentration <code>C</code> from mole fraction to mass fraction,
+and sized trace substance connections using <code>MediumA.nC</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed parameter <code>lat</code> as this is now obtained from the weather data reader.<br/>

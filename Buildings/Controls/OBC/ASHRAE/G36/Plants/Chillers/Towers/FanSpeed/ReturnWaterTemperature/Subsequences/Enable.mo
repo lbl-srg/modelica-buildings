@@ -179,21 +179,9 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant disFan1(
     final k=false) "Disable tower fan when no condenser water pump is ON"
     annotation (Placement(transformation(extent={{120,-210},{140,-190}})));
-  Buildings.Controls.OBC.CDL.Logical.Switch logSwi1 "Logical switch"
-    annotation (Placement(transformation(extent={{200,-100},{220,-80}})));
-  Buildings.Controls.OBC.CDL.Logical.Or chaTow
-    "Tower fan should be enabled or disabled"
-    annotation (Placement(transformation(extent={{140,-20},{160,0}})));
   Buildings.Controls.OBC.CDL.Logical.And and1
     "Logical and"
     annotation (Placement(transformation(extent={{0,-20},{20,0}})));
-  Buildings.Controls.OBC.CDL.Logical.Switch logSwi3
-    "Logical switch"
-    annotation (Placement(transformation(extent={{140,150},{160,170}})));
-  Buildings.Controls.OBC.CDL.Logical.Sources.Constant con(
-    final k=false)
-    "Constant false"
-    annotation (Placement(transformation(extent={{80,200},{100,220}})));
   Buildings.Controls.OBC.CDL.Logical.Pre pre2
     "Break algebraic loop"
     annotation (Placement(transformation(extent={{240,-220},{260,-200}})));
@@ -205,6 +193,44 @@ protected
     final k=true) if not need_heaPreCon
     "Logical true"
     annotation (Placement(transformation(extent={{-60,30},{-40,50}})));
+  Buildings.Controls.OBC.CDL.Reals.Hysteresis hysFanOn(
+    final uLow=0.5*fanSpeChe,
+    final uHigh=fanSpeChe)
+    "Check if tower fan speed is greater than zero"
+    annotation (Placement(transformation(extent={{-120,120},{-100,140}})));
+  Buildings.Controls.OBC.CDL.Logical.And fanAtMin
+    "Check if tower fan is running at minimum speed"
+    annotation (Placement(transformation(extent={{-38,90},{-24,110}})));
+  Buildings.Controls.OBC.CDL.Logical.Pre preEna
+    "Break algebraic loop for enable signal"
+    annotation (Placement(transformation(extent={{90,-20},{110,0}})));
+  Buildings.Controls.OBC.CDL.Logical.Pre preDis
+    "Break algebraic loop for disable signal"
+    annotation (Placement(transformation(extent={{90,150},{110,170}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrDis
+    "Clear disable latch when enable condition is met or all tower cells are off"
+    annotation (Placement(transformation(extent={{120,80},{140,100}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch latDis
+    "Latch tower fan disable state"
+    annotation (Placement(transformation(extent={{150,120},{170,140}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notDis
+    "Tower fans not disabled"
+    annotation (Placement(transformation(extent={{180,120},{200,140}})));
+  Buildings.Controls.OBC.CDL.Logical.And celNotDis
+    "Running tower cell and fans not disabled"
+    annotation (Placement(transformation(extent={{180,-100},{200,-80}})));
+  Buildings.Controls.OBC.CDL.Logical.Or clrEna
+    "Clear enable latch when disable condition is met or no condenser water pump is on"
+    annotation (Placement(transformation(extent={{120,-60},{140,-40}})));
+  Buildings.Controls.OBC.CDL.Logical.Latch latEna
+    "Latch tower fan enable state"
+    annotation (Placement(transformation(extent={{150,-30},{170,-10}})));
+  Buildings.Controls.OBC.CDL.Logical.Or enaSta
+    "Tower fan enable state before condenser water pump check"
+    annotation (Placement(transformation(extent={{210,-100},{230,-80}})));
+  Buildings.Controls.OBC.CDL.Logical.Not fanOff
+    "True when tower fans are disabled"
+    annotation (Placement(transformation(extent={{-150,-90},{-130,-70}})));
 
 equation
   connect(sub0.y, hys.u)
@@ -242,8 +268,10 @@ equation
       color={255,0,255}));
   connect(mulOr1.y, not3.u)
     annotation (Line(points={{-218,-120},{-162,-120}}, color={255,0,255}));
-  connect(not3.y, truDel.u)
-    annotation (Line(points={{-138,-120},{-122,-120}}, color={255,0,255}));
+  connect(pre2.y, fanOff.u)
+    annotation (Line(points={{262,-210},{270,-210},{270,-230},{-160,-230},{-160,-80},{-152,-80}}, color={255,0,255}));
+  connect(fanOff.y, truDel.u)
+    annotation (Line(points={{-128,-80},{-124,-80},{-124,-120},{-122,-120}}, color={255,0,255}));
   connect(TTow, sub3.u1)
     annotation (Line(points={{-300,-10},{-180,-10},{-180,-34},{-162,-34}},
       color={0,0,127}));
@@ -267,22 +295,52 @@ equation
     annotation (Line(points={{-218,40},{-180,40},{-180,26},{-162,26}},color={0,0,127}));
   connect(TTowSet, addPar.u)
     annotation (Line(points={{-300,40},{-260,40},{-260,-70},{-242,-70}}, color={0,0,127}));
-  connect(not2.y, truDel1.u)
-    annotation (Line(points={{-38,100},{-22,100}}, color={255,0,255}));
+  connect(uFanSpe, hysFanOn.u)
+    annotation (Line(points={{-300,120},{-200,120},{-200,130},{-122,130}}, color={0,0,127}));
+  connect(hysFanOn.y, fanAtMin.u1)
+    annotation (Line(points={{-98,130},{-44,130},{-44,100},{-39,100}}, color={255,0,255}));
+  connect(not2.y, fanAtMin.u2)
+    annotation (Line(points={{-38,100},{-39,94}}, color={255,0,255}));
+  connect(fanAtMin.y, truDel1.u)
+    annotation (Line(points={{-23,100},{-22,100}}, color={255,0,255}));
   connect(disFan1.y, logSwi2.u1)
     annotation (Line(points={{142,-200},{160,-200},{160,-152},{238,-152}},
       color={255,0,255}));
   connect(intEqu.y, logSwi2.u2)
     annotation (Line(points={{-78,-160},{238,-160}},
       color={255,0,255}));
-  connect(mulOr1.y, logSwi1.u3)
-    annotation (Line(points={{-218,-120},{-200,-120},{-200,-98},{198,-98}},
-      color={255,0,255}));
-  connect(chaTow.y, logSwi1.u2)
-    annotation (Line(points={{162,-10},{170,-10},{170,-90},{198,-90}},
-      color={255,0,255}));
-  connect(logSwi1.y, logSwi2.u3)
-    annotation (Line(points={{222,-90},{230,-90},{230,-168},{238,-168}},
+  connect(enaTow.y, preEna.u)
+    annotation (Line(points={{82,-10},{88,-10}}, color={255,0,255}));
+  connect(disTow.y, preDis.u)
+    annotation (Line(points={{82,160},{88,160}}, color={255,0,255}));
+  connect(preEna.y, clrDis.u1)
+    annotation (Line(points={{112,-10},{116,-10},{116,90},{118,90}}, color={255,0,255}));
+  connect(not3.y, clrDis.u2)
+    annotation (Line(points={{-138,-120},{-130,-120},{-130,82},{118,82}}, color={255,0,255}));
+  connect(disTow.y, latDis.u)
+    annotation (Line(points={{82,160},{86,160},{86,130},{148,130}}, color={255,0,255}));
+  connect(clrDis.y, latDis.clr)
+    annotation (Line(points={{142,90},{146,90},{146,124},{148,124}}, color={255,0,255}));
+  connect(latDis.y, notDis.u)
+    annotation (Line(points={{172,130},{178,130}}, color={255,0,255}));
+  connect(mulOr1.y, celNotDis.u1)
+    annotation (Line(points={{-218,-120},{-200,-120},{-200,-90},{178,-90}}, color={255,0,255}));
+  connect(notDis.y, celNotDis.u2)
+    annotation (Line(points={{202,130},{206,130},{206,-98},{178,-98}}, color={255,0,255}));
+  connect(preDis.y, clrEna.u1)
+    annotation (Line(points={{112,160},{116,160},{116,-50},{118,-50}}, color={255,0,255}));
+  connect(intEqu.y, clrEna.u2)
+    annotation (Line(points={{-78,-160},{116,-160},{116,-58},{118,-58}}, color={255,0,255}));
+  connect(enaTow.y, latEna.u)
+    annotation (Line(points={{82,-10},{86,-10},{86,-20},{148,-20}}, color={255,0,255}));
+  connect(clrEna.y, latEna.clr)
+    annotation (Line(points={{142,-50},{146,-50},{146,-26},{148,-26}}, color={255,0,255}));
+  connect(celNotDis.y, enaSta.u1)
+    annotation (Line(points={{202,-90},{208,-90}}, color={255,0,255}));
+  connect(latEna.y, enaSta.u2)
+    annotation (Line(points={{172,-20},{206,-20},{206,-98},{208,-98}}, color={255,0,255}));
+  connect(enaSta.y, logSwi2.u3)
+    annotation (Line(points={{232,-90},{234,-90},{234,-168},{238,-168}},
       color={255,0,255}));
   connect(addPar.y, sub3.u2) annotation (Line(points={{-218,-70},{-200,-70},{-200,
           -46},{-162,-46}},color={0,0,127}));
@@ -294,18 +352,6 @@ equation
           {-180,94},{-162,94}},  color={0,0,127}));
   connect(enaTow.u1, and1.y)
     annotation (Line(points={{58,-10},{22,-10}}, color={255,0,255}));
-  connect(disTow.y, logSwi3.u2)
-    annotation (Line(points={{82,160},{138,160}}, color={255,0,255}));
-  connect(con.y, logSwi3.u1) annotation (Line(points={{102,210},{120,210},{120,168},
-          {138,168}}, color={255,0,255}));
-  connect(enaTow.y, logSwi3.u3) annotation (Line(points={{82,-10},{120,-10},{120,
-          152},{138,152}}, color={255,0,255}));
-  connect(logSwi3.y, logSwi1.u1) annotation (Line(points={{162,160},{180,160},{180,
-          -82},{198,-82}}, color={255,0,255}));
-  connect(enaTow.y, chaTow.u1)
-    annotation (Line(points={{82,-10},{138,-10}}, color={255,0,255}));
-  connect(disTow.y, chaTow.u2) annotation (Line(points={{82,160},{100,160},{100,
-          -18},{138,-18}}, color={255,0,255}));
   connect(mulAnd.y, and1.u1)
     annotation (Line(points={{-38,-10},{-2,-10}}, color={255,0,255}));
   connect(hys4.y, and1.u2) annotation (Line(points={{-98,-40},{-20,-40},{-20,-18},
@@ -420,6 +466,12 @@ speed control is to maintain return temperature or supply temperature.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Latched the tower fan disable and enable states, drove the minimum off-time delay <code>truDel</code> from the disabled fan state, and required positive fan speed before counting minimum-speed operation in <code>truDel1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>
 First implementation.

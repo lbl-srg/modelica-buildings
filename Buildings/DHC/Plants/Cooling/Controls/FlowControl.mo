@@ -39,7 +39,8 @@ block FlowControl
     "Is operated for remote charging"
     annotation (Placement(transformation(extent={{780,-150},{820,-110}}),
         iconTransformation(extent={{100,-60},{140,-20}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealOutput yVal
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput yVal(
+    final unit="1")
     "Valve normalized mass flow rate"
     annotation (Placement(transformation(extent={{780,-90},{820,-50}}),
         iconTransformation(extent={{100,-20},{140,20}})));
@@ -134,7 +135,7 @@ block FlowControl
     final k=0) "Constant zero"
     annotation (Placement(transformation(extent={{700,-50},{720,-30}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal swiVal(
-    realTrue=mTan_flow_nominal,
+    realTrue=1,
     realFalse=0)
     "Switch for valve flow"
     annotation (Placement(transformation(extent={{740,-80},{760,-60}})));
@@ -428,6 +429,12 @@ or \"chiller producing\" is also active.
 </ol>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>swiVal.realTrue</code> to <code>1</code> and added unit <code>1</code> to <code>yVal</code> so that the valve command is normalized.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 11, 2024, by Michael Wetter:<br/>
 Deleted non-used parameter <code>use_outFil</code>.

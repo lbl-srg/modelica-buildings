@@ -2,7 +2,8 @@ within Buildings.Airflow.Multizone.BaseClasses;
 partial model PartialOneWayFlowElement
   "Partial model for flow resistance with one-way flow"
   extends Buildings.Fluid.Interfaces.PartialTwoPortInterface(
-    final allowFlowReversal=true);
+    final allowFlowReversal=true,
+    m_flow=V_flow*rho);
   extends Buildings.Airflow.Multizone.BaseClasses.ErrorControl;
 
   constant Boolean homotopyInitialization = true "= true, use homotopy method"
@@ -111,6 +112,12 @@ not in the equation section since this model sets both
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Added binding <code>m_flow=V_flow*rho</code> when extending <code>PartialTwoPortInterface</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 22, 2025, by Michael Wetter:<br/>
 Set <code>unbounded=true</code> for <code>mExc_flow</code>.

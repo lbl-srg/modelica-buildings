@@ -13,7 +13,7 @@ record Annealed_Al_30 "Annealed Al cable - AWG 3/0"
     Amp=250);
   annotation (Documentation(info="<html>
 <p>
-Annealed aluminium cable with a cross-sectional AWG 2/0
+Annealed aluminium cable with a cross-sectional AWG 3/0
 (American Wire Gauge).
 This type of cable has the following properties
 </p>
@@ -26,6 +26,12 @@ Amp  = 250         // Ampacity [A]
 </pre>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected wire gauge label in documentation from AWG 2/0 to AWG 3/0.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 September 24, 2014, by Marco Bonvini:<br/>
 Revised structure of the record, now the temperature constant <code>M</code>

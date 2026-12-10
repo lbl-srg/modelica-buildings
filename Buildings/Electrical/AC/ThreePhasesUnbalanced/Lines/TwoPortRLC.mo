@@ -1,6 +1,5 @@
 within Buildings.Electrical.AC.ThreePhasesUnbalanced.Lines;
 model TwoPortRLC "Model of an RLC element with two electrical ports"
-  extends Modelica.Electrical.Analog.Interfaces.ConditionalHeatPort;
   extends Buildings.Electrical.AC.ThreePhasesUnbalanced.Interfaces.TwoPort(
     terminal_p(phase(v(each nominal = V_nominal))),
     terminal_n(phase(v(each nominal = V_nominal))));
@@ -11,8 +10,13 @@ model TwoPortRLC "Model of an RLC element with two electrical ports"
   parameter Modelica.Units.SI.Temperature T_ref=298.15 "Reference temperature"
     annotation (Evaluate=true);
   parameter Modelica.Units.SI.Temperature M=507.65
-    "Temperature constant (R_actual = R*(M + T_heatPort)/(M + T_ref))"
+    "Temperature constant (R_actual = R*(to_degC(M) + to_degC(T_heatPort))/(to_degC(M) + to_degC(T_ref)))"
     annotation (Evaluate=true);
+  parameter Boolean useHeatPort=false "= true, if heatPort is enabled"
+    annotation (Evaluate=true, HideResult=true, choices(checkBox=true));
+  parameter Modelica.Units.SI.Temperature T=T_ref
+    "Fixed device temperature if useHeatPort = false"
+    annotation (Dialog(enable=not useHeatPort));
   parameter Modelica.Units.SI.Voltage Vc1_start[2]=V_nominal/sqrt(3)*{1,0}
     "Initial voltage phasor of the capacitance located in the middle of phase 1"
     annotation (Dialog(enable=(mode == Buildings.Electrical.Types.Load.FixedZ_dynamic)));
@@ -33,8 +37,15 @@ model TwoPortRLC "Model of an RLC element with two electrical ports"
   parameter Modelica.Units.SI.Voltage V_nominal(min=0, start=480)
     "Nominal voltage (V_nominal >= 0)"
     annotation (Evaluate=true, Dialog(group="Nominal conditions"));
+  Modelica.Thermal.HeatTransfer.Interfaces.HeatPort_a heatPort if useHeatPort
+    "Optional port to which dissipated losses are transported in form of heat"
+    annotation (Placement(transformation(extent={{-10,-110},{10,-90}}),
+      iconTransformation(extent={{-10,-110},{10,-90}})));
+  Modelica.Units.SI.Temperature T_heatPort "Temperature of heatPort";
+  Modelica.Units.SI.Power LossPower "Loss power leaving component via heatPort";
   OnePhase.Lines.TwoPortRLC phase1(
     final T_ref=T_ref,
+    final T=T,
     final M=M,
     final R=R/3,
     final L=L/3,
@@ -46,6 +57,7 @@ model TwoPortRLC "Model of an RLC element with two electrical ports"
     annotation (Placement(transformation(extent={{-10,20},{10,40}})));
   OnePhase.Lines.TwoPortRLC phase2(
     final T_ref=T_ref,
+    final T=T,
     final M=M,
     final R=R/3,
     final L=L/3,
@@ -57,6 +69,7 @@ model TwoPortRLC "Model of an RLC element with two electrical ports"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   OnePhase.Lines.TwoPortRLC phase3(
     final T_ref=T_ref,
+    final T=T,
     final M=M,
     final R=R/3,
     final L=L/3,
@@ -67,6 +80,7 @@ model TwoPortRLC "Model of an RLC element with two electrical ports"
     Vc_start=Vc3_start) "Impedance line 3"
     annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
 equation
+  T_heatPort = phase1.T_heatPort;
   // Joule Losses
   LossPower = phase1.LossPower + phase2.LossPower + phase3.LossPower;
 
@@ -202,6 +216,14 @@ to <i>L/3</i>, a resistance equal to <i>R/3</i> and a capacity equal to
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Replaced elementary <code>ConditionalHeatPort</code> inheritance with a
+composite conditional <code>heatPort</code> declaration and propagated
+<code>T</code> to each phase.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 April 5, 2023, by Michael Wetter:<br/>
 Set nominal attribute for voltage at terminal.

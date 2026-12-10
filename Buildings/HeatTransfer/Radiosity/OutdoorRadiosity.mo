@@ -36,9 +36,15 @@ protected
     min=0,
     final unit="K4") = T0^4 "4th power of temperature T0";
 equation
-  TRad4 = (vieFacSky*TBlaSky^4 + (1 - vieFacSky)*TOut^4);
+  TRad = (vieFacSky*TBlaSky^4 + (1 - vieFacSky)*TOut^4)^(1/4);
+  TRad4 = if linearize then
+    Buildings.Utilities.Math.Functions.smoothMax(
+      x1=4*T03*TRad - 3*T04,
+      x2=1E6,
+      deltaX=1E5)
+  else
+    vieFacSky*TBlaSky^4 + (1 - vieFacSky)*TOut^4;
   JOut = A*Modelica.Constants.sigma*TRad4;
-  TRad = if linearize then (TRad4 + 3*T04)/(4*T03) else TRad4^(1/4);
 
   annotation (
     Icon(graphics={
@@ -96,6 +102,12 @@ Model for the infrared radiosity balance of the outdoor environment.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected calculation of <code>TRad</code> and linearized <code>TRad4</code> and <code>JOut</code> when <code>linearize</code> is <code>true</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 May 30, 2014, by Michael Wetter:<br/>
 Removed undesirable annotation <code>Evaluate=true</code>.

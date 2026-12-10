@@ -268,7 +268,7 @@ model PumpsPrimaryDedicatedPolyvalent
             max(valHeaWatIsoCom.dpValve_nominal)),
         nHp),
       fill(
-        datHpPhp.dpHeaWatHp_nominal +
+        datHpPhp.dpHeaWatPhp_nominal +
           Buildings.Templates.Data.Defaults.dpValChe,
         nPhp)))
     "Primary pump parameters – Configuration with common HW/CHW pump for HP"
@@ -285,7 +285,7 @@ model PumpsPrimaryDedicatedPolyvalent
       fill(
         datHpPhp.dpHeaWatHp_nominal +
           Buildings.Templates.Data.Defaults.dpValChe + max(
-            valHeaWatIsoCom.dpValve_nominal),
+            valHeaWatIsoSep.dpValve_nominal),
         nHp),
       fill(
         datHpPhp.dpHeaWatPhp_nominal +
@@ -305,7 +305,7 @@ model PumpsPrimaryDedicatedPolyvalent
       fill(
         datHpPhp.dpChiWatHp_nominal +
           Buildings.Templates.Data.Defaults.dpValChe + max(
-            valHeaWatIsoCom.dpValve_nominal),
+            valChiWatIsoSep.dpValve_nominal),
         nHp),
       fill(
         datHpPhp.dpChiWatPhp_nominal +
@@ -917,6 +917,14 @@ annotation(__Dymola_Commands(
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 9, 2026, by Michael Wetter:<br/>
+    Used <code>datHpPhp.dpHeaWatPhp_nominal</code> for polyvalent condenser
+    pump sizing in <code>datPumPriCom</code> and corrected isolation valve
+    references in <code>datPumHeaWat</code> and <code>datPumChiWat</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     First implementation.

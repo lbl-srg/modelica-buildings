@@ -27,13 +27,13 @@ model SingleBoiler "Example model to demonstrate the single-boiler steam plant
   // pumps
   parameter Buildings.Fluid.Movers.Data.Generic perPumFW(
     pressure(
-      V_flow=(m_flow_nominal/1000)*{0.4,0.6,0.8,1.0},
-      dp=(pSat-101325)*{1.34,1.27,1.17,1.0}))
+      V_flow=(m_flow_nominal/rhoWat_default)*{0.4, 0.6, 0.8, 1.0},
+      dp=(pSat - 101325 + 6000 + 3000)*{1.34, 1.27, 1.17, 1.0}))
     "Performance data for feedwater pump";
-    parameter Buildings.Fluid.Movers.Data.Generic perPumCNR(
-   pressure(
-     V_flow=(m_flow_nominal/1000)*{0,1,2},
-     dp=dpPip*{2,1,0}))
+  parameter Buildings.Fluid.Movers.Data.Generic perPumCNR(
+    pressure(
+      V_flow=(m_flow_nominal/rhoWat_default)*{0, 1, 2},
+      dp=(dpPip + 5000)*{2, 1, 0}))
     "Performance data for condensate return pumps";
 
   Buildings.DHC.Plants.Steam.SingleBoiler pla(
@@ -95,6 +95,15 @@ model SingleBoiler "Example model to demonstrate the single-boiler steam plant
     y_start=1)
     "Condensate return pump"
     annotation (Placement(transformation(extent={{40,-60},{20,-40}})));
+
+protected
+  parameter Modelica.Units.SI.Density rhoWat_default=
+    MediumWat.density_pTX(
+      MediumWat.p_default,
+      MediumWat.T_default,
+      MediumWat.X_default)
+    "Default liquid water density";
+
 equation
   connect(res.port_b, pla.port_aSerHea) annotation (Line(points={{-20,-50},{-30,
           -50},{-30,30},{-20,30}},
@@ -132,6 +141,12 @@ Buildings.DHC.Plants.Steam.SingleBoiler</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated pump performance curves <code>perPumFW</code> and <code>perPumCNR</code> to account for hot condensate density and loop pressure drops.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 3, 2022 by Kathryn Hinkelman:<br/>
 First implementation.

@@ -56,7 +56,7 @@ model BoundaryHeatTransfer
     annotation (Placement(transformation(extent={{60,60},{80,80}})));
 
  Buildings.HeatTransfer.Radiosity.IndoorRadiosity radIn(
-    final linearize=linearizeRadiation, final A=A) "Indoor radiosity"
+    final linearize=linearizeRadiation, final A=(1 - fFra)*A) "Indoor radiosity"
     annotation (Placement(transformation(extent={{44,-30},{24,-10}})));
 protected
   Buildings.HeatTransfer.Radiosity.RadiositySplitter radShaOut
@@ -181,6 +181,12 @@ experiment(Tolerance=1e-6, StopTime=1.0),
 __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/HeatTransfer/Windows/Examples/BoundaryHeatTransfer.mos"
         "Simulate and plot"),    Documentation(revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set area of <code>radIn</code> to the glass area <code>(1 - fFra)*A</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 March 13, 2015, by Michael Wetter:<br/>
 Reordered declaration of parameters.

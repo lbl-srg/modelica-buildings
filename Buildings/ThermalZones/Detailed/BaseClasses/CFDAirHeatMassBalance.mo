@@ -355,12 +355,12 @@ protected
         {CFDSurfaceIdentifier(
           name=nameConPar[i] + " (surface a)",
           A=AConPar[i],
-          til=tilConPar[i],
+          til=Modelica.Constants.pi - tilConPar[i],
           bouCon=bouConConPar[i]) for i in 1:nConPar},
         {CFDSurfaceIdentifier(
           name=nameConPar[i] + " (surface b)",
           A=AConPar[i],
-          til=tilConPar[i] + Modelica.Constants.pi/180,
+          til=tilConPar[i],
           bouCon=bouConConPar[i]) for i in 1:nConPar},
         {CFDSurfaceIdentifier(
           name=nameConBou[i],
@@ -373,6 +373,18 @@ protected
           til=tilSurBou[i],
           bouCon=bouConSurBou[i]) for i in 1:nSurBou});
   end assignSurfaceIdentifier;
+
+  function selectFixedSurfaceValue
+    "Select fixed output value according to surface boundary condition type"
+    input Buildings.ThermalZones.Detailed.Types.CFDBoundaryConditions bouCon
+      "Boundary condition";
+    input Real Q_flow "Fixed surface heat flow rate";
+    input Real T "Fixed surface temperature";
+    output Real y "Fixed surface output value";
+  algorithm
+    y := if bouCon == Buildings.ThermalZones.Detailed.Types.CFDBoundaryConditions.Temperature
+      then Q_flow else T;
+  end selectFixedSurfaceValue;
 
 public
   Modelica.Blocks.Math.Add QTotCon_flow
@@ -400,7 +412,10 @@ initial equation
 
   // Assignment of yFixed
   for i in 1:kSurBou + nSurBou loop
-    yFixed[i] = Q_flow_fixed[i];
+    yFixed[i] = selectFixedSurfaceValue(
+      bouCon=surIde[i].bouCon,
+      Q_flow=Q_flow_fixed[i],
+      T=TRooAve_fixed);
   end for;
   yFixed[kHeaPorAir + 1] = TRooAve_fixed;
   if haveShade then
@@ -811,6 +826,14 @@ Buildings.ThermalZones.Detailed.UsersGuide.CFD</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected partition surface tilts in <code>assignSurfaceIdentifier</code>
+and assigned <code>TRooAve_fixed</code> to <code>yFixed</code> for surfaces
+with heat flow rate boundary conditions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+</li>
 <li>
 November 17, 2016, by Michael Wetter:<br/>
 Removed protected parameter <code>uStart</code>, which is not needed.<br/>
