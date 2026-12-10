@@ -10,7 +10,8 @@ model Guideline36
     mWes_flow_nominal=ACHWes*VRooWes*conv,
     redeclare Buildings.Examples.VAVReheat.BaseClasses.Guideline36 hvac,
     redeclare Buildings.Examples.VAVReheat.BaseClasses.Floor flo(sampleModel=
-          true));
+          true
+    )          );
 
   parameter Real ACHCor(final unit="1/h")=6
     "Design air change per hour core";
