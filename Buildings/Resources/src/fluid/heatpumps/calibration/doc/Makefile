@@ -46,6 +46,7 @@ regressiontest: clean
 	@rm -rf virEnv
 	python3 -m venv virEnv
 	source virEnv/bin/activate && \
+	pip install --upgrade pip==26.3 && \
 	pip install -r requirements.txt --no-deps && \
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html && \
 	rm -rf virEnv

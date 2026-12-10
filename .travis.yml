@@ -161,7 +161,7 @@ before_install:
 # the test to fail
 install:
   - git lfs pull
-  - pip3 install --upgrade pip wheel
+  - pip3 install --upgrade pip==26.3 wheel==0.48.0
   - pip3 install git+https://github.com/lbl-srg/${BUILDINGSPY_VERSION}
   - if [[ "$TEST_ARG" == *test-energyplus* ]] || [[ "$TEST_ARG" == *test-templates* ]]; then
       export ENERGYPLUS_23_1_0=${ENERGYPLUS_23_1_0};

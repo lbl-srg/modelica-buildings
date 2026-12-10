@@ -13,6 +13,7 @@ To get the same configuration as is used during development, run
 ```
 python -m venv virEnv
 source virEnv/bin/activate
+pip install --upgrade pip==26.3
 pip install -r requirements.txt --no-deps
 make build
 deactivate

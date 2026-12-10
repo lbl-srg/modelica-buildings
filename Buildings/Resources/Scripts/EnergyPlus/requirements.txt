@@ -1,2 +1,6 @@
-# Requirements file to install the pandas version required by energyplus_csv_to_mos.py
+# Requirements file to install pandas and its dependencies required by energyplus_csv_to_mos.py
+numpy==2.3.4
 pandas==2.3.3
+python-dateutil==4.0.0
+pytz==2026.6
+tzdata==2026.6

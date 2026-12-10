@@ -37,7 +37,7 @@ jobs:
           architecture: 'x64'      # optional x64 or x86. Defaults to x64 if not specified
 
       - name: "Install pip"
-        run: pip3 install --upgrade pip
+        run: pip3 install --upgrade pip==26.3
 
       - name: "Install BuildingsPy"
         run: pip3 install git+https://github.com/lbl-srg/BuildingsPy@09f8084e59d1b8695e9b7e2428950cdc2b142f99
