@@ -1,0 +1,11 @@
+simulateModel("Buildings.Examples.DemandFlexibility.ChillerSetpointReset.Guideline36", startTime=1.6416e+07, stopTime=1.65024e+07, method="dassl", tolerance=1e-06, resultFile="Guideline36");
+
+createPlot(id=1, position={20, 20, 720, 600}, y={"demFleMod.y[1]", "qua.yQua[1]"}, range={4560.0, 4584.0, 0.0, 3.5}, grid=true, subPlot=101, colors={{28,108,200}, {238,46,47}}, timeUnit="h");
+createPlot(id=1, position={20, 20, 720, 600}, y={"conChiSet.TChiSetCom[1]", "uniDel.y", "TChiWatSup.y"}, range={4560.0, 4584.0, 5.0, 12.0}, grid=true, subPlot=102, colors={{28,108,200}, {238,46,47}, {0,140,72}}, patterns={LinePattern.Solid, LinePattern.Dash, LinePattern.Solid}, timeUnit="h", displayUnits={"degC", "degC", "degC"});
+
+createPlot(id=2, position={770, 20, 720, 600}, y={"yValCooCoi.y", "fanSpe.y", "mov.y"}, range={4560.0, 4584.0, -0.05, 1.05}, grid=true, subPlot=101, colors={{28,108,200}, {238,46,47}, {0,140,72}}, timeUnit="h");
+createPlot(id=2, position={770, 20, 720, 600}, y={"hvac.TSup.T", "hvac.conAHU.TAirSupSet"}, range={4560.0, 4584.0, 10.0, 25.0}, grid=true, subPlot=102, colors={{28,108,200}, {238,46,47}}, patterns={LinePattern.Solid, LinePattern.Dash}, timeUnit="h", displayUnits={"degC", "degC"});
+createPlot(id=2, position={770, 20, 720, 600}, y={"QCooCoi_flow.y", "QHeaTot_flow.y", "QCoo_flow.y"}, grid=true, subPlot=103, colors={{28,108,200}, {238,46,47}, {0,140,72}}, timeUnit="h", displayUnits={"W", "W", "W"});
+
+createPlot(id=3, position={270, 40, 920, 600}, y={"flo.sou.air.vol.T", "flo.eas.air.vol.T", "flo.nor.air.vol.T", "flo.wes.air.vol.T", "flo.cor.air.vol.T"}, grid=true, subPlot=101, colors={{28,108,200}, {238,46,47}, {0,140,72}, {217,67,180}, {0,0,0}}, timeUnit="h", displayUnits={"degC", "degC", "degC", "degC", "degC"});
+createPlot(id=3, position={270, 40, 920, 600}, y={"PEleCoo.y", "PEleTot.y"}, grid=true, subPlot=102, colors={{28,108,200}, {238,46,47}}, timeUnit="h", displayUnits={"W", "W"});

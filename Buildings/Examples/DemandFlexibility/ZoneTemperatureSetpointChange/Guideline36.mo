@@ -176,20 +176,73 @@ equation
   annotation (
     Documentation(info="<html>
 <p>
-This model applies two zone temperature setpoint change controllers to an HVAC
-system that serves a building, in order to validate the close-loop zone temperature
-setpoint control for demand flexibility.
+This model demonstrates the closed-loop interaction between two zone temperature
+setpoint change controllers, an air-side HVAC system, and a five-zone building.
+The air-side system and building are based on
+<a href=\"modelica://Buildings.Examples.VAVReheat.Guideline36\">
+Buildings.Examples.VAVReheat.Guideline36</a>.
+This documentation therefore focuses on the additional demand flexibility
+controls and their connections to the HVAC system and building.
+</p>
+<h4>Zone setpoint controllers and feedback</h4>
+<p>
+The heating controller <code>setChaConHea</code> and cooling controller
+<code>setChaConCoo</code>, both instances of
+<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller\">
+Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller</a>,
+adjust the occupied heating and cooling setpoints of all five zones. Their
+outputs are connected directly to the HVAC inputs <code>hvac.TOccHeaSet</code>
+and <code>hvac.TOccCooSet</code>. Measured zone air temperatures from the
+building and the zone-group occupancy signal from the Guideline&nbsp;36 controls
+are returned to both controllers. Because <code>occStaInt = true</code>, these
+controllers adjust setpoints only when the zone group is occupied. The
+unoccupied heating and cooling setpoints remain fixed at 12&nbsp;&deg;C and
+30&nbsp;&deg;C, respectively.
 </p>
 <p>
-The two zone temperature setpoint change controllers control the occupied zone
-heating temperature setpoint and the occupied zone cooling temperature setpoint,
-respectively. The HVAC system opereates through the ASHRAE Guideline 36 control
-sequences.
+The commanded setpoints also pass through unit delays with a sampling period of
+10&nbsp;s. The delayed values provide the current setpoint feedback
+<code>TCurZonSet</code>, emulating external zone setpoint controllers and closing
+the feedback paths used by the demand flexibility controllers. All zones are
+marked as qualified, but occupancy, temperature-difference, prioritization, and
+setpoint-limit conditions still determine when a zone can be adjusted.
+</p>
+<h4>Scheduled setpoint adjustments</h4>
+<p>
+A daily schedule requests preheating from 5:00 to 6:00, load shed from 6:00 to
+8:00 and from 16:00 to 18:00, and load rebound from 8:00 to 9:30 and from 18:00
+to 19:30. Default operation is requested at other times. The early preheating
+request does not directly increase the occupied heating setpoint because
+occupancy does not start until 6:00.
 </p>
 <p>
-Note that even though the zone temperature setpoint change controllers call for
-pre-heating between 5 am - 6 am, the occupied zone heating setpoint does not
-increase because the occupied period of the building only starts at 6 am. 
+Both controllers use control Variant&nbsp;2 and make incremental changes every
+300&nbsp;s without using a building electricity demand target. The default
+heating and cooling setpoints are 20&nbsp;&deg;C and 24&nbsp;&deg;C,
+respectively. During load shed, the heating setpoint is lowered toward
+16&nbsp;&deg;C and the cooling setpoint is raised toward 28&nbsp;&deg;C, in
+0.5&nbsp;K steps. This widens the zone temperature deadband and reduces heating
+and cooling demand. During load rebound, the setpoints move back toward their
+default values in 0.5&nbsp;K steps; in default mode, they return directly to
+those values. With <code>nSel = 1</code>, each controller selects one eligible
+zone for adjustment at a time, prioritizing the zone whose measured temperature
+is closest to its delayed setpoint.
+</p>
+<h4>Interaction with the HVAC system and building</h4>
+<p>
+The Guideline&nbsp;36 operation-mode logic selects between the occupied
+setpoints from the demand flexibility controllers and the fixed unoccupied
+setpoints. During occupied operation, the adjusted setpoints change the terminal
+unit requests for airflow and reheat. The resulting zone temperature and static
+pressure reset requests also influence the AHU supply fan and coil controls.
+The HVAC response changes the delivered heating and cooling, the zone air
+temperatures, and consequently the temperatures used by the demand flexibility
+controllers for subsequent eligibility and prioritization decisions.
+</p>
+<p>
+The model calculates heating, cooling, and total electricity use so that the
+system response can be evaluated. These calculated electricity demands are for
+postprocessing and do not affect the setpoint changes in Variant&nbsp;2.
 </p>
 </html>", revisions="<html>
 <ul>

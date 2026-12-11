@@ -31,6 +31,7 @@ model Guideline36
     dp_nominal=1000,
     T_start=TCooWatInl_nominal,
     Q_flow_nominal=-100000)
+    "Ideal cooler for the chilled water supply"
     annotation (Placement(transformation(extent={{-80,-140},{-60,-120}})));
   Buildings.Fluid.MixingVolumes.MixingVolume vol(
     T_start=TCooWatInl_nominal,
@@ -38,24 +39,30 @@ model Guideline36
     V=0.05,
     nPorts=2,
     redeclare package Medium = MediumW)
+    "Mixing volume for the cooling coil return water"
     annotation (Placement(transformation(extent={{-140,-60},{-120,-40}})));
   Buildings.Fluid.Sources.Boundary_pT bou(          redeclare package Medium = MediumW, nPorts=1)
+    "Pressure and temperature boundary at the primary pump inlet"
     annotation (Placement(transformation(extent={{-200,-140},{-180,-120}})));
   Buildings.Controls.Continuous.LimPID conPID(k=0.3, Ti=300,
     reverseActing=false)
+    "Controller for the chilled water supply temperature"
     annotation (Placement(transformation(extent={{-180,-40},{-160,-20}})));
   Buildings.Fluid.Movers.SpeedControlled_y mov(
     redeclare package Medium = MediumW,
     T_start=TCooWatInl_nominal,
     redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos50slash1to12 per,
     addPowerToMedium=false)
+    "Primary chilled water pump"
     annotation (Placement(transformation(extent={{-140,-140},{-120,-120}})));
   Modelica.Blocks.Sources.RealExpression yValCooCoi(y=hvac.valCooCoi.y)
     "Cooling coil valve position"
     annotation (Placement(transformation(extent={{-280,-110},{-260,-90}})));
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr(t=0.2, h=0.05)
+    "Check if the cooling coil valve position is sufficient to enable the primary pump"
     annotation (Placement(transformation(extent={{-240,-110},{-220,-90}})));
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea
+    "Convert the primary pump enable signal to a normalized speed command"
     annotation (Placement(transformation(extent={{-200,-110},{-180,-90}})));
   Modelica.Blocks.Sources.RealExpression QHeaTot_flow(y=QHeaCoi_flow.y +
         QHeaTer_flow.y) "Total heat flow"
@@ -192,9 +199,74 @@ equation
   annotation (
     Documentation(info="<html>
 <p>
-This model applies a chiller setpoint reset controller to an HVAC
-system that serves a building, in order to validate the close-loop chiller setpoint
-reset demand flexibility strategy.
+This model demonstrates the closed-loop interaction between a chilled-water
+temperature setpoint reset controller, an air-side HVAC system, and a building.
+The air-side system and building are the same as in
+<a href=\"modelica://Buildings.Examples.VAVReheat.Guideline36\">
+Buildings.Examples.VAVReheat.Guideline36</a>.
+This documentation therefore focuses on the chilled-water loop and the
+additional demand flexibility controls.
+</p>
+<h4>Chilled-water loop</h4>
+<p>
+The ideal cooling source and sink of the original model are replaced by a
+simplified chiller plant consisting of an ideal cooler, a primary pump, and a
+mixing volume. Water returning from the cooling coil is circulated through the
+cooler and back to the coil. The pump runs when the cooling coil valve position
+exceeds 0.2, with hysteresis applied to this threshold. A PI controller adjusts
+the heat flow of the ideal cooler so that the measured chilled-water supply
+temperature tracks the commanded setpoint.
+</p>
+<p>
+The commanded setpoint passes through a unit delay with a sampling period of
+10&nbsp;s before it is sent to the PI controller. This delayed value also provides
+the current setpoint feedback <code>TChiSetCur</code> to the demand flexibility
+controller. It therefore represents a downstream chilled-water setpoint
+controller and closes the setpoint reset feedback loop.
+</p>
+<h4>Demand flexibility control</h4>
+<p>
+The chiller setpoint reset controller
+<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Controller\">
+Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Controller</a>
+uses control Variant&nbsp;2, which makes gradual setpoint changes without using a
+building electricity demand target. A daily schedule selects the default mode
+until 16:00, load-shed mode from 16:00 to 21:00, load-rebound mode from 21:00 to
+23:00, and the default mode after 23:00.
+</p>
+<p>
+The default chilled-water temperature setpoint is 6&nbsp;&deg;C. When the chiller
+is qualified, the controller changes the setpoint every 300&nbsp;s in increments
+of 0.25&nbsp;K: it raises the setpoint during load shed toward a maximum of
+10&nbsp;&deg;C and lowers it during load rebound toward the default value.
+If the chiller is not qualified, the setpoint is held at its current value during
+these modes. In default mode, the setpoint returns directly to 6&nbsp;&deg;C.
+Raising the chilled-water temperature reduces the cooling delivered to the
+air-side system during the load-shed period.
+</p>
+<h4>Interaction with the HVAC system and building</h4>
+<p>
+The air-side ASHRAE Guideline&nbsp;36 controls continue to regulate the cooling
+coil valve, supply fan, dampers, and terminal reheat in response to the changed
+chilled-water temperature and the resulting zone loads. Changes in cooling coil
+capacity therefore propagate through the supply air conditions to the building,
+while measurements from the HVAC system and building determine whether further
+setpoint changes are allowed.
+</p>
+<p>
+The qualification block
+<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Qualification\">
+Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Qualification</a>
+prevents further adjustment when the cooling load is at its limit, the monitored
+zone becomes too warm, or the chilled-water supply temperature becomes too high.
+The cooling load is considered to be at its limit when the cooling coil valve and
+supply fan signals both exceed 0.95 and the supply air temperature is more than
+2&nbsp;K above its setpoint. The other limits are 25&nbsp;&deg;C for the core zone
+air temperature and 11&nbsp;&deg;C for the chilled-water supply temperature.
+Hysteresis is used to prevent rapid switching of the qualification signal.
+Although the model computes heating and cooling electricity use for
+postprocessing, this Variant&nbsp;2 controller does not use those signals to
+determine the setpoint adjustments.
 </p>
 </html>", revisions="<html>
 <ul>
