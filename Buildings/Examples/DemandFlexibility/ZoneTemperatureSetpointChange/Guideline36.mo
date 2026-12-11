@@ -116,7 +116,7 @@ model Guideline36
         COPHeaCoi.y, 0))
     "The electricity consumption of the heating equipment, such as a heat pump, that serves the heating coil "
     annotation (Placement(transformation(extent={{-80,-160},{-60,-140}})));
-  Modelica.Blocks.Sources.RealExpression PEleCooCoi(y=max(-COPCooCoi.y/
+  Modelica.Blocks.Sources.RealExpression PEleCooCoi(y=max(-QCooCoi_flow.y/
         COPCooCoi.y, 0))
     "The electricity consumption of the cooling equipment, such as a chiller, that serves the cooling coil "
     annotation (Placement(transformation(extent={{-20,-160},{0,-140}})));
