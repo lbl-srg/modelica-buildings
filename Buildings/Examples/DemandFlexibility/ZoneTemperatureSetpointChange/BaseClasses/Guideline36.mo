@@ -56,11 +56,11 @@ model Guideline36
   Buildings.Controls.OBC.CDL.Routing.RealScalarReplicator tZonNexOcc(nout=
         numZon) "Next occupancy for each zone"
     annotation (Placement(transformation(extent={{-340,372},{-320,392}})));
-  Controls.OBC.CDL.Interfaces.RealInput             TOccHeaSet[numZon]
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput             TOccHeaSet[numZon]
                                     "Occupied heating setpoint for zone air"
     annotation (Placement(transformation(extent={{-420,460},{-380,500}}),
         iconTransformation(extent={{-280,-102},{-200,-22}})));
-  Controls.OBC.CDL.Interfaces.RealInput             TOccCooSet[numZon]
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput             TOccCooSet[numZon]
                                     "Occupied cooling setpoint for zone air"
     annotation (Placement(transformation(extent={{-420,420},{-380,460}}),
         iconTransformation(extent={{-280,-160},{-200,-80}})));
@@ -107,11 +107,11 @@ model Guideline36
     final have_winSen=fill(false, numZon),
     final have_locAdj=fill(false, numZon)) "Zone setpoint temperature"
     annotation (Placement(transformation(extent={{80,240},{100,280}})));
-  Controls.OBC.CDL.Interfaces.RealInput             TUnoHeaSet[numZon]
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput             TUnoHeaSet[numZon]
                                     "Unoccupied heating setpoint for zone air"
     annotation (Placement(transformation(extent={{-420,540},{-380,580}}),
         iconTransformation(extent={{-280,20},{-200,100}})));
-  Controls.OBC.CDL.Interfaces.RealInput             TUnoCooSet[numZon]
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput             TUnoCooSet[numZon]
                                     "Unoccupied cooling setpoint for zone air"
     annotation (Placement(transformation(extent={{-420,500},{-380,540}}),
         iconTransformation(extent={{-280,-40},{-200,40}})));
@@ -176,7 +176,7 @@ model Guideline36
     "All windows are closed"
     annotation (Placement(transformation(extent={{-300,290},{-280,310}})));
 
-  Controls.OBC.CDL.Interfaces.BooleanOutput           yGroOcc
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput           yGroOcc
     "True when the zone group is in occupied mode"
     annotation (Placement(transformation(extent={{1420,640},{1460,680}}),
       iconTransformation(extent={{440,-120},{520,-40}})));

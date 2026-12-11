@@ -31,13 +31,13 @@ model Guideline36
       unit="K",
       displayUnit="degC") = 285.15) "Unoccupied heating setpoint for zone air"
     annotation (Placement(transformation(extent={{-180,60},{-160,80}})));
-  Controls.OBC.CDL.Integers.Sources.TimeTable           tabDemFleMod(
+  Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable           tabDemFleMod(
     table=[0,1; 5,5; 6,2; 8,3; 9.5,1; 15,5; 16,2; 18,3; 19.5,1; 24,1],
     timeScale=3600,
     period=86400)
     "A table of demand flexibility modes that repeat every day"
     annotation (Placement(transformation(extent={{-340,-100},{-320,-80}})));
-  Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller setChaConCoo(
+  Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller setChaConCoo(
     dTPre=0.5,
     dTShe=0.5,
     dTReb=0.5,
@@ -53,14 +53,14 @@ model Guideline36
     zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_2)
     "A zone temperature setpoint change controller for cooling"
     annotation (Placement(transformation(extent={{-220,-108},{-200,-72}})));
-  Controls.OBC.CDL.Discrete.UnitDelay delTZonSetCoo[numZon](samplePeriod=fill(
+  Buildings.Controls.OBC.CDL.Discrete.UnitDelay delTZonSetCoo[numZon](samplePeriod=fill(
         10, numZon), y_start=fill(273.15 + 20, numZon))
     "Emulates an external zone temperature setpoint controller that has a small delay of setpoint change after a new setpoint is received; used for cooling"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={-150,-90})));
-  Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller setChaConHea(
+  Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller setChaConHea(
     dTPre=0.5,
     dTShe=0.5,
     dTReb=0.5,
@@ -76,14 +76,14 @@ model Guideline36
     zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_2)
     "A zone temperature setpoint change controller for heating"
     annotation (Placement(transformation(extent={{-220,-28},{-200,8}})));
-  Controls.OBC.CDL.Discrete.UnitDelay delTZonSetHea[numZon](samplePeriod=fill(
+  Buildings.Controls.OBC.CDL.Discrete.UnitDelay delTZonSetHea[numZon](samplePeriod=fill(
         10, numZon), y_start=fill(273.15 + 20, numZon))
     "Emulates an external zone temperature setpoint controller that has a small delay of setpoint change after a new setpoint is received; used for heating"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={-150,-10})));
-  Controls.OBC.CDL.Logical.Sources.Constant zonQuaFla[numZon](k=fill(true,
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant zonQuaFla[numZon](k=fill(true,
         numZon)) "Zone qualification flag"
     annotation (Placement(transformation(extent={{-340,-20},{-320,0}})));
   Modelica.Blocks.Sources.RealExpression QHeaTot_flow(y=QHeaCoi_flow.y +

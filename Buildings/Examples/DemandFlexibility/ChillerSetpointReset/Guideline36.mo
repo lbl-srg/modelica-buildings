@@ -11,7 +11,8 @@ model Guideline36
     redeclare Buildings.Examples.VAVReheat.BaseClasses.Guideline36 hvac(
         TCooWatInl_nominal=TCooWatInl_nominal),
     redeclare Buildings.Examples.VAVReheat.BaseClasses.Floor flo(sampleModel=
-          true));
+          true
+    )          );
 
   parameter Real ACHCor(final unit="1/h")=6
     "Design air change per hour core";
@@ -25,25 +26,25 @@ model Guideline36
     "Design air change per hour west";
   parameter Modelica.Units.SI.Temperature TCooWatInl_nominal(displayUnit="degC") = 279.15
     "Cooling coil nominal inlet water temperature";
-  Fluid.HeatExchangers.HeaterCooler_u coo(redeclare package Medium = MediumW,
+  Buildings.Fluid.HeatExchangers.HeaterCooler_u coo(redeclare package Medium = MediumW,
     m_flow_nominal=hvac.mCooWat_flow_nominal,
     dp_nominal=1000,
     T_start=TCooWatInl_nominal,
     Q_flow_nominal=-100000)
     annotation (Placement(transformation(extent={{-80,-140},{-60,-120}})));
-  Fluid.MixingVolumes.MixingVolume vol(
+  Buildings.Fluid.MixingVolumes.MixingVolume vol(
     T_start=TCooWatInl_nominal,
     m_flow_nominal=hvac.mCooWat_flow_nominal,
     V=0.05,
     nPorts=2,
     redeclare package Medium = MediumW)
     annotation (Placement(transformation(extent={{-140,-60},{-120,-40}})));
-  Fluid.Sources.Boundary_pT bou(          redeclare package Medium = MediumW, nPorts=1)
+  Buildings.Fluid.Sources.Boundary_pT bou(          redeclare package Medium = MediumW, nPorts=1)
     annotation (Placement(transformation(extent={{-200,-140},{-180,-120}})));
-  Controls.Continuous.LimPID conPID(k=0.3, Ti=300,
+  Buildings.Controls.Continuous.LimPID conPID(k=0.3, Ti=300,
     reverseActing=false)
     annotation (Placement(transformation(extent={{-180,-40},{-160,-20}})));
-  Fluid.Movers.SpeedControlled_y mov(
+  Buildings.Fluid.Movers.SpeedControlled_y mov(
     redeclare package Medium = MediumW,
     T_start=TCooWatInl_nominal,
     redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos50slash1to12 per,
@@ -52,9 +53,9 @@ model Guideline36
   Modelica.Blocks.Sources.RealExpression yValCooCoi(y=hvac.valCooCoi.y)
     "Cooling coil valve position"
     annotation (Placement(transformation(extent={{-280,-110},{-260,-90}})));
-  Controls.OBC.CDL.Reals.GreaterThreshold greThr(t=0.2, h=0.05)
+  Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr(t=0.2, h=0.05)
     annotation (Placement(transformation(extent={{-240,-110},{-220,-90}})));
-  Controls.OBC.CDL.Conversions.BooleanToReal booToRea
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea
     annotation (Placement(transformation(extent={{-200,-110},{-180,-90}})));
   Modelica.Blocks.Sources.RealExpression QHeaTot_flow(y=QHeaCoi_flow.y +
         QHeaTer_flow.y) "Total heat flow"
@@ -101,7 +102,7 @@ model Guideline36
   Modelica.Blocks.Sources.RealExpression QCoo_flow(y=coo.Q_flow)
     "Heat flow at the ideal cooler (negative during normal cooling when heat leaves the air stream and enters the ideal cooler)"
     annotation (Placement(transformation(extent={{-240,80},{-220,100}})));
-  Controls.OBC.DemandFlexibility.ChillerSetpointReset.Controller conChiSet(
+  Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Controller conChiSet(
     final nChi=1,
     final zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_2,
     final setChaWaiTim=300,
@@ -110,7 +111,7 @@ model Guideline36
     final TChiSetDef={TCooWatInl_nominal},
     final TChiSetTarShe={TCooWatInl_nominal + 4}) "Chiller setpoint controller"
     annotation (Placement(transformation(extent={{-260,-14},{-240,14}})));
-  Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Qualification           qua(
+  Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Qualification           qua(
     final nChi=1,
     final uCooCoiMax={0.95},
     final fanSpeMax={0.95},
@@ -136,13 +137,13 @@ model Guideline36
   Modelica.Blocks.Sources.RealExpression TChiWatSup(y=coo.vol.heatPort.T)
     "Chiller supply water temperature"
     annotation (Placement(transformation(extent={{-420,-40},{-400,-20}})));
-  Controls.OBC.CDL.Integers.Sources.TimeTable           demFleMod(
+  Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable           demFleMod(
     final table=[0,1; 16,2; 21,3; 23,1; 24,1],
     timeScale=3600,
     final period=86400)
     "Demand flexibility mode"
     annotation (Placement(transformation(extent={{-340,-40},{-320,-20}})));
-  Controls.OBC.CDL.Discrete.UnitDelay uniDel(each final samplePeriod=10, each final
+  Buildings.Controls.OBC.CDL.Discrete.UnitDelay uniDel(each final samplePeriod=10, each final
             y_start=TCooWatInl_nominal)
     "Emulates a delayed setpoint change from the external chilled water setpoint controller"
     annotation (Placement(transformation(extent={{-220,-10},{-200,10}})));
@@ -191,52 +192,18 @@ equation
   annotation (
     Documentation(info="<html>
 <p>
-This model consist of an HVAC system, a building envelope model and a model
-for air flow through building leakage and through open doors.
-</p>
-<p>
-The HVAC system is a variable air volume (VAV) flow system with economizer
-and a heating and cooling coil in the air handler unit. There is also a
-reheat coil and an air damper in each of the five zone inlet branches.
-</p>
-<p>
-See the model
-<a href=\"modelica://Buildings.Examples.VAVReheat.BaseClasses.PartialHVAC\">
-Buildings.Examples.VAVReheat.BaseClasses.PartialHVAC</a>
-for a description of the HVAC system,
-and see the model
-<a href=\"modelica://Buildings.Examples.VAVReheat.BaseClasses.Floor\">
-Buildings.Examples.VAVReheat.BaseClasses.Floor</a>
-for a description of the building envelope.
-</p>
-<p>
-The control is based on ASHRAE Guideline 36, and implemented
-using the sequences from the library
-<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36\">
-Buildings.Controls.OBC.ASHRAE.G36</a> for
-multi-zone VAV systems with economizer. The schematic diagram of the HVAC and control
-sequence is shown in the figure below.
-</p>
-<p align=\"center\">
-<img alt=\"image\" src=\"modelica://Buildings/Resources/Images/Examples/VAVReheat/vavControlSchematics.png\" border=\"1\"/>
-</p>
-<p>
-A similar model but with a different control sequence can be found in
-<a href=\"modelica://Buildings.Examples.VAVReheat.ASHRAE2006\">
-Buildings.Examples.VAVReheat.ASHRAE2006</a>.
-Note that this model, because of the frequent time sampling,
-has longer computing time than
-<a href=\"modelica://Buildings.Examples.VAVReheat.ASHRAE2006\">
-Buildings.Examples.VAVReheat.ASHRAE2006</a>.
-The reason is that the time integrator cannot make large steps
-because it needs to set a time step each time the control samples
-its input.
+This model applies a chiller setpoint reset controller to an HVAC
+system that serves a building, in order to validate the close-loop chiller setpoint
+reset demand flexibility strategy.
 </p>
 </html>", revisions="<html>
 <ul>
 <li>
-May 31, 2022, by Jianjun Hu:<br/>
-First implementation.
+December 09, 2026, by Weiping Huang:<br/>
+Copied the model from
+<a href=\"modelica://Buildings.Examples.VAVReheat.Guideline36\">
+Buildings.Examples.VAVReheat.Guideline36</a> and added a chiller setpoint reset
+controller for the closed-loop simulation.
 </li>
 </ul>
 </html>"),

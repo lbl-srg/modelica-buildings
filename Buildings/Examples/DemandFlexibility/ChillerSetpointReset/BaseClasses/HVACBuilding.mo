@@ -64,7 +64,7 @@ partial model HVACBuilding
         "modelica://Buildings/Resources/weatherdata/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.mos"),
       computeWetBulbTemperature=false) "Weather data reader"
     annotation (Placement(transformation(extent={{-90,0},{-70,20}})));
-  Fluid.Sources.Boundary_pT souHeaTer(
+  Buildings.Fluid.Sources.Boundary_pT souHeaTer(
     redeclare package Medium = MediumW,
     p(displayUnit="Pa") = 300000 + 6000,
     T=THeaWatInl_nominal,
@@ -73,7 +73,7 @@ partial model HVACBuilding
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={50,-80})));
-  Fluid.Sources.Boundary_pT sinHeaTer(
+  Buildings.Fluid.Sources.Boundary_pT sinHeaTer(
     redeclare package Medium = MediumW,
     p(displayUnit="Pa") = 300000,
     T=THeaWatInl_nominal,
@@ -82,7 +82,7 @@ partial model HVACBuilding
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={80,-80})));
-  Fluid.Sources.Boundary_pT souHea(
+  Buildings.Fluid.Sources.Boundary_pT souHea(
     redeclare package Medium = MediumW,
     p(displayUnit="Pa") = 300000 + 6000,
     T=THeaWatInl_nominal,
@@ -90,7 +90,7 @@ partial model HVACBuilding
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={-72,-80})));
-  Fluid.Sources.Boundary_pT sinHea(
+  Buildings.Fluid.Sources.Boundary_pT sinHea(
     redeclare package Medium = MediumW,
     p=300000,
     T=THeaWatInl_nominal,
@@ -107,9 +107,8 @@ equation
       points={{-70,10},{-56,10},{-56,11.4444},{-40.225,11.4444}},
       color={255,204,51},
       thickness=0.5));
-  connect(flo.TRooAir, hvac.TRoo) annotation (Line(points={{91.5217,61.6667},{
-          96,61.6667},{96,92},{-60,92},{-60,16.4444},{-48.75,16.4444}},
-                                                            color={0,0,127}));
+  connect(flo.TRooAir, hvac.TRoo) annotation (Line(points={{91.5217,60},{96,60},
+          {96,92},{-60,92},{-60,16.4444},{-48.75,16.4444}}, color={0,0,127}));
   connect(hvac.port_supAir[1], flo.portsSou[1]) annotation (Line(points={{42.275,
           19.2222},{46.3261,19.2222},{46.3261,49.3333}}, color={0,127,255}));
   connect(hvac.port_supAir[2], flo.portsEas[1]) annotation (Line(points={{42.275,
@@ -145,30 +144,19 @@ equation
   annotation (
     Documentation(info="<html>
 <p>
-Partial model that contains an HVAC system connected to a building
-with five conditioned thermal zones.
+This model is a copy of
+<a href=\"modelica://Buildings.Examples.VAVReheat.BaseClasses.HVACBuilding\">
+Buildings.Examples.VAVReheat.BaseClasses.HVACBuilding</a>, except that it removes
+the ideal cooling source and sink.
 </p>
 </html>", revisions="<html>
 <ul>
 <li>
-September 27, 2026, by Michael Wetter:<br/>
-Added unit specification to avoid warning in Dymola 2025x.
-</li>
-<li>
-December 20, 2021, by Michael Wetter:<br/>
-Changed parameter declarations for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/2829\">issue #2829</a>.
-</li>
-<li>
-November 17, 2021, by David Blum:<br/>
-Changed chilled water supply temperature from 12 C to 6 C.<br/>
-This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/2763\">issue #2763</a>.
-</li>
-<li>
-October 4, 2021, by Michael Wetter:<br/>
-Refactored <a href=\"modelica://Buildings.Examples.VAVReheat\">Buildings.Examples.VAVReheat</a>
-and its base classes to separate building from HVAC model.<br/>
-This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/2652\">issue #2652</a>.
+December 09, 2026, by Weiping Huang:<br/>
+Copied the model from
+<a href=\"modelica://Buildings.Examples.VAVReheat.BaseClasses.HVACBuilding\">
+Buildings.Examples.VAVReheat.BaseClasses.HVACBuilding</a> and removed the ideal
+cooling source and sink.
 </li>
 </ul>
 </html>"),
