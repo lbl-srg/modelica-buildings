@@ -3,13 +3,13 @@ package ThreePhase_d "AC system covering only resistive loads with three symmetr
   extends DirectCurrent(phaseSystemName="ThreePhase_d");
 
 
-  redeclare function phaseVoltages "Return phase to neutral voltages"
+  redeclare function phaseVoltages "Return phase voltages"
     extends Modelica.Icons.Function;
     input Modelica.Units.SI.Voltage V "system voltage";
     input Modelica.Units.SI.Angle phi = 0 "phase angle";
-    output Modelica.Units.SI.Voltage v[n] "phase to neutral voltages";
+    output Modelica.Units.SI.Voltage v[n] "phase voltages";
   algorithm
-    v := {V}/sqrt(3);
+    v := {V};
   end phaseVoltages;
 
 
@@ -19,7 +19,7 @@ package ThreePhase_d "AC system covering only resistive loads with three symmetr
     input Modelica.Units.SI.Voltage v[n];
     output Modelica.Units.SI.Voltage V;
   algorithm
-    V := sqrt(3)*v[1];
+    V := v[1];
   end systemVoltage;
 
 
@@ -33,8 +33,20 @@ package ThreePhase_d "AC system covering only resistive loads with three symmetr
 This package declares the functions that are used to implement
 the AC three-phase balanced and purely resistive models.
 </p>
+<p>
+This package uses the power-invariant (unitary) Park transformation convention,
+in which the direct-axis voltage equals the RMS line-to-line system voltage
+<i>V</i> and the total three-phase active power is <i>P = v<sub>d</sub> i<sub>d</sub></i>.
+</p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Aligned <code>phaseVoltages</code> and <code>systemVoltage</code> with the
+power-invariant Park convention.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4891\">Buildings, #4891</a>.
+</li>
 <li>
 February 7, 2025, by Jelger Jansen:<br/>
 Added <code>Modelica.Units.</code> to relevant types.

@@ -13,3 +13,9 @@ convertModifiers("Buildings.Fluid.DataCenters.Racks.RearDoorHeatExchangers.Data.
                  {"cpCoo_nominal", "cpAir_nominal"}, fill("", 0), true);
 convertModifiers("Buildings.Fluid.DataCenters.Racks.RearDoorHeatExchangers.Data.Active.Generic",
                  {"cpCoo_nominal", "cpAir_nominal"}, fill("", 0), true);
+
+// Conversion for https://github.com/lbl-srg/modelica-buildings/issues/4892
+convertClass("Buildings.Electrical.Interfaces.PartialWindTurbine",
+             "Buildings.Electrical.BaseClasses.WindTurbine.PartialWindTurbine");
+convertClass("Buildings.Electrical.Interfaces.PartialWindTurbineBase",
+             "Buildings.Electrical.BaseClasses.WindTurbine.PartialWindTurbineBase");
