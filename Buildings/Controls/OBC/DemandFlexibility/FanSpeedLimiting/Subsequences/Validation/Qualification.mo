@@ -32,8 +32,8 @@ model Qualification "Qualification"
     offset=0.5)  "Volumetric air flow for air handling unit number 1"
     annotation (Placement(transformation(extent={{-80,-60},{-60,-40}})));
 equation
-  connect(TZon.y, qua.TZon) annotation (Line(points={{-18,-70},{40,-70},{40,4},{
-          58,4}}, color={0,0,127}));
+  connect(TZon.y, qua.TZon) annotation (Line(points={{-18,-70},{40,-70},{40,4},
+          {58,4}},color={0,0,127}));
   connect(V_flow2345.y, qua.V_flow[2:5]) annotation (Line(points={{-58,30},{0,30},
           {0,16.8},{58,16.8}}, color={0,0,127}));
   connect(V_flow1.y, qua.V_flow[1]) annotation (Line(points={{-58,70},{0,70},{0,

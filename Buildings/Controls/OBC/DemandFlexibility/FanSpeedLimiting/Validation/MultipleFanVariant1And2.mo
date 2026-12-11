@@ -73,31 +73,33 @@ model MultipleFanVariant1And2
     annotation (Placement(transformation(extent={{90,-64},{110,-44}})));
 equation
   connect(V_flow.y, qua.V_flow) annotation (Line(points={{-138,120},{-120,120},
-          {-120,84},{-102,84}}, color={0,0,127}));
+          {-120,86},{-102,86}}, color={0,0,127}));
   connect(fanSpe.y, qua.fanSpe)
     annotation (Line(points={{-138,80},{-102,80}}, color={0,0,127}));
   connect(TZon.y, qua.TZon) annotation (Line(points={{-138,40},{-120,40},{-120,
-          76},{-102,76}},       color={0,0,127}));
-  connect(qua.yQua, conVar1.uQua) annotation (Line(points={{-78,80},{-60,80},
-          {-60,66},{38,66}}, color={255,0,255}));
-  connect(qua.yQua, conVar2.uQua) annotation (Line(points={{-78,80},{-60,80},
-          {-60,-42},{38,-42}}, color={255,0,255}));
+          74},{-102,74}},       color={0,0,127}));
+  connect(qua.yQua, conVar1.uQua) annotation (Line(points={{-78,80},{-60,80},{
+          -60,64.5},{38,64.5}},
+                             color={255,0,255}));
+  connect(qua.yQua, conVar2.uQua) annotation (Line(points={{-78,80},{-60,80},{
+          -60,-43.5},{38,-43.5}},
+                               color={255,0,255}));
   connect(nSel.y, conVar1.nSel) annotation (Line(points={{-138,-80},{20,-80},{
           20,54},{38,54}}, color={255,127,0}));
   connect(nSel.y, conVar2.nSel) annotation (Line(points={{-138,-80},{20,-80},{
           20,-54},{38,-54}}, color={255,127,0}));
   connect(demFleMod.y[1], conVar1.demFleMod) annotation (Line(points={{-138,0},
-          {-40,0},{-40,45.8},{38,45.8}}, color={255,127,0}));
+          {-40,0},{-40,43.5},{38,43.5}}, color={255,127,0}));
   connect(demFleMod.y[1], conVar2.demFleMod) annotation (Line(points={{-138,0},
-          {-40,0},{-40,-62.2},{38,-62.2}}, color={255,127,0}));
+          {-40,0},{-40,-64.5},{38,-64.5}}, color={255,127,0}));
   connect(conVar1.fanSpeLimCom, uniDelVar1.u)
     annotation (Line(points={{62,54},{88,54}}, color={0,0,127}));
   connect(uniDelVar1.y, conVar1.fanSpeLimCur) annotation (Line(points={{112,54},
-          {130,54},{130,30},{30,30},{30,50},{38,50}}, color={0,0,127}));
+          {130,54},{130,30},{30,30},{30,47},{38,47}}, color={0,0,127}));
   connect(conVar2.fanSpeLimCom, uniDelVar2.u)
     annotation (Line(points={{62,-54},{88,-54}}, color={0,0,127}));
   connect(uniDelVar2.y, conVar2.fanSpeLimCur) annotation (Line(points={{112,-54},
-          {130,-54},{130,-80},{30,-80},{30,-58},{38,-58}}, color={0,0,127}));
+          {130,-54},{130,-80},{30,-80},{30,-61},{38,-61}}, color={0,0,127}));
 
 annotation (experiment(StopTime=172800, Interval=60, Tolerance=1e-06),
   __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Controls/OBC/DemandFlexibility/FanSpeedLimiting/Validation/MultipleFanVariant1And2.mos"
