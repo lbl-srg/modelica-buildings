@@ -59,6 +59,8 @@ equation
 
   annotation (
     experiment(StopTime=3600, Tolerance=1e-06),
+    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Controls/OBC/DemandFlexibility/FanSpeedLimiting/Subsequences/Validation/Prioritization.mos"
+      "Simulate and plot"),
     Documentation(info="<html>
 <p>
 This model validates the block
@@ -112,6 +114,10 @@ but it is not enabled after <code>1800</code> s because it is disqualified.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Weiping Huang and Liam Cochrane:<br/>
+Added the Dymola command to simulate and plot.
+</li>
 <li>
 November 13, 2026, by Weiping Huang and Liam Cochrane:<br/>
 First implementation.

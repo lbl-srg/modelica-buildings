@@ -1,0 +1,2 @@
+simulateModel("Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Validation.LowerUpperBound", method="Cvode", tolerance=1e-06, stopTime=4200, resultFile="LowerUpperBound");
+createPlot(id=1, position={32, -21, 592, 253}, y={"lowUppBou.reach_lowUppBou[1]", "lowUppBou.reach_lowUppBou[2]"}, range={0.0, 4500.0, -0.2, 1.2000000000000002}, grid=true, colors={{28,108,200}, {28,108,200}}, timeUnit="s");

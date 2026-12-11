@@ -39,6 +39,8 @@ equation
 
   annotation (
     experiment(StopTime=4200, Tolerance=1e-06),
+    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Controls/OBC/DemandFlexibility/FanSpeedLimiting/Subsequences/Validation/LowerUpperBound.mos"
+      "Simulate and plot"),
     Documentation(info="<html>
 <p>
 This model validates the block
@@ -88,6 +90,10 @@ the actual switching times may differ slightly from those listed above.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Weiping Huang and Liam Cochrane:<br/>
+Added the Dymola command to simulate and plot.
+</li>
 <li>
 November 11, 2026, by Weiping Huang and Liam Cochrane:<br/>
 First implementation.
