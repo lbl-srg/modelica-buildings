@@ -30,21 +30,21 @@ algorithm
     I_nominal :=0;
   end if;
 
-  // Assumed the material is Copper
+  // Assumed the material is Aluminum
   if I_nominal < Al10.Amp then
-        cable := Al10;
+    cable := Al10;
   elseif I_nominal >= Al10.Amp and I_nominal < Al30.Amp then
-        cable := Al30;
+    cable := Al30;
   elseif I_nominal >= Al30.Amp and I_nominal < Al40.Amp then
-        cable := Al40;
+    cable := Al40;
   elseif I_nominal >= Al40.Amp and I_nominal < Al350.Amp then
-        cable := Al350;
+    cable := Al350;
   elseif I_nominal >= Al350.Amp and I_nominal < Al500.Amp then
-        cable := Al500;
+    cable := Al500;
   elseif I_nominal >= Al500.Amp and I_nominal < Al1000.Amp then
-        cable := Al1000;
+    cable := Al1000;
   elseif I_nominal >= Al1000.Amp and I_nominal < Al1500.Amp then
-        cable := Al1500;
+    cable := Al1500;
   else
     assert(I_nominal < Al1500.Amp,
 "Warning: In function Buildings.Electrical.Transmission.Functions.selectCable_med,
@@ -52,27 +52,16 @@ algorithm
   The selected cable will be undersized.",
   level=AssertionLevel.warning);
 
-        cable := Al10;
+    cable := Al1500;
   end if;
-annotation(Inline = true, Documentation(revisions="<html>
-<ul>
-<li>
-Sept 19, 2014, by Marco Bonvini:<br/>
-Added warning instead of print.
-</li>
-<li>
-June 3, 2014, by Marco Bonvini:<br/>
-Added User's guide.
-</li>
-</ul>
-</html>", info="<html>
+annotation(Inline = true, Documentation(info="<html>
 <p>
 This function selects the default cable for a medium voltage
 transmission line.
 </p>
 <p>
 The function takes as inputs the nominal voltage <i>V<sub>nominal</sub></i> and the
-nominal power <i>P<sub>nominal</sub></i>. It computes the maximum current current that
+nominal power <i>P<sub>nominal</sub></i>. It computes the maximum current that
 can flow through the cable as
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
@@ -83,9 +72,27 @@ where <i>S<sub>F</sub></i> is the safety factor. By default the safety factor is
 </p>
 <p>
 Using <i>I<sub>MAX</sub></i>, the function selects the smallest cable that has an ampacity
-higher than I<sub>MAX</sub>. The cables are selected from
+higher than <i>I<sub>MAX</sub></i>. The cables are selected from
 <a href=\"modelica://Buildings.Electrical.Transmission.MediumVoltageCables\">
 Buildings.Electrical.Transmission.MediumVoltageCables</a>.
 </p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Selected <code>Al1500</code> instead of <code>Al10</code> when
+<code>I_nominal</code> exceeds <code>Al1500.Amp</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4889\">Buildings, #4889</a>.
+</li>
+<li>
+Sept 19, 2014, by Marco Bonvini:<br/>
+Added warning instead of print.
+</li>
+<li>
+June 3, 2014, by Marco Bonvini:<br/>
+Added User's guide.
+</li>
+</ul>
 </html>"));
 end selectCable_med;

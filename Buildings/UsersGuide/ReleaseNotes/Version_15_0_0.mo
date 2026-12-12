@@ -184,6 +184,51 @@ have been <b style=\"color:blue\">improved</b> in a
                        This is for <a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2217\">IBPSA, issue 2217</a>.
     </td>
 </tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.DC.Sources</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.DC.Sources.WindTurbine
+    </td>
+    <td valign=\"top\">Changed the base class from
+                       <code>Buildings.Electrical.Interfaces.PartialWindTurbine</code> to
+                       <code>Buildings.Electrical.BaseClasses.WindTurbine.PartialWindTurbine</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4892\">Buildings, #4892</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.Transmission.Functions</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.Transmission.Functions.selectCable_low
+    </td>
+    <td valign=\"top\">Added the optional input <code>material</code> to support automatic
+                       selection of low-voltage aluminum cables. The default value <code>Cu</code>
+                       preserves the existing behavior.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4889\">Buildings, #4889</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.Transmission.LowVoltageCables</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.Transmission.LowVoltageCables.PvcAl120<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl120_ECM<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl150<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl16<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl16_ECM<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl25<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl25_ECM<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl35<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl35_ECM<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl50<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl70<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl70_ECM<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl75<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl95
+    </td>
+    <td valign=\"top\">Added ampacity values <code>Amp</code> based on IEC 60364-5-52
+                       Table B.52.4, Method C.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4889\">Buildings, #4889</a>.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.Examples.VAVReheat</b>
     </td>
 </tr>
@@ -459,6 +504,33 @@ have been <b style=\"color:blue\">improved</b> in a
 <b style=\"color:blue\">non-backward compatible</b> way:
 </p>
 <table class=\"releaseTable\" summary=\"summary\" border=\"1\" cellspacing=\"0\" cellpadding=\"2\" style=\"border-collapse:collapse;\">
+<tr><td colspan=\"2\"><b>Buildings.Electrical.Interfaces</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.Interfaces.PartialWindTurbine<br/>
+                       Buildings.Electrical.Interfaces.PartialWindTurbineBase
+    </td>
+    <td valign=\"top\">Removed the duplicate partial wind turbine classes in favor of
+                       <code>Buildings.Electrical.BaseClasses.WindTurbine.PartialWindTurbine</code>
+                       and <code>Buildings.Electrical.BaseClasses.WindTurbine.PartialWindTurbineBase</code>.
+                       This change is not backward compatible, and a conversion script is provided.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4892\">Buildings, #4892</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.PhaseSystems</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.PhaseSystems.ThreePhase_d<br/>
+                       Buildings.Electrical.PhaseSystems.ThreePhase_dq<br/>
+                       Buildings.Electrical.PhaseSystems.ThreePhase_dq0
+    </td>
+    <td valign=\"top\">Aligned <code>phaseVoltages</code>, <code>systemVoltage</code>, and
+                       <code>activePower</code> with the power-invariant Park transformation
+                       convention, and passed the full three-element voltage vector to
+                       <code>j</code> in <code>ThreePhase_dq0.phasePowers_vi</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4891\">Buildings, #4891</a>.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.Actuators.BaseClasses</b>
     </td>
 </tr>
@@ -545,6 +617,57 @@ The following <b style=\"color:red\">critical errors</b> have been fixed (i.e., 
 that can lead to wrong simulation results):
 </p>
 <table class=\"releaseTable\" summary=\"summary\" border=\"1\" cellspacing=\"0\" cellpadding=\"2\" style=\"border-collapse:collapse;\">
+<tr><td colspan=\"2\"><b>Buildings.Electrical.AC.OnePhase.Lines</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.AC.OnePhase.Lines.Line
+    </td>
+    <td valign=\"top\">Passed the single-conductor resistance <code>R</code> and inductance
+                       <code>L</code> directly to <code>line</code> instead of dividing by three.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4891\">Buildings, #4891</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.AC.ThreePhasesUnbalanced.Lines</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.AC.ThreePhasesUnbalanced.Lines.Line<br/>
+                       Buildings.Electrical.AC.ThreePhasesUnbalanced.Lines.Line_N
+    </td>
+    <td valign=\"top\">Passed the single-conductor resistance <code>R</code> and inductance
+                       <code>L</code> directly to each phase and neutral conductor instead
+                       of dividing by three.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4891\">Buildings, #4891</a>.
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.AC.ThreePhasesUnbalanced.Lines.TwoPortInductance_N
+    </td>
+    <td valign=\"top\">Assigned <code>Ln</code> instead of <code>L/3</code> to the neutral
+                       conductor inductance <code>phase4</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4890\">Buildings, #4890</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.Transmission.Functions</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.Transmission.Functions.selectCable_med
+    </td>
+    <td valign=\"top\">Selected the largest cable <code>Al1500</code> instead of the smallest
+                       cable <code>Al10</code> when the nominal current exceeds
+                       <code>Al1500.Amp</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4889\">Buildings, #4889</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.Transmission.LowVoltageCables</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.Transmission.LowVoltageCables.PvcAl16
+    </td>
+    <td valign=\"top\">Set the characteristic resistance <code>RCha</code> to the IEC 60228
+                       value at 20 &deg;C of <i>1.91 &times; 10<sup>-3</sup></i> &Omega;/m
+                       instead of the ECM value.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4889\">Buildings, #4889</a>.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.Actuators.Dampers</b>
     </td>
 </tr>
@@ -1992,6 +2115,70 @@ that do <b style=\"color:red\">not</b> lead to wrong simulation results, e.g.,
 units are wrong or errors in documentation):
 </p>
 <table class=\"releaseTable\" summary=\"summary\" border=\"1\" cellspacing=\"0\" cellpadding=\"2\" style=\"border-collapse:collapse;\">
+<tr><td colspan=\"2\"><b>Buildings.Electrical.AC.Interfaces</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.AC.Interfaces.PowerOutput
+    </td>
+    <td valign=\"top\">Changed the type of <code>apparent</code> from
+                       <code>Modelica.Units.SI.ReactivePower</code> to
+                       <code>Modelica.Units.SI.ApparentPower</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4893\">Buildings, #4893</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.AC.OnePhase.Interfaces</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.AC.OnePhase.Interfaces.Terminal_n
+    </td>
+    <td valign=\"top\">Corrected <code>defaultComponentName</code> from <code>term_p</code>
+                       to <code>term_n</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4893\">Buildings, #4893</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.AC.ThreePhasesBalanced.Interfaces</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.AC.ThreePhasesBalanced.Interfaces.Terminal_n
+    </td>
+    <td valign=\"top\">Corrected <code>defaultComponentName</code> from <code>term_p</code>
+                       to <code>term_n</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4893\">Buildings, #4893</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.DC.Lines</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.DC.Lines.Line
+    </td>
+    <td valign=\"top\">Clarified the single-conductor resistance convention in the
+                       documentation.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4891\">Buildings, #4891</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.Transmission.Functions</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.Transmission.Functions.R_AC_correction
+    </td>
+    <td valign=\"top\">Evaluated the copper correction table when <code>material</code> is
+                       neither <code>Al</code> nor <code>Cu</code> so that the fallback
+                       behavior matches the warning message.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4889\">Buildings, #4889</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Electrical.Transmission.LowVoltageCables</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Electrical.Transmission.LowVoltageCables.PvcAl16<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl25<br/>
+                       Buildings.Electrical.Transmission.LowVoltageCables.PvcAl35
+    </td>
+    <td valign=\"top\">Removed the erroneous <code>ECM type</code> label from the
+                       documentation of non-ECM cable records.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4889\">Buildings, #4889</a>.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.DXSystems.Cooling.WaterSource.Examples</b>
     </td>
 </tr>

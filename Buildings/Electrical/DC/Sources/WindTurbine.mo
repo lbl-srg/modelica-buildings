@@ -1,7 +1,7 @@
 within Buildings.Electrical.DC.Sources;
 model WindTurbine
   "Wind turbine with power output based on table as a function of wind speed"
-  extends Buildings.Electrical.Interfaces.PartialWindTurbine(
+  extends Buildings.Electrical.BaseClasses.WindTurbine.PartialWindTurbine(
     redeclare package PhaseSystem =
         Buildings.Electrical.PhaseSystems.TwoConductor,
     redeclare Buildings.Electrical.DC.Interfaces.Terminal_p terminal);
@@ -68,6 +68,13 @@ Below and above these wind speeds, the generated power is zero.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Changed base class from <code>Buildings.Electrical.Interfaces.PartialWindTurbine</code>
+to <code>Buildings.Electrical.BaseClasses.WindTurbine.PartialWindTurbine</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4892\">Buildings, #4892</a>.
+</li>
 <li>
 September 24, 2015 by Michael Wetter:<br/>
 Removed binding of <code>P_nominal</code> as
