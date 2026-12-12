@@ -111,6 +111,7 @@ model Load "Model of a load on a hydronic circuit"
             140,-50}})));
   Sources.Boundary_pT outAir(
     redeclare final package Medium = MediumAir,
+    final X={XAirEnt_nominal,1 - XAirEnt_nominal},
     nPorts=2)
     "Pressure boundary condition at coil outlet"
     annotation (Placement(
@@ -131,6 +132,7 @@ model Load "Model of a load on a hydronic circuit"
   HeatExchangers.WetCoilEffectivenessNTU coi(
     redeclare final package Medium1 = MediumLiq,
     redeclare final package Medium2 = MediumAir,
+    final allowFlowReversal2=false,
     final energyDynamics=energyDynamics,
     final m1_flow_nominal=mLiq_flow_nominal,
     final m2_flow_nominal=mAir_flow_nominal,
@@ -175,6 +177,7 @@ model Load "Model of a load on a hydronic circuit"
   HeatExchangers.WetCoilEffectivenessNTU coiNom(
     redeclare final package Medium1 = MediumLiq,
     redeclare final package Medium2 = MediumAir,
+    final allowFlowReversal2=false,
     final m1_flow_nominal=mLiq_flow_nominal,
     final m2_flow_nominal=mAir_flow_nominal,
     show_T=true,
@@ -502,24 +505,24 @@ equation
 This model represents a thermal load on a hydronic circuit,
 typically a terminal unit with recirculating air such as
 a fan coil unit.
-It takes the fraction of the design load  <code>u</code> as input 
+It takes the fraction of the design load  <code>u</code> as input
 and returns the control valve demand signal <code>yVal</code> as output.
-In steady-state conditions, the model provides zero load 
+In steady-state conditions, the model provides zero load
 for <code>u=0</code> and the design load for <code>u=1</code>.
-However, for a cooling load with condensation, the relationship between 
+However, for a cooling load with condensation, the relationship between
 <code>u</code> and the load is not linear.
 The main modeling assumptions are described below.
 </p>
 <ul>
 <li>
 The heat exchanger is modeled in steady-state by default
-(dynamics may be reintroduced with the parameter 
+(dynamics may be reintroduced with the parameter
 <code>energyDynamics</code>).
 </li>
 <li>
 No pressure drop is considered, neither on the load side, nor
 on the source side
-(the design pressure drop on the source side may be 
+(the design pressure drop on the source side may be
 reset with the parameter <code>dpLiq_nominal</code>).
 </li>
 <li>
@@ -530,6 +533,13 @@ The load is modulated by varying the supply temperature set point.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 8, 2026, by Antoine Gautier:<br/>
+Disabled flow reversal on the air side of the coil and set the outlet air boundary
+to the entering air composition.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4952\">#4952</a>.
+</li>
 <li>
 November 25, 2026, by Michael Wetter:<br/>
 Evaluated <code>cpAir_nominal</code> and <code>cpAirChg_nominal</code> at air temperatures instead of liquid temperatures, evaluated change-over liquid heat capacity and effectiveness at change-over conditions, and changed <code>phiAirEnt_nominal</code> from <code>MassFraction</code> to <code>Real</code>.<br/>
