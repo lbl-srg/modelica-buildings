@@ -56,7 +56,7 @@ while [[ "$1" != "" ]]; do
         exit 1
       fi
       ;;
-    --single-package )
+    --single-class )
       shift
       SINGLE_PACKAGE="$1"
       ;;
@@ -71,13 +71,13 @@ while [[ "$1" != "" ]]; do
       ;;
     * )
         echo "Invalid option: $1"
-        echo "Usage: checkandrun.sh --checksum [--local] [--skip] [--tool SIMULATOR] [--cover FRACTION_TEST_COVERAGE] [--single-package PACKAGE_NAME]"
+        echo "Usage: checkandrun.sh --checksum [--local] [--skip] [--tool SIMULATOR] [--cover FRACTION_TEST_COVERAGE] [--single-class PACKAGE_NAME]"
         echo "     --checksum triggers testing based on checksum verification (only method currently available, mandatory option)."
         echo "     --diffhead is to check that the current checksum matches the value from the last commit."
         echo "     --skip disables all simulations (use this option to simply update the checksums locally)."
         echo "     --tool allows specifying the Modelica tool to be used, defaulting to Dymola."
         echo "     --cover allows specifying the fraction of test coverage, defaulting to 1."
-        echo "     --single-package runs tests only for the specified package (e.g., Buildings.Templates.AirHandlersFans)."
+        echo "     --single-class runs tests only for the specified package (e.g., Buildings.Templates.AirHandlersFans)."
         exit 1
        ;;
   esac

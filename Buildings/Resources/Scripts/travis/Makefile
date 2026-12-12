@@ -15,7 +15,7 @@ ROOT = $(TRAVIS_BUILD_DIR)
 CMD = "(cd $(ROOT)/Buildings && \
 	  export PYTHONPATH=$(TRAVIS_BUILD_DIR)/Buildings/Resources/Python-Sources && \
 	  export BUILDINGSPY_SKIP_STATISTICS_VERIFICATION='$(BUILDINGSPY_SKIP_STATISTICS_VERIFICATION)' && \
-	  python3 ../bin/runUnitTests.py --batch --single-package $(PACKAGE) --tool dymola -n $(NPROC))"
+	  python3 ../bin/runUnitTests.py --batch --single-class $(PACKAGE) --tool dymola -n $(NPROC))"
 
 # Test whether all EnergyPlus validation files are up to date.
 # This targets searches all files `run.sh` and executes them.
@@ -64,7 +64,7 @@ test-openmodelica-cdl:
 	@echo "*** Running result verification of CDL with OpenModelica."
 	(cd $(ROOT)/Buildings && \
 	  export PYTHONPATH=$(TRAVIS_BUILD_DIR)/Buildings/Resources/Python-Sources && \
-	  python3 ../bin/runUnitTests.py --batch --single-package Buildings.Controls.OBC.CDL --tool openmodelica)
+	  python3 ../bin/runUnitTests.py --batch --single-class Buildings.Controls.OBC.CDL --tool openmodelica)
 	@echo "    Target $@ successful."
 
 
@@ -172,18 +172,18 @@ test-dymola:
 test-openmodelica:
 	(cd $(ROOT)/Buildings && \
 	  export PYTHONPATH=$(TRAVIS_BUILD_DIR)/Buildings/Resources/Python-Sources && \
-	  python3 ../bin/runUnitTests.py --batch --single-package $(PACKAGE) --tool openmodelica --skip-verification -n $(NPROC))
+	  python3 ../bin/runUnitTests.py --batch --single-class $(PACKAGE) --tool openmodelica --skip-verification -n $(NPROC))
 	@echo "    Target $@ successful."
 
 test-optimica:
 	(cd $(ROOT)/Buildings && \
 	  export PYTHONPATH=$(TRAVIS_BUILD_DIR)/Buildings/Resources/Python-Sources && \
-	  python3 ../bin/runUnitTests.py --batch --single-package $(PACKAGE) --tool optimica --skip-verification -n $(NPROC))
+	  python3 ../bin/runUnitTests.py --batch --single-class $(PACKAGE) --tool optimica --skip-verification -n $(NPROC))
 	@echo "    Target $@ successful."
 
 # Template testing configuration variable
 COVER_FLAG = $(if $(COVER),--cover $(COVER))
-PACKAGE_FLAG = $(if $(PACKAGE),--single-package $(PACKAGE))
+PACKAGE_FLAG = $(if $(PACKAGE),--single-class $(PACKAGE))
 
 test-templates-dymola:
 	(cd $(ROOT)/Buildings && ../Buildings/Resources/Scripts/travis/templates/checkandrun.sh --checksum $(PACKAGE_FLAG) --tool Dymola $(COVER_FLAG))
