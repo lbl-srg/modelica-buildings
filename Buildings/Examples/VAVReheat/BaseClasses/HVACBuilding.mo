@@ -129,9 +129,8 @@ equation
       points={{-70,10},{-56,10},{-56,11.4444},{-40.225,11.4444}},
       color={255,204,51},
       thickness=0.5));
-  connect(flo.TRooAir, hvac.TRoo) annotation (Line(points={{91.5217,61.6667},{
-          96,61.6667},{96,92},{-60,92},{-60,16.4444},{-48.75,16.4444}},
-                                                            color={0,0,127}));
+  connect(flo.TRooAir, hvac.TRoo) annotation (Line(points={{91.5217,60},{96,60},
+          {96,92},{-60,92},{-60,16.4444},{-48.75,16.4444}}, color={0,0,127}));
   connect(hvac.port_supAir[1], flo.portsSou[1]) annotation (Line(points={{42.275,
           19.2222},{46.3261,19.2222},{46.3261,49.3333}}, color={0,127,255}));
   connect(hvac.port_supAir[2], flo.portsEas[1]) annotation (Line(points={{42.275,

@@ -102,8 +102,8 @@ equation
           {-40,0},{-40,-54.2},{38,-54.2}}, color={255,127,0}));
   connect(conVar1.TChiSetCom, uniDelVar1.u)
     annotation (Line(points={{62,54},{88,54}}, color={0,0,127}));
-  connect(uniDelVar1.y, conVar1.TChiSetCur) annotation (Line(points={{112,54},
-          {130,54},{130,30},{30,30},{30,50},{38,50}}, color={0,0,127}));
+  connect(uniDelVar1.y, conVar1.TChiSetCur) annotation (Line(points={{112,54},{
+          130,54},{130,30},{30,30},{30,50},{38,50}},  color={0,0,127}));
   connect(conVar2.TChiSetCom, uniDelVar2.u)
     annotation (Line(points={{62,-54},{88,-54}}, color={0,0,127}));
   connect(uniDelVar2.y, conVar2.TChiSetCur) annotation (Line(points={{112,-54},

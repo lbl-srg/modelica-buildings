@@ -31,13 +31,13 @@ model Guideline36
       unit="K",
       displayUnit="degC") = 285.15) "Unoccupied heating setpoint for zone air"
     annotation (Placement(transformation(extent={{-180,60},{-160,80}})));
-  Controls.OBC.CDL.Integers.Sources.TimeTable           tabDemFleMod(
-    table=[0,1; 14,5; 16,2; 21,3; 23,1; 24,1],
+  Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable           tabDemFleMod(
+    table=[0,1; 5,5; 6,2; 8,3; 9.5,1; 15,5; 16,2; 18,3; 19.5,1; 24,1],
     timeScale=3600,
     period=86400)
     "A table of demand flexibility modes that repeat every day"
     annotation (Placement(transformation(extent={{-340,-100},{-320,-80}})));
-  Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller setChaConCoo(
+  Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller setChaConCoo(
     dTPre=0.5,
     dTShe=0.5,
     dTReb=0.5,
@@ -53,14 +53,14 @@ model Guideline36
     zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_2)
     "A zone temperature setpoint change controller for cooling"
     annotation (Placement(transformation(extent={{-220,-108},{-200,-72}})));
-  Controls.OBC.CDL.Discrete.UnitDelay delTZonSetCoo[numZon](samplePeriod=fill(
+  Buildings.Controls.OBC.CDL.Discrete.UnitDelay delTZonSetCoo[numZon](samplePeriod=fill(
         10, numZon), y_start=fill(273.15 + 20, numZon))
     "Emulates an external zone temperature setpoint controller that has a small delay of setpoint change after a new setpoint is received; used for cooling"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={-150,-90})));
-  Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller setChaConHea(
+  Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller setChaConHea(
     dTPre=0.5,
     dTShe=0.5,
     dTReb=0.5,
@@ -76,21 +76,60 @@ model Guideline36
     zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_2)
     "A zone temperature setpoint change controller for heating"
     annotation (Placement(transformation(extent={{-220,-28},{-200,8}})));
-  Controls.OBC.CDL.Discrete.UnitDelay delTZonSetHea[numZon](samplePeriod=fill(
+  Buildings.Controls.OBC.CDL.Discrete.UnitDelay delTZonSetHea[numZon](samplePeriod=fill(
         10, numZon), y_start=fill(273.15 + 20, numZon))
     "Emulates an external zone temperature setpoint controller that has a small delay of setpoint change after a new setpoint is received; used for heating"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={-150,-10})));
-  Controls.OBC.CDL.Logical.Sources.Constant zonQuaFla[numZon](k=fill(true,
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant zonQuaFla[numZon](k=fill(true,
         numZon)) "Zone qualification flag"
     annotation (Placement(transformation(extent={{-340,-20},{-320,0}})));
-  Modelica.Blocks.Sources.RealExpression totThePowHea(y=hvac.heaCoi.Q2_flow +
-        hvac.VAVBox[1].terHea.Q2_flow + hvac.VAVBox[2].terHea.Q2_flow + hvac.VAVBox[
-        3].terHea.Q2_flow + hvac.VAVBox[4].terHea.Q2_flow + hvac.VAVBox[5].terHea.Q2_flow)
-    "Total heating thermal power"
-    annotation (Placement(transformation(extent={{-60,-120},{-40,-100}})));
+  Modelica.Blocks.Sources.RealExpression QHeaTot_flow(y=QHeaCoi_flow.y +
+        QHeaTer_flow.y) "Total heat flow"
+    annotation (Placement(transformation(extent={{80,-120},{100,-100}})));
+  Modelica.Blocks.Sources.RealExpression QHeaCoi_flow(y=hvac.heaCoi.Q2_flow)
+    "Heat flow at the heating coil (positive during normal heating when heat leaves the heating coil and enters the air stream)"
+    annotation (Placement(transformation(extent={{-80,-120},{-60,-100}})));
+  Modelica.Blocks.Sources.RealExpression QCooCoi_flow(y=hvac.cooCoi.Q2_flow)
+    "Heat flow at the cooling coil (negative during normal cooling when heat leaves the air stream and enters the cooling coil)"
+    annotation (Placement(transformation(extent={{-20,-120},{0,-100}})));
+  Modelica.Blocks.Sources.RealExpression QHeaTer_flow(y=hvac.VAVBox[1].terHea.Q2_flow
+         + hvac.VAVBox[2].terHea.Q2_flow + hvac.VAVBox[3].terHea.Q2_flow + hvac.VAVBox[
+        4].terHea.Q2_flow + hvac.VAVBox[5].terHea.Q2_flow)
+    "Heat flow at the heating units of all terminal boxes combined (positive during normal heating when heat leaves the heating units of terminal boxes and enters the air stream)"
+    annotation (Placement(transformation(extent={{40,-120},{60,-100}})));
+  Modelica.Blocks.Sources.RealExpression COPHeaCoi(y=(weaDat.weaBus.TDryBul - 273.15)
+        *0.05 + 3)
+    "The coefficient of performance of the heating equipment, such as a heat pump, that serves the heating coil "
+    annotation (Placement(transformation(extent={{-80,-140},{-60,-120}})));
+  Modelica.Blocks.Sources.RealExpression COPCooCoi(y=-(weaDat.weaBus.TDryBul - 273.15)
+        *0.05 + 4.5)
+    "The coefficient of performance of the cooling equipment, such as a chiller, that serves the cooling coil "
+    annotation (Placement(transformation(extent={{-20,-140},{0,-120}})));
+  Modelica.Blocks.Sources.RealExpression COPHeaTer(y=(weaDat.weaBus.TDryBul - 273.15)
+        *0.05 + 2.5)
+    "The coefficient of performance of the heating equipment, such as a heat pump, that serves the heating units inside the terminal boxes"
+    annotation (Placement(transformation(extent={{40,-140},{60,-120}})));
+  Modelica.Blocks.Sources.RealExpression PEleHeaCoi(y=max(QHeaCoi_flow.y/
+        COPHeaCoi.y, 0))
+    "The electricity consumption of the heating equipment, such as a heat pump, that serves the heating coil "
+    annotation (Placement(transformation(extent={{-80,-160},{-60,-140}})));
+  Modelica.Blocks.Sources.RealExpression PEleCooCoi(y=max(-QCooCoi_flow.y/
+        COPCooCoi.y, 0))
+    "The electricity consumption of the cooling equipment, such as a chiller, that serves the cooling coil "
+    annotation (Placement(transformation(extent={{-20,-160},{0,-140}})));
+  Modelica.Blocks.Sources.RealExpression PEleHeaTer(y=max(QHeaTer_flow.y/
+        COPHeaTer.y, 0))
+    "The electricity consumption of the heating equipment, such as a heat pump, that serves the heating units inside the terminal boxes"
+    annotation (Placement(transformation(extent={{40,-160},{60,-140}})));
+  Modelica.Blocks.Sources.RealExpression PEleHeaTot(y=PEleHeaCoi.y + PEleHeaTer.y)
+    "Total heating electricity consumption"
+    annotation (Placement(transformation(extent={{80,-140},{100,-120}})));
+  Modelica.Blocks.Sources.RealExpression PEleTot(y=PEleHeaTot.y + PEleCooCoi.y)
+    "Total electricity consumption from both heating and cooling"
+    annotation (Placement(transformation(extent={{80,-160},{100,-140}})));
 equation
   connect(TUnoHeaSet.y, hvac.TUnoHeaSet) annotation (Line(points={{-158,70},{-100,
           70},{-100,-0.222222},{-51.5,-0.222222}},     color={0,0,127}));
@@ -137,52 +176,82 @@ equation
   annotation (
     Documentation(info="<html>
 <p>
-This model consist of an HVAC system, a building envelope model and a model
-for air flow through building leakage and through open doors.
+This model demonstrates the closed-loop interaction between two zone temperature
+setpoint change controllers, an air-side HVAC system, and a five-zone building.
+The air-side system and building are based on
+<a href=\"modelica://Buildings.Examples.VAVReheat.Guideline36\">
+Buildings.Examples.VAVReheat.Guideline36</a>.
+This documentation therefore focuses on the additional demand flexibility
+controls and their connections to the HVAC system and building.
+</p>
+<h4>Zone setpoint controllers and feedback</h4>
+<p>
+The heating controller <code>setChaConHea</code> and cooling controller
+<code>setChaConCoo</code>, both instances of
+<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller\">
+Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Controller</a>,
+adjust the occupied heating and cooling setpoints of all five zones. Their
+outputs are connected directly to the HVAC inputs <code>hvac.TOccHeaSet</code>
+and <code>hvac.TOccCooSet</code>. Measured zone air temperatures from the
+building and the zone-group occupancy signal from the Guideline&nbsp;36 controls
+are returned to both controllers. Because <code>occStaInt = true</code>, these
+controllers adjust setpoints only when the zone group is occupied. The
+unoccupied heating and cooling setpoints remain fixed at 12&nbsp;&deg;C and
+30&nbsp;&deg;C, respectively.
 </p>
 <p>
-The HVAC system is a variable air volume (VAV) flow system with economizer
-and a heating and cooling coil in the air handler unit. There is also a
-reheat coil and an air damper in each of the five zone inlet branches.
+The commanded setpoints also pass through unit delays with a sampling period of
+10&nbsp;s. The delayed values provide the current setpoint feedback
+<code>TCurZonSet</code>, emulating external zone setpoint controllers and closing
+the feedback paths used by the demand flexibility controllers. All zones are
+marked as qualified, but occupancy, temperature-difference, prioritization, and
+setpoint-limit conditions still determine when a zone can be adjusted.
+</p>
+<h4>Scheduled setpoint adjustments</h4>
+<p>
+A daily schedule requests preheating from 5:00 to 6:00, load shed from 6:00 to
+8:00 and from 16:00 to 18:00, and load rebound from 8:00 to 9:30 and from 18:00
+to 19:30. Default operation is requested at other times. The early preheating
+request does not directly increase the occupied heating setpoint because
+occupancy does not start until 6:00.
 </p>
 <p>
-See the model
-<a href=\"modelica://Buildings.Examples.VAVReheat.BaseClasses.PartialHVAC\">
-Buildings.Examples.VAVReheat.BaseClasses.PartialHVAC</a>
-for a description of the HVAC system,
-and see the model
-<a href=\"modelica://Buildings.Examples.VAVReheat.BaseClasses.Floor\">
-Buildings.Examples.VAVReheat.BaseClasses.Floor</a>
-for a description of the building envelope.
+Both controllers use control Variant&nbsp;2 and make incremental changes every
+300&nbsp;s without using a building electricity demand target. The default
+heating and cooling setpoints are 20&nbsp;&deg;C and 24&nbsp;&deg;C,
+respectively. During load shed, the heating setpoint is lowered toward
+16&nbsp;&deg;C and the cooling setpoint is raised toward 28&nbsp;&deg;C, in
+0.5&nbsp;K steps. This widens the zone temperature deadband and reduces heating
+and cooling demand. During load rebound, the setpoints move back toward their
+default values in 0.5&nbsp;K steps; in default mode, they return directly to
+those values. With <code>nSel = 1</code>, each controller selects one eligible
+zone for adjustment at a time, prioritizing the zone whose measured temperature
+is closest to its delayed setpoint.
+</p>
+<h4>Interaction with the HVAC system and building</h4>
+<p>
+The Guideline&nbsp;36 operation-mode logic selects between the occupied
+setpoints from the demand flexibility controllers and the fixed unoccupied
+setpoints. During occupied operation, the adjusted setpoints change the terminal
+unit requests for airflow and reheat. The resulting zone temperature and static
+pressure reset requests also influence the AHU supply fan and coil controls.
+The HVAC response changes the delivered heating and cooling, the zone air
+temperatures, and consequently the temperatures used by the demand flexibility
+controllers for subsequent eligibility and prioritization decisions.
 </p>
 <p>
-The control is based on ASHRAE Guideline 36, and implemented
-using the sequences from the library
-<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36\">
-Buildings.Controls.OBC.ASHRAE.G36</a> for
-multi-zone VAV systems with economizer. The schematic diagram of the HVAC and control
-sequence is shown in the figure below.
-</p>
-<p align=\"center\">
-<img alt=\"image\" src=\"modelica://Buildings/Resources/Images/Examples/VAVReheat/vavControlSchematics.png\" border=\"1\"/>
-</p>
-<p>
-A similar model but with a different control sequence can be found in
-<a href=\"modelica://Buildings.Examples.VAVReheat.ASHRAE2006\">
-Buildings.Examples.VAVReheat.ASHRAE2006</a>.
-Note that this model, because of the frequent time sampling,
-has longer computing time than
-<a href=\"modelica://Buildings.Examples.VAVReheat.ASHRAE2006\">
-Buildings.Examples.VAVReheat.ASHRAE2006</a>.
-The reason is that the time integrator cannot make large steps
-because it needs to set a time step each time the control samples
-its input.
+The model calculates heating, cooling, and total electricity use so that the
+system response can be evaluated. These calculated electricity demands are for
+postprocessing and do not affect the setpoint changes in Variant&nbsp;2.
 </p>
 </html>", revisions="<html>
 <ul>
 <li>
-May 31, 2022, by Jianjun Hu:<br/>
-First implementation.
+December 09, 2026, by Weiping Huang:<br/>
+Copied the model from
+<a href=\"modelica://Buildings.Examples.VAVReheat.Guideline36\">
+Buildings.Examples.VAVReheat.Guideline36</a> and added two zone temperature setpoint
+change controllers for the closed-loop simulation.
 </li>
 </ul>
 </html>"),
@@ -195,5 +264,5 @@ First implementation.
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
     Icon(coordinateSystem(extent={{-100,-100},{100,100}})),
-    Diagram(coordinateSystem(extent={{-360,-140},{120,120}})));
+    Diagram(coordinateSystem(extent={{-360,-160},{120,120}})));
 end Guideline36;
