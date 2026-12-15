@@ -13,10 +13,9 @@ model IndirectDry
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = MediumW,
     final dp1_nominal(displayUnit="Pa") = 200,
-    dpInlFil_nominal(displayUnit="Pa") = 20,
-    dpMoiEli_nominal(displayUnit="Pa") = 25,
-    dpPle_nominal(displayUnit="Pa") = 10,
+    dpMis_nominal(displayUnit="Pa") = 45,
     final m1_flow_nominal=m1_flow_nominal,
+    dpRec_nominal(displayUnit="Pa") = 20000,
     final padAre=0.6,
     redeclare
       Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.EnergyPlus

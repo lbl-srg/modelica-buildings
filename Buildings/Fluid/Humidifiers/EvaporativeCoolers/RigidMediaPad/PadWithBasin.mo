@@ -7,6 +7,8 @@ model PadWithBasin "Rigid media pad and sink for blowdown"
   parameter Modelica.Units.SI.Height level_target(min=0, max=height) "Target water level in the tank";
   parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
     "Make up water mass flow nominal";
+  parameter Modelica.Units.SI.Pressure dpRec_nominal
+    "Nominal pressure drop of the recirculation loop";
   parameter Real cycCon
     "Cycle of concentration for blowdown";
   replaceable package MediumRecWat =
@@ -33,6 +35,7 @@ model PadWithBasin "Rigid media pad and sink for blowdown"
     crossArea=crossArea,
     level_target=level_target,
     mMakUp_flow_nominal=mMakUp_flow_nominal,
+    dpRec_nominal=dpRec_nominal,
     cycCon=cycCon,
     redeclare package MediumRecWat = MediumRecWat,
     perRecPum=perRecPum)

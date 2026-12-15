@@ -6,6 +6,7 @@ model WaterBasin "Water basin"
     crossArea=2,
     level_target=0.15,
     mMakUp_flow_nominal=0.5,
+    dpRec_nominal(displayUnit="Pa") = 20000,
     cycCon=4,
       redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
       perRecPum) "Water basin"

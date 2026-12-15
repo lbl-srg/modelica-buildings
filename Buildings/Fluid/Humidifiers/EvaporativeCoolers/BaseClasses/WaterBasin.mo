@@ -6,6 +6,8 @@ model WaterBasin "Water basin"
   parameter Modelica.Units.SI.Height level_target(min=0, max=height) "Target water level in the tank";
   parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
     "Make up water mass flow nominal";
+  parameter Modelica.Units.SI.Pressure dpRec_nominal
+    "Nominal pressure drop of the recirculation loop";
   final parameter Modelica.Units.SI.MassFlowRate mRec_flow_nominal=if perRecPum.havePressureCurve
        then perRecPum.V_flow_max*rhoRecWat_default else 2
     "Recirculation water mass flow nominal";
@@ -35,10 +37,11 @@ model WaterBasin "Water basin"
     constrainedby Buildings.Fluid.Movers.Data.Generic
     "Performance record for the recirculation pump" annotation (
       choicesAllMatching=true, Placement(transformation(extent={{-60,40},{-40,60}})));
-  FixedResistances.PressureDrop preDro(
+  FixedResistances.PressureDrop preDroRec(
     redeclare package Medium = MediumRecWat,
     m_flow_nominal=mRec_flow_nominal,
-    dp_nominal=20000) "Pressure drop" annotation (Placement(transformation(
+    dp_nominal=dpRec_nominal) "Pressure drop of the recirculation loop"
+    annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
         origin={-10,-30})));
@@ -141,8 +144,8 @@ protected
 equation
   connect(tan.ports[1], mov.port_a) annotation (Line(points={{-41.3333,-50},{-41.3333,
           -60},{-70,-60},{-70,-30}},    color={0,127,255}));
-  connect(preDro.port_b, tan.ports[2]) annotation (Line(points={{-10,-40},{-10,-52},
-          {-40,-52},{-40,-50}}, color={0,127,255}));
+  connect(preDroRec.port_b, tan.ports[2]) annotation (Line(points={{-10,-40},{-10,
+          -52},{-40,-52},{-40,-50}}, color={0,127,255}));
   connect(MakUpWat.ports[1], tan.ports[3]) annotation (Line(points={{60,-60},{-38.6667,
           -60},{-38.6667,-50}},   color={0,127,255}));
   connect(gai.y,MakUpWat. m_flow_in)
@@ -170,7 +173,7 @@ equation
           100},{-10,100},{-10,80}},              color={0,127,255}));
   connect(junBloDow.port_2,junEva. port_1)
     annotation (Line(points={{-10,60},{-10,40}},   color={0,127,255}));
-  connect(junEva.port_2, preDro.port_a)
+  connect(junEva.port_2, preDroRec.port_a)
     annotation (Line(points={{-10,20},{-10,-20}}, color={0,127,255}));
   connect(gai.y, mMakUp_flow) annotation (Line(points={{62,-90},{90,-90},{90,-10},
           {120,-10}},  color={0,0,127}));

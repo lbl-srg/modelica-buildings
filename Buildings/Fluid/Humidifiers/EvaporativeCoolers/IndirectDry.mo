@@ -20,14 +20,12 @@ model IndirectDry "Indirect dry evaporative cooler"
       choice(redeclare package Medium = Buildings.Media.Air "Moist air")));
   parameter Modelica.Units.SI.Pressure dp1_nominal
     "Nominal heat exchanger pressure drop of medium flow to be cooled";
-  parameter Modelica.Units.SI.Pressure dpInlFil_nominal
-    "Nominal  pressure drop of the inlet filter";
-  parameter Modelica.Units.SI.Pressure dpMoiEli_nominal
-    "Nominal  pressure drop of the moisture eliminator";
-  parameter Modelica.Units.SI.Pressure dpPle_nominal
-    "Nominal  pressure drop of the plenum due to the air flow turn";
+  parameter Modelica.Units.SI.Pressure dpMis_nominal
+    "Nominal pressure drop of miscellaneous system components";
   parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal
     "Nominal heat exchanger mass flow rate of medium to be cooled";
+  parameter Modelica.Units.SI.Pressure dpRec_nominal
+    "Nominal pressure drop of the recirculation loop";
   final parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=perPad.v_nominal
       *padAre*MediumA.dStp
     "Nominal heat exchanger mass flow rate of medium rejected to outdoor air";
@@ -87,7 +85,7 @@ model IndirectDry "Indirect dry evaporative cooler"
         transformation(extent={{-130,-40},{-90,0}}),    iconTransformation(
       extent={{20,-60},{40,-40}})));
 protected
-  Buildings.Fluid.Sources.Outside sou(redeclare final package Medium = MediumA, final nPorts=1)
+  Buildings.Fluid.Sources.Outside sou(redeclare final package Medium = MediumA, nPorts=1)
     "Source for secondary airflow" annotation (Placement(transformation(
         origin={-30,-20},
         extent={{10,-10},{-10,10}},
@@ -102,23 +100,12 @@ protected
     per=perFan,
     addPowerToMedium=false)
     annotation (Placement(transformation(extent={{160,-90},{180,-70}})));
-  Buildings.Fluid.FixedResistances.PressureDrop inlFil(redeclare package Medium = MediumA,
-      m_flow_nominal=m2_flow_nominal,
-    n=1.8,
-    dp_nominal=dpInlFil_nominal) "Inlet filter"
-    annotation (Placement(transformation(extent={{0,-30},{20,-10}})));
-  Buildings.Fluid.FixedResistances.PressureDrop moiEli(
+  Buildings.Fluid.FixedResistances.PressureDrop preDroMis(
     redeclare package Medium = MediumA,
     m_flow_nominal=m2_flow_nominal,
-    n=1.8,
-    dp_nominal=dpMoiEli_nominal) "Moisture eliminator"
+    dp_nominal=dpMis_nominal)
+    "Pressure drop of miscellaneous system components"
     annotation (Placement(transformation(extent={{140,-30},{160,-10}})));
-  Buildings.Fluid.FixedResistances.PressureDrop ple(
-    redeclare package Medium = MediumA,
-    m_flow_nominal=m2_flow_nominal,
-    n=1.7,
-    dp_nominal=dpPle_nominal) "Plenum"
-    annotation (Placement(transformation(extent={{180,-30},{200,-10}})));
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin padWitBas(
     redeclare final package Medium = MediumA,
     final padAre=padAre,
@@ -131,6 +118,7 @@ protected
     crossArea=crossArea,
     level_target=level_target,
     mMakUp_flow_nominal=mMakUp_flow_nominal,
+    dpRec_nominal=dpRec_nominal,
     cycCon=cycCon,
     redeclare package MediumRecWat = MediumRecWat,
     perRecPum=perRecPum)
@@ -177,18 +165,13 @@ equation
           {240,80}}, color={0,127,255}));
   connect(hex.port_b2, fan.port_a) annotation (Line(points={{60,74},{40,74},{40,
           -80},{160,-80}}, color={0,127,255}));
-  connect(sou.ports[1], inlFil.port_a)
-    annotation (Line(points={{-20,-20},{0,-20}},   color={0,127,255}));
-  connect(moiEli.port_b, ple.port_a)
-    annotation (Line(points={{160,-20},{180,-20}},
-                                                 color={0,127,255}));
-  connect(ple.port_b, hex.port_a2) annotation (Line(points={{200,-20},{220,-20},
-          {220,74},{80,74}},color={0,127,255}));
-  connect(inlFil.port_b, padWitBas.port_a)
-    annotation (Line(points={{20,-20},{80,-20}},   color={0,127,255}));
-  connect(padWitBas.port_b, moiEli.port_a)
+  connect(padWitBas.port_b, preDroMis.port_a)
     annotation (Line(points={{100,-20},{140,-20}},
                                                 color={0,127,255}));
+  connect(sou.ports[1], padWitBas.port_a)
+    annotation (Line(points={{-20,-20},{80,-20}}, color={0,127,255}));
+  connect(preDroMis.port_b, hex.port_a2) annotation (Line(points={{160,-20},{220,
+          -20},{220,74},{80,74}}, color={0,127,255}));
 annotation (defaultComponentName="indDryEva",
 Documentation(info="<html>
 <p>
