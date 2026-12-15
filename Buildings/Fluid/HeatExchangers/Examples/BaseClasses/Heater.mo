@@ -47,11 +47,12 @@ partial model Heater "Base class for example model for the heater and cooler"
     startTime=7*3600,
     y(final unit="K", displayUnit="degC")) "Setpoint for room temperature"
     annotation (Placement(transformation(extent={{-90,20},{-70,40}})));
-  Controls.Continuous.LimPID conPI(
+  Buildings.Controls.OBC.CDL.Reals.PID conPI(
     k=1,
     yMax=1,
     yMin=0,
-    Ti=120) "Controller"
+    Ti= 1200)
+    "Controller"
     annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
   Modelica.Blocks.Sources.Constant mFan_flow(k=m_flow_nominal)
     "Mass flow rate of the fan"
@@ -128,8 +129,14 @@ The instance <code>bou</code> is required to set a reference pressure
 for system models in which the fluid is modelled as an incompressible fluid,
 and it also is required to account for a variation of density of the fluid.
 </p>
-</html>", revisions="<html>
+</html>", revisions= "<html>
 <ul>
+<li>
+December 2, 2026, by Michael Wetter:<br/>
+Replaced controller with <code>Buildings.Controls.OBC.CDL.Reals.PID</code> and tuned integral time.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 May 15, 2019, by Jianjun Hu:<br/>
 Replaced fluid source. This is for

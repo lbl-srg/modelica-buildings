@@ -6,30 +6,37 @@ function speedShift "Interpolates value between two speeds"
   input Real speSet[:] "Array of standard compressor speeds";
   //y1, y2 in cubic Hermite function
   input Real u[:] "Array to be interpolated";
+  input Boolean includeOrigin=true
+    "Set to false to omit (0, 0) from interpolation support points";
   output Real y "Interpolated value";
 protected
-  Integer n= size(u,1)+1 "Number of elements in modified array";
-  Real derv[n] "deriative";
+  Integer n=if includeOrigin then size(u, 1) + 1 else size(u, 1)
+    "Number of elements in modified array";
+  Real derv[n] "Derivative";
   Integer i=1 "Integer to select data interval";
-  Real modSpeSet[n] "Speed set with origin";
-  Real modU[n];
+  Real modSpeSet[n] "Speed set";
+  Real modU[n] "Values at speed set";
 algorithm
+  if (not includeOrigin) and size(u, 1) == 1 then
+    y := u[1];
+  else
     //y1d, y2d in cubic Hermite function
-    modSpeSet:= cat(1, {0.00}, speSet);
-    modU     := cat(1, {0.00}, u);
+    modSpeSet := if includeOrigin then cat(1, {0.00}, speSet) else speSet;
+    modU      := if includeOrigin then cat(1, {0.00}, u) else u;
     //Derivatives at standard speeds
-    derv     := Buildings.Utilities.Math.Functions.splineDerivatives(
+    derv      := Buildings.Utilities.Math.Functions.splineDerivatives(
                    x=modSpeSet,
                    y=modU,
-                   ensureMonotonicity=Buildings.Utilities.Math.Functions.isMonotonic(x=modU,
-                                                                                     strict=false));
+                   ensureMonotonicity=Buildings.Utilities.Math.Functions.isMonotonic(
+                     x=modU,
+                     strict=false));
     //locate the range between which compressor operates
     for j in 1:size(modSpeSet, 1) - 1 loop
       if spe > modSpeSet[j] then
-        i :=j;
+        i := j;
       end if;
     end for;
-    y :=Buildings.Utilities.Math.Functions.cubicHermiteLinearExtrapolation(
+    y := Buildings.Utilities.Math.Functions.cubicHermiteLinearExtrapolation(
       x=spe,
       x1=modSpeSet[i],
       x2=modSpeSet[i + 1],
@@ -37,6 +44,7 @@ algorithm
       y2=modU[i + 1],
       y1d=derv[i],
       y2d=derv[i + 1]);
+  end if;
   annotation (smoothOrder=1,
 Documentation(info="<html>
 <p>
@@ -48,6 +56,13 @@ the origin is added to the modified arrays.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Added optional input <code>includeOrigin</code> so intensive quantities such as
+<code>EIR</code> and <code>UAcp</code> are not interpolated toward zero at zero speed.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 August 24, 2012, by Michael Wetter:<br/>
 Moved function from

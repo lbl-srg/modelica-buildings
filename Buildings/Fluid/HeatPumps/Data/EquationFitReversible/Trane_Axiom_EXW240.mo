@@ -4,8 +4,8 @@ record Trane_Axiom_EXW240 =
     dpHeaSou_nominal = 33530,
     dpHeaLoa_nominal = 32460,
     hea(
-      TRefLoa = 53 + 273.15,
-      TRefSou = 18 + 273.15,
+      TRefLoa = 283.15,
+      TRefSou = 283.15,
       Q_flow = 77000.00,
       P = 18000,
       mSou_flow = 1.893,
@@ -13,8 +13,8 @@ record Trane_Axiom_EXW240 =
       coeQ = {-4.23,-1.24,6.28,0.01,0.08},
       coeP = {-5.55,5.08,1.01,-0.04,0.00}),
     coo(
-      TRefSou = 28 + 273.15,
-      TRefLoa =  12 + 273.15,
+      TRefSou = 283.15,
+      TRefLoa = 283.15,
       Q_flow = -55680.00,
       P = 14244.44,
       coeQ = {-5.79235417,9.83800467,-3.19795605,0.32498894,0.043752306918433},
@@ -42,6 +42,12 @@ catalog data.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected normalization reference temperatures <code>TRefLoa</code> and <code>TRefSou</code> to <i>283.15</i>&nbsp;K to match the Tang (2005) equation-fit coefficients.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 September 16, 2019 by Michael Wetter:<br/>
 Refactored implementation.

@@ -58,21 +58,21 @@ algorithm
   // ********** Rb and Ra from multipole **********
   // Help variables
   RCondPipe :=Modelica.Math.log((rTub + eTub)/rTub)/(2*Modelica.Constants.pi*hSeg*kTub);
-  beta :=2*Modelica.Constants.pi*kFil*RCondPipe;
+  beta :=2*Modelica.Constants.pi*kFil*RCondPipe*hSeg;
   sigma :=(kFil - kSoi)/(kFil + kSoi);
   R_1delta_LS :=1/(2*Modelica.Constants.pi*kFil)*(log(rBor/(rTub + eTub)) + log(rBor/(2*xC)) +
     sigma*log(rBor^4/(rBor^4 - xC^4)));
   R_1delta_MP :=R_1delta_LS - 1/(2*Modelica.Constants.pi*kFil)*((rTub + eTub)^2/
     (4*xC^2)*(1 - sigma*4*xC^4/(rBor^4 - xC^4))^2)/((1 + beta)/(1 - beta) + (
     rTub + eTub)^2/(4*xC^2)*(1 + sigma*16*xC^4*rBor^4/(rBor^4 - xC^4)^2));
-  Ra_LS      :=1/(Modelica.Constants.pi*kFil)*(log(2*xC/rTub) + sigma*log((
+  Ra_LS      :=1/(Modelica.Constants.pi*kFil)*(log(2*xC/(rTub + eTub)) + sigma*log((
     rBor^2 + xC^2)/(rBor^2 - xC^2)));
 
   //Rb and Ra
   Rb :=R_1delta_MP/2;
-  Ra :=Ra_LS - 1/(Modelica.Constants.pi*kFil)*(rTub^2/(4*xC^2)*(1 + sigma*
-    4*rBor^4*xC^2/(rBor^4 - xC^4))/((1 + beta)/(1 - beta) - rTub^2/(4*xC^2) +
-    sigma*2*rTub^2*rBor^2*(rBor^4 + xC^4)/(rBor^4 - xC^4)^2));
+  Ra :=Ra_LS - 1/(Modelica.Constants.pi*kFil)*((rTub + eTub)^2/(4*xC^2)*(1 + sigma*
+    4*rBor^2*xC^2/(rBor^4 - xC^4))^2/((1 + beta)/(1 - beta) - (rTub + eTub)^2/(4*xC^2) +
+    sigma*2*(rTub + eTub)^2*rBor^2*(rBor^4 + xC^4)/(rBor^4 - xC^4)^2));
 
   //Conversion of Rb (resp. Ra) to Rg (resp. Rar) of Bauer:
   Rg  :=2*Rb/hSeg;
@@ -236,6 +236,15 @@ International Journal Of Energy Research, 35:312&ndash;320, 2011.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Multiplied <code>RCondPipe</code> by <code>hSeg</code> so <code>beta</code> is
+dimensionless, used outer pipe radius <code>rTub + eTub</code> in
+<code>Ra_LS</code> and <code>Ra</code>, and corrected the first-order multipole
+numerator in <code>Ra</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 January 21, 2015 by Michael Wetter:<br/>
 Fixed bug in <code>beta</code> being used before it was assigned.

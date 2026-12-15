@@ -58,7 +58,7 @@ model InjectionThreeWay "Injection circuit with three-way valve"
     final portFlowDirection_2=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
          else Modelica.Fluid.Types.PortFlowDirection.Leaving,
     final portFlowDirection_3=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
-         else Modelica.Fluid.Types.PortFlowDirection.Leaving,
+         else Modelica.Fluid.Types.PortFlowDirection.Entering,
     final m_flow_nominal=m2_flow_nominal .* {1,-1,1},
     final dp_nominal=fill(0, 3))
     "Junction"
@@ -466,7 +466,7 @@ Balancing requirement
 </td>
 <td valign=\"top\">
 The three-way valve should be fully open at design conditions.<br/>
-<code>dpBal3_nominal=dp1_nominal-dpValve_nominal</code>
+<code>dpBal1_nominal=dp1_nominal-dpValve_nominal</code>
 for the primary design flow rate
 <i>m&#775;<sub>1, design</sub> = m&#775;<sub>2, design</sub> *
 (T<sub>2, sup, design</sub> - T<sub>2, ret, design</sub>) /
@@ -508,6 +508,12 @@ for a numerical illustration of those effects.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected <code>junBypSup.portFlowDirection_3</code> to <code>Entering</code> when <code>allowFlowReversal=false</code> and corrected balancing parameter name in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

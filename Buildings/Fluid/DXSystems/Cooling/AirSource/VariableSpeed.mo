@@ -14,7 +14,7 @@ model VariableSpeed "Variable speed DX cooling coil"
 
   parameter Real minSpeRat(
     final min=0,
-    final max=1)
+    final max=1)=datCoi.minSpeRat
     "Minimum speed ratio";
 
   parameter Real speRatDeaBan= 0.05
@@ -29,8 +29,8 @@ model VariableSpeed "Variable speed DX cooling coil"
 
 protected
   Modelica.Blocks.Logical.Hysteresis deaBan(
-    final uLow=minSpeRat - speRatDeaBan/2,
-    final uHigh=minSpeRat + speRatDeaBan/2)
+    final uLow=max(1E-4, minSpeRat - speRatDeaBan/2),
+    final uHigh=max(2E-4, minSpeRat + speRatDeaBan/2))
     "Speed ratio deadband"
     annotation (Placement(transformation(extent={{-64,64},{-52,76}})));
 
@@ -78,6 +78,13 @@ for an explanation of the model.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Set default value <code>minSpeRat=datCoi.minSpeRat</code> and bounded hysteresis
+thresholds above zero so the coil switches off at zero speed.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 November 26, 2025, by Michael Wetter:<br/>
 Updated redeclare and replaceable statements.<br/>

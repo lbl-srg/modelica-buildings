@@ -12,11 +12,15 @@ model FixedApproach "Cooling tower with constant approach temperature"
 
 protected
   Modelica.Blocks.Sources.RealExpression QWat_flow(
-    y = m_flow*(
-      Medium.specificEnthalpy(Medium.setState_pTX(
-      p=port_b.p,
-      T=TAir + TApp,
-      X=inStream(port_b.Xi_outflow))) - inStream(port_a.h_outflow)))
+    y=Buildings.Utilities.Math.Functions.regStep(
+      x=m_flow,
+      y1=m_flow*(
+        Medium.specificEnthalpy(Medium.setState_pTX(
+          p=port_b.p,
+          T=TAir + TApp,
+          X=inStream(port_a.Xi_outflow))) - inStream(port_a.h_outflow)),
+      y2=0,
+      x_small=m_flow_small))
     "Heat input into water"
     annotation (Placement(transformation(extent={{-80,-70},{-60,-50}})));
 equation
@@ -46,6 +50,12 @@ model.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Used inlet fluid composition in <code>QWat_flow</code> and gated heat transfer against reverse flow.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 January 16, 2020, by Michael Wetter:<br/>
 Refactored model to avoid mixing textual equations and connect statements.

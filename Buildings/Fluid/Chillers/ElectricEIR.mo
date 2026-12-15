@@ -48,9 +48,15 @@ equation
            + "                 TEvaLvg_degC = " + String(TEvaLvg_degC) + " degC");
 */
     // Chiller energy input ratio biquadratic curve.
-    EIRFunT = Buildings.Utilities.Math.Functions.biquadratic(a=per.EIRFunT, x1=TEvaLvg_degC, x2=TConEnt_degC);
+    EIRFunT = Buildings.Utilities.Math.Functions.smoothMax(
+      x1 = 1E-6,
+      x2 = Buildings.Utilities.Math.Functions.biquadratic(a=per.EIRFunT, x1=TEvaLvg_degC, x2=TConEnt_degC),
+      deltaX = 1E-7);
     // Chiller energy input ratio quadratic curve
-    EIRFunPLR   = per.EIRFunPLR[1]+per.EIRFunPLR[2]*PLR2+per.EIRFunPLR[3]*PLR2^2;
+    EIRFunPLR = Buildings.Utilities.Math.Functions.smoothMax(
+      x1 = 1E-6,
+      x2 = per.EIRFunPLR[1]+per.EIRFunPLR[2]*PLR2+per.EIRFunPLR[3]*PLR2^2,
+      deltaX = 1E-7);
   else
     capFunT   = 0;
     EIRFunT   = 0;
@@ -266,6 +272,12 @@ EnergyPlus v22.1.0 Engineering Reference</a>
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Bounded <code>EIRFunT</code> and <code>EIRFunPLR</code> from below to prevent negative compressor power outside polynomial validity bounds.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 12, 2015, by Michael Wetter:<br/>
 Refactored model to make it once continuously differentiable.

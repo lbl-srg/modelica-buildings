@@ -131,38 +131,46 @@ equation
                                                      inStream(port_a1.Xi_outflow)));
   TConLvg = vol1.heatPort.T;
   // Evaporator temperatures
-  TEvaEnt = Medium2.temperature(Medium2.setState_phX(port_a2.p, inStream(port_a2.h_outflow)));
+  TEvaEnt = Medium2.temperature(Medium2.setState_phX(port_a2.p,
+                                                     inStream(port_a2.h_outflow),
+                                                     inStream(port_a2.Xi_outflow)));
   TEvaLvg = vol2.heatPort.T;
   TEvaLvg_degC=Modelica.Units.Conversions.to_degC(TEvaLvg);
 
   // Enthalpy of temperature setpoint
-  hSet =if coo_internal then Medium2.specificEnthalpy_pTX(
-    p=port_b2.p,
-    T=TSet,
-    X=cat(
-      1,
-      port_b2.Xi_outflow,
-      {1 - sum(port_b2.Xi_outflow)})) else Medium1.specificEnthalpy_pTX(
-    p=port_b1.p,
-    T=TSet,
-    X=cat(
-      1,
-      port_b1.Xi_outflow,
-      {1 - sum(port_b1.Xi_outflow)}));
+  hSet = if coo_internal then
+    Medium2.specificEnthalpy(Medium2.setState_pTX(
+      p=port_b2.p,
+      T=TSet,
+      X=inStream(port_a2.Xi_outflow)))
+    else Medium1.specificEnthalpy(Medium1.setState_pTX(
+      p=port_b1.p,
+      T=TSet,
+      X=inStream(port_a1.Xi_outflow)));
 
   if on then
     // Available cooling capacity
     QEva_flow_ava = QEva_flow_nominal*capFunT;
     // Cooling capacity required to chill water to setpoint
     QEva_flow_set = Buildings.Utilities.Math.Functions.smoothMin(
-      x1=if coo_internal then m2_flow * (hSet - inStream(port_a2.h_outflow))
+      x1=if coo_internal then
+           Buildings.Utilities.Math.Functions.regStep(
+             x=m1_flow - m1_flow_small,
+             y1=1,
+             y2=0,
+             x_small=m1_flow_small)*m2_flow*(hSet - inStream(port_a2.h_outflow))
          else P * etaMotor - QCon_flow_set,
       x2=Q_flow_small,
       deltaX=-Q_flow_small/100);
     // Heating capacity required to heat up condenser water to setpoint
     // (Q_flow_small is a negative number.)
     QCon_flow_set = Buildings.Utilities.Math.Functions.smoothMax(
-      x1=if coo_internal then QCon_flow else m1_flow * (hSet - inStream(port_a1.h_outflow)),
+      x1=if coo_internal then QCon_flow
+         else Buildings.Utilities.Math.Functions.regStep(
+           x=m2_flow - m2_flow_small,
+           y1=1,
+           y2=0,
+           x_small=m2_flow_small)*m1_flow*(hSet - inStream(port_a1.h_outflow)),
       x2=-Q_flow_small,
       deltaX=-Q_flow_small/100);
     // Part load ratio
@@ -451,6 +459,12 @@ EnergyPlus v22.1.0 Engineering Reference</a>
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Passed entering fluid mass fractions to <code>TEvaEnt</code> and <code>hSet</code>, and gated chiller thermal load when the heat-sink or heat-source mass flow rate is zero.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 4, 2024, by Antoine Gautier:<br/>
 Added load limit in heating mode.<br/>

@@ -11,7 +11,7 @@ model PipeGroundCoupling "Example model for pipe ground coupling model"
 
   Buildings.Fluid.FixedResistances.BuriedPipes.PipeGroundCoupling pipeGroundCoupling(
     lPip=length,
-    rPip=0.1,
+    rPip=pip.dh/2 + pip.thickness + pip.dIns,
     thiGroLay=1.1,
     nSta=5,
     nSeg=1,
@@ -142,6 +142,12 @@ and compares the fluid output temperature with and without ground layer.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Set <code>rPip</code> to the external pipe radius instead of inner pipe diameter.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 10, 2023, by Ettore Zanetti:<br/>
 First implementation.

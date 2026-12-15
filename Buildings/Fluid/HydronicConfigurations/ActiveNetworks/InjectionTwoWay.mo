@@ -17,7 +17,7 @@ model InjectionTwoWay "Injection circuit with two-way valve"
     final portFlowDirection_2=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
          else Modelica.Fluid.Types.PortFlowDirection.Leaving,
     final portFlowDirection_3=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
-         else Modelica.Fluid.Types.PortFlowDirection.Leaving,
+         else Modelica.Fluid.Types.PortFlowDirection.Entering,
     final m_flow_nominal=m2_flow_nominal .* {1,-1,1},
     final dp_nominal=fill(0, 3))
     "Junction"
@@ -47,7 +47,7 @@ model InjectionTwoWay "Injection circuit with two-way valve"
     final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=m1_flow_nominal,
     final dpValve_nominal=dpValve_nominal,
-    final dpFixed_nominal=if use_lumFloRes then dpBal1_nominal else 0,
+    final dpFixed_nominal=if lumFloRes then dpBal1_nominal else 0,
     final flowCharacteristics=flowCharacteristics)
     "Control valve"
     annotation (
@@ -99,7 +99,7 @@ model InjectionTwoWay "Injection circuit with two-way valve"
     final n=n,
     final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=m1_flow_nominal,
-    final dp_nominal=if use_lumFloRes then 0 else dpBal1_nominal)
+    final dp_nominal=if lumFloRes then 0 else dpBal1_nominal)
     "Primary balancing valve"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -460,6 +460,12 @@ reducing the secondary pump head.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected <code>junSup.portFlowDirection_3</code> to <code>Entering</code> when <code>allowFlowReversal=false</code> and disabled quadratic resistance lumping when <code>n &lt;&gt; 2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

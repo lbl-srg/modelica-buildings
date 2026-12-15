@@ -97,33 +97,45 @@ equation
 
   if on then
     capFunEva = Buildings.Utilities.Math.Functions.smoothMax(
-           x1 = 1E-6,
-           x2 = Buildings.Utilities.Math.Functions.polynomial(x=TEvaLvg_degC, a=per.capFunEva),
-       deltaX = Q_flow_small);
+      x1 = 1E-6,
+      x2 = Buildings.Utilities.Math.Functions.polynomial(x=TEvaLvg_degC, a=per.capFunEva),
+      deltaX = 1E-7);
 
     capFunCon = Buildings.Utilities.Math.Functions.smoothMax(
-           x1 = 1E-6,
-           x2 = Buildings.Utilities.Math.Functions.polynomial(x=TConEnt_degC, a=per.capFunCon),
-       deltaX = Q_flow_small);
+      x1 = 1E-6,
+      x2 = Buildings.Utilities.Math.Functions.polynomial(x=TConEnt_degC, a=per.capFunCon),
+      deltaX = 1E-7);
 
     QEva_flow_ava = per.QEva_flow_nominal*capFunEva*capFunCon;
 
     QEva_flow = Buildings.Utilities.Math.Functions.smoothMax(
-          x1 = QEva_flow_set,
-          x2 = QEva_flow_ava,
-          deltaX = Q_flow_small);
-    PLR =Buildings.Utilities.Math.Functions.smoothMin(
+      x1 = QEva_flow_set,
+      x2 = QEva_flow_ava,
+      deltaX = Q_flow_small);
+    PLR = Buildings.Utilities.Math.Functions.smoothMin(
       x1=QEva_flow_set/(QEva_flow_ava - Q_flow_small),
       x2=per.PLRMax,
       deltaX=per.PLRMax/100);
 
-    genHIR = per.genHIR[1]+ per.genHIR[2]*PLR+per.genHIR[3]*PLR^2+per.genHIR[4]*PLR^3;
+    genHIR = Buildings.Utilities.Math.Functions.smoothMax(
+      x1 = 0,
+      x2 = per.genHIR[1] + per.genHIR[2]*PLR + per.genHIR[3]*PLR^2 + per.genHIR[4]*PLR^3,
+      deltaX = 1E-7);
 
-    genConT = Buildings.Utilities.Math.Functions.polynomial(x=TConEnt_degC, a=per.genConT);
+    genConT = Buildings.Utilities.Math.Functions.smoothMax(
+      x1 = 0,
+      x2 = Buildings.Utilities.Math.Functions.polynomial(x=TConEnt_degC, a=per.genConT),
+      deltaX = 1E-7);
 
-    genEvaT = Buildings.Utilities.Math.Functions.polynomial(x=TEvaLvg_degC, a=per.genEvaT);
+    genEvaT = Buildings.Utilities.Math.Functions.smoothMax(
+      x1 = 0,
+      x2 = Buildings.Utilities.Math.Functions.polynomial(x=TEvaLvg_degC, a=per.genEvaT),
+      deltaX = 1E-7);
 
-    EIRP = Buildings.Utilities.Math.Functions.polynomial(x=PLR, a=per.EIRP);
+    EIRP = Buildings.Utilities.Math.Functions.smoothMax(
+      x1 = 0,
+      x2 = Buildings.Utilities.Math.Functions.polynomial(x=PLR, a=per.EIRP),
+      deltaX = 1E-7);
 
     CR = Buildings.Utilities.Math.Functions.smoothMin(
       x1 = PLR/per.PLRMin,
@@ -141,7 +153,7 @@ equation
     QEva_flow_ava = 0;
     QEva_flow = 0;
     PLR = 0;
-    genHIR = per.genHIR[1];
+    genHIR = max(0, per.genHIR[1]);
     genConT = 1;
     genEvaT = 1;
     EIRP = 0;
@@ -165,6 +177,12 @@ for a description of this model.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Replaced dimensional smoothing width <code>Q_flow_small</code> with dimensionless <code>1E-7</code> in <code>capFunEva</code> and <code>capFunCon</code>, and bounded generator and pump curves to be non-negative.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 13, 2019, by Michael Wetter:<br/>
 Removed <code>TConLvg</code> which is not used by this model.

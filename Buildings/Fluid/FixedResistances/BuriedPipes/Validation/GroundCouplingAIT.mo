@@ -249,7 +249,7 @@ model GroundCouplingAIT
     len={pip0.length,pip1.length,pip5.length},
     dep={1},
     pos={0},
-    rad={0.0889}) "Main line pipes ground coupling" annotation (Placement(
+    rad={pip0.dh/2 + thickness + pip0.dIns}) "Main line pipes ground coupling" annotation (Placement(
         transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
@@ -273,7 +273,7 @@ model GroundCouplingAIT
     len={pip2.length,pip3.length,pip4.length},
     dep={1},
     pos={0},
-    rad={0.0337}) "Customers supply pipes ground coupling" annotation (
+    rad={pip2.dh/2 + thickness + pip2.dIns}) "Customers supply pipes ground coupling" annotation (
       Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
@@ -364,7 +364,7 @@ equation
           {110,20},{110,-20},{90,-20}}, color={191,0,0}));
   connect(groMai.ports[1, 2], pip1.heatPort)
     annotation (Line(points={{130,20},{40,20}}, color={191,0,0}));
-  connect(groMai.ports[1, 2], pip5.heatPort)
+  connect(groMai.ports[1, 3], pip5.heatPort)
     annotation (Line(points={{130,20},{-16,20}}, color={191,0,0}));
   connect(groSup.ports[1, 1], pip2.heatPort) annotation (Line(points={{-30,60},{
           -30,40},{-60,40},{-60,26},{-78,26}},  color={191,0,0}));
@@ -417,6 +417,14 @@ Buildings.Fluid.FixedResistances.Validation.PlugFlowPipes.PlugFlowAIT</a> for mo
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Connected <code>pip5.heatPort</code> to <code>groMai.ports[1, 3]</code> instead
+of <code>groMai.ports[1, 2]</code> and used insulated outer pipe radii for
+<code>groMai</code> and <code>groSup</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 7, 2023, by Ettore Zanetti:<br/>
 Moved <code>BuriedPipes</code> package<br/>

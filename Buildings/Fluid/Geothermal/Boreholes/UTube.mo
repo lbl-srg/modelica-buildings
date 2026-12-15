@@ -51,8 +51,9 @@ model UTube "Single U-tube borehole heat exchanger"
   parameter Modelica.Units.SI.Temperature TFil0_start=TExt0_start
     "Initial temperature of the filling material for h = 0...z0"
     annotation (Dialog(tab="Initial temperature", group="Filling material"));
-  parameter Modelica.Units.SI.Temperature TFil_start[nVer]=TExt_start
-    "Temperature of the undisturbed ground"
+  parameter Modelica.Units.SI.Temperature TFil_start[nVer]={if z[i] >= z0 then
+      TFil0_start + (z[i] - z0)*dT_dz else TFil0_start for i in 1:nVer}
+    "Initial temperature of the filling material"
     annotation (Dialog(tab="Initial temperature", group="Filling material"));
 
   parameter Modelica.Units.SI.Height z0=10
@@ -90,11 +91,12 @@ model UTube "Single U-tube borehole heat exchanger"
     each final m_flow_small=m_flow_small,
     final dp_nominal={if i == 1 then dp_nominal else 0 for i in 1:nVer},
     TExt_start=TExt_start,
-    TFil_start=TExt_start,
+    TFil_start=TFil_start,
     each final homotopyInitialization=homotopyInitialization,
     each final show_T=show_T,
     each final computeFlowResistance=computeFlowResistance,
     each final from_dp=from_dp,
+    each final n=n,
     each final linearizeFlowResistance=linearizeFlowResistance,
     each final deltaM=deltaM,
     each final energyDynamics=energyDynamics,
@@ -295,6 +297,13 @@ International Journal Of Energy Research, 35:312&ndash;320, 2011.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Computed default <code>TFil_start</code> from <code>TFil0_start</code> and
+propagated <code>TFil_start</code> and <code>n</code> to <code>borHol</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 7, 2022, by Michael Wetter:<br/>
 Set <code>final massDynamics=energyDynamics</code>.<br/>

@@ -18,11 +18,20 @@ model MassExchange
   Modelica.Blocks.Interfaces.RealInput Gc
     "Signal representing the convective (sensible) thermal conductance in [W/K]"
     annotation (Placement(transformation(extent={{-140,-100},{-100,-60}})));
+  parameter Boolean use_p_in = false
+    "Get the pressure from the input connector"
+    annotation(Evaluate=true);
   parameter Real Le = 1 "Lewis number (around 1 for water vapor in air)";
   parameter Real n = 1/3
     "Exponent in bondary layer ratio, delta/delta_t = Pr^n";
+  Modelica.Blocks.Interfaces.RealInput p(
+    final quantity="Pressure",
+    final unit="Pa",
+    min=0) if use_p_in
+    "Atmospheric pressure"
+    annotation (Placement(transformation(extent={{-140,20},{-100,60}})));
 public
-  Buildings.Utilities.Psychrometrics.X_pW humRatPre(use_p_in=false)
+  Buildings.Utilities.Psychrometrics.X_pW humRatPre(final use_p_in=use_p_in)
     "Model to convert water vapor pressure into humidity ratio"
     annotation (Placement(transformation(extent={{0,0},{20,20}})));
   Buildings.Utilities.Psychrometrics.pW_TDewPoi TDewPoi
@@ -47,6 +56,8 @@ protected
     "Specific heat capacity";
  parameter Real cpLe_default(unit="J/(kg.K)") = cp_default * Le^(1-n);
 equation
+  connect(p, humRatPre.p_in) annotation (Line(points={{-120,40},{-10,40},{-10,2},
+          {-1,2}}, color={0,0,127}));
   connect(TSur, TDewPoi.T) annotation (Line(points={{-120,80},{-80,80},{-80,50},
           {-61,50}}, color={0,0,127}));
   connect(TDewPoi.p_w, humRatPre.p_w) annotation (Line(points={{-39,50},{-20,50},
@@ -164,6 +175,13 @@ corresponding to the temperature <i>T<sub>sur</sub></i> which is an input.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Added optional pressure input <code>p</code> controlled by
+<code>use_p_in</code> so saturation humidity ratio can use actual air pressure.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 12, 2017, by Michael Wetter:<br/>
 Removed temperature that is no longer needed.<br/>

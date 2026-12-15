@@ -71,14 +71,14 @@ def _setEnvironmentVariables(var, value):
         os.environ[var] = value
 
 
-def _runUnitTests(batch, tool, package, path, n_pro, show_gui, skip_verification, debug, color, rewriteConfigurationFile):
+def _runUnitTests(batch, tool, single_class, path, n_pro, show_gui, skip_verification, debug, color, rewriteConfigurationFile):
     import buildingspy.development.regressiontest as u
 
     ut = u.Tester(tool=tool, skip_verification=skip_verification, color=color, rewriteConfigurationFile=rewriteConfigurationFile)
     ut.batchMode(batch)
     ut.setLibraryRoot(path)
-    if package is not None:
-        ut.setSinglePackage(package)
+    if single_class is not None:
+        ut.setSingleClass(single_class)
     ut.setNumberOfThreads(n_pro)
     ut.pedanticModelica(True)
     ut.showGUI(show_gui)
@@ -123,9 +123,9 @@ if __name__ == '__main__':
                                  metavar="dymola",
                                  default="dymola",
                                  help="Tool for the regression tests. Set to dymola, openmodelica or optimica")
-    unit_test_group.add_argument('-s', "--single-package",
-                                 metavar="Modelica.Package",
-                                 help="Test only the Modelica package Modelica.Package")
+    unit_test_group.add_argument('-s', "--single-class",
+                                 metavar="Modelica.Class",
+                                 help="Test only the Modelica class Modelica.Class (use to run a single package, model or block)")
     unit_test_group.add_argument("-p", "--path",
                                  default=".",
                                  help="Path where top-level package.mo of the library is located")
@@ -145,6 +145,9 @@ if __name__ == '__main__':
     unit_test_group.add_argument("--rewrite-configuration-file",
                                  help='If specified, rewrite the configuration file conf.yml (implemented for openmodelica only)',
                                  action="store_true")
+    unit_test_group.add_argument("--single-package",
+                                 metavar="Modelica.Package",
+                                 help="Deprecated. Use instead --single-class")
 
     html_group = parser.add_argument_group(
         "arguments to check html syntax only")
@@ -189,14 +192,17 @@ if __name__ == '__main__':
         _validate_experiment_setup(args.path)
         exit(0)
 
-    if args.single_package:
-        single_package = args.single_package
+    if args.single_class:
+        single_class = args.single_class
+    elif args.single_package:
+        single_class = args.single_package
+        print("Warning: The argument --single-package is deprecated. Use instead --single-class.")
     else:
-        single_package = None
+        single_class = None
 
     retVal = _runUnitTests(batch=args.batch,
                            tool=args.tool,
-                           package=single_package,
+                           single_class=single_class,
                            path=args.path,
                            n_pro=args.number_of_processors,
                            show_gui=args.show_gui,

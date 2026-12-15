@@ -34,11 +34,21 @@ model PipeManifoldFixedResistance
     m_flow_nominal=m_flow_nominal,
     dp_nominal=dp_nominal,
     from_dp=from_dp,
+    allowFlowReversal=allowFlowReversal,
     final n=n,
-    deltaM=deltaM,
+    deltaM=if use_dh then
+      (nPipPar*Modelica.Constants.pi*dh*mu_default*ReC/4)/abs(m_flow_nominal)
+    else deltaM,
     linearized=linearized) "Fixed resistance for each duct"
     annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
 protected
+  final parameter Medium.ThermodynamicState sta_default=Medium.setState_pTX(
+    T=Medium.T_default,
+    p=Medium.p_default,
+    X=Medium.X_default[1:Medium.nXi]) "Default medium state";
+  final parameter Modelica.Units.SI.DynamicViscosity mu_default=
+    Medium.dynamicViscosity(sta_default)
+    "Dynamic viscosity at default state";
   PipeManifoldFlowDistributor floDis(
     redeclare package Medium = Medium,
     nPipPar=nPipPar,
@@ -78,6 +88,14 @@ stop with an error.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Computed transition mass flow fraction from <code>dh</code>,
+<code>nPipPar</code>, and <code>ReC</code> when <code>use_dh=true</code> and
+propagated <code>allowFlowReversal</code> to <code>fixRes</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

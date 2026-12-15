@@ -39,7 +39,7 @@ block DryCoolerUA
       dat.Q_flow_nominal/((dat.TAirIn_nominal - dat.TCooIn_nominal)*CMin_flow_nominal)
     "Nominal heat transfer effectiveness";
 
-final parameter Real NTU_nominal(min=0)=
+  final parameter Real NTU_nominal(min=0)=
       Buildings.Fluid.HeatExchangers.BaseClasses.ntu_epsilonZ(
         eps=min(0.99999, max(1E-6, eps_nominal)),
         Z=Z_nominal,
@@ -157,7 +157,7 @@ initial equation
   assert(eps_nominal > 0 and eps_nominal < 1,
     "eps_nominal out of bounds, eps_nominal = " + String(eps_nominal) +
     "\n  To achieve a heat transfer rate at epsilon=0.8, set |TAirIn_nominal-TCooIn_nominal| = "
-     + String(abs(dat.Q_flow_nominal/0.8*CMin_flow_nominal)) +
+     + String(abs(dat.Q_flow_nominal/(0.8*CMin_flow_nominal))) +
     "\n  or increase flow rates. The current parameters result in " +
     "\n  CAir_flow_nominal  = " + String(CAir_flow_nominal) +
     "\n  CCoo_flow_nominal  = " + String(CCoo_flow_nominal) +
@@ -174,10 +174,10 @@ equation
     T=TCooIn,
     X=Medium.X_default));
 
-  // Reduction of UA value in free convection regime
+  // Reduction of UA value when free convection is disabled
   corUAFreCon = Buildings.Utilities.Math.Functions.spliceFunction(
     pos=1,
-    neg=dat.fraFreCon,
+    neg=if dat.fraFreCon > 0 then 1 else 0,
     x=y - yMin + yMin/20,
     deltax=yMin/20);
   // UA value, for correction, simplified to be dominated by convection
@@ -274,6 +274,14 @@ Buildings.Fluid.HeatExchangers.CoolingTowers.DryCooler</a>.
 </html>",
     revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Avoided double-scaling <code>UA</code> by <code>dat.fraFreCon</code> when
+air-side conductance already scales with free-convection airflow, and corrected
+the assertion message formula.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 24, 2026, by Michael Wetter:<br/>
 Corrected flow regime which was inconsistent between computation of parameters

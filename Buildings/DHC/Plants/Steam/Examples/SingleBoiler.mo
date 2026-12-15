@@ -71,7 +71,7 @@ model SingleBoiler "Example model to demonstrate the single-boiler steam plant
     amplitude=-0.5,
     f=1/86400,
     phase=3.1415926535898,
-    offset=0.5)
+    offset=0.501)
     "Input signal"
     annotation (Placement(transformation(extent={{-90,-20},{-70,0}})));
   Buildings.Fluid.Sensors.MassFlowRate senMasFlo(

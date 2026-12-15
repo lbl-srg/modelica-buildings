@@ -101,8 +101,8 @@ model DualMixing "Dual mixing circuit"
     final portFlowDirection_2=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
          else Modelica.Fluid.Types.PortFlowDirection.Leaving,
     final portFlowDirection_3=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
-         else Modelica.Fluid.Types.PortFlowDirection.Leaving,
-    final m_flow_nominal=(m2_flow_nominal - m1_flow_nominal) .* {1,-1,1},
+         else Modelica.Fluid.Types.PortFlowDirection.Entering,
+    final m_flow_nominal={m1_flow_nominal, -m2_flow_nominal, m2_flow_nominal - m1_flow_nominal},
     final dp_nominal=fill(0, 3))
     "Junction"
     annotation (Placement(
@@ -119,7 +119,7 @@ model DualMixing "Dual mixing circuit"
          else Modelica.Fluid.Types.PortFlowDirection.Leaving,
     final portFlowDirection_3=if allowFlowReversal then Modelica.Fluid.Types.PortFlowDirection.Bidirectional
          else Modelica.Fluid.Types.PortFlowDirection.Leaving,
-    final m_flow_nominal=(m2_flow_nominal - m1_flow_nominal) .* {1,-1,-1},
+    final m_flow_nominal={m2_flow_nominal, -m1_flow_nominal, -(m2_flow_nominal - m1_flow_nominal)},
     final dp_nominal=fill(0, 3))
     "Junction"
     annotation (Placement(
@@ -351,7 +351,7 @@ bypass balancing valve generates enough pressure drop at its design flow rate
 with primary flow rate despite the control valve being fully open.
 So oversizing the bypass balancing valve (yielding a lower pressure drop)
 is detrimental to the consumer circuit operation.
-Undersizing the bypass balancing valve (yielding a lower pressure drop)
+Undersizing the bypass balancing valve (yielding a higher pressure drop)
 does not disturb the secondary circuit operation as the control valve
 then compensates for the elevated pressure differential by
 working at a lower opening on average.
@@ -370,6 +370,12 @@ equal to <code>dp2_nominal + dpBal2_nominal + dpBal3_nominal</code>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected <code>junBypSup.portFlowDirection_3</code> to <code>Entering</code> when <code>allowFlowReversal=false</code>, set individual branch nominal flow rates on <code>junBypSup</code> and <code>junBypRet</code>, and corrected documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

@@ -169,6 +169,8 @@ Initialized total fluid enthalpy <code>H</code> using <code>Medium.specificEntha
 Added the trace-substance conservation equation for <code>C</code> so models with <code>Medium.nC &gt; 0</code> are well-posed.
 </li>
 </ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
 </li>
 <li>
 May 11, 2022, by Michael Wetter:<br/>

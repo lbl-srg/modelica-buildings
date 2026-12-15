@@ -74,8 +74,8 @@ connect(pwr.P, P) annotation (Line(points={{41,76},{74,76},{74,90},{110,90}},
                             color={0,0,127}));
   connect(dxCoi.Q_flow, q.Q_flow) annotation (Line(points={{1,56},{22,56},{22,
           54},{42,54}}, color={0,0,127}));
-  connect(T.y, watVapEva.TEvaOut) annotation (Line(points={{-69,28},{-64,28},{
-          -64,-88},{6,-88},{6,-74}},
+  connect(TVol.T, watVapEva.TEvaOut) annotation (Line(points={{79,22},{84,22},{
+          84,-88},{6,-88},{6,-74}},
                                  color={0,0,127}));
   connect(m.y, watVapEva.mAir_flow) annotation (Line(points={{-69,44},{-66,44},
           {-66,-68},{-12,-68}}, color={0,0,127}));
@@ -98,6 +98,13 @@ Buildings.Fluid.DXSystems.Cooling.AirSource.VariableSpeed</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Connected control volume temperature <code>TVol.T</code> instead of inlet
+temperature <code>T.y</code> to <code>watVapEva.TEvaOut</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 November 26, 2025, by Michael Wetter:<br/>
 Updated redeclare and replaceable statements.<br/>

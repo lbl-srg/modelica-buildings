@@ -27,8 +27,9 @@ model Diversion "Diversion circuit"
       Modelica.Fluid.Types.PortFlowDirection.Entering,
     final m_flow_nominal=m2_flow_nominal,
     final dpValve_nominal=dpValve_nominal,
-    final dpFixed_nominal=if use_lumFloRes then {dp2_nominal, dpBal3_nominal} else
-      {0, 0},
+    final dpFixed_nominal={
+      if use_lumFloRes then dp2_nominal else 0,
+      if lumFloRes then dpBal3_nominal else 0},
     final flowCharacteristics1=flowCharacteristics1,
     final flowCharacteristics3=flowCharacteristics3)
     "Control valve"
@@ -73,7 +74,7 @@ model Diversion "Diversion circuit"
     final n=n,
     final allowFlowReversal=allowFlowReversal,
     final m_flow_nominal=m2_flow_nominal,
-    final dp_nominal=if use_lumFloRes then 0 else dpBal3_nominal)
+    final dp_nominal=if lumFloRes then 0 else dpBal3_nominal)
     "Bypass balancing valve"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -206,6 +207,12 @@ for additional comments regarding the need for a balanced bypass.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Disabled lumping of <code>res3</code> into <code>val.dpFixed_nominal</code> when <code>n &lt;&gt; 2</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.

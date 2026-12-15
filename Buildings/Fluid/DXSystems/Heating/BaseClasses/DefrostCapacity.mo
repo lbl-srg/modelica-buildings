@@ -176,23 +176,32 @@ equation
   else
     //  All coefficients are empirical values valid only for temperature in degree
     //  Celsius and heat flow rate in Watts.
-    QDef_flow = 0.01*tDefFra*(7.222 - Modelica.Units.Conversions.to_degC(TOut))*
-      QTot_flow/1.01667;
-    PDef =defMod_T*QTot_flow*tDefFra*RTF/1.01667;
+    QDef_flow = 0.01*tDefFra*Buildings.Utilities.Math.Functions.smoothMax(
+      x1=7.222 - Modelica.Units.Conversions.to_degC(TOut),
+      x2=0,
+      deltaX=0.01)*defCur.sta[defCur.nSta].nomVal.Q_flow_nominal*RTF/1.01667;
+    PDef =defMod_T*defCur.sta[defCur.nSta].nomVal.Q_flow_nominal*tDefFra*RTF/1.01667;
   end if;
   QTotDef_flow = QTot_flow*heaCapMul;
 
   // Partload fraction for heating coil
-  PLFra = Buildings.Fluid.Utilities.extendedPolynomial(
+  PLFra = Buildings.Utilities.Math.Functions.smoothMax(
+    x1=Buildings.Fluid.Utilities.extendedPolynomial(
       x=PLR,
       c=defCur.PLFraFunPLR,
       xMin=0,
-      xMax=1);
+      xMax=1),
+    x2=0.01,
+    deltaX=0.001);
 
   //  Calculate total power consumption, run-time fraction and crankcase heater
   //  power consumption.
-  PTot =QTot_flow*EIR*PLR*inpPowMul/PLFra;
-  RTF = PLR/PLFra;
+  RTF = Buildings.Utilities.Math.Functions.smoothLimit(
+    x=PLR/PLFra,
+    l=0,
+    u=1,
+    deltaX=1E-4);
+  PTot =QTot_flow*EIR*RTF*inpPowMul;
   PCra = defCur.QCraCap * (1 - RTF);
 
    annotation (
@@ -314,6 +323,15 @@ QTotDef_flow = QTot_flow*heaCapMul.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Used rated heating capacity instead of operating capacity in reverse-cycle
+defrost correlations for <code>QDef_flow</code> and <code>PDef</code>,
+bounded <code>QDef_flow</code> to be non-negative, and bounded
+<code>PLFra</code> and <code>RTF</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 2, 2023, by Karthik Devaprasad:<br/>
 First implementation.
