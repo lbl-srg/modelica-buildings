@@ -1,2 +1,6 @@
+MoverGroup_SpeedControlled_y
+PartialFlowMachine
+FlowMachineInterface
+EulerPower
 WaterBasin
 Validation
