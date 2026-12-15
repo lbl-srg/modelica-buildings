@@ -53,20 +53,20 @@ equation
   connect(intTim.Ti, Ti)
     annotation (Line(points={{12,0},{120,0}}, color={0,0,127}));
   connect(gai.k, k) annotation (Line(points={{12,50},{120,50}}, color={0,0,127}));
-  connect(intTim.T, gai.T) annotation (Line(points={{-12,6},{-40,6},{-40,50},{-12,
-          50}}, color={0,0,127}));
-  connect(derTim.T, gai.T) annotation (Line(points={{-12,-54},{-40,-54},{-40,50},
-          {-12,50}}, color={0,0,127}));
-  connect(intTim.L, gai.L) annotation (Line(points={{-12,-6},{-26,-6},{-26,44},
-          {-12,44}}, color={0,0,127}));
-  connect(derTim.L, gai.L) annotation (Line(points={{-12,-66},{-26,-66},{-26,44},
-          {-12,44}}, color={0,0,127}));
   connect(kp, gai.kp) annotation (Line(points={{-120,60},{-20,60},{-20,56},{-12,
           56}}, color={0,0,127}));
-  connect(T, gai.T) annotation (Line(points={{-120,0},{-80,0},{-80,6},{-40,6},{
-          -40,50},{-12,50}}, color={0,0,127}));
+  connect(T, gai.T) annotation (Line(points={{-120,0},{-40,0},{-40,50},{-12,50}},
+                             color={0,0,127}));
   connect(L, gai.L) annotation (Line(points={{-120,-60},{-26,-60},{-26,44},{-12,
           44}}, color={0,0,127}));
+  connect(T, intTim.T) annotation (Line(points={{-120,0},{-40,0},{-40,6},{-12,6}},
+        color={0,0,127}));
+  connect(T, derTim.T) annotation (Line(points={{-120,0},{-40,0},{-40,-54},{-12,
+          -54}}, color={0,0,127}));
+  connect(L, intTim.L) annotation (Line(points={{-120,-60},{-26,-60},{-26,-6},{
+          -12,-6}}, color={0,0,127}));
+  connect(L, derTim.L) annotation (Line(points={{-120,-60},{-26,-60},{-26,-66},
+          {-12,-66}}, color={0,0,127}));
   annotation (defaultComponentName = "PID",
         Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Rectangle(

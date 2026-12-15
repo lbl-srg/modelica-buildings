@@ -233,6 +233,7 @@ partial model PartialReversibleRefrigerantMachine
     final use_cap=use_conCap,
     final X_start=XCon_start,
     final from_dp=from_dp,
+    final linearizeFlowResistance=linearized,
     final n=nCon,
     final energyDynamics=energyDynamics,
     final isCon=true,
@@ -255,6 +256,7 @@ partial model PartialReversibleRefrigerantMachine
     final p_start=pEva_start,
     final X_start=XEva_start,
     final from_dp=from_dp,
+    final linearizeFlowResistance=linearized,
     final n=nEva,
     final energyDynamics=energyDynamics,
     final isCon=false,
@@ -308,15 +310,19 @@ partial model PartialReversibleRefrigerantMachine
         rotation=0,
         origin={-111,89})));
 
-  Buildings.Fluid.Sensors.MassFlowRate mEva_flow(redeclare final package Medium =
-        MediumEva, final allowFlowReversal=allowFlowReversalEva)
-    "Mass flow sensor at the evaporator" annotation (Placement(transformation(
+  Buildings.Fluid.Sensors.MassFlowRate mEva_flow(
+    redeclare final package Medium=MediumEva,
+    final allowFlowReversal=allowFlowReversalEva)
+    "Mass flow sensor at the evaporator"
+    annotation (Placement(transformation(
         origin={70,-60},
         extent={{10,-10},{-10,10}},
         rotation=0)));
-  Buildings.Fluid.Sensors.MassFlowRate mCon_flow(final allowFlowReversal=
-        allowFlowReversalEva, redeclare final package Medium = MediumCon)
-    "Mass flow sensor at the evaporator" annotation (Placement(transformation(
+  Buildings.Fluid.Sensors.MassFlowRate mCon_flow(
+    redeclare final package Medium=MediumCon,
+    final allowFlowReversal=allowFlowReversalCon)
+    "Mass flow sensor at the condenser"
+    annotation (Placement(transformation(
         origin={-50,100},
         extent={{-10,10},{10,-10}},
         rotation=0)));
@@ -687,6 +693,12 @@ equation
        Diagram(coordinateSystem(extent={{-140,-160},{140,160}})),
     Documentation(revisions="<html><ul>
 <li>
+November 15, 2026, by Michael Wetter:<br/>
+Propagated parameter <code>linearized</code> to <code>con.linearizeFlowResistance</code> and <code>eva.linearizeFlowResistance</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
+</li>
+<li>
 June 17, 2026, by Michael Wetter:<br/>
 Updated implementation to allow a flow coefficient <code>n</code> that is different from <code>2</code>.
 This allows use of the model for not fully turbulent flow.<br/>
@@ -694,6 +706,12 @@ This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4620\">Buildings, #4620</a>.
 </li>
 
+  <li>
+    <i>August 11, 2026</i> by Antoine Gautier:<br/>
+    Corrected flow reversal parameter in condenser mass flow sensor.<br/>
+    This is for
+    <a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2162\">IBPSA #2162</a>.
+  </li>
   <li>
     <i>February 27, 2025</i> by Jianjun Hu:<br/>
     Corrected conditions for removing COP and EER output connector.<br/>

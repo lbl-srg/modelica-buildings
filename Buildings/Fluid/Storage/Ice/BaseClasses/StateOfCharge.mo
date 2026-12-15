@@ -26,26 +26,26 @@ model StateOfCharge "Mass of ice remaining in the tank"
 
 initial equation
   SOC = SOC_start;
-  charged = SOC_start >= 1;
-  discharged = SOC_start <= 0;
+  charged = SOC_start >= 1 and not (Q_flow < 0);
+  discharged = SOC_start <= 0 and not (Q_flow > 0);
 
 equation
   der(SOC) = if suspend then 0 else Q_flow/E_nominal;
   suspend = charged or discharged;
   QEff_flow = if suspend then 0 else Q_flow;
 
-  when SOC < 0 then
+  when (SOC <= 0 and Q_flow < 0) then
     discharged = true;
-    charged = pre(charged);
-  elsewhen SOC > 1 then
-    charged = true;
-    discharged = pre(discharged);
-  elsewhen (pre(discharged) and Q_flow > 1) then
-    charged = pre(charged);
-    discharged = false;
-  elsewhen (pre(charged) and Q_flow < -1) then
     charged = false;
-    discharged = pre(discharged);
+  elsewhen (SOC >= 1 and Q_flow > 0) then
+    charged = true;
+    discharged = false;
+  elsewhen (pre(discharged) and Q_flow > 0) then
+    charged = false;
+    discharged = false;
+  elsewhen (pre(charged) and Q_flow < 0) then
+    charged = false;
+    discharged = false;
   end when;
 
   annotation (defaultComponentName="soc",
@@ -72,6 +72,12 @@ over- or under-charging.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected initial conditions and boundary transition guards in <code>when</code> equations to prevent lockup at <code>SOC_start=0</code> or <code>SOC_start=1</code> and state drift outside <code>[0, 1]</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 January 26, 2022, by Michael Wetter:<br/>
 Rewrote model to avoid state of charge to be outside of <i>[0, 1]</i>.

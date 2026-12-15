@@ -14,11 +14,11 @@ record NominalValues "Data record of nominal values"
     "Nominal air mass flow rate at evaporators"
     annotation (Dialog(group="Nominal condition"));
 
-  parameter Modelica.Units.SI.Temperature TEvaIn_nominal=292.55
-    "Evaporator entering air wet-bulb temperature at rating condition"
+  parameter Modelica.Units.SI.Temperature TEvaIn_nominal=281.48
+    "Evaporator entering air dry-bulb temperature at rating condition"
     annotation (Dialog(tab="General", group="Nominal condition"));
 
-  parameter Modelica.Units.SI.Temperature TConIn_nominal=308.15
+  parameter Modelica.Units.SI.Temperature TConIn_nominal=294.26
     "Condenser entering temperature at rating condition"
     annotation (Dialog(tab="General", group="Nominal condition"));
 
@@ -61,6 +61,13 @@ for a description of the data.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Updated default <code>TEvaIn_nominal</code> and <code>TConIn_nominal</code> to
+standard AHRI heating rating conditions instead of cooling rating conditions.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 May 16, 2023 by Michael Wetter:<br/>
 First implementation.

@@ -3,9 +3,10 @@ model InjectionTwoWayCheckValve
   "Injection circuit with two-way valve and check valve in bypass branch"
   extends Fluid.HydronicConfigurations.ActiveNetworks.InjectionTwoWay(
     dpPum_nominal=dp2_nominal + dpBal2_nominal + res3.dpValve_nominal,
+    junSup(port_3(m_flow(min=-Modelica.Constants.inf))),
+    junRet(port_3(m_flow(max=Modelica.Constants.inf))),
     redeclare FixedResistances.CheckValve res3(
       final dpValve_nominal=5e3,
-      final allowFlowReversal=allowFlowReversal,
       final CvData=Buildings.Fluid.Types.CvTypes.OpPoint,
       final dpFixed_nominal=0));
 
@@ -112,6 +113,12 @@ primary pump.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Retained default <code>allowFlowReversal=true</code> on check valve <code>res3</code> and relaxed bypass junction <code>port_3</code> flow bounds to accommodate reverse check-valve leakage when closed.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 30, 2022, by Antoine Gautier:<br/>
 First implementation.

@@ -67,10 +67,10 @@ model EquationFitReversible_EnergyPlus "Validation with EnergyPlus model"
   Buildings.Controls.OBC.UnitConversions.From_degC TSetHea
     "Block that converts set point for leaving heating water temperature "
       annotation (Placement(transformation(extent={{-60,30},{-40,50}})));
-  Modelica.Blocks.Sources.RealExpression QSou_flow_EP(y=datRea.y[2])
+  Modelica.Blocks.Sources.RealExpression QSou_flow_EP(y=-datRea.y[3])
     "EnergyPlus results: source side heat flow rate [W]"
       annotation (Placement(transformation(extent={{-90,-62},{-70,-42}})));
-  Modelica.Blocks.Sources.RealExpression QLoa_flow_EP(y=-datRea.y[3])
+  Modelica.Blocks.Sources.RealExpression QLoa_flow_EP(y=datRea.y[2])
     "EnergyPlus results: load side heat flow rate [W]"
       annotation (Placement(transformation(extent={{-90,-82},{-70,-62}})));
   Modelica.Blocks.Sources.RealExpression P_EP(y=datRea.y[1])
@@ -131,6 +131,12 @@ nominal heating capacity of <i>39040</i> Watts.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected swapped column indices and signs in <code>QSou_flow_EP</code> and <code>QLoa_flow_EP</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 September 17, 2019, by Michael Wetter:<br/>
 Revised implementation.

@@ -32,19 +32,18 @@ protected
     "Relative mass of captured contaminant";
   parameter Real filEps[:,:]=filEffPar.eps
     "Filtration efficiency";
-
 equation
   rat = mCon/mCon_max "Relative mass of the contaminant captured by the filter";
   for i in 1:nConSub loop
-     y[i] = Buildings.Utilities.Math.Functions.smoothLimit(
-        Buildings.Utilities.Math.Functions.smoothInterpolation(
-                x=rat,
-                xSup=filRat[i,:],
-                ySup=filEps[i,:]),
-        0,
-        1,
-        1E-3)
-     "Calculate the filtration efficiency";
+    y[i] = Buildings.Utilities.Math.Functions.smoothLimit(
+      Buildings.Utilities.Math.Functions.smoothInterpolation(
+        x=rat,
+        xSup=filRat[i,:],
+        ySup=filEps[i,:]),
+      0,
+      1,
+      1E-7)
+      "Calculate the filtration efficiency";
   end for;
 
 annotation (Icon(coordinateSystem(preserveAspectRatio=false)),
@@ -71,6 +70,12 @@ where <i>mCon</i> is the mass of all the captured contaminants, and
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Reduced smoothing band in <code>smoothLimit</code> from <code>1E-3</code> to <code>1E-7</code> to preserve high-efficiency filter ratings and indexed <code>filEffPar[i]</code> directly to support distinct support-point lengths.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 10, 2025, by Michael Wetter:<br/>
 Changed <code>rat</code> to be not bounded by <i>1</i> as there is no need for such a bound.

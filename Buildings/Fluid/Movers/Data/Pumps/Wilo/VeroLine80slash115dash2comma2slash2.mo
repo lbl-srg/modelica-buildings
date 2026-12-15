@@ -16,7 +16,7 @@ record VeroLine80slash115dash2comma2slash2
                  dp={       157548.6,        150053.76,         139302.0,
                             127431.9,         113011.2,         97943.04,
                             76596.48,         57133.44}),
-    motorCooledByFluid=true);
+    motorCooledByFluid=false);
   annotation (
 defaultComponentPrefixes="parameter",
 defaultComponentName="per",
@@ -25,6 +25,12 @@ Documentation(info="<html>
 <p>See <a href=\"modelica://Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos25slash1to6\">Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos25slash1to6 </a>for more information about how the data is derived. </p>
 </html>",   revisions="<html>
 <ul>
+<li>
+November 15, 2026, by Michael Wetter:<br/>
+Set <code>motorCooledByFluid = false</code> for this external air-cooled dry-rotor inline pump.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
+</li>
 <li>
 March 29, 2023, by Hongxiang Fu:<br/>
 Deleted angular speed parameters with the unit rpm.
@@ -35,7 +41,7 @@ This is for
 October 14, 2021, by Hongxiang Fu:<br/>
 Rewrote the statements using <code>use_powerCharacteristic</code>
 to support the implementation of
-<a href=\"Modelica://Buildings.Fluid.Movers.BaseClasses.Euler\">
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Euler\">
 <code>Buildings.Fluid.Movers.BaseClasses.Euler</code></a>.
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/2668\">#2668</a>.

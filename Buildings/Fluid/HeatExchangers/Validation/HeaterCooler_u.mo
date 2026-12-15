@@ -32,10 +32,10 @@ model HeaterCooler_u "Model that demonstrates the ideal heater model"
     +20; 120, 273.15 + 30; 1200, 273.15 + 30])
     "Setpoint"
     annotation (Placement(transformation(extent={{-60,140},{-40,160}})));
-  Buildings.Controls.Continuous.LimPID con1(
+  Buildings.Controls.OBC.CDL.Reals.PID con1(
     Td=1,
-    k=1,
-    Ti=10)
+    k=0.05,
+    Ti=1)
     "Controller"
     annotation (Placement(transformation(extent={{40,140},{60,160}})));
   Buildings.Fluid.HeatExchangers.HeaterCooler_u heaDyn(
@@ -51,10 +51,10 @@ model HeaterCooler_u "Model that demonstrates the ideal heater model"
     m_flow_nominal=m_flow_nominal) "Temperature sensor"
     annotation (Placement(transformation(extent={{40,-20},{60,0}})));
 
-  Buildings.Controls.Continuous.LimPID con2(
+  Buildings.Controls.OBC.CDL.Reals.PID con2(
     Td=1,
-    Ti=10,
-    k=0.1)
+    Ti=30,
+    k=0.05)
     "Controller"
     annotation (Placement(transformation(extent={{40,30},{60,50}})));
 
@@ -115,8 +115,14 @@ as a steady-state model, whereas the other is configured as a dynamic model.
 Both heaters add heat to the medium to track a set-point for the outlet
 temperature.
 </p>
-</html>", revisions="<html>
+</html>", revisions= "<html>
 <ul>
+<li>
+December 2, 2026, by Michael Wetter:<br/>
+Replaced controllers with <code>Buildings.Controls.OBC.CDL.Reals.PID</code> and tuned control gains.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 September 11, 2014, by Christoph Nytsch-Geusen:<br/>
 Rename experiment to HetaterColler_u

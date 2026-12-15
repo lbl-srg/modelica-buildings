@@ -8,7 +8,8 @@ model VariableSpeed "Variable speed water source DX coils"
         final minSpeRat=minSpeRat,
         final speRatDeaBan=speRatDeaBan));
 
-  parameter Real minSpeRat(min=0,max=1) "Minimum speed ratio";
+  parameter Real minSpeRat(min=0, max=1)=datCoi.minSpeRat
+    "Minimum speed ratio";
   parameter Real speRatDeaBan= 0.05 "Deadband for minimum speed ratio";
 
   Modelica.Blocks.Interfaces.RealInput speRat(
@@ -39,6 +40,12 @@ for an explanation of the model.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Set default value <code>minSpeRat=datCoi.minSpeRat</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 5, 2023, by Xing Lu:<br/>
 Updated air-source cooling coil class being extended from <code>VariableSpeed</code>

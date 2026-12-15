@@ -19,6 +19,10 @@ block CoilDefrostTimeCalculations
     "Temperature comparison hysteresis difference"
     annotation(Dialog(tab="Advanced"));
 
+  parameter Modelica.Units.SI.AbsolutePressure pAtm = 101325
+    "Outdoor atmospheric pressure"
+    annotation(Dialog(tab="Advanced"));
+
   Modelica.Blocks.Interfaces.RealInput TOut(
     final unit="K",
     displayUnit="degC",
@@ -60,7 +64,7 @@ block CoilDefrostTimeCalculations
     "Outdoor coil temperature";
 
   Modelica.Units.SI.MassFraction XOutDryAir
-    "Outdoor air humidity ratio per kg total air";
+    "Outdoor air humidity ratio per kg dry air";
 
   Buildings.Utilities.Psychrometrics.ToDryAir toDryAir
     "Convert outdoor air humidity ratio from total air to dry air";
@@ -69,6 +73,10 @@ block CoilDefrostTimeCalculations
     final uLow=-dTHys,
     final uHigh=dTHys)
     "Check if outdoor air temperature is below maximum limit for defrost operation";
+
+protected
+  Modelica.Units.SI.MassFraction XSatCoilOut
+    "Saturated water vapor mass fraction per kg total air at outdoor coil temperature";
 
 equation
   // Estimated outdoor coil surface temperature, based on outdoor air temperature.
@@ -84,9 +92,10 @@ equation
 
   // Calculate difference between outdoor air humidity ratio and saturated air humidity
   // ratio at estimated outdoor coil surface temperature, which will indicate frost formation
+  XSatCoilOut = Buildings.Utilities.Psychrometrics.Functions.X_pTphi(pAtm, TCoiOut, 1);
   delta_XCoilOut = Buildings.Utilities.Math.Functions.smoothMax(
     1e-6,
-    XOutDryAir - Buildings.Utilities.Psychrometrics.Functions.X_pTphi(101325, TCoiOut, 1),
+    XOutDryAir - XSatCoilOut/(1 - XSatCoilOut),
     0.5*1e-6);
 
   //  Use hysteresis block for comparison of outdoor air temperature with max limit
@@ -99,8 +108,14 @@ equation
       tDefFra = tDefRun;
       // Empirical coefficients for calculating multipliers valid only for humidity
       // ratio difference per kg of dry air
-      heaCapMul = 0.909 - 107.33*delta_XCoilOut;
-      inpPowMul = 0.9 - 36.45*delta_XCoilOut;
+      heaCapMul = Buildings.Utilities.Math.Functions.smoothMax(
+        0,
+        0.909 - 107.33*delta_XCoilOut,
+        1E-4);
+      inpPowMul = Buildings.Utilities.Math.Functions.smoothMax(
+        0,
+        0.9 - 36.45*delta_XCoilOut,
+        1E-4);
     else
       // Empirical coefficients for calculating multipliers valid only for humidity
       // ratio per kg of dry air
@@ -193,6 +208,15 @@ inpPowMul = 0.954*(1 - tDefFra).
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Converted saturated coil humidity mass fraction from total-air basis to dry-air
+basis when computing <code>delta_XCoilOut</code>, added parameter
+<code>pAtm</code>, and bounded <code>heaCapMul</code> and
+<code>inpPowMul</code> to be non-negative.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 2, 2023, by Karthik Devaprasad:<br/>
 First implementation.

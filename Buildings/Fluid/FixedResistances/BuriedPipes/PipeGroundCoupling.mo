@@ -11,7 +11,7 @@ model PipeGroundCoupling
   parameter Modelica.Units.SI.Temperature TGrouBouSta = 283.15
     "Initial temperature at ground final layer, used if steadyStateInitial = false" annotation (Dialog(group="Initialization", enable=not steadyStateInitial));
   parameter Boolean steadyStateInitial = false
-    "true initializes dT(0)/dt=0, false initializes T(0) at fixed temperature using TpipSta and TGrouBouSta" annotation (Dialog(group="Initialization", enable=not steadyStateInitial));
+    "true initializes dT(0)/dt=0, false initializes T(0) at fixed temperature using TpipSta and TGrouBouSta" annotation (Dialog(group="Initialization"));
   parameter Modelica.Units.SI.Length dep = 10 "Depth of buried pipe to calculate ground temperature";
   replaceable parameter Buildings.DHC.Examples.Combined.BaseClasses.Zurich cliCon
     "Surface temperature climatic conditions";
@@ -19,7 +19,7 @@ model PipeGroundCoupling
     k=1.58,c=1150,d=1600) "Soil thermal properties" annotation (Placement(transformation(extent={{-90,72},{-70,92}})));
   Buildings.HeatTransfer.Conduction.SingleLayerCylinder groActLay[nSeg](
     each material = soiDat,
-    each h = lPip,
+    each h = lPip/nSeg,
     each r_a = rPip,
     each r_b = rGroLay,
     each nSta = nSta,
@@ -150,6 +150,13 @@ equation
           extent={{-100,-100},{100,100}})),
     Documentation(revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Divided cylinder segment length by <code>nSeg</code> in <code>groActLay</code>
+and removed self-disabling dialog annotation on <code>steadyStateInitial</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 10, 2023, by Ettore Zanetti:<br/>
 First implementation.

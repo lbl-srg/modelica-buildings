@@ -139,11 +139,6 @@ equation
           {38,116}}, color={0,0,127}));
   connect(div3.y, T) annotation (Line(points={{62,110},{200,110}},
         color={0,0,127}));
-  connect(mul2.u2, T) annotation (Line(points={{98,124},{80,124},{80,110},{200,110}},
-          color={0,0,127}));
-  connect(mul2.u1, exp.u) annotation (Line(points={{98,136},{-170,136},{-170,
-          -50},{-162,-50}},
-                       color={0,0,127}));
   connect(mul2.y, L) annotation (Line(points={{122,130},{130,130},{130,10},{200,
           10}},  color={0,0,127}));
   connect(sub1.u2, div1.y) annotation (Line(points={{38,-76},{20,-76},{20,-10},
@@ -179,6 +174,10 @@ equation
           -50},{-200,-50}}, color={0,0,127}));
   connect(min1.y, gre1.u2) annotation (Line(points={{-58,-140},{30,-140},{30,
           -138},{38,-138}}, color={0,0,127}));
+  connect(div3.y, mul2.u2) annotation (Line(points={{62,110},{80,110},{80,124},
+          {98,124}}, color={0,0,127}));
+  connect(rat, mul2.u1) annotation (Line(points={{-200,-50},{-170,-50},{-170,
+          136},{98,136}}, color={0,0,127}));
   annotation (
         defaultComponentName = "timConDel",
         Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}}),

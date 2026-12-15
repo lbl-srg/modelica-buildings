@@ -7,7 +7,8 @@ model WaterHeater_T
     m_flow_nominal=V*1000/3600,
     Q_flow_nominal=100,
     vol(V=V/1000),
-    mov(nominalValuesDefineDefaultPressureCurve=true));
+    mov(nominalValuesDefineDefaultPressureCurve=true),
+    conPI(k=0.5, Ti=60)                              );
 
   Heater_T hea(
     redeclare package Medium = Medium,

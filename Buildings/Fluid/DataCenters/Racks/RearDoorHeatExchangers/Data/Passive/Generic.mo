@@ -1,0 +1,64 @@
+within Buildings.Fluid.DataCenters.Racks.RearDoorHeatExchangers.Data.Passive;
+record Generic "Data record for passive rear door heat exchanger"
+  extends Modelica.Icons.Record;
+
+  parameter Modelica.Units.SI.MassFlowRate mAir_flow_nominal
+    "Design air mass flow rate for heat exchanger"
+    annotation (Dialog(group="Nominal condition"));
+
+  parameter Modelica.Units.SI.MassFlowRate mCoo_flow_nominal
+    "Design coolant flow rate for heat exchanger parameterization"
+    annotation (Dialog(group="Nominal condition"));
+
+  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal(max=0)
+    "Cooling capacity at design condition (negative number)"
+    annotation (Dialog(group="Nominal condition"));
+
+  parameter Modelica.Units.SI.Temperature TAirIn_nominal(displayUnit="degC")
+    "Air inlet nominal temperature (air entering rear door heat exchanger)"
+    annotation (Dialog(group="Nominal condition"));
+
+  parameter Modelica.Units.SI.Temperature TCooIn_nominal(displayUnit="degC")
+    "Rear door coolant inlet nominal temperature"
+    annotation (Dialog(group="Nominal condition"));
+
+  parameter Modelica.Units.SI.PressureDifference dpCoo_nominal(
+    min=0,
+    displayUnit="Pa") = 10000
+    "Coolant-side pressure drop at nominal flow rate"
+    annotation (Dialog(group="Nominal condition"));
+
+  parameter Modelica.Units.SI.PressureDifference dpAir_nominal(
+    min=0,
+    displayUnit="Pa") = 200
+    "Air-side pressure drop at nominal flow rate"
+    annotation (Dialog(group="Nominal condition"));
+
+annotation (
+  defaultComponentName="reaDooHex",
+  defaultComponentPrefixes="parameter",
+  Documentation(info="<html>
+<p>
+Generic data record for a rear door heat exchanger used in hybrid IT racks.
+</p>
+<p>
+The rear door heat exchanger is placed at the air outlet of the rack.
+It removes heat from the warm exhaust air using a liquid coolant.
+The heat exchanger effectiveness <code>eps_nominal</code> is computed from
+the design heat duty, the inlet temperatures, and the minimum capacity flow rate.
+</p>
+</html>", revisions="<html>
+<ul>
+<li>
+November 13, 2026, by Michael Wetter:<br/>
+Removed unused parameters <code>cpCoo_nominal</code> and <code>cpAir_nominal</code>.
+This change is not backward compatible.<br/>
+This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4926\">Buildings, #4926</a>.
+</li>
+<li>
+September 12, 2026, by Michael Wetter:<br/>
+First implementation.
+</li>
+</ul>
+</html>"));
+end Generic;

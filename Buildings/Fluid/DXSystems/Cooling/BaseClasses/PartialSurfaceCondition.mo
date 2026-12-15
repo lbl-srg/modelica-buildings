@@ -59,6 +59,7 @@ protected
     "Enthalpy required to be removed from the inlet air to attain apparatus dry point condition";
   output Real UAcp(
     min=0,
+    unit="kg/s",
     fixed=false) "UA/Cp of coil";
 
 equation
@@ -76,7 +77,8 @@ equation
         x1=Buildings.Fluid.DXSystems.Cooling.BaseClasses.Functions.speedShift(
              spe=spe,
              speSet={datCoi.sta[iSpe].spe for iSpe in 1:nSta},
-             u={uacp[iSpe].UAcp for iSpe in 1:nSta}),
+             u={uacp[iSpe].UAcp for iSpe in 1:nSta},
+             includeOrigin=false),
              x2=uacp[nSta].UAcp/1E3,
              deltaX=uacp[nSta].UAcp/1E4)
       else uacp[stage].UAcp;
@@ -87,10 +89,10 @@ equation
       l = 0.01,
       u = 0.99,
       deltaX = 0.001);
-   delta_h = Buildings.Utilities.Math.Functions.smoothMin(
+   delta_h = Buildings.Utilities.Math.Functions.smoothMax(
       x1=-Q_flow/m_flow_nonzero/(1 - bypass),
-      x2=0.999*hEvaIn,
-      deltaX=0.0001);
+      x2=0,
+      deltaX=1);
   else
     m_flow_nonzero = 0;
     spe            = 0;
@@ -124,6 +126,14 @@ as this ensures that the derivatives are continuous near the off conditions.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Added unit attribute to <code>UAcp</code>, omitted the origin when interpolating
+<code>UAcp</code> across compressor speeds, and replaced the upper bound
+<code>0.999*hEvaIn</code> on <code>delta_h</code> with a non-negative lower bound.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 26, 2018, by Michael Wetter:<br/>
 Replaced <code>algorithm</code> with <code>equation</code>.

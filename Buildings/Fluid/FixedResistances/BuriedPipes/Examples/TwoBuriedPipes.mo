@@ -20,7 +20,8 @@ model TwoBuriedPipes "Example model of two buried pipes in close proximity"
     len={1000},
     dep={1.5,2.5},
     pos={0,1},
-    rad={0.09,0.09}) "Ground coupling" annotation (Placement(transformation(
+    rad={pipChW.dh/2 + pipChW.thickness + pipChW.dIns,
+         pipHotW.dh/2 + pipHotW.thickness + pipHotW.dIns}) "Ground coupling" annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={30,70})));
@@ -158,6 +159,13 @@ oscillating around <i>80</i>°C.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Set <code>rad</code> in <code>gro</code> to the external radii of
+<code>pipChW</code> and <code>pipHotW</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 7, 2023, by Ettore Zanetti:<br/>
 Moved <code>BuriedPipes</code> package<br/>

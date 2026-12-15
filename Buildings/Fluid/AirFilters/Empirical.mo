@@ -40,7 +40,7 @@ protected
   parameter Integer nConSub = size(per.namCon,1)
     "Total types of contaminant substances";
   Buildings.Fluid.AirFilters.BaseClasses.PressureDropWithVaryingFlowCoefficient res(
-    redeclare package Medium = Medium,
+    redeclare final package Medium = Medium,
     final m_flow_nominal=per.m_flow_nominal,
     final show_T=false,
     final forceErrorControlOnFlow=false,
@@ -51,7 +51,8 @@ protected
     "Pressure resistance"
     annotation (Placement(transformation(extent={{60,-10},{80,10}})));
   Buildings.Fluid.AirFilters.BaseClasses.MassTransfer masTra(
-    redeclare package Medium = Medium,
+    redeclare final package Medium = Medium,
+    final allowFlowReversal=allowFlowReversal,
     final namCon=per.namCon)
     "Contaminant removal"
     annotation (Placement(transformation(extent={{20,-10},{40,10}})));
@@ -344,6 +345,12 @@ of air filters. Separation and Purification Technology 284 (2022), 120209.</a>
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Propagated <code>allowFlowReversal</code> to <code>masTra</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 22, 2023, by Sen Huang:<br/>
 First implementation.

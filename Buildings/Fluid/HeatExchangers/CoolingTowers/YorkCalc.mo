@@ -3,7 +3,12 @@ model YorkCalc
   "Cooling tower with variable speed using the York calculation for the approach temperature"
   extends Buildings.Fluid.HeatExchangers.CoolingTowers.BaseClasses.CoolingTowerVariableSpeed(
     final PFan_nominal = dat.PFan_nominal,
-    final m_flow_nominal = dat.Q_flow_nominal / cp_default / (dat.TCooOut_nominal - dat.TCooIn_nominal),
+    final m_flow_nominal = dat.Q_flow_nominal /
+      Medium.specificHeatCapacityCp(
+        Medium.setState_pTX(
+          p=Medium.p_default,
+          T=dat.TCooIn_nominal,
+          X=Medium.X_default)) / (dat.TCooOut_nominal - dat.TCooIn_nominal),
     final dp_nominal = dat.dp_nominal,
     final fanRelPow=dat.fanRelPow);
 
@@ -36,9 +41,9 @@ model YorkCalc
     neg=TAppFreCon,
     x=y - yMin + yMin/20,
     deltax=yMin/20) "Approach temperature difference";
-  Modelica.Units.SI.MassFraction FRWat=m_flow/mWat_flow_nominal
+  Real FRWat(min=0, unit="1")=abs(m_flow)/mWat_flow_nominal
     "Ratio actual over design water mass flow ratio";
-  Modelica.Units.SI.MassFraction FRAir=y
+  Real FRAir(min=0, unit="1")=max(0, y)
     "Ratio actual over design air mass flow ratio";
 
 protected
@@ -76,12 +81,17 @@ protected
   Modelica.Units.SI.Temperature T_b "Temperature in port_b";
 
 protected
-  Modelica.Blocks.Sources.RealExpression QWat_flow(y=m_flow*(
+  Modelica.Blocks.Sources.RealExpression QWat_flow(
+    y=Buildings.Utilities.Math.Functions.regStep(
+      x=m_flow,
+      y1=m_flow*(
         Medium.specificEnthalpy(
-        Medium.setState_pTX(
-          p=port_b.p,
-          T=TWetBul + TAppAct,
-          X=inStream(port_b.Xi_outflow))) - inStream(port_a.h_outflow)))
+          Medium.setState_pTX(
+            p=port_b.p,
+            T=TWetBul + TAppAct,
+            X=inStream(port_a.Xi_outflow))) - inStream(port_a.h_outflow)),
+      y2=0,
+      x_small=m_flow_small))
     "Heat input into water"
     annotation (Placement(transformation(extent={{-80,-70},{-60,-50}})));
 initial equation
@@ -286,6 +296,12 @@ instead of
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Changed <code>FRWat</code> and <code>FRAir</code> from <code>MassFraction</code> to <code>Real</code>, evaluated nominal specific heat capacity at <code>dat.TCooIn_nominal</code>, used inlet composition in <code>QWat_flow</code>, and gated <code>QWat_flow</code> against reverse flow.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 22, 2026, by Michael Wetter:<br/>
 Removed parameter <code>fraPFan_nominal</code> and introduced instead the non-dimensional

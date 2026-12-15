@@ -37,9 +37,12 @@ algorithm
                     *Modelica.Math.exp(-4*Modelica.Constants.pi*s*dIns/disPip)/s for s in 1:100);
     Rx := disPip*(Modelica.Math.log(disPip/Modelica.Constants.pi/dPipOut) + infSum)
           /(2*Modelica.Constants.pi*k);
-    fac := 0; // not needed.
+    cri := 0;
+    fac := 0;
   elseif sysTyp == Buildings.Fluid.HeatExchangers.RadiantSlabs.Types.SystemType.Ceiling_Wall_or_Capillary then
     // Branch for radiant ceilings, radiant walls, and systems with capillary heat exchangers
+    alpha := 0;
+    infSum := 0;
     cri := disPip/dPipOut;
     fac := if (cri >= 5.8) then Modelica.Math.log(cri/Modelica.Constants.pi) else (cri/Modelica.Constants.pi/3);
     Rx := disPip/2/Modelica.Constants.pi/k * fac;
@@ -48,6 +51,8 @@ algorithm
            sysTyp == Buildings.Fluid.HeatExchangers.RadiantSlabs.Types.SystemType.Ceiling_Wall_or_Capillary,
            "Invalid value for sysTyp in \"Buildings.Fluid.HeatExchangers.RadiantSlabs.BaseClasses.Functions.AverageResistance\"
     Check parameters of the radiant slab model.");
+    alpha := 0;
+    infSum := 0;
     cri := 0;
     fac := 0;
     Rx  := 1;
@@ -85,6 +90,12 @@ For a fully dynamic model, a finite element method for the radiant slab would ne
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Initialized protected variables across all conditional branches.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 16, 2020, by Ettore Zanetti and Michael Wetter:<br/>
 Corrected inequality test on <code>alpha</code>,

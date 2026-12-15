@@ -32,7 +32,7 @@ model MultiWell "Model of a single well for aquifer thermal energy storage"
   parameter Modelica.Units.SI.MassFlowRate m_flow_nominal "Nominal mass flow rate" annotation (
       Dialog(group="Hydraulic circuit"));
   parameter Modelica.Units.SI.PressureDifference dpAquifer_nominal(displayUnit= "Pa")=
-    m_flow_nominal/nPai*Modelica.Constants.g_n/2/Modelica.Constants.pi/h/aquDat.K*log(d/rWB)
+    m_flow_nominal/nPai*Modelica.Constants.g_n/(Modelica.Constants.pi*h*aquDat.K)*log(d/rWB)
      "Pressure drop at nominal mass flow rate in the aquifer"  annotation (
       Dialog(group="Hydraulic circuit"));
   final parameter Modelica.Units.SI.PressureDifference dpWell_nominal(
@@ -103,7 +103,7 @@ model MultiWell "Model of a single well for aquifer thermal energy storage"
         mu_a=mu,
         mu_b=mu,
         length=length,
-        diameter=rWB,
+        diameter=2*rWB,
         roughness=2.5e-5)) "Pressure drop in the cold well" annotation (
       Placement(transformation(
         extent={{10,-10},{-10,10}},
@@ -257,16 +257,18 @@ initial equation
 
   r[1] = rWB;
   for i in 2:nVol+1 loop
-    r[i]= r[i-1] + (rMax - rWB)  * (1-griFac)/(1-griFac^(nVol)) * griFac^(i-2);
+    r[i] = r[i-1] + (if abs(griFac - 1) > 1e-10
+                     then (rMax - rWB) * (1 - griFac)/(1 - griFac^(nVol)) * griFac^(i - 2)
+                     else (rMax - rWB)/nVol);
   end for;
   for i in 1:nVol loop
     rVol[i] = (r[i]+r[i+1])/2;
   end for;
   for i in 1:nVol loop
-    C[i] = cAqu*h*3.14*(r[i+1]^2-r[i]^2);
+    C[i] = cAqu*h*Modelica.Constants.pi*(r[i+1]^2-r[i]^2);
   end for;
   for i in 1:nVol loop
-    VWat[i] = aquDat.phi*h*3.14*(r[i+1]^2-r[i]^2);
+    VWat[i] = aquDat.phi*h*Modelica.Constants.pi*(r[i+1]^2-r[i]^2);
   end for;
 
   R[nVol]=Modelica.Math.log(rMax/rVol[nVol])/(2*Modelica.Constants.pi*kVol*h);
@@ -441,7 +443,11 @@ This model simulates aquifer thermal energy storage, using one or multiple pairs
 </p>
 <p>
 To calculate aquifer temperature at different locations over time, the model applies
-physical principles of water flow and heat transfer phenomena. The model is based on
+physical principles of water flow and heat transfer phenomena.
+</p>
+<h4>Energy balance</h4>
+<p>
+The model is based on
 the partial differential equation (PDE) for 1D conductive-convective transient
 radial heat transport in porous media
 </p>
@@ -462,16 +468,53 @@ is the temperature at location <i>r</i> and time <i>t</i>,
 The first term on the right hand side of the equation describes the effect of conduction, while
 the second term describes the fluid flow.
 </p>
+<h4>Pressure loss</h4>
 <p>
 The pressure losses in the aquifer are calculated using the Darcy's law
 <p align=\"center\" style=\"font-style:italic;\">
-&#916;p = &#7745; g &frasl; (2 &#960; K h ln(rMax &frasl; rWB)),
+V&#x0307; = 2 &#960; K h &#916;H/ ln(rMax &frasl; rWB)),
 </p>
 <p>
-where <i>&#7745;</i> is the water mass flow rate, <i>g</i> is the gravitational acceleration,
-<i>K</i> is the hydraulic conductivity, <i>h</i> is the thickness of the aquifer, 
+where
+<i>V&#x0307;</i> is the volume flow rate,
+<i>K</i> is the hydraulic conductivity,
+<i>h</i> is the thickness of the aquifer,
+<i>&#916;H</i> is the head that drives the flow, and
 <i>rMax</i> is the domain radius and <i>rWB</i> is the well radius.
-The pressure losses in the wells are calculated using
+</p>
+<p>
+The hydraulic conductivity <i>K</i>, with units of <i>m/s</i>, dictates how easily fluid moves through
+interconnected void spaces of the porous soil or fractured rock.
+It is the ratio
+<p align=\"center\" style=\"font-style:italic;\">
+  K = v<sub>s</sub> n / i = v<sub>d</sub>/i,
+</p>
+<p>
+where
+<i>v<sub>s</sub></i> is the seepage velocity (the actual velocity through the pores),
+<i>n</i> is the porosity (around 0.25 to 0.45 for soils),
+<i>i</i> is the hydraulic gradient (the change in head per unit distance), and
+<i>v<sub>d</sub></i> is the discharge velocity.
+</p>
+<p>
+Using
+</p>
+<p align=\"center\" style=\"font-style:italic;\">
+&#916;p = &#916;H &rho; g,
+</p>
+<p>
+where
+<i>g</i> is the gravitational acceleration,
+we can write for the pressure difference due to flow friction between the extraction and the injection well,
+which are at a distance <i>d</i> from each other and whose drawdown and build-up add up,
+<p align=\"center\" style=\"font-style:italic;\">
+&#916;p = m&#x0307; g ln(d &frasl; rWB) &frasl; (&#960; K h),
+</p>
+<p>
+where <i>m&#x0307; = V&#x0307; &rho;</i> is the water mass flow rate.
+</p>
+<p>
+The pressure losses in the wells as a function of the mass flow rate are calculated using
 <a href=\"modelica://Modelica.Fluid.Pipes.BaseClasses.WallFriction.Detailed.pressureLoss_m_flow\">
 Modelica.Fluid.Pipes.BaseClasses.WallFriction.Detailed.pressureLoss_m_flow</a>.
 </p>
@@ -511,7 +554,7 @@ To avoid thermal interferences, make sure that the aquifer domain radius
 Circulation pumps are included in the model and they can be controlled by acting on the input connector.
 The input must vary between <i>[1, -1]</i>.
 A positive value will circulate water
-clockwise (from <code>port_Hot</code> to <code>port_Col</code>, thus 
+clockwise (from <code>port_Hot</code> to <code>port_Col</code>, thus
 extraction from the cold well and injection into the warm well).
 A negative value will circulate water anticlockwise.
 </p>
@@ -531,6 +574,31 @@ sign reversed.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 15, 2026, by Michael Wetter:<br/>
+<ul>
+<li>
+Passed wellbore diameter <code>2*rWB</code> instead of radius <code>rWB</code> to <a href=\"modelica://Modelica.Fluid.Pipes.BaseClasses.WallFriction.Detailed.pressureLoss_m_flow\">pressureLoss_m_flow</a>.
+</li>
+<li>
+Corrected the doublet factor in <code>dpAquifer_nominal</code> to divide by <code>Modelica.Constants.pi</code> rather than <code>2*Modelica.Constants.pi</code>.
+</li>
+<li>
+Guarded the radial grid spacing calculation for uniform spacing (<code>griFac == 1</code>) to avoid division by zero.
+</li>
+<li>
+Replaced hardcoded <code>3.14</code> with <code>Modelica.Constants.pi</code> in cylindrical shell capacities <code>C</code> and water volumes <code>VWat</code>.
+</li>
+</ul>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
+</li>
+<li>
+September 17, 2026, by Michael Wetter:<br/>
+Improved documentation of pressure drop calculation.<br/>
+For
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2179\">IBPSA, #2179</a>.
+</li>
 <li>
 September 22 2023, by Alessandro Maccarini and Michael Wetter:<br/>
 First Implementation.

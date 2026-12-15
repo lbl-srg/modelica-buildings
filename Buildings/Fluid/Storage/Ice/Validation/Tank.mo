@@ -6,8 +6,8 @@ model Tank "Example that test the tank model"
     property_T=293.15,
     X_a=0.30) "Fluid medium";
 
-  parameter Modelica.Units.SI.Mass SOC_start=3/4
-    "Start value of ice mass in the tank";
+  parameter Real SOC_start(final unit="1")=3/4
+    "Start value of state of charge in the tank";
   parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=1
     "Nominal mass flow rate";
   parameter Modelica.Units.SI.PressureDifference dp_nominal=100000
@@ -111,6 +111,12 @@ This example is to verify the ice tank model <a href=\"modelica://Buildings.Flui
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected type of <code>SOC_start</code> from <code>Modelica.Units.SI.Mass</code> to dimensionless <code>Real</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 14, 2021, by Yangyang Fu:<br/>
 First implementation.

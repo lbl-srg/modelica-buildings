@@ -219,7 +219,7 @@ equation
     end if;
   end if;
   if on then
-    QSet_flow=if typ==2 and (not coo_internal) then P - QSwiSet_flow
+    QSet_flow=if typ==2 and (not coo_internal) then min(0, P - QSwiSet_flow)
     elseif typ==1 or typ==2 and coo_internal then
       min(0, sigLoa *(TSet - TLoaCtl) * cpLoa * mLoa_flow)
     else max(0, sigLoa *(TSet - TLoaCtl) * cpLoa * mLoa_flow);
@@ -512,6 +512,12 @@ and calculation of seasonal performance.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Upper-bounded <code>QSet_flow</code> at zero for heat recovery chillers in heating mode so that low heating loads below <code>P_min</code> do not increase <code>PLR1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 21, 2025, by Antoine Gautier:<br/>
 First implementation.

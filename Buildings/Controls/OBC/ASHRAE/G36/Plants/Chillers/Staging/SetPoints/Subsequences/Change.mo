@@ -123,7 +123,7 @@ protected
     annotation (Placement(transformation(extent={{180,0},{200,20}})));
 
   Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea
-    "Type conveter"
+    "Type converter"
     annotation (Placement(transformation(extent={{60,0},{80,20}})));
 
   Buildings.Controls.OBC.CDL.Reals.GreaterThreshold greThr1(
@@ -243,8 +243,6 @@ equation
           color={0,0,127}));
   connect(triSam1.u,booToRea. y)
     annotation (Line(points={{178,10},{82,10}},  color={0,0,127}));
-  connect(edg.y,lat1. u) annotation (Line(points={{-358,170},{-340,170},{-340,
-          200},{98,200}}, color={255,0,255}));
   connect(switch2.y,reaToInt. u)
     annotation (Line(points={{182,200},{198,200}}, color={0,0,127}));
   connect(and3.y,lat1. clr) annotation (Line(points={{62,120},{80,120},{80,194},
@@ -377,6 +375,8 @@ equation
           -260},{-150,-260},{-150,-198},{-142,-198}}, color={255,0,255}));
   connect(staChaHol1.y, and2.u2) annotation (Line(points={{-58,-170},{-48,-170},
           {-48,-138},{-2,-138}}, color={255,0,255}));
+  connect(uPla, lat1.u) annotation (Line(points={{-460,170},{-420,170},{-420,
+          200},{98,200}}, color={255,0,255}));
   annotation (defaultComponentName = "cha",
         Icon(graphics={
         Rectangle(
@@ -403,7 +403,7 @@ chiller status setpoint indices <code>y</code>
 for the <code>ySta</code> stage.
 </p>
 <p>
-The inputs to the subsequece are:
+The inputs to the subsequence are:
 </p>
 <ul>
 <li>
@@ -446,7 +446,7 @@ If stage down or stage up signal is held for a time longer than <code>delStaCha<
 multiple consecutive stage change signals are issued.
 </p>
 <p>
-At plant enable the intial stage <code>uIni</code> is held for at least <code>delStaCha</code>
+At plant enable the initial stage <code>uIni</code> is held for at least <code>delStaCha</code>
 and until any stage up or down signal is generated.
 </p>
 <p>

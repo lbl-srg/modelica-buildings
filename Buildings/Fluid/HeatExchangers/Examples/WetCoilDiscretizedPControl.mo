@@ -96,13 +96,14 @@ model WetCoilDiscretizedPControl
     height=10,
     offset=T_a1_nominal)
     annotation (Placement(transformation(extent={{-60,42},{-40,62}})));
-  Buildings.Controls.Continuous.LimPID con(
-    k=1,
+  Buildings.Controls.OBC.CDL.Reals.PID con(
+    k=0.75,
     Ti=60,
-    controllerType=Modelica.Blocks.Types.SimpleController.P,
+    controllerType=Buildings.Controls.OBC.CDL.Types.SimpleController.P,
     Td=60,
-    reverseActing=false) "Controller"  annotation (Placement(transformation(
-          extent={{-40,120},{-20,140}})));
+    reverseActing=false)
+    "Controller"
+    annotation (Placement(transformation(extent={{-40,120},{-20,140}})));
   Buildings.Fluid.Actuators.Motors.IdealMotor mot(tOpe=60) "Motor model"
     annotation (Placement(transformation(extent={{0,120},{20,140}})));
 equation
@@ -167,8 +168,8 @@ __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Heat
 Documentation(info="<html>
 <p>
 This model demonstrates the use of
-<a href=\"modelica://Buildings.Fluid.HeatExchangers.DryCoilDiscretized\">
-Buildings.Fluid.HeatExchangers.DryCoilDiscretized</a>.
+<a href=\"modelica://Buildings.Fluid.HeatExchangers.WetCoilDiscretized\">
+Buildings.Fluid.HeatExchangers.WetCoilDiscretized</a>.
 The valve on the water-side is regulated to track a setpoint temperature
 for the air outlet.
 </p>
@@ -181,6 +182,12 @@ of modeling detail is not justified.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 2, 2026, by Michael Wetter:<br/>
+Replaced controller with <code>Buildings.Controls.OBC.CDL.Reals.PID</code>, tuned proportional gain, and corrected documentation link.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 22, 2014 by Michael Wetter:<br/>
 Removed <code>Modelica.Fluid.System</code>

@@ -14,8 +14,10 @@ model FourPipe "System model for a four-pipe fan coil unit"
     "Heating coil type"
     annotation (Dialog(group="System parameters"));
 
-  parameter Modelica.Units.SI.HeatFlowRate QHeaCoi_flow_nominal(final min=0,
-      final start=0) "Nominal heat flow rate of heating coil"
+  parameter Modelica.Units.SI.HeatFlowRate QHeaCoi_flow_nominal(
+      final min=0,
+      final start=0,
+      fixed=have_hea) "Nominal heat flow rate of heating coil"
     annotation(Dialog(enable=have_hea, group="Heating coil parameters"));
 
   parameter Modelica.Units.SI.Temperature THeaCoiWatSup_nominal=333.15
@@ -39,12 +41,16 @@ model FourPipe "System model for a four-pipe fan coil unit"
     "Design humidity ratio of inlet air of cooling coil (in kg/kg dry air)"
     annotation(Dialog(group="Cooling coil parameters"));
 
-  parameter Modelica.Units.SI.MassFlowRate mHeaCoiWat_flow_nominal(final min=0,
-      final start=0) "Nominal mass flow rate of heating hot water"
+  parameter Modelica.Units.SI.MassFlowRate mHeaCoiWat_flow_nominal(
+      final min=0,
+      final start=0,
+      fixed=have_hotWat) "Nominal mass flow rate of heating hot water"
     annotation(Dialog(enable=have_hotWat, group="Heating coil parameters"));
 
   parameter Modelica.Units.SI.PressureDifference dpHeaCoiWat_nominal(
-      displayUnit="Pa", final start=0)
+      displayUnit="Pa",
+      final start=0,
+      fixed=have_hotWat)
     "Total pressure difference across heating coil (water side)"
     annotation(Dialog(enable=have_hotWat, group="Heating coil parameters"));
 
@@ -121,25 +127,25 @@ model FourPipe "System model for a four-pipe fan coil unit"
       iconTransformation(extent={{190,-50},{210,-30}})));
 
   Modelica.Fluid.Interfaces.FluidPort_a port_CHW_a(
-    redeclare package Medium = Buildings.Media.Water)
+    redeclare final package Medium = MediumCHW)
     "Chilled water supply port"
     annotation (Placement(transformation(extent={{-10,-150},{10,-130}}),
       iconTransformation(extent={{10,-208},{30,-188}})));
 
   Modelica.Fluid.Interfaces.FluidPort_b port_CHW_b(
-    redeclare final package Medium = Buildings.Media.Water)
+    redeclare final package Medium = MediumCHW)
     "Chilled water return port"
     annotation (Placement(transformation(extent={{50,-150},{70,-130}}),
       iconTransformation(extent={{90,-210},{110,-190}})));
 
   Modelica.Fluid.Interfaces.FluidPort_a port_HW_a(
-    redeclare final package Medium = Buildings.Media.Water) if have_hotWat
+    redeclare final package Medium = MediumHW) if have_hotWat
     "Hot water supply port"
     annotation (Placement(transformation(extent={{-130,-150},{-110,-130}}),
       iconTransformation(extent={{-150,-210},{-130,-190}})));
 
   Modelica.Fluid.Interfaces.FluidPort_b port_HW_b(
-    redeclare final package Medium = Buildings.Media.Water) if have_hotWat
+    redeclare final package Medium = MediumHW) if have_hotWat
     "Hot water return port"
     annotation (Placement(transformation(extent={{-70,-150},{-50,-130}}),
       iconTransformation(extent={{-70,-210},{-50,-190}})));
@@ -260,6 +266,15 @@ protected
     final allowFlowReversal=true) if not have_hea
     "Bypass when heating coil is absent"
     annotation (Placement(transformation(extent={{-102,38},{-82,58}})));
+
+initial equation
+  if not have_hea then
+    QHeaCoi_flow_nominal = 0;
+  end if;
+  if not have_hotWat then
+    mHeaCoiWat_flow_nominal = 0;
+    dpHeaCoiWat_nominal = 0;
+  end if;
 
 equation
   connect(valHW.port_a, hex.port_b1) annotation (Line(points={{-60,-70},{-60,-30},
@@ -650,6 +665,12 @@ Buildings.Controls.OBC.ASHRAE.G36.Types.HeatingCoil</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Redeclared water port media to <code>MediumCHW</code> and <code>MediumHW</code> and bound disabled heating coil parameters in <code>initial equation</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 September 22, 2025, by Michael Wetter:<br/>
 Exposed parameters, reviewed model for first release.<br/>

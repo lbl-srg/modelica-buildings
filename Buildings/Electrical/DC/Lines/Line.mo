@@ -63,8 +63,28 @@ equation
           points={{96,0},{60,0}},
           color={0,0,0},
           smooth=Smooth.None)}),
-    Documentation(revisions="<html>
+    Documentation(info="<html>
+<p>
+This model represents a DC cable. The model is based on
+<a href=\"modelica://Buildings.Electrical.DC.Lines.TwoPortRCLine\">
+Buildings.Electrical.DC.Lines.TwoPortRCLine</a>
+and provides functionalities to parametrize the values of <i>R</i> and <i>C</i> either
+using commercial cables or using default values.
+</p>
+<p>
+The resistance <i>R</i> computed from <code>commercialCable</code> is the
+single-conductor resistance per wire. The positive and negative conductors
+in <code>lineRC</code> each have resistance <i>R</i>, resulting in a round-trip
+loop resistance of <i>2 R</i>.
+</p>
+</html>", revisions="<html>
 <ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Clarified single-conductor resistance convention in documentation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4891\">Buildings, #4891</a>.
+</li>
 <li>
 March 19, 2015, by Michael Wetter:<br/>
 Removed redeclaration of phase system in <code>Terminal_n</code> and
@@ -81,13 +101,5 @@ October 31, 2013, by Marco Bonvini:<br/>
 First implementation.
 </li>
 </ul>
-</html>", info="<html>
-<p>
-This model represents a DC cable. The model is based on
-<a href=\"modelica://Buildings.Electrical.DC.Lines.TwoPortRCLine\">
-Buildings.Electrical.DC.Lines.TwoPortRCLine</a>
-and provides functionalities to parametrize the values of <i>R</i> and <i>C</i> either
-using commercial cables or using default values.
-</p>
 </html>"));
 end Line;

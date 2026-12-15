@@ -113,6 +113,7 @@ model ParallelCircuitsSlab
     final dp_nominal=dp_nominal,
     final linearizeFlowResistance=linearizeFlowResistance,
     final deltaM=deltaM,
+    final n=n,
     final nSeg=nSeg,
     final length=length,
     final ReC=4000,
@@ -131,11 +132,13 @@ protected
 
   Buildings.Fluid.BaseClasses.MassFlowRateMultiplier masFloMul_a(
       redeclare final package Medium = Medium,
-      final k=nCir)
+      final allowFlowReversal=allowFlowReversal,
+      final k=1/nCir)
     "Mass flow multiplier, used to avoid having to instanciate multiple slab models"
-    annotation (Placement(transformation(extent={{-40,-10},{-60,10}})));
+    annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
   Buildings.Fluid.BaseClasses.MassFlowRateMultiplier masFloMul_b(
       redeclare final package Medium = Medium,
+      final allowFlowReversal=allowFlowReversal,
       final k=nCir)
     "Mass flow multiplier, used to avoid having to instanciate multiple slab models"
     annotation (Placement(transformation(extent={{40,-10},{60,10}})));
@@ -164,12 +167,12 @@ equation
       color={0,127,255},
       smooth=Smooth.None));
 
-  connect(port_a, masFloMul_a.port_b) annotation (Line(
+  connect(port_a, masFloMul_a.port_a) annotation (Line(
       points={{-100,0},{-78,0},{-78,0},{-60,0}},
       color={0,127,255},
       smooth=Smooth.None));
 
-  connect(masFloMul_a.port_a, sla.port_a) annotation (Line(
+  connect(masFloMul_a.port_b, sla.port_a) annotation (Line(
       points={{-40,0},{-24,0},{-24,0},{-10,0}},
       color={0,127,255},
       smooth=Smooth.None));
@@ -239,6 +242,12 @@ Buildings.Fluid.Interfaces.PartialTwoPortInterface</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Propagated <code>n</code> to <code>sla</code>, propagated <code>allowFlowReversal</code> to <code>masFloMul_a</code> and <code>masFloMul_b</code>, and oriented <code>masFloMul_a</code> in design flow direction with <code>k=1/nCir</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>
 Changed <code>homotopyInitialization</code> to a constant.<br/>

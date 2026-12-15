@@ -1,0 +1,13 @@
+last-generated=2026-11-24
+statistics-simulation=
+{
+  "linear": " ",
+  "nonlinear": " ",
+  "numerical Jacobians": "0"
+}
+time=[0e+00, 3.6e+03]
+senTAirIn.T=[3.131499938964844e+02, 3.131499938964844e+02]
+senTAirOut.T=[3.031499938964844e+02, 3.031499938964844e+02]
+senTCooIn.T=[2.931499938964844e+02, 2.931499938964844e+02]
+senTCooOut.T=[3.031499938964844e+02, 3.031499938964844e+02]
+hex.reaDooHex.Q2_flow=[-1e+04, -1e+04]

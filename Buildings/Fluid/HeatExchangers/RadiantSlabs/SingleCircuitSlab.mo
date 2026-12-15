@@ -91,8 +91,8 @@ protected
       dPipOut=pipe.dOut,
       k=layers.material[iLayPip].k,
       sysTyp=sysTyp,
-      kIns=layers.material[iLayPip + 1].k,
-      dIns=layers.material[iLayPip + 1].x)
+      kIns=layers.material[min(layers.nLay, iLayPip + 1)].k,
+      dIns=layers.material[min(layers.nLay, iLayPip + 1)].x)
     "Thermal insulance for average temperature in plane with pipes";
 
   BaseClasses.PipeToSlabConductance fluSlaCon[nSeg](
@@ -224,6 +224,12 @@ user's guide</a> for more information.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Guarded layer index <code>min(layers.nLay, iLayPip + 1)</code> in <code>Rx</code> when pipes are placed in the last construction layer.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 October 18, 2017, by Michael Wetter:<br/>
 Removed state at surface b of <code>con_b</code>.

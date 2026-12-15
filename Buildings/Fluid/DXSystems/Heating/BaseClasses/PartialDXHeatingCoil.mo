@@ -6,7 +6,8 @@ partial model PartialDXHeatingCoil
         Modelica.Media.Interfaces.PartialCondensingGases,
     redeclare final Buildings.Fluid.MixingVolumes.MixingVolume vol(
       prescribedHeatFlowRate=true),
-    final m_flow_nominal = datCoi.sta[nSta].nomVal.m_flow_nominal);
+    final m_flow_nominal = datCoi.sta[nSta].nomVal.m_flow_nominal,
+    final m_flow_small = datCoi.m_flow_small);
 
   parameter Buildings.Fluid.DXSystems.Heating.AirSource.Data.Generic.DXCoil datCoi
     "Performance data"
@@ -57,9 +58,6 @@ protected
   parameter Integer i_x(fixed=false)
     "Index of substance";
 
-  parameter Modelica.Units.SI.AbsolutePressure pAtm(fixed=false)
-    "Atmospheric pressure";
-
   Modelica.Units.SI.SpecificEnthalpy hIn=inStream(port_a.h_outflow)
     "Enthalpy of air entering the DX coil";
 
@@ -87,6 +85,7 @@ protected
     final defTri=datCoi.defTri,
     final tDefRun=datCoi.tDefRun,
     final TDefLim=datCoi.TDefLim,
+    final pAtm=datCoi.sta[nSta].nomVal.p_nominal,
     final dTHys=dTHys)
     "Block to compute defrost time fraction, heat transfer multiplier and input power multiplier"
     annotation (Placement(transformation(extent={{0,100},{20,120}})));
@@ -103,7 +102,7 @@ protected
 
   Buildings.Utilities.Psychrometrics.X_pTphi x_pTphi(
     final use_p_in=false,
-    final p=pAtm)
+    final p=datCoi.sta[nSta].nomVal.p_nominal)
     "Conversion for relative humidity to water vapor mass fraction"
     annotation (Placement(transformation(extent={{-60,-50},{-40,-30}})));
 
@@ -123,10 +122,9 @@ protected
 
 
 initial algorithm
-  // Make sure that |Q_flow_nominal[nSta]| >= |Q_flow_nominal[i]| for all stages because the data
-  // of nSta are used in the evaporation model
+  // Make sure that Q_flow_nominal[nSta] >= Q_flow_nominal[i] for all stages
   for i in 1:(nSta-1) loop
-    assert(datCoi.sta[i].nomVal.Q_flow_nominal >= datCoi.sta[nSta].nomVal.Q_flow_nominal,
+    assert(datCoi.sta[i].nomVal.Q_flow_nominal <= datCoi.sta[nSta].nomVal.Q_flow_nominal,
     "Error in DX coil performance data: Q_flow_nominal of the highest stage must have
     the biggest value in magnitude. Obtained " + Modelica.Math.Vectors.toString(
     {datCoi.sta[i].nomVal.Q_flow_nominal for i in 1:nSta}, "Q_flow_nominal"));
@@ -145,7 +143,6 @@ initial algorithm
                   + Medium.mediumName + "'.\n"
                   + "Change medium model to one that has '" + substanceName + "' as a substance.");
 
-  pAtm :=port_a.p;
 equation
   connect(m.y,dxCoi. m_flow) annotation (Line(
       points={{-66.9,54},{-66,54},{-66,54.4},{-21,54.4}},
@@ -210,6 +207,15 @@ Buildings.Fluid.DXSystems.Heating.AirSource.SingleSpeed</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected multi-stage capacity assertion sign for positive heating capacities,
+replaced invalid initial parameter assignment <code>pAtm := port_a.p</code>
+with <code>datCoi.sta[nSta].nomVal.p_nominal</code>, and propagated
+<code>datCoi.m_flow_small</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 May 31, 2023, by Michael Wetter:<br/>
 Changed implementation to use <code>phi</code> rather than water vapor concentration

@@ -292,6 +292,8 @@ protected
       final motorEfficiency =      per.motorEfficiency,
       final motorEfficiency_yMot = per.motorEfficiency_yMot,
       final motorCooledByFluid =   per.motorCooledByFluid,
+      final WMot_nominal =         per.WMot_nominal,
+      final etaMot_max =           per.etaMot_max,
       final speed_nominal =        0,
       final constantSpeed =        0,
       final speeds =               {0},
@@ -617,24 +619,24 @@ and more robust simulation, in particular if the mass flow is equal to zero.
 </p>
 <p>
 In the previous implementation, this model extends from
-<a href=\"Modelica://Buildings.Fluid.Interfaces.PartialTwoPortInterface\">
+<a href=\"modelica://Buildings.Fluid.Interfaces.PartialTwoPortInterface\">
 Buildings.Fluid.Interfaces.PartialTwoPortInterface</a>.
 Now it copies much of the code instead.
 This is to resolve a potential circular parameter binding that occurs when
-<a href=\"Modelica://Buildings.Fluid.Movers.Preconfigured.SpeedControlled_y\">
+<a href=\"modelica://Buildings.Fluid.Movers.Preconfigured.SpeedControlled_y\">
 Buildings.Fluid.Movers.Preconfigured.SpeedControlled_y</a>
 extends from
-<a href=\"Modelica://Buildings.Fluid.Movers.SpeedControlled_y\">
+<a href=\"modelica://Buildings.Fluid.Movers.SpeedControlled_y\">
 Buildings.Fluid.Movers.SpeedControlled_y</a>.
 The former uses the nominal flow rate provided by user to construct
 the pressure curve, whilst the latter uses the user-provided pressure curve
 to determine the nominal flow rate. The new implementation removes the
 original declaration of nominal flow rate from
-<a href=\"Modelica://Buildings.Fluid.Interfaces.PartialTwoPortInterface\">
+<a href=\"modelica://Buildings.Fluid.Interfaces.PartialTwoPortInterface\">
 Buildings.Fluid.Interfaces.PartialTwoPortInterface</a>
 and hides it (<code>protected _m_flow_nominal</code>) from the user.
 This way, A higher-level model (e.g.
-<a href=\"Modelica://Buildings.Fluid.Movers.FlowControlled_dp\">
+<a href=\"modelica://Buildings.Fluid.Movers.FlowControlled_dp\">
 Buildings.Fluid.Movers.FlowControlled_dp</a>),
 can still provide a default but not the other way around.
 See discussions in
@@ -643,6 +645,12 @@ See discussions in
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 15, 2026, by Michael Wetter:<br/>
+Propagated <code>WMot_nominal</code> and <code>etaMot_max</code> to <code>eff.per</code> and normalized the start value of dimensionless <code>eff.r_V</code>.<br/>
+This is for
+<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2208\">IBPSA, #2208</a>.
+</li>
 <li>
 July 17, 2026, by Antoine Gautier:<br/>
 Added an assertion that <code>per.pressure.V_flow</code> and
@@ -671,7 +679,7 @@ because it is no longer needed. This is for
 <li>
 March 1, 2023, by Hongxiang Fu:<br/>
 Instead of extending
-<a href=\"Modelica://Buildings.Fluid.Interfaces.PartialTwoPortInterface\">
+<a href=\"modelica://Buildings.Fluid.Interfaces.PartialTwoPortInterface\">
 Buildings.Fluid.Interfaces.PartialTwoPortInterface</a>,
 this model now has its code copied, then rewrote <code>m_flow_nominal</code>
 as <code>protected _m_flow_nominal</code>.<br/>

@@ -6,7 +6,7 @@ model WaterHeater_u
     redeclare package Medium = Buildings.Media.Water,
     m_flow_nominal=V*1000/3600,
     Q_flow_nominal=100,
-    conPI(k=10),
+    conPI(k=1, Ti=10),
     vol(V=V/1000),
     mov(nominalValuesDefineDefaultPressureCurve=true));
 
@@ -46,8 +46,14 @@ See
 Buildings.Fluid.HeatExchangers.Examples.WaterHeater_T</a>
 for a model that takes the leaving water temperature as an input.
 </p>
-</html>", revisions="<html>
+</html>", revisions= "<html>
 <ul>
+<li>
+December 2, 2026, by Michael Wetter:<br/>
+Tuned proportional gain of <code>conPI</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 May 8, 2017, by Michael Wetter:<br/>
 Updated heater model.<br/>

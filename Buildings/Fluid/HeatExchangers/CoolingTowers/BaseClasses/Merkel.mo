@@ -37,7 +37,7 @@ block Merkel "Model for thermal performance of Merkel cooling tower"
     "Nominal heat transfer effectiveness";
   final parameter Real NTU_nominal(min=0)=
       Buildings.Fluid.HeatExchangers.BaseClasses.ntu_epsilonZ(
-      eps=min(1, max(0, eps_nominal)),
+      eps=min(0.99999, max(1E-6, eps_nominal)),
       Z=Z_nominal,
       flowRegime=Integer(Buildings.Fluid.Types.HeatExchangerConfiguration.CounterFlow))
     "Nominal number of transfer units";
@@ -65,9 +65,9 @@ block Merkel "Model for thermal performance of Merkel cooling tower"
 
   Modelica.Units.SI.MassFlowRate mAir_flow "Air mass flow rate";
 
-  Modelica.Units.SI.MassFraction FRWat
+  Real FRWat(min=0, unit="1")
     "Ratio actual over design water mass flow ratio";
-  Modelica.Units.SI.MassFraction FRAir
+  Real FRAir(min=0, unit="1")
     "Ratio actual over design air mass flow ratio";
 
   Real eps(min=0, max=1, unit="1") "Heat exchanger effectiveness";
@@ -150,7 +150,7 @@ initial equation
   assert(eps_nominal > 0 and eps_nominal < 1,
     "eps_nominal out of bounds, eps_nominal = " + String(eps_nominal) +
     "\n  To achieve a heat transfer rate at epsilon=0.8, set |TAirInWB_nominal-TCooIn_nominal| = "
-     + String(abs(dat.Q_flow_nominal/0.8*CMin_flow_nominal)) +
+     + String(abs(dat.Q_flow_nominal/(0.8*CMin_flow_nominal))) +
     "\n  or increase flow rates. The current parameters result in " +
     "\n  CAir_flow_nominal     = " + String(CAir_flow_nominal) +
     "\n  CCoo_flow_nominal     = " + String(CCoo_flow_nominal) +
@@ -174,7 +174,7 @@ equation
     x=y - yMin + yMin/20,
     deltax=yMin/20);
   FRAir = mAir_flow/mAir_flow_nominal;
-  FRWat = m_flow/mCoo_flow_nominal;
+  FRWat = abs(m_flow)/mCoo_flow_nominal;
 
   // UA for equivalent fluid
   // Adjust UA
@@ -197,11 +197,11 @@ equation
     xMax=dat.UACor.TDiffWBMax)
     "UA correction factor as function of differential wet bulb temperature";
   corFac_FAir =Buildings.Utilities.Math.Functions.smoothHeaviside(
-    x=FRAir - dat.UACor.FRAirMin/4,
-    delta=dat.UACor.FRAirMin/4);
+    x=FRAir - max(5E-4, dat.UACor.FRAirMin/4),
+    delta=max(5E-4, dat.UACor.FRAirMin/4));
   corFac_FWat =Buildings.Utilities.Math.Functions.smoothHeaviside(
-    x=FRWat - dat.UACor.FRWatMin/4,
-    delta=dat.UACor.FRWatMin/4);
+    x=FRWat - max(5E-4, dat.UACor.FRWatMin/4),
+    delta=max(5E-4, dat.UACor.FRWatMin/4));
 
   UA = UA_nominal*UA_FAir*UA_FWat*UA_DifWB*corFac_FAir*corFac_FWat;
 
@@ -226,7 +226,10 @@ equation
     delta=delta);
   // QMax_flow is maximum heat transfer into medium air: positive means heating
   QMax_flow =CMin_flow*(TCooIn - TWetBul);
-  eps*QMax_flow =CAir_flow*(TAirOut - TWetBul);
+  TAirOut = TWetBul + eps*QMax_flow/Buildings.Utilities.Math.Functions.smoothMax(
+    x1=CAir_flow,
+    x2=1E-6*CAir_flow_nominal,
+    deltaX=1E-7*CAir_flow_nominal);
 
   cpEqu =
     Buildings.Fluid.HeatExchangers.CoolingTowers.BaseClasses.Functions.equivalentHeatCapacity(
@@ -267,6 +270,15 @@ Buildings.Fluid.HeatExchangers.CoolingTowers.Merkel</a>.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Changed <code>FRWat</code> and <code>FRAir</code> from <code>MassFraction</code>
+to <code>Real</code>, guarded <code>NTU_nominal</code>, <code>corFac_FAir</code>,
+<code>corFac_FWat</code>, and <code>TAirOut</code> against zero-flow and
+boundary singularities, and corrected the assertion message formula.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 27, 2026, by Michael Wetter:<br/>
 Refactored for new cooling tower implementation.<br/>
