@@ -59,12 +59,12 @@ model Guideline36
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TOccHeaSet[numZon](
     each k(
       unit="K",
-      displayUnit="degC") = 293.15) "Occupied heating setpoint for zone air"
+      displayUnit="degC") = THeaOn) "Occupied heating setpoint for zone air"
     annotation (Placement(transformation(extent={{-340,470},{-320,490}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TOccCooSet[numZon](
     each k(
       unit="K",
-      displayUnit="degC") = 297.15) "Occupied cooling setpoint for zone air"
+      displayUnit="degC") = TCooOn) "Occupied cooling setpoint for zone air"
     annotation (Placement(transformation(extent={{-340,430},{-320,450}})));
   Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.Controller conAHU(
     final eneStd=Buildings.Controls.OBC.ASHRAE.G36.Types.EnergyStandard.ASHRAE90_1,
@@ -110,14 +110,14 @@ model Guideline36
     final have_locAdj=fill(false, numZon)) "Zone setpoint temperature"
     annotation (Placement(transformation(extent={{80,240},{100,280}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TUnoHeaSet[numZon](
-      each k(
+    each k(
       unit="K",
-      displayUnit="degC") = 285.15) "Unoccupied heating setpoint for zone air"
+      displayUnit="degC") = THeaOff) "Unoccupied heating setpoint for zone air"
     annotation (Placement(transformation(extent={{-340,560},{-320,580}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TUnoCooSet[numZon](
-      each k(
+    each k(
       unit="K",
-      displayUnit="degC") = 303.15) "Unoccupied cooling setpoint for zone air"
+      displayUnit="degC") = TCooOff) "Unoccupied cooling setpoint for zone air"
     annotation (Placement(transformation(extent={{-340,520},{-320,540}})));
   Buildings.Controls.OBC.CDL.Routing.IntegerScalarReplicator intRep(
     final nout=numZon)
@@ -366,9 +366,9 @@ equation
           {-80,100},{280,100},{280,562},{456,562}}, color={0,0,127}));
   connect(TSup.T, conAHU.TAirSup) annotation (Line(points={{340,-29},{340,80},{288,
           80},{288,604},{456,604}}, color={0,0,127}));
-  connect(conAHU.yHeaCoi, sysHysHea.u) annotation (Line(points={{544,512},{880,512},
+  connect(conAHU.yHeaCoi, sysHysHea.u) annotation (Line(points={{544,504},{880,504},
           {880,-310},{-60,-310},{-60,-140},{-42,-140}}, color={0,0,127}));
-  connect(conAHU.yCooCoi, sysHysCoo.u) annotation (Line(points={{544,518},{880,518},
+  connect(conAHU.yCooCoi, sysHysCoo.u) annotation (Line(points={{544,510},{880,510},
           {880,-310},{0,-310},{0,-250},{18,-250}}, color={0,0,127}));
   connect(conAHU.y1SupFan, sysHysHea.sysOn) annotation (Line(points={{544,548},{
           602,548},{602,-316},{-68,-316},{-68,-134},{-42,-134}}, color={255,0,255}));
@@ -449,6 +449,12 @@ its input.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 30, 2026, by Jianjun Hu:<br/>
+Used parameters for the zone temperature setpoints assignment.
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4939\">issue #4939</a>.
+</li>
 <li>
 August 21, 2023, by Jianjun Hu:<br/>
 Changed the indication of the status when window is closed. In default, it should be true (closed dry contact) rather than false.
