@@ -447,7 +447,7 @@ protected
     annotation (Placement(transformation(extent={{-60,-200},{-40,-180}})));
 
   Buildings.Controls.OBC.CDL.Integers.Less intLes if not have_varSecPum
-    "Check if less boilers than pumps are enabled"
+    "Check if fewer boilers than pumps are enabled"
     annotation (Placement(transformation(extent={{-50,-250},{-30,-230}})));
 
   Buildings.Controls.OBC.CDL.Logical.Not not1 if not have_varSecPum

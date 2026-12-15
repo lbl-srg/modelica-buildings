@@ -526,7 +526,7 @@ Documentation(info="<html>
 Block that controls boiler disabling process when there is stage down command
 <code>uStaDow=true</code>.
 This implementation is based on ASHRAE Guideline 36, 2021, sections 5.21.3.11,
-5.21.3.15, 5.21.3.16 and 5.3.3.17. These sections specify how to start the
+5.21.3.15, 5.21.3.16 and 5.21.3.17. These sections specify how to start the
 smaller boiler and shut off larger boiler when the stage change requires large
 boiler off and smaller boiler on.
 In other stage change, when it does not require boiler on/off, the boiler will then
@@ -538,7 +538,7 @@ boiler being staged off:
 </p>
 <ul>
 <li>
-Start the smaller boiler after the upstream device is proven functional(
+Start the smaller boiler after the upstream device is proven functional (
 <code>uUpsDevSta</code> becomes true).
 </li>
 <li>

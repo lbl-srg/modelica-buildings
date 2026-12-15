@@ -1,6 +1,6 @@
 within Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Pumps.Generic;
 block Speed_localDp
-  "Pump speed control plants where the remote DP sensor(s) is not hardwired to the plant controller, but a local DP sensor is hardwired"
+  "Pump speed control for plants where the remote DP sensor(s) is not hardwired to the plant controller, but a local DP sensor is hardwired"
 
   parameter Buildings.Controls.OBC.CDL.Types.SimpleController controllerType= Buildings.Controls.OBC.CDL.Types.SimpleController.PI
     "Type of controller"

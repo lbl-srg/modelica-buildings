@@ -291,7 +291,7 @@ of that stage is returned as the stage down design capacity.
 <li>
 if operating at the stage 0, the minimal and design capacity
 of that stage, as well as the stage down design capacity
-equals a small value, to avoid downstream division 0.
+equals a small value, to avoid downstream division by zero.
 </li>
 <li>
 if operating at the highest stage, the design and minimal stage up conditionals

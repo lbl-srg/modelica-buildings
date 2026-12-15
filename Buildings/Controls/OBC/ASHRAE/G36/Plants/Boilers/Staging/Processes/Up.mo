@@ -708,8 +708,8 @@ achieved, wait <code>delEnaMinFloSet</code> to allow loop to stabilize.
 </li>
 </ul>
 The minimum flow setpoint is reset in sequence
-(<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.MinimumFlowBypass.FlowSetpoint\">
-Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.MinimumFlowBypass.Subsequences.FlowSetpoint</a>).
+(<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.SetPoints.MinimumFlowSetPoint\">
+Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.SetPoints.MinimumFlowSetPoint</a>).
 Block <code>minBypRes</code> checks if the new setpoint is achieved
 (<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Staging.Processes.Subsequences.ResetMinBypass\">
 Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.Staging.Processes.Subsequences.ResetMinBypass</a>).

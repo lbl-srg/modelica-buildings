@@ -448,7 +448,7 @@ At plant enable the initial stage is held for at least <code>delStaCha</code>
 and until any stage up or down signal is generated.
 </p>
 <p>
-Per ASHRAE Guideline 36, 2021,section 5.21.3.9, item a, each stage shall have
+Per ASHRAE Guideline 36, 2021, section 5.21.3.9, item a, each stage shall have
 a minimum runtime of <code>delStaCha</code>.
 </p>
 </html>", revisions="<html>

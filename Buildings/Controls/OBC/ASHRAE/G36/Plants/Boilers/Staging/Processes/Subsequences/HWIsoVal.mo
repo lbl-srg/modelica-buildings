@@ -8,7 +8,7 @@ block HWIsoVal
     False: Controller closes valve at required index";
 
   parameter Integer nBoi
-    "Total number of boiler, which is also the total number of hot water isolation valve";
+    "Total number of boilers, which is also the total number of hot water isolation valves";
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uUpsDevSta
     "Status of device reset before enabling or disabling isolation valve"
@@ -23,7 +23,7 @@ block HWIsoVal
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uHotWatIsoVal[nBoi]
     "Hot water isolation valve status;
     True: Valve detected open;
-    False: Valve detected closed;"
+    False: Valve detected closed"
     annotation (Placement(transformation(extent={{-200,-120},{-160,-80}}),
       iconTransformation(extent={{-140,30},{-100,70}})));
 

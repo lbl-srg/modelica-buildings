@@ -21,7 +21,7 @@ block NextBoiler
       iconTransformation(extent={{-140,40},{-100,80}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput yOnOff
-    "True: if the stage change require one boiler to be enabled while another is disabled"
+    "True: if the stage change requires one boiler to be enabled while another is disabled"
     annotation (Placement(transformation(extent={{220,-40},{260,0}}),
       iconTransformation(extent={{100,-20},{140,20}})));
 
@@ -72,7 +72,7 @@ protected
     annotation (Placement(transformation(extent={{-80,-70},{-60,-50}})));
 
   Buildings.Controls.OBC.CDL.Logical.And enaDis
-    "Check if enabling and disabling boilers at the same process"
+    "Check if enabling and disabling boilers in the same process"
     annotation (Placement(transformation(extent={{-20,-30},{0,-10}})));
 
   Buildings.Controls.OBC.CDL.Integers.Multiply proInt[nBoi]

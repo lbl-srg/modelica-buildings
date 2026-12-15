@@ -10,7 +10,7 @@ annotation (Documentation(info="<html>
 This package contains a demonstration model to illustrate how the controllers
 implemented in
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers\">
-Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers</a> can be coimbined with
+Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers</a> can be combined with
 physics components to create a complete boiler plant system model.
 </p>
 </html>"));

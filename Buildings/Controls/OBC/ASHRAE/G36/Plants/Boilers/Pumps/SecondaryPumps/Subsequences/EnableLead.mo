@@ -59,7 +59,7 @@ section 5.21.7.2.
 <li>
 The lead secondary hot water pump shall be enabled <code>yLea = true</code> when
 boiler plant is enabled <code>uPlaEna = true</code> and hot water plant requests
-are being received from the loads, ie, <code>plaReq &gt; 0</code> and shall
+are being received from the loads, i.e., <code>plaReq &gt; 0</code> and shall
 be disabled otherwise.
 </li>
 </ul>

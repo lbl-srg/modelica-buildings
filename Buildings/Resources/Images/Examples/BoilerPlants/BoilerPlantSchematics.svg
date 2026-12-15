@@ -2,17 +2,16 @@
 <svg
    id="svg4190"
    version="1.1"
-   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
-   width="754.22217"
-   height="260.18381"
-   viewBox="0 0 754.22218 260.18381"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   width="762.75854"
+   height="260.12396"
+   viewBox="0 0 762.75856 260.12397"
    sodipodi:docname="BoilerPlantSchematics.svg"
    inkscape:export-filename="BoilerPlantSchematics.png"
    inkscape:export-xdpi="150"
    inkscape:export-ydpi="150"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -705,35 +704,59 @@
     <clipPath
        clipPathUnits="userSpaceOnUse"
        id="clipPath11912">
-      <use
-         x="0"
-         y="0"
-         xlink:href="#g11908"
-         id="use11914"
-         width="100%"
-         height="100%" />
+      <g
+         inkscape:label="Clip"
+         id="use11914">
+        <circle
+           style="opacity:0.5;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           id="circle3"
+           cx="453.69275"
+           cy="251.09621"
+           r="20" />
+        <path
+           style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           d="m 443.69275,233.76335 30,17.33286 -30,17.20128 z"
+           id="path3"
+           inkscape:connector-curvature="0" />
+      </g>
     </clipPath>
     <clipPath
        clipPathUnits="userSpaceOnUse"
        id="clipPath11912-5">
-      <use
-         x="0"
-         y="0"
-         xlink:href="#g11908-8"
-         id="use11914-7"
-         width="100%"
-         height="100%" />
+      <g
+         inkscape:label="Clip"
+         id="use11914-7">
+        <circle
+           style="opacity:0.5;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           id="circle2"
+           cx="453.69275"
+           cy="251.09621"
+           r="20" />
+        <path
+           style="fill:#010101;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           d="m 443.69275,233.76335 30,17.33286 -30,17.20128 z"
+           id="path2"
+           inkscape:connector-curvature="0" />
+      </g>
     </clipPath>
     <clipPath
        clipPathUnits="userSpaceOnUse"
        id="clipPath11912-5-5">
-      <use
-         x="0"
-         y="0"
-         xlink:href="#g11908-8-2"
-         id="use11914-7-4"
-         width="100%"
-         height="100%" />
+      <g
+         inkscape:label="Clip"
+         id="use11914-7-4">
+        <circle
+           style="opacity:0.5;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           id="circle1"
+           cx="453.69275"
+           cy="251.09621"
+           r="20" />
+        <path
+           style="fill:#010101;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           d="m 443.69275,233.76335 30,17.33286 -30,17.20128 z"
+           id="path1"
+           inkscape:connector-curvature="0" />
+      </g>
     </clipPath>
   </defs>
   <sodipodi:namedview
@@ -745,19 +768,19 @@
      guidetolerance="10"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:window-width="1920"
-     inkscape:window-height="1112"
+     inkscape:window-width="3992"
+     inkscape:window-height="2274"
      id="namedview4192"
      showgrid="false"
      fit-margin-top="0"
      fit-margin-left="0"
      fit-margin-right="0"
      fit-margin-bottom="0"
-     inkscape:zoom="2.1224449"
-     inkscape:cx="343.70739"
-     inkscape:cy="149.35606"
-     inkscape:window-x="-8"
-     inkscape:window-y="-8"
+     inkscape:zoom="3.0015904"
+     inkscape:cx="342.98484"
+     inkscape:cy="52.971918"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
      inkscape:window-maximized="1"
      inkscape:current-layer="svg4190"
      inkscape:measure-start="0,0"
@@ -769,159 +792,150 @@
     <inkscape:grid
        type="xygrid"
        id="grid4200"
-       originx="-261.27881"
-       originy="300.15948"
+       originx="-250.91543"
+       originy="300.1623"
        spacingy="1"
        spacingx="1"
-       units="px" />
+       units="px"
+       visible="false" />
   </sodipodi:namedview>
   <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-     d="M 66.549872,54.298828 V 124.75156"
+     d="M 76.913254,54.301643 V 124.75438"
      id="path5252-3"
      inkscape:connector-curvature="0" />
   <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-     d="M 213.49624,54.298828 H 66.549872"
+     d="M 231.3545,54.301643 H 76.913252"
      id="path5252-3-6"
      inkscape:connector-curvature="0" />
   <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-     d="M 551.02654,54.298828 H 252.5532"
+     d="M 385.53081,54.301643 H 256.08942"
+     id="path5252-3-6-1"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     d="M 384.84772,155.4011 H 351.34165"
+     id="path5252-3-6-1-7"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     d="M 561.38991,54.301643 H 410.53067"
      id="path5252-3-6-3"
      inkscape:connector-curvature="0" />
   <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-     d="M 342.08252,156.359 341.67001,54.306"
+     d="M 352.4459,156.36182 352.03339,54.308815"
      id="path5252-3-6-3-2"
      inkscape:connector-curvature="0" />
   <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-     d="m 551.73146,155.01161 -210.52613,0.40313"
+     d="M 562.09484,155.01443 409.8476,155.41756"
      id="path5252-3-6-3-2-5"
      inkscape:connector-curvature="0" />
   <path
-     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-     d="M 671.96101,217.20234 H 614.48332"
-     id="path5252-3-6-3-8"
-     inkscape:connector-curvature="0" />
-  <path
-     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:1, 1;stroke-dashoffset:0;stroke-opacity:1"
-     d="M 671.96101,232.87655 H 614.48332"
-     id="path5252-3-6-3-8-5"
-     inkscape:connector-curvature="0" />
-  <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.792385px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     d="M 670.40143,54.298828 H 631.53435"
+     d="M 680.76481,54.301643 H 641.89773"
      id="path5252-3-6-3-0"
      inkscape:connector-curvature="0" />
   <path
-     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:1, 1;stroke-dashoffset:0;stroke-opacity:1"
-     d="M 591.06044,72.129968 V 117.83212"
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     d="M 601.42382,72.132783 V 110.29646"
      id="path5252-3-6-3-0-9"
      inkscape:connector-curvature="0" />
   <path
-     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:1, 1;stroke-dashoffset:0;stroke-opacity:1"
-     d="m 110.06817,117.83212 h 481.6109"
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.00001;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     d="M 323.69036,110.24321 V 211.07046"
+     id="path5252-3-6-3-0-9-28"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     d="m 120.43155,109.83494 h 67.46588"
      id="path5252-3-6-3-0-9-1"
      inkscape:connector-curvature="0" />
   <path
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.99999;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     d="M 200.62303,110.00282 H 346.30061"
+     id="path5252-3-6-3-0-9-1-7"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.99999;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     d="M 322.69034,210.07047 H 601.4238"
+     id="path5252-3-6-3-0-9-1-7-7"
+     inkscape:connector-curvature="0" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.99999;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     d="M 359.23853,110.00282 H 601.4238"
+     id="path5252-3-6-3-0-9-1-7-9"
+     inkscape:connector-curvature="0" />
+  <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-     d="M 184.27967,54.394678 V 124.66063"
+     d="M 194.64305,54.397493 V 124.66345"
      id="path5252-3-0"
      inkscape:connector-curvature="0" />
   <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.00318;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-     d="M 299.09075,54.819318 V 117.36777"
+     d="M 289.45413,54.822133 V 110.00282"
      id="path5252-3-0-3"
      inkscape:connector-curvature="0" />
   <path
-     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:1, 1;stroke-dashoffset:0;stroke-opacity:1"
-     d="m 232.88944,118.02372 v 6.79643"
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     d="m 243.25282,110.00282 v 14.82015"
      id="path5252-3-0-3-2"
      inkscape:connector-curvature="0" />
   <path
-     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.997246;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.997246, 0.997246;stroke-dashoffset:0;stroke-opacity:1"
-     d="M 320.10791,117.58644 V 218.76105"
-     id="path5252-3-0-3-2-8"
-     inkscape:connector-curvature="0" />
-  <path
-     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:1, 1;stroke-dashoffset:0;stroke-opacity:1"
-     d="m 110.06817,117.83212 v 6.79643"
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     d="m 120.43155,109.83495 v 14.79643"
      id="path5252-3-0-3-2-1"
      inkscape:connector-curvature="0" />
-  <path
-     style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     d="m 61.490982,78.520668 h 10 l -10,15 h 10 z"
-     id="path5254-3"
-     inkscape:connector-curvature="0" />
-  <g
-     id="g11910"
-     clip-path="url(#clipPath11912)"
-     transform="translate(-220.91341,-196.79738)">
-    <g
-       inkscape:label="Clip"
-       id="g11908">
-      <circle
-         style="opacity:0.5;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
-         id="path4231"
-         cx="453.69275"
-         cy="251.09621"
-         r="20" />
-      <path
-         style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-         d="m 443.69275,233.76335 30,17.33286 -30,17.20128 z"
-         id="path4247"
-         inkscape:connector-curvature="0" />
-    </g>
-  </g>
   <rect
      style="opacity:0.5;fill:#000000;fill-opacity:0.392157;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
      id="rect4255"
      width="80"
      height="80"
-     x="671.39514"
-     y="14.298828" />
+     x="681.75854"
+     y="14.301643" />
   <rect
      style="opacity:0.5;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.932;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
      id="rect4263"
      width="80.067802"
      height="34.730282"
-     x="551.02649"
-     y="36.933685" />
+     x="561.38989"
+     y="36.936501" />
   <rect
      style="opacity:0.5;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.59643;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
      id="rect4263-4"
      width="68.095657"
      height="119.81602"
-     x="52.231651"
-     y="125.45178" />
+     x="62.595032"
+     y="125.4546" />
   <rect
      style="opacity:0.5;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1.59643;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
      id="rect4263-4-4"
      width="68.095657"
      height="119.81602"
-     x="173.78957"
-     y="125.45178" />
+     x="184.15295"
+     y="125.4546" />
   <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     d="m 551.02654,36.933688 80,35"
+     d="m 561.38992,36.936503 80,35"
      id="path4267"
      inkscape:connector-curvature="0" />
   <text
      xml:space="preserve"
      style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:0%;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1.26128px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="676.08069"
-     y="9.1171875"
+     x="686.44409"
+     y="9.1200027"
      id="text4327-6-6-3"><tspan
        sodipodi:role="line"
        id="tspan1326"
-       x="676.08069"
-       y="9.1171875"
+       x="686.44409"
+       y="9.1200027"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.26128px">Zone model</tspan></text>
   <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:0.792385px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     d="M 670.21083,155.21318 H 631.34375"
+     d="M 680.57421,155.216 H 641.70713"
      id="path5252-3-6-3-0-6"
      inkscape:connector-curvature="0" />
   <rect
@@ -929,268 +943,344 @@
      id="rect4255-1"
      width="80"
      height="80"
-     x="671.20453"
-     y="115.21318" />
+     x="681.56793"
+     y="115.216" />
   <text
      xml:space="preserve"
      style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:0%;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1.26128px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="676.00787"
-     y="112.43467"
+     x="686.37128"
+     y="112.43748"
      id="text4327-6-6-3-4"><tspan
        sodipodi:role="line"
        id="tspan1326-2"
-       x="676.00787"
-       y="112.43467"
+       x="686.37128"
+       y="112.43748"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;stroke-width:1.26128px">Zone model</tspan></text>
   <text
      xml:space="preserve"
      style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="189.20032"
-     y="28.993698"
+     x="199.56371"
+     y="28.996513"
      id="text4327-6-6-3-4-2"><tspan
        sodipodi:role="line"
        id="tspan4452"
-       x="189.20032"
-       y="28.993698"
+       x="199.56371"
+       y="28.996513"
        style="font-size:12.2001px;line-height:1.25">Primary pump</tspan></text>
-  <g
-     id="g11910-1"
-     clip-path="url(#clipPath11912-5)"
-     transform="translate(-53.627041,-196.94894)">
-    <g
-       inkscape:label="Clip"
-       id="g11908-8">
-      <circle
-         style="opacity:0.5;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
-         id="path4231-9"
-         cx="453.69275"
-         cy="251.09621"
-         r="20" />
-      <path
-         style="fill:#010101;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-         d="m 443.69275,233.76335 30,17.33286 -30,17.20128 z"
-         id="path4247-2"
-         inkscape:connector-curvature="0" />
-    </g>
-  </g>
   <text
      xml:space="preserve"
      style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="348.2272"
-     y="28.842134"
+     x="358.59058"
+     y="28.84495"
      id="text4327-6-6-3-4-2-7"><tspan
        sodipodi:role="line"
        id="tspan4452-9"
-       x="348.2272"
-       y="28.842134"
+       x="358.59058"
+       y="28.84495"
        style="font-size:12.2001px;line-height:1.25">Secondary pump</tspan></text>
-  <g
-     id="g11910-1-1"
-     clip-path="url(#clipPath11912-5-5)"
-     transform="translate(-53.627041,-95.886808)">
-    <g
-       inkscape:label="Clip"
-       id="g11908-8-2">
-      <circle
-         style="opacity:0.5;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
-         id="path4231-9-3"
-         cx="453.69275"
-         cy="251.09621"
-         r="20" />
-      <path
-         style="fill:#010101;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-         d="m 443.69275,233.76335 30,17.33286 -30,17.20128 z"
-         id="path4247-2-3"
-         inkscape:connector-curvature="0" />
-    </g>
-  </g>
   <text
      xml:space="preserve"
      style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="348.22717"
-     y="187.90427"
+     x="358.59055"
+     y="187.90707"
      id="text4327-6-6-3-4-2-7-4"><tspan
        sodipodi:role="line"
        id="tspan4452-9-1"
-       x="348.22717"
-       y="187.90427"
+       x="358.59055"
+       y="187.90707"
        style="font-size:12.2001px;line-height:1.25">Secondary pump</tspan></text>
   <text
      xml:space="preserve"
-     style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="687.0144"
-     y="220.60979"
-     id="text4327-6-6-3-4-2-2-3"><tspan
-       sodipodi:role="line"
-       x="687.0144"
-       y="220.60979"
-       style="font-size:12.2001px;line-height:1.25"
-       id="tspan21887">Supply line</tspan></text>
-  <text
-     xml:space="preserve"
-     style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="687.0144"
-     y="236.284"
-     id="text4327-6-6-3-4-2-2-3-6"><tspan
-       sodipodi:role="line"
-       x="687.0144"
-       y="236.284"
-       style="font-size:12.2001px;line-height:1.25"
-       id="tspan21887-9">Return line</tspan></text>
-  <text
-     xml:space="preserve"
      style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:0%;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="451.70529"
-     y="73.782875"
+     x="462.06866"
+     y="73.78569"
      id="text4327-6-6-3-4-2-2-9"><tspan
        sodipodi:role="line"
        id="tspan19222"
-       x="451.70529"
-       y="73.782875">Radiator valve</tspan></text>
+       x="462.06866"
+       y="73.78569">Radiator valve</tspan></text>
   <text
      xml:space="preserve"
      style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:0%;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="565.2381"
-     y="33.198593"
+     x="575.6015"
+     y="33.201408"
      id="text4327-6-6-3-4-2-2-9-7"><tspan
        sodipodi:role="line"
        id="tspan19269"
-       x="565.2381"
-       y="33.198593">Radiator</tspan></text>
+       x="575.6015"
+       y="33.201408">Radiator</tspan></text>
   <text
      xml:space="preserve"
      style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="62.275414"
-     y="259.99915"
+     x="72.638794"
+     y="260.00195"
      id="text4327-6-6-3-4-2-4"><tspan
        sodipodi:role="line"
        id="tspan4452-5"
-       x="62.275414"
-       y="259.99915"
+       x="72.638794"
+       y="260.00195"
        style="font-size:12.2001px;line-height:1.25">Boiler-1</tspan></text>
   <text
      xml:space="preserve"
      style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="-0.36338189"
-     y="82.937866"
+     x="0"
+     y="82.940681"
      id="text4327-6-6-3-4-2-4-8"><tspan
        sodipodi:role="line"
        id="tspan4452-5-0"
-       x="-0.36338189"
-       y="82.937866"
+       x="0"
+       y="82.940681"
        style="font-size:12.2001px;line-height:1.25">Isolation</tspan><tspan
        sodipodi:role="line"
-       x="-0.36338189"
-       y="98.187988"
+       x="0"
+       y="98.190804"
        style="font-size:12.2001px;line-height:1.25"
        id="tspan9680">valve-1</tspan></text>
   <text
      xml:space="preserve"
      style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="121.19454"
-     y="82.937866"
+     x="119.55792"
+     y="82.940681"
      id="text4327-6-6-3-4-2-4-8-9"><tspan
        sodipodi:role="line"
        id="tspan4452-5-0-0"
-       x="121.19454"
-       y="82.937866"
+       x="119.55792"
+       y="82.940681"
        style="font-size:12.2001px;line-height:1.25">Isolation</tspan><tspan
        sodipodi:role="line"
-       x="121.19454"
-       y="98.187988"
+       x="119.55792"
+       y="98.190804"
        style="font-size:12.2001px;line-height:1.25"
        id="tspan11614">valve-2</tspan></text>
   <text
      xml:space="preserve"
      style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="183.58015"
-     y="259.99915"
+     x="193.94354"
+     y="260.00195"
      id="text4327-6-6-3-4-2-4-0"><tspan
        sodipodi:role="line"
        id="tspan4452-5-6"
-       x="183.58015"
-       y="259.99915"
+       x="193.94354"
+       y="260.00195"
        style="font-size:12.2001px;line-height:1.25">Boiler-2</tspan></text>
   <text
      xml:space="preserve"
      style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="552.51556"
-     y="69.469391"
+     x="562.87897"
+     y="69.472206"
      id="text4327-6-6-3-4-3-3-5"><tspan
        sodipodi:role="line"
        id="tspan6122"
-       x="552.51556"
-       y="69.469391"
+       x="562.87897"
+       y="69.472206"
        style="font-size:15.9502px;line-height:1.25">+</tspan></text>
   <g
      id="g1851"
-     transform="rotate(90,93.445352,-174.72412)" />
-  <path
-     style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     d="m 179.27967,78.520668 h 10 l -10,15 h 10 z"
-     id="path5254-6"
-     inkscape:connector-curvature="0" />
-  <path
-     style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     d="m 502.5764,49.298828 v 10 l -15,-10 v 10 z"
-     id="path5254-6-5-9"
-     inkscape:connector-curvature="0" />
+     transform="rotate(90,98.625636,-169.54102)" />
   <text
      xml:space="preserve"
      style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:0%;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="451.70529"
-     y="173.13216"
+     x="462.06866"
+     y="173.13498"
      id="text4327-6-6-3-4-2-2-9-9"><tspan
        sodipodi:role="line"
        id="tspan19222-4"
-       x="451.70529"
-       y="173.13216">Radiator valve</tspan></text>
-  <path
-     style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     d="m 502.5764,150.09212 v 10 l -15,-10 v 10 z"
-     id="path5254-6-5-9-8"
-     inkscape:connector-curvature="0" />
+       x="462.06866"
+       y="173.13498">Radiator valve</tspan></text>
   <rect
      style="opacity:0.5;fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.932;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
      id="rect4263-1"
      width="80.067802"
      height="34.730282"
-     x="551.02649"
-     y="137.84804" />
+     x="561.38989"
+     y="137.85086" />
   <path
      style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     d="m 551.06039,137.84804 80,35"
+     d="m 561.42377,137.85086 80,35"
      id="path4267-7"
      inkscape:connector-curvature="0" />
   <text
      xml:space="preserve"
      style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:12px;line-height:0%;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="565.23816"
-     y="134.11295"
+     x="575.60156"
+     y="134.11575"
      id="text4327-6-6-3-4-2-2-9-7-1"><tspan
        sodipodi:role="line"
        id="tspan19269-1"
-       x="565.23816"
-       y="134.11295">Radiator</tspan></text>
+       x="575.60156"
+       y="134.11575">Radiator</tspan></text>
   <text
      xml:space="preserve"
      style="font-style:normal;font-weight:normal;line-height:0%;font-family:sans-serif;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="552.51556"
-     y="170.38374"
+     x="562.87897"
+     y="170.38657"
      id="text4327-6-6-3-4-3-3-5-5"><tspan
        sodipodi:role="line"
        id="tspan6122-2"
-       x="552.51556"
-       y="170.38374"
+       x="562.87897"
+       y="170.38657"
        style="font-size:15.9502px;line-height:1.25">+</tspan></text>
   <path
-     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:1, 1;stroke-dashoffset:0;stroke-opacity:1"
-     d="m 591.06044,173.04432 v 45.70215"
+     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     d="m 601.42382,173.04714 v 36.75021"
      id="path5252-3-6-3-0-9-2"
      inkscape:connector-curvature="0" />
+  <g
+     id="g3"
+     transform="translate(43.677464,-181.39853)">
+    <circle
+       style="opacity:0.75;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path1931-7-3"
+       cx="353.67023"
+       cy="336.76913"
+       r="12.5" />
+    <path
+       style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.377953;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 353.87635,324.22803 v 25 l 12,-13 z"
+       id="path8941" />
+  </g>
+  <circle
+     style="opacity:0.75;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     id="path1931-7-3-7"
+     cx="398.03073"
+     cy="54.342751"
+     r="12.5" />
   <path
-     style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:1, 1;stroke-dashoffset:0;stroke-opacity:1"
-     d="M 319.60791,218.24647 H 591.67907"
-     id="path5252-3-6-3-0-9-1-1"
-     inkscape:connector-curvature="0" />
+     style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.377953;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     d="m 398.23687,41.801645 v 25 l 12,-13 z"
+     id="path8941-5" />
+  <g
+     id="g3-5"
+     transform="translate(-109.82731,-281.92936)">
+    <circle
+       style="opacity:0.75;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path1931-7-3-6"
+       cx="353.67023"
+       cy="336.76913"
+       r="12.5" />
+    <path
+       style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.377953;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 353.87635,324.22803 v 25 l 12,-13 z"
+       id="path8941-2" />
+  </g>
+  <g
+     id="g8060-2-0-0"
+     transform="rotate(90,399.17905,193.47483)"
+     inkscape:export-filename="/home/jianjunhu/GitFolder/modelica-buildings/Buildings/Resources/Images/Examples/ChillerPlant/Guideline36/chillerSchematics.png"
+     inkscape:export-xdpi="150"
+     inkscape:export-ydpi="150"
+     style="fill:#ffffff;fill-opacity:1;stroke-width:1.00157;stroke-miterlimit:4;stroke-dasharray:none">
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.00157;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 255,80 h 10 l -10,20 h 10 z"
+       id="path2901-6-6-8" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.00157;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 260,90 h -8"
+       id="path4141-29-1" />
+    <rect
+       style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.00157;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect4327-9-3"
+       width="12"
+       height="14"
+       x="240"
+       y="82.999992" />
+  </g>
+  <g
+     id="g8060-2-0-0-2"
+     transform="translate(-183.08675,-2.0778508)"
+     inkscape:export-filename="/home/jianjunhu/GitFolder/modelica-buildings/Buildings/Resources/Images/Examples/ChillerPlant/Guideline36/chillerSchematics.png"
+     inkscape:export-xdpi="150"
+     inkscape:export-ydpi="150"
+     style="fill:#ffffff;fill-opacity:1;stroke-width:1.00157;stroke-miterlimit:4;stroke-dasharray:none">
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.00157;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 255,80 h 10 l -10,20 h 10 z"
+       id="path2901-6-6-8-6" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.00157;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 260,90 h -8"
+       id="path4141-29-1-1" />
+    <rect
+       style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.00157;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect4327-9-3-8"
+       width="12"
+       height="14"
+       x="240"
+       y="82.999992" />
+  </g>
+  <g
+     id="g8060-2-0-0-2-9"
+     transform="translate(-65.356948,-2.0778508)"
+     inkscape:export-filename="/home/jianjunhu/GitFolder/modelica-buildings/Buildings/Resources/Images/Examples/ChillerPlant/Guideline36/chillerSchematics.png"
+     inkscape:export-xdpi="150"
+     inkscape:export-ydpi="150"
+     style="fill:#ffffff;fill-opacity:1;stroke-width:1.00157;stroke-miterlimit:4;stroke-dasharray:none">
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.00157;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 255,80 h 10 l -10,20 h 10 z"
+       id="path2901-6-6-8-6-2" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.00157;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 260,90 h -8"
+       id="path4141-29-1-1-0" />
+    <rect
+       style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.00157;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect4327-9-3-8-2"
+       width="12"
+       height="14"
+       x="240"
+       y="82.999992" />
+  </g>
+  <g
+     id="g8060-2-0-0-9"
+     transform="rotate(90,348.90564,243.74823)"
+     inkscape:export-filename="/home/jianjunhu/GitFolder/modelica-buildings/Buildings/Resources/Images/Examples/ChillerPlant/Guideline36/chillerSchematics.png"
+     inkscape:export-xdpi="150"
+     inkscape:export-ydpi="150"
+     style="fill:#ffffff;fill-opacity:1;stroke-width:1.00157;stroke-miterlimit:4;stroke-dasharray:none">
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.00157;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 255,80 h 10 l -10,20 h 10 z"
+       id="path2901-6-6-8-3" />
+    <path
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.00157;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 260,90 h -8"
+       id="path4141-29-1-6" />
+    <rect
+       style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.00157;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect4327-9-3-0"
+       width="12"
+       height="14"
+       x="240"
+       y="82.999992" />
+  </g>
+  <path
+     style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.377953;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     d="m 458.49701,107.00282 -10,3 10,3 z"
+     id="path1601-2-4-5"
+     inkscape:export-filename="/home/jianjunhu/GitFolder/modelica-buildings/Buildings/Resources/Images/Examples/ChillerPlant/Guideline36/chillerSchematics.png"
+     inkscape:export-xdpi="150"
+     inkscape:export-ydpi="150" />
+  <path
+     style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.377953;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     d="m 448.02833,57.315198 10,-3 -10,-3 z"
+     id="path1601-2-4-5-2"
+     inkscape:export-filename="/home/jianjunhu/GitFolder/modelica-buildings/Buildings/Resources/Images/Examples/ChillerPlant/Guideline36/chillerSchematics.png"
+     inkscape:export-xdpi="150"
+     inkscape:export-ydpi="150" />
+  <path
+     style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.377953;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     d="m 448.02833,158.34305 10,-3 -10,-3 z"
+     id="path1601-2-4-5-3"
+     inkscape:export-filename="/home/jianjunhu/GitFolder/modelica-buildings/Buildings/Resources/Images/Examples/ChillerPlant/Guideline36/chillerSchematics.png"
+     inkscape:export-xdpi="150"
+     inkscape:export-ydpi="150" />
+  <path
+     style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.377953;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     d="m 458.49701,207.07047 -10,3 10,3 z"
+     id="path1601-2-4-5-6"
+     inkscape:export-filename="/home/jianjunhu/GitFolder/modelica-buildings/Buildings/Resources/Images/Examples/ChillerPlant/Guideline36/chillerSchematics.png"
+     inkscape:export-xdpi="150"
+     inkscape:export-ydpi="150" />
 </svg>

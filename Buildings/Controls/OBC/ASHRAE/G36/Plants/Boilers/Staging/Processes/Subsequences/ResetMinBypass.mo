@@ -11,7 +11,7 @@ block ResetMinBypass
   parameter Real relFloDif(
     final unit="1",
     displayUnit="1")=0.05
-    "Relative error to the setpoint for checking if it has achieved flow rate setpoint"
+    "Relative error to the setpoint for checking if it has achieved the flow rate setpoint"
     annotation (Dialog(tab="Advanced"));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uUpsDevSta
@@ -82,7 +82,7 @@ protected
 
   Buildings.Controls.OBC.CDL.Reals.AddParameter addPar(
     final p=1e-6)
-    "Add a small positive to avoid zero output"
+    "Add a small positive value to avoid zero output"
     annotation (Placement(transformation(extent={{-140,-90},{-120,-70}})));
 
   Buildings.Controls.OBC.CDL.Logical.Edge edg1

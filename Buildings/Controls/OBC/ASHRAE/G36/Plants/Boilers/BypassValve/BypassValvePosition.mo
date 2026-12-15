@@ -168,8 +168,8 @@ The bypass valve is enabled when any of the hot-water supply pumps are proven on
 <li>
 When enabled, a PID control loop modulates the bypass valve to maintain
 a primary circuit flow rate of <code>VHotWatMinSet_flow</code>, calculated in class
-<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.SetPoints.MinimumFlowSetpoint\">
-Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.SetPoints.MinimumFlowSetpoint</a>.
+<a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.SetPoints.MinimumFlowSetPoint\">
+Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers.SetPoints.MinimumFlowSetPoint</a>.
 </li>
 <li>
 When all the pumps are not proved on <code>uPumSta = false</code>, the valve

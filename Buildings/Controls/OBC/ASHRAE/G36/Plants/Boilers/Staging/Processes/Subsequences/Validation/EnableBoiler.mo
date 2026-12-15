@@ -79,7 +79,7 @@ protected
 
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant noOnOff(
     final k=false)
-    "Does not requires one boiler on and another boiler off"
+    "Does not require one boiler on and another boiler off"
     annotation (Placement(transformation(extent={{20,-70},{40,-50}})));
 
   Buildings.Controls.OBC.CDL.Integers.Sources.Constant disBoi1(
