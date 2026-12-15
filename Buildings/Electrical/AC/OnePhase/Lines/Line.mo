@@ -9,8 +9,8 @@ model Line "Model of an electrical line"
     commercialCable = Buildings.Electrical.Transmission.Functions.selectCable_low(P_nominal, V_nominal));
 protected
   replaceable TwoPortRL line(
-    R=R/3,
-    L=L/3,
+    R=R,
+    L=L,
     mode=modelMode) constrainedby
     Buildings.Electrical.Transmission.BaseClasses.PartialTwoPortRLC(
       useHeatPort=true,
@@ -76,8 +76,19 @@ Buildings.Electrical.AC.OnePhase.Lines.TwoPortRLC</a>
 and provides functionalities to parametrize the values of <i>R</i>, <i>L</i> and <i>C</i>,
 either using commercial cables or using default values.
 </p>
+<p>
+The resistance <i>R</i> and inductance <i>L</i> computed from
+<code>commercialCable</code> are single-conductor quantities.
+</p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Passed single-conductor <code>R</code> and <code>L</code> directly to
+<code>line</code> instead of dividing by three.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4891\">Buildings, #4891</a>.
+</li>
 <li>
 November 8, 2016, by Michael Wetter:<br/>
 Added <code>replaceable</code> to terminal redeclaration as they are redeclared by
