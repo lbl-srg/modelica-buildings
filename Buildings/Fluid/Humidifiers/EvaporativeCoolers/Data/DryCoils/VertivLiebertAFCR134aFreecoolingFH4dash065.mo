@@ -1,5 +1,5 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils;
-record Vertiv_Liebert_AFC_R134a_Freecooling_FH4_065
+record VertivLiebertAFCR134aFreecoolingFH4dash065
   "Data record for the finned dry coil from Vertiv_Liebert_AFC_R134a_Freecooling_FH4_065"
   extends Modelica.Icons.Record;
 
@@ -109,4 +109,4 @@ and the nominal operating conditions of the coil.
 Vertiv, Liebert AFC thermal management brochure</a>, December 14, 2026.
 </p>
 </html>"));
-end Vertiv_Liebert_AFC_R134a_Freecooling_FH4_065;
+end VertivLiebertAFCR134aFreecoolingFH4dash065;

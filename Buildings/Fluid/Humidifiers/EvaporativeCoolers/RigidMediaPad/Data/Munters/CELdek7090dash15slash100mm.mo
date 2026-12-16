@@ -1,11 +1,12 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Munters;
-record CELdek7090_15_150mm "Data for CELdek 7090-15/150mm rigid media pad"
+record CELdek7090dash15slash100mm
+  "Data for CELdek 7090-15/100mm rigid media pad"
   extends Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic (
     final efficiency(
-      v={0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,10},
-      eta={0.926,0.908,0.881,0.854,0.828,0.808,0.788,0.766,0.752,0.731,0.719,0.547}),
-    final dp_nominal=160.71,
-    final v_nominal=3.5,
+      v={0,0.5,1,1.5,2,2.5,3,3.5,4,5,10},
+      eta={0.836,0.815,0.768,0.73,0.699,0.672,0.649,0.628,0.61,0.551,0.364}),
+    final dp_nominal=173.84,
+    final v_nominal=4.5,
     final n=1.9259);
 
   annotation (
@@ -13,38 +14,39 @@ defaultComponentPrefixes="parameter",
 defaultComponentName="per",
 Documentation(info="<html>
 <p>
-This data record contains performance data for a CELdek 7090-15/150mm evaporative
+This data record contains performance data for a CELdek 7090-15/100mm evaporative
 pad from Munters. 
 </p>
 <p>
 The data points are digitized from the Munters CELdek 7090-15 Evaporative Pad
 Specification Sheet. Data points for pressure drop were extracted from the graph for
-air velocities between <i>0.6 - 3.5 m/s</i>. An equation of the following form was
+air velocities between <i>0.74 - 4.5 m/s</i>. An equation of the following form was
 fitted into the pressure drop data points:
 </p>
 <p align=\"center\">
 <i>dp = a v<sup>n</sup></i>
 </p>
 <p>
-We found <i>a = 14.3956</i> and <i>n = 1.9259</i>. By setting the nominal air
-velocity <i>v_nominal = 3.5 m/s</i> and plug this into the fitted equation, the
-nominal pressure drop <i>dp_nominal = 160.71 Pa</i>. Only <i>dp_nominal</i>,
+We found <i>a = 9.5970</i> and <i>n = 1.9259</i>. By setting the nominal air
+velocity <i>v_nominal = 4.5 m/s</i> and plug this into the fitted equation, the
+nominal pressure drop <i>dp_nominal = 173.84 Pa</i>. Only <i>dp_nominal</i>,
 <i>v_nominal</i>, and the flow exponent for pressure drop <i>n</i> are included in
 this data record.
 </p>
 <p>
 Data points for saturation efficiency were extracted from the graph for air
-velocities between <i>0.5 - 5 m/s</i>. An equation of the following form was fitted
+velocities between <i>0.5 - 4 m/s</i>. An equation of the following form was fitted
 into the saturation efficiency data points:
 </p>
 <p align=\"center\">
 <i>&eta; = e<sup>-b (v - c)</sup></i>
 </p>
 <p>
-We found <i>b = 0.05258724</i> and <i>c = -1.46471901</i>. This fitted equation was
-used to calculate the saturation efficiency for air velocities at <i>0 m/s</i> and
-<i>10 m/s</i>. These additional saturation efficiency values were then added to the
-original set of saturation efficiency data points in this data record.
+We found <i>b = 0.08318623</i> and <i>c = -2.15514767</i>. This fitted equation was
+used to calculate the saturation efficiency for air velocities at <i>0 m/s</i>,
+<i>5 m/s</i>, and <i>10 m/s</i>. These additional saturation efficiency values were
+then added to the original set of saturation efficiency data points in this data
+record.
 </p>
 <h4>References</h4>
 <p>
@@ -59,4 +61,4 @@ First implementation.
 </li>
 </ul>
 </html>"));
-end CELdek7090_15_150mm;
+end CELdek7090dash15slash100mm;

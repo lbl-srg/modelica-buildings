@@ -1,5 +1,5 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils;
-record BAC_TrilliumSeries_TRF_1010_C80F_17E
+record BACTrilliumSeriesTRF1010dashC80Fdash17E
   "Data record for the finned dry coil from BAC_TrilliumSeries_TRF_1010_C80F_17E"
   extends Modelica.Icons.Record;
 
@@ -121,4 +121,4 @@ Eurovent Certita Certification, European certification programme for heat exchan
 December 14, 2026.
 </p>
 </html>"));
-end BAC_TrilliumSeries_TRF_1010_C80F_17E;
+end BACTrilliumSeriesTRF1010dashC80Fdash17E;
