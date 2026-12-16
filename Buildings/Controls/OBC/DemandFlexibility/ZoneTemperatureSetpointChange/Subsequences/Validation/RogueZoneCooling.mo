@@ -5,10 +5,6 @@ model RogueZoneCooling "Validation model for rogue zone cooling detection"
     rogZonCoo(final nZon=5)
     "Rogue zone cooling detection"
     annotation (Placement(transformation(extent={{60,-20},{100,20}})));
-  Buildings.Controls.OBC.CDL.Integers.Sources.Constant nCooReq[5](
-    final k={1,2,3,0,1})
-    "Number of cooling trim-and-respond requests"
-    annotation (Placement(transformation(extent={{-100,70},{-80,90}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant TDisAir[5](
     final k=fill(291.15, 5))
     "VAV box discharge air temperature"
@@ -38,9 +34,6 @@ model RogueZoneCooling "Validation model for rogue zone cooling detection"
     annotation (Placement(transformation(extent={{-100,-210},{-80,-190}})));
 
 equation
-  connect(nCooReq.y, rogZonCoo.nCooReq)
-    annotation (Line(points={{-78,80},{0,80},{0,17.5},{58,17.5}},
-      color={255,127,0}));
   connect(TDisAir.y, rogZonCoo.TDisAir)
     annotation (Line(points={{-78,40},{0,40},{0,12.5},{58,12.5}},
       color={0,0,127}));
@@ -65,7 +58,7 @@ equation
   annotation (experiment(StopTime=100, Interval=1, Tolerance=1e-06),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Controls/OBC/DemandFlexibility/ZoneTemperatureSetpointChange/Subsequences/Validation/RogueZoneCooling.mos"
       "Simulate and plot"),
-    Documentation(info="<html>\n<p>\nThis example validates\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.RogueZoneCooling\">\nBuildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.RogueZoneCooling</a>\nusing five independent zone cases with constant inputs.\n</p>\n<table summary=\"Cooling validation cases\" border=\"1\">\n<tr><th>Zone</th><th>Active condition</th><th>Cooling requests</th><th>Expected <code>yRogZon</code></th></tr>\n<tr><td>1</td><td>Leaky reheat valve only</td><td>1</td><td>true</td></tr>\n<tr><td>2</td><td>Supply airflow deviation only</td><td>2</td><td>true</td></tr>\n<tr><td>3</td><td>Cooling setpoint too low only</td><td>3</td><td>true</td></tr>\n<tr><td>4</td><td>All three fault rules</td><td>0</td><td>false</td></tr>\n<tr><td>5</td><td>Low cooling setpoint, but exempt</td><td>1</td><td>false</td></tr>\n</table>\n<p>\nThe AHU supply air temperature is <i>287.15 K</i>. The discharge air\ntemperature is <i>291.15 K</i> in every zone, which is above the leaky-valve\ntemperature threshold. Zones 1 and 4 have closed reheat valves and therefore\nsatisfy the leaky-valve rule. The other zones have their valves open at\n<i>95%</i>, so this rule is inactive.\n</p>\n<p>\nZones 2 and 4 have a measured airflow of <i>0.6 m3/s</i> and an airflow\nsetpoint of <i>0.5 m3/s</i>. This exceeds both the <i>110%</i> ratio limit\nand the minimum absolute deviation. The airflow is at its setpoint in all\nother zones. Zones 3, 4, and 5 have a cooling setpoint of\n<i>294.3722 K</i>, below the <i>295.3722 K</i> lower limit, but Zone 5 is\nexempt from this check. All other setpoints are above the lower limit.\n</p>\n<p>\nThe expected output is therefore\n<code>rogZonCoo.yRogZon = {true, true, true, false, false}</code>. Zones 2 and\n3 also verify that two and three requests, respectively, satisfy the\nat-least-one-request condition.\n</p>\n</html>", revisions="<html>\n<ul>\n<li>\nDecember 2, 2026, by Weiping Huang:<br/>\nFirst implementation.\n</li>\n</ul>\n</html>"),
+    Documentation(info="<html>\n<p>\nThis example validates\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.RogueZoneCooling\">\nBuildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.RogueZoneCooling</a>\nusing five independent zone cases with constant inputs.\n</p>\n<table summary=\"Cooling validation cases\" border=\"1\">\n<tr><th>Zone</th><th>Active condition</th><th>Expected <code>yRogZon</code></th></tr>\n<tr><td>1</td><td>Leaky reheat valve only</td><td>true</td></tr>\n<tr><td>2</td><td>Supply airflow deviation only</td><td>true</td></tr>\n<tr><td>3</td><td>Cooling setpoint too low only</td><td>true</td></tr>\n<tr><td>4</td><td>All three fault rules</td><td>true</td></tr>\n<tr><td>5</td><td>Low cooling setpoint, but exempt</td><td>false</td></tr>\n</table>\n<p>\nThe AHU supply air temperature is <i>287.15 K</i>. The discharge air\ntemperature is <i>291.15 K</i> in every zone, which is above the leaky-valve\ntemperature threshold. Zones 1 and 4 have closed reheat valves and therefore\nsatisfy the leaky-valve rule. The other zones have their valves open at\n<i>95%</i>, so this rule is inactive.\n</p>\n<p>\nZones 2 and 4 have a measured airflow of <i>0.6 m3/s</i> and an airflow\nsetpoint of <i>0.5 m3/s</i>. This exceeds both the <i>110%</i> ratio limit\nand the minimum absolute deviation. The airflow is at its setpoint in all\nother zones. Zones 3, 4, and 5 have a cooling setpoint of\n<i>294.3722 K</i>, below the <i>295.3722 K</i> lower limit, but Zone 5 is\nexempt from this check. All other setpoints are above the lower limit.\n</p>\n<p>\nThe expected output is therefore\n<code>rogZonCoo.yRogZon = {true, true, true, true, false}</code>.\n</p>\n</html>", revisions="<html>\n<ul>\n<li>\nDecember 16, 2026, by Weiping Huang:<br/>\nRemoved the number of requests condition for the rogue zone determination.\n</li>\n<li>\nDecember 2, 2026, by Weiping Huang:<br/>\nFirst implementation.\n</li>\n</ul>\n</html>"),
     Icon(coordinateSystem(preserveAspectRatio=false,
       extent={{-100,-100},{100,100}}), graphics={
       Ellipse(lineColor={75,138,73},

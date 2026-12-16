@@ -52,11 +52,6 @@ block RogueZoneCooling "Detection of rogue zones for cooling"
     final quantity="TemperatureDifference")=0.5
     "Hysteresis for the cooling setpoint comparison";
 
-  Buildings.Controls.OBC.CDL.Interfaces.IntegerInput nCooReq[nZon](
-    each final min=0)
-    "Number of cooling trim-and-respond requests sent by the zone to the AHU"
-    annotation (Placement(transformation(extent={{-260,170},{-220,210}}),
-        iconTransformation(extent={{-140,120},{-100,160}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TDisAir[nZon](
     each final unit="K",
     each displayUnit="degC",
@@ -132,23 +127,14 @@ protected
     final dTHys=TCooSetHys)
     "Zone cooling setpoint lower limit check"
     annotation (Placement(transformation(extent={{-140,-170},{-100,-130}})));
-  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold hasCooReq[nZon](
-    each final t=0)
-    "Check if the zone sends at least one cooling trim-and-respond request"
-    annotation (Placement(transformation(extent={{0,170},{20,190}})));
   Buildings.Controls.OBC.CDL.Logical.Or orLeaAir[nZon]
     "Check for a leaky reheat valve or a supply airflow fault"
     annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
   Buildings.Controls.OBC.CDL.Logical.Or orFau[nZon]
     "Check if at least one of the three cooling fault rules is met"
     annotation (Placement(transformation(extent={{20,20},{40,40}})));
-  Buildings.Controls.OBC.CDL.Logical.And andRog[nZon]
-    "Check for a cooling request and at least one cooling fault"
-    annotation (Placement(transformation(extent={{100,-10},{120,10}})));
 
 equation
-  connect(nCooReq, hasCooReq.u)
-    annotation (Line(points={{-238,190},{-2,190},{-2,180}}, color={255,127,0}));
   connect(TDisAir, leaReaVal.TDisAir)
     annotation (Line(points={{-238,130},{-142,130}}, color={0,0,127}));
   connect(TSupAir, leaReaVal.TSupAir)
@@ -179,12 +165,8 @@ equation
   connect(cooSetLow.yLowCooSet, orFau.u2)
     annotation (Line(points={{-98,-150},{0,-150},{0,22},{18,22}},
       color={255,0,255}));
-  connect(hasCooReq.y, andRog.u1)
-    annotation (Line(points={{22,180},{60,180},{60,0},{98,0}}, color={255,0,255}));
-  connect(orFau.y, andRog.u2)
-    annotation (Line(points={{42,30},{80,30},{80,-8},{98,-8}}, color={255,0,255}));
-  connect(andRog.y, yRogZon)
-    annotation (Line(points={{122,0},{240,0}}, color={255,0,255}));
+  connect(orFau.y, yRogZon)
+    annotation (Line(points={{42,30},{140,30},{140,0},{240,0}}, color={255,0,255}));
 
   annotation (defaultComponentName="rogZonCoo",
     Icon(coordinateSystem(preserveAspectRatio=false,
@@ -200,6 +182,6 @@ equation
         textString="%name")}),
     Diagram(coordinateSystem(preserveAspectRatio=false,
         extent={{-240,-220},{240,220}})),
-    Documentation(revisions="<html>\n<ul>\n<li>\nDecember 2, 2026, by Weiping Huang:<br/>\nFirst implementation.\n</li>\n</ul>\n</html>",
-      info="<html>\n<p>\nThis block detects whether each zone is a rogue zone for cooling. A zone is\nrogue for cooling if it sends at least one cooling trim-and-respond request\nto the AHU and at least one of the following three fault conditions is true:\n</p>\n<ul>\n<li>\nThe VAV box has a leaky reheat valve, as determined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.LeakyReheatValve\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.LeakyReheatValve</a>.\n</li>\n<li>\nThe measured supply airflow deviates from its setpoint, as determined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.SupplyAirflowDeviation\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.SupplyAirflowDeviation</a>.\n</li>\n<li>\nThe zone cooling setpoint is below its lower limit and the zone is not exempt,\nas determined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.ZoneCoolingSetpointTooLow\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.ZoneCoolingSetpointTooLow</a>.\n</li>\n</ul>\n<p>\nThe input <code>nCooReq[i]</code> is the number of cooling trim-and-respond\nrequests sent by zone <code>i</code>. Any positive request count satisfies the\nrequest condition; the logic does not distinguish between one request and\nmultiple requests. Thus, for each zone,\n</p>\n<pre>\nyRogZon[i] = (nCooReq[i] &gt; 0)\n             and (yLeaVal[i] or yAirFloDev[i] or yLowCooSet[i]),\n</pre>\n<p>\nwhere the three fault flags are the outputs of the rule blocks listed above.\nIf there are no cooling requests or no cooling fault, <code>yRogZon[i]</code>\nis <code>false</code>. Each zone is evaluated independently.\n</p>\n</html>"));
+    Documentation(revisions="<html>\n<ul>\n<li>\nDecember 16, 2026, by Weiping Huang:<br/>\nRemoved the number of requests condition for the rogue zone determination.\n</li>\n<li>\nDecember 2, 2026, by Weiping Huang:<br/>\nFirst implementation.\n</li>\n</ul>\n</html>",
+      info="<html>\n<p>\nThis block detects whether each zone is a rogue zone for cooling. A zone is\nrogue for cooling if at least one of the following three fault conditions is true:\n</p>\n<ul>\n<li>\nThe VAV box has a leaky reheat valve, as determined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.LeakyReheatValve\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.LeakyReheatValve</a>.\n</li>\n<li>\nThe measured supply airflow deviates from its setpoint, as determined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.SupplyAirflowDeviation\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.SupplyAirflowDeviation</a>.\n</li>\n<li>\nThe zone cooling setpoint is below its lower limit and the zone is not exempt,\nas determined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.ZoneCoolingSetpointTooLow\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.ZoneCoolingSetpointTooLow</a>.\n</li>\n</ul>\n<p>\nThus, for each zone,\n</p>\n<pre>\nyRogZon[i] = yLeaVal[i] or yAirFloDev[i] or yLowCooSet[i],\n</pre>\n<p>\nwhere the three fault flags are the outputs of the rule blocks listed above.\nIf no cooling fault occurs, <code>yRogZon[i]</code> is <code>false</code>.\nEach zone is evaluated independently.\n</p>\n</html>"));
 end RogueZoneCooling;

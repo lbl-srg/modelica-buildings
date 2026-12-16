@@ -77,14 +77,14 @@ block Controller "Controller"
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uQua[nAHU]
     "True if the air handling unit is qualified for fan speed limiting"
-    annotation (Placement(transformation(extent={{-180,120},{-140,160}}),
+    annotation (Placement(transformation(extent={{-200,120},{-160,160}}),
         iconTransformation(extent={{-140,100},{-100,140}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput PBuiRedTarVar(
     final unit="W",
     final quantity="Power")
     if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "Variable target electricity demand reduction of the building"
-    annotation (Placement(transformation(extent={{-180,80},{-140,120}}),
+    annotation (Placement(transformation(extent={{-200,80},{-160,120}}),
         iconTransformation(extent={{-140,58},{-100,98}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput PBuiRed(
     final unit="W",
@@ -92,26 +92,26 @@ block Controller "Controller"
     if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
       or zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "Electricity demand reduction of the building (baseline demand minus actual demand)"
-    annotation (Placement(transformation(extent={{-180,40},{-140,80}}),
+    annotation (Placement(transformation(extent={{-200,40},{-160,80}}),
         iconTransformation(extent={{-140,20},{-100,60}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput nSel
     "Number of air handling unit fans to select for prioritization"
-    annotation (Placement(transformation(extent={{-180,-40},{-140,0}}),
+    annotation (Placement(transformation(extent={{-200,-40},{-160,0}}),
       iconTransformation(extent={{-140,-20},{-100,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpe[nAHU](
     each final unit="1")
     if priCri == Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Types.PrioritizationCriteria.CurrentFanSpeed
     "Fan speed of the air handling unit, used for the prioritization"
-    annotation (Placement(transformation(extent={{-180,-80},{-140,-40}}),
+    annotation (Placement(transformation(extent={{-200,-80},{-160,-40}}),
         iconTransformation(extent={{-140,-60},{-100,-20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimCur[nAHU](
     each final unit="1")
     "Current fan speed limit"
-    annotation (Placement(transformation(extent={{-180,-120},{-140,-80}}),
+    annotation (Placement(transformation(extent={{-200,-120},{-160,-80}}),
       iconTransformation(extent={{-140,-100},{-100,-60}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
     "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound"
-    annotation (Placement(transformation(extent={{-180,-160},{-140,-120}}),
+    annotation (Placement(transformation(extent={{-200,-160},{-160,-120}}),
       iconTransformation(extent={{-140,-140},{-100,-100}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput fanSpeLimCom[nAHU](
     each final unit="1")
@@ -131,7 +131,7 @@ protected
     final priCri=priCri,
     final fanSiz=fanSiz)
     "Prioritization of the air handling units for fan speed limiting"
-    annotation (Placement(transformation(extent={{30,120},{70,160}})));
+    annotation (Placement(transformation(extent={{40,140},{60,160}})));
   Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.LowerUpperBound lowUppBou(
     final nAHU=nAHU,
     final fanSpeDel_small=fanSpeDel_small,
@@ -188,44 +188,52 @@ protected
     "When the electricity demand check is disabled, output true in place of the electricity demand check logic"
     annotation (Placement(transformation(extent={{-100,100},{-80,120}})));
 equation
-  connect(PBuiRedTarVar, eleDem.PBuiRedTar) annotation (Line(points={{-140,100},{
-          -110,100},{-110,76},{-102,76}}, color={0,0,127}));
-  connect(PBuiRed, eleDem.PBuiRed) annotation (Line(points={{-140,60},{-110,60},{
-          -110,64},{-102,64}}, color={0,0,127}));
-  connect(demFleMod, lowUppBou.demFleMod) annotation (Line(points={{-140,-140},{-130,
-          -140},{-130,17.8},{-62,17.8}},    color={255,127,0}));
-  connect(fanSpeLimCur, lowUppBou.fanSpeLimCur) annotation (Line(points={{-140,-100},
-          {-120,-100},{-120,12},{-62,12}},    color={0,0,127}));
+  connect(PBuiRedTarVar, eleDem.PBuiRedTar) annotation (Line(points={{-180,100},
+          {-110,100},{-110,76},{-102,76}},color={0,0,127}));
+  connect(PBuiRed, eleDem.PBuiRed) annotation (Line(points={{-180,60},{-110,60},
+          {-110,64},{-102,64}},color={0,0,127}));
+  connect(demFleMod, lowUppBou.demFleMod) annotation (Line(points={{-180,-140},
+          {-130,-140},{-130,17.8},{-62,17.8}},
+                                            color={255,127,0}));
+  connect(fanSpeLimCur, lowUppBou.fanSpeLimCur) annotation (Line(points={{-180,
+          -100},{-120,-100},{-120,12},{-62,12}},
+                                              color={0,0,127}));
   connect(samSetCha.y, fanSpeLimCom)
     annotation (Line(points={{142,20},{180,20}}, color={0,0,127}));
-  connect(demFleMod, repDemFleMod.u) annotation (Line(points={{-140,-140},{-120,
+  connect(demFleMod, repDemFleMod.u) annotation (Line(points={{-180,-140},{-120,
           -140},{-120,-30},{-62,-30}}, color={255,127,0}));
   connect(repDemFleMod.y, adj.demFleMod) annotation (Line(points={{-38,-30},{40,
           -30},{40,-62},{78,-62}}, color={255,127,0}));
-  connect(fanSpeLimCur, adj.fanSpeLimCur) annotation (Line(points={{-140,-100},{-120,
-          -100},{-120,-70},{78,-70}}, color={0,0,127}));
+  connect(fanSpeLimCur, adj.fanSpeLimCur) annotation (Line(points={{-180,-100},
+          {-120,-100},{-120,-70},{78,-70}},
+                                      color={0,0,127}));
   connect(eleDem.need_PBuiShe, repPBuiShe.u)
     annotation (Line(points={{-78,70},{-62,70}}, color={255,0,255}));
   connect(lowUppBou.reach_lowUppBou, notLowUppBou.u)
     annotation (Line(points={{-38,10},{-22,10}}, color={255,0,255}));
-  connect(uQua, andQuaPBuiShe.u1) annotation (Line(points={{-140,140},{-40,140},
+  connect(uQua, andQuaPBuiShe.u1) annotation (Line(points={{-180,140},{-40,140},
           {-40,110},{-22,110}}, color={255,0,255}));
-  connect(uQua, notQua.u) annotation (Line(points={{-140,140},{-40,140},{-40,150},
-          {-22,150}}, color={255,0,255}));
-  connect(notQua.y, pri.disFla) annotation (Line(points={{2,150},{10,150},{10,152},
-          {28,152}}, color={255,0,255}));
-  connect(fanSpe, pri.fanSpe) annotation (Line(points={{-140,-60},{20,-60},{20,
-          140},{28,140}}, color={0,0,127}));
-  connect(nSel, pri.nSel) annotation (Line(points={{-140,-20},{-110,-20},{-110,
-          128},{28,128}}, color={255,127,0}));
+  connect(uQua, notQua.u) annotation (Line(points={{-180,140},{-40,140},{-40,
+          150},{-22,150}},
+                      color={255,0,255}));
+  connect(notQua.y, pri.disFla) annotation (Line(points={{2,150},{10,150},{10,
+          156},{38,156}},
+                     color={255,0,255}));
+  connect(fanSpe, pri.fanSpe) annotation (Line(points={{-180,-60},{10,-60},{10,
+          150},{38,150}}, color={0,0,127}));
+  connect(nSel, pri.nSel) annotation (Line(points={{-180,-20},{-130,-20},{-130,
+          144},{38,144}}, color={255,127,0}));
   connect(repPBuiShe.y, andQuaPBuiShe.u2) annotation (Line(points={{-38,70},{-30,
           70},{-30,102},{-22,102}}, color={255,0,255}));
-  connect(andQuaPBuiShe.y, andQuaPri.u1) annotation (Line(points={{2,110},{10,110},
-          {10,116},{18,116}}, color={255,0,255}));
-  connect(pri.yEna, andQuaPri.u2) annotation (Line(points={{72,140},{90,140},{90,
-          92},{10,92},{10,104},{18,104}}, color={255,0,255}));
-  connect(andQuaPri.y, andAll.u1) annotation (Line(points={{42,110},{50,110},{50,
-          116},{58,116}}, color={255,0,255}));
+  connect(andQuaPBuiShe.y, andQuaPri.u1) annotation (Line(points={{2,110},{10,
+          110},{10,110},{18,110}},
+                              color={255,0,255}));
+  connect(pri.yEna, andQuaPri.u2) annotation (Line(points={{62,150},{90,150},{
+          90,92},{10,92},{10,102},{18,102}},
+                                          color={255,0,255}));
+  connect(andQuaPri.y, andAll.u1) annotation (Line(points={{42,110},{50,110},{
+          50,110},{58,110}},
+                          color={255,0,255}));
   connect(notLowUppBou.y, andAll.u2) annotation (Line(points={{2,10},{50,10},{50,
           104},{58,104}}, color={255,0,255}));
   connect(andAll.y, adj.uEna) annotation (Line(points={{82,110},{90,110},{90,-66},

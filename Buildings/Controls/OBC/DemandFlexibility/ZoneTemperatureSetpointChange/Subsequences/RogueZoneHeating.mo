@@ -52,11 +52,6 @@ block RogueZoneHeating "Detection of rogue zones for heating"
     final quantity="TemperatureDifference")=0.5
     "Hysteresis for the heating setpoint comparison";
 
-  Buildings.Controls.OBC.CDL.Interfaces.IntegerInput nHeaReq[nZon](
-    each final min=0)
-    "Number of heating trim-and-respond requests sent by the zone to the AHU"
-    annotation (Placement(transformation(extent={{-260,170},{-220,210}}),
-        iconTransformation(extent={{-140,120},{-100,160}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TDisAir[nZon](
     each final unit="K",
     each displayUnit="degC",
@@ -131,23 +126,14 @@ protected
     final dTHys=THeaSetHys)
     "Zone heating setpoint upper limit check"
     annotation (Placement(transformation(extent={{-140,-170},{-100,-130}})));
-  Buildings.Controls.OBC.CDL.Integers.GreaterThreshold hasHeaReq[nZon](
-    each final t=0)
-    "Check if the zone sends at least one heating trim-and-respond request"
-    annotation (Placement(transformation(extent={{0,170},{20,190}})));
   Buildings.Controls.OBC.CDL.Logical.Or orNoHeaAir[nZon]
     "Check for no heating or a supply airflow fault"
     annotation (Placement(transformation(extent={{-40,60},{-20,80}})));
   Buildings.Controls.OBC.CDL.Logical.Or orFau[nZon]
     "Check if at least one of the three heating fault rules is met"
     annotation (Placement(transformation(extent={{20,20},{40,40}})));
-  Buildings.Controls.OBC.CDL.Logical.And andRog[nZon]
-    "Check for a heating request and at least one heating fault"
-    annotation (Placement(transformation(extent={{100,-10},{120,10}})));
 
 equation
-  connect(nHeaReq, hasHeaReq.u)
-    annotation (Line(points={{-238,190},{-2,190},{-2,180}}, color={255,127,0}));
   connect(TDisAir, noHea.TDisAir)
     annotation (Line(points={{-238,130},{-142,130}}, color={0,0,127}));
   connect(TSupAir, noHea.TSupAir)
@@ -177,12 +163,8 @@ equation
   connect(heaSetHig.yHigHeaSet, orFau.u2)
     annotation (Line(points={{-98,-150},{0,-150},{0,22},{18,22}},
       color={255,0,255}));
-  connect(hasHeaReq.y, andRog.u1)
-    annotation (Line(points={{22,180},{60,180},{60,8},{98,8}}, color={255,0,255}));
-  connect(orFau.y, andRog.u2)
-    annotation (Line(points={{42,30},{80,30},{80,-8},{98,-8}}, color={255,0,255}));
-  connect(andRog.y, yRogZon)
-    annotation (Line(points={{122,0},{240,0}}, color={255,0,255}));
+  connect(orFau.y, yRogZon)
+    annotation (Line(points={{42,30},{140,30},{140,0},{240,0}}, color={255,0,255}));
 
   annotation (defaultComponentName="rogZonHea",
     Icon(coordinateSystem(preserveAspectRatio=false,
@@ -198,6 +180,6 @@ equation
         textString="%name")}),
     Diagram(coordinateSystem(preserveAspectRatio=false,
         extent={{-240,-220},{240,220}})),
-    Documentation(revisions="<html>\n<ul>\n<li>\nDecember 2, 2026, by Weiping Huang:<br/>\nFirst implementation.\n</li>\n</ul>\n</html>",
-      info="<html>\n<p>\nThis block detects whether each zone is a rogue zone for heating. A zone is\nrogue for heating if it sends at least one heating trim-and-respond request\nto the AHU and at least one of the following three fault conditions is true:\n</p>\n<ul>\n<li>\nThe VAV box provides no heating although its reheat valve is open, as\ndetermined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.NoHeating\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.NoHeating</a>.\n</li>\n<li>\nThe measured supply airflow deviates from its setpoint, as determined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.SupplyAirflowDeviation\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.SupplyAirflowDeviation</a>.\n</li>\n<li>\nThe zone heating setpoint is above its upper limit and the zone is not exempt,\nas determined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.ZoneHeatingSetpointTooHigh\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.ZoneHeatingSetpointTooHigh</a>.\n</li>\n</ul>\n<p>\nThe input <code>nHeaReq[i]</code> is the number of heating trim-and-respond\nrequests sent by zone <code>i</code>. Any positive request count satisfies the\nrequest condition; the logic does not distinguish between one request and\nmultiple requests. Thus, for each zone,\n</p>\n<pre>\nyRogZon[i] = (nHeaReq[i] &gt; 0)\n             and (yNoHea[i] or yAirFloDev[i] or yHigHeaSet[i]),\n</pre>\n<p>\nwhere the three fault flags are the outputs of the rule blocks listed above.\nIf there are no heating requests or no heating fault, <code>yRogZon[i]</code>\nis <code>false</code>. Each zone is evaluated independently.\n</p>\n</html>"));
+    Documentation(revisions="<html>\n<ul>\n<li>\nDecember 16, 2026, by Weiping Huang:<br/>\nRemoved the number of requests condition for the rogue zone determination.\n</li>\n<li>\nDecember 2, 2026, by Weiping Huang:<br/>\nFirst implementation.\n</li>\n</ul>\n</html>",
+      info="<html>\n<p>\nThis block detects whether each zone is a rogue zone for heating. A zone is\nrogue for heating if at least one of the following three fault conditions is true:\n</p>\n<ul>\n<li>\nThe VAV box provides no heating although its reheat valve is open, as\ndetermined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.NoHeating\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.NoHeating</a>.\n</li>\n<li>\nThe measured supply airflow deviates from its setpoint, as determined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.SupplyAirflowDeviation\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.SupplyAirflowDeviation</a>.\n</li>\n<li>\nThe zone heating setpoint is above its upper limit and the zone is not exempt,\nas determined by\n<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.HVACFaultRules.ZoneHeatingSetpointTooHigh\">\nBuildings.Controls.OBC.DemandFlexibility.HVACFaultRules.ZoneHeatingSetpointTooHigh</a>.\n</li>\n</ul>\n<p>\nThus, for each zone,\n</p>\n<pre>\nyRogZon[i] = yNoHea[i] or yAirFloDev[i] or yHigHeaSet[i],\n</pre>\n<p>\nwhere the three fault flags are the outputs of the rule blocks listed above.\nIf no heating fault occurs, <code>yRogZon[i]</code> is <code>false</code>.\nEach zone is evaluated independently.\n</p>\n</html>"));
 end RogueZoneHeating;
