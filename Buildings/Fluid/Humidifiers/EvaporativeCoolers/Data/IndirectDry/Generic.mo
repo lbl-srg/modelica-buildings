@@ -1,0 +1,96 @@
+within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry;
+record Generic "Generic data record for an indirect dry evaporative cooler"
+  extends Modelica.Icons.Record;
+
+  parameter Modelica.Units.SI.Area padAre=2
+    "Pad cross section area";
+  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal(displayUnit="Pa")=10000
+    "Recirculation loop pressure drop";
+  parameter Integer numFan=2
+    "Number of fans";
+  parameter Integer numRecPum=1
+    "Number of recirculation pumps";
+  parameter Real cycCon=3
+    "Cycle of concentration for blowdown";
+  parameter Modelica.Units.SI.Pressure dpAirMis_nominal(displayUnit="Pa")=50
+    "Nominal pressure drop of miscellaneous components within the air side of the
+     evaporative cooler, excluding the pressure drop of the rigid media pads and
+     the finned dry coils";
+  parameter Modelica.Units.SI.Area basBasAre=1.5
+    "Basin base area";
+  parameter Modelica.Units.SI.Height basHei=0.5
+    "Basin height";
+
+  replaceable parameter
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.BACTrilliumSeriesTRF1010dashC80Fdash17E
+    perDryCoiHex
+    constrainedby
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.Generic
+    "Record with performance data for the finned dry coil heat exchanger"
+    annotation (choicesAllMatching=true);
+  replaceable parameter
+    Buildings.Fluid.Movers.Data.Fans.Greenheck.BIDW13 perFan
+    constrainedby Buildings.Fluid.Movers.Data.Generic
+    "Record with performance data for the fans"
+    annotation (choicesAllMatching=true);
+  replaceable parameter
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Munters.CELdek7090dash15slash100mm
+    perPad
+    constrainedby
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic
+    "Record with performance data for the rigid media pads"
+    annotation (choicesAllMatching=true);
+  replaceable parameter
+    Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos25slash1to4 perRecPum
+    constrainedby Buildings.Fluid.Movers.Data.Generic
+    "Record with performance data for the recirculation pumps"
+    annotation (choicesAllMatching=true);
+
+  annotation (
+  defaultComponentPrefixes = "parameter",
+  defaultComponentName = "datIndDryEvaCoo",
+  Documentation(revisions="<html>
+<ul>
+<li>
+December 15, 2026, by Weiping Huang:<br/>
+First implementation.
+</li>
+</ul>
+</html>", info="<html>
+<p>
+Record containing the design parameters of an indirect dry evaporative cooler.
+</p>
+<h4>Typical use</h4>
+<p>
+This record may be used to assign the design parameters of an indirect dry
+evaporative cooler using a declaration such as:
+</p>
+<pre>
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
+    redeclare package Medium = Medium,
+    dat(padAre=2,
+        dpRecLoo_nominal=10000,
+        numFan=2,
+        numRecPum=1,
+        cycCon=3,
+        dpAirMis_nominal=50,
+        basBasAre=1.5,
+        basHei=0.5));
+</pre>
+<p>
+The record also contains replaceable data records for the finned dry coil heat
+exchanger <code>perDryCoiHex</code>, the fans <code>perFan</code>, the rigid
+media pads <code>perPad</code>, and the recirculation pumps
+<code>perRecPum</code>. These can be redeclared with other data records, e.g.,
+from
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils</a>,
+<a href=\"modelica://Buildings.Fluid.Movers.Data.Fans.Greenheck\">
+Buildings.Fluid.Movers.Data.Fans.Greenheck</a>,
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data</a>, and
+<a href=\"modelica://Buildings.Fluid.Movers.Data.Pumps.Wilo\">
+Buildings.Fluid.Movers.Data.Pumps.Wilo</a>, respectively.
+</p>
+</html>"));
+end Generic;

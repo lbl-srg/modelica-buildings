@@ -2,17 +2,17 @@ within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils;
 record Generic "Generic data record for a finned dry coil"
   extends Modelica.Icons.Record;
 
-  parameter Modelica.Units.SI.Temperature T_a1_nominal
+  parameter Modelica.Units.SI.Temperature T_a1_nominal=313.15
     "Nominal inlet temperature of the process fluid in the primary loop";
-  parameter Modelica.Units.SI.Temperature T_a2_nominal
+  parameter Modelica.Units.SI.Temperature T_a2_nominal=298.15
     "Nominal inlet temperature of the air in the secondary loop";
-  parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal
+  parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal=16.73
     "Nominal mass flow rate of the process fluid in the primary loop";
-  parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal
+  parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=32.5
     "Nominal mass flow rate of the air in the secondary loop";
-  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal
+  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal=350000
     "Nominal heat flow rate (positive for heat transfer from medium 1 to medium 2)";
-  parameter Modelica.Units.SI.Pressure dp2_nominal(displayUnit="Pa")
+  parameter Modelica.Units.SI.Pressure dp2_nominal(displayUnit="Pa")=300
     "Nominal pressure drop on the air side";
 
   annotation (
@@ -38,12 +38,12 @@ using a declaration such as:
 <pre>
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
-    per(T_a1_nominal=300.15,
-        T_a2_nominal=297.15,
-        m1_flow_nominal=0.5,
-        m2_flow_nominal=1,
-        Q_flow_nominal=10000,
-        dp2_nominal=100));
+    per(T_a1_nominal=313.15,
+        T_a2_nominal=298.15,
+        m1_flow_nominal=16.73,
+        m2_flow_nominal=32.5,
+        Q_flow_nominal=350000,
+        dp2_nominal=300));
 </pre>
 <p>
 The nominal parameters are used to compute the heat exchanger effectiveness
