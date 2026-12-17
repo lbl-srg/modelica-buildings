@@ -1,0 +1,55 @@
+echo("false");
+
+libInput   := getEnvironmentVar("TARGET_LIBRARY");
+classInput := getEnvironmentVar("TARGET_CLASS");
+
+// 1. Load the Buildings library (from local package.mo if present, otherwise from MODELICAPATH)
+loaded := if regularFileExists("Buildings/package.mo") then loadFile("Buildings/package.mo") else loadModel(Buildings);
+if not loaded then
+  print("Error loading Buildings library:\n" + getErrorString() + "\n");
+  exit(1);
+end if;
+
+// 2. Verify that the target class exists
+if not existClass(Buildings.Controls.OBC.CDL.Reals.PID) then
+  print("Class not found:\n" + getErrorString() + "\n");
+  exit(1);
+end if;
+
+// 3. Retrieve all components (parameters, inputs, outputs, and local variables/blocks)
+//    useQuotes=true returns a String[:, 12] array that can be iterated over in a for-loop
+components := getComponents(Buildings.Controls.OBC.CDL.Reals.PID, useQuotes=true);
+
+// 4. Print the raw structured output
+print("=== Raw getComponents Output ===\n{");
+for i in 1:size(components, 1) loop
+  print(
+    (if i > 1 then ",\n " else "") +
+    "{" +
+    sum((if j > 1 then ", " else "") + "\"" + components[i, j] + "\"" for j in 1:size(components, 2)) +
+    "}"
+  );
+end for;
+print("}\n\n");
+
+// 5. Loop through and print a clean, readable summary for each component
+print("=== Parsed Components ===\n");
+for comp in components loop
+  // comp array structure:
+  // {typeName, name, comment, visibility, isFinal, isFlow, isStream, isReplaceable, variability, innerOuter, causality, arrayDims}
+  typeName    := comp[1];
+  compName    := comp[2];
+  comment     := comp[3];
+  visibility  := comp[4];
+  variability := comp[9];
+  causality   := comp[11];
+
+  print(
+    "Name: " + compName +
+    " | Type: " + typeName +
+    " | Visibility: " + visibility +
+    " | Variability: " + variability +
+    " | Causality: " + causality +
+    " | Desc: " + comment + "\n"
+  );
+end for;
