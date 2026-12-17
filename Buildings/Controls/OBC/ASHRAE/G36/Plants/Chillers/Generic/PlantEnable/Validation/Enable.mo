@@ -77,19 +77,19 @@ protected
     annotation (Placement(transformation(extent={{-20,-130},{0,-110}})));
 
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable booTimTab(
-    table=[0,0; 10,1; 19,0; 24,0],
+    table=[0,0; 10,1; 19,0],
     timeScale=3600,
     period=24*3600)
     "Plant enable schedule"
     annotation (Placement(transformation(extent={{-60,90},{-40,110}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable booTimTab1(
-    table=[0,0; 6,1; 19,0; 24,0],
+    table=[0,0; 6,1; 19,0],
     timeScale=3600,
     period=24*3600)
     "Plant enable schedule"
     annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable booTimTab2(
-    table=[0,0; 1,1; 19,0; 24,0],
+    table=[0,0; 1,1; 19,0],
     timeScale=3600,
     period=24*3600)
     "Plant enable schedule"
