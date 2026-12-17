@@ -35,11 +35,14 @@ algorithm
   k := 2/(mueMed*Modelica.Constants.pi*rTub);
 
   // Convection
-  h := 0.023*kMed*(cpMed*mueMed/kMed)^(0.35)/(2*rTub)*
-         Buildings.Utilities.Math.Functions.regNonZeroPower(
-           x=m_flow*k,
-           n=0.8,
-           delta=0.01*m_flow_nominal*k);
+  h := kMed/(2*rTub)*Buildings.Utilities.Math.Functions.smoothMax(
+         x1=3.66,
+         x2=0.023*(cpMed*mueMed/kMed)^(0.35)*
+           Buildings.Utilities.Math.Functions.regNonZeroPower(
+             x=m_flow*k,
+             n=0.8,
+             delta=0.01*m_flow_nominal*k),
+         deltaX=0.366);
   R := 1/(2*Modelica.Constants.pi*rTub*hSeg*h);
 
   annotation ( Documentation(info="<html>
@@ -73,6 +76,12 @@ DOI:10.1016/0735-1933(85)90003-X.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Bounded the Nusselt number from below by the laminar value <code>3.66</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 February 14, 2014, by Michael Wetter:<br/>
 Removed unused input <code>rBor</code>.

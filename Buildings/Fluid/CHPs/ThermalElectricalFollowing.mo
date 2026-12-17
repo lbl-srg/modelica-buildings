@@ -121,7 +121,10 @@ model ThermalElectricalFollowing "CHP model that can be thermal or electrical lo
     final y=port_a.m_flow) "Water mass flow rate"
     annotation (Placement(transformation(extent={{-140,30},{-120,50}})));
   Modelica.Blocks.Sources.RealExpression TWatIn(
-    final y=Medium.temperature(Medium.setState_phX(port_a.p, inStream(port_a.h_outflow))))
+    final y=Medium.temperature(Medium.setState_phX(
+      port_a.p,
+      inStream(port_a.h_outflow),
+      inStream(port_a.Xi_outflow))))
     "Water inlet temperature"
     annotation (Placement(transformation(extent={{-140,50},{-120,70}})));
   Buildings.Fluid.CHPs.BaseClasses.AssertWaterTemperature assWatTem(
@@ -179,8 +182,8 @@ protected
   constant Modelica.Units.SI.SpecificHeatCapacity cWat=4180
     "Water specific heat";
 equation
-  connect(fil.PEle, hys.u) annotation (Line(points={{-118,90},{-80,90},{-80,110},
-          {-62,110}}, color={0,0,127}));
+  connect(swi.y, hys.u) annotation (Line(points={{122,260},{160,260},{160,180},{
+          -80,180},{-80,110},{-62,110}}, color={0,0,127}));
   connect(runSig.y, opeMod.runSig) annotation (Line(points={{2,130},{10,130},{
           10,164},{48,164}}, color={255,0,255}));
   connect(conWat.PEle, fil.PEle) annotation (Line(points={{118,140},{90,140},{90,
@@ -255,7 +258,7 @@ equation
           180},{-160,180},{-160,90},{-142,90}}, color={0,0,127}));
   connect(eneCon.PEleNet, opeMod.PEleNet) annotation (Line(points={{-38,38},{28,
           38},{28,155},{48,155}}, color={0,0,127}));
-  connect(PEleDem, opeMod.PEle) annotation (Line(points={{-200,200},{40,200},{
+  connect(fil.PEle, opeMod.PEle) annotation (Line(points={{-118,90},{40,90},{
           40,152},{48,152}}, color={0,0,127}));
   connect(TRoo, TRooSen.port) annotation (Line(points={{-180,-140},{-160,-140},
           {-160,-120},{-140,-120}}, color={191,0,0}));
@@ -343,6 +346,12 @@ programs</i>, Section III. <a href=\"https://strathprints.strath.ac.uk/6704/\">
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Connected unclamped power demand <code>swi.y</code> to <code>hys.u</code> so the plant can shut off when demand drops to zero, connected <code>fil.PEle</code> to <code>opeMod.PEle</code>, and passed fluid mass fractions in <code>TWatIn</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 April 30, 2021, by Michael Wetter:<br/>
 Reformulated replaceable class to avoid access of components that are not in the constraining type.<br/>

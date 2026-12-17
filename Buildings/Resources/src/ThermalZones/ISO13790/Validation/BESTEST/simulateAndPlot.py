@@ -116,7 +116,7 @@ def _runTests(tool, package, lib_dir, bp_dir):
 
     ut.setLibraryRoot(path)
     if package is not None:
-        ut.setSinglePackage(package)
+        ut.setSingleClass(package)
 
     # Run the regression tests
     retVal = ut.run()

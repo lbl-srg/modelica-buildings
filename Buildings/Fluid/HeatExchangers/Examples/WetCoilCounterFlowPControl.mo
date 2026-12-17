@@ -4,12 +4,13 @@ model WetCoilCounterFlowPControl
   extends Modelica.Icons.Example;
   extends Buildings.Fluid.HeatExchangers.Examples.BaseClasses.PartialWetCoilCounterFlow;
 
-  Buildings.Controls.Continuous.LimPID con(
+  Buildings.Controls.OBC.CDL.Reals.PID con(
     Td=1,
     reverseActing=false,
     yMin=0,
-    k=0.1,
-    Ti=60) "Controller"
+    k=0.03,
+    Ti=30)
+    "Controller"
     annotation (Placement(transformation(extent={{0,90},{20,110}})));
 equation
   connect(con.u_m, temSen.T)
@@ -32,8 +33,14 @@ The valve on the water-side is regulated to track a setpoint temperature
 for the air outlet.
 </p>
 </html>",
-revisions="<html>
+revisions= "<html>
 <ul>
+<li>
+December 2, 2026, by Michael Wetter:<br/>
+Replaced controller with <code>Buildings.Controls.OBC.CDL.Reals.PID</code> and tuned control gains.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 14, 2023 by Jianjun Hu:<br/>
 Reduced the nominal airflow rate and the water temperature.

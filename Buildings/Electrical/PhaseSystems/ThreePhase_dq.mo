@@ -33,9 +33,9 @@ package ThreePhase_dq "AC system, symmetrically loaded three-phase"
   end phase;
 
 
-  redeclare function extends phaseVoltages "Return phase to neutral voltages"
+  redeclare function extends phaseVoltages "Return phase voltages"
   algorithm
-    v := {V*cos(phi), V*sin(phi)}/sqrt(3);
+    v := {V*cos(phi), V*sin(phi)};
     annotation(Inline=true);
   end phaseVoltages;
 
@@ -64,7 +64,7 @@ package ThreePhase_dq "AC system, symmetrically loaded three-phase"
   redeclare function extends systemVoltage
   "Return system voltage as function of phase voltages"
   algorithm
-    V := Modelica.Fluid.Utilities.regRoot(3*v*v, delta = 1e-5);
+    V := Modelica.Fluid.Utilities.regRoot(v*v, delta = 1e-5);
     annotation(Inline=true);
   end systemVoltage;
 
@@ -78,9 +78,9 @@ package ThreePhase_dq "AC system, symmetrically loaded three-phase"
 
 
   redeclare function extends activePower
-  "Return total power as function of phase powers"
+  "Return total power as function of phase voltages and currents"
   algorithm
-    P := v[1]*i[1];
+    P := v*i;
     annotation(Inline=true);
   end activePower;
 
@@ -103,5 +103,22 @@ package ThreePhase_dq "AC system, symmetrically loaded three-phase"
 This package declares the functions that are used to implement
 the AC three-phase balanced models using the DQ representation.
 </p>
+<p>
+This package uses the power-invariant (unitary) Park transformation convention,
+in which the norm of the voltage vector <i>v</i> equals the RMS line-to-line
+system voltage <i>V</i>, the norm of the current vector <i>i</i> equals
+<i>&radic;3</i> times the RMS phase current, and the total three-phase active
+power is <i>P = v<sub>d</sub> i<sub>d</sub> + v<sub>q</sub> i<sub>q</sub></i>.
+</p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Aligned <code>phaseVoltages</code>, <code>systemVoltage</code>, and
+<code>activePower</code> with the power-invariant Park convention.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4891\">Buildings, #4891</a>.
+</li>
+</ul>
 </html>"));
 end ThreePhase_dq;

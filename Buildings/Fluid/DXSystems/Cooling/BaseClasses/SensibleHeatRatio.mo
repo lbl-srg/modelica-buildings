@@ -51,9 +51,10 @@ equation
         x1 =     epsH,
         x2 =     hEvaIn - hADP,
         deltaX = 0.1*epsH);
-    SHR = Buildings.Utilities.Math.Functions.smoothMin(
-      x1=entRat,
-      x2=0.999,
+    SHR = Buildings.Utilities.Math.Functions.smoothLimit(
+      x=entRat,
+      l=0,
+      u=0.999,
       deltaX=0.0001)
       "To restrict the value of SHR in case of zero mass flow rate or dry coil condition";
   else  //Coil off
@@ -70,6 +71,12 @@ This block computes the sensible heat ratio.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Bounded <code>SHR</code> from below by zero using <code>smoothLimit</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 26, 2018, by Michael Wetter:<br/>
 Replaced <code>algorithm</code> with <code>equation</code>.

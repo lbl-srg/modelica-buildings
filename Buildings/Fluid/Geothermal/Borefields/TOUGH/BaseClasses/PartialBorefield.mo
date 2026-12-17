@@ -94,7 +94,7 @@ partial model PartialBorefield
     final m_flow_nominal=m_flow_nominal/borFieDat.conDat.nBor,
     final dp_nominal=dp_nominal,
     final allowFlowReversal=allowFlowReversal,
-    final m_flow_small=m_flow_small,
+    final m_flow_small=m_flow_small/borFieDat.conDat.nBor,
     final show_T=show_T,
     final computeFlowResistance=computeFlowResistance,
     final from_dp=from_dp,
@@ -126,16 +126,21 @@ partial model PartialBorefield
         iconTransformation(extent={{-120,30},{-100,50}})));
 
 protected
-  parameter Modelica.Units.SI.Height z[nSeg]={borFieDat.conDat.hBor/nSeg*(i - 0.5) for i in 1:nSeg}
+  parameter Modelica.Units.SI.Height z[nSeg]={borFieDat.conDat.dBor +
+      borFieDat.conDat.hBor/nSeg*(i - 0.5) for i in 1:nSeg}
     "Distance from the surface to the considered segment";
 
   Buildings.Fluid.BaseClasses.MassFlowRateMultiplier masFloDiv(
     redeclare final package Medium = Medium,
-    final k=borFieDat.conDat.nBor) "Division of flow rate"
-    annotation (Placement(transformation(extent={{-60,-50},{-80,-30}})));
+    final allowFlowReversal=allowFlowReversal,
+    final use_input=false,
+    final k=1/borFieDat.conDat.nBor) "Division of flow rate"
+    annotation (Placement(transformation(extent={{-80,-50},{-60,-30}})));
 
   Buildings.Fluid.BaseClasses.MassFlowRateMultiplier masFloMul(
     redeclare final package Medium = Medium,
+    final allowFlowReversal=allowFlowReversal,
+    final use_input=false,
     final k=borFieDat.conDat.nBor) "Mass flow multiplier"
     annotation (Placement(transformation(extent={{60,-50},{80,-30}})));
 
@@ -162,10 +167,10 @@ equation
   connect(masFloMul.port_b, port_b)
     annotation (Line(points={{80,-40},{90,-40},{90,0},{100,0}},
         color={0,127,255}));
-  connect(masFloDiv.port_b, port_a)
+  connect(masFloDiv.port_a, port_a)
     annotation (Line(points={{-80,-40},{-90,-40},{-90,0},{-100,0}},
         color={0,127,255}));
-  connect(masFloDiv.port_a, borHol.port_a)
+  connect(masFloDiv.port_b, borHol.port_a)
     annotation (Line(points={{-60,-40},{-10,-40}}, color={0,127,255}));
   connect(borHol.port_b, masFloMul.port_a)
     annotation (Line(points={{10,-40},{60,-40}}, color={0,127,255}));
@@ -213,6 +218,16 @@ Buildings.Fluid.Geothermal.Borefields.TOUGH.BaseClasses.GroundResponse</a>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Added burial depth <code>borFieDat.conDat.dBor</code> to segment depth
+<code>z</code>, divided <code>m_flow_small</code> by the number of boreholes,
+oriented <code>masFloDiv</code> in design flow direction, and propagated
+<code>allowFlowReversal</code> to <code>masFloDiv</code> and
+<code>masFloMul</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 8, 2024, by Jianjun Hu:<br/>
 First implementation.

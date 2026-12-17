@@ -82,10 +82,29 @@ protected
   final parameter Modelica.Units.SI.MassFraction XiSatRefOut_nominal(fixed=
         false)
     "Water vapor mass fraction at saturation, referenced to outlet mass flow rate";
-  final parameter Modelica.Units.SI.Temperature TEvaOut_nominal(fixed=false)
+  final parameter Modelica.Units.SI.Temperature TEvaDryBulIn_nominal(
+    start=nomVal.TEvaIn_nominal + 7,
+    min=200,
+    fixed=false)
+    "Dry bulb temperature at nominal inlet conditions";
+  final parameter Modelica.Units.SI.MassFraction XEvaWetBulIn_nominal=
+    Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi(
+      pSat=Buildings.Utilities.Psychrometrics.Functions.saturationPressureLiquid(
+        nomVal.TEvaIn_nominal),
+      p=nomVal.p_nominal,
+      phi=1)
+    "Water vapor mass fraction at nominal inlet wet bulb condition";
+  final parameter Modelica.Units.SI.MassFraction XiSatRefIn_nominal(
+    start=0.014,
+    fixed=false)
+    "Water vapor mass fraction at saturation, referenced to nominal inlet mass flow rate";
+  final parameter Modelica.Units.SI.Temperature TEvaOut_nominal(
+    start=295.15,
+    fixed=false)
     "Dry bulb temperature at nominal outlet conditions";
-  final parameter Modelica.Units.SI.Temperature TEvaWetBulOut_nominal(fixed=
-        false) "Wet bulb temperature at nominal outlet conditions";
+  final parameter Modelica.Units.SI.Temperature TEvaWetBulOut_nominal(
+    start=290.15,
+    fixed=false) "Wet bulb temperature at nominal outlet conditions";
   final parameter Modelica.Units.SI.MassFraction XEvaWetBulOut_nominal(fixed=
         false) "Water vapor mass fraction at nominal outlet wet bulb condition";
   final parameter Modelica.Units.SI.MassFraction dX_nominal(
@@ -132,26 +151,40 @@ protected
 initial equation
   QSen_flow_nominal=nomVal.SHR_nominal * nomVal.Q_flow_nominal;
   QLat_flow_nominal=nomVal.Q_flow_nominal-QSen_flow_nominal;
-  h_fg = Medium.enthalpyOfVaporization(nomVal.TEvaIn_nominal);
+
+  // Solve for nominal entering dry-bulb temperature from nominal wet-bulb temperature
+  // nomVal.TEvaIn_nominal and relative humidity nomVal.phiIn_nominal
+  XEvaIn_nominal=Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi(
+     pSat=Buildings.Utilities.Psychrometrics.Functions.saturationPressureLiquid(
+       TEvaDryBulIn_nominal),
+     p=nomVal.p_nominal,
+     phi=nomVal.phiIn_nominal);
+  XiSatRefIn_nominal=(1-XEvaIn_nominal)*XEvaWetBulIn_nominal/(1-XEvaWetBulIn_nominal);
+  (nomVal.TEvaIn_nominal-T_ref) * (
+            (1-XEvaIn_nominal) * cpAir_nominal +
+            XiSatRefIn_nominal * cpSte_nominal +
+            (XEvaIn_nominal-XiSatRefIn_nominal) * cpWatLiq_nominal) =
+  (TEvaDryBulIn_nominal-T_ref) * (
+            (1-XEvaIn_nominal) * cpAir_nominal +
+            XEvaIn_nominal * cpSte_nominal) +
+  (XEvaIn_nominal-XiSatRefIn_nominal) * Buildings.Utilities.Psychrometrics.Constants.h_fg;
+
+  h_fg = Medium.enthalpyOfVaporization(TEvaDryBulIn_nominal);
 
   mMax = -QLat_flow_nominal * nomVal.tWet/h_fg;
 
-  XEvaIn_nominal=Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi(
-     pSat=Medium.saturationPressure(nomVal.TEvaIn_nominal),
-     p=nomVal.p_nominal,
-     phi=nomVal.phiIn_nominal);
   XEvaOut_nominal = XEvaIn_nominal + QLat_flow_nominal/nomVal.m_flow_nominal/h_fg;
 
   // Compute outlet air temperature
   TEvaOut_nominal =
-  (nomVal.TEvaIn_nominal*Medium.specificHeatCapacityCp(
+  (TEvaDryBulIn_nominal*Medium.specificHeatCapacityCp(
       Medium.setState_pTX(p=nomVal.p_nominal,
-                          T=nomVal.TEvaIn_nominal,
+                          T=TEvaDryBulIn_nominal,
                           X=cat(1, {XEvaIn_nominal, 1-XEvaIn_nominal})))
      + QSen_flow_nominal/nomVal.m_flow_nominal)
      / Medium.specificHeatCapacityCp(
       Medium.setState_pTX(p=nomVal.p_nominal,
-                          T=nomVal.TEvaIn_nominal,
+                          T=TEvaDryBulIn_nominal,
                           X=cat(1, {XEvaOut_nominal, 1-XEvaOut_nominal})));
   // Compute wet bulb temperature.
   // The computation of the wet bulb temperature requires an iterative
@@ -205,7 +238,7 @@ initial equation
   logArg = 1-min(nomVal.gamma, gammaMax)*QLat_flow_nominal/nomVal.m_flow_nominal/h_fg/dX_nominal;
 
   K = -Modelica.Math.log(logArg);
-  K2 = K/mMax*nomVal.m_flow_nominal^(-0.2);
+  K2 = K/mMax*nomVal.m_flow_nominal^(0.2);
 
   assert(QLat_flow_nominal < 0, "QLat_nominal must be a negative number. Check parameters.");
 
@@ -272,7 +305,8 @@ equation
         Buildings.Utilities.Math.Functions.spliceFunction(
          pos=if abs(mAir_flow) > mAir_flow_small/3 then
             abs(mAir_flow) * (1-Modelica.Math.exp(-K2*m*abs(mAir_flow)^(-0.2))) else 0,
-         neg=K2*mAir_flow_small^(-0.2)*m*mAir_flow^2,
+         neg=(1-Modelica.Math.exp(-K2*m*(2*mAir_flow_small/3)^(-0.2)))
+            /(2*mAir_flow_small/3)*mAir_flow^2,
          x=abs(mAir_flow)- 2*mAir_flow_small/3,
          deltax=2*mAir_flow_small/6)));
       der(m) = -mEva_flow;
@@ -583,6 +617,17 @@ Florida Solar Energy Center, Technical Report FSEC-CR-1537-05, January 2006.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Computed the nominal entering dry-bulb temperature from the nominal wet-bulb
+temperature <code>nomVal.TEvaIn_nominal</code> and relative humidity
+<code>nomVal.phiIn_nominal</code>.<br/>
+Corrected the exponent of <code>nomVal.m_flow_nominal</code> in <code>K2</code>
+from <code>-0.2</code> to <code>0.2</code> and corrected the units of the
+low-flow regularization branch for <code>mEva_flow</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 September 4, 2026, by Michael Wetter:<br/>
 Added missing assignment for <code>XiSatRefOut</code> in branch

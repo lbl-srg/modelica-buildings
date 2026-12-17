@@ -10,24 +10,24 @@ model Line "Model of an electrical line without neutral cable"
     final useHeatPort=true,
     final T_ref=T_ref,
     final M=M,
-    final R=R/3,
-    final L=L/3,
+    final R=R,
+    final L=L,
     final mode=modelMode) "Impedance line 1"
     annotation (Placement(transformation(extent={{-10,20},{10,40}})));
   OnePhase.Lines.TwoPortRL phase2(
     final useHeatPort=true,
     final T_ref=T_ref,
     final M=M,
-    final R=R/3,
-    final L=L/3,
+    final R=R,
+    final L=L,
     final mode=modelMode) "Impedance line 2"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   OnePhase.Lines.TwoPortRL phase3(
     final useHeatPort=true,
     final T_ref=T_ref,
     final M=M,
-    final R=R/3,
-    final L=L/3,
+    final R=R,
+    final L=L,
     final mode=modelMode) "Impedance line 3"
     annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
 equation
@@ -103,8 +103,29 @@ equation
           points={{96,0},{60,0}},
           color={0,0,0},
           smooth=Smooth.None)}),
-    Documentation(revisions="<html>
+    Documentation(info="<html>
+<p>
+This model represents an AC three-phase unbalanced cable without
+neutral connection. The model is based on
+<a href=\"modelica://Buildings.Electrical.AC.ThreePhasesUnbalanced.Lines.TwoPortRLC\">
+Buildings.Electrical.AC.ThreePhasesUnbalanced.Lines.TwoPortRLC</a>
+and provides functionalities to parametrize the values of <i>R</i>, <i>L</i> and <i>C</i>
+using either commercial cables or default values.
+</p>
+<p>
+The resistance <i>R</i> and inductance <i>L</i> computed from
+<code>commercialCable</code> are single-conductor quantities assigned to each
+phase conductor.
+</p>
+</html>", revisions="<html>
 <ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Passed single-conductor <code>R</code> and <code>L</code> directly to each
+phase conductor instead of dividing by three.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4891\">Buildings, #4891</a>.
+</li>
 <li>
 April 5, 2023, by Michael Wetter:<br/>
 Set nominal attribute for voltage at terminal.
@@ -114,14 +135,5 @@ October 6, 2014, by Marco Bonvini:<br/>
 Revised documentation and model.
 </li>
 </ul>
-</html>", info="<html>
-<p>
-This model represents an AC three-phase unbalanced cable without
-neutral connection. The model is based on
-<a href=\"modelica://Buildings.Electrical.AC.ThreePhasesUnbalanced.Lines.TwoPortRLC\">
-Buildings.Electrical.AC.ThreePhasesUnbalanced.Lines.TwoPortRLC</a>
-and provides functionalities to parametrize the values of <i>R</i>, <i>L</i> and <i>C</i>
-using either commercial cables or default values.
-</p>
 </html>"));
 end Line;

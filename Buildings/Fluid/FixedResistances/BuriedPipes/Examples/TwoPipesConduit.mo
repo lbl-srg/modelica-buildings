@@ -43,7 +43,7 @@ model TwoPipesConduit
     len={len},
     dep={1.5},
     pos={0},
-    rad={dCon}) "Ground coupling" annotation (Placement(transformation(
+    rad={dCon/2 + xConWal}) "Ground coupling" annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=0,
         origin={90,90})));
@@ -131,8 +131,8 @@ model TwoPipesConduit
   HeatTransfer.Conduction.SingleLayerCylinder con(
     final material=conMat,
     final h=len,
-    final r_a=dCon,
-    final r_b=dCon + xConWal,
+    final r_a=dCon/2,
+    final r_b=dCon/2 + xConWal,
     nSta=1,
     TInt_start=313.15,
     TExt_start=313.15)        "Conduit heat conduction"
@@ -187,6 +187,13 @@ that contains one insulated hot water supply pipe oscillating around
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Used conduit radius <code>dCon/2</code> instead of diameter <code>dCon</code>
+in <code>con</code> and <code>gro</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 7, 2023, by Ettore Zanetti:<br/>
 Moved <code>BuriedPipes</code> package<br/>

@@ -36,6 +36,7 @@ model TableData2DLoadDep
         RefrigerantCycleHeatPumpHeating,
       redeclare final model RefrigerantCycleHeatPumpCooling=
         RefrigerantCycleHeatPumpCooling,
+      final devIdeCoo=datCoo.devIde,
       final allowDifferentDeviceIdentifiers=allowDifferentDeviceIdentifiers));
   final model RefrigerantCycleHeatPumpHeating=Buildings.Fluid.HeatPumps.ModularReversible.RefrigerantCycle.TableData2DLoadDep(
     final use_TLoaLvgForCtl=use_TLoaLvgForCtl,
@@ -157,6 +158,13 @@ model TableData2DLoadDep
     final have_inp=use_rev,
     u_internal=273.15) "Placeholder value"
     annotation (Placement(transformation(extent={{-120,70},{-100,90}})));
+initial equation
+  assert(not use_rev or allowDifferentDeviceIdentifiers or datCoo.devIde == datHea.devIde,
+    "In " + getInstanceName() +
+    ": Device identifiers devIde for reversible operation are not equal.\n" +
+    "Heating device identifier is '" + datHea.devIde +
+    "' and cooling device identifier is '" + datCoo.devIde +
+    "'. Set allowDifferentDeviceIdentifiers=true to allow different identifiers.");
 equation
   if not use_intSafCtr then
     connect(calYSet.ySet, sigBus.yMea)
@@ -226,6 +234,12 @@ equation
     Documentation(
       revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Added assertion checking that <code>datCoo.devIde</code> equals <code>datHea.devIde</code> in reversible mode unless <code>allowDifferentDeviceIdentifiers</code> is true.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 March 23, 2026, by Antoine Gautier:<br/>
 Refactored with two separate connectors

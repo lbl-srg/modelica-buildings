@@ -19,7 +19,7 @@ model InjectionTwoWayConstant
   parameter Modelica.Units.SI.Temperature TAirEnt_nominal=293.15
     "Air entering temperature at design conditions"
     annotation (Dialog(group="Nominal condition"));
-  parameter Modelica.Units.SI.MassFraction phiAirEnt_nominal=0.5
+  parameter Real phiAirEnt_nominal(min=0, max=1, unit="1")=0.5
     "Air entering relative humidity at design conditions"
     annotation (Dialog(group="Nominal condition"));
 
@@ -265,6 +265,12 @@ Buildings.Fluid.HydronicConfigurations.ActiveNetworks.Examples.InjectionTwoWayVa
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Changed <code>phiAirEnt_nominal</code> from <code>MassFraction</code> to <code>Real</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 30, 2022, by Antoine Gautier:<br/>
 First implementation.

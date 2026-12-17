@@ -65,7 +65,7 @@ equation
           uRWri_temp[i] = pre(uR[i]);
           uRWri[i] = pre(uR[i]);                 // Send the current value.
         else
-          if (time > 0) then
+          if (time > startTime) then
             uRWri_temp[i] = uRInt[i] - pre(uRIntPre[i]); // Integral over the sampling interval
             if (flaDblWri[i] == 2) then
               uRWri[i] = uRWri_temp[i];
@@ -159,6 +159,13 @@ except the model propagates the parameters for strings writing to Python.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Checked <code>time &gt; startTime</code> instead of <code>time &gt; 0</code>
+when computing interval integrals and averages.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 23, 2026, by Jianjun Hu:<br/>
 First implementation.

@@ -3,22 +3,8 @@ connector Terminal_n "Terminal n for AC one phase systems"
   extends Buildings.Electrical.Interfaces.Terminal(
     redeclare replaceable package PhaseSystem =
         Buildings.Electrical.PhaseSystems.OnePhase);
-  annotation (defaultComponentName = "term_p",
-  Documentation(info="<html>
-<p>Electric connector for AC one phase systems.</p>
-</html>"),
-  Icon(coordinateSystem(
-        preserveAspectRatio=false,
-        extent={{-100,-100},{100,100}},
-        grid={2,2}), graphics={           Text(
-          extent={{-60,60},{60,-60}},
-          textColor={255,255,255},
-          textString=""),                    Polygon(
-          points={{0,100},{-100,0},{0,-100},{100,0},{0,100}},
-          lineColor={0,120,120},
-          fillColor={255,255,255},
-          fillPattern=FillPattern.Solid)}),
-  Diagram(coordinateSystem(
+  annotation (
+    Diagram(coordinateSystem(
         preserveAspectRatio=false,
         extent={{-100,-100},{100,100}},
         grid={2,2}), graphics={
@@ -33,5 +19,30 @@ connector Terminal_n "Terminal n for AC one phase systems"
           points={{-50,50},{-100,0},{-50,-50},{0,0},{-50,50}},
           lineColor={0,120,120},
           fillColor={255,255,255},
-          fillPattern=FillPattern.Solid)}));
+          fillPattern=FillPattern.Solid)}),
+    Icon(coordinateSystem(
+        preserveAspectRatio=false,
+        extent={{-100,-100},{100,100}},
+        grid={2,2}), graphics={           Text(
+          extent={{-60,60},{60,-60}},
+          textColor={255,255,255},
+          textString=""),                    Polygon(
+          points={{0,100},{-100,0},{0,-100},{100,0},{0,100}},
+          lineColor={0,120,120},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid)}),
+    defaultComponentName="term_n",
+    Documentation(info="<html>
+<p>Electric connector for AC one phase systems.</p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 5, 2026, by Michael Wetter:<br/>
+Corrected <code>defaultComponentName</code> from <code>term_p</code>
+to <code>term_n</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4893\">Buildings, #4893</a>.
+</li>
+</ul>
+</html>"));
 end Terminal_n;

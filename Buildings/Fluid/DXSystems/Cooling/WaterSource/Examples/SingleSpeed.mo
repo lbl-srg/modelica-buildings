@@ -53,7 +53,7 @@ model SingleSpeed "Test model for single speed DX coil"
           SHR_nominal=0.8,
           m_flow_nominal=1.5,
           mCon_flow_nominal=1,
-          TEvaIn_nominal=273.15 + 26.67,
+          TEvaIn_nominal=273.15 + 19.44,
           TConIn_nominal=273.15 + 29.4),
         perCur=
           Buildings.Fluid.DXSystems.Cooling.WaterSource.Examples.PerformanceCurves.Curve_I())})
@@ -110,6 +110,13 @@ The model has open-loop control and time-varying input conditions.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Corrected <code>TEvaIn_nominal</code> from rated dry-bulb temperature
+<code>26.67</code> degC to rated wet-bulb temperature <code>19.44</code> degC.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 January 22, 2016, by Michael Wetter:<br/>
 Corrected type declaration of pressure difference.

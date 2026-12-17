@@ -32,6 +32,12 @@ model CoilRegister "Register for a heat exchanger"
     "Mass flow rate medim 1" annotation (Dialog(group="Nominal condition"));
   parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal
     "Mass flow rate medium 2" annotation (Dialog(group="Nominal condition"));
+  parameter Modelica.Units.SI.MassFlowRate m1_flow_small(min=0) = 1E-4*abs(m1_flow_nominal)
+    "Small mass flow rate for regularization of zero flow"
+    annotation(Dialog(tab="Advanced"));
+  parameter Modelica.Units.SI.MassFlowRate m2_flow_small(min=0) = 1E-4*abs(m2_flow_nominal)
+    "Small mass flow rate for regularization of zero flow"
+    annotation(Dialog(tab="Advanced"));
 
   parameter Modelica.Units.SI.Time tau1=20
     "Time constant at nominal flow for medium 1" annotation (Dialog(group=
@@ -59,8 +65,10 @@ model CoilRegister "Register for a heat exchanger"
     each n2=n2,
     each tau1=tau1/nPipSeg,
     each m1_flow_nominal=m1_flow_nominal/nPipPar,
+    each m1_flow_small=m1_flow_small/nPipPar,
     each tau2=tau2,
     each m2_flow_nominal=m2_flow_nominal/nPipPar/nPipSeg,
+    each m2_flow_small=m2_flow_small/nPipPar/nPipSeg,
     each tau_m=tau_m,
     each UA_nominal=UA_nominal/nPipPar/nPipSeg,
     each energyDynamics=energyDynamics,
@@ -70,7 +78,7 @@ model CoilRegister "Register for a heat exchanger"
     each from_dp2=from_dp2,
     each linearizeFlowResistance2=linearizeFlowResistance2,
     each deltaM2=deltaM2,
-    each dp1_nominal=dp1_nominal,
+    dp1_nominal={{if j == 1 then dp1_nominal else 0 for j in 1:nPipSeg} for i in 1:nPipPar},
     each dp2_nominal=dp2_nominal) "Element of a heat exchanger"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 
@@ -195,6 +203,14 @@ between the fluid volumes and the solid in each heat exchanger element.
 </html>",
 revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Applied <code>dp1_nominal</code> only to the first pipe segment along each
+parallel pipe instead of every segment in series, and added parameters
+<code>m1_flow_small</code> and <code>m2_flow_small</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 October 19, 2017, by Michael Wetter:<br/>
 Changed initialization of pressure from a <code>constant</code> to a <code>parameter</code>.<br/>

@@ -15,7 +15,7 @@ model DryCoilDiscretized
     "Set to true to initialize the pressure of volume 2"
     annotation(HideResult=true, Evaluate=true, Dialog(tab="Advanced"));
 
-  constant Boolean airSideTemperatureDependent = false
+  parameter Boolean airSideTemperatureDependent = false
     "Set to false to make air-side hA independent of temperature"
     annotation(Dialog(tab="Heat transfer"));
 
@@ -106,20 +106,22 @@ model DryCoilDiscretized
   Buildings.Fluid.HeatExchangers.BaseClasses.CoilRegister hexReg[nReg](
     redeclare each package Medium1 = Medium1,
     redeclare each package Medium2 = Medium2,
-    each final allowFlowReversal1=allowFlowReversal1,
+    final allowFlowReversal1={if mod(i, 2) == 1 then allowFlowReversal1 else true for i in 1:nReg},
     each final allowFlowReversal2=allowFlowReversal2,
     each final nPipPar=nPipPar,
     each final nPipSeg=nPipSeg,
-    each final m1_flow_nominal=m1_flow_nominal/nPipPar,
-    each final m2_flow_nominal=m2_flow_nominal/nPipPar/nPipSeg,
+    each final m1_flow_nominal=m1_flow_nominal,
+    each final m2_flow_nominal=m2_flow_nominal,
+    each final m1_flow_small=m1_flow_small,
+    each final m2_flow_small=m2_flow_small,
     each final n1=n1,
     each final n2=n2,
-    each tau1=tau1,
-    each tau2=tau2,
+    each tau1=tau1/nReg,
+    each tau2=tau2/nReg,
     each tau_m=tau_m,
     each final energyDynamics=energyDynamics,
     initialize_p1 = {(i == 1 and (not Medium1.singleState)) for i in 1:nReg},
-    initialize_p2 = {(i == 1 and (not Medium2.singleState)) for i in 1:nReg},
+    initialize_p2 = {(i == nReg and (not Medium2.singleState)) for i in 1:nReg},
     each from_dp1=from_dp1,
     each linearizeFlowResistance1=linearizeFlowResistance1,
     each deltaM1=deltaM1,
@@ -152,7 +154,7 @@ model DryCoilDiscretized
     redeclare package Medium = Medium1,
     final nPipPar=nPipPar,
     final mStart_flow_a=-mStart_flow_a1,
-    final allowFlowReversal=allowFlowReversal1) "Pipe manifold at port b"
+    final allowFlowReversal=true) "Pipe manifold at port b"
     annotation (Placement(transformation(extent={{52,50},{32,70}})));
 
   Buildings.Fluid.HeatExchangers.BaseClasses.DuctManifoldNoResistance ducMan_b(
@@ -160,7 +162,7 @@ model DryCoilDiscretized
     final nPipPar=nPipPar,
     final nPipSeg=nPipSeg,
     final mStart_flow_a=-mStart_flow_a2,
-    final allowFlowReversal=allowFlowReversal2) "Duct manifold at port b"
+    final allowFlowReversal=true) "Duct manifold at port b"
     annotation (Placement(transformation(extent={{-52,-70},{-32,-50}})));
 
   Buildings.Fluid.HeatExchangers.BaseClasses.DuctManifoldFixedResistance
@@ -237,7 +239,7 @@ protected
     "Mass flow rate sensor"
     annotation (Placement(transformation(extent={{82,-66},{70,-54}})));
 
-  BaseClasses.CoilHeader hea1[div(nReg,2)](
+  BaseClasses.CoilHeader hea1[div(nReg, 2)](
       redeclare each final package Medium = Medium1,
       each final nPipPar = nPipPar,
       each final mStart_flow_a=mStart_flow_a1,
@@ -247,7 +249,7 @@ protected
         origin={50,6},
         extent={{-10,-10},{10,10}},
         rotation=180)));
-  BaseClasses.CoilHeader hea2[div(nReg,2)-1](
+  BaseClasses.CoilHeader hea2[div(nReg - 1, 2)](
       redeclare each final package Medium = Medium1,
       each final nPipPar = nPipPar,
       each final mStart_flow_a=mStart_flow_a1,
@@ -278,11 +280,11 @@ protected
 
   Modelica.Blocks.Sources.RealExpression THA2(
     y=if airSideTemperatureDependent then
-        if allowFlowReversal1 then
+        if allowFlowReversal2 then
           if energyDynamics == Modelica.Fluid.Types.Dynamics.SteadyState then
             temSen_2.T
           else
-            hexReg[1].ele[1,1].vol2.T
+            hexReg[nReg].ele[1,1].vol2.T
         else
           Medium2.temperature(
             state=Medium2.setState_phX(p=port_a2.p, h=inStream(port_a2.h_outflow), X=inStream(port_a2.Xi_outflow)))
@@ -315,26 +317,30 @@ initial equation
   assert(UA_nominal>0, "Parameter UA_nominal is negative. Check heat exchanger parameters.");
 equation
 
-  // air stream connections
+  // air stream connections (counterflow to overall water path: nReg -> ... -> 1)
   for i in 2:nReg loop
-    connect(hexReg[i].port_a2, hexReg[i-1].port_b2) annotation (Line(points={{10,4},{
-            10,-4},{-10,-4},{-10,3.8}},        color={0,127,255}));
+    connect(hexReg[i].port_b2, hexReg[i-1].port_a2) annotation (Line(points={{-10,3.8},{
+            -10,-4},{10,-4},{10,4}}, color={0,127,255}));
   end for;
-  connect(ducMan_a.port_b, hexReg[1].port_a2) annotation (Line(points={{20,-16},
+  connect(ducMan_a.port_b, hexReg[nReg].port_a2) annotation (Line(points={{20,-16},
           {16,-16},{16,4},{10,4}}, color={0,127,255}));
-  connect(hexReg[nReg].port_b2, ducMan_b.port_b) annotation (Line(points={{-10,
+  connect(hexReg[1].port_b2, ducMan_b.port_b) annotation (Line(points={{-10,
           3.8},{-26,3.8},{-26,-60},{-32,-60}}, color={0,127,255}));
   connect(pipMan_a.port_b, hexReg[1].port_a1) annotation (Line(points={{-18,28},
           {-12,28},{-12,16},{-10,16}}, color={0,127,255}));
-  connect(hexReg[nReg].port_a1, pipMan_b.port_b) annotation (Line(points={{-10,16},
-          {26,16},{26,60},{32,60}},     color={0,127,255}));
+  if mod(nReg, 2) == 0 then
+    connect(hexReg[nReg].port_a1, pipMan_b.port_b) annotation (Line(points={{-10,16},
+            {26,16},{26,60},{32,60}}, color={0,127,255}));
+  else
+    connect(hexReg[nReg].port_b1, pipMan_b.port_b) annotation (Line(points={{10,16},
+            {26,16},{26,60},{32,60}}, color={0,127,255}));
+  end if;
   connect(pipMan_b.port_a, port_b1)
     annotation (Line(points={{52,60},{100,60}}, color={0,127,255}));
   connect(ducMan_b.port_a, port_b2) annotation (Line(points={{-52,-60},{-100,
           -60}}, color={0,127,255}));
-  for i in 1:2:nReg loop
-
-  // header after first hex register
+  for i in 1:2:(nReg - 1) loop
+    // header after odd hex register
     connect(hexReg[i].port_b1, hea1[div((i+1),2)].port_a)
                                           annotation (Line(points={{10,16},{70,
             16},{70,6},{60,6}}, color={0,127,255}));
@@ -342,7 +348,7 @@ equation
         annotation (Line(points={{40,6},{36,6},{36,10},{10,10},{10,16}}, color=
             {0,127,255}));
   end for;
-  // header after 2nd hex register
+  // header after even hex register
   for i in 2:2:(nReg-1) loop
     connect(hexReg[i].port_a1, hea2[div(i,2)].port_a)
       annotation (Line(points={{-10,16},{-64,16},{-64,8},{-60,8}}, color={0,127,
@@ -468,6 +474,18 @@ rather may be considered as approximated by these heat conductors.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Removed duplicate division of <code>m1_flow_nominal</code> and
+<code>m2_flow_nominal</code> on <code>hexReg</code>, divided <code>tau1</code>
+and <code>tau2</code> by <code>nReg</code>, routed air registers in counterflow
+order from <code>hexReg[nReg]</code> to <code>hexReg[1]</code>, supported odd
+<code>nReg</code>, corrected <code>allowFlowReversal2</code> in
+<code>THA2</code>, and changed <code>airSideTemperatureDependent</code> to a
+parameter.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 June 22, 2026, by Michael Wetter:<br/>
 Updated Dialog annotations, and revised heat exchanger models to consistently expose parameters

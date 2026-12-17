@@ -7,8 +7,7 @@ model FlowCoefficientCorrection
     "Resistance coefficient";
   Buildings.Controls.OBC.CDL.Interfaces.RealInput rat(
     final unit="1",
-    final min=0,
-    final max=1)
+    final min=0)
     "Relative mass of the contaminant captured by the filter. It's the total captured contaminant mass divided by the filter's maximum contaminant capacity"
     annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput y(
@@ -17,8 +16,8 @@ model FlowCoefficientCorrection
     "Flow coefficient correction"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
 initial equation
-  assert(b>1,
-          "In " + getInstanceName() + ":The resistance coefficient must be larger than 1",
+  assert(b >= 1,
+          "In " + getInstanceName() + ": The resistance coefficient must be at least 1",
          level = AssertionLevel.error)
          "Validate the resistance coefficient";
 equation
@@ -35,7 +34,7 @@ This model calculates the flow coefficient of the filter by
 dpCor = b<sup>rat</sup>,
 </p>
 <p>
-where <code>b</code> is the flow resistance coefficient, which must be greater than <i>1</i>,
+where <code>b</code> is the flow resistance coefficient, which must be greater than or equal to <i>1</i>,
 <code>rat</code> is the relative mass of the contaminant that is captured by the filter
 as described in 
 <a href=\"modelica://Buildings.Fluid.AirFilters.BaseClasses.FiltrationEfficiency\">
@@ -48,6 +47,12 @@ of air filters. Separation and Purification Technology 284 (2022), 120209.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+November 25, 2026, by Michael Wetter:<br/>
+Removed upper bound <code>max=1</code> on <code>rat</code> and relaxed assertion on <code>b</code> to <code>b &gt;= 1</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4931\">Buildings, #4931</a>.
+</li>
 <li>
 December 22, 2023, by Sen Huang:<br/>
 First implementation.
