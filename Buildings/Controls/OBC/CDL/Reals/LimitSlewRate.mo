@@ -11,7 +11,7 @@ block LimitSlewRate "Limit the increase or decrease rate of input"
   parameter Real Td(
     final quantity="Time",
     final unit="s",
-    min=Constants.eps)=0.001
+    min=Constants.eps)=10*raisingSlewRate*uniCon
     "Derivative time constant";
   parameter Boolean enable=true
     "Set to false to disable rate limiter";
@@ -23,6 +23,8 @@ block LimitSlewRate "Limit the increase or decrease rate of input"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
 
 protected
+  constant Real uniCon(final unit="s2") = 1
+    "Unit conversion to satisfy unit check";
   Real thr=(u-y)/Td
     "Approximation to derivative between input and output";
 
@@ -82,7 +84,7 @@ revisions="<html>
 <ul>
 <li>
 December 9, 2026, by Michael Wetter:<br/>
-Corrected default value of <code>Td</code> to have consistent time units and slew-rate scaling.<br/>
+Corrected default value of <code>Td</code> to have consistent time units.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
 </li>

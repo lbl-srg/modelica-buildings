@@ -12,7 +12,7 @@ block Ramp "Limit the changing rate of the input"
   parameter Real Td(
     final quantity="Time",
     final unit="s",
-    min=Constants.eps)=0.001
+    min=Constants.eps)=0.001*raisingSlewRate*uniCon
     "Derivative time constant";
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput u
@@ -27,6 +27,8 @@ block Ramp "Limit the changing rate of the input"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
 
 protected
+  constant Real uniCon(final unit="s2") = 1
+    "Unit conversion to satisfy unit check";
   Real thr=(u-y_internal)/Td
     "Approximation to derivative between input and output";
   Real y_internal
@@ -138,7 +140,9 @@ revisions="<html>
 <ul>
 <li>
 December 9, 2026, by Michael Wetter:<br/>
-Corrected default value of <code>Td</code> and removed <code>reinit</code> of <code>y_internal</code> when <code>active</code> becomes <code>true</code> so simultaneous input steps are rate-limited.<br/>
+Corrected default value of <code>Td</code> and removed <code>reinit</code> of
+<code>y_internal</code> when <code>active</code> becomes <code>true</code> so
+simultaneous input steps are rate-limited.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
 </li>
