@@ -14,7 +14,7 @@ record BACTrilliumSeriesTRF1010dashC80Fdash17E
   parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal=350000
     "Nominal heat flow rate (positive for heat transfer from medium 1 to medium 2)";
   parameter Modelica.Units.SI.Pressure dp2_nominal(displayUnit="Pa")=300
-    "Nominal pressure drop on the air side";
+    "Nominal pressure drop on the secondary air side";
 
   annotation (
   defaultComponentPrefixes = "parameter",
