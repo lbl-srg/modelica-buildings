@@ -1,35 +1,38 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses;
 model WaterBasin "Water basin"
 
-  parameter Modelica.Units.SI.Height height "Height of the tank";
-  parameter Modelica.Units.SI.Area crossArea "Cross-sectional area of the tank";
-  parameter Modelica.Units.SI.Height level_target(min=0, max=height) "Target water level in the tank";
+  parameter Modelica.Units.SI.Height basHei "Basin height";
+  parameter Modelica.Units.SI.Area basBasAre "Basin base area";
+  parameter Modelica.Units.SI.Height levTar(min=0, max=basHei)=0.5*basHei "Target water level in the tank";
   parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
     "Make up water mass flow nominal";
-  parameter Modelica.Units.SI.Pressure dpRec_nominal
+  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal
     "Nominal pressure drop of the recirculation loop";
   final parameter Modelica.Units.SI.MassFlowRate mRec_flow_nominal=if perRecPum.havePressureCurve
        then perRecPum.V_flow_max*rhoRecWat_default else 2
     "Recirculation water mass flow nominal";
   parameter Real cycCon
     "Cycle of concentration for blowdown";
+  parameter Integer numRecPum=2
+    "Number of recirculation pumps";
   replaceable package MediumRecWat =
     Buildings.Media.Water "Recirculation water medium";
   Modelica.Fluid.Vessels.OpenTank tan(
     redeclare final package Medium = MediumRecWat,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     massDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
-    height=height,
-    crossArea=crossArea,
-    level_start=level_target,
+    height=basHei,
+    crossArea=basBasAre,
+    level_start=levTar,
     use_portsData=false,
     nPorts=3) "Open tank"
     annotation (Placement(transformation(extent={{-50,-50},{-30,-30}})));
-  Movers.FlowControlled_m_flow mov(
+  MoverGroup_SpeedControlled_y pumGro(
     redeclare package Medium = MediumRecWat,
     per=perRecPum,
-    addPowerToMedium=true,
-    m_flow_nominal=mRec_flow_nominal) "Recirculation pump" annotation (Placement(transformation(
+    nMovers=numRecPum,
+    addPowerToMedium=false) "Recirculation pump group" annotation (Placement(
+        transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
         origin={-70,-20})));
@@ -40,7 +43,7 @@ model WaterBasin "Water basin"
   FixedResistances.PressureDrop preDroRec(
     redeclare package Medium = MediumRecWat,
     m_flow_nominal=mRec_flow_nominal,
-    dp_nominal=dpRec_nominal) "Pressure drop of the recirculation loop"
+    dp_nominal=dpRecLoo_nominal) "Pressure drop of the recirculation loop"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
@@ -101,8 +104,8 @@ model WaterBasin "Water basin"
     "Convert make-up water enable signal to real"
     annotation (Placement(transformation(extent={{0,-100},{20,-80}})));
   Controls.OBC.CDL.Reals.Hysteresis           hys(
-    uLow=level_target - 0.05,
-    uHigh=level_target + 0.05,
+    uLow=levTar - 0.05,
+    uHigh=levTar + 0.05,
     pre_y_start=true)
     "Hysteresis for the water level control"
     annotation (Placement(transformation(extent={{-60,-100},{-40,-80}})));
@@ -126,9 +129,8 @@ model WaterBasin "Water basin"
     "True: the basin is operating on the wet mode; false: the basin is operating on the dry mode"
     annotation (Placement(transformation(extent={{-180,-40},{-140,0}}),
         iconTransformation(extent={{-140,-80},{-100,-40}})));
-  Controls.OBC.CDL.Conversions.BooleanToReal booToRea1(realTrue=
-        mRec_flow_nominal)
-    "The recirculation pump is operating at the nominal water flow during the wet mode and at zero flow during the dry mode"
+  Controls.OBC.CDL.Conversions.BooleanToReal booToRea1
+    "Pump speed for the recirculation pump group"
     annotation (Placement(transformation(extent={{-120,-30},{-100,-10}})));
   Controls.OBC.CDL.Reals.Switch swi
     annotation (Placement(transformation(extent={{-60,120},{-40,140}})));
@@ -142,8 +144,8 @@ protected
      MediumRecWat.setState_pTX(T=MediumRecWat.T_default, p=MediumRecWat.p_default, X=MediumRecWat.X_default)
     "Default medium state";
 equation
-  connect(tan.ports[1], mov.port_a) annotation (Line(points={{-41.3333,-50},{-41.3333,
-          -60},{-70,-60},{-70,-30}},    color={0,127,255}));
+  connect(tan.ports[1],pumGro. port_a) annotation (Line(points={{-41.3333,-50},{
+          -41.3333,-60},{-70,-60},{-70,-30}}, color={0,127,255}));
   connect(preDroRec.port_b, tan.ports[2]) annotation (Line(points={{-10,-40},{-10,
           -52},{-40,-52},{-40,-50}}, color={0,127,255}));
   connect(MakUpWat.ports[1], tan.ports[3]) annotation (Line(points={{60,-60},{-38.6667,
@@ -169,8 +171,8 @@ equation
           {100,22},{40,22}},     color={0,0,127}));
   connect(gai2.y,gai1. u) annotation (Line(points={{82,110},{100,110},{100,70},{
           82,70}},     color={0,0,127}));
-  connect(mov.port_b,junBloDow. port_1) annotation (Line(points={{-70,-10},{-70,
-          100},{-10,100},{-10,80}},              color={0,127,255}));
+  connect(pumGro.port_b, junBloDow.port_1) annotation (Line(points={{-70,-10},{-70,
+          100},{-10,100},{-10,80}}, color={0,127,255}));
   connect(junBloDow.port_2,junEva. port_1)
     annotation (Line(points={{-10,60},{-10,40}},   color={0,127,255}));
   connect(junEva.port_2, preDroRec.port_a)
@@ -179,8 +181,6 @@ equation
           {120,-10}},  color={0,0,127}));
   connect(wetMod, booToRea1.u)
     annotation (Line(points={{-160,-20},{-122,-20}}, color={255,0,255}));
-  connect(booToRea1.y, mov.m_flow_in)
-    annotation (Line(points={{-98,-20},{-82,-20}}, color={0,0,127}));
   connect(mWatEva_flow, swi.u1) annotation (Line(points={{-160,100},{-120,100},{
           -120,138},{-62,138}}, color={0,0,127}));
   connect(con.y, swi.u3) annotation (Line(points={{-78,110},{-70,110},{-70,122},
@@ -189,6 +189,8 @@ equation
           110}}, color={0,0,127}));
   connect(wetMod, swi.u2) annotation (Line(points={{-160,-20},{-130,-20},{-130,130},
           {-62,130}}, color={255,0,255}));
+  connect(booToRea1.y,pumGro. y)
+    annotation (Line(points={{-98,-20},{-82,-20}}, color={0,0,127}));
   annotation (defaultComponentName="watBas",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}},
     grid={2,2}), graphics={Rectangle(
@@ -224,13 +226,13 @@ Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin</a>.
 </p>
 <h4>Water recirculation loop</h4>
 <p>
-Water is drawn from the bottom of the tank by a recirculation pump
-<code>mov</code>, which is parameterized by the performance data
+Water is drawn from the bottom of the tank by a recirculation pump group
+<code>movGro</code>, which is parameterized by the performance data
 <code>perRecPum</code>. The boolean input <code>wetMod</code> switches
 between the wet and the dry mode: In the wet mode
-(<code>wetMod = true</code>), the pump circulates water at the nominal
-recirculation mass flow rate <code>mRec_flow_nominal</code>, which should
-be set to the flow needed for water distribution over the wetted media.
+(<code>wetMod = true</code>), the pump circulates water at full speed, and its
+recirculation mass flow rate depends on the pressure drop of the recirculation loop
+<code>dpRecLoo_nominal</code>.
 In the dry mode (<code>wetMod = false</code>), the pump is off.
 The water flows back to the tank through
 a pressure drop element that models the pressure loss of the water
@@ -262,10 +264,10 @@ constant temperature by ideal mass flow sources.
 <h4>Make-up water control</h4>
 <p>
 The water level of the tank is controlled with a hysteresis:
-When the level falls below <code>level_target - 0.05</code> m,
+When the level falls below <code>levTar - 0.05</code> m,
 the make-up water flow is enabled and water is supplied at
 <code>mMakUp_flow_nominal</code>. When the level rises above
-<code>level_target + 0.05</code> m, the make-up water flow is
+<code>levTar + 0.05</code> m, the make-up water flow is
 disabled. The output <code>mMakUp_flow</code> returns the actual
 make-up water mass flow rate.
 </p>
@@ -275,12 +277,12 @@ make-up water mass flow rate.
 The medium of the recirculation water is liquid water.
 </li>
 <li>
-The tank is initialized at the water level <code>level_target</code>
+The tank is initialized at the water level <code>levTar</code>
 using fixed initial conditions for the energy and mass balances.
 </li>
 <li>
 The hysteresis band of the water level control is fixed to
-<i>&plusmn;0.05</i> m around <code>level_target</code>.
+<i>&plusmn;0.05</i> m around <code>levTar</code>.
 </li>
 </ul>
 <p>

@@ -2,12 +2,13 @@ within Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.Validation;
 model WaterBasin "Water basin"
   extends Modelica.Icons.Example;
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin watBas(
-    height=0.5,
-    crossArea=2,
-    level_target=0.15,
+    basHei=0.5,
+    basBasAre=2,
+    levTar=0.15,
     mMakUp_flow_nominal=0.5,
-    dpRec_nominal(displayUnit="Pa") = 20000,
+    dpRecLoo_nominal(displayUnit="Pa") = 40000,
     cycCon=4,
+    numRecPum=2,
       redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
       perRecPum) "Water basin"
                  annotation (Placement(transformation(extent={{60,0},{80,20}})));

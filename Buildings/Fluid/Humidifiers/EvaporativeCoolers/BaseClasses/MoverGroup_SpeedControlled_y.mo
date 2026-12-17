@@ -51,11 +51,11 @@ equation
     connect(motSpe.y, eff.y_in) annotation (Line(points={{41,70},{44,70},{44,26},
             {-26,26},{-26,-46}},      color={0,0,127}));
   else
-    connect(inputSwitch.y, eff.y_in) annotation (Line(points={{1,50},{44,50},{44,
-            26}},                  color={0,0,127}));
+    connect(inputSwitch.y, eff.y_in) annotation (Line(points={{1,50},{-26,50},{-26,
+            -46}},                 color={0,0,127}));
   end if;
 
-    annotation (defaultComponentName="mov",
+    annotation (defaultComponentName="movGro",
     Icon(coordinateSystem(preserveAspectRatio=true,  extent={{-100,-100},{100,
             100}}),
          graphics={

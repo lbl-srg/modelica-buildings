@@ -11,12 +11,13 @@ model PadWithBasin_DryWetSwitch
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin padWitBas(
     redeclare final package Medium = MediumA,
     final padAre=0.6,
-    height=0.5,
-    crossArea=2,
-    level_target=0.15,
+    basHei=0.5,
+    basBasAre=2,
+    levTar=0.15,
     mMakUp_flow_nominal=0.5,
-    dpRec_nominal(displayUnit="Pa") = 20000,
+    dpRecLoo_nominal(displayUnit="Pa") = 40000,
     cycCon=4,
+    numRecPum=2,
     redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
       perRecPum) "Rigid media pad with basin model"
                                              annotation (Placement(

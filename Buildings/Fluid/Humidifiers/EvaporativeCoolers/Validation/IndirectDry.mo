@@ -13,16 +13,16 @@ model IndirectDry
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = MediumW,
     final dp1_nominal(displayUnit="Pa") = 200,
-    dpMis_nominal(displayUnit="Pa") = 45,
+    dpAirMis_nominal(displayUnit="Pa") = 45,
     final m1_flow_nominal=m1_flow_nominal,
-    dpRec_nominal(displayUnit="Pa") = 20000,
+    dpRecLoo_nominal(displayUnit="Pa") = 20000,
     final padAre=0.6,
     redeclare
       Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.EnergyPlus
       perPad(d=0.2),
-    height=0.5,
-    crossArea=2,
-    level_target=0.15,
+    basHei=0.5,
+    basBasAre=2,
+    levTar=0.15,
     mMakUp_flow_nominal=0.5,
     cycCon=4,
     redeclare Buildings.Fluid.Movers.Data.Fans.Greenheck.BIDW12 perFan,

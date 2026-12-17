@@ -2,15 +2,17 @@ within Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad;
 model PadWithBasin "Rigid media pad and sink for blowdown"
   extends Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.RigidMediaPad;
 
-  parameter Modelica.Units.SI.Height height "Height of the tank";
-  parameter Modelica.Units.SI.Area crossArea "Cross-sectional area of the tank";
-  parameter Modelica.Units.SI.Height level_target(min=0, max=height) "Target water level in the tank";
+  parameter Modelica.Units.SI.Height basHei "Basin height";
+  parameter Modelica.Units.SI.Area basBasAre "Basin base area";
+  parameter Modelica.Units.SI.Height levTar(min=0, max=basHei) "Target water level in the tank";
   parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
     "Make up water mass flow nominal";
-  parameter Modelica.Units.SI.Pressure dpRec_nominal
+  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal
     "Nominal pressure drop of the recirculation loop";
   parameter Real cycCon
     "Cycle of concentration for blowdown";
+  parameter Integer numRecPum=2
+    "Number of recirculation pumps";
   replaceable package MediumRecWat =
     Buildings.Media.Water "Recirculation water medium";
   Controls.OBC.CDL.Interfaces.BooleanInput wetMod
@@ -31,12 +33,13 @@ model PadWithBasin "Rigid media pad and sink for blowdown"
       choicesAllMatching=true, Placement(transformation(extent={{-60,-100},{-40,
             -80}})));
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin watBas(
-    height=height,
-    crossArea=crossArea,
-    level_target=level_target,
+    basHei=basHei,
+    basBasAre=basBasAre,
+    levTar=levTar,
     mMakUp_flow_nominal=mMakUp_flow_nominal,
-    dpRec_nominal=dpRec_nominal,
+    dpRecLoo_nominal=dpRecLoo_nominal,
     cycCon=cycCon,
+    numRecPum=numRecPum,
     redeclare package MediumRecWat = MediumRecWat,
     perRecPum=perRecPum)
     annotation (Placement(transformation(extent={{0,-120},{20,-100}})));
@@ -84,7 +87,7 @@ increases the humidity mass fraction of the air. The evaporated water leaves the
 recirculation loop, and to limit the accumulation of dissolved solids in the
 recirculating water, a blowdown water flow is removed from the loop. Make-up
 water is added to the basin to maintain the water level near the target level
-<code>level_target</code>. In the dry mode (<code>wetMod = false</code>), the
+<code>levTar</code>. In the dry mode (<code>wetMod = false</code>), the
 recirculation pump is off, no water evaporates, and no water vapor is added to
 the air, and thus <code>dmWat_flow = 0</code>.
 </p>
@@ -95,16 +98,16 @@ the output <code>mMakUp_flow</code>.
 </p>
 <h4>Typical use and important parameters</h4>
 <p>
-The geometry of the basin tank is set by <code>height</code> and
-<code>crossArea</code>, and the water level control targets the level
-<code>level_target</code> with a hysteresis band of <i>&plusmn;0.05</i> m.
+The geometry of the basin tank is set by <code>basHei</code> and
+<code>basBasAre</code>, and the water level control targets the level
+<code>levTar</code> with a hysteresis band of <i>&plusmn;0.05</i> m.
 The nominal make-up water mass flow rate is set by <code>mMakUp_flow_nominal</code>,
 and the blowdown water flow is determined by the cycle of concentration
 <code>cycCon</code>. The area of the rigid media pad is set by <code>padAre</code>
 and its performance data by the record <code>perPad</code>, both declared in
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.RigidMediaPad\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.RigidMediaPad</a>.
-The recirculation pump is parameterized by the performance record
+The recirculation pump group is parameterized by the performance record
 <code>perRecPum</code>.
 </p>
 <p>

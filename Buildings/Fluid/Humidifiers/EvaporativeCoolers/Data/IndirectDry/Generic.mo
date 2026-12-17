@@ -2,13 +2,13 @@ within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry;
 record Generic "Generic data record for an indirect dry evaporative cooler"
   extends Modelica.Icons.Record;
 
-  parameter Modelica.Units.SI.Area padAre=2
+  parameter Modelica.Units.SI.Area padAre=14.74
     "Pad cross section area";
-  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal(displayUnit="Pa")=10000
+  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal(displayUnit="Pa")=40000
     "Recirculation loop pressure drop";
-  parameter Integer numFan=2
+  parameter Integer numFan=4
     "Number of fans";
-  parameter Integer numRecPum=1
+  parameter Integer numRecPum=2
     "Number of recirculation pumps";
   parameter Real cycCon=3
     "Cycle of concentration for blowdown";
@@ -29,19 +29,20 @@ record Generic "Generic data record for an indirect dry evaporative cooler"
     "Record with performance data for the finned dry coil heat exchanger"
     annotation (choicesAllMatching=true);
   replaceable parameter
-    Buildings.Fluid.Movers.Data.Fans.Greenheck.BIDW13 perFan
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03
+    perFan
     constrainedby Buildings.Fluid.Movers.Data.Generic
     "Record with performance data for the fans"
     annotation (choicesAllMatching=true);
   replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Munters.CELdek7090dash15slash100mm
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Munters.CELdek7090dash15slash150mm
     perPad
     constrainedby
     Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic
     "Record with performance data for the rigid media pads"
     annotation (choicesAllMatching=true);
   replaceable parameter
-    Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos25slash1to4 perRecPum
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabFeka300 perRecPum
     constrainedby Buildings.Fluid.Movers.Data.Generic
     "Record with performance data for the recirculation pumps"
     annotation (choicesAllMatching=true);
@@ -58,7 +59,8 @@ First implementation.
 </ul>
 </html>", info="<html>
 <p>
-Record containing the design parameters of an indirect dry evaporative cooler.
+Record containing the design parameters of a generic indirect dry evaporative
+cooler.
 </p>
 <h4>Typical use</h4>
 <p>
@@ -68,10 +70,10 @@ evaporative cooler using a declaration such as:
 <pre>
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
-    dat(padAre=2,
-        dpRecLoo_nominal=10000,
-        numFan=2,
-        numRecPum=1,
+    dat(padAre=14.74,
+        dpRecLoo_nominal=40000,
+        numFan=4,
+        numRecPum=2,
         cycCon=3,
         dpAirMis_nominal=50,
         basBasAre=1.5,

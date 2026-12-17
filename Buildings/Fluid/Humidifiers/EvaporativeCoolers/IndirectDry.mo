@@ -20,20 +20,20 @@ model IndirectDry "Indirect dry evaporative cooler"
       choice(redeclare package Medium = Buildings.Media.Air "Moist air")));
   parameter Modelica.Units.SI.Pressure dp1_nominal
     "Nominal heat exchanger pressure drop of medium flow to be cooled";
-  parameter Modelica.Units.SI.Pressure dpMis_nominal
+  parameter Modelica.Units.SI.Pressure dpAirMis_nominal
     "Nominal pressure drop of miscellaneous system components";
   parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal
     "Nominal heat exchanger mass flow rate of medium to be cooled";
-  parameter Modelica.Units.SI.Pressure dpRec_nominal
+  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal
     "Nominal pressure drop of the recirculation loop";
   final parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=perPad.v_nominal
       *padAre*MediumA.dStp
     "Nominal heat exchanger mass flow rate of medium rejected to outdoor air";
   parameter Modelica.Units.SI.Area padAre
     "Area of the rigid media pad";
-  parameter Modelica.Units.SI.Height height "Height of the tank";
-  parameter Modelica.Units.SI.Area crossArea "Cross-sectional area of the tank";
-  parameter Modelica.Units.SI.Height level_target(min=0, max=height) "Target water level in the tank";
+  parameter Modelica.Units.SI.Height basHei "Basin height";
+  parameter Modelica.Units.SI.Area basBasAre "Basin base area";
+  parameter Modelica.Units.SI.Height levTar(min=0, max=basHei) "Target water level in the tank";
   parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
     "Make up water mass flow nominal";
   parameter Real cycCon
@@ -95,15 +95,15 @@ protected
         origin={210,-80},
         extent={{10,-10},{-10,10}},
         rotation=0)));
-  Buildings.Fluid.Movers.SpeedControlled_y fan(
+  BaseClasses.MoverGroup_SpeedControlled_y fanGro(
     redeclare package Medium = MediumA,
     per=perFan,
-    addPowerToMedium=false)
+    addPowerToMedium=true) "Fan group"
     annotation (Placement(transformation(extent={{160,-90},{180,-70}})));
   Buildings.Fluid.FixedResistances.PressureDrop preDroMis(
     redeclare package Medium = MediumA,
     m_flow_nominal=m2_flow_nominal,
-    dp_nominal=dpMis_nominal)
+    dp_nominal=dpAirMis_nominal)
     "Pressure drop of miscellaneous system components"
     annotation (Placement(transformation(extent={{140,-30},{160,-10}})));
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin padWitBas(
@@ -114,11 +114,11 @@ protected
       final dp_nominal=perPad.dp_nominal,
       final v_nominal=perPad.v_nominal,
       final n=perPad.n),
-    height=height,
-    crossArea=crossArea,
-    level_target=level_target,
+    basHei=basHei,
+    basBasAre=basBasAre,
+    levTar=levTar,
     mMakUp_flow_nominal=mMakUp_flow_nominal,
-    dpRec_nominal=dpRec_nominal,
+    dpRecLoo_nominal=dpRecLoo_nominal,
     cycCon=cycCon,
     redeclare package MediumRecWat = MediumRecWat,
     perRecPum=perRecPum)
@@ -155,16 +155,16 @@ equation
       points={{-110,-20},{-89,-20},{-89,-20.2},{-40,-20.2}},
       color={255,204,51},
       thickness=0.5));
-  connect(fan.port_b, sin.ports[1])
+  connect(fanGro.port_b, sin.ports[1])
     annotation (Line(points={{180,-80},{200,-80}}, color={0,127,255}));
-  connect(uFan, fan.y) annotation (Line(points={{-120,-80},{-80,-80},{-80,-68},{
-          170,-68}},  color={0,0,127}));
+  connect(uFan, fanGro.y) annotation (Line(points={{-120,-80},{-80,-80},{-80,-68},
+          {170,-68}}, color={0,0,127}));
   connect(port_a, hex.port_a1) annotation (Line(points={{-100,80},{0,80},{0,86},
           {60,86}}, color={0,127,255}));
   connect(hex.port_b1, port_b) annotation (Line(points={{80,86},{220,86},{220,80},
           {240,80}}, color={0,127,255}));
-  connect(hex.port_b2, fan.port_a) annotation (Line(points={{60,74},{40,74},{40,
-          -80},{160,-80}}, color={0,127,255}));
+  connect(hex.port_b2, fanGro.port_a) annotation (Line(points={{60,74},{40,74},
+          {40,-80},{160,-80}}, color={0,127,255}));
   connect(padWitBas.port_b, preDroMis.port_a)
     annotation (Line(points={{100,-20},{140,-20}},
                                                 color={0,127,255}));
