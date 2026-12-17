@@ -21,6 +21,8 @@ record BACTrilliumSeriesTRF1010dashC80Fdash17E
     "Basin base area";
   parameter Modelica.Units.SI.Height basHei=0.5
     "Basin height";
+  parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal=0.5
+    "Make up water mass flow nominal";
 
   replaceable parameter
     Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.BACTrilliumSeriesTRF1010dashC80Fdash17E
@@ -50,7 +52,7 @@ record BACTrilliumSeriesTRF1010dashC80Fdash17E
 
   annotation (
   defaultComponentPrefixes = "parameter",
-  defaultComponentName = "datIndDryEvaCoo",
+  defaultComponentName = "perIndDryEvaCoo",
   Documentation(revisions="<html>
 <ul>
 <li>
@@ -130,11 +132,11 @@ pressure drop is selected to match the DAB FEKA 300 pressure-rise data in
 </li>
 <li>
 <code>dpAirMis_nominal = 50 Pa</code>, <code>basBasAre = 1.5 m<sup>2</sup></code>,
-and <code>basHei = 0.5 m</code>: These values are based on empirical experience,
-not on technical documents for this specific cooler. They are expected to have
-minimal impact on the accuracy of the calculated water consumption and electric
-power consumption. They can be replaced if equipment-specific data become
-available.
+<code>basHei = 0.5 m</code>, and <code>mMakUp_flow_nominal=0.5 kg/s</code>: These values
+are based on empirical experience, not on technical documents for this specific
+cooler. They are expected to have minimal impact on the accuracy of the calculated
+water consumption and electric power consumption. They can be replaced if
+equipment-specific data become available.
 </li>
 </ul>
 <h4>Typical use</h4>
@@ -152,7 +154,8 @@ evaporative cooler using a declaration such as:
         cycCon=3,
         dpAirMis_nominal=50,
         basBasAre=1.5,
-        basHei=0.5));
+        basHei=0.5,
+        mMakUp_flow_nominal=0.5));
 </pre>
 <p>
 The record also contains replaceable data records for the finned dry coil heat

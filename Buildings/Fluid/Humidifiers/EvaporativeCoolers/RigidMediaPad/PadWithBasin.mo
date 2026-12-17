@@ -4,7 +4,7 @@ model PadWithBasin "Rigid media pad and sink for blowdown"
 
   parameter Modelica.Units.SI.Height basHei "Basin height";
   parameter Modelica.Units.SI.Area basBasAre "Basin base area";
-  parameter Modelica.Units.SI.Height levTar(min=0, max=basHei) "Target water level in the tank";
+  parameter Modelica.Units.SI.Height levTar(min=0, max=basHei) "Target water level in the water basin";
   parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
     "Make up water mass flow nominal";
   parameter Modelica.Units.SI.Pressure dpRecLoo_nominal

@@ -13,21 +13,10 @@ model IndirectDry
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = MediumW,
     final dp1_nominal(displayUnit="Pa") = 200,
-    dpAirMis_nominal(displayUnit="Pa") = 45,
-    final m1_flow_nominal=m1_flow_nominal,
-    dpRecLoo_nominal(displayUnit="Pa") = 20000,
-    final padAre=0.6,
     redeclare
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.EnergyPlus
-      perPad(d=0.2),
-    basHei=0.5,
-    basBasAre=2,
-    levTar=0.15,
-    mMakUp_flow_nominal=0.5,
-    cycCon=4,
-    redeclare Buildings.Fluid.Movers.Data.Fans.Greenheck.BIDW12 perFan,
-    redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
-      perRecPum) "Indirect dry evaporative cooler" annotation (Placement(
+      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic
+      perIndDryEvaCoo)
+                 "Indirect dry evaporative cooler" annotation (Placement(
         transformation(origin={-2,0}, extent={{-10,-10},{10,10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant wetMod(final k=true)
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"

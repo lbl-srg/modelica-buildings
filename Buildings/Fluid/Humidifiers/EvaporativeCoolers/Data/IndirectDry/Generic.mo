@@ -20,6 +20,8 @@ record Generic "Generic data record for an indirect dry evaporative cooler"
     "Basin base area";
   parameter Modelica.Units.SI.Height basHei=0.5
     "Basin height";
+  parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal=0.5
+    "Make up water mass flow nominal";
 
   replaceable parameter
     Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.BACTrilliumSeriesTRF1010dashC80Fdash17E
@@ -49,7 +51,7 @@ record Generic "Generic data record for an indirect dry evaporative cooler"
 
   annotation (
   defaultComponentPrefixes = "parameter",
-  defaultComponentName = "datIndDryEvaCoo",
+  defaultComponentName = "perIndDryEvaCoo",
   Documentation(revisions="<html>
 <ul>
 <li>
@@ -77,7 +79,8 @@ evaporative cooler using a declaration such as:
         cycCon=3,
         dpAirMis_nominal=50,
         basBasAre=1.5,
-        basHei=0.5));
+        basHei=0.5,
+        mMakUp_flow_nominal=0.5));
 </pre>
 <p>
 The record also contains replaceable data records for the finned dry coil heat

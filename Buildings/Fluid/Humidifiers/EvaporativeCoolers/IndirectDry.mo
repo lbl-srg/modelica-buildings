@@ -20,42 +20,53 @@ model IndirectDry "Indirect dry evaporative cooler"
       choice(redeclare package Medium = Buildings.Media.Air "Moist air")));
   parameter Modelica.Units.SI.Pressure dp1_nominal
     "Nominal heat exchanger pressure drop of medium flow to be cooled";
+  /*
   parameter Modelica.Units.SI.Pressure dpAirMis_nominal
     "Nominal pressure drop of miscellaneous system components";
   parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal
     "Nominal heat exchanger mass flow rate of medium to be cooled";
   parameter Modelica.Units.SI.Pressure dpRecLoo_nominal
     "Nominal pressure drop of the recirculation loop";
-  final parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=perPad.v_nominal
-      *padAre*MediumA.dStp
-    "Nominal heat exchanger mass flow rate of medium rejected to outdoor air";
+  final parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=if perIndDryEvaCoo.perFan.havePressureCurve
+       then perIndDryEvaCoo.perFan.V_flow_max*MediumA.dStp*perIndDryEvaCoo.numFan else 30
+    "Nominal mass flow rate of secondary air, taken from the maximum defined flow rate from the fan performance record";
   parameter Modelica.Units.SI.Area padAre
     "Area of the rigid media pad";
   parameter Modelica.Units.SI.Height basHei "Basin height";
   parameter Modelica.Units.SI.Area basBasAre "Basin base area";
-  parameter Modelica.Units.SI.Height levTar(min=0, max=basHei) "Target water level in the tank";
-  parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
-    "Make up water mass flow nominal";
   parameter Real cycCon
     "Cycle of concentration for blowdown";
+  parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
+    "Make up water mass flow nominal";
+  */
+  parameter Modelica.Units.SI.Height levTar(min=0, max=perIndDryEvaCoo.basHei)=0.5*perIndDryEvaCoo.basHei
+    "Target water level in the water basin";
   replaceable package MediumRecWat =
     Buildings.Media.Water "Recirculation water medium";
+  /*
   replaceable parameter Buildings.Fluid.Movers.Data.Generic perFan
     constrainedby Buildings.Fluid.Movers.Data.Generic
     annotation (choicesAllMatching=true,
       Placement(transformation(extent={{0,40},{20,60}})));
   replaceable parameter Buildings.Fluid.Movers.Data.Generic perRecPum
-    constrainedby
+    constrainedby 
     Buildings.Fluid.Movers.Data.Generic
     "Performance record for the recirculation pump"
     annotation (choicesAllMatching=true,
       Placement(transformation(extent={{-80,40},{-60,60}})));
-  replaceable parameter
+  replaceable parameter 
     Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic perPad
-    constrainedby
+    constrainedby 
     Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic
     "Record with performance data for rigid media pads" annotation (
       choicesAllMatching=true, Placement(transformation(extent={{-40,40},{-20,60}})));
+  */
+  replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic perIndDryEvaCoo
+    constrainedby
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic
+    "Performance record for the indirect dry evaporative cooler"
+    annotation (
+      choicesAllMatching=true, Placement(transformation(extent={{80,40},{100,60}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
@@ -97,45 +108,43 @@ protected
         rotation=0)));
   BaseClasses.MoverGroup_SpeedControlled_y fanGro(
     redeclare package Medium = MediumA,
-    per=perFan,
+    per=perIndDryEvaCoo.perFan,
+    nMovers=perIndDryEvaCoo.numFan,
     addPowerToMedium=true) "Fan group"
     annotation (Placement(transformation(extent={{160,-90},{180,-70}})));
-  Buildings.Fluid.FixedResistances.PressureDrop preDroMis(
+  Buildings.Fluid.FixedResistances.PressureDrop preDroAirMis(
     redeclare package Medium = MediumA,
-    m_flow_nominal=m2_flow_nominal,
-    dp_nominal=dpAirMis_nominal)
-    "Pressure drop of miscellaneous system components"
+    m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m2_flow_nominal,
+    dp_nominal=perIndDryEvaCoo.dpAirMis_nominal)
+    "Pressure drop of air for miscellaneous system components"
     annotation (Placement(transformation(extent={{140,-30},{160,-10}})));
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin padWitBas(
     redeclare final package Medium = MediumA,
-    final padAre=padAre,
-    perPad(
-      final efficiency=perPad.efficiency,
-      final dp_nominal=perPad.dp_nominal,
-      final v_nominal=perPad.v_nominal,
-      final n=perPad.n),
-    basHei=basHei,
-    basBasAre=basBasAre,
+    final padAre=perIndDryEvaCoo.padAre,
+    perPad=perIndDryEvaCoo.perPad,
+    basHei=perIndDryEvaCoo.basHei,
+    basBasAre=perIndDryEvaCoo.basBasAre,
     levTar=levTar,
-    mMakUp_flow_nominal=mMakUp_flow_nominal,
-    dpRecLoo_nominal=dpRecLoo_nominal,
-    cycCon=cycCon,
+    mMakUp_flow_nominal=perIndDryEvaCoo.mMakUp_flow_nominal,
+    dpRecLoo_nominal=perIndDryEvaCoo.dpRecLoo_nominal,
+    cycCon=perIndDryEvaCoo.cycCon,
+    numRecPum=perIndDryEvaCoo.numRecPum,
     redeclare package MediumRecWat = MediumRecWat,
-    perRecPum=perRecPum)
+    perRecPum=perIndDryEvaCoo.perRecPum)
     "Direct evaporative cooler for representing the cooling effect on the secondary air"
     annotation (Placement(transformation(origin={90,-20},  extent={{-10,-10},{10,
             10}})));
   Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU hex(
     redeclare package Medium1 = Medium,
     redeclare package Medium2 = MediumA,
-    m1_flow_nominal=m1_flow_nominal,
-    m2_flow_nominal=m2_flow_nominal,
+    m1_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal,
+    m2_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m2_flow_nominal,
     dp1_nominal=dp1_nominal,
-    dp2_nominal=200,
+    dp2_nominal=perIndDryEvaCoo.perDryCoiHex.dp2_nominal,
     configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.CrossFlowUnmixed,
-    Q_flow_nominal=m1_flow_nominal*4200*(35 - 30),
-    T_a1_nominal=308.15,
-    T_a2_nominal=298.15)
+    Q_flow_nominal=perIndDryEvaCoo.perDryCoiHex.Q_flow_nominal,
+    T_a1_nominal=perIndDryEvaCoo.perDryCoiHex.T_a1_nominal,
+    T_a2_nominal=perIndDryEvaCoo.perDryCoiHex.T_a2_nominal)
     "Heat exchanger for heat transfer between primary and secondary air"
     annotation (Placement(transformation(origin={70,80},
                                                        extent = {{-10, -10}, {10, 10}})));
@@ -163,15 +172,14 @@ equation
           {60,86}}, color={0,127,255}));
   connect(hex.port_b1, port_b) annotation (Line(points={{80,86},{220,86},{220,80},
           {240,80}}, color={0,127,255}));
-  connect(hex.port_b2, fanGro.port_a) annotation (Line(points={{60,74},{40,74},
-          {40,-80},{160,-80}}, color={0,127,255}));
-  connect(padWitBas.port_b, preDroMis.port_a)
-    annotation (Line(points={{100,-20},{140,-20}},
-                                                color={0,127,255}));
+  connect(hex.port_b2, fanGro.port_a) annotation (Line(points={{60,74},{40,74},{
+          40,-80},{160,-80}}, color={0,127,255}));
+  connect(padWitBas.port_b, preDroAirMis.port_a)
+    annotation (Line(points={{100,-20},{140,-20}}, color={0,127,255}));
   connect(sou.ports[1], padWitBas.port_a)
     annotation (Line(points={{-20,-20},{80,-20}}, color={0,127,255}));
-  connect(preDroMis.port_b, hex.port_a2) annotation (Line(points={{160,-20},{220,
-          -20},{220,74},{80,74}}, color={0,127,255}));
+  connect(preDroAirMis.port_b, hex.port_a2) annotation (Line(points={{160,-20},{
+          220,-20},{220,74},{80,74}}, color={0,127,255}));
 annotation (defaultComponentName="indDryEva",
 Documentation(info="<html>
 <p>
