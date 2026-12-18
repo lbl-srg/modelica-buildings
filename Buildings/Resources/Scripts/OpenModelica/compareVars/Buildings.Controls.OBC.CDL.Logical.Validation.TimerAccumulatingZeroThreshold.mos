@@ -1,0 +1,11 @@
+compareVars :=
+  {
+    "timIniFal.u",
+    "timIniFal.reset",
+    "timIniFal.passed",
+    "timIniFal.y",
+    "timPosThr.u",
+    "timPosThr.passed",
+    "timPosThr.y",
+    "timPosThr.t"
+  };

@@ -40,9 +40,10 @@ equation
   connect(T0.y, derZerT.T)
     annotation (Line(points={{-28,0},{10,0},{10,44},{28,44}}, color={0,0,127}));
   connect(ram.y, derSmaT.u)
-    annotation (Line(points={{-28,40},{-10,40},{-10,-40},{28,-40}}, color={0,0,127}));
+    annotation (Line(points={{-28,40},{0,40},{0,-40},{28,-40}},     color={0,0,127}));
   connect(k2.y, derSmaT.k)
-    annotation (Line(points={{-28,-40},{0,-40},{0,-32},{28,-32}}, color={0,0,127}));
+    annotation (Line(points={{-28,-40},{-10,-40},{-10,-32},{28,-32}},
+                                                                  color={0,0,127}));
   connect(TSma.y, derSmaT.T)
     annotation (Line(points={{-28,-80},{10,-80},{10,-36},{28,-36}}, color={0,0,127}));
   annotation (

@@ -1,0 +1,8 @@
+compareVars :=
+  {
+    "staHol.u",
+    "staHol.y",
+    "staZerHol.y",
+    "staIni.u",
+    "staIni.y"
+  };

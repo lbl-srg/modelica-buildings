@@ -723,7 +723,7 @@ that can lead to wrong simulation results):
 <tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.Derivative
     </td>
     <td valign=\"top\">Used <code>T_nonZero</code> instead of <code>T</code> in the initial equation
-                       for state <code>x</code>.<br/>
+                       for state <code>x</code>, and set <code>min=0</code> on input <code>T</code>.<br/>
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
     </td>
 </tr>

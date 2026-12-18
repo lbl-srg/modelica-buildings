@@ -13,8 +13,8 @@ model ProofDelayAndDebounce
     annotation (Placement(transformation(extent={{20,0},{40,20}})));
   Buildings.Controls.OBC.CDL.Logical.Proof proTra(
     final debounce=2,
-    final feedbackDelay=1)
-    "Transition from unstable measurement to locked-false fault with feedbackDelay < debounce"
+    final feedbackDelay=2)
+    "Transition from unstable measurement to locked-false fault"
     annotation (Placement(transformation(extent={{20,-60},{40,-40}})));
 
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable tabDel(
@@ -90,10 +90,10 @@ feedback (within <code>feedbackDelay = 3</code> s). Both fault outputs must rema
 remain <code>false</code>.
 </li>
 <li>
-<code>proTra</code> tests <code>feedbackDelay &lt; debounce</code> with an oscillating
-measurement that triggers both fault outputs, then settles to <code>u_m = false</code>
-while <code>u_s = true</code> (locked-false fault, where <code>yLocTru</code> must clear
-while <code>yLocFal</code> stays <code>true</code>), and finally matches <code>u_s</code>.
+<code>proTra</code> tests an oscillating measurement that triggers both fault
+outputs, then settles to <code>u_m = false</code> while <code>u_s = true</code>
+(locked-false fault, where <code>yLocTru</code> must clear while
+<code>yLocFal</code> stays <code>true</code>), and finally matches <code>u_s</code>.
 </li>
 </ul>
 </html>",

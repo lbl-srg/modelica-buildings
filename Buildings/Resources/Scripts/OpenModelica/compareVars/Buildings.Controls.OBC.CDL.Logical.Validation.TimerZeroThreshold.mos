@@ -1,0 +1,9 @@
+compareVars :=
+  {
+    "timFalSta.u",
+    "timFalSta.passed",
+    "timFalSta.y",
+    "timTruSta.u",
+    "timTruSta.passed",
+    "timTruSta.y"
+  };

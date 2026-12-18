@@ -1,0 +1,9 @@
+compareVars :=
+  {
+    "sunArc.sunUp",
+    "sunArc.nextSunRise",
+    "sunArc.nextSunSet",
+    "sunCroMid.sunUp",
+    "sunCroMid.nextSunRise",
+    "sunCroMid.nextSunSet"
+  };
