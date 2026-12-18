@@ -18,10 +18,6 @@ protected
     final unit="s",
     fixed=false)
     "Start time";
-  final parameter Real eps_time(
-    final quantity="Time",
-    final unit="s")=min(1E-3, 1E-4*delta)
-    "Small value to prevent division by zero at initial time";
   Real mu
     "Internal integrator variable";
   Real muDel
@@ -47,7 +43,7 @@ equation
   if mode then
     y=(mu-muDel)/delta;
   else
-    y=(mu-muDel)/(time-tStart+eps_time);
+    y=(mu-muDel)/(time-tStart+1E-3);
   end if;
   annotation (
     defaultComponentName="movAve",
@@ -116,11 +112,10 @@ For
 <pre>
            1      t
 y =   ---------   &int;   u(s) ds
-      t-t<sub>0</sub>+&epsilon;     t<sub>0</sub>
+      t-t<sub>0</sub>+10<sup>-3</sup>     t<sub>0</sub>
 </pre>
 <p>
-where <i>t<sub>0</sub></i> is the initial time and
-<i>&epsilon; = min(10<sup>-3</sup>, 10<sup>-4</sup> &delta;)</i> prevents division by zero.
+where <i>t<sub>0</sub></i> is the initial time.
 </p>
 <p>
 This block can for example be used to output the moving
@@ -140,7 +135,7 @@ revisions="<html>
 <ul>
 <li>
 December 9, 2026, by Michael Wetter:<br/>
-Scaled denominator regularization <code>eps_time</code> with <code>delta</code> and updated documentation equation.<br/>
+Updated documentation equation.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
 </li>

@@ -727,19 +727,10 @@ that can lead to wrong simulation results):
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
     </td>
 </tr>
-<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.MovingAverage
-    </td>
-    <td valign=\"top\">Scaled the initial-time denominator regularization <code>eps_time</code> with
-                       <code>delta</code> and updated the documentation equation.<br/>
-                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
-    </td>
-</tr>
 <tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.Ramp
     </td>
     <td valign=\"top\">Removed <code>reinit</code> of <code>y_internal</code> when <code>active</code>
-                       becomes <code>true</code> so simultaneous input steps are rate-limited,
-                       corrected the default value of <code>Td</code> to have consistent time units,
-                       and fixed the documentation reference to <code>active</code>.<br/>
+                       becomes <code>true</code> so simultaneous input steps are rate-limited.<br/>
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
     </td>
 </tr>
@@ -2273,9 +2264,9 @@ units are wrong or errors in documentation):
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
     </td>
 </tr>
-<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.LimitSlewRate
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.MovingAverage
     </td>
-    <td valign=\"top\">Corrected the default value of <code>Td</code> to have consistent time units.<br/>
+    <td valign=\"top\">Updated the documentation equation.<br/>
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
     </td>
 </tr>
