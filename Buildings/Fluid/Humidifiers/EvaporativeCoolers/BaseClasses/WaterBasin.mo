@@ -4,7 +4,7 @@ model WaterBasin "Water basin"
   parameter Modelica.Units.SI.Height basHei "Basin height";
   parameter Modelica.Units.SI.Area basBasAre "Basin base area";
   parameter Modelica.Units.SI.Height levTar(min=0, max=basHei)=0.5*basHei "Target water level in the water basin";
-  parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
+  parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal
     "Make up water mass flow nominal";
   parameter Modelica.Units.SI.Pressure dpRecLoo_nominal
     "Nominal pressure drop of the recirculation loop";
@@ -67,7 +67,7 @@ model WaterBasin "Water basin"
     "Water level of the tank"
     annotation (Placement(transformation(extent={{-100,-100},{-80,-80}})));
   Controls.OBC.CDL.Reals.MultiplyByParameter           gai(k=
-        mMakUp_flow_nominal)
+        mMakUpWat_flow_nominal)
     "Make-up water mass flow rate"
     annotation (Placement(transformation(extent={{40,-100},{60,-80}})));
   FixedResistances.Junction                 junEva(
@@ -95,8 +95,7 @@ model WaterBasin "Water basin"
         extent={{-10,-10},{10,10}},
         rotation=180,
         origin={30,70})));
-  Controls.OBC.CDL.Reals.MultiplyByParameter           gai1(k=1/(cycCon - 1))
-    "Blowdown water mass flow rate"
+  Controls.OBC.CDL.Reals.MultiplyByParameter           gai1(k=-1) "Sign change"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=180,
         origin={70,70})));
@@ -114,14 +113,16 @@ model WaterBasin "Water basin"
     annotation (Placement(transformation(extent={{-30,-100},{-10,-80}})));
   Controls.OBC.CDL.Reals.MultiplyByParameter gai2(k=-1)
     "Negation of the evaporation mass flow rate"
-    annotation (Placement(transformation(extent={{60,100},{80,120}})));
+    annotation (Placement(transformation(extent={{-10,-10},{10,10}},
+        rotation=180,
+        origin={70,30})));
   inner Modelica.Fluid.System system(p_ambient=101325, T_ambient=293.15)
     "System-wide properties"
     annotation (Placement(transformation(extent={{-100,40},{-80,60}})));
-  Controls.OBC.CDL.Interfaces.RealOutput mMakUp_flow "Makeup water flow"
-    annotation (Placement(transformation(extent={{100,-30},{140,10}}),
-        iconTransformation(extent={{100,-20},{140,20}})));
-  Controls.OBC.CDL.Interfaces.RealInput mWatEva_flow
+  Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow "Makeup water flow"
+    annotation (Placement(transformation(extent={{100,-110},{140,-70}}),
+        iconTransformation(extent={{100,-80},{140,-40}})));
+  Controls.OBC.CDL.Interfaces.RealInput mEvaWat_flow
     "Mass flow of water evaporation that leaves the water recirculation loop"
     annotation (Placement(transformation(extent={{-180,80},{-140,120}}),
         iconTransformation(extent={{-140,40},{-100,80}})));
@@ -137,6 +138,18 @@ model WaterBasin "Water basin"
   Controls.OBC.CDL.Reals.Sources.Constant con(k=0)
     "Zero mass flow of water evaporation during the dry mode"
     annotation (Placement(transformation(extent={{-100,100},{-80,120}})));
+  Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow
+    "Blowdown water mass flow rate" annotation (Placement(transformation(extent
+          ={{100,90},{140,130}}), iconTransformation(extent={{100,40},{140,80}})));
+  Controls.OBC.CDL.Reals.MultiplyByParameter           gai3(k=1/(cycCon - 1))
+    "Blowdown water mass flow rate in relation to the cycle of concentration"
+    annotation (Placement(transformation(extent={{-10,-10},{10,10}},
+        rotation=0,
+        origin={70,110})));
+  Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro
+    "Recirculation pump group total electrical power" annotation (Placement(
+        transformation(extent={{100,-20},{140,20}}), iconTransformation(extent={
+            {100,-20},{140,20}})));
 protected
   parameter MediumRecWat.Density rhoRecWat_default=MediumRecWat.density(staRecWat_default)
     "Density, used to compute fluid volume";
@@ -167,30 +180,36 @@ equation
                        color={255,0,255}));
   connect(not1.y,booToRea. u) annotation (Line(points={{-8,-90},{-2,-90}},
                  color={255,0,255}));
-  connect(gai2.y,sinEva. m_flow_in) annotation (Line(points={{82,110},{100,110},
-          {100,22},{40,22}},     color={0,0,127}));
-  connect(gai2.y,gai1. u) annotation (Line(points={{82,110},{100,110},{100,70},{
-          82,70}},     color={0,0,127}));
+  connect(gai2.y,sinEva. m_flow_in) annotation (Line(points={{58,30},{50,30},{50,
+          22},{40,22}},          color={0,0,127}));
   connect(pumGro.port_b, junBloDow.port_1) annotation (Line(points={{-70,-10},{-70,
           100},{-10,100},{-10,80}}, color={0,127,255}));
   connect(junBloDow.port_2,junEva. port_1)
     annotation (Line(points={{-10,60},{-10,40}},   color={0,127,255}));
   connect(junEva.port_2, preDroRec.port_a)
     annotation (Line(points={{-10,20},{-10,-20}}, color={0,127,255}));
-  connect(gai.y, mMakUp_flow) annotation (Line(points={{62,-90},{90,-90},{90,-10},
-          {120,-10}},  color={0,0,127}));
+  connect(gai.y, mMakUpWat_flow) annotation (Line(points={{62,-90},{120,-90}},
+                       color={0,0,127}));
   connect(wetMod, booToRea1.u)
     annotation (Line(points={{-160,-20},{-122,-20}}, color={255,0,255}));
-  connect(mWatEva_flow, swi.u1) annotation (Line(points={{-160,100},{-120,100},{
+  connect(mEvaWat_flow, swi.u1) annotation (Line(points={{-160,100},{-120,100},{
           -120,138},{-62,138}}, color={0,0,127}));
   connect(con.y, swi.u3) annotation (Line(points={{-78,110},{-70,110},{-70,122},
           {-62,122}}, color={0,0,127}));
-  connect(swi.y, gai2.u) annotation (Line(points={{-38,130},{40,130},{40,110},{58,
-          110}}, color={0,0,127}));
   connect(wetMod, swi.u2) annotation (Line(points={{-160,-20},{-130,-20},{-130,130},
           {-62,130}}, color={255,0,255}));
   connect(booToRea1.y,pumGro. y)
     annotation (Line(points={{-98,-20},{-82,-20}}, color={0,0,127}));
+  connect(swi.y, gai2.u) annotation (Line(points={{-38,130},{94,130},{94,30},{82,
+          30}}, color={0,0,127}));
+  connect(gai3.y, mBloDowWat_flow)
+    annotation (Line(points={{82,110},{120,110}}, color={0,0,127}));
+  connect(swi.y, gai3.u) annotation (Line(points={{-38,130},{20,130},{20,110},{58,
+          110}}, color={0,0,127}));
+  connect(gai3.y, gai1.u) annotation (Line(points={{82,110},{90,110},{90,70},{82,
+          70}}, color={0,0,127}));
+  connect(pumGro.P, PRecPumGro)
+    annotation (Line(points={{-79,-9},{-79,0},{120,0}}, color={0,0,127}));
   annotation (defaultComponentName="watBas",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}},
     grid={2,2}), graphics={Rectangle(
@@ -243,7 +262,7 @@ default water density of <code>MediumRecWat</code>.
 </p>
 <h4>Evaporation and blowdown</h4>
 <p>
-The input <code>mWatEva_flow</code> is the mass flow rate of water
+The input <code>mEvaWat_flow</code> is the mass flow rate of water
 that evaporates and leaves the recirculation loop. In the dry mode,
 this mass flow rate is forced to zero. To avoid the
 accumulation of dissolved solids in the recirculating water, a
@@ -266,9 +285,9 @@ constant temperature by ideal mass flow sources.
 The water level of the tank is controlled with a hysteresis:
 When the level falls below <code>levTar - 0.05</code> m,
 the make-up water flow is enabled and water is supplied at
-<code>mMakUp_flow_nominal</code>. When the level rises above
+<code>mMakUpWat_flow_nominal</code>. When the level rises above
 <code>levTar + 0.05</code> m, the make-up water flow is
-disabled. The output <code>mMakUp_flow</code> returns the actual
+disabled. The output <code>mMakUpWat_flow</code> returns the actual
 make-up water mass flow rate.
 </p>
 <h4>Assumptions and limitations</h4>

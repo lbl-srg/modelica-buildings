@@ -36,7 +36,7 @@ model IndirectDry "Indirect dry evaporative cooler"
   parameter Modelica.Units.SI.Area basBasAre "Basin base area";
   parameter Real cycCon
     "Cycle of concentration for blowdown";
-  parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
+  parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal
     "Make up water mass flow nominal";
   */
   parameter Modelica.Units.SI.Height levTar(min=0, max=perIndDryEvaCoo.basHei)=0.5*perIndDryEvaCoo.basHei
@@ -72,12 +72,12 @@ model IndirectDry "Indirect dry evaporative cooler"
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
     annotation (Placement(transformation(extent={{-140,0},{-100,40}}),
         iconTransformation(extent={{-110,20},{-70,60}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealOutput dmWat_flow(
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(
     final unit="kg/s",
     final quantity="MassFlowRate")
-    "Water vapor mass flow rate difference between inlet and outlet of secondary air"
-    annotation (Placement(transformation(origin={260,20},extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={90,40},extent={{-20,-20},{20,20}})));
+    "Water vapor mass flow rate that is evaporated into the air"
+    annotation (Placement(transformation(origin={260,50},extent={{-20,-20},{20,20}}),
+      iconTransformation(origin={90,60},extent={{-20,-20},{20,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput uFan annotation (Placement(
         transformation(
         extent={{-20,-20},{20,20}},
@@ -95,6 +95,20 @@ model IndirectDry "Indirect dry evaporative cooler"
   Buildings.BoundaryConditions.WeatherData.Bus weaBus annotation (Placement(
         transformation(extent={{-130,-40},{-90,0}}),    iconTransformation(
       extent={{20,-60},{40,-40}})));
+  Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow
+    "Blowdown water mass flow rate" annotation (Placement(transformation(extent
+          ={{240,-10},{280,30}}), iconTransformation(extent={{70,20},{110,60}})));
+  Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro
+    "Recirculation pump group total electrical power" annotation (Placement(
+        transformation(extent={{240,-50},{280,-10}}), iconTransformation(extent
+          ={{70,-40},{110,0}})));
+  Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow "Makeup water flow"
+    annotation (Placement(transformation(extent={{240,-80},{280,-40}}),
+      iconTransformation(extent={{70,-60},{110,-20}})));
+  Controls.OBC.CDL.Interfaces.RealOutput PFanGro
+    "Fan group total electrical power" annotation (Placement(transformation(
+          extent={{240,-110},{280,-70}}), iconTransformation(extent={{70,-80},{110,
+            -40}})));
 protected
   Buildings.Fluid.Sources.Outside sou(redeclare final package Medium = MediumA, nPorts=1)
     "Source for secondary airflow" annotation (Placement(transformation(
@@ -103,7 +117,7 @@ protected
         rotation=180)));
   Buildings.Fluid.Sources.Outside sin(redeclare final package Medium = MediumA, final nPorts=1)
     "Sink for secondary airflow" annotation (Placement(transformation(
-        origin={210,-80},
+        origin={70,-80},
         extent={{10,-10},{-10,10}},
         rotation=0)));
   BaseClasses.MoverGroup_SpeedControlled_y fanGro(
@@ -111,13 +125,13 @@ protected
     per=perIndDryEvaCoo.perFan,
     nMovers=perIndDryEvaCoo.numFan,
     addPowerToMedium=true) "Fan group"
-    annotation (Placement(transformation(extent={{160,-90},{180,-70}})));
+    annotation (Placement(transformation(extent={{20,-90},{40,-70}})));
   Buildings.Fluid.FixedResistances.PressureDrop preDroAirMis(
     redeclare package Medium = MediumA,
     m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m2_flow_nominal,
     dp_nominal=perIndDryEvaCoo.dpAirMis_nominal)
     "Pressure drop of air for miscellaneous system components"
-    annotation (Placement(transformation(extent={{140,-30},{160,-10}})));
+    annotation (Placement(transformation(extent={{180,-30},{200,-10}})));
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin padWitBas(
     redeclare final package Medium = MediumA,
     final padAre=perIndDryEvaCoo.padAre,
@@ -125,7 +139,7 @@ protected
     basHei=perIndDryEvaCoo.basHei,
     basBasAre=perIndDryEvaCoo.basBasAre,
     levTar=levTar,
-    mMakUp_flow_nominal=perIndDryEvaCoo.mMakUp_flow_nominal,
+    mMakUpWat_flow_nominal=perIndDryEvaCoo.mMakUpWat_flow_nominal,
     dpRecLoo_nominal=perIndDryEvaCoo.dpRecLoo_nominal,
     cycCon=perIndDryEvaCoo.cycCon,
     numRecPum=perIndDryEvaCoo.numRecPum,
@@ -149,37 +163,43 @@ protected
     annotation (Placement(transformation(origin={70,80},
                                                        extent = {{-10, -10}, {10, 10}})));
 equation
-  connect(padWitBas.dmWat_flow, dmWat_flow)
-    annotation (Line(points={{102,-14},{120,-14},{120,20},{260,20}},
-                                                                 color={0,0,127}));
+  connect(padWitBas.mEvaWat_flow, mEvaWat_flow) annotation (Line(points={{102,-12},
+          {120,-12},{120,50},{260,50}}, color={0,0,127}));
   connect(wetMod, padWitBas.wetMod) annotation (Line(points={{-120,20},{60,20},{
           60,-14},{78,-14}},
                            color={255,0,255}));
   connect(weaBus, sin.weaBus) annotation (Line(
-      points={{-110,-20},{-90,-20},{-90,-50},{230,-50},{230,-80},{220,-80},{220,
-          -79.8}},
+      points={{-110,-20},{-80,-20},{-80,-60},{100,-60},{100,-80},{80,-80},{80,-79.8}},
       color={255,204,51},
       thickness=0.5));
   connect(weaBus, sou.weaBus) annotation (Line(
-      points={{-110,-20},{-89,-20},{-89,-20.2},{-40,-20.2}},
+      points={{-110,-20},{-79,-20},{-79,-20.2},{-40,-20.2}},
       color={255,204,51},
       thickness=0.5));
   connect(fanGro.port_b, sin.ports[1])
-    annotation (Line(points={{180,-80},{200,-80}}, color={0,127,255}));
+    annotation (Line(points={{40,-80},{60,-80}},   color={0,127,255}));
   connect(uFan, fanGro.y) annotation (Line(points={{-120,-80},{-80,-80},{-80,-68},
-          {170,-68}}, color={0,0,127}));
+          {30,-68}},  color={0,0,127}));
   connect(port_a, hex.port_a1) annotation (Line(points={{-100,80},{0,80},{0,86},
           {60,86}}, color={0,127,255}));
   connect(hex.port_b1, port_b) annotation (Line(points={{80,86},{220,86},{220,80},
           {240,80}}, color={0,127,255}));
-  connect(hex.port_b2, fanGro.port_a) annotation (Line(points={{60,74},{40,74},{
-          40,-80},{160,-80}}, color={0,127,255}));
+  connect(hex.port_b2, fanGro.port_a) annotation (Line(points={{60,74},{0,74},{0,
+          -80},{20,-80}},     color={0,127,255}));
   connect(padWitBas.port_b, preDroAirMis.port_a)
-    annotation (Line(points={{100,-20},{140,-20}}, color={0,127,255}));
+    annotation (Line(points={{100,-20},{180,-20}}, color={0,127,255}));
   connect(sou.ports[1], padWitBas.port_a)
     annotation (Line(points={{-20,-20},{80,-20}}, color={0,127,255}));
-  connect(preDroAirMis.port_b, hex.port_a2) annotation (Line(points={{160,-20},{
+  connect(preDroAirMis.port_b, hex.port_a2) annotation (Line(points={{200,-20},{
           220,-20},{220,74},{80,74}}, color={0,127,255}));
+  connect(padWitBas.mBloDowWat_flow, mBloDowWat_flow) annotation (Line(points={{
+          102,-16},{140,-16},{140,10},{260,10}}, color={0,0,127}));
+  connect(padWitBas.PRecPumGro, PRecPumGro) annotation (Line(points={{102,-24},{
+          140,-24},{140,-30},{260,-30}}, color={0,0,127}));
+  connect(padWitBas.mMakUpWat_flow, mMakUpWat_flow) annotation (Line(points={{102,-28},
+          {120,-28},{120,-60},{260,-60}}, color={0,0,127}));
+  connect(fanGro.P, PFanGro) annotation (Line(points={{41,-71},{120,-71},{120,-90},
+          {260,-90}}, color={0,0,127}));
 annotation (defaultComponentName="indDryEva",
 Documentation(info="<html>
 <p>

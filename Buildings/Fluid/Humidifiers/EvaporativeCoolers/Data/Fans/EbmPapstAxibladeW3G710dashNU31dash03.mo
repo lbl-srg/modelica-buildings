@@ -80,7 +80,7 @@ Change 289792, approved 2024-02-20.
 revisions="<html>
 <ul>
 <li>
-December 15, 2026, by Cline:<br/>
+December 15, 2026, by Weiping Huang:<br/>
 First implementation.
 </li>
 </ul>

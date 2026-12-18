@@ -20,7 +20,7 @@ record Generic "Generic data record for an indirect dry evaporative cooler"
     "Basin base area";
   parameter Modelica.Units.SI.Height basHei=0.5
     "Basin height";
-  parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal=0.5
+  parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal=0.5
     "Make up water mass flow nominal";
 
   replaceable parameter
@@ -80,7 +80,7 @@ evaporative cooler using a declaration such as:
         dpAirMis_nominal=20,
         basBasAre=1.5,
         basHei=0.5,
-        mMakUp_flow_nominal=0.5));
+        mMakUpWat_flow_nominal=0.5));
 </pre>
 <p>
 The record also contains replaceable data records for the finned dry coil heat

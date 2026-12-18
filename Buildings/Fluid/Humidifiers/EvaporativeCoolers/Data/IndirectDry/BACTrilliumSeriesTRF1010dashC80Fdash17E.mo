@@ -10,7 +10,7 @@ record BACTrilliumSeriesTRF1010dashC80Fdash17E
     dpAirMis_nominal=20,
     basBasAre=1.5,
     basHei=0.5,
-    mMakUp_flow_nominal=0.5,
+    mMakUpWat_flow_nominal=0.5,
     redeclare parameter
       Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.BACTrilliumSeriesTRF1010dashC80Fdash17E
       perDryCoiHex,
@@ -30,7 +30,7 @@ record BACTrilliumSeriesTRF1010dashC80Fdash17E
   Documentation(revisions="<html>
 <ul>
 <li>
-December 17, 2026, by Cline:<br/>
+December 17, 2026, by Weiping Huang:<br/>
 Added equipment-specific default values, component performance records, and
 documentation of their sources and assumptions.
 </li>
@@ -106,7 +106,7 @@ pressure drop is selected to match the DAB FEKA 300 pressure-rise data in
 </li>
 <li>
 <code>dpAirMis_nominal = 20 Pa</code>, <code>basBasAre = 1.5 m<sup>2</sup></code>,
-<code>basHei = 0.5 m</code>, and <code>mMakUp_flow_nominal=0.5 kg/s</code>: These values
+<code>basHei = 0.5 m</code>, and <code>mMakUpWat_flow_nominal=0.5 kg/s</code>: These values
 are based on empirical experience, not on technical documents for this specific
 cooler. They are expected to have minimal impact on the accuracy of the calculated
 water consumption and electric power consumption. They can be replaced if
@@ -129,7 +129,7 @@ evaporative cooler using a declaration such as:
         dpAirMis_nominal=20,
         basBasAre=1.5,
         basHei=0.5,
-        mMakUp_flow_nominal=0.5));
+        mMakUpWat_flow_nominal=0.5));
 </pre>
 <p>
 The record also contains replaceable data records for the finned dry coil heat

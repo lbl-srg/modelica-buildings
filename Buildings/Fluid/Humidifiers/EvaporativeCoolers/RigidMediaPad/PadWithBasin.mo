@@ -5,7 +5,7 @@ model PadWithBasin "Rigid media pad and sink for blowdown"
   parameter Modelica.Units.SI.Height basHei "Basin height";
   parameter Modelica.Units.SI.Area basBasAre "Basin base area";
   parameter Modelica.Units.SI.Height levTar(min=0, max=basHei) "Target water level in the water basin";
-  parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal
+  parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal
     "Make up water mass flow nominal";
   parameter Modelica.Units.SI.Pressure dpRecLoo_nominal
     "Nominal pressure drop of the recirculation loop";
@@ -19,14 +19,14 @@ model PadWithBasin "Rigid media pad and sink for blowdown"
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
     annotation (Placement(transformation(extent={{-140,-80},{-100,-40}}),
         iconTransformation(extent={{-140,40},{-100,80}})));
-  Controls.OBC.CDL.Interfaces.RealOutput           dmWat_flow(final unit="kg/s",
-      final quantity="MassFlowRate")
-    "Water vapor mass flow rate difference between inlet and outlet"
-    annotation (Placement(transformation(origin={120,70}, extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={120,60},extent={{-20,-20},{20,20}})));
-  Controls.OBC.CDL.Interfaces.RealOutput mMakUp_flow "Makeup water flow"
-    annotation (Placement(transformation(extent={{100,-120},{140,-80}}),
-      iconTransformation(extent={{100,-80},{140,-40}})));
+  Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(final unit="kg/s", final
+      quantity="MassFlowRate")
+    "Water vapor mass flow rate that is evaporated into the air" annotation (
+      Placement(transformation(origin={120,70}, extent={{-20,-20},{20,20}}),
+        iconTransformation(origin={120,80}, extent={{-20,-20},{20,20}})));
+  Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow "Makeup water flow"
+    annotation (Placement(transformation(extent={{100,-150},{140,-110}}),
+      iconTransformation(extent={{100,-100},{140,-60}})));
   replaceable parameter Buildings.Fluid.Movers.Data.Generic perRecPum
     constrainedby Buildings.Fluid.Movers.Data.Generic
     "Performance record for the recirculation pump" annotation (
@@ -36,24 +36,35 @@ model PadWithBasin "Rigid media pad and sink for blowdown"
     basHei=basHei,
     basBasAre=basBasAre,
     levTar=levTar,
-    mMakUp_flow_nominal=mMakUp_flow_nominal,
+    mMakUpWat_flow_nominal=mMakUpWat_flow_nominal,
     dpRecLoo_nominal=dpRecLoo_nominal,
     cycCon=cycCon,
     numRecPum=numRecPum,
     redeclare package MediumRecWat = MediumRecWat,
     perRecPum=perRecPum)
     annotation (Placement(transformation(extent={{0,-120},{20,-100}})));
+  Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow
+    "Blowdown water mass flow rate" annotation (Placement(transformation(extent
+          ={{100,-70},{140,-30}}), iconTransformation(extent={{100,20},{140,60}})));
+  Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro
+    "Recirculation pump group total electrical power" annotation (Placement(
+        transformation(extent={{100,-110},{140,-70}}), iconTransformation(
+          extent={{100,-60},{140,-20}})));
 equation
-  connect(dmWat_flow, swiDryWetMod.y) annotation (Line(points={{120,70},{90,70},
+  connect(mEvaWat_flow, swiDryWetMod.y) annotation (Line(points={{120,70},{90,70},
           {90,-30},{82,-30}}, color={0,0,127}));
-  connect(watBas.mMakUp_flow, mMakUp_flow) annotation (Line(points={{22,-110},{80,
-          -110},{80,-100},{120,-100}}, color={0,0,127}));
-  connect(swiDryWetMod.y, watBas.mWatEva_flow) annotation (Line(points={{82,-30},
+  connect(watBas.mMakUpWat_flow, mMakUpWat_flow) annotation (Line(points={{22,-116},{80,
+          -116},{80,-130},{120,-130}}, color={0,0,127}));
+  connect(swiDryWetMod.y, watBas.mEvaWat_flow) annotation (Line(points={{82,-30},
           {90,-30},{90,-80},{-20,-80},{-20,-104},{-2,-104}}, color={0,0,127}));
   connect(wetMod, swiDryWetMod.u2) annotation (Line(points={{-120,-60},{-60,-60},
           {-60,-30},{58,-30}}, color={255,0,255}));
   connect(wetMod, watBas.wetMod) annotation (Line(points={{-120,-60},{-80,-60},
           {-80,-116},{-2,-116}}, color={255,0,255}));
+  connect(watBas.mBloDowWat_flow, mBloDowWat_flow) annotation (Line(points={{22,
+          -104},{60,-104},{60,-50},{120,-50}}, color={0,0,127}));
+  connect(watBas.PRecPumGro, PRecPumGro) annotation (Line(points={{22,-110},{80,
+          -110},{80,-90},{120,-90}}, color={0,0,127}));
   annotation (defaultComponentName="padWitBas",
     Icon(coordinateSystem(preserveAspectRatio=false,
       extent={{-100,-100},{100,100}},
@@ -89,19 +100,19 @@ recirculating water, a blowdown water flow is removed from the loop. Make-up
 water is added to the basin to maintain the water level near the target level
 <code>levTar</code>. In the dry mode (<code>wetMod = false</code>), the
 recirculation pump is off, no water evaporates, and no water vapor is added to
-the air, and thus <code>dmWat_flow = 0</code>.
+the air, and thus <code>mEvaWat_flow = 0</code>.
 </p>
 <p>
 The water vapor mass flow rate added to the air is reported by the output
-<code>dmWat_flow</code>, and the make-up water mass flow rate is reported by
-the output <code>mMakUp_flow</code>.
+<code>mEvaWat_flow</code>, and the make-up water mass flow rate is reported by
+the output <code>mMakUpWat_flow</code>.
 </p>
 <h4>Typical use and important parameters</h4>
 <p>
 The geometry of the basin tank is set by <code>basHei</code> and
 <code>basBasAre</code>, and the water level control targets the level
 <code>levTar</code> with a hysteresis band of <i>&plusmn;0.05</i> m.
-The nominal make-up water mass flow rate is set by <code>mMakUp_flow_nominal</code>,
+The nominal make-up water mass flow rate is set by <code>mMakUpWat_flow_nominal</code>,
 and the blowdown water flow is determined by the cycle of concentration
 <code>cycCon</code>. The area of the rigid media pad is set by <code>padAre</code>
 and its performance data by the record <code>perPad</code>, both declared in

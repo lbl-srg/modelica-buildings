@@ -4,14 +4,14 @@ model WaterBasin "Water basin"
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin watBas(
     basHei=0.5,
     basBasAre=2,
-    mMakUp_flow_nominal=0.5,
+    mMakUpWat_flow_nominal=0.5,
     dpRecLoo_nominal(displayUnit="Pa") = 40000,
     cycCon=4,
     numRecPum=2,
     redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
       perRecPum) "Water basin"
                  annotation (Placement(transformation(extent={{60,0},{80,20}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Sin mWatEva_flow(
+  Buildings.Controls.OBC.CDL.Reals.Sources.Sin mEvaWat_flow(
     amplitude=0.01,
     freqHz=1/86400,
     offset=0.12)
@@ -21,7 +21,7 @@ model WaterBasin "Water basin"
     "True: the basin is operating on the wet mode; false: the basin is operating on the dry mode"
     annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
 equation
-  connect(mWatEva_flow.y, watBas.mWatEva_flow) annotation (Line(points={{-18,50},
+  connect(mEvaWat_flow.y, watBas.mEvaWat_flow) annotation (Line(points={{-18,50},
           {20,50},{20,16},{58,16}}, color={0,0,127}));
   connect(wetMod.y, watBas.wetMod) annotation (Line(points={{-18,-30},{20,-30},
           {20,4},{58,4}}, color={255,0,255}));
@@ -60,8 +60,8 @@ the level back toward the target. During the dry mode, the level remains
 constant because no water leaves the recirculation loop.
 </li>
 <li>
-Subplot 2 shows the evaporation mass flow rate <code>watBas.mWatEva_flow</code>
-and the make-up water mass flow rate <code>watBas.mMakUp_flow</code>.
+Subplot 2 shows the evaporation mass flow rate <code>watBas.mEvaWat_flow</code>
+and the make-up water mass flow rate <code>watBas.mMakUpWat_flow</code>.
 The make-up water flow is enabled and disabled by the hysteresis of the water
 level control.
 </li>

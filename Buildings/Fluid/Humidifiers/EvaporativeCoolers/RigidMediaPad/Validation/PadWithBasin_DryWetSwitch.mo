@@ -14,7 +14,7 @@ model PadWithBasin_DryWetSwitch
     basHei=0.5,
     basBasAre=2,
     levTar=0.15,
-    mMakUp_flow_nominal=0.5,
+    mMakUpWat_flow_nominal=0.5,
     dpRecLoo_nominal(displayUnit="Pa") = 40000,
     cycCon=4,
     numRecPum=2,
