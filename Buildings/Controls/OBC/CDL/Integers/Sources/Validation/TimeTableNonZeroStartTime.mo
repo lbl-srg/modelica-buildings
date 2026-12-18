@@ -41,7 +41,7 @@ than <code>period</code>. This verifies that the period assertion checks
 <code>timeStamps[end]</code> rather than <code>table[1,end]</code>.
 </li>
 <li>
-<code>tabShi</code> starts at <code>StartTime = 2.0</code> with
+<code>tabShi</code> starts at 2.0 seconds with
 <code>period = 5</code>, verifying that <code>getIndex</code> aligns table
 lookups with <code>time - t0</code> and wraps cleanly at periodic boundaries.
 </li>
