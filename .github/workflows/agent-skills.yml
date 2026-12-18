@@ -1,0 +1,36 @@
+# CI tests for Python tooling in .agents/skills/
+name: CI-agent-skills
+
+on:
+  push:
+    branches: [ master, maint_*, release* ]
+  pull_request:
+    branches: [ master, maint_*, release* ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-filter-documentation-changes:
+    if: "!contains(github.event.head_commit.message, 'ci skip')"
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: ".agents/uv.lock"
+
+      - name: Set up Python and locked dependencies with uv
+        run: |
+          uv python install 3.12
+          uv sync --project .agents --python 3.12 --locked
+          echo "${GITHUB_WORKSPACE}/.agents/.venv/bin" >> "${GITHUB_PATH}"
+
+      - name: Test filter-documentation-changes examples and suite
+        run: python3 .agents/skills/filter-documentation-changes/examples/run_demo_and_tests.py
