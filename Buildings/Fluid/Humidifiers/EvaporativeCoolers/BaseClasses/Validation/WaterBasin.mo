@@ -5,17 +5,16 @@ model WaterBasin "Water basin"
     basHei=0.5,
     basBasAre=2,
     mMakUp_flow_nominal=0.5,
-    dpRecLoo_nominal(displayUnit="Pa") = 400000,
+    dpRecLoo_nominal(displayUnit="Pa") = 40000,
     cycCon=4,
-    numRecPum=1,
-    redeclare
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabEuroinox40dash506
+    numRecPum=2,
+    redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
       perRecPum) "Water basin"
                  annotation (Placement(transformation(extent={{60,0},{80,20}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Sin mWatEva_flow(
     amplitude=0.01,
     freqHz=1/86400,
-    offset=0.03)
+    offset=0.12)
     "Mass flow of water evaporation that leaves the water recirculation loop"
     annotation (Placement(transformation(extent={{-40,40},{-20,60}})));
   Controls.OBC.CDL.Logical.Sources.Pulse wetMod(period=86400)
@@ -41,11 +40,11 @@ Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin</a>.
 <p>
 The water basin is configured with a tank height of <i>0.5</i> m, a
 cross-sectional area of <i>2</i> m<sup>2</sup>, a target water level of
-<i>0.15</i> m, a nominal make-up water mass flow rate of <i>0.5</i> kg/s,
+<i>0.25</i> m, a nominal make-up water mass flow rate of <i>0.5</i> kg/s,
 and a cycle of concentration of <i>4</i>. The mass flow rate of water that
 evaporates from the recirculation loop is prescribed as a sinusoidal signal
 with a period of one day and an amplitude of <i>0.01</i> kg/s around an
-offset of <i>0.03</i> kg/s. The boolean input <code>wetMod</code> is a pulse
+offset of <i>0.12</i> kg/s. The boolean input <code>wetMod</code> is a pulse
 signal with a period of one day, so the basin operates in the wet mode during
 the first half of each day and in the dry mode during the second half.
 </p>

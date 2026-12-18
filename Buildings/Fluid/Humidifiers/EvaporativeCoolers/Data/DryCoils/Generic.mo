@@ -12,7 +12,7 @@ record Generic "Generic data record for a finned dry coil"
     "Nominal mass flow rate of the air in the secondary loop";
   parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal=350000
     "Nominal heat flow rate (positive for heat transfer from medium 1 to medium 2)";
-  parameter Modelica.Units.SI.Pressure dp2_nominal(displayUnit="Pa")=300
+  parameter Modelica.Units.SI.Pressure dp2_nominal(displayUnit="Pa")=100
     "Nominal pressure drop on the air side";
 
   annotation (
@@ -43,7 +43,7 @@ using a declaration such as:
         m1_flow_nominal=16.73,
         m2_flow_nominal=32.5,
         Q_flow_nominal=350000,
-        dp2_nominal=300));
+        dp2_nominal=100));
 </pre>
 <p>
 The nominal parameters are used to compute the heat exchanger effectiveness

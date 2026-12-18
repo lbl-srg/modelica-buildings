@@ -7,7 +7,7 @@ record VertivLiebertAFCR134aFreecoolingFH4dash065
     m1_flow_nominal=30.91,
     m2_flow_nominal=48.5,
     Q_flow_nominal=669000,
-    dp2_nominal=300);
+    dp2_nominal=360);
 
   annotation (
   defaultComponentPrefixes = "parameter",
@@ -72,7 +72,7 @@ rating data of both models yields an estimated nominal air mass flow rate of
 <i>48.5 kg/s</i>, which is taken for both models 065 and 075.
 </li>
 <li>
-<i>dp2_nominal = 300 Pa</i>:
+<i>dp2_nominal = 360 Pa</i>:
 This value comes from a back-calculation of matching the fan curve to a known
 value of the fan power.
 </li>
@@ -90,7 +90,7 @@ using a declaration such as:
         m1_flow_nominal=30.91,
         m2_flow_nominal=48.5,
         Q_flow_nominal=669000,
-        dp2_nominal=300));
+        dp2_nominal=360));
 </pre>
 <p>
 The nominal parameters are used to compute the heat exchanger effectiveness

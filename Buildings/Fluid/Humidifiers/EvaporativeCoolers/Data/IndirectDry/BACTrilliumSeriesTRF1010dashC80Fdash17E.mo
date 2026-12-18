@@ -3,11 +3,11 @@ record BACTrilliumSeriesTRF1010dashC80Fdash17E
   "Data record for the indirect dry evaporative cooler BAC TrilliumSeries TRF 1010-C80F-17E"
   extends Generic(
     padAre=14.74,
-    dpRecLoo_nominal=40000,
+    dpRecLoo_nominal=140000,
     numFan=4,
     numRecPum=2,
     cycCon=3,
-    dpAirMis_nominal=50,
+    dpAirMis_nominal=20,
     basBasAre=1.5,
     basHei=0.5,
     mMakUp_flow_nominal=0.5,
@@ -95,7 +95,7 @@ data are available, both equipment records therefore use the Munters CELdek
 not confirmation of the original pad supplier.
 </li>
 <li>
-<code>perRecPum</code> and <code>dpRecLoo_nominal = 40000 Pa</code>: BAC states
+<code>perRecPum</code> and <code>dpRecLoo_nominal = 140000 Pa</code>: BAC states
 only that each recirculation pump has an output of <i>1/3 hp</i>, without
 identifying its manufacturer. Separate research found the DAB FEKA 300 as a
 recirculation-suitable pump with an electric input power of <i>440 W</i> and a
@@ -105,7 +105,7 @@ pressure drop is selected to match the DAB FEKA 300 pressure-rise data in
 <code>DabFeka300</code>; it is not a pressure drop published by BAC.
 </li>
 <li>
-<code>dpAirMis_nominal = 50 Pa</code>, <code>basBasAre = 1.5 m<sup>2</sup></code>,
+<code>dpAirMis_nominal = 20 Pa</code>, <code>basBasAre = 1.5 m<sup>2</sup></code>,
 <code>basHei = 0.5 m</code>, and <code>mMakUp_flow_nominal=0.5 kg/s</code>: These values
 are based on empirical experience, not on technical documents for this specific
 cooler. They are expected to have minimal impact on the accuracy of the calculated
@@ -122,11 +122,11 @@ evaporative cooler using a declaration such as:
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
     dat(padAre=14.74,
-        dpRecLoo_nominal=40000,
+        dpRecLoo_nominal=140000,
         numFan=4,
         numRecPum=2,
         cycCon=3,
-        dpAirMis_nominal=50,
+        dpAirMis_nominal=20,
         basBasAre=1.5,
         basHei=0.5,
         mMakUp_flow_nominal=0.5));

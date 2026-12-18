@@ -78,8 +78,8 @@ model IndirectDry
     annotation (Placement(transformation(extent={{-100,-120},{-80,-100}})));
   BoundaryConditions.WeatherData.ReaderTMY3           weaDat(final
       computeWetBulbTemperature=false, filNam=
-        Modelica.Utilities.Files.loadResource(
-        "modelica://Buildings/Resources/weatherdata/USA_CA_San.Francisco.Intl.AP.724940_TMY3.mos"))
+        ModelicaServices.ExternalReferences.loadResource(
+        "modelica://Buildings/Resources/weatherdata/USA_CO_Denver.Intl.AP.725650_TMY3.mos"))
     annotation (Placement(transformation(extent={{-180,-50},{-160,-30}})));
   Sensors.TemperatureTwoPort TLvg(redeclare package Medium = MediumW,
       m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal) "Water leaving temperature"
@@ -143,8 +143,8 @@ annotation (
   Diagram(coordinateSystem(extent={{-200,-180},{180,180}})),
   Icon(coordinateSystem(extent={{-100,-100},{100,100}})),
   experiment(
-      StartTime=21600000,
-      StopTime=21686400,
+      StartTime=15206400,
+      StopTime=15292800,
       Interval=60,
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),

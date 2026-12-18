@@ -3,7 +3,7 @@ record VertivLiebertAFCR134aFreecoolingFH4dash065
   "Data record for the indirect dry evaporative cooler Vertiv Liebert AFC R134a Freecooling FH4-065"
   extends Generic(
     padAre=26.97,
-    dpRecLoo_nominal=400000,
+    dpRecLoo_nominal=140000,
     numFan=10,
     numRecPum=2,
     cycCon=7.5,
@@ -96,7 +96,7 @@ data are available, both equipment records therefore use the Munters CELdek
 not confirmation of the original pad supplier.
 </li>
 <li>
-<code>perRecPum</code> and <code>dpRecLoo_nominal = 400000 Pa</code>: Vertiv
+<code>perRecPum</code> and <code>dpRecLoo_nominal = 140000 Pa</code>: Vertiv
 states only that each recirculation pump has a motor nominal power of
 <i>1200 W</i>, without identifying its manufacturer. Separate research found
 the DAB EUROINOX 40/506 as a recirculation-suitable pump with similar power:
@@ -124,7 +124,7 @@ evaporative cooler using a declaration such as:
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
     dat(padAre=26.97,
-        dpRecLoo_nominal=400000,
+        dpRecLoo_nominal=140000,
         numFan=10,
         numRecPum=2,
         cycCon=7.5,

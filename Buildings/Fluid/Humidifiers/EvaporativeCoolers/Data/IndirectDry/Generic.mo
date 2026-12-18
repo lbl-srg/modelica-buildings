@@ -4,7 +4,7 @@ record Generic "Generic data record for an indirect dry evaporative cooler"
 
   parameter Modelica.Units.SI.Area padAre=14.74
     "Pad cross section area";
-  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal(displayUnit="Pa")=40000
+  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal(displayUnit="Pa")=140000
     "Recirculation loop pressure drop";
   parameter Integer numFan=4
     "Number of fans";
@@ -12,7 +12,7 @@ record Generic "Generic data record for an indirect dry evaporative cooler"
     "Number of recirculation pumps";
   parameter Real cycCon=3
     "Cycle of concentration for blowdown";
-  parameter Modelica.Units.SI.Pressure dpAirMis_nominal(displayUnit="Pa")=50
+  parameter Modelica.Units.SI.Pressure dpAirMis_nominal(displayUnit="Pa")=20
     "Nominal pressure drop of miscellaneous components within the air side of the
      evaporative cooler, excluding the pressure drop of the rigid media pads and
      the finned dry coils";
@@ -73,11 +73,11 @@ evaporative cooler using a declaration such as:
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
     dat(padAre=14.74,
-        dpRecLoo_nominal=40000,
+        dpRecLoo_nominal=140000,
         numFan=4,
         numRecPum=2,
         cycCon=3,
-        dpAirMis_nominal=50,
+        dpAirMis_nominal=20,
         basBasAre=1.5,
         basHei=0.5,
         mMakUp_flow_nominal=0.5));

@@ -7,7 +7,7 @@ record BACTrilliumSeriesTRF1010dashC80Fdash17E
     m1_flow_nominal=16.73,
     m2_flow_nominal=32.5,
     Q_flow_nominal=350000,
-    dp2_nominal=300);
+    dp2_nominal=100);
 
   annotation (
   defaultComponentPrefixes = "parameter",
@@ -70,12 +70,12 @@ nominal air mass flow rate of
 <i>m&#775;<sub>2</sub> = 27.1 &times; 1.2 = 32.5 kg/s</i>.
 </li>
 <li>
-<i>dp2_nominal = 300 Pa</i>:
+<i>dp2_nominal = 100 Pa</i>:
 This value comes from a back-calculation of matching the fan curve to a known
 value of the fan power. The TRF brochure states that the unit has 4 fans with a
 total power of <i>17 hp</i>, i.e. <i>4.25 hp = 3169 W</i> per fan. Matching the
 full fan curve of the ebm-papst axial fans used on this unit to this fan power
-yields an approximate full system air-side pressure drop of about <i>300 Pa</i>.
+yields an approximate full system air-side pressure drop of about <i>100 Pa</i>.
 </li>
 </ul>
 <h4>Typical use</h4>
@@ -91,7 +91,7 @@ using a declaration such as:
         m1_flow_nominal=16.73,
         m2_flow_nominal=32.5,
         Q_flow_nominal=350000,
-        dp2_nominal=300));
+        dp2_nominal=100));
 </pre>
 <p>
 The nominal parameters are used to compute the heat exchanger effectiveness
