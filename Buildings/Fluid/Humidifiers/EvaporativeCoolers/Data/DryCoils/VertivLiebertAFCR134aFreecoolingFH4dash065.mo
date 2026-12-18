@@ -74,7 +74,12 @@ rating data of both models yields an estimated nominal air mass flow rate of
 <li>
 <i>dp2_nominal = 360 Pa</i>:
 This value comes from a back-calculation of matching the fan curve to a known
-value of the fan power.
+value of the fan power. A Vertiv replacement-part listing for an EC axial fan
+identifies ebm-papst as the manufacturer and gives a power of <i>3.5 kW</i>.
+Matching the
+full fan curve of the ebm-papst axial fans used on this unit to this fan power
+yields an approximate finned coil heat exchanger air-side pressure drop of about
+<i>360 Pa</i> at the nominal air flow rate <i>m2_flow_nominal = 48.5 kg/s</i>.
 </li>
 </ul>
 <h4>Typical use</h4>
@@ -100,6 +105,12 @@ and the nominal operating conditions of the coil.
 <p>
 <a href=\"https://www.vertiv.com/4935a5/globalassets/products/thermal-management/free-cooling-chillers/vertiv-liebert-afc-br-en-ka4l0ukafcze-rev3-062023-web.pdf\">
 Vertiv, Liebert AFC thermal management brochure</a>, December 14, 2026.
+</p>
+<p>
+<a href=\"https://vertivdirect.com/products/330765p1\">
+Vertiv Direct, EC fan replacement part 330765P1</a>,
+Used as evidence of the ebm-papst fan manufacturer and the <i>3.5 kW</i> fan power,
+December 14, 2026.
 </p>
 </html>"));
 end VertivLiebertAFCR134aFreecoolingFH4dash065;

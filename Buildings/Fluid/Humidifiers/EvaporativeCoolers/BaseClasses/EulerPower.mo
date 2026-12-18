@@ -109,11 +109,6 @@ December 14, 2026:<br/>
 Copied from the Euler power function and made the regularization consistent
 with the scaling of identical movers in parallel.
 </li>
-<li>
-December 13, 2022, by Hongxiang Fu:<br/>
-First implementation. This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/2668\">#2668</a>.
-</li>
 </ul>
 </html>"));
 end EulerPower;

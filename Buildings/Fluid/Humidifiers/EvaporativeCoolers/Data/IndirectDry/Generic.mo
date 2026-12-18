@@ -4,12 +4,14 @@ record Generic "Generic data record for an indirect dry evaporative cooler"
 
   parameter Modelica.Units.SI.Area padAre=14.74
     "Pad cross section area";
-  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal(displayUnit="Pa")=140000
-    "Recirculation loop pressure drop";
+  parameter Modelica.Units.SI.MassFlowRate mRecLoo_flow_nominal=1.261
+    "Recirculation loop water nominal mass flow rate for the pump group";
+  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal(displayUnit="Pa")=63200
+    "Recirculation loop pressure drop at nominal water mass flow rate";
   parameter Integer numFan=4
-    "Number of fans";
+    "Number of fans in the fan group";
   parameter Integer numRecPum=2
-    "Number of recirculation pumps";
+    "Number of recirculation pumps in the pump group";
   parameter Real cycCon=3
     "Cycle of concentration for blowdown";
   parameter Modelica.Units.SI.Pressure dpAirMis_nominal(displayUnit="Pa")=20
@@ -73,7 +75,8 @@ evaporative cooler using a declaration such as:
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
     dat(padAre=14.74,
-        dpRecLoo_nominal=140000,
+        mRecLoo_flow_nominal=1.261,
+        dpRecLoo_nominal=63200,
         numFan=4,
         numRecPum=2,
         cycCon=3,

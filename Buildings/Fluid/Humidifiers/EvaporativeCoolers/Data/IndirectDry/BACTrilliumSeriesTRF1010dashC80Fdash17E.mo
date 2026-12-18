@@ -3,7 +3,8 @@ record BACTrilliumSeriesTRF1010dashC80Fdash17E
   "Data record for the indirect dry evaporative cooler BAC TrilliumSeries TRF 1010-C80F-17E"
   extends Generic(
     padAre=14.74,
-    dpRecLoo_nominal=140000,
+    mRecLoo_flow_nominal=1.261,
+    dpRecLoo_nominal=63200,
     numFan=4,
     numRecPum=2,
     cycCon=3,
@@ -75,28 +76,39 @@ states that the standard controller setting for cycles of concentration is
 <i>3</i>.
 </li>
 <li>
-<code>perFan</code>: A BAC product image provides evidence that TrilliumSeries
+<code>perFan</code> and <code>dpAirMis_nominal = 20 Pa</code>:
+A BAC product image provides evidence that TrilliumSeries
 TRF units use ebm-papst fans. However, BAC does not identify the exact fan
-model; the available power information indicates only the approximate
-<i>3 kW to 3.5 kW</i> range. A separate search of the ebm-papst catalog for a
+model; the TRF brochure only states that the unit has 4 fans with a
+total power of <i>17 hp</i>, i.e. <i>4.25 hp = 3169 W</i> per fan.
+A separate search of the ebm-papst catalog for a
 fan intended for data-center evaporative-cooling applications and close to
 this power range led to the selection of the AxiBlade axial fan
 W3G 710-NU31-03. Its performance record is used here as a representative
 engineering selection, not as confirmation of the installed fan model.
+On the other hand, the BAC web overview states a nominal air flow of
+<i>32.5 kg/s</i> for the evaporative cooler.
+Matching the full fan curve of the ebm-papst axial fans
+used on this unit to this fan power yields an approximate air-side pressure
+drop for miscellaneous evaporative cooler components of about
+<i>20 Pa</i> at the nominal air flow rate of <i>32.5 kg/s</i>.
 </li>
 <li>
-<code>perPad</code>: Neither BAC nor Vertiv identifies its rigid-media-pad
+<code>perPad</code>: BAC does not identify its rigid-media-pad
 supplier. Separate research indicates that Munters CELdek media is widely used
 in data-center evaporative-cooling applications. BAC material shows that the
-TrilliumSeries TRF uses <i>6-inch</i> pads, but no evidence was found for a
-specific pad depth in the Vertiv Liebert AFC. Until better equipment-specific
-data are available, both equipment records therefore use the Munters CELdek
+TrilliumSeries TRF uses <i>6-inch</i> pads. Until better equipment-specific
+data are available, this equipment record therefore uses the Munters CELdek
 7090-15/<i>150 mm</i> performance record. This is an engineering approximation,
 not confirmation of the original pad supplier.
 </li>
 <li>
-<code>perRecPum</code> and <code>dpRecLoo_nominal = 140000 Pa</code>: BAC states
-only that each recirculation pump has an output of <i>1/3 hp</i>, without
+<code>perRecPum</code>, <code>mRecLoo_flow_nominal=1.261</code>, and <code>dpRecLoo_nominal = 63200 Pa</code>:
+BAC does not state the nominal flow rate of its two recirculation pumps. Empirical
+experience gives each recirculation pump  a nominal flow rate of <i>38 L/min</i>;
+thus, two recirculation pumps together have a nominal flow rate of <i>76 L/min</i>,
+or <i>1.261 kg/s</i> if water density is assumed to be <i>995.586 kg/m3</i>.
+BAC states only that each recirculation pump has an output of <i>1/3 hp</i>, without
 identifying its manufacturer. Separate research found the DAB FEKA 300 as a
 recirculation-suitable pump with an electric input power of <i>440 W</i> and a
 mechanical output of <i>1/3 hp</i>. It should therefore represent the pump
@@ -105,7 +117,7 @@ pressure drop is selected to match the DAB FEKA 300 pressure-rise data in
 <code>DabFeka300</code>; it is not a pressure drop published by BAC.
 </li>
 <li>
-<code>dpAirMis_nominal = 20 Pa</code>, <code>basBasAre = 1.5 m<sup>2</sup></code>,
+<code>basBasAre = 1.5 m<sup>2</sup></code>,
 <code>basHei = 0.5 m</code>, and <code>mMakUpWat_flow_nominal=0.5 kg/s</code>: These values
 are based on empirical experience, not on technical documents for this specific
 cooler. They are expected to have minimal impact on the accuracy of the calculated
@@ -122,7 +134,8 @@ evaporative cooler using a declaration such as:
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
     dat(padAre=14.74,
-        dpRecLoo_nominal=140000,
+        mRecLoo_flow_nominal=1.261
+        dpRecLoo_nominal=63200,
         numFan=4,
         numRecPum=2,
         cycCon=3,

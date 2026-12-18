@@ -8,9 +8,13 @@ model WaterBasin "Water basin"
     "Make up water mass flow nominal";
   parameter Modelica.Units.SI.Pressure dpRecLoo_nominal
     "Nominal pressure drop of the recirculation loop";
-  final parameter Modelica.Units.SI.MassFlowRate mRec_flow_nominal=if perRecPum.havePressureCurve
+  /*  
+  final parameter Modelica.Units.SI.MassFlowRate mRecLoo_flow_nominal=if perRecPum.havePressureCurve
        then perRecPum.V_flow_max*rhoRecWat_default else 2
-    "Recirculation water mass flow nominal";
+    "Recirculation loop water nominal mass flow rate for the pump group";
+  */
+  parameter Modelica.Units.SI.MassFlowRate mRecLoo_flow_nominal
+    "Recirculation loop water nominal mass flow rate for the pump group";
   parameter Real cycCon
     "Cycle of concentration for blowdown";
   parameter Integer numRecPum=2
@@ -42,7 +46,7 @@ model WaterBasin "Water basin"
       choicesAllMatching=true, Placement(transformation(extent={{-60,40},{-40,60}})));
   FixedResistances.PressureDrop preDroRec(
     redeclare package Medium = MediumRecWat,
-    m_flow_nominal=mRec_flow_nominal,
+    m_flow_nominal=mRecLoo_flow_nominal,
     dp_nominal=dpRecLoo_nominal) "Pressure drop of the recirculation loop"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
@@ -50,7 +54,7 @@ model WaterBasin "Water basin"
         origin={-10,-30})));
   FixedResistances.Junction                 junBloDow(
     redeclare package Medium = MediumRecWat,
-    m_flow_nominal={mRec_flow_nominal,-mRec_flow_nominal,-mRec_flow_nominal},
+    m_flow_nominal={mRecLoo_flow_nominal,-mRecLoo_flow_nominal,-mRecLoo_flow_nominal},
     dp_nominal={25,-25,-25}) "Junction for blowdown water flow" annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=90,
@@ -72,7 +76,7 @@ model WaterBasin "Water basin"
     annotation (Placement(transformation(extent={{40,-100},{60,-80}})));
   FixedResistances.Junction                 junEva(
     redeclare package Medium = MediumRecWat,
-    m_flow_nominal={mRec_flow_nominal,-mRec_flow_nominal,-mRec_flow_nominal},
+    m_flow_nominal={mRecLoo_flow_nominal,-mRecLoo_flow_nominal,-mRecLoo_flow_nominal},
     dp_nominal={25,-25,-25}) "Junction for evaporated water flow" annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=90,
@@ -255,8 +259,8 @@ recirculation mass flow rate depends on the pressure drop of the recirculation l
 In the dry mode (<code>wetMod = false</code>), the pump is off.
 The water flows back to the tank through
 a pressure drop element that models the pressure loss of the water
-distribution network. The nominal recirculation mass flow rate
-<code>mRec_flow_nominal</code> is computed from the maximum volume
+distribution network. The nominal recirculation loop mass flow rate
+<code>mRecLoo_flow_nominal</code> is computed from the maximum volume
 flow rate of the pump performance data, converted using the
 default water density of <code>MediumRecWat</code>.
 </p>

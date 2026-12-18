@@ -6,6 +6,7 @@ model WaterBasin "Water basin"
     basBasAre=2,
     mMakUpWat_flow_nominal=0.5,
     dpRecLoo_nominal(displayUnit="Pa") = 40000,
+    mRecLoo_flow_nominal=1.261,
     cycCon=4,
     numRecPum=2,
     redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
@@ -74,10 +75,6 @@ mass flow rate during the wet mode and is off during the dry mode.
 </ul>
 </html>", revisions="<html>
 <ul>
-<li>
-November 27, 2026, by Weiping Huang:<br/>
-Revised the documentation.
-</li>
 <li>
 November 27, 2026, by Weiping Huang:<br/>
 First implementation.

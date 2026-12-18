@@ -187,7 +187,7 @@ reference configuration overlap if the aggregation is correct.
 </html>", revisions="<html>
 <ul>
 <li>
-December 14, 2026:<br/>
+December 14, 2026, by Weiping Huang:<br/>
 First implementation.
 </li>
 </ul>

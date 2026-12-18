@@ -130,7 +130,7 @@ protected
     redeclare package Medium = MediumA,
     m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m2_flow_nominal,
     dp_nominal=perIndDryEvaCoo.dpAirMis_nominal)
-    "Pressure drop of air for miscellaneous system components"
+    "Pressure drop of air for miscellaneous evaporative cooler components"
     annotation (Placement(transformation(extent={{180,-30},{200,-10}})));
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin padWitBas(
     redeclare final package Medium = MediumA,
@@ -140,6 +140,7 @@ protected
     basBasAre=perIndDryEvaCoo.basBasAre,
     levTar=levTar,
     mMakUpWat_flow_nominal=perIndDryEvaCoo.mMakUpWat_flow_nominal,
+    mRecLoo_flow_nominal=perIndDryEvaCoo.mRecLoo_flow_nominal,
     dpRecLoo_nominal=perIndDryEvaCoo.dpRecLoo_nominal,
     cycCon=perIndDryEvaCoo.cycCon,
     numRecPum=perIndDryEvaCoo.numRecPum,

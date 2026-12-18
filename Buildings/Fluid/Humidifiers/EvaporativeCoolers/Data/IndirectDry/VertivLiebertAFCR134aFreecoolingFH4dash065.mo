@@ -3,7 +3,8 @@ record VertivLiebertAFCR134aFreecoolingFH4dash065
   "Data record for the indirect dry evaporative cooler Vertiv Liebert AFC R134a Freecooling FH4-065"
   extends Generic(
     padAre=26.97,
-    dpRecLoo_nominal=140000,
+    mRecLoo_flow_nominal=2.522,
+    dpRecLoo_nominal=325000,
     numFan=10,
     numRecPum=2,
     cycCon=7.5,
@@ -75,29 +76,38 @@ range of <i>6 to 9</i>, rather than a single setpoint. The midpoint
 an inferred value and can be adjusted to the site controller setting.
 </li>
 <li>
-<code>perFan</code>: A Vertiv replacement-part listing for an EC axial fan
+<code>perFan</code> and <code>dpAirMis_nominal = 50 Pa</code>:
+A Vertiv replacement-part listing for an EC axial fan
 identifies ebm-papst as the manufacturer and gives a power of <i>3.5 kW</i>.
-However, the technical documents do not identify the exact fan model; the
-available evidence indicates only the approximate <i>3 kW to 3.5 kW</i> range.
+However, the technical documents do not identify the exact fan model.
 A separate search of the ebm-papst catalog for a fan intended for data-center
 evaporative-cooling applications and close to this power range led to the
 selection of the AxiBlade axial fan W3G 710-NU31-03. Its performance record is
 used here as a representative engineering selection, not as confirmation of
 the installed fan model.
+On the other hand, matching the full fan curve of the ebm-papst axial fans
+used on this unit to this fan power yields an approximate air-side pressure
+drop for miscellaneous evaporative cooler components of about
+<i>20 Pa</i> at the nominal air flow rate of <i>48.5 kg/s</i>.
+This nominal air flow rate of <i>48.5 kg/s</i> comes from
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.VertivLiebertAFCR134aFreecoolingFH4dash065\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.VertivLiebertAFCR134aFreecoolingFH4dash065</a>.
 </li>
 <li>
-<code>perPad</code>: Neither BAC nor Vertiv identifies its rigid-media-pad
-supplier. Separate research indicates that Munters CELdek media is widely used
-in data-center evaporative-cooling applications. BAC material shows that the
-TrilliumSeries TRF uses <i>6-inch</i> pads, but no evidence was found for a
-specific pad depth in the Vertiv Liebert AFC. Until better equipment-specific
-data are available, both equipment records therefore use the Munters CELdek
+<code>perPad</code>: Vertiv does not identify its rigid-media-pad
+supplier, nor does it describe a specific depth of the rigid media pads.
+Separate research indicates that Munters CELdek media is widely used
+in data-center evaporative-cooling applications. Until better equipment-specific
+data are available, this equipment record therefore use the Munters CELdek
 7090-15/<i>150 mm</i> performance record. This is an engineering approximation,
 not confirmation of the original pad supplier.
 </li>
 <li>
-<code>perRecPum</code> and <code>dpRecLoo_nominal = 140000 Pa</code>: Vertiv
-states only that each recirculation pump has a motor nominal power of
+<code>perRecPum</code>, <code>mRecLoo_flow_nominal=2.522</code>, and <code>dpRecLoo_nominal = 325000 Pa</code>:
+Vertiv states that each recirculation pump has a nominal flow rate of <i>76 L/min</i>;
+thus, two recirculation pumps together have a nominal flow rate of <i>152 L/min</i>,
+or <i>2.522 kg/s</i> if water density is assumed to be <i>995.586 kg/m3</i>.
+Vertiv states only that each recirculation pump has a motor nominal power of
 <i>1200 W</i>, without identifying its manufacturer. Separate research found
 the DAB EUROINOX 40/506 as a recirculation-suitable pump with similar power:
 its electric input power is <i>1300 W</i> and its mechanical output power is
@@ -107,7 +117,7 @@ the DAB EUROINOX 40/506 pressure-rise data in
 <code>DabEuroinox40dash506</code>; it is not a pressure drop published by Vertiv.
 </li>
 <li>
-<code>dpAirMis_nominal = 50 Pa</code>, <code>basBasAre = 1.5 m<sup>2</sup></code>,
+<code>basBasAre = 1.5 m<sup>2</sup></code>,
 <code>basHei = 0.5 m</code>, and <code>mMakUpWat_flow_nominal=0.5 kg/s</code>: These values
 are based on empirical experience, not on technical documents for this specific
 cooler. They are expected to have minimal impact on the accuracy of the calculated
@@ -124,7 +134,8 @@ evaporative cooler using a declaration such as:
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
     dat(padAre=26.97,
-        dpRecLoo_nominal=140000,
+        mRecLoo_flow_nominal=2.522
+        dpRecLoo_nominal=325000,
         numFan=10,
         numRecPum=2,
         cycCon=7.5,
@@ -157,8 +168,9 @@ Used for the ten-fan configuration of FH4 model 065.
 <p>
 <a href=\"https://www.vertiv.com/494e88/globalassets/shared/liebert-adiabatic-system-sl-71185.pdf\">
 Vertiv, Liebert Adiabatic System technical manual</a>.
-Used for the dimensions and diagrams underlying the pad-area estimate, the two
-recirculation pumps, their motor power, and the cycles-of-concentration range.
+Used for the dimensions and diagrams underlying the pad-area estimate, the nominal
+electric power and flow rate of the two recirculation pumps, and the cycles-of-concentration
+range.
 </p>
 <p>
 <a href=\"https://vertivdirect.com/products/330765p1\">
