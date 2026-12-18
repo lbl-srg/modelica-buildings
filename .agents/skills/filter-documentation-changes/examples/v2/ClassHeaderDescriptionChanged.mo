@@ -33,7 +33,7 @@ This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/9999\">Buildings, #9999</a>.
 </li>
 <li>
-March 4, 2025, by Alex Rivera:<br/>
+March 4, 2025, by Jane Doe:<br/>
 First implementation.
 </li>
 </ul>

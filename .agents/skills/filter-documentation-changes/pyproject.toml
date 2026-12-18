@@ -1,0 +1,10 @@
+[project]
+name = "filter-documentation-changes"
+version = "0.1.0"
+description = "Flag all Modelica changes between two versions and identify documentation-only edits"
+requires-python = ">=3.10"
+# Uses only the Python standard library (zero external dependencies; zero security advisories).
+dependencies = []
+
+[tool.uv]
+package = false

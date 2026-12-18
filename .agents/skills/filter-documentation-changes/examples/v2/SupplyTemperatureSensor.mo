@@ -40,7 +40,7 @@ with time constant <code>tau</code> and initial state <code>T_start</code>.
       revisions="<html>
 <ul>
 <li>
-June 1, 2024, by Alex Rivera:<br/>
+June 1, 2024, by Jane Doe:<br/>
 First implementation.
 </li>
 </ul>

@@ -32,7 +32,6 @@ SKILL_DIR = EXAMPLES_DIR.parent
 SCRIPT_PATH = SKILL_DIR / "scripts" / "filter_doc_changes.py"
 V1_DIR = EXAMPLES_DIR / "v1"
 V2_DIR = EXAMPLES_DIR / "v2"
-OMC_BIN = Path("/usr/bin/omc")
 
 STRICT_OMC_PARITY = True
 
@@ -394,7 +393,7 @@ class FilterDocChangesVerificationTests(unittest.TestCase):
             self.assertIn("ScratchUntracked.mo", wt_other)
             self.assertFalse(wt_other["ScratchUntracked.mo"]["documentation_only"])
 
-    def test_parser_modes_auto_python_and_omc(self) -> None:
+    def test_parser_modes_auto_and_python(self) -> None:
         auto_proc = run_cli(
             "--old", str(V1_DIR), "--new", str(V2_DIR), "--parser", "auto", "-j", "4", "--json"
         )
@@ -414,8 +413,9 @@ class FilterDocChangesVerificationTests(unittest.TestCase):
             self.assertEqual(item["parser_used"], "python")
             self.assertEqual(item["fallback_notes"], [])
 
-        if not OMC_BIN.is_file():
-            self.skipTest(f"{OMC_BIN} not installed")
+    def test_parser_mode_omc(self) -> None:
+        if shutil.which("omc") is None:
+            self.skipTest("omc not installed in PATH")
 
         omc_proc = run_cli(
             "--old", str(V1_DIR), "--new", str(V2_DIR), "--parser", "omc", "-j", "4", "--json"

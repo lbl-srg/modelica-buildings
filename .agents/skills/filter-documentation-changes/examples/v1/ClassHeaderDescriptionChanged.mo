@@ -27,7 +27,7 @@ Idealized heating coil scaling nominal capacity by control signal <code>u</code>
       revisions="<html>
 <ul>
 <li>
-March 4, 2025, by Alex Rivera:<br/>
+March 4, 2025, by Jane Doe:<br/>
 First implementation.
 </li>
 </ul>

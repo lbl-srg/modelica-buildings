@@ -46,7 +46,7 @@ Computes a linear outdoor air reset for supply air temperature.
       revisions="<html>
 <ul>
 <li>
-January 10, 2025, by Alex Rivera:<br/>
+January 10, 2025, by Jane Doe:<br/>
 First implementation.
 </li>
 </ul>

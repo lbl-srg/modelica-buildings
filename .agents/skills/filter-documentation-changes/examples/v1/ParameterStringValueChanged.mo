@@ -26,7 +26,7 @@ Applies sign convention according to <code>controlMode</code>.
       revisions="<html>
 <ul>
 <li>
-May 12, 2025, by Alex Rivera:<br/>
+May 12, 2025, by Jane Doe:<br/>
 First implementation.
 </li>
 </ul>
