@@ -224,17 +224,17 @@ annotation (
           extent={{-160,-160},{160,160}})),
   Documentation(info="<html>
 <p>
-Block that generates minimum bypass flow reset status when there is 
+Block that generates minimum bypass flow reset status when there is
 a stage-change command.
 This development is based on ASHRAE Guideline 36-2021, section 5.20.4.16, item b.
 </p>
 <p>
 When there is a stage-change command (<code>uStaPro</code> = true) and the upstream
-device has finished its adjustment process (<code>uUpsDevSta</code> = true), 
-like in the stage-up process the operating chillers have reduced the demand, 
-check if the minimum chilled water flow rate <code>VChiWat_flow</code> has achieved 
-its new setpoint <code>VMinChiWat_setpoint</code>. 
-After new setpoint is achieved, wait for 1 minute (<code>aftByPasSetTim</code>) to 
+device has finished its adjustment process (<code>uUpsDevSta</code> = true),
+like in the stage-up process the operating chillers have reduced the demand,
+check if the minimum chilled water flow rate <code>VChiWat_flow</code> has achieved
+its new setpoint <code>VMinChiWat_setpoint</code>.
+After new setpoint is achieved, wait for 1 minute (<code>aftByPasSetTim</code>) to
 allow loop to be stabilized. It will then set <code>yMinBypRes</code> to true.
 </p>
 </html>",
@@ -244,7 +244,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Treated zero <code>VMinChiWat_setpoint</code> as achieved so zero flow at zero setpoint does not deadlock <code>yMinBypRes</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 17, 2019, by Jianjun Hu:<br/>

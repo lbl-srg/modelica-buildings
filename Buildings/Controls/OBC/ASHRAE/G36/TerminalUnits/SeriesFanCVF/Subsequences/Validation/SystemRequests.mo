@@ -111,7 +111,7 @@ for generating system requests.
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>y_start=296.15</code> on <code>TCooSet</code> to avoid initializing the cooling setpoint to <code>0</code> K.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 10, 2022, by Jianjun Hu:<br/>

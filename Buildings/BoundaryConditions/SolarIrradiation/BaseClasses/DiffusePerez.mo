@@ -83,7 +83,7 @@ Solar Energy, 44(5):271-289.
 December 9, 2026, by Michael Wetter:<br/>
 Bounded <code>HSkyDifTil</code> from below by zero.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 27, 2018, by Michael Wetter:<br/>

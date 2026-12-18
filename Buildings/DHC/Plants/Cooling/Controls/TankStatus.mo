@@ -124,7 +124,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>hysCha.pre_y_start</code> to <code>true</code>, checked non-overlapping hysteresis thresholds in <code>assMes</code>, and guarded <code>y[2]</code> with <code>notEmp</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 10, 2023 by Hongxiang Fu:<br/>

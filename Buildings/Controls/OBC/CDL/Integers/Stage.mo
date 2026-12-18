@@ -130,7 +130,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected <code>upperThreshold</code>, <code>lowerThreshold</code>, <code>checkUpper</code>, and <code>checkLower</code> to prevent lockup and spurious hold-timer resets at boundary stages.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 3, 2023, by Michael Wetter:<br/>

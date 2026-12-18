@@ -572,7 +572,7 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Staging.SetPoints.Subsequences
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>capMin1[3].y</code> to <code>PLRs5.uUpCapMin</code> and updated <code>staTyp4</code> to exercise variable speed centrifugal staging part load ratios.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 03, 2020, by Milica Grahovac:<br/>

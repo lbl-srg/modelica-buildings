@@ -938,7 +938,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Updated <code>isentropicEnthalpy</code> to use <code>specificEnthalpy</code> and <code>setState_psX</code>.
 Updated <code>specificHelmholtzEnergy</code> to use <code>specificInternalEnergy</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 29, 2023, by Kathryn Hinkelman:<br/>

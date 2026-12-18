@@ -123,7 +123,7 @@ Connected <code>sta.u1Win</code> and <code>setMinOA_T24.u1Win</code> to
 <code>bus.y1Win</code> and connected <code>uOpeMod.y</code> to
 <code>setMinOA_T24.uOpeMod</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

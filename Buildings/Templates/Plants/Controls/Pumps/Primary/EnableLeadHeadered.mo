@@ -201,7 +201,7 @@ for HVAC Systems. Atlanta, GA.
     December 9, 2026, by Michael Wetter:<br/>
     Changed the open threshold of <code>opeParMod</code> from <code>0</code> to <code>0.01</code> and updated the documentation for parallel and series modulating valve thresholds.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     March 29, 2024, by Antoine Gautier:<br />

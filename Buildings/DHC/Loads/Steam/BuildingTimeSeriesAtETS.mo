@@ -357,7 +357,7 @@ Energy Systems (OSMSES 2022)</i>, Aachen, German, April 4-5, 2022.
 December 9, 2026, by Michael Wetter:<br/>
 Evaluated leaving condensate enthalpy in <code>dh_nominal</code> at the saturation temperature instead of the superheated steam temperature <code>TLow_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 8, 2024, by Michael Wetter:<br/>

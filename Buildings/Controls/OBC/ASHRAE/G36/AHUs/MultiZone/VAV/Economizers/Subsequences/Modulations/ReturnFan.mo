@@ -190,7 +190,7 @@ be ignored.
 December 9, 2026, by Michael Wetter:<br/>
 Computed <code>yRelDam</code> as <code>1 - yRetDam</code> so the relief damper modulates inversely with the return air damper.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

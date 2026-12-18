@@ -280,7 +280,7 @@ differential pressure reset control are not implemented in this example.
 December 9, 2026, by Michael Wetter:<br/>
 Used <code>TCHWRet.T</code> instead of <code>chiWSE.TCHWSupWSE</code> in <code>cooLoaChi</code> during full mechanical cooling mode when the waterside economizer is bypassed.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 3, 2024, by Jianjun Hu:<br/>

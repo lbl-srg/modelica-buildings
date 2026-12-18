@@ -183,7 +183,7 @@ Buildings.HeatTransfer.Examples</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected layer thermal resistances in <code>lay.T_a_start</code> and <code>lay.T_b_start</code> to divide by surface area <code>A</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 16, 2017, by Michael Wetter:<br/>

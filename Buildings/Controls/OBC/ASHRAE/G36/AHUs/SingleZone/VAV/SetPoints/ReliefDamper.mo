@@ -191,7 +191,7 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/SingleZ
 December 9, 2026, by Michael Wetter:<br/>
 Clamped <code>relDam.x1</code> via <code>minX1</code> and added <code>swiMax</code> to avoid division by zero when <code>uOutDam_min</code> equals 1.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 20, 2021, by Jianjun Hu:<br/>

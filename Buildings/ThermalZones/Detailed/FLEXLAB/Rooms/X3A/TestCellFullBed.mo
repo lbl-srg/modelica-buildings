@@ -171,7 +171,7 @@ model TestCellFullBed
   December 9, 2026, by Michael Wetter:<br/>
   Corrected documentation references from <code>surBou[2]</code> and <code>surf_surBou[2]</code> to <code>surBou[5]</code> and <code>surf_surBou[5]</code>.<br/>
   This is for
-  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>Sept 18, 2013 by Peter Grant:<br/>
   First implementation.</li>

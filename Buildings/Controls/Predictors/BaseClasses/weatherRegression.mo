@@ -42,7 +42,7 @@ start of the simulation, the complete history is not yet built up.
 December 9, 2026, by Michael Wetter:<br/>
 Scaled denominator threshold <code>den</code> by <code>k*dTMin^2</code> to prevent slope amplification under near-constant temperatures.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 21, 2014 by Michael Wetter:<br/>

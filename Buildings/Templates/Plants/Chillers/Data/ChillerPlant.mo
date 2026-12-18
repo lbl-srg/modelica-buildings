@@ -150,7 +150,7 @@ annotation(Documentation(
     December 9, 2026, by Michael Wetter:<br/>
     Sized <code>valChiWatMinByp.dpValve_nominal</code> using <code>Buildings.Templates.Data.Defaults.dpValBypMin</code>. Sized headered <code>pumChiWatPri.m_flow_nominal</code> from <code>ctl.VChiWatPri_flow_nominal</code> and guarded condenser water and economizer parameter bindings against zero equipment counts and disabled arrays.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
 </ul>
 </html>"));

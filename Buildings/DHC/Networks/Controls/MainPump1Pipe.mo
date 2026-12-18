@@ -337,7 +337,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Corrected logic for <code>use_constantHeaTemShift</code> so setting it to <code>false</code> disables <code>offTMax</code>, and guarded <code>delta</code> to be non-negative.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 3, 2023, by Ettore Zanetti:<br/>

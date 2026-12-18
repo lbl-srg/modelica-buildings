@@ -452,7 +452,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Removed redundant hold block <code>staChaHol2</code> on <code>triSam.trigger</code> that suppressed rising edges after <code>delStaCha</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 14, 2020, by Milica Grahovac:<br/>

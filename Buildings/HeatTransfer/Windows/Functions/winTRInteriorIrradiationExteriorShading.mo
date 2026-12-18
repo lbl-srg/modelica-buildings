@@ -31,7 +31,7 @@ traRefIntIrrExtSha[3]: Back reflectance
 December 9, 2026, by Michael Wetter:<br/>
 Used glass-side shade transmittance <code>traRefShaDev[1, 2]</code> and reflectance <code>traRefShaDev[2, 2]</code> for interior irradiation striking the exterior shade, and corrected the index documentation of <code>traRefIntIrrExtSha</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 7, 2015, by Michael Wetter:<br/>

@@ -380,7 +380,7 @@ Corrected pre-cooling exit condition in <code>t7</code> to use <code>TRooAve.y</
 separated deadbands in <code>preCooSta</code>, <code>booleanExpression</code>, and <code>t3</code>,
 and added transition <code>t10</code> from <code>unOccNigSetBac</code> to <code>occ</code> when <code>occupied.y</code> becomes true.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

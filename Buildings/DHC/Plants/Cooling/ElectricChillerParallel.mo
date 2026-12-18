@@ -414,7 +414,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Scaled <code>cooTowWitByp.m_flow_nominal</code> and plant-level chilled water sensor and junction nominal flow rates by <code>numChi</code>.<br/>
 Propagated <code>energyDynamics</code> and <code>strokeTime</code> to <code>mulChiSys</code> and <code>cooTowWitByp</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 2, 2023, by Kathryn Hinkelman:<br/>

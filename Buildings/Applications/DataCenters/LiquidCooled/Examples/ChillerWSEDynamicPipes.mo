@@ -66,7 +66,7 @@ every <i>2</i> minutes between <i>50%</i> and <i>70%</i> of the design thermal p
 December 9, 2026, by Michael Wetter:<br/>
 Corrected steel pipe wall density <code>rhoPip</code> in <code>MyPlugFlowPipe</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 20, 2026, by Michael Wetter:<br/>

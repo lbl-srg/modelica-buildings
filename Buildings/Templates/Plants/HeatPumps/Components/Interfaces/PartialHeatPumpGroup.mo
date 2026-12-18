@@ -574,7 +574,7 @@ annotation(Diagram(coordinateSystem(extent={{-200,-200},{200,200}})),
 December 9, 2026, by Michael Wetter:<br/>
 Guarded temperature arguments in <code>staHeaWat_default</code>, <code>staChiWat_default</code>, and <code>staSou_default</code> for polyvalent-only and non-reversible configurations.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>

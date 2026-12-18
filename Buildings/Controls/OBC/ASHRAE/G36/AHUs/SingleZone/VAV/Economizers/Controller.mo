@@ -427,7 +427,7 @@ for a description.
 December 9, 2026, by Michael Wetter:<br/>
 Enabled <code>TAirRet</code> for <code>FixedDryBulbWithDifferentialDryBulb</code>, and relaxed bounds on <code>VOutMinSet_flow</code> and <code>uSupFan_actual</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 30, 2019, by Kun Zhang:<br/>

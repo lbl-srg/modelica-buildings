@@ -35,7 +35,7 @@ Used voltage magnitudes with a positive lower bound scaled by
 guarded <code>nominal_i_</code> against zero <code>V_nominal</code>, and
 assigned SI units.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 3, 2014, by Marco Bonvini:<br/>

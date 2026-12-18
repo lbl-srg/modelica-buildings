@@ -76,7 +76,7 @@ The pressure drop ratio is computed for turbulent flow, i.e., <code>n=2</code>.
 December 9, 2026, by Michael Wetter:<br/>
 Added unit conversion factor <code>conv</code> for <code>ratio_m_flow</code> and <code>ratio_V_flow</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 11, 2026, by Michael Wetter:<br/>

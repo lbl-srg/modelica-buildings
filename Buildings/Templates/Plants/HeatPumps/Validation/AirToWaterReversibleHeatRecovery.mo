@@ -394,7 +394,7 @@ annotation(__Dymola_Commands(
     <code>2.5E4</code> so that <code>loaCoo.dpBal1_nominal</code> and
     <code>loaHea.dpBal1_nominal</code> remain nonnegative.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     December 2, 2025, by Antoine Gautier:<br />

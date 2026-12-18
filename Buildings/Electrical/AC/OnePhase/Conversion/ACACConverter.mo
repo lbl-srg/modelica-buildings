@@ -137,7 +137,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected active power loss formulation for <code>eta</code> and conserved
 reactive power across the converter.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 23, 2026, by Michael Wetter:<br/>

@@ -278,7 +278,7 @@ Latched the cooling and heating loop enable states using <code>latCoo</code> and
 <code>latHea</code> so that <code>conCoo</code> and <code>conHea</code> only reset
 when transitioning from disabled to enabled.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

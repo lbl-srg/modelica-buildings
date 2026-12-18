@@ -258,7 +258,7 @@ energy balance.
 December 9, 2026, by Michael Wetter:<br/>
 Propagated parameter <code>linearize</code> to <code>extShaRad</code>, <code>radOut</code>, <code>radIn</code>, and <code>extNonShaRad</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 27, 2013, by Michael Wetter:<br/>

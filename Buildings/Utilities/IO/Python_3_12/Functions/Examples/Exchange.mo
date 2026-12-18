@@ -165,7 +165,7 @@ the simulation if the return value is different from the expected value.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected unit test assertions for <code>i1_i1</code> and <code>r1i1_r2</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>

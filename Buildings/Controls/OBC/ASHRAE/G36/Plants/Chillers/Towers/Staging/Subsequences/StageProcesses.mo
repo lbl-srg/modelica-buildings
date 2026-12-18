@@ -351,7 +351,7 @@ Documentation(info="<html>
 <p>
 This block outputs new status vector of cells. When staging up cells, the cells
 should be enabled only when their supply isolation valves have been proven fully
-open. It is implemented according to ASHRAE Guideline 36-2021, 
+open. It is implemented according to ASHRAE Guideline 36-2021,
 section 5.20.12.1, item e and f which specifies the process of enabling and disabling
 tower fan cells.
 </p>
@@ -376,7 +376,7 @@ valve, and outlet isolation valves if provided.
 December 9, 2026, by Michael Wetter:<br/>
 Evaluated isolation valve proof and latch clearing elementwise per tower cell and emitted <code>yEndSta</code> when all staging cells complete.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 12, 2019, by Jianjun Hu:<br/>

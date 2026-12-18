@@ -45,7 +45,7 @@ This model tests the outdoor radiosity model.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected swapped connections of <code>TSky.y</code> and <code>TAir.y</code> to <code>outRad.TBlaSky</code> and <code>outRad.TOut</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

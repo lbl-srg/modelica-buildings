@@ -53,7 +53,7 @@ initial <code>tSwitch</code> to <code>time</code>, added SI units on
 <code>V</code> and <code>tSwitch</code>, and added positive lower bounds on
 <code>V_nominal</code> and <code>tDelay</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 Aug 28, 2014, by Marco Bonvini:<br/>

@@ -49,14 +49,14 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Split <code>roo.datConExtWin</code> into two south windows with <code>ove</code> extensions <code>wL={0.5, 4.5}</code> and <code>wR={4.5, 0.5}</code>, and swapped <code>cooCri.lowerLimit</code> and <code>cooCri.upperLimit</code> to match the cooling acceptance limit convention.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 12, 2023, by Jianjun Hu:<br/>
 Added test acceptance criteria limits.
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/3396\">issue 3396</a>.
-</li> 
+</li>
 <li>
 May 18, 2022, by Jianjun Hu:<br/>
 First implementation of Case 910.

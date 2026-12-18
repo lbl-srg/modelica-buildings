@@ -60,7 +60,7 @@ algorithm
 December 9, 2026, by Michael Wetter:<br/>
 Corrected daily integration bounds for <code>TAirDayMea</code>, midpoint evaluation of <code>C1</code> and <code>C2</code>, and four-quadrant phase calculation of <code>corSinPha</code> using <code>Modelica.Math.atan2</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 30, 2024, by Michael Wetter:<br/>

@@ -321,7 +321,7 @@ Bounded internal support points in <code>resDpMax</code> and <code>resTSupMin</c
 away from zero-width interpolation intervals when <code>resDp_max = 0</code> or
 <code>resTSup_min = 1</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 7, 2024, by Antoine Gautier:<br/>

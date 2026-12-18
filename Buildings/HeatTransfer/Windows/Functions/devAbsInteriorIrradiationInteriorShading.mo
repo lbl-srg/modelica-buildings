@@ -28,7 +28,7 @@ This function computes the hemiperical absorbtance of a shading device for inter
 December 9, 2026, by Michael Wetter:<br/>
 Used air-side and glass-side shade properties from <code>traRefShaDev</code> for interior irradiation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 24, 2016, by Michael Wetter:<br/>

@@ -516,7 +516,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Assigned water to stream 1 and air to stream 2 in <code>hex</code>,
 and propagated <code>m_flow_nominal</code> and <code>dP_pre</code> to <code>fan</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 4, 2024, by Michael Wetter:<br/>

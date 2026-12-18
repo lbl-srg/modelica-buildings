@@ -162,7 +162,7 @@ Optionally the enthalpy flow rate difference at each connection can be output.
 December 9, 2026, by Michael Wetter:<br/>
 Implemented conditional enthalpy flow rate difference output <code>dH_flow</code> controlled by <code>show_heaFlo</code> and removed unused <code>iConDpSen</code> documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 2, 2022, by Antoine Gautier and Kathryn Hinkelman:<br/>

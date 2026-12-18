@@ -565,7 +565,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Mapped <code>maxRetDam.y</code> to <code>[retDamPhy_max, retDamPhy_min]</code>, drove <code>retDamPosMinSwi.u2</code> with <code>u1SupFan</code>, and corrected threshold and hysteresis parameters in <code>greThr</code>, <code>gai</code>, <code>les</code>, and <code>gre</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>

@@ -98,7 +98,7 @@ Added positive lower bounds on <code>etaDis</code> and <code>EMax</code>,
 assigned units to <code>SOC</code> and <code>invEMax</code>, and corrected the
 state-of-charge differential equation in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 26, 2022, by Jianjun Hu:<br/>

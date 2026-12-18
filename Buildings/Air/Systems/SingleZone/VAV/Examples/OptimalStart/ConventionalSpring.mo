@@ -164,7 +164,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>occSch.occupied</code> directly to <code>zonAHUOpt.uOcc</code> so that outdoor air ventilation remains zero during unoccupied optimal-start preconditioning.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 29, 2020, by Kun Zhang:<br/>

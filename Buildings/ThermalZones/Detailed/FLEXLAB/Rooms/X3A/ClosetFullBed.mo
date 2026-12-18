@@ -142,7 +142,7 @@ model ClosetFullBed
     December 9, 2026, by Michael Wetter:<br/>
     Reversed layer order in <code>slaCon</code> from ground side to room side.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
     </li>
     <li>Sep 18, 2013 by Peter Grant:<br/>
     First implementation.</li>

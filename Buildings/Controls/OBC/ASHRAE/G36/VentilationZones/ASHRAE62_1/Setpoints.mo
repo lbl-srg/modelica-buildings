@@ -564,7 +564,7 @@ outdoor air requirements.
 </p>
 <h4>Zone ventilation set points</h4>
 <p>
-According to Section 3.1.1.2 of Guideline 36, 
+According to Section 3.1.1.2 of Guideline 36,
 </p>
 <ul>
 <li>
@@ -712,7 +712,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Bounded the CO2 reset upper airflow limit for parallel fan-powered terminal units
 from below by <code>VMin_flow</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 12, 2020, by Jianjun Hu:<br/>

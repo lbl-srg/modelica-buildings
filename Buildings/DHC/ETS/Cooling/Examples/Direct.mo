@@ -152,7 +152,7 @@ supply temperature is modeled as a sinusoidal signal to test the response of sys
 December 9, 2026, by Michael Wetter:<br/>
 Scaled <code>QCoo</code> load table to match <code>Q_flow_nominal</code> and aligned temperature difference in <code>mBui_flow_nominal</code> with <code>gai</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 23, 2022, by Kathryn Hinkelman:<br/>

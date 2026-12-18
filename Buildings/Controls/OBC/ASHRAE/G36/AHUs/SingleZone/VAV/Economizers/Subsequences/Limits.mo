@@ -483,7 +483,7 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/SingleZ
 December 9, 2026, by Michael Wetter:<br/>
 Relaxed lower bound on <code>VOutMinSet_flow</code> to zero, enforced <code>outDamPhy_min</code> when <code>VOutMinSet_flow</code> is near zero, and guarded <code>minVOutSetCurFanSpePos</code> against division by zero when <code>VOutDes_flow</code> equals <code>VOutMin_flow</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>

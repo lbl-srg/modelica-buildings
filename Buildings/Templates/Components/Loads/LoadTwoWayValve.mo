@@ -260,7 +260,7 @@ is used to modulate the flow rate through the load component.
 December 9, 2026, by Michael Wetter:<br/>
 Declared <code>phiAirEnt_nominal</code> as a dimensionless relative humidity and assigned <code>dpTer_nominal</code> to <code>loa.dpLiq_nominal</code> when <code>con.use_lumFloRes</code> is false.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 8, 2025, by Antoine Gautier:<br/>

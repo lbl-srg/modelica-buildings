@@ -734,7 +734,7 @@ Gated failsafe stage-up conditions <code>and1</code>, <code>and2</code>,
 hysteresis <code>h</code> on <code>cmpOPLRLimUp</code>, <code>cmpOPLRLimDow1</code>,
 <code>cmpOPLRLimUp1</code>, and <code>cmpOPLRLimDow</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 25, 2025, by Jianjun Hu:<br/>

@@ -397,7 +397,7 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/MultiZo
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>reverseActing=false</code> on <code>conP</code> for direct-acting building pressure control, disabled pressure setpoint reset when <code>enaDam</code> is <code>false</code>, and guarded <code>div.u2</code> against zero.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 16, 2017, by Michael Wetter:<br/>

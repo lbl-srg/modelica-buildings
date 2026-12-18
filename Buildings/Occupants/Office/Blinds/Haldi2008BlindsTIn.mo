@@ -100,7 +100,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected <code>pDown</code> to represent the blind-lowering probability, removed the one-step delay <code>pre(pDown)</code>, and initialized <code>blindState</code> consistently when unoccupied.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>

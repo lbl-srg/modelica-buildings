@@ -78,7 +78,7 @@ convective heat transfer between surface b and the fixed temperature boundary co
 December 9, 2026, by Michael Wetter:<br/>
 Enabled <code>con.stateAtSurface_b</code> and added convective heat transfer <code>convB</code> between <code>con.port_b</code> and <code>TB.port</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 6 2016, by Thierry S. Nouidui:<br/>

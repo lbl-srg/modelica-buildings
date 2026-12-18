@@ -147,7 +147,7 @@ triples the complex power consumed at a given line-to-line voltage.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected documentation of impedance scaling for delta connection.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 26, 2016, by Michael Wetter:<br/>

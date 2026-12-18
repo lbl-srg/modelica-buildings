@@ -72,7 +72,7 @@ National Institute of Standards and Technology, NIST TN 1887, Sep. 2015. doi:
 December 9, 2026, by Michael Wetter:<br/>
 Added branch for single support point when <code>size(xd, 1) == 1</code> to avoid out-of-bounds array indexing.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 29, 2024, by Hongxiang Fu:<br/>

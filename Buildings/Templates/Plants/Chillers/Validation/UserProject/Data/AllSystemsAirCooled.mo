@@ -113,7 +113,7 @@ annotation(Documentation(
     December 9, 2026, by Michael Wetter:<br/>
     Matched array dimensions in <code>pla.pumChiWatPri.dp_nominal</code> to <code>pla.cfg.nPumChiWatPri</code> and bounded economizer array slices by <code>pla.cfg.nChi</code>.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
 </ul>
 </html>"));

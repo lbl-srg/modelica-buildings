@@ -498,7 +498,7 @@ and maximum adjustment factors as defined by the parameters
 December 9, 2026, by Michael Wetter:<br/>
 Corrected <code>isMidNight</code> for negative simulation times and floating-point rounding, fixed day-of adjustment on event days and across midnight day-type boundaries, and corrected documentation of <code>storeHistory</code>, <code>minAdjFac</code>, and <code>maxAdjFac</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 9, 2015 by Michael Wetter:<br/>

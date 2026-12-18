@@ -86,7 +86,7 @@ Buildings.DHC.Loads.BaseClasses.PartialFanCoil4Pipe</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>fan(addPowerToMedium=false)</code> so fan power does not preheat coil inlet air without entering <code>heaPorCon</code>, and updated documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>

@@ -20,7 +20,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected description strings of <code>v_p</code>, <code>v_n</code>,
 <code>i_p</code>, and <code>i_n</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 15, 2014, by Marco Bonvini:<br/>

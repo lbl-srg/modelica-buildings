@@ -673,7 +673,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected port flow directions on hydronic junctions <code>splCooSup</code>,
 <code>splCooRet</code>, <code>splHeaSup</code>, and <code>splHeaRet</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 7, 2023, by Jianjun Hu:<br/>

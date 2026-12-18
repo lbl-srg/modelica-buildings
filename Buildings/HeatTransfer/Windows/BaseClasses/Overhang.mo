@@ -305,7 +305,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>fraSun</code> to one when <code>haveOverhang</code> is <code>false</code>, used periodic sine of azimuth difference in <code>w</code>, guarded <code>y1</code>, <code>x1</code>, and <code>shdwTrnglRtio</code> against trigonometric singularities, replaced <code>y1</code> with <code>x1</code> in <code>area</code>, and scaled smoothing width of <code>crShdArea</code> by <code>AWin</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 19, 2026, by Jianjun Hu:<br/>

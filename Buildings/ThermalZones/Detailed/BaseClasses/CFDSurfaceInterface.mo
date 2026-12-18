@@ -65,7 +65,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Negated <code>port.Q_flow</code> in <code>Q_flow_internal</code> when
 <code>bouCon</code> is <code>CFDBoundaryConditions.Temperature</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 19, 2013, by Michael Wetter:<br/>

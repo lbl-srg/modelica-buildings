@@ -253,7 +253,7 @@ annotation(defaultComponentName="assMinRunTimHp",
     December 9, 2026, by Michael Wetter:<br/>
     Evaluated minimum runtime and minimum off-time assertions on mode-qualified active commands rather than holding the raw mode signal <code>u1Hea</code>.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />

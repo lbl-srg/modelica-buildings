@@ -472,7 +472,7 @@ for a description.
 December 9, 2026, by Michael Wetter:<br/>
 Added unit <code>s</code> to <code>samplePeriod</code> and propagated <code>samplePeriod</code> to <code>fanSpeRetTem</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 14, 2019, by Jianjun Hu:<br/>

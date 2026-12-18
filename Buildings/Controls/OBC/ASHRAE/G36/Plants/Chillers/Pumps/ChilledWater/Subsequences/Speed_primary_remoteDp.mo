@@ -181,13 +181,13 @@ annotation (
   Documentation(info="<html>
 <p>
 Block that outputs chilled water pump speed setpoint for primary-only plants where
-the remote pressure differential sensor is hardwired to the plant controller, 
-according to ASHRAE Guideline 36-2021, 
+the remote pressure differential sensor is hardwired to the plant controller,
+according to ASHRAE Guideline 36-2021,
 section 5.20.6 Primary chilled water pumps, part 5.20.6.7 and 5.20.6.8.
 </p>
 <ol>
 <li>
-When any chilled water pump is proven on, <code>uChiWatPum</code> = true, 
+When any chilled water pump is proven on, <code>uChiWatPum</code> = true,
 the pump speed will be controlled by a reverse-acting PID loop, maintaining the
 differential pressure signal at a setpoint <code>dpChiWatSet</code>. All pumps
 receive the same speed signal. PID loop output shall be mapped from the minimum
@@ -206,7 +206,7 @@ of all DP sensor loops.
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>min</code> attribute of <code>yChiWatPumSpe</code> to zero and guarded the denominator of <code>div</code> against zero <code>dpChiWatSet_remote</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2019, by Jianjun Hu:<br/>

@@ -140,7 +140,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected default value of <code>Td</code> and removed <code>reinit</code> of <code>y_internal</code> when <code>active</code> becomes <code>true</code> so simultaneous input steps are rate-limited.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 15, 2025, by Jianjun Hu:<br/>

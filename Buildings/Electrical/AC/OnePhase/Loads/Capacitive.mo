@@ -213,7 +213,7 @@ Simplified <code>Y[1]</code>, asserted valid <code>pf</code> bounds in
 <code>FixedZ_dynamic</code> mode, and corrected current sign conventions in
 documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 29, 2019, by Michael Wetter:<br/>

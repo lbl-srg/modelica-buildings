@@ -50,7 +50,7 @@ Reformulated reactive power <code>Q</code> using regularized square root and
 bounded denominator <code>pf_reg</code> to yield zero reactive power at unity
 power factor and avoid division by zero at zero power factor.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 4, 2024, by Michael Wetter:<br/>

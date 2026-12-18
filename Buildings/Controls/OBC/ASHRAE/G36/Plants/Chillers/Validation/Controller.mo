@@ -248,7 +248,7 @@ has 2 headed variable speed condenser water pumps;
 has cooling tower with 2 cells.
 </li>
 </ul>
- 
+
 <p>
 The example shows following process:
 </p>
@@ -282,7 +282,7 @@ staging up process is done (<code>upProCon.yStaPro=false</code>).
 December 9, 2026, by Michael Wetter:<br/>
 Scaled <code>chiDesCap</code> and <code>chiMinCap</code> in Watts consistent with <code>VChiWat_flow_nominal</code>, removed unused source blocks, and updated the description of <code>TChiWatRetDow1</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September, 2021, by Jianjun Hu:<br/>

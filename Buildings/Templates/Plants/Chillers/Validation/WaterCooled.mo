@@ -251,7 +251,7 @@ annotation(__Dymola_Commands(
     December 9, 2026, by Michael Wetter:<br/>
     Set <code>loa.dpTer_nominal</code> to <code>20e3</code> Pa so <code>loa.dpBal1_nominal</code> is non-negative. Redeclared <code>Medium</code> on <code>vol</code> and propagated <code>allowFlowReversal</code>.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />

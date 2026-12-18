@@ -1210,7 +1210,7 @@ Buildings.Examples.HydronicHeating.TwoRoomsWithStorage.CoolingControl</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Added room low-temperature termination condition in <code>CoolingControl</code>, changed <code>dTRad_nominal</code> and <code>dTBoi_nominal</code> to temperature differences, propagated <code>TSup_nominal</code> and <code>TRet_nominal</code> to <code>rad1</code> and <code>rad2</code>, and updated tank shutoff temperature in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 15, 2023, by Michael Wetter:<br/>

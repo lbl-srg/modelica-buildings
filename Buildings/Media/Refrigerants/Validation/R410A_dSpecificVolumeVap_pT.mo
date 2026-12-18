@@ -94,7 +94,7 @@ evaluation of the derivatives.
 December 9, 2026, by Michael Wetter:<br/>
 Used numerical increments <code>dv_p_num</code> and <code>dv_T_num</code> to compute <code>dvdp_num</code> and <code>dvdT_num</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 25, 2017, by Massimo Cimmino:<br/>

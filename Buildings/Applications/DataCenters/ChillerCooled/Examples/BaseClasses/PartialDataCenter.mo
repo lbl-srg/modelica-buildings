@@ -561,7 +561,7 @@ Taylor, S. T. (2014). How to design &amp; control waterside economizers. ASHRAE 
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>mPum_flow</code> to use <code>ahu.port_a1.m_flow</code> and swapped the air temperatures in <code>lmtd</code> when computing <code>UA_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 23, 2026, by Michael Wetter:<br/>

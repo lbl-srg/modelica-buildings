@@ -74,7 +74,7 @@ A comma is used as the delimiter of the elements.
 December 9, 2026, by Michael Wetter:<br/>
 Initialized <code>nexInd</code> to zero before scanning delimiter positions.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 11, 2021, by Michael Wetter:<br/>

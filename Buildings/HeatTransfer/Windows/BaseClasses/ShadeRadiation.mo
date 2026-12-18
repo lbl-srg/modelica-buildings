@@ -233,7 +233,7 @@ that is absorbed by the shade.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected linearized emissive power <code>T4</code> to use the first-order Taylor expansion around <code>T0</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>

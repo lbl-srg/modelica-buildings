@@ -46,7 +46,7 @@ or a multiple of it, if this is the length of the weather file.
 December 9, 2026, by Michael Wetter:<br/>
 Checked input <code>modTim</code> instead of global <code>time</code> in weather data bounds assertions.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 27, 2023, by Ettore Zanetti:<br/>

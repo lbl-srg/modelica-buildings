@@ -123,7 +123,7 @@ annotation(defaultComponentName="cat1",
     <code>pla2</code> so <code>logSwi</code> inputs remain connected when
     <code>nin1 = 0</code> or <code>nin2 = 0</code>.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />

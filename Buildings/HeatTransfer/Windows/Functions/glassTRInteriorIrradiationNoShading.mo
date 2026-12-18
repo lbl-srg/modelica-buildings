@@ -65,7 +65,7 @@ Pane <code>1</code> is facing outside and pane <code>N</code> is facing the room
 December 9, 2026, by Michael Wetter:<br/>
 Copied single-pane diagonal elements into <code>traRef</code> and corrected swapped indices when assigning <code>dTraRef[Rb, j, i, iD, 1:NSta]</code> to <code>traRef[Ra, N + 1 - j, N + 1 - i, iD, 1:NSta]</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 23, 2022, by Jianjun Hu:<br/>

@@ -67,7 +67,7 @@ are saved. The file is in the current working directory,
 unless an absolute path is provided.
 </p>
 <p>
-The parameter <code>keyNames</code> defines the key names that are used to 
+The parameter <code>keyNames</code> defines the key names that are used to
 store the json values corresponding to the inputs <code>u</code>.
 </p>
 <h4>Dynamics</h4>
@@ -95,7 +95,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Triggered output at initialization when <code>outputTime</code> is <code>Custom</code> and <code>customTime</code> equals the simulation start time.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 9, 2019 by Filip Jorissen:<br/>

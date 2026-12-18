@@ -97,7 +97,7 @@ http://www.ep.liu.se/ecp/096/013/ecp14096013.pdf</a></p>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected the sign description of the sunblind factor for window long-wave radiation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

@@ -210,7 +210,7 @@ Department of Automatic Control, Lund University.
 December 9, 2026, by Michael Wetter:<br/>
 Changed lower bound of <code>yLow</code> to zero.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 8, 2024, by Michael Wetter:<br/>

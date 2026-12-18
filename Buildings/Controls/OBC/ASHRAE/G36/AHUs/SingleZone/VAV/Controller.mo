@@ -1678,7 +1678,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>have_frePro</code> to <code>frePro</code> and <code>looHys</code> to <code>zonSta</code>, enabled <code>TAirRet</code> for <code>FixedDryBulbWithDifferentialDryBulb</code>, connected <code>frePro.y1SupFan</code> to downstream subsequences and relief damper gating, and took the maximum of freeze-protection and plant hot-water requests.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 3, 2026, by Jianjun Hu:<br/>

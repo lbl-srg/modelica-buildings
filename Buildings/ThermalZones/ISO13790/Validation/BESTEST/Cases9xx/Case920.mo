@@ -22,7 +22,7 @@ have a window, but there is no window in the south facing wall.
 December 9, 2026, by Michael Wetter:<br/>
 Updated <code>AWal</code> in <code>zonHVAC</code> to match the east and west window placement.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 Mar 2, 2024, by Alessandro Maccarini:<br/>

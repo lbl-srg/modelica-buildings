@@ -104,7 +104,7 @@ National Institute of Standards and Technology, NIST TN 1887, Sep. 2015. doi:
 December 9, 2026, by Michael Wetter:<br/>
 Corrected assignment of <code>m_flow_nominal</code> to use <code>mMea_flow_nominal</code> instead of <code>dpMea_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 2, 2022, by Michael Wetter:<br/>

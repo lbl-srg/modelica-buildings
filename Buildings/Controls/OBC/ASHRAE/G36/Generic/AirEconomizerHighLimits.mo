@@ -1240,7 +1240,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected fixed enthalpy cutoff <code>hCut</code> in <code>con4</code> and <code>booToRea</code> from 66000 J/kg to 47000 J/kg to match the 0 &deg;C enthalpy datum of Modelica moist air media.
 Corrected missing climate zone check in <code>noAshCli</code>, <code>noTit24Cli</code>, and <code>noCli</code> to check the climate zone of the active <code>eneStd</code> when climate-dependent limits are selected.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 22, 2022, by Jianjun Hu:<br/>

@@ -48,7 +48,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Regularized calculation of reactive power <code>Q</code> to avoid singularities at zero and unity power factor.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 06, 2014, by Marco Bonvini:<br/>

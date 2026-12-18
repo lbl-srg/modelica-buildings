@@ -430,7 +430,7 @@ the relief or return fan.
 December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>nFanRel</code> and <code>nFanRet</code> to <code>dat</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

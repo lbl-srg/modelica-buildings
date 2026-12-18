@@ -755,7 +755,7 @@ and heating airflow set points shall be their last set points just before enteri
 In other words, when going from cooling to deadband, the cooling airflow set point is
 equal to the zone minimum <code>VActMin_flow</code>, and the heating set point is zero
 When going from heating to deadband, the heating airflow set point is equal to the
-zone minimum <code>VActMin_flow</code>, and the cooling set point is zero. 
+zone minimum <code>VActMin_flow</code>, and the cooling set point is zero.
 </li>
 <li>
 When the zone state is heating (<code>uHea &gt; 0</code>), then the heating loop output
@@ -800,7 +800,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Tracked the last operative deck continuously for deadband airflow setpoints and kept
 the inactive damper closed during deadband.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>

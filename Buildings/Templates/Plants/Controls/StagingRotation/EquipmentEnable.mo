@@ -196,7 +196,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Connected <code>selEquSta.y1AltAndAva</code> to <code>selSorAva.u1Ava</code> and
 computed <code>nEquAlt</code> across all stages with a lower bound of one.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 10, 2026, by Antoine Gautier:<br/>

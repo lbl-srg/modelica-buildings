@@ -563,7 +563,7 @@ Gated isolation valve closing per chiller with <code>noChi</code> and <code>not4
 delayed pump and cooling tower shutdown until isolation valves close, and kept
 <code>yTowCel</code> true during staging from stage zero.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 20, 2022, by Jianjun Hu:<br/>

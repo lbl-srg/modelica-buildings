@@ -275,7 +275,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Combined unit command <code>preY1.y</code> with <code>rep.y</code> via <code>andSta</code> so that <code>y1_actual</code> reports off pumps as off.<br/>
 Propagated initialization parameters <code>p_start</code>, <code>T_start</code>, <code>X_start</code>, <code>C_start</code>, and <code>C_nominal</code> to <code>pum</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>

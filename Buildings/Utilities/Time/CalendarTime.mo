@@ -383,14 +383,14 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Corrected <code>timeStampsNewYear</code> indices for years 2024 to 2050, corrected <code>lastYear</code> and <code>yearIndex</code> bound check, aligned <code>hourSampleStart</code> and <code>daySampleStart</code> with local time, and added <code>eps_time</code> rounding guard when sampling <code>hour</code>, <code>daysSinceEpoch</code>, and <code>day</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 8, 2024, by Jelger Jansen:<br/>
 Allow reference years later than 2020 and extend functionality to year 2050.<br/>
-This is for 
+This is for
 <a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/1847\">#1847</a>.
-</li>  
+</li>
 <li>
 December 19, 2022, by Michael Wetter:<br/>
 Refactored implementation to avoid wrong day number due to rounding errors that caused simultaneous events

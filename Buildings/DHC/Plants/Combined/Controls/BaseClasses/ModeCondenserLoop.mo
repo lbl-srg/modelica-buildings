@@ -508,7 +508,7 @@ Parameterized threshold <code>t</code> and hysteresis <code>h</code> of
 <code>criRatHeaRec</code> with positive nominal heat flow rates using
 <code>cp_default</code>, and documented the heat recovery rate disable criterion.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 25, 2025, by Jianjun Hu:<br/>

@@ -128,7 +128,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Corrected <code>m_flow_nominal</code> in <code>dcwSpl</code> to use <code>datWatHea.mDom_flow_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 28, 2023, by David Blum:<br/>

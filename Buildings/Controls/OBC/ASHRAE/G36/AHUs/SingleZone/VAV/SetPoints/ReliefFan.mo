@@ -329,7 +329,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Enforced minimum operating fan speed <code>relFanSpe_min</code> via <code>maxSpe</code> when the relief fan is on.
 Zeroed the pressure control loop output via <code>enaCon</code>, cleared latches <code>lat</code> and <code>lat1</code>, and closed <code>yDam</code> via <code>enaDamOut</code> when <code>u1SupFan</code> is false.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 5, 2024, by Michael Wetter:<br/>

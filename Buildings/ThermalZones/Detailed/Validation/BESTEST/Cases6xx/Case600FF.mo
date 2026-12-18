@@ -332,7 +332,7 @@ The room temperature is free floating.
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>InfiltrationRate.k</code> to 0.5 air changes per hour because <code>density.d</code> already accounts for site barometric pressure, updated <code>res.m_flow_nominal</code>, and set <code>conOpa.til</code> to <code>Buildings.Types.Tilt.Ceiling</code> for the downward-facing underside of the raised floor.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 24, 2022, by Michael Wetter:<br/>

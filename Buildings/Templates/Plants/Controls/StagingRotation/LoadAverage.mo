@@ -123,7 +123,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Bounded <code>movAve.delta</code> away from zero when <code>dtMea = 0</code> and
 corrected heating application label in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 31, 2024, by Antoine Gautier:<br/>

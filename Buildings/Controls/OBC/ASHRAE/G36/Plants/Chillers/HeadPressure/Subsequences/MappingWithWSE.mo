@@ -243,30 +243,30 @@ annotation (
           preserveAspectRatio=false, extent={{-180,-200},{180,200}})),
   Documentation(info="<html>
 <p>
-Block that resets maximum cooling tower speed setpoint <code>yMaxTowSpeSet</code>, 
-controls condenser water pump speed <code>yConWatPumSpeSet</code>, and 
+Block that resets maximum cooling tower speed setpoint <code>yMaxTowSpeSet</code>,
+controls condenser water pump speed <code>yConWatPumSpeSet</code>, and
 head pressure control valve position <code>yHeaPreConVal</code>
-for plants with water side economizers and headered condenser water pumps. 
-The development follows ASHRAE Guideline 36-2021, 
+for plants with water side economizers and headered condenser water pumps.
+The development follows ASHRAE Guideline 36-2021,
 section 5.20.10 Head pressure control, part 5.20.10.5, 5.20.10.6, and 5.20.10.7.
 </p>
 <p>
-1. For each chiller, when the waterside economizer is disabled (<code>uWSE</code> = false), 
+1. For each chiller, when the waterside economizer is disabled (<code>uWSE</code> = false),
 map the chiller head pressure control loop signal <code>uHeaPreCon</code> as follows:
 </p>
 <ul>
 <li>
 When <code>uHeaPreCon</code> changes from 0 to 50%, reset the maximum cooling tower
-speed setpoint <code>yMaxTowSpeSet</code> from 100% to the minimum speed 
+speed setpoint <code>yMaxTowSpeSet</code> from 100% to the minimum speed
 <code>minTowSpe</code>.
 </li>
 <li>
-When <code>uHeaPreCon</code> changes from 50% to 100%, reset condenser water 
-pump speed <code>yConWatPumSpeSet</code> from design speed for the stage 
+When <code>uHeaPreCon</code> changes from 50% to 100%, reset condenser water
+pump speed <code>yConWatPumSpeSet</code> from design speed for the stage
 <code>desConWatPumSpe</code> to the minimum speed <code>minConWatPumSpe</code>.
 </li>
 <li>
-Each head pressure control valve <code>yHeaPreConVal</code> of the enabled chiller shall 
+Each head pressure control valve <code>yHeaPreConVal</code> of the enabled chiller shall
 be 100% open, irrespective of the loop output.
 </li>
 </ul>
@@ -277,11 +277,11 @@ be 100% open, irrespective of the loop output.
 </p>
 
 <p>
-2. When the waterside economizer is enabled (<code>uWSE</code> = true), 
+2. When the waterside economizer is enabled (<code>uWSE</code> = true),
 </p>
 <ul>
 <li>
-The maximum cooling tower speed setpoint <code>yMaxTowSpeSet</code> shall be 100% 
+The maximum cooling tower speed setpoint <code>yMaxTowSpeSet</code> shall be 100%
 irrespective of loop output.
 </li>
 <li>
@@ -289,8 +289,8 @@ Condenser water pump speed <code>yConWatPumSpeSet</code> shall be equal to the d
 speed for the stage <code>desConWatPumSpe</code>, irrespective of loop output.
 </li>
 <li>
-Each enabled chiller head pressure control loop output <code>uHeaPreCon</code> 
-shall reset the head pressure control valve position <code>yHeaPreConVal</code> 
+Each enabled chiller head pressure control loop output <code>uHeaPreCon</code>
+shall reset the head pressure control valve position <code>yHeaPreConVal</code>
 from 100% open at 0% loop output to the minimum position <code>minHeaPreValPos</code>
 at 100% loop output.
 </li>
@@ -318,7 +318,7 @@ Updated documentation and switch descriptions for <code>swi</code>, <code>swi1</
 <code>swi4</code>, and <code>swi5</code> to match the <code>uWSE</code> override when
 <code>uHeaPreEna</code> is false.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 30, 2019, by Jianjun Hu:<br/>

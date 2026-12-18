@@ -34,7 +34,7 @@ model Distribution1Pipe_R
     "Hydraulic diameter of of the end of the distribution line (after last connection)";
   annotation (Documentation(info="<html>
 <p>
-This is a model of a one-pipe distribution network using a connection model with pipes in the main line whose hydraulic diameters 
+This is a model of a one-pipe distribution network using a connection model with pipes in the main line whose hydraulic diameters
 are calculated at initialization based on the pressure drop per pipe length at nominal flow rate <a href=\"modelica://Buildings.DHC.Networks.Connections.Connection1Pipe_R\">
 Buildings.DHC.Networks.Connections.Connection1Pipe_R</a>. The same pipe model is also used
 at the end of the distribution line (after the last connection) only on the supply side.
@@ -56,7 +56,7 @@ a parameter binding with a scalar variable.
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>roughness=7e-6</code> in <code>Model_pipDis</code> for consistency with <code>con</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 15, 2024, by David Blum:<br/>

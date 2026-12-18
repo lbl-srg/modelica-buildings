@@ -140,7 +140,7 @@ for how to invoke this function.
 December 9, 2026, by Michael Wetter:<br/>
 Used matched substring position <code>index</code> in <code>startIndex</code> when scanning for the equality sign.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 24, 2022, by Michael Wetter:<br/>

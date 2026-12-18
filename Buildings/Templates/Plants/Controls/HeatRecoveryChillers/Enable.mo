@@ -391,16 +391,16 @@ equation
       info="<html>
 <p>
 The available CHW load <code>QChiWatReq_flow</code> is calculated based on
-CHW temperature immediately upstream of the heat recovery chiller, 
-active CHW supply temperature setpoint and CHW loop flow. 
+CHW temperature immediately upstream of the heat recovery chiller,
+active CHW supply temperature setpoint and CHW loop flow.
 </p>
 <p>
-The available HW load <code>QHeaWatReq_flow</code> is calculated based on 
-HW temperature immediately upstream of the heat recovery chiller, 
-active HW supply temperature setpoint and HW loop flow. 
+The available HW load <code>QHeaWatReq_flow</code> is calculated based on
+HW temperature immediately upstream of the heat recovery chiller,
+active HW supply temperature setpoint and HW loop flow.
 </p>
 <p>
-The available CHW and HW loads used in logic are rolling averages 
+The available CHW and HW loads used in logic are rolling averages
 over a period of <code>dtMea</code>
 of instantaneous values sampled at minimum once every <i>30</i>&nbsp;s.
 </p>
@@ -421,22 +421,22 @@ The heat recovery chiller is disabled when any of the following are true:
 <li>CHW plant is disabled.</li>
 <li>HW plant is disabled.</li>
 <li>
-The heat recovery chiller cycles off (chiller is enabled but status changes from Run to Off) 
-under low load conditions and either <code>QChiWatReq_flow&nbsp;&lt;&nbsp;capCooHrc_min</code> 
+The heat recovery chiller cycles off (chiller is enabled but status changes from Run to Off)
+under low load conditions and either <code>QChiWatReq_flow&nbsp;&lt;&nbsp;capCooHrc_min</code>
 or <code>QHeaWatReq_flow&nbsp;&lt;&nbsp;capHeaHrc_min</code>.
 </li>
 <li>
-If the HRC is in heating mode and CHW supply temperature leaving the 
-heat recovery chiller as measured either through the chiller’s network interface 
+If the HRC is in heating mode and CHW supply temperature leaving the
+heat recovery chiller as measured either through the chiller’s network interface
 or immediately downstream of the chiller in the main CHW loop
-is <code>&lt;&nbsp;TChiWatSupSet_min&nbsp;+&nbsp;1</code> 
+is <code>&lt;&nbsp;TChiWatSupSet_min&nbsp;+&nbsp;1</code>
 for <code>dtTem1</code> or <code>&lt;&nbsp;TChiWatSupSet_min</code> for <code>dtTem2</code>.
 </li>
 <li>
-If the HRC is in cooling mode and HW supply temperature leaving the 
-heat recovery chiller as measured either through the chiller’s network interface 
-or immediately downstream of the chiller in the main HW loop 
-is <code>&gt;&nbsp;THeaWatSupSet_max&nbsp;-&nbsp;1.5</code> 
+If the HRC is in cooling mode and HW supply temperature leaving the
+heat recovery chiller as measured either through the chiller’s network interface
+or immediately downstream of the chiller in the main HW loop
+is <code>&gt;&nbsp;THeaWatSupSet_max&nbsp;-&nbsp;1.5</code>
 for <code>dtTem1</code> or <code>&gt;&nbsp;THeaWatSupSet_max</code> for <code>dtTem2</code>.
 </li>
 </ul>
@@ -451,7 +451,7 @@ Sidestream HRC HW and CHW pumps are enabled when the heat recovery chiller is en
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>QHeaWatReq_flow</code> to <code>lowLoaHea.u</code> and gated the leaving temperature trip timers <code>timTChiWatLvg1</code>, <code>timTChiWatLvg2</code>, <code>timTHeaWatLvg1</code>, and <code>timTHeaWatLvg2</code> with <code>enaAndHea</code> and <code>enaAndCoo</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>

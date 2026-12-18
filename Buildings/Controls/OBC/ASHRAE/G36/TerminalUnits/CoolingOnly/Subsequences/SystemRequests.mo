@@ -412,7 +412,7 @@ annotation (
   Documentation(info="<html>
 <p>
 This sequence outputs the system reset requests for cooling only terminal unit. The
-implementation is according to the Section 5.5.8 of ASHRAE Guideline 36, May 2020. 
+implementation is according to the Section 5.5.8 of ASHRAE Guideline 36, May 2020.
 </p>
 <h4>Cooling SAT reset requests <code>yZonTemResReq</code></h4>
 <ol>
@@ -463,7 +463,7 @@ Else if the damper position <code>uDam</code> is less than 95%, send 0 request
 December 9, 2026, by Michael Wetter:<br/>
 Set hysteresis to <code>0.1</code> for single cooling and static pressure reset requests so requests clear below <code>0.85</code>, and applied <code>durTimFlo</code> persistence delays to the complete 2-request and 3-request static pressure conditions.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

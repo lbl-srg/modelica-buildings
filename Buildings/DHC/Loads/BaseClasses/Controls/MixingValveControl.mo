@@ -203,7 +203,7 @@ for a simulation with change-over.
 December 9, 2026, by Michael Wetter:<br/>
 Restricted output limits of <code>conTSup</code> and <code>resConTSup</code> so anti-windup engages when <code>yVal</code> reaches zero.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>

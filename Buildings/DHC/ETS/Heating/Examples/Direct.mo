@@ -141,7 +141,7 @@ supply temperature is modeled as a sinusoidal signal to test the response of sys
 December 9, 2026, by Michael Wetter:<br/>
 Scaled <code>QHea</code> load table to match <code>Q_flow_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 7, 2023, by David Blum:<br/>

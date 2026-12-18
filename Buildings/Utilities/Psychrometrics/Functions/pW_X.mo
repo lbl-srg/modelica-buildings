@@ -25,7 +25,7 @@ Function to compute the water vapor partial pressure for a given humidity ratio.
 December 9, 2026, by Michael Wetter:<br/>
 Reformulated <code>p_w</code> directly in terms of <code>X_w</code> to avoid <code>MassFraction</code> bound violation on dry-air humidity ratio and removable singularity at <code>X_w = 1</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 9, 2012 by Michael Wetter:<br/>

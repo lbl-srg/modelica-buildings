@@ -433,7 +433,7 @@ or \"chiller producing\" is also active.
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>swiVal.realTrue</code> to <code>1</code> and added unit <code>1</code> to <code>yVal</code> so that the valve command is normalized.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 11, 2024, by Michael Wetter:<br/>

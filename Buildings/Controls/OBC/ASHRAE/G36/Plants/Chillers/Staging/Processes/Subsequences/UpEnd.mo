@@ -734,7 +734,7 @@ for more descriptions.
 December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>chiIsoValTyp</code> to <code>disChiIsoVal</code>, removed <code>TrueFalseHold</code> block <code>chiStaHol</code> that suppressed chiller enable commands during the initial hold window, and kept chilled water isolation valves open when chillers are commanded on in <code>enaChi</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 22, 2019, by Jianjun Hu:<br/>

@@ -40,10 +40,10 @@ Same example as <a href=\"modelica://Buildings.ThermalZones.EnergyPlus_24_2_0.Ex
 Buildings.ThermalZones.EnergyPlus_24_2_0.Examples.SmallOffice.IdealHeatingCoolingWinter</a>,
 except that the autosizing feature in Spawn is used to define two HVAC systems,
 one serving the perimeter zones and one serving the core zone.  The system
-serving the perimeter zones has <code>autosizeHVAC=true</code>, while the one serving the 
+serving the perimeter zones has <code>autosizeHVAC=true</code>, while the one serving the
 core zone has <code>autosizeHVAC=false</code>.  The zone level design sensible heating
-and cooling loads returned from the Spawn autosizing are used to size the 
-ideal heaters and coolers and the design heating and cooling temperature set points 
+and cooling loads returned from the Spawn autosizing are used to size the
+ideal heaters and coolers and the design heating and cooling temperature set points
 are used to specify the set points for the controllers.
 </p>
 </html>",
@@ -54,7 +54,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Set <code>conPID.reverseActing</code> explicitly on <code>hea</code> and <code>coo</code> so
 zero autosized heating capacity in an unsized zone does not invert heating control action.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 22, 2026, by Michael Wetter:<br/>

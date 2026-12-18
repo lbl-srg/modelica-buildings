@@ -84,7 +84,7 @@ model WindowWithShade
 December 9, 2026, by Michael Wetter:<br/>
 Specified surface azimuth angles <code>azi</code> in <code>datConExt</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 13, 2013, by Wangda Zuo:<br/>

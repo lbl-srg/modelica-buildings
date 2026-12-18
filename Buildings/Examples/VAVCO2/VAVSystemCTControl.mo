@@ -231,7 +231,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>scaM_flow</code>, <code>scaDpFanSup_nominal</code>, and <code>scaDpFanRet_nominal</code>
 to <code>fan32</code>, <code>fan56</code>, <code>dp32</code>, and <code>dp56</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 12, 2019, by Michael Wetter:<br/>

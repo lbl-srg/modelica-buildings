@@ -466,7 +466,7 @@ fan serving the zone is proven on (<code>uFan=true</code>), generate a Level
 December 9, 2026, by Michael Wetter:<br/>
 Removed the occupied-mode requirement from the fan-off airflow sensor calibration alarm <code>yFloSenAla</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>

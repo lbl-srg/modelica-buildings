@@ -832,7 +832,7 @@ Corrected partition surface tilts in <code>assignSurfaceIdentifier</code>
 and assigned <code>TRooAve_fixed</code> to <code>yFixed</code> for surfaces
 with heat flow rate boundary conditions.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 17, 2016, by Michael Wetter:<br/>

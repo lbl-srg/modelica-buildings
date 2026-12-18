@@ -1616,7 +1616,7 @@ condenser water pumps and heat pumps remain enabled during Charge Assist.
 Bounded flow-balancing valve openings <code>yBalEvaChi</code> and
 <code>yBalEvaChiHea</code> at <code>1</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>

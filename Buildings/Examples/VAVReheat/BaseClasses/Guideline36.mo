@@ -535,7 +535,7 @@ The control is based on ASHRAE Guideline 36, and implemented
 using the sequences from the library
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36\">
 Buildings.Controls.OBC.ASHRAE.G36</a> for
-multi-zone VAV systems with economizer. 
+multi-zone VAV systems with economizer.
 The figures below shows the schematic diagram and controls of an HVAC system that supplies 5 zones:
 </p>
 <p align=\"center\">
@@ -562,7 +562,7 @@ connected <code>conAHU.y1EneCHWPum</code> to enable coil valves, pumps, and rese
 Guideline 36 Stage 3 freeze protection, and propagated <code>samplePeriod</code>,
 <code>yFanMin</code>, and design outdoor air flow rates to <code>conAHU</code> and <code>conVAV</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 30, 2026, by Jianjun Hu:<br/>

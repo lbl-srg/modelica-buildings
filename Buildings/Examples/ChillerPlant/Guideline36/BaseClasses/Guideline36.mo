@@ -641,7 +641,7 @@ Documentation(info="<HTML>
 This model instantiates the chiller plant sequence
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Controller\">
 Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Controller</a>
-and connects it with the chiller plant system model 
+and connects it with the chiller plant system model
 <a href=\"modelica://Buildings.Examples.ChillerPlant.Guideline36.BaseClasses.PartialChillerPlant\">
 Buildings.Examples.ChillerPlant.Guideline36.BaseClasses.PartialChillerPlant</a>.
 </p>
@@ -651,7 +651,7 @@ Buildings.Examples.ChillerPlant.Guideline36.BaseClasses.PartialChillerPlant</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Scaled performance data records of <code>chi1</code> and <code>chi2</code> and updated <code>chiMinCap</code> in <code>chiPlaCon</code> to match <code>chiDesCap</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 12, 2024, by Jianjun Hu:<br/>

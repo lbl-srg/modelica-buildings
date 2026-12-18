@@ -116,7 +116,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Added binding <code>m_flow=V_flow*rho</code> when extending <code>PartialTwoPortInterface</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 22, 2025, by Michael Wetter:<br/>

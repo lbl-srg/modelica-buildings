@@ -609,7 +609,7 @@ annotation (
 <p>
 This sequence outputs the system reset requests for parallel fan-powered terminal
 unit with constant-volume fan. The implementation is according to the Section 5.7.8
-of ASHRAE Guideline 36, May 2020. 
+of ASHRAE Guideline 36, May 2020.
 </p>
 <h4>Cooling SAT reset requests <code>yZonTemResReq</code></h4>
 <ol>
@@ -696,7 +696,7 @@ Set hysteresis to <code>0.1</code> for single reset requests on <code>uCoo</code
 <code>uDam</code>, and <code>uVal</code>, and applied the <code>durTimFlo</code> delay
 to the combined low-airflow static pressure request conditions.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

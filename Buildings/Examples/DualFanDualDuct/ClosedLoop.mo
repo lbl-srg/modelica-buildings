@@ -1249,7 +1249,7 @@ shading devices, Technical Report, Oct. 17, 2006.
 December 9, 2026, by Michael Wetter:<br/>
 Set direct-acting control on <code>conFanRet</code>, corrected nominal parameters and medium stream assignments of <code>preHeaCoi</code> and <code>heaCoi</code>, and updated nominal mass flow rates of <code>valHea</code> and <code>valCoo</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 4, 2024, by Michael Wetter:<br/>

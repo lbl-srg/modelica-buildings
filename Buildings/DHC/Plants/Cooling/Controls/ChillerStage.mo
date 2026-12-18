@@ -217,14 +217,14 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Guarded <code>oneToTwo.condition</code> with <code>on</code> via <code>andOneToTwo</code> and gave <code>oneToOff</code> higher priority than <code>oneToTwo</code> on <code>oneOn</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 6, 2025, by Jianjun Hu:<br/>
 Removed the medium specification.
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4110\">Buildings, #4110</a>.
-</li>  
+</li>
 <li>
 December 10, 2021, by Michael Wetter:<br/>
 Corrected parameter value for <code>twoOn.nOut</code>.

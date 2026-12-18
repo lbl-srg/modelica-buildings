@@ -722,7 +722,7 @@ heating setpoint,
 <code>u1EndSetBac</code>: if the zone could end the setback mode,
 </li>
 <li>
-<code>u1HigUnoCoo</code>: if the zone temperature is higher than its unoccupied 
+<code>u1HigUnoCoo</code>: if the zone temperature is higher than its unoccupied
 cooling setpoint,
 </li>
 <li>
@@ -810,7 +810,7 @@ the group rather than <code>nBuiZon</code>, excluded open-window zones from the
 group-average temperature calculations for <code>ySetBac</code> and <code>ySetUp</code>,
 and corrected the documentation of <code>u1Win</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 10 15, 2020, by Jianjun Hu:<br/>

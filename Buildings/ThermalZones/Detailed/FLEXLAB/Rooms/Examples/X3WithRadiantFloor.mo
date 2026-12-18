@@ -978,7 +978,7 @@ is not needed because that test cell is now included in the model.</li>
         December 9, 2026, by Michael Wetter:<br/>
         Set <code>nPorts=2</code> in <code>AClo</code> and connected <code>airInCloA.ports[1]</code> to <code>AClo.ports[2]</code> so that supply air enters the closet volume.<br/>
         This is for
-        <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+        <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
         </li>
         <li>
         December 07, 2016, by Thierry S. Nouidui:<br/>

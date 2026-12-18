@@ -114,7 +114,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>m_flow_nominal[4]</code> to <code>m2_flow_wse_nominal</code> for the waterside economizer isolation valve.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 26, 2021, by Kathryn Hinkelman:<br/>

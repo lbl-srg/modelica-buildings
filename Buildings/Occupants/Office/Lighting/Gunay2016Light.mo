@@ -116,7 +116,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected discrete event logic so arrival switching uses <code>pArriv</code> even when coinciding with <code>sampleTrigger</code> and lights switch off immediately upon departure.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>

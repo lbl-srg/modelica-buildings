@@ -205,7 +205,7 @@ will cause the value to be sent to EnergyPlus without any unit conversion.
 December 9, 2026, by Michael Wetter:<br/>
 Changed output <code>y</code> to return <code>u</code> while keeping its sorting dependency on <code>yEP</code>, and converted moist-air mass fraction <code>u</code> to dry-air humidity ratio when <code>unit</code> equals <code>HumidityAbsolute</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 18, 2021, by Michael Wetter:<br/>

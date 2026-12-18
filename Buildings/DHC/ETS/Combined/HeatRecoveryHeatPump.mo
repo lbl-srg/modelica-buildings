@@ -1252,7 +1252,7 @@ Resilient cooling through geothermal district energy system</a>.<br/>
 December 9, 2026, by Michael Wetter:<br/>
 Guarded direct chilled water connection across <code>WSE</code> with <code>not have_WSE</code>, gated <code>hex.on</code> with tank charging demand, added <code>WSE.PPum</code> to <code>totPPum</code>, propagated <code>dTOffSetHea</code> and <code>dTOffSetCoo</code> to buffer tanks, and corrected <code>junChiWat.m_flow_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 14, 2025, by Michael Wetter:<br/>

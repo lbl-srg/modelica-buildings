@@ -307,7 +307,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Computed <code>theMixVal.yMixSet</code> from the instantaneous temperature difference <code>THotWatSupSet - TColWat</code> and set domestic nominal mass flow rates on <code>dcwSpl</code> and <code>dHFlow</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 5, 2025, by Michael Wetter:<br/>

@@ -497,7 +497,7 @@ should be provided by designer.
 </p>
 <h4>Zone ventilation set points</h4>
 <p>
-According to Section 3.1.1.2.b of Guideline 36, 
+According to Section 3.1.1.2.b of Guideline 36,
 </p>
 <ul>
 <li>
@@ -646,7 +646,7 @@ sensor on <code>VOccZonMin_flow</code>, enabled <code>zonOccMin2</code> when
 <code>have_CO2Sen</code> is true with default terminal unit flags, and bounded the
 parallel-fan CO2 reset upper airflow limit from below by <code>VMin_flow</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 22, 2022, by Jianjun Hu:<br/>

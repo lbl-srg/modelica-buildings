@@ -175,7 +175,7 @@ Dissertation. University of California at Berkeley. 2004.
 December 9, 2026, by Michael Wetter:<br/>
 Bounded <code>cos(zen)</code> and input solar irradiances from below by zero when computing <code>HGloHor</code> and <code>HDifHor</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>

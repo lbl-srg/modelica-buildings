@@ -21,7 +21,7 @@ XCha = 0.076e-003 // Characteristic reactance [Ohm/m]
 December 9, 2026, by Michael Wetter:<br/>
 Corrected exponent notation of <code>RCha</code> in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 24, 2014, by Marco Bonvini:<br/>

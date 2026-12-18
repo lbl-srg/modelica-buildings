@@ -17,7 +17,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Set lower bound on <code>delta</code> to <code>Modelica.Constants.eps</code> and added assertion to prevent division by zero.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 29, 2013, by Marcus Fuchs:<br/>

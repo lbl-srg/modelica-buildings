@@ -84,7 +84,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected default value of <code>Td</code> to have consistent time units and slew-rate scaling.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 27, 2022, by Jianjun Hu:<br/>

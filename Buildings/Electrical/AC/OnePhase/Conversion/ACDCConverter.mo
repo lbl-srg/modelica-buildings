@@ -156,7 +156,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Used total DC active power <code>sum(P_p)</code> in the active power balance and
 set AC reactive power <code>P_n[2]</code> to zero.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 23, 2026, by Michael Wetter:<br/>

@@ -1652,7 +1652,7 @@ Propagated <code>energyDynamics</code> to <code>tan</code>, <code>use_strokeTime
 to <code>valBypTan</code> and <code>valConWatEvaMix</code>, and <code>use_riseTime</code>
 to <code>pumConWatCoo</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>

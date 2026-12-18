@@ -372,7 +372,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected upper summation index of <code>RNod</code> in initial state temperatures <code>T</code> when <code>stateAtSurface_a</code> is <code>true</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 27, 2019, by Michael Wetter:<br/>

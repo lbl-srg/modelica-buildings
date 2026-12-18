@@ -273,7 +273,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Defaulted <code>azi</code> to <code>conPar.azi</code> and propagated <code>azi</code> to <code>ove</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>

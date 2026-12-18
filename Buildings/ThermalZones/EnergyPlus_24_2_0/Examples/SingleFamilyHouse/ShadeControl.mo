@@ -270,7 +270,7 @@ Connected infiltration branches <code>res1</code> to matching thermal zones
 <code>zonWes</code>, <code>zonEas</code>, and <code>zonNor</code>, and updated the lower
 temperature threshold in the documentation to match <code>shaT.TLow</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 11, 2020, by Michael Wetter:<br/>

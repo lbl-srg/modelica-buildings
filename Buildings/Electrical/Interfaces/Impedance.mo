@@ -195,7 +195,7 @@ Computed active power <code>P</code> from terminal voltage and current via
 <code>prescribedPower = false</code> and asserted positive capacitance when
 <code>inductive = false</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 15, 2014, by Marco Bonvini:<br/>

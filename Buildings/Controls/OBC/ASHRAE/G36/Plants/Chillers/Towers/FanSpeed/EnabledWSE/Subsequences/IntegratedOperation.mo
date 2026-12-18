@@ -304,8 +304,8 @@ annotation (
           extent={{-160,-160},{160,160}})),
 Documentation(info="<html>
 <p>
-Block that outputs cooling tower fan speed <code>ySpeSet</code> when both waterside 
-economizer and chillers are enabled, i.e., integrated operation. This is implemented 
+Block that outputs cooling tower fan speed <code>ySpeSet</code> when both waterside
+economizer and chillers are enabled, i.e., integrated operation. This is implemented
 according to ASHRAE Guideline 36-2021, section 5.20.12.2, item c.1.
 </p>
 <p>
@@ -325,8 +325,8 @@ Bias the loop to launch from 100% output.
 </li>
 <li>
 When starting integrated operation after previously operating with only the waterside
-economizer, hold the tower maximum speed at 100% for 10 minutes (<code>intModTim</code>) 
-to give the chiller time to get up to speed and produce at least the minimum cycling 
+economizer, hold the tower maximum speed at 100% for 10 minutes (<code>intModTim</code>)
+to give the chiller time to get up to speed and produce at least the minimum cycling
 load, then enable the loop.
 </li>
 </ol>
@@ -336,7 +336,7 @@ load, then enable the loop.
 December 9, 2026, by Michael Wetter:<br/>
 Triggered the maximum-speed hold latch <code>lat</code> only upon transition from WSE-only mode to integrated operation and cleared <code>lat</code> when leaving integrated operation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>

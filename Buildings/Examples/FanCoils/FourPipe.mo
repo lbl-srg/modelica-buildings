@@ -699,7 +699,7 @@ The room height is <i>2.74</i> meters.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected exterior wall and window azimuth of <code>MixedAir</code> from north to south.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 20, 2025, by Karthik Devaprasad:<br/>

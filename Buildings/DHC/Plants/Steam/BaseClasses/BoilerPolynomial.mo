@@ -304,7 +304,7 @@ Energy Systems (OSMSES 2022)</i>, Aachen, German, April 4-5, 2022.
 December 9, 2026, by Michael Wetter:<br/>
 Evaluated the temperature-dependent efficiency curve using <code>vol.T</code> instead of the saturation temperature at <code>port_a.p</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 15, 2023, by Kathryn Hinkelman:<br/>

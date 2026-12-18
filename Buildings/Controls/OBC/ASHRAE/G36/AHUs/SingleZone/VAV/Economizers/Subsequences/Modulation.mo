@@ -311,7 +311,7 @@ the damper positions are set to the minimum outdoor air damper position limits.
 </p>
 <p>
 The figures below show the input-output structure and an economizer damper
-modulation sequence assuming a well configured controller. 
+modulation sequence assuming a well configured controller.
 </p>
 <p>
 Control diagram:
@@ -334,7 +334,7 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/SingleZ
 December 9, 2026, by Michael Wetter:<br/>
 Regularized <code>uMax</code> in <code>retDamMaxLimSig</code> and added <code>assMes</code> to prevent division by zero in <code>Line</code> blocks when <code>uMin</code> equals <code>uMax</code> or when <code>uMax</code> equals 1 with <code>have_heaCoi</code> enabled.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 29, 2019, by Kun Zhang:<br/>

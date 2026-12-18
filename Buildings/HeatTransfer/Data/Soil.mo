@@ -90,7 +90,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Updated mass density <code>d</code> and specific heat capacity <code>c</code> for <code>Granite</code>, <code>Basalt</code>, <code>Marble</code>, and <code>Sandstone</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 9, 2011, by Michael Wetter:<br/>

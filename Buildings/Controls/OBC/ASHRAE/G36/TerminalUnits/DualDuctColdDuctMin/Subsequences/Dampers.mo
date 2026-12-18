@@ -624,7 +624,7 @@ When the zone state is heating (<code>uHea &gt; 0</code>), then the heating loop
 <code>VHotDucDis_flow_Set</code> from zero to
 heating maximum setpoint <code>VActHeaMax_flow</code>. The heating damper shall be
 modulated by a control loop to maintain the measured heating airflow
-<code>VHotDucDis_flow</code> at setpoint. 
+<code>VHotDucDis_flow</code> at setpoint.
 The cooling airflow setpoint shall be the minimum setpoint <code>VActMin_flow</code>.
 The cooling damper shall be controlled to maintain the set point.
 <ul>
@@ -661,7 +661,7 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/TerminalUnit
 December 9, 2026, by Michael Wetter:<br/>
 Negated <code>or2.y</code> before <code>or1.u2</code> so the heating damper modulates during heating state and closes during deadband state. Set <code>VHotDucDis_flow_Set</code> to zero in <code>swi2</code> when <code>THotSup</code> is below <code>TZon</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>

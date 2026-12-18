@@ -200,7 +200,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Guarded <code>vAB</code> and <code>vBA</code> against division by zero when <code>A</code> is zero, corrected factor <i>1/3</i> in <code>m_flow_turbulent</code>, and corrected interpolation equation in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>

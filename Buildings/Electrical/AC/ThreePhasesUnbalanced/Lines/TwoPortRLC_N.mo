@@ -256,7 +256,7 @@ composite conditional <code>heatPort</code> declaration, propagated
 <code>T</code> to each conductor, and set initial neutral capacitor voltage
 <code>Vc_start</code> to zero.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 5, 2023, by Michael Wetter:<br/>

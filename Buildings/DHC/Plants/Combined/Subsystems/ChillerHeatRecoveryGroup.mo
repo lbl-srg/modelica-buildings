@@ -776,7 +776,7 @@ with the above simplification.
 December 9, 2026, by Michael Wetter:<br/>
 Used <code>mChiWatUni_flow_nominal</code> in the initial equation for <code>TCasHeaLvg_nominal</code> and evaluated <code>COPCasHea_nominal</code> at <code>TCasHeaLvg_nominal</code> instead of <code>TCasCooLvg_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>

@@ -296,7 +296,7 @@ Otherwise, V5 is off.
 December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>use_strokeTime</code> to <code>pum</code> and set <code>m_flow_nominal[3]</code> to <code>m1_flow_wse_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 26, 2021, by Kathryn Hinkelman:<br/>

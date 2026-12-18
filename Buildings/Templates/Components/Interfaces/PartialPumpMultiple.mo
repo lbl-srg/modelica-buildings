@@ -80,7 +80,7 @@ both headered pumps and dedicated pumps.
 December 9, 2026, by Michael Wetter:<br/>
 Changed flow bound on <code>ports_b.m_flow</code> from <code>min=0</code> to <code>max=0</code> when <code>allowFlowReversal</code> is false.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 28, 2023, by Antoine Gautier:<br/>

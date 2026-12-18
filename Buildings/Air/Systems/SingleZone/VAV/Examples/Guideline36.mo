@@ -165,7 +165,7 @@ with ASHRAE Guideline 36 control sequence.
 December 9, 2026, by Michael Wetter:<br/>
 Updated <code>VOutDes_flow</code>, <code>outDamDesFloMinSpe</code>, <code>outDamDesFloMaxSpe</code>, and <code>supFanSpe_max</code> in <code>con</code> to match the heating outdoor airflow requirement and maximum cooling fan speed.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 24, 2022, by Jianjun Hu:<br/>

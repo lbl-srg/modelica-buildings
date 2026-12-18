@@ -864,7 +864,7 @@ Corrected <code>shaRad.absIR_glass</code> to use shade infrared absorptivity and
 aligned <code>is_floorConPar_a</code> and <code>is_floorConPar_b</code> with
 partition surface tilts.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 11, 2022, by Michael Wetter:<br/>

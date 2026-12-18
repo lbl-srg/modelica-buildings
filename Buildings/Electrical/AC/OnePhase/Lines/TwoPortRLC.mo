@@ -97,7 +97,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Set <code>Ic = zeros(2)</code> when <code>C &lt;= 0</code> to avoid a singular
 equation system at zero series impedance.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 8, 2016, by Michael Wetter:<br/>

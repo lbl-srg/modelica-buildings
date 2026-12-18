@@ -84,7 +84,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Passed <code>2*R</code> and <code>0.5*C</code> to <code>lineRC</code> to
 account for both positive and negative DC conductors.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 5, 2026, by Michael Wetter:<br/>

@@ -1021,7 +1021,7 @@ Bounded the series fan airflow setpoint <code>VFan_flow_Set</code> from below by
 <code>VPri_flow_Set</code> in all active states and removed the unimplemented option 4
 from the description of <code>oveFloSet</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 3, 2026, by Jianjun Hu:<br/>

@@ -58,7 +58,7 @@ If <code>k=0</code>, the block reduces to <code>y=0</code>.
 December 9, 2026, by Michael Wetter:<br/>
 Used <code>T_nonZero</code> instead of <code>T</code> in the initial equation for state <code>x</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 20, 2022, by Michael Wetter:<br/>

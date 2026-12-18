@@ -131,7 +131,7 @@ actual active power <code>P</code>, enabled <code>V_nominal</code> in the
 parameter dialog for <code>InitMode.linearized</code> with a positive voltage
 assertion, and added numerical tolerance on the lower bound of <code>y</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 14, 2024, by Michael Wetter:<br/>

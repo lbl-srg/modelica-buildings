@@ -112,7 +112,7 @@ In addition, a deadband and waiting time is used to avoid frequent switching.
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>quantity</code> attribute of input <code>dT</code> to <code>TemperatureDifference</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 12, 2017 by Yangyang Fu:<br/>

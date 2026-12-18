@@ -116,7 +116,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>m_flow_nominal</code> of water temperature sensors <code>temSenWat1</code> and <code>temSenWat2</code> to <code>m1_flow_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 10, 2017 by Yangyang Fu:<br/>

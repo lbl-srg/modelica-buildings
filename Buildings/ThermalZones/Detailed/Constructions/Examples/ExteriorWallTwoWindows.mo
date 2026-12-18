@@ -308,7 +308,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>AWin</code> to <code>intShaCon</code>, <code>AGla</code> to <code>indRad</code>, and <code>fFra</code> to <code>conPar</code>.
 Corrected array connection of <code>QAbsSha.y</code> and added shade control connections to <code>intShaRad.u</code> and <code>intShaCon.uSha</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>

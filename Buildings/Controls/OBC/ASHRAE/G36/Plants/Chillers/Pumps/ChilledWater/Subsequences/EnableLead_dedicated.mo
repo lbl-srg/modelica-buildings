@@ -166,12 +166,12 @@ annotation (
   Documentation(info="<html>
 <p>
 Block that enables and disables the leading primary chilled water pump, for plants
-with dedicated primary chilled water pumps and parallel chillers, 
+with dedicated primary chilled water pumps and parallel chillers,
 according to ASHRAE Guideline 36-2021, section 5.20.6.6.
 </p>
 <p>
 The lead primary chilled water pump should be enabled when the plant is enabled
-(<code>uPla</code> = true). It should be disabled when the lead 
+(<code>uPla</code> = true). It should be disabled when the lead
 chiller is disabled (<code>uLeaChiEna</code> = false) and either the lead chiller
 has been proven off (<code>uLeaChiSta</code> = false) for 3 minutes or is not
 requesting chilled water flow (<code>uLeaChiWatReq</code> = false).
@@ -182,7 +182,7 @@ requesting chilled water flow (<code>uLeaChiWatReq</code> = false).
 December 9, 2026, by Michael Wetter:<br/>
 Updated set and clear logic of <code>leaPumSta</code> so the lead pump re-enables when <code>uLeaChiEna</code> cycles on while <code>uPla</code> is <code>true</code> and disables whenever <code>uPla</code> becomes <code>false</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

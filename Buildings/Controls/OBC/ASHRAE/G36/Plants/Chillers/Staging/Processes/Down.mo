@@ -985,7 +985,7 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.MinimumFlowBypass.FlowSetpoint
 December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>chiIsoValTyp</code> to <code>dowSta</code> and <code>disChiIsoVal</code>, connected <code>u1ChiWatIsoValOpe</code> and <code>u1ChiWatIsoValClo</code> to <code>dowSta</code>, and held the disabled chiller isolation valve open while <code>uChiWatReq</code> is true.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 23, 2019, by Jianjun Hu:<br/>

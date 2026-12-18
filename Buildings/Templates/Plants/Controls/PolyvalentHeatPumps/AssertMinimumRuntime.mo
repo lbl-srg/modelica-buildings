@@ -239,7 +239,7 @@ annotation(defaultComponentName="assMinRunTimPhp",
     December 9, 2026, by Michael Wetter:<br/>
     Replaced <code>TrueFalseHold</code> comparison with timer and latch logic so initial startup within <code>dt_min</code> does not trigger a false minimum off-time warning and consecutive short cycles are detected.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />

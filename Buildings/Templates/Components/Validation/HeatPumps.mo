@@ -624,7 +624,7 @@ annotation(Diagram(coordinateSystem(extent={{-200,-220},{200,220}}, grid={2,2}))
     December 9, 2026, by Michael Wetter:<br/>
     Shifted <code>startTime</code> of <code>TSouHea</code> and <code>TSouCoo</code> into the simulation time window.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     August 21, 2025, by Antoine Gautier:<br />

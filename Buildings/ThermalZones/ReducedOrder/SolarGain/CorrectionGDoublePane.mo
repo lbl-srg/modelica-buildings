@@ -138,7 +138,7 @@ equation
   Clamped the direct-beam incidence angle to <code>[0, Modelica.Constants.pi/2]</code> and <code>Ta_dir</code> to <code>[0, 1]</code>, and replaced the underflowing <code>10^(-20)</code> offset in <code>XN2_dir</code> with <code>10*Modelica.Constants.eps</code>.
   Changed <code>XN2_diff</code>, <code>XN2_dir</code>, <code>CorG_diff</code>, <code>CorG_gr</code>, and <code>CorG_dir</code> to dimensionless <code>Real</code> quantities with <code>min=0</code>.<br/>
   This is for
-  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
   February 7, 2025, by Jelger Jansen:<br/>

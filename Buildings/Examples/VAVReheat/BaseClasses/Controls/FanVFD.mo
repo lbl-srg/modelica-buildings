@@ -78,7 +78,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Converted <code>controllerType</code> to the CDL enumeration type and propagated
 <code>y_start</code> and <code>r_N_min</code> to <code>con.xi_start</code> and <code>con.y_reset</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 2, 2021, by Michael Wetter:<br/>

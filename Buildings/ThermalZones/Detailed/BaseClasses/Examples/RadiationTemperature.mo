@@ -132,7 +132,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Enabled <code>haveInteriorShade</code> in <code>datConExtWin</code> to match
 <code>radTem.haveShade</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

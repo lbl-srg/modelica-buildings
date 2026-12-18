@@ -177,7 +177,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Guarded <code>rh_per</code> against negative values when <code>Xi[iWat]</code> is slightly negative within solver tolerance.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 29, 2026, by Michael Wetter:<br/>

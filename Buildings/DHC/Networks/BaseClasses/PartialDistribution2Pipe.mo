@@ -187,7 +187,7 @@ Optionally the heat flow rate transferred to each connected load can be output.
 December 9, 2026, by Michael Wetter:<br/>
 Guarded default <code>mEnd_flow_nominal</code> against zero for radial networks and added assertion checking <code>mDis_flow_nominal &gt;= sum(mCon_flow_nominal)</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>

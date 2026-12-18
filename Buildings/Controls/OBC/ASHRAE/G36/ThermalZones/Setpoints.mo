@@ -1410,7 +1410,7 @@ Corrected setpoint limit hierarchy, unoccupied setpoint bounds, demand-limit
 local adjustment freezing and initialization, local heating adjustment mode gating,
 and occupancy sensor unpopulated setback timing.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 3, 2020, by Jianjun Hu:<br/>

@@ -148,7 +148,7 @@ around the setpoint.
 December 9, 2026, by Michael Wetter:<br/>
 Assigned <code>dp2_nominal</code> to <code>heaExc</code> instead of <code>val2</code> when <code>use_controller</code> is <code>true</code>, and propagated <code>dpThrWayVal_nominal</code> to <code>heaExc.dpValve_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 9, 2021, by Kathryn Hinkelman:<br/>

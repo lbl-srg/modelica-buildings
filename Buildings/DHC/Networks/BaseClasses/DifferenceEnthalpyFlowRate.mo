@@ -198,7 +198,7 @@ instance the gaseous and liquid state of the same substance.
 December 9, 2026, by Michael Wetter:<br/>
 Propagated parameter <code>m_flow_small</code> to <code>senEntFlo1</code> and <code>senEntFlo2</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 8, 2020, by Antoine Gautier:<br/>

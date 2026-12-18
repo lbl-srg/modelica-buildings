@@ -58,7 +58,7 @@ In US, a typical value <i>480</i> Volts.
 December 9, 2026, by Michael Wetter:<br/>
 Replaced <code>sqrt</code> with regularized square root for <code>P.apparent</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 31, 2016, by Michael Wetter:<br/>

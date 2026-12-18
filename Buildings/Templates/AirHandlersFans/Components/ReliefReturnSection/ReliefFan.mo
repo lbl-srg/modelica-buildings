@@ -61,7 +61,7 @@ and a relief fan with an actuated relief damper (two-position).
 December 9, 2026, by Michael Wetter:<br/>
 Corrected component name to <code>fanRel</code> in <code>choices</code> annotation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"), Icon(graphics={

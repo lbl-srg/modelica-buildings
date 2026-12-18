@@ -98,7 +98,7 @@ The details about how to switch among different cooling modes are shown as:
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>m_flow_nominal[3]</code>, <code>m_flow_nominal[4]</code>, and <code>m_flow_nominal[6]</code> to waterside economizer nominal flow rates, and propagated <code>Medium2</code> initialization and steady-state settings to <code>jun3</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 27, 2023, by Michael Wetter:<br/>

@@ -444,7 +444,7 @@ implementation is according to Section 5.5.5 and 5.5.7 of ASHRAE Guideline 36 (G
 </p>
 <ol>
 <li>
-When the zone state (<code>uZonSta</code>) is cooling, the cooling-loop output 
+When the zone state (<code>uZonSta</code>) is cooling, the cooling-loop output
 (<code>uCoo</code>) shall be mapped to the active airflow setpoint from the
 minimum (<code>VActMin_flow</code>) to the cooling maximum airflow setpoints
 (<code>VActCooMax_flow</code>).
@@ -505,7 +505,7 @@ when <code>oveDamPos</code> equals to 2, force the damper to full open by settin
 December 9, 2026, by Michael Wetter:<br/>
 Commanded damper position <code>yDam</code> to <code>0</code> when AHU supply fan status <code>u1Fan</code> is <code>false</code> and no damper override is active.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 24, 2023, by Jianjun Hu:<br/>

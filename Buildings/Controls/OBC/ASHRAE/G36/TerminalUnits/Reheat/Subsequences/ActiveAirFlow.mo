@@ -347,7 +347,7 @@ of ASHRAE Guideline 36, May 2020.
 December 9, 2026, by Michael Wetter:<br/>
 Added freeze protection mode to set active heating airflow setpoints <code>VActHeaMin_flow</code> and <code>VActHeaMax_flow</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

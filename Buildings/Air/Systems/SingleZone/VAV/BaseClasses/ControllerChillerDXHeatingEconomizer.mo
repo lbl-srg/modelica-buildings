@@ -319,7 +319,7 @@ equation
   Icon(graphics={Line(points={{-100,-100},{0,2},{-100,100}}, color=
               {0,0,0})}), Documentation(info="<html>
 <p>
-This is a controller for the single-zone VAV system with an economizer, a 
+This is a controller for the single-zone VAV system with an economizer, a
 heating coil and a cooling coil.
 </p>
 </html>", revisions="<html>
@@ -328,7 +328,7 @@ heating coil and a cooling coil.
 December 9, 2026, by Michael Wetter:<br/>
 Added switch <code>swiHea</code> so that <code>yHea</code> is zero whenever the supply fan is off.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 28, 2024, by David Blum:<br/>

@@ -34,7 +34,7 @@ Pane <code>1</code> is facing the outside and pane <code>N</code> is facing the 
 December 9, 2026, by Michael Wetter:<br/>
 Used air-side shade transmittance <code>traRefShaDev[1, 1]</code> instead of glass-side transmittance <code>traIntShaDev</code> for interior irradiation entering the shade-glass gap.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 7, 2015, by Michael Wetter:<br/>

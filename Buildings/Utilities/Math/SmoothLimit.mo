@@ -39,7 +39,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Added parameter bounds and assertions on <code>deltaX</code>, <code>lower</code>, and <code>upper</code>, and clarified bounds in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 12, 2015, by Filip Jorissen:<br/>

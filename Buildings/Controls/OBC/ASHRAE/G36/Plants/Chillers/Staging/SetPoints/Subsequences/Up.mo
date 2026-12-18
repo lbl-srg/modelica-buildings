@@ -372,7 +372,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Gated the stage-up output <code>y</code> with <code>uPla</code> and evaluated current-stage unavailability only when <code>u &gt; 0</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 15, 2020, by Milica Grahovac:<br/>

@@ -528,7 +528,7 @@ Buildings.Examples.ChillerPlant.Guideline36.ClosedLoop</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Replaced air density with water density in nominal volumetric flow rate of <code>conWatPum1</code>, <code>conWatPum2</code>, <code>chiWatPum1</code>, and <code>chiWatPum2</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 28, 2026, by Jianjun Hu:<br/>

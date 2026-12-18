@@ -86,7 +86,7 @@ Proc. of the 7th Modelica Conference, Bielefeld, Germany, March 2008.
 December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>definiteReference</code> to all three phase voltage sources.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 26, 2016, by Michael Wetter:<br/>

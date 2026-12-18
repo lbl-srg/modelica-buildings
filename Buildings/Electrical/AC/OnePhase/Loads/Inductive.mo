@@ -213,7 +213,7 @@ Avoided artificial division by zero at <code>pf = 0</code> in
 <code>FixedZ_dynamic</code> mode, asserted valid dynamic parameters, and
 corrected current sign conventions in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 8, 2016, by Michael Wetter:<br/>

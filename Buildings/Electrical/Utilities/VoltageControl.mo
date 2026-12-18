@@ -63,7 +63,7 @@ polarity, added positive lower bounds on <code>V_nominal</code>,
 <code>tDelay</code>, and <code>T</code>, and clarified overvoltage behavior in
 documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 10, 2014, by Marco Bonvini:<br/>

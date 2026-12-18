@@ -1095,7 +1095,7 @@ annotation(defaultComponentName="pumPri",
     December 9, 2026, by Michael Wetter:<br/>
     Corrected <code>m_flow</code> bounds on outlet ports <code>ports_bHeaWat</code>, <code>ports_bChiWat</code>, <code>ports_bChiWatSupShc</code>, and <code>ports_bHeaWatSupShc</code> when <code>allowFlowReversal</code> is false.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />

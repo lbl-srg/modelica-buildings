@@ -44,7 +44,7 @@ Buildings.Media.Refrigerants.R410A.specificVolumeVap_pT</a>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected sign of temperature derivative term in <code>dv</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 30, 2016, by Massimo Cimmino:<br/>

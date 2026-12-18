@@ -30,7 +30,7 @@ Amp  = 250         // Ampacity [A]
 December 9, 2026, by Michael Wetter:<br/>
 Corrected wire gauge label in documentation from AWG 2/0 to AWG 3/0.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 24, 2014, by Marco Bonvini:<br/>

@@ -41,7 +41,7 @@ heating and no cooling.
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>vent.table</code> to 1700 m3/h because <code>density.d</code> already accounts for site barometric pressure, and configured <code>res</code> for the night-ventilation flow rate.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 12, 2022, by Jianjun Hu:<br/>

@@ -639,7 +639,7 @@ for more descriptions.
 December 9, 2026, by Michael Wetter:<br/>
 Gated <code>lat2</code> with <code>uStaDow</code> and cleared <code>lat2</code> when <code>uStaDow</code> is false so demand reduction is not bypassed at stage-down start.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 19, 2019, by Jianjun Hu:<br/>

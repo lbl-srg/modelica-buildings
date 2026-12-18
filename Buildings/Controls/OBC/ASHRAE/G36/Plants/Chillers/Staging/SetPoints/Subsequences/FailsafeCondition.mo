@@ -222,7 +222,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>delayOnInit=true</code> on <code>truDel</code>, <code>truDel1</code>, and <code>truDel2</code> so the failsafe delay is enforced at initialization.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 21, 2019, by Milica Grahovac:<br/>

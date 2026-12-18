@@ -130,7 +130,7 @@ This example demonstrates that the temperature at port_b2 is controlled by setti
 December 9, 2026, by Michael Wetter:<br/>
 Replaced prescribed mass flow sources <code>sou1</code> and <code>sou2</code> with pressure boundaries to avoid forcing flow through closed valves, and raised <code>TSet.k</code> into the controllable range.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 11, 2017, by Michael Wetter:<br/>

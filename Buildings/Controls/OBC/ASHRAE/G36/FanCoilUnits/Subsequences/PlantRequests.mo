@@ -646,7 +646,7 @@ send 0 requests.
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>chiWatRes3.y</code> and <code>hotWatRes3.y</code> directly to <code>yChiWatResReq</code> and <code>yHotWatResReq</code> instead of suppressing requests via <code>mulIntCoo</code> and <code>mulIntHea</code>, gated temperature-deviation reset requests on active coil valves via <code>cooAct</code> and <code>heaAct</code>, regularized <code>hysFanCoo</code> and <code>hysFanHea</code> bounds, and updated connector names in the documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 6, 2022, by Karthik Devaprasad:<br/>

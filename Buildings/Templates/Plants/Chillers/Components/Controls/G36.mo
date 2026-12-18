@@ -470,7 +470,7 @@ annotation(Documentation(
     December 9, 2026, by Michael Wetter:<br/>
     Connected <code>ctl.y1ChiWatIsoVal</code> to <code>busValChiWatChiIso.y1</code>, propagated <code>have_towIsoValEndSwi</code> and <code>dat.yPumChiWatEco_nominal</code> to <code>ctl</code>, enabled <code>ctl.yTowCelIsoVal</code> when only outlet tower isolation valves are selected, and set meter units on <code>watLevMin</code>, <code>watLevMax</code>, and <code>RFE_watLev.y</code>.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />

@@ -295,7 +295,7 @@ Dissertation. University of California at Berkeley. 2004.
 December 9, 2026, by Michael Wetter:<br/>
 Multiplied back-reflected direct solar radiation on exterior shades by <code>radDat.traRefShaDev[1, 1]</code>, and excluded hemispherical values from the angular interpolation arrays.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 22, 2016, by Michael Wetter:<br/>

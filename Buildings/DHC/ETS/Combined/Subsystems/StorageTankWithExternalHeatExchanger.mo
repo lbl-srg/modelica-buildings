@@ -234,7 +234,7 @@ Buildings.DHC.ETS.Combined.Subsystems.HeatPumpDHWTank</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected swapped pressure drops <code>dp1_nominal</code> and <code>dp2_nominal</code> in <code>hex</code>, and propagated controller parameters <code>k</code> and <code>Ti</code> to <code>conPum</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 5, 2023, by Michael Wetter:<br/>

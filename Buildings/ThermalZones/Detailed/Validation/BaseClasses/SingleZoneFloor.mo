@@ -370,7 +370,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected internal heat gain matrix <code>gai.K</code> to match the five-zone floor model
 and set <code>replicator.nout</code> to <code>4</code> to match <code>flo.nConExtWin</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 3, 2026, by Michael Wetter:<br/>

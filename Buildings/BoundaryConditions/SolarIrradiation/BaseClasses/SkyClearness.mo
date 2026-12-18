@@ -69,7 +69,7 @@ is such that the regularization is usually not triggered.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected description string of input connector <code>HDirNor</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 4, 2024, by Michael Wetter:<br/>

@@ -139,7 +139,7 @@ modifying the constant <code>seed</code>.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected convergence check in <code>while</code> loop to stop when either <code>relTol</code> or <code>absTol</code> is satisfied, and bounded initial centroid sampling while avoiding unscaled comparison of squared distances against <code>Modelica.Constants.eps</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 15, 2026, by Michael Wetter:<br/>

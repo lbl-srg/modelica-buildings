@@ -260,7 +260,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Forced <code>yHeaCoi</code> and <code>yCooCoi</code> to zero when <code>u1SupFan</code> is <code>false</code>, and set <code>y_reset</code> of <code>conTSup</code> to the midpoint between <code>uHea_max</code> and <code>uCoo_min</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

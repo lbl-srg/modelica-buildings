@@ -346,7 +346,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected sky view factor <code>vieFacSky</code> in <code>conExtWin</code> and
 <code>skyRadExcWin</code> to use <code>0.5*(1 + cos(til))</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 9, 2021, by Michael Wetter:<br/>

@@ -147,7 +147,7 @@ This example demonstrates how the chiller parallel can operate under different p
 December 9, 2026, by Michael Wetter:<br/>
 Corrected swapped condenser and evaporator nominal mass flow rates <code>m1_flow_nominal</code> and <code>m2_flow_nominal</code> in <code>chiPar</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 13, 2021, by Michael Wetter:<br/>

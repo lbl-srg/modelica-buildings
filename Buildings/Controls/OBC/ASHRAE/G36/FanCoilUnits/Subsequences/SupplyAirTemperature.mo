@@ -449,24 +449,24 @@ equation
   Documentation(info="<html>
 <p>
 Block that outputs the supply air temperature setpoint, as well as the control signals
-for the cooling and heating coils in a fan coil unit system. 
+for the cooling and heating coils in a fan coil unit system.
 The implemented sequence is based on ASHRAE Guideline 36, 2021, Part 5.22.4.
 </p>
-<p>The supply air temperature 
-<code>TSupSet</code> is varied from the zone cooling setpoint temperature 
-<code>TZonCooSet</code> to the minimum supply air temperature for cooling 
-<code>TSupSet_min</code>, when the cooling loop signal 
-<code>uCoo</code> varies from the minimum limit 
-<code>uCoo_min</code> to the maximum limit 
-<code>uCoo_max</code>. 
-Similarly, <code>TSupSet</code> is varied from the zone heating setpoint temperature 
-<code>TZonHeaSet</code> to the maximum supply air temperature for heating 
-<code>TSupSet_max</code>, when the heating loop signal 
-<code>uHea</code> varies from the minimum limit 
-<code>uHea_min</code> to the maximum limit 
-<code>uHea_max</code>. The setpoint in deadband mode is equal to the current 
-measured supply air temperature <code>TAirSup</code>. 
-<code>yCooCoi</code> and <code>yHeaCoi</code> are set to zero when the fan proven on signal 
+<p>The supply air temperature
+<code>TSupSet</code> is varied from the zone cooling setpoint temperature
+<code>TZonCooSet</code> to the minimum supply air temperature for cooling
+<code>TSupSet_min</code>, when the cooling loop signal
+<code>uCoo</code> varies from the minimum limit
+<code>uCoo_min</code> to the maximum limit
+<code>uCoo_max</code>.
+Similarly, <code>TSupSet</code> is varied from the zone heating setpoint temperature
+<code>TZonHeaSet</code> to the maximum supply air temperature for heating
+<code>TSupSet_max</code>, when the heating loop signal
+<code>uHea</code> varies from the minimum limit
+<code>uHea_min</code> to the maximum limit
+<code>uHea_max</code>. The setpoint in deadband mode is equal to the current
+measured supply air temperature <code>TAirSup</code>.
+<code>yCooCoi</code> and <code>yHeaCoi</code> are set to zero when the fan proven on signal
 <code>u1Fan</code> is <code>false</code>. </p>
 <p align=\"center\"><img src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/FanCoilUnits/Subsequences/SupplyAirTemperature.png\"
 alt=\"Supply air temperature setpoint control logic diagram\"/> </p>
@@ -477,7 +477,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected unit of controller gains <code>kCooCoi</code> and <code>kHeaCoi</code> from <code>1</code> to <code>1/K</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 20, 2025, by Karthik Devaprasad:<br/>

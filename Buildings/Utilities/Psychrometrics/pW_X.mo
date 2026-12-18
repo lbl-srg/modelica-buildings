@@ -38,7 +38,7 @@ and the value provided by the input connector is used instead.
 December 9, 2026, by Michael Wetter:<br/>
 Removed upper bound of one on dry-air humidity ratio <code>x_w</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 3, 2014, by Michael Wetter:<br/>

@@ -110,7 +110,7 @@ Buildings.ThermalZones.EnergyPlus_24_2_0.OpaqueConstruction</a> instead.
 December 9, 2026, by Michael Wetter:<br/>
 Removed duplicate declaration of <code>layers</code>, propagated initialization parameters to <code>walCon</code>, and updated documentation of <code>extSurHea</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 21, 2021, by Baptiste Ravache:<br/>

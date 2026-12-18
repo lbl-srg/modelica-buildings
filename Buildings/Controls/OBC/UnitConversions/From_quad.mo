@@ -61,7 +61,7 @@ Converts energy given in quads [quad] to joule [J].
 December 9, 2026, by Michael Wetter:<br/>
 Corrected conversion multiplier <code>k</code> from quads to joule.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 29, 2021, by Michael Wetter:<br/>

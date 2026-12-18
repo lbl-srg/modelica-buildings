@@ -307,7 +307,7 @@ equation
 This model validates the pump head computation algorithm implemented in
 <a href=\"modelica://Buildings.DHC.Loads.BaseClasses.FlowDistribution\">
 Buildings.DHC.Loads.BaseClasses.FlowDistribution</a>
-by comparing that model with an explicit modeling of the distribution 
+by comparing that model with an explicit modeling of the distribution
 network, the distribution pump and the terminal units.
 </p>
 <p>
@@ -320,7 +320,7 @@ as the terminal units modulate the flow rate.
 </li>
 <li>
 Constant Δp (components <code>*CstDp</code>): the pump speed is modulated
-by a PI loop tracking a Δp setpoint at a remote location in the 
+by a PI loop tracking a Δp setpoint at a remote location in the
 circuit, upstream of the last terminal unit.
 </li>
 </ul>
@@ -331,7 +331,7 @@ circuit, upstream of the last terminal unit.
 December 9, 2026, by Michael Wetter:<br/>
 Replaced hardcoded port size <code>5</code> in <code>disCstSpe</code> and its connections with <code>nLoa</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 10, 2026, by Antoine Gautier:<br/>

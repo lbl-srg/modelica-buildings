@@ -120,7 +120,7 @@ to outside conditions on the other side (east and west orientation respectively)
 December 9, 2026, by Michael Wetter:<br/>
 Corrected density scaling between <code>tabDat_m_flow.mMea_flow_nominal</code> and <code>tabDat_V_flow.VMea_flow_nominal</code>, and reversed orientation of <code>tabDat_V_flow</code> so that it regulates inflow from outside.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 2, 2022, by Michael Wetter:<br/>

@@ -67,7 +67,7 @@ where <i>T<sub>Chi_CHWST</sub></i> is chiller chilled water supply temperature, 
 December 9, 2026, by Michael Wetter:<br/>
 Changed type of <code>deaBan</code> to <code>Modelica.Units.SI.TemperatureDifference</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 20, 2011, by Wangda Zuo:<br/>

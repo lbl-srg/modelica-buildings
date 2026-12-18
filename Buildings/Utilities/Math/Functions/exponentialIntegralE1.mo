@@ -38,7 +38,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Reformulated rational approximation for <code>x &ge; 1</code> in terms of
 <code>1/x</code> and <code>exp(-x)</code> to prevent floating-point overflow.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 16, 2018 by Michael Wetter:<br/>

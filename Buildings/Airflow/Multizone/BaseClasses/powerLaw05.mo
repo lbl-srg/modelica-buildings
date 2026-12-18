@@ -81,7 +81,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Changed type of <code>sqrt_dp_turbulent</code> from <code>Modelica.Units.SI.PressureDifference</code> to <code>Real</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>

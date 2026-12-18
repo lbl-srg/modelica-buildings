@@ -162,7 +162,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected current sign conventions and resistive load description in
 documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 29, 2019, by Michael Wetter:<br/>

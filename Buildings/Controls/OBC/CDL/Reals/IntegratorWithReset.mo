@@ -95,7 +95,7 @@ the integrator is reset by setting <i>t<sub>0</sub> = t<sub>r</sub></i> and
 December 9, 2026, by Michael Wetter:<br/>
 Corrected integral equation and reset description for <code>k</code> and <code>y_reset_in</code> in the documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 8, 2023, by Michael Wetter:<br/>

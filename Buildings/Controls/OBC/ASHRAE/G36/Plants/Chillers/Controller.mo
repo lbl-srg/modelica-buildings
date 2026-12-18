@@ -3001,7 +3001,7 @@ corrected <code>staVec</code> step size when <code>have_WSE</code> is false, con
 <code>uChiWatReq</code> and <code>uConWatReq</code> to <code>upProCon</code> and
 <code>dowProCon</code>, and set default <code>yMinFloBypCon</code> to <code>0</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 30, 2021, by Jianjun Hu:<br/>

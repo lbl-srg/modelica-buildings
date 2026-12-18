@@ -15,7 +15,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected swapped description strings of <code>terminal_n</code> and
 <code>terminal_p</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 15, 2014, by Marco Bonvini:<br/>

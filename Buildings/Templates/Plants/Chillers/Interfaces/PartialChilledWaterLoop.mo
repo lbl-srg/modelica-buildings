@@ -555,7 +555,7 @@ annotation(Documentation(
     December 9, 2026, by Michael Wetter:<br/>
     Connected <code>VChiWatByp_flow.y</code> to <code>bus.VChiWatByp_flow</code> and conditionally enabled <code>VChiWatByp_flow</code> when a bypass pipe is present. Connected <code>eco.port_aConWat</code> to <code>inlConChi.ports_b[nChi + 1]</code> and propagated <code>allowFlowReversal</code> to <code>TChiWatPriSup</code> and <code>TChiWatSecRet</code>.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />

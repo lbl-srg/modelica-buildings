@@ -38,7 +38,7 @@ This construction is for the exterior wall of the Case 680.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected specific heat capacity <code>c</code> and mass density <code>d</code> of the fiberglass quilt layer in <code>material[2]</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

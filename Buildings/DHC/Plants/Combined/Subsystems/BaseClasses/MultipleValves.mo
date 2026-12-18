@@ -184,7 +184,7 @@ Propagated <code>p_start</code>, <code>T_start</code>, <code>X_start</code>,
 <code>C_start</code>, and <code>C_nominal</code> to <code>junInl</code> and
 <code>junOut</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 17, 2026, by Michael Wetter:<br/>

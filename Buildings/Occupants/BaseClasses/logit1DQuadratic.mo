@@ -50,7 +50,7 @@ generates the output, which should be a binary variable.
 December 9, 2026, by Michael Wetter:<br/>
 Guarded <code>log10</code> against non-positive <code>x</code> and clamped the probability to <code>[0, 1]</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>

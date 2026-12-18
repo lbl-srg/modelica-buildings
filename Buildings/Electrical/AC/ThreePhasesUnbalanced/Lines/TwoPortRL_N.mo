@@ -211,7 +211,7 @@ Replaced elementary <code>ConditionalHeatPort</code> inheritance with a
 composite conditional <code>heatPort</code> declaration and propagated
 <code>T</code> to each conductor.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 9, 2015, by Marco Bonvini:<br/>

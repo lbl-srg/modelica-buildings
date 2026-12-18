@@ -48,7 +48,7 @@ The temperature <i>T</i> is the temperature of the heat port if <code>useHeatPor
 December 9, 2026, by Michael Wetter:<br/>
 Corrected sign of <code>P_nominal</code> to negative for consumed power.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>November 2, 2024, by Michael Wetter:<br/>
 Changed guarding against division by zero.<br/>

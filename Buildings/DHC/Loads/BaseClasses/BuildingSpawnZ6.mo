@@ -270,7 +270,7 @@ is unconditionned, with a free floating temperature.
 December 9, 2026, by Michael Wetter:<br/>
 Scaled <code>mLoa_flow_nominal</code> by <code>facMulTerUni</code> to match single terminal unit capacities.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 15, 2021, by Michael Wetter:<br/>

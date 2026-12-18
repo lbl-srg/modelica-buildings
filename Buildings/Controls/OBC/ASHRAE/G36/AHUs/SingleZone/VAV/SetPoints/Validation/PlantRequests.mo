@@ -87,7 +87,7 @@ for air handling unit serving single zone.
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>supTemSet1.y</code> to <code>plaReq.TSupHeaEco</code> and updated <code>supTem2</code> for <code>plaReq.TSupCoo</code> so that <code>TSupCoo</code> exceeds <code>TSupHeaEco</code> and hot-water reset requests are exercised.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 6, by Jianjun Hu:<br/>

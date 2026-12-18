@@ -319,7 +319,7 @@ Energy Systems (OSMSES 2022)</i>, Aachen, German, April 4-5, 2022.
 December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>pBoi_start</code> to <code>boi</code>, disabled <code>fixed_p_start</code> for steady-state initialization, and added an assertion disallowing steady-state balances.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 27, 2026, by Michael Wetter:<br/>

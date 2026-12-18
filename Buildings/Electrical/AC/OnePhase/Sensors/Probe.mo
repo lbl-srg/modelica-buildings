@@ -52,7 +52,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Added <code>Evaluate=true</code> on <code>perUnit</code> and asserted positive
 <code>V_nominal</code> when <code>perUnit = true</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 30, 2015, by Michael Wetter:<br/>

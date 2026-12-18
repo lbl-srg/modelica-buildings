@@ -556,7 +556,7 @@ for HVAC Systems. Atlanta, GA.
 December 9, 2026, by Michael Wetter:<br/>
 Tracked lag pump stage-up causes per stage without simultaneous-trigger deadlock, evaluated low differential pressure failsafe stage-up across any sensor via <code>anyLowDp</code>, and corrected the inequality direction of <code>dVOffDow</code> relative to <code>dVOffUp</code> in the documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 31, 2024, by Antoine Gautier:<br/>

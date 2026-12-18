@@ -301,7 +301,7 @@ Set startup threshold of <code>reqStaUp</code> to <code>uHigh</code>, triggered
 <code>samTemSloAve</code> only upon completion of a startup measurement cycle,
 and added the <code>tOptMax</code> cutoff on <code>lat</code> and <code>timRea</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 30, 2021, by Michael Wetter:<br/>

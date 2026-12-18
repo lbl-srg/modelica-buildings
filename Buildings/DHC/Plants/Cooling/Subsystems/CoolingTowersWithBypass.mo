@@ -405,7 +405,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Assigned <code>m_flow_small</code> and <code>m_flow_nominal</code> consistently to <code>cooTowSys</code> and <code>senTCWSup</code>.
 Propagated <code>Td</code> to <code>cooTowSpeCon</code> and mapped <code>controllerType</code> to <code>Buildings.Controls.OBC.CDL.Types.SimpleController</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 2, 2023, by Kathryn Hinkelman:<br/>

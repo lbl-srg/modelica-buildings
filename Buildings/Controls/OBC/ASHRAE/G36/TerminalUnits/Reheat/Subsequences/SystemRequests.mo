@@ -580,7 +580,7 @@ annotation (
   Documentation(info="<html>
 <p>
 This sequence outputs the system reset requests for terminal unit with reheat. The
-implementation is according to the Section 5.6.8 of ASHRAE Guideline 36, May 2020. 
+implementation is according to the Section 5.6.8 of ASHRAE Guideline 36, May 2020.
 </p>
 <h4>Cooling SAT reset requests <code>yZonTemResReq</code></h4>
 <ol>
@@ -665,7 +665,7 @@ If the hot water valve position <code>uVal</code> is less than 95%, send 0 reque
 December 9, 2026, by Michael Wetter:<br/>
 Set hysteresis to <code>0.1</code> on 1-request comparators <code>greThr</code>, <code>greThrDam</code>, and <code>greThr5</code>, removed upstream <code>Sampler</code> blocks, and applied <code>durTimFlo</code> delay to the combined 2-request and 3-request static pressure conditions.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

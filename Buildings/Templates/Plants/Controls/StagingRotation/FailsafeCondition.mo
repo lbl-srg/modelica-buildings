@@ -203,7 +203,7 @@ for a period of <code>dtSec</code> and secondary HW supply temperature
 &lt; setpoint – <code>dT</code> for <code>dtSec</code>.
 </li>
 <li>
-Primary HW supply temperature &lt; setpoint - <code>dT</code> for 
+Primary HW supply temperature &lt; setpoint - <code>dT</code> for
 <code>dtPri</code>.
 </li>
 </ul>
@@ -213,7 +213,7 @@ The failsafe stage up condition evaluates to true if the following is true.
 </p>
 <ul>
 <li>
-Primary HW supply temperature &lt; setpoint - <code>dT</code> for 
+Primary HW supply temperature &lt; setpoint - <code>dT</code> for
 <code>dtPri</code>.
 </li>
 </ul>
@@ -228,7 +228,7 @@ for a period of <code>dtSec</code> and secondary CHW supply temperature
 &gt; setpoint + <code>dT</code> for <code>dtSec</code>.
 </li>
 <li>
-Primary CHW supply temperature &gt; setpoint + <code>dT</code> for 
+Primary CHW supply temperature &gt; setpoint + <code>dT</code> for
 <code>dtPri</code>.
 </li>
 </ul>
@@ -238,7 +238,7 @@ The failsafe stage up condition evaluates to true if the following is true.
 </p>
 <ul>
 <li>
-Primary CHW supply temperature &gt; setpoint + <code>dT</code> for 
+Primary CHW supply temperature &gt; setpoint + <code>dT</code> for
 <code>dtPri</code>.
 </li>
 </ul>
@@ -250,7 +250,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected inequality direction in documentation of secondary CHW supply
 temperature failsafe condition relative to setpoint plus <code>dT</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 31, 2024, by Antoine Gautier:<br/>

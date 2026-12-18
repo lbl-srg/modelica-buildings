@@ -93,7 +93,7 @@ Changed <code>line</code> to <code>TwoPortRLC</code> with conditional capacitanc
 <code>C</code> and passed <code>useHeatPort=true</code>, <code>M=M</code>, and
 <code>T_ref=T_ref</code> directly on <code>line</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 5, 2026, by Michael Wetter:<br/>

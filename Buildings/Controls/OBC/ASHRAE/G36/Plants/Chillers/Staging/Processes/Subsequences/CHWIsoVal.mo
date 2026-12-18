@@ -557,35 +557,35 @@ annotation (
           visible=valTyp == Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Types.Actuator.Modulating)}),
  Documentation(info="<html>
 <p>
-Block updates chiller chilled water isolation valve enabling-disabling status when 
-there is stage change command (<code>uStaPro=true</code>). It will also generate 
+Block updates chiller chilled water isolation valve enabling-disabling status when
+there is stage change command (<code>uStaPro=true</code>). It will also generate
 status to indicate if the valve reset process has finished.
-This development is based on ASHRAE Guideline 36-2021, 
-section 5.20.4.16, item e, and section 5.20.4.17, item c, which specifies when 
+This development is based on ASHRAE Guideline 36-2021,
+section 5.20.4.16, item e, and section 5.20.4.17, item c, which specifies when
 and how the isolation valve should be controlled when it is in the stage changing process.
 </p>
 <ul>
 <li>
-When there is the stage up command (<code>uStaPro=true</code>) and next chiller 
+When there is the stage up command (<code>uStaPro=true</code>) and next chiller
 head pressure control has been enabled (<code>uUpsDevSta=true</code>),
-the chilled water isolation valve of the next enabling chiller indicated 
-by <code>nexChaChi</code> will be enabled. 
+the chilled water isolation valve of the next enabling chiller indicated
+by <code>nexChaChi</code> will be enabled.
 </li>
 <li>
-When there is the stage down command (<code>uStaPro=true</code>) and the disabling chiller 
+When there is the stage down command (<code>uStaPro=true</code>) and the disabling chiller
 (<code>nexChaChi</code>) has been shut off (<code>uUpsDevSta=true</code>),
-the chiller's isolation valve will be disabled. 
+the chiller's isolation valve will be disabled.
 </li>
 </ul>
 <p>
-The valve should open or close slowly. 
-The valve time <code>chaChiWatIsoTim</code> should be determined in the field. 
+The valve should open or close slowly.
+The valve time <code>chaChiWatIsoTim</code> should be determined in the field.
 </p>
 <p>
-This sequence will generate array <code>y1ChiWatIsoVal</code>, which indicates 
-chilled water isolation valve position command. <code>yChaChiWatIsoVal</code> 
+This sequence will generate array <code>y1ChiWatIsoVal</code>, which indicates
+chilled water isolation valve position command. <code>yChaChiWatIsoVal</code>
 will be true when all the enabled valves are fully open and all the disabled valves
-are fully closed. 
+are fully closed.
 </p>
 </html>", revisions="<html>
 <ul>
@@ -593,7 +593,7 @@ are fully closed.
 December 9, 2026, by Michael Wetter:<br/>
 Guarded <code>lin</code> against zero <code>chaChiWatIsoTim</code>, aligned conditional end-switch components with <code>valTyp</code>, and held the target isolation valve at its pre-trigger state until <code>uUpsDevSta</code> becomes true.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 4, 2020, by Jianjun Hu:<br/>

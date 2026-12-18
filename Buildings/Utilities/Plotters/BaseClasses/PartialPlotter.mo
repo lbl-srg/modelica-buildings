@@ -155,7 +155,7 @@ used by the scatter and the time series plotters.
 December 9, 2026, by Michael Wetter:<br/>
 Subtracted <code>plotConfiguration.activationDelay</code> when inheriting global activation so the global delay is not applied twice.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 23, 2018, by Michael Wetter:<br/>

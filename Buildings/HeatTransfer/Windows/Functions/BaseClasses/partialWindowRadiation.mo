@@ -15,7 +15,7 @@ This is a partial function that is used to implement the radiation functions for
 December 9, 2026, by Michael Wetter:<br/>
 Corrected upper bound <code>max</code> of <code>traRef</code> from zero to one.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 7, 2015, by Michael Wetter:<br/>

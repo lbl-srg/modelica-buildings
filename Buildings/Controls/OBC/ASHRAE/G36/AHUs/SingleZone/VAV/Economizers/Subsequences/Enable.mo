@@ -360,7 +360,7 @@ The economizer is disabled whenever the outdoor air conditions
 exceed the economizer high limit cutoff setpoint plus the hysteresis high limit parameter
 (<code>TOutHigLimCutHig</code> or <code>hOutHigLimCutHig</code>) as shown in the figure.
 And the economizer is enabled whenever the outdoor air conditions are below the economizer
-high limit cutoff setpoint plus the hysteresis low limit parameter (<code>TOutHigLimCutLow</code> or 
+high limit cutoff setpoint plus the hysteresis low limit parameter (<code>TOutHigLimCutLow</code> or
 <code>hOutHigLimCutLow</code>). This sequence allows for all device types listed in
 ASHRAE 90.1-2013 and Title 24-2013.
 </p>
@@ -391,7 +391,7 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/SingleZ
 December 9, 2026, by Michael Wetter:<br/>
 Negated the outdoor air high-limit cutoff condition <code>or2.y</code> so the economizer is enabled below cutoff and disabled above cutoff.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>

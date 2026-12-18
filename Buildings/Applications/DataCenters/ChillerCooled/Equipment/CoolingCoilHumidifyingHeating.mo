@@ -275,7 +275,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Measured reheater inlet temperature <code>T_inflow_hea</code> upstream of <code>eleHea</code> using <code>senTemHea</code> instead of at <code>port_b2</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 14, 2017 by Yangyang Fu:<br/>

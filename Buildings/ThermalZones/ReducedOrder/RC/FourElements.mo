@@ -196,7 +196,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>resRoofFloor.port_b</code> directly to <code>floorRC.port_a</code> so roof-to-floor radiation remains connected when <code>ATotExt</code> is zero.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 7, 2022, by Michael Wetter:<br/>

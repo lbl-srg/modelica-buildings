@@ -373,7 +373,7 @@ receive the same speed signal.
 December 9, 2026, by Michael Wetter:<br/>
 Decoupled maximum fan speed <code>1</code> at <code>CWSTSpd.f2</code> from controller upper limit <code>ySupConMax</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>

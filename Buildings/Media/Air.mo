@@ -1065,7 +1065,7 @@ Included pressure ratio <code>p/reference_p</code> and <code>reference_T</code> 
 Corrected sign of <code>kappa</code> in <code>isothermalCompressibility</code> and of <code>&beta;<sub>p</sub></code> in the documentation of <code>isobaricExpansionCoefficient</code>.
 Updated <code>specificHelmholtzEnergy</code> to use <code>specificInternalEnergy</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 18, 2024, by Michael Wetter:<br/>

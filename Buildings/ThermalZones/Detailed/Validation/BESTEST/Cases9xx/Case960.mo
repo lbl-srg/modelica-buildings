@@ -241,7 +241,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>InfiltrationRate1.k</code> to 0.5 air changes per hour because <code>density1.d</code> already accounts for site barometric pressure, and set <code>conOpa1.til</code> to <code>Buildings.Types.Tilt.Ceiling</code> for the downward-facing underside of the raised floor.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 26, 2024, by Michael Wetter:<br/>
@@ -254,7 +254,7 @@ May 12, 2023, by Jianjun Hu:<br/>
 Added test acceptance criteria limits.
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/3396\">issue 3396</a>.
-</li> 
+</li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>
 Removed assignment of parameter <code>lat</code> as this is now obtained from the weather data reader.<br/>

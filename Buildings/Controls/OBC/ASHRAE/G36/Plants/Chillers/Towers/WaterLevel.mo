@@ -80,15 +80,15 @@ annotation (
 Documentation(info="<html>
 <p>
 Block that outputs <code>yMakUp</code> to control the cooling tower make-up water
-valve. It is implemented according to ASHRAE Guideline 36-2021, 
+valve. It is implemented according to ASHRAE Guideline 36-2021,
 section 5.20.13, tower make-up water.
 </p>
 <p>
 Make-up water valve shall cycle based on tower water fill level sensor. The
 valve shall open when the water level <code>watLev</code> falls below the minimum
-fill level <code>watLevMin</code> recommended by the tower manufacturer. It 
-shall close when the water level goes above the maximum level <code>watLevMax</code>. 
-</p> 
+fill level <code>watLevMin</code> recommended by the tower manufacturer. It
+shall close when the water level goes above the maximum level <code>watLevMax</code>.
+</p>
 </html>",
 revisions="<html>
 <ul>
@@ -96,7 +96,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>pre_y_start=true</code> in <code>hys</code> so the make-up water valve stays closed at initialization when the water level is between <code>watLevMin</code> and <code>watLevMax</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 07, 2018, by Jianjun Hu:<br/>

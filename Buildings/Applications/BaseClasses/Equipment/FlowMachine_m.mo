@@ -51,7 +51,7 @@ The shutoff valves are used to avoid circulating flow among pumps.
 December 9, 2026, by Michael Wetter:<br/>
 Multiplied <code>swi.y</code> with continuous input <code>u</code> before feeding <code>gaiM_flow.u</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 16, 2022, by Michael Wetter:<br/>

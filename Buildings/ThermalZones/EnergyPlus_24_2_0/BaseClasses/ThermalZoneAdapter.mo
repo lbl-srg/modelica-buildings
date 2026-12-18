@@ -375,7 +375,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Applied <code>pre</code> to <code>TAveInlet</code> in the synchronization call to match
 <code>pre(mInlet_flow)</code> and prevent discrete algebraic loops.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 22, 2026, by Michael Wetter:<br/>

@@ -223,7 +223,7 @@ losses are included in reported AC power, and set <code>HoldLastPoint</code>
 extrapolation with zero power outside <code>[per.u_min, per.u_max]</code> when
 <code>tableOnFile</code> is true.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 29, 2019, by Michael Wetter:<br/>

@@ -264,7 +264,7 @@ Assigned water to stream 1 and air to stream 2 in <code>terHea</code>,
 and aligned nominal sizing of <code>terHea</code> and <code>valHea</code>
 with <code>souTer</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 25, 2021 by Baptiste Ravache:<br/>

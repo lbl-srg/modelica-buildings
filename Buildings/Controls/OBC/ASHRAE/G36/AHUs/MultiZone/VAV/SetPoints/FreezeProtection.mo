@@ -1306,7 +1306,7 @@ shall be no software reset switch.)
 December 9, 2026, by Michael Wetter:<br/>
 Changed unit of <code>k</code> to <code>1/K</code>, enabled software freeze protection actuator overrides when <code>freSta</code> is hardwired to equipment, fixed Stage 2 termination and Stage 1 heating coil and exit timer logic, and turned off direct expansion cooling coils during Stage 3 shutdown.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 26, 2025, by Jianjun Hu:<br/>

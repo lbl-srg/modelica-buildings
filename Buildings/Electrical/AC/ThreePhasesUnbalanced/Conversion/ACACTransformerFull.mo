@@ -248,7 +248,7 @@ Passed per-phase nominal apparent power <code>VABase/3</code> and balanced
 initial voltage angles <code>phi_1</code> to <code>conv1</code>,
 <code>conv2</code>, and <code>conv3</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 3, 2014, by Marco Bonvini:<br/>

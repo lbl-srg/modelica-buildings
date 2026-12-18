@@ -39,7 +39,7 @@ number of floors and zones to <code>nFlo=2, nZon=6</code> respectively.
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>nFlo</code> from <code>1</code> to <code>2</code> to match documentation and validate inter-floor heat conduction.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 16, 2017, by Jianjun Hu:<br/>

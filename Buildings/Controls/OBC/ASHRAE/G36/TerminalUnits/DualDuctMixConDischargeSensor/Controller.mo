@@ -745,23 +745,23 @@ leaking dampers, and airflow sensor(s) calibration alarm.
 <p>
 The subsequence is implemented according to Section 5.3.4. The measured zone
 temperature <code>TZon</code>, zone setpoints temperatures <code>THeaSet</code> and
-<code>TCooSet</code> are inputs to the instance of class 
+<code>TCooSet</code> are inputs to the instance of class
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ZoneStates\">
 Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ZoneStates</a> to generate the
-heating and cooling control loop signal. 
+heating and cooling control loop signal.
 </p>
 <h4>b. Active airflow setpoint calculation</h4>
 <p>
 This sequence sets the active maximum airflow according to
 Section 5.13.4. Depending on operation modes <code>uOpeMod</code>, it sets the
-airflow rate limits for cooling and heating supply. 
+airflow rate limits for cooling and heating supply.
 See <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.ActiveAirFlow\">
 Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.ActiveAirFlow</a>.
 </p>
 <h4>c. Dampers control</h4>
 <p>
 This sequence sets the dampers position setpoints.
-The implementation is according to Section 5.13.5. The sequence outputs 
+The implementation is according to Section 5.13.5. The sequence outputs
 discharge airflow rate setpoint <code>VSet_flow</code>, cold and hot ducts damper
 position setpoints (<code>yCooDam</code>, <code>yHeaDam</code>). See
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.Dampers\">
@@ -774,7 +774,7 @@ cooling and heating supply air temperature reset requests (<code>yZonCooTemResRe
 <code>yZonHeaTemResReq</code>),
 cold and hot duct static pressure reset requests (<code>yColDucPreResReq</code> and
 <code>yHotDucPreResReq</code>), and the heating fan requests
-<code>yHeaFanReq</code>. 
+<code>yHeaFanReq</code>.
 See <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.SystemRequests\">
 Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctMixConDischargeSensor.Subsequences.SystemRequests</a>.
 </p>
@@ -806,7 +806,7 @@ to the Figure 5.13.5.
 December 9, 2026, by Michael Wetter:<br/>
 Propagated parameter <code>staTim</code> to alarm subsequence <code>ala</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>

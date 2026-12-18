@@ -59,7 +59,7 @@ Declared <code>h</code> as <code>Modelica.Units.SI.Height</code> with lower
 bound zero, added positive lower bound on <code>hRef</code>, and guarded
 <code>vIn</code> and <code>vOut</code> when <code>table</code> is empty.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 29, 2026, by Michael Wetter:<br/>

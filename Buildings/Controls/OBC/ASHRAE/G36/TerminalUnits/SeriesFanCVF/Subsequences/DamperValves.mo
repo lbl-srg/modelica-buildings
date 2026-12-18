@@ -850,7 +850,7 @@ when <code>oveFloSet</code> equals to 3, force the zone airflow setpoint
 December 9, 2026, by Michael Wetter:<br/>
 Gated fan proof timer <code>tim</code> with commanded fan state via <code>preFan</code> and cleared damper closure latch <code>lat</code> when fan demand is inactive.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 3, 2026, by Jianjun Hu:<br/>

@@ -454,7 +454,7 @@ Start the smaller chiller after its chilled water isolation valve is fully open 
 <code>uEnaChiWatIsoVal</code> becomes true).
 </li>
 <li>
-Wait 5 minutes (<code>proOnTim</code>) for the newly enabled chiller to prove that 
+Wait 5 minutes (<code>proOnTim</code>) for the newly enabled chiller to prove that
 it is operating correctly, then shut off the larger chiller and release the demand limit.
 </li>
 </ul>
@@ -468,7 +468,7 @@ chiller to be on, then shut off the last stage chiller.
 December 9, 2026, by Michael Wetter:<br/>
 Gated proven-on timer <code>tim</code> with <code>uChi[nexEnaChi]</code> and maintained the enable command on <code>nexEnaChi</code> when disabling <code>nexDisChi</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 15, 2019, by Jianjun Hu:<br/>

@@ -417,7 +417,7 @@ annotation (
           textString="%name")}),
 Documentation(info="<html>
 <p>
-Block that outputs signal <code>yTowSta</code> for enabling and disabling the cooling tower 
+Block that outputs signal <code>yTowSta</code> for enabling and disabling the cooling tower
 fan. This is implemented according to ASHRAE Guideline 36-2021,
 section 5.20.12.2, item a.11-l2.
 </p>
@@ -427,13 +427,13 @@ Disable the tower fans if either:
 <ul>
 <li>
 If the plant requires chiller head pressure control (<code>need_heaPreCon</code>) and
-any enabled chiller’s head pressure control maximum tower fan speed <code>uMaxSpeSet</code> 
+any enabled chiller’s head pressure control maximum tower fan speed <code>uMaxSpeSet</code>
 has equaled tower minimum speed <code>fanSpeMin</code> for 5 minutes, or
 </li>
 <li>
-Tower fans <code>uFanSpe</code> have been at minimum speed <code>fanSpeMin</code> for 
-5 minutes and tower temperature <code>TTow</code> drops below setpoint 
-<code>TTowSet</code> minus 1 &deg;F. 
+Tower fans <code>uFanSpe</code> have been at minimum speed <code>fanSpeMin</code> for
+5 minutes and tower temperature <code>TTow</code> drops below setpoint
+<code>TTowSet</code> minus 1 &deg;F.
 </li>
 </ul>
 </li>
@@ -449,7 +449,7 @@ by 1 &deg;F, and
 </li>
 <li>
 If the plant requires chiller head pressure control (<code>need_heaPreCon</code>) and
-all enabled chillers’ head pressure control maximum tower fan speed <code>uMaxSpeSet</code> 
+all enabled chillers’ head pressure control maximum tower fan speed <code>uMaxSpeSet</code>
 are greater than the tower minimum speed <code>fanSpeMin</code>.
 </li>
 </ul>
@@ -460,8 +460,8 @@ stop all tower fans.
 </li>
 </ol>
 <p>
-Note that the tower temperature <code>TTow</code> could be condenser water return 
-temperature or condenser water supply temperature, depending on whether the fan 
+Note that the tower temperature <code>TTow</code> could be condenser water return
+temperature or condenser water supply temperature, depending on whether the fan
 speed control is to maintain return temperature or supply temperature.
 </p>
 </html>", revisions="<html>
@@ -470,7 +470,7 @@ speed control is to maintain return temperature or supply temperature.
 December 9, 2026, by Michael Wetter:<br/>
 Latched the tower fan disable and enable states, drove the minimum off-time delay <code>truDel</code> from the disabled fan state, and required positive fan speed before counting minimum-speed operation in <code>truDel1</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>

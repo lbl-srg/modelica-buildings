@@ -96,7 +96,7 @@ steady volume heat balance is only dependent on the mass flow rate.
 December 9, 2026, by Michael Wetter:<br/>
 Set saturation temperature on steam boundary <code>bou</code> and updated default state in <code>MediumSte</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 22, 2021 by Kathryn Hinkelman:<br/>

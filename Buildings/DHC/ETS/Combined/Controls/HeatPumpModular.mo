@@ -365,7 +365,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Conditioned mode selection switch <code>swi</code> on active heating and cooling requests <code>hea.y</code> and <code>uCoo</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 15, 2025, by Michael Wetter:<br/>

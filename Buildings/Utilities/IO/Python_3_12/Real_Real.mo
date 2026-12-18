@@ -170,7 +170,7 @@ Otherwise, leave it at its default value <code>passPythonObject = false</code>.
 December 9, 2026, by Michael Wetter:<br/>
 Removed <code>final</code> prefix from <code>flaDblWri</code>, tracked first sampling instant with <code>hasSampled</code> instead of testing <code>time &gt; 0</code>, and ensured dimensional consistency of <code>uRWri</code> and <code>uRWri_temp</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>

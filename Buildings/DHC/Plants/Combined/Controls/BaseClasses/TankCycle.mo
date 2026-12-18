@@ -294,7 +294,7 @@ Routed initial tank cycle <code>idxIni.y</code> into <code>hol.u[1]</code> at
 initialization and replaced <code>criFlo2</code> with a negative mass flow rate
 threshold.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>

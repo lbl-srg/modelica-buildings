@@ -103,7 +103,7 @@ algorithm
   December 9, 2026, by Michael Wetter:<br/>
   Guarded against division by zero in <code>splitFacValues</code> when all zone surfaces lie on one orientation.<br/>
   This is for
-  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>December 15, 2015 by Moritz Lauster:<br/>
   First Implementation.

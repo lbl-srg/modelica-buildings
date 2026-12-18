@@ -341,7 +341,7 @@ to switch to a free convection regime at zero fan power.
 December 9, 2026, by Michael Wetter:<br/>
 Computed <code>Q_flow_nominal</code> using the medium specific heat capacity <code>cp_nominal</code> instead of a hardcoded constant, and accounted for free-convection heat transfer on unpowered cells when <code>nUni</code> cells are partially staged.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 27, 2026, by Michael Wetter:<br/>

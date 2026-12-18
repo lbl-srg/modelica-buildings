@@ -193,7 +193,7 @@ value before the staging (50 W). The demand reducing process is done
 December 9, 2026, by Michael Wetter:<br/>
 Corrected the stage-up demand reduction formula, the stage-down sequence description for <code>chiDemRed1</code>, and the heat flow rate units in the documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 26, 2019, by Jianjun Hu:<br/>

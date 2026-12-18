@@ -127,7 +127,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Normalized <code>samplePeriod</code> by the reference time step <code>tau0</code> in the Weibull
 transition equations and set <code>pOn</code> and <code>pOff</code> to zero when <code>occ</code> is <code>false</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>

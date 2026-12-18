@@ -627,7 +627,7 @@ Energy, Volume 199, 15 May 2020, 117418.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected medium specific heat capacity in <code>cpSer_default</code>, nominal flow rates in <code>m2HexChi_flow_nominal</code> and <code>volChiWat</code>, conditional instantiation of <code>capFloHHW</code> and <code>loaHHW</code>, and short-cycling hold on <code>uCoo</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 21, 2024, by Antoine Gautier:<br/>

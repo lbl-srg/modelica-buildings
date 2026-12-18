@@ -205,7 +205,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Computed <code>vav.dpDamper_nominal</code> and <code>vav.dpFixed_nominal</code>
 from <code>ADam</code> and <code>m_flow_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 23, 2017, by Michael Wetter:<br/>

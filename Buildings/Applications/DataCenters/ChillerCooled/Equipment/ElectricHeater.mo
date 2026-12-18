@@ -160,7 +160,7 @@ which is accomplished by commanding it to heat the incoming fluid to <i>0</i>&de
 December 9, 2026, by Michael Wetter:<br/>
 Propagated flow exponent <code>n</code> to <code>hea</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 6, 2024, by Michael Wetter:<br/>

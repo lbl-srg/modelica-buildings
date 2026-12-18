@@ -406,7 +406,7 @@ annotation(defaultComponentPrefixes="parameter",
 December 9, 2026, by Michael Wetter:<br/>
 Corrected default table lookup temperature flags <code>use_TConOutForTab</code> and <code>use_TEvaOutForTab</code> in <code>perHeaHp</code>, bound <code>mEva_flow_nominal</code> and <code>dpEva_nominal</code> in <code>perPhp</code> to chilled water parameters, and guarded disabled equipment parameter expressions with <code>have_hp</code>, <code>have_php</code>, and <code>is_rev</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>

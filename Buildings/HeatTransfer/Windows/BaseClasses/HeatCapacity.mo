@@ -175,7 +175,7 @@ strictly conserved when <code>ySha</code> is constant or when <code>TUns</code> 
 December 9, 2026, by Michael Wetter:<br/>
 Clarified governing equations and energy conservation assumptions for time-varying <code>ySha</code> in the documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 29, 2016, by Michael Wetter:<br/>

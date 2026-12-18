@@ -147,7 +147,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Initialized <code>y_start</code> on <code>TZonCooSet</code> and <code>TZonHeaSet</code>
 and updated ramp spans on <code>colDamPos</code>, <code>hotDamPos</code>, and <code>uHea</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 10, 2022, by Jianjun Hu:<br/>

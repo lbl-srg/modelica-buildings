@@ -149,7 +149,7 @@ This partial class provides a standard interface for VAV terminal unit templates
 December 9, 2026, by Michael Wetter:<br/>
 Corrected lumped air resistance calculation in <code>datDamVAV</code> and <code>datCoiHea</code> to account for <code>dat.damVAV.dpFixed_nominal</code>, exclude disabled coils, and scale coil pressure drop by the squared nominal mass flow rate ratio.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 5, 2023, by Antoine Gautier:<br/>

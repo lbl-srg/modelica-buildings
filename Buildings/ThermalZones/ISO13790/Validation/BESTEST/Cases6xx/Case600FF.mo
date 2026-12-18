@@ -72,7 +72,7 @@ The room temperature is free floating.
 December 9, 2026, by Michael Wetter:<br/>
 Updated <code>zonHVAC.gFac</code> to 0.769 in accordance with ASHRAE Standard 140-2020.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 5, 2025, by Jianjun Hu:<br/>

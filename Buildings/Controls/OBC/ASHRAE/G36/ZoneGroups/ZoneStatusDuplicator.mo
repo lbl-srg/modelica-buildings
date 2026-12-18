@@ -373,7 +373,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Corrected description of <code>y1Win</code> to match the Boolean convention of <code>u1Win</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 23, 2021, by Baptiste Ravache:<br/>
@@ -388,7 +388,7 @@ output of dimension <code>[nZonGro, nZon]</code>.
 </p>
 <p>
 This block prevent the use of <code>for</code> loops in the connectors between
-zones and zone groups by connecting all the zones to each 
+zones and zone groups by connecting all the zones to each
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.GroupStatus\">
 Buildings.Controls.OBC.ASHRAE.G36.ZoneGroups.GroupStatus</a>.
 </p>

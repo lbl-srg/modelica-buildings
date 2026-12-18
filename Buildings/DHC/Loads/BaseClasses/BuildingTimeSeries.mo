@@ -476,7 +476,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Clamped coil surface humidity mass fraction to entering air humidity mass fraction when computing <code>hSat_nominal</code> and <code>hSat_nominal_ref</code> for dry cooling conditions, and changed condition of <code>mulQReqHot_flow</code> from <code>have_heaLoa</code> to <code>have_hotWat</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 3, 2023, by David Blum:<br/>

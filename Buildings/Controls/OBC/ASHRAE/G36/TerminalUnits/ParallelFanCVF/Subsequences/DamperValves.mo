@@ -813,7 +813,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Cleared the parallel fan latch <code>lat</code> when <code>VOAMin_flow</code> is zero
 or in unoccupied mode, and removed additive hysteresis on <code>les</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 24, 2023, by Jianjun Hu:<br/>

@@ -139,7 +139,7 @@ model Electrical "Model of the electrical room attached to test cell X3A"
   December 9, 2026, by Michael Wetter:<br/>
   Reversed layer order in <code>slaCon</code> from ground side to room side.<br/>
   This is for
-  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
   October 13, 2021, by Michael Wetter:<br/>

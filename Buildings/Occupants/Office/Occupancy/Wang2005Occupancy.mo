@@ -68,7 +68,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Initialized <code>mu</code> based on initial <code>occ</code> state and declared <code>mu</code> with type <code>Modelica.Units.SI.Time</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 6, 2024, by Michael Wetter:<br/>

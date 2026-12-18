@@ -438,7 +438,7 @@ src=\"modelica://Buildings/Resources/Images/Controls/OBC/ASHRAE/G36/AHUs/MultiZo
 December 9, 2026, by Michael Wetter:<br/>
 Kept <code>yOutDam_max</code> at <code>outDamPhy_max</code> and <code>yRetDam_min</code> at <code>retDamPhy_min</code> when <code>u1SupFan</code> is <code>true</code> in unoccupied modes, and triggered <code>damLimCon</code> reset on <code>and3.y</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 1, 2023, by Michael Wetter:<br/>

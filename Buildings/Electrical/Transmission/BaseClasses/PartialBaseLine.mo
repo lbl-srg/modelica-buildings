@@ -168,7 +168,7 @@ Set <code>C</code> to zero when <code>use_C</code> is <code>false</code>,
 removed <code>enable = use_C</code> from the dialog annotation of
 <code>modelMode</code>, and added temperature units on <code>T</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 29, 2026, by Michael Wetter:<br/>

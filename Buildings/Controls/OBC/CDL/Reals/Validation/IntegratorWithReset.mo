@@ -87,7 +87,7 @@ Hence, <code>intWitRes1</code> starts with <code>y(0)=y_reset_in(0)</code> while
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>intWitRes1.y_start</code> distinct from <code>ramp.offset</code> and connected <code>intDef.trigger</code> to constant <code>false</code> to validate both initial reset and unreset operation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 23, 2017, by Jianjun Hu:<br/>

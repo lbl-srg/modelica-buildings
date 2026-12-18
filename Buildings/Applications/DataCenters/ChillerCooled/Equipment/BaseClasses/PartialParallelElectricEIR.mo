@@ -149,7 +149,7 @@ The model has <code>num</code> identical chillers.
 December 9, 2026, by Michael Wetter:<br/>
 Assigned <code>dp1_nominal</code> and <code>dp2_nominal</code> to <code>chi</code> instead of <code>val1</code> and <code>val2</code> when <code>n1</code> or <code>n2</code> differs from <code>2</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 3, 2022, by Michael Wetter:<br/>

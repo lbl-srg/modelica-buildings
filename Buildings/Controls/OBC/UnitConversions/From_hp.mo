@@ -61,7 +61,7 @@ Converts power given in horsepower [hp] to watt [W].
 December 9, 2026, by Michael Wetter:<br/>
 Corrected conversion multiplier <code>k</code> from horsepower to watt.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 29, 2021, by Michael Wetter:<br/>

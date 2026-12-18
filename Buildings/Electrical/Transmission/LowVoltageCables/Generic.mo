@@ -118,7 +118,7 @@ to match IEC 60228 resistance values at 20 &deg;C, added non-negative bounds on
 <code>RCha</code> and <code>XCha</code>, and asserted positive frequency in
 <code>lineInductance</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 23, 2014, by Marco Bonvini:<br/>

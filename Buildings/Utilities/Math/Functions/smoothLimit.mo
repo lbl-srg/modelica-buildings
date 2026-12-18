@@ -39,7 +39,7 @@ Consequently, the output is bounded in <i>[l, u]</i> provided that
 December 9, 2026, by Michael Wetter:<br/>
 Corrected swapped arguments <code>cor</code> and <code>deltaX</code>, and clarified bounds in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 21, 2025 by Hongxiang Fu:<br/>

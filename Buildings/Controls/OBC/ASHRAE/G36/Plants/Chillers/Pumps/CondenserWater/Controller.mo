@@ -239,8 +239,8 @@ annotation (defaultComponentName="conWatPumCon",
   Diagram(coordinateSystem(grid={2,2}, extent={{-120,-120},{120,120}})),
   Documentation(info="<html>
 <p>
-Block that generates control signals for condenser water pumps control, 
-according to ASHRAE Guideline 36-2021, section 5.20.9 Condenser water pumps. 
+Block that generates control signals for condenser water pumps control,
+according to ASHRAE Guideline 36-2021, section 5.20.9 Condenser water pumps.
 </p>
 <p>
 This sequence contains three subsequences:
@@ -248,7 +248,7 @@ This sequence contains three subsequences:
 <ul>
 <li>
 Enabling and disabling the lead pump should be controlled based on if the pumps
-are configured as headered or dedicated. If it is headered, 
+are configured as headered or dedicated. If it is headered,
 <code>have_heaPum</code> = true, then use block <code>enaLeaHeaPum</code>. See
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.CondenserWater.Subsequences.EnableLead_headered\">
 Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.CondenserWater.Subsequences.EnableLead_headered</a>
@@ -258,12 +258,12 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.CondenserWater.Subsequen
 for a description.
 </li>
 <li>
-The design pump speed at current stage <code>yDesConWatPumSpe</code> and the number of 
-operating pumps <code>yConWatPumNum</code> should be output from block 
-<code>pumSpe</code>. See 
+The design pump speed at current stage <code>yDesConWatPumSpe</code> and the number of
+operating pumps <code>yConWatPumNum</code> should be output from block
+<code>pumSpe</code>. See
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.CondenserWater.Subsequences.Speed\">
 Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.CondenserWater.Subsequences.Speed</a>
-for a description. 
+for a description.
 </li>
 <li>
 The last section of the sequence is to check if current pump speed is running on
@@ -277,7 +277,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Ensured at least one operating condenser water pump and first-stage design speed when <code>yLeaPum</code> is true while <code>uChiSta</code> is zero without waterside economizer operation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November30, 2026, by Jianjun Hu:<br/>

@@ -51,7 +51,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Removed unused <code>P_nominal</code> binding on <code>load</code> and updated
 documentation to match <code>StopTime</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 23, 2014, by Marco Bonvini:<br/>

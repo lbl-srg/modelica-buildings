@@ -358,7 +358,7 @@ annotation (
           extent={{40,-72},{120,-88}},
           textColor={0,0,127},
           horizontalAlignment=TextAlignment.Right,
-          textString="Disable 
+          textString="Disable
 small chiller"),
           Text(
           extent={{16,168},{208,148}},
@@ -370,7 +370,7 @@ small chiller"),
           extent={{16,154},{208,136}},
           textColor={0,0,127},
           horizontalAlignment=TextAlignment.Left,
-          textString="2. When the stage change does require one chiller off and another chiller on, 
+          textString="2. When the stage change does require one chiller off and another chiller on,
 but the enabled chiller has not yet finished starting."),
           Text(
           extent={{-24,-132},{56,-140}},
@@ -406,7 +406,7 @@ is enabled (<code>uOnOff=true</code>):
 </p>
 <ul>
 <li>
-Wait 5 minutes (<code>proOnTim</code>) for the newly enabled chiller to prove that is 
+Wait 5 minutes (<code>proOnTim</code>) for the newly enabled chiller to prove that is
 operating correctly <code>yNewChiEna=true</code>, then shut off the smaller chiller.
 </li>
 </ul>
@@ -416,7 +416,7 @@ operating correctly <code>yNewChiEna=true</code>, then shut off the smaller chil
 December 9, 2026, by Michael Wetter:<br/>
 Gated proven-on timer <code>tim</code> with <code>uChi[nexEnaChi]</code> and maintained the enable command on <code>nexEnaChi</code> when disabling <code>nexDisChi</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 15, 2019, by Jianjun Hu:<br/>

@@ -587,7 +587,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 First implementation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));
@@ -890,7 +890,7 @@ Added <code>velocityOfSound</code>.
 Updated <code>smoothOrder</code> in <code>specificInternalEnergy</code> and <code>density_derT_p</code>, and added <code>smooth</code> in <code>density_derT_p</code>.
 Corrected sign of <code>&beta;<sub>p</sub></code> in the documentation of <code>isobaricExpansionCoefficient</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 5, 2022, by Michael Wetter:<br/>

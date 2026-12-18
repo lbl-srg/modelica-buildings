@@ -205,7 +205,7 @@ loop output.
 December 9, 2026, by Michael Wetter:<br/>
 Guarded the denominator of <code>div</code> against zero <code>dpChiWatSet_remote</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2019, by Jianjun Hu:<br/>

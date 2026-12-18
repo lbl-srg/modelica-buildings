@@ -378,7 +378,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Disabled <code>conFanSup</code>, <code>conTSup</code>, <code>conEco</code>,
 <code>sysHysCoo</code>, and <code>sysHysHea</code> when <code>freSta.y</code> is <code>true</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 5, 2026, by Jianjun Hu:<br/>

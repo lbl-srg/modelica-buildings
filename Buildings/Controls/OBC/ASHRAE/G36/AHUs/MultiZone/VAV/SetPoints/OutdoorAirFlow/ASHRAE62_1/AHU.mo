@@ -304,7 +304,7 @@ Buildings.Controls.OBC.ASHRAE.G36.VentilationZones.ASHRAE62_1.Setpoints</a>.
 Calculate the current system ventilation efficiency as
 <pre>
     sysVenEff = 1 + (VUncOutAir_flow/VSumZonPri_flow) - uOutAirFra_max
-</pre> 
+</pre>
 </li>
 <li>
 Calculate the effective minimum outdoor air setpoint <code>VEffOutAir_flow</code> as
@@ -321,7 +321,7 @@ but no larger than the design total outdoor airflow rate <code>VDesTotOutAir_flo
 December 9, 2026, by Michael Wetter:<br/>
 Guarded divisions by <code>VDesTotOutAir_flow</code> and <code>VUncDesOutAir_flow</code> against zero values.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 6, 2024, by Michael Wetter:<br/>

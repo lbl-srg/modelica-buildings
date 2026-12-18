@@ -145,7 +145,7 @@ Buildings.DHC.Plants.Steam.SingleBoiler</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Updated pump performance curves <code>perPumFW</code> and <code>perPumCNR</code> to account for hot condensate density and loop pressure drops.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 3, 2022 by Kathryn Hinkelman:<br/>

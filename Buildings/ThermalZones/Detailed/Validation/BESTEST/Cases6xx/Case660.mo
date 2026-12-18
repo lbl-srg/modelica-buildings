@@ -27,14 +27,14 @@ annotation (
 December 9, 2026, by Michael Wetter:<br/>
 Corrected <code>heaCri.lowerLimit</code> from 4.68 MWh to 2.68 MWh.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 12, 2023, by Jianjun Hu:<br/>
 Added test acceptance criteria limits.
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/3396\">issue 3396</a>.
-</li> 
+</li>
 <li>
 May 18, 2022, by Jianjun Hu:<br/>
 First implementation.

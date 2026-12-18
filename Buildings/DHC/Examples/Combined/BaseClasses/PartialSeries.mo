@@ -259,7 +259,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>datDes.dp_length_nominal</code> to <code>conPla</code> and <code>conSto</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 18, 2024, by David Blum:<br/>

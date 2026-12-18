@@ -449,7 +449,7 @@ Included <code>controlType</code> in <code>fmiName</code> and <code>inpNames</co
 variable collisions, and updated the lighting actuator documentation to use
 <code>Electricity Rate</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 18, 2021, by Michael Wetter:<br/>

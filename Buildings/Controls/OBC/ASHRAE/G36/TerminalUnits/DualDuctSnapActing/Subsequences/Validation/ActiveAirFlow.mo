@@ -52,7 +52,7 @@ for calculating active minimum and maximum airflow setpoint used in dual-duct te
 December 9, 2026, by Michael Wetter:<br/>
 Adjusted <code>minFlo</code> offset and amplitude so <code>VOccMin_flow</code> remains non-negative.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 7, 2022, by Jianjun Hu:<br/>

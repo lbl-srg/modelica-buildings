@@ -109,7 +109,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Guarded the denominator of <code>ratFloMinEna</code> against zero values in <code>V_flow_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 31, 2024, by Antoine Gautier:<br/>
@@ -119,30 +119,30 @@ First implementation.
 </html>",
       info="<html>
 <p>
-The minimum flow setpoint is determined as follows, to provide minimum flow 
+The minimum flow setpoint is determined as follows, to provide minimum flow
 through all operating units.
 </p>
 <ol>
 <li>
-For the units commanded on in the stage, calculate 
+For the units commanded on in the stage, calculate
 the highest ratio of minimum flow rate to design flow rate.
 </li>
 <li>
-Calculate the minimum flow setpoint as the highest minimum flow ratio 
+Calculate the minimum flow setpoint as the highest minimum flow ratio
 multiplied by the sum of the design flow rates for the operating equipment.
 </li>
 </ol>
 <h4>Details</h4>
 <p>
 For plants consisting of identical units, the minimum flow setpoint is
-the minimum flow of each unit multiplied by the number of units 
-enabled in the stage. 
+the minimum flow of each unit multiplied by the number of units
+enabled in the stage.
 </p>
 <p>
-If the units have different minimum flow to design flow ratios, just maintaining 
-the sum of the minimum flows will not satisfy the equipment with the highest 
-relative minimum flows. 
-Note that this also requires that equipment be balanced to distribute flow 
+If the units have different minimum flow to design flow ratios, just maintaining
+the sum of the minimum flows will not satisfy the equipment with the highest
+relative minimum flows.
+Note that this also requires that equipment be balanced to distribute flow
 proportional to their design flow.
 </p>
 </html>"));

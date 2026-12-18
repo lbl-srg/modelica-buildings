@@ -72,7 +72,7 @@ only when the plant is in remote charging mode.
 December 9, 2026, by Michael Wetter:<br/>
 Added default value and minimum bound <code>0</code> to <code>nin</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 6, 2025 by Jianjun Hu:<br/>

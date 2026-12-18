@@ -383,7 +383,7 @@ annotation (
           textString="y1SupFan")}),
   Documentation(info="<html>
 <p>
-Supply fan control for a multi zone VAV AHU according to Section 5.16.1 of 
+Supply fan control for a multi zone VAV AHU according to Section 5.16.1 of
 ASHRAE Guideline G36, May 2020.
 </p>
 <h4>Supply fan start/stop</h4>
@@ -429,7 +429,7 @@ that are occupied, etc.).
 December 9, 2026, by Michael Wetter:<br/>
 Enabled the supply fan during <code>OperationModes.freezeProtection</code> when <code>have_perZonRehBox</code> is <code>true</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 23, 2023, by Jianjun Hu:<br/>

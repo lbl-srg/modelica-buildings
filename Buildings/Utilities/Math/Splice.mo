@@ -74,7 +74,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Set lower bound on <code>deltax</code> to <code>Modelica.Constants.eps</code> and added assertion to prevent division by zero and branch inversion.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 31, 2012, by Michael Wetter:<br/>

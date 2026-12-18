@@ -43,7 +43,7 @@ changes with the Altitude variation.
 December 9, 2026, by Michael Wetter:<br/>
 Set unit of <code>SA.y</code> to <code>rad</code> to match <code>bli.solarAltitude</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 24, 2018, by Zhe Wang:<br/>

@@ -726,7 +726,7 @@ annotation(defaultComponentName="seqEve",
     December 9, 2026, by Michael Wetter:<br/>
     Connected <code>u1PumHeaWatPri_internal.y</code> as the placeholder input of <code>u1PumChiWatPri_internal</code> for reversible heat pumps with a common primary pump, and latched <code>y1Hea</code> across shutdown and off periods.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />

@@ -119,7 +119,7 @@ The implementation is according to the Section 5.18.5.3 of ASHRAE Guideline 36, 
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>conCoi.trigger</code> to <code>and2.y</code> instead of <code>u1SupFan</code> so that the cooling coil PI controller resets upon entering the cooling state.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

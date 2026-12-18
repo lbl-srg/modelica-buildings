@@ -960,7 +960,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Gated the leaking valve alarm <code>yLeaValAla</code> on <code>u1TerFan</code> being false
 and <code>heaCoi</code> being water-based.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 29, 2023, by Hongxiang Fu:<br/>

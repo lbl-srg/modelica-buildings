@@ -188,8 +188,8 @@ annotation (
   Diagram(coordinateSystem(preserveAspectRatio=false, extent={{-140,-100},{140,120}})),
   Documentation(info="<html>
 <p>
-Block that outputs the number of operating condenser water pumps and design pump speed 
-for current stage, according to ASHRAE Guideline 36-2021, 
+Block that outputs the number of operating condenser water pumps and design pump speed
+for current stage, according to ASHRAE Guideline 36-2021,
 section 5.20.9 Condenser water pumps, part 5.20.9.5, and 5.20.9.6.
 </p>
 <p>
@@ -205,14 +205,14 @@ The number of operating condenser water pumps shall match the number of operatin
 <ul>
 <li>
 The number of operating condenser water pumps <code>yConWatPumNum</code> and design
-condenser water pump speed <code>yDesConWatPumSpe</code> shall be set by chiller 
+condenser water pump speed <code>yDesConWatPumSpe</code> shall be set by chiller
 stage per the table below.
 </li>
 </ul>
 <table summary=\"summary\" border=\"1\">
 <tr>
-<th>Chiller stage </th> 
-<th>Number of pump ON</th>  
+<th>Chiller stage </th>
+<th>Number of pump ON</th>
 <th>Design pump speed setpoint for current stage</th>
 </tr>
 <tr>
@@ -243,7 +243,7 @@ stage per the table below.
 <tr>
 <td align=\"center\">2+WSE</td>
 <td align=\"center\">2</td>
-<td align=\"left\">Per TAB to provide at least design flow through both chillers and WSE, 
+<td align=\"left\">Per TAB to provide at least design flow through both chillers and WSE,
 or 100% speed if design flow cannot be achieved.</td>
 </tr>
 </table>
@@ -257,7 +257,7 @@ Note that this sequence is for the plants with the condenser water pumps are equ
 December 9, 2026, by Michael Wetter:<br/>
 Used plant stage table <code>desConWatPumNum</code> for <code>yConWatPumNum</code> when <code>fixSpe</code> and <code>have_WSE</code> are both true.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 28, 2019, by Jianjun Hu:<br/>

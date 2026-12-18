@@ -137,7 +137,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>controllerType</code> of <code>PI</code> to PI control and corrected <code>yRef</code> on <code>PIWitTun</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 1, 2023, by Sen Huang:<br/>

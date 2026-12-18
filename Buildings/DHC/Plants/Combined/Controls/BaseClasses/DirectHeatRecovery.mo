@@ -315,7 +315,7 @@ Bypassed inactive direct heat recovery controllers before <code>min1</code> usin
 <code>swiFlo1</code> so disabled units do not clamp <code>mEvaChiHeaSet_flow</code>,
 and corrected reset direction in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>

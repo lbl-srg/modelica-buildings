@@ -48,7 +48,7 @@ This model represents a simple DC voltage source with constant voltage.
 December 9, 2026, by Michael Wetter:<br/>
 Imposed voltage difference <code>terminal.v[1] - terminal.v[2] = V</code> across the DC terminal.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 3, 2014, by Michael Wetter:<br/>

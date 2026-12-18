@@ -532,14 +532,14 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected output limiter and derivative approximation equations in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 5, 2023, by Jianjun Hu:<br/>
 Changed the instance <code>antWinGai2</code> to be conditional.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/3423\">Buildings, issue 3423</a>.
-</li>       
+</li>
 <li>
 May 17, 2022, by Sen Huang:<br/>
 Changing the gains from parameters to inputs<br/>

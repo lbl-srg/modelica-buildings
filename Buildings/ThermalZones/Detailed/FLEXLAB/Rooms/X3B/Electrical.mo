@@ -139,7 +139,7 @@ model Electrical "Model of the electrical room attached to test cell X3A"
   December 9, 2026, by Michael Wetter:<br/>
   Reversed the material layer order in <code>slaCon</code> so that the structural concrete layer faces the ground port <code>surf_conBou[1]</code> and the topping layer faces the room interior.<br/>
   This is for
-  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+  <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>September 16, 2013 by Peter Grant:<br/>
   Added a model representing the floor.</li>

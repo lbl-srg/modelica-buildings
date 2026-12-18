@@ -42,7 +42,7 @@ temperatures.
 December 9, 2026, by Michael Wetter:<br/>
 Increased upper bracket <code>u_max</code> to <i>500</i> K to cover the documented <i>0</i>&deg;C to <i>200</i>&deg;C range, and corrected description string.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 28, 2020, by Michael Wetter:<br/>

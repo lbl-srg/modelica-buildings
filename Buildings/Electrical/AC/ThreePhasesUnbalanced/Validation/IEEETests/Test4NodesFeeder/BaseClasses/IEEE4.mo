@@ -143,7 +143,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Converted default values of <code>Theta2_ref</code>, <code>Theta3_ref</code>, and <code>Theta4_ref</code> from degrees to radians, and corrected percentage error formula in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 1, 2015, by Michael Wetter:<br/>

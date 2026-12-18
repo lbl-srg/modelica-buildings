@@ -247,7 +247,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected documentation of back-side heat transfer for surfaces with
 <code>Outside Boundary Condition</code> set to <code>Ground</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 24, 2021, by Michael Wetter:<br/>

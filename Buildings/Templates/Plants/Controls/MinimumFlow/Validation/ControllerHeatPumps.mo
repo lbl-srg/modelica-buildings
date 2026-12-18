@@ -302,7 +302,7 @@ annotation(__Dymola_Commands(
     December 9, 2026, by Michael Wetter:<br/>
     Connected chilled water primary flow inputs <code>VChiWatPri_flow</code> of <code>ctlFloMinValHeaCoo</code> and <code>ctlFloMinPumHeaCoo</code> to their chilled water flow setpoints <code>VChiWatPriSet_flow</code> plus variation <code>dVPri_flow</code>.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     May 31, 2024, by Antoine Gautier:<br />

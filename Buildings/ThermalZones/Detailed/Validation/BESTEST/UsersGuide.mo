@@ -1715,7 +1715,7 @@ Validation of the window model of the Modelica Buildings library.</a>
 December 9, 2026, by Michael Wetter:<br/>
 Swapped the inverted annual cooling load acceptance limits for <code>Case910</code>, replaced unsimulated <code>BSIMAC</code> zero entries for <code>Case960</code> with <code>N/A</code>, and restored the truncated peak heating hour for <code>Case960</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

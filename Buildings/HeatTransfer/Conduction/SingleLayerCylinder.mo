@@ -215,7 +215,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Guarded radial grid calculation of <code>r</code> against division by zero when <code>griFac</code> equals one, and corrected the steady-state conduction equation in the documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 27, 2019, by Michael Wetter:<br/>

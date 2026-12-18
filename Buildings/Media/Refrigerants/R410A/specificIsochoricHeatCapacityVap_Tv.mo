@@ -69,7 +69,7 @@ https://www.chemours.com/Refrigerants/en_US/assets/downloads/h64423_Suva410A_the
 December 9, 2026, by Michael Wetter:<br/>
 Regularized specific volume using <code>v_abs</code> to avoid division by zero at <code>v = b</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 8, 2020, by Michael Wetter:<br/>

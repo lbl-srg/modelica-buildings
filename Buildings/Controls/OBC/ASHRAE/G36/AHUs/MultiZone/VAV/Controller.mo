@@ -1688,7 +1688,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Changed units of <code>kVal</code> and <code>kFrePro</code> to <code>1/K</code>, connected <code>relFanCon.y1RelDam</code> to <code>y1RelDam</code>, computed <code>yHotWatPlaReq</code> as the maximum of freeze protection and plant requests, and gated <code>retFanDpCon.u1MinOutAirDam</code> and <code>yRelDam</code> during freeze protection shutdown.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 3, 2026, by Jianjun Hu:<br/>

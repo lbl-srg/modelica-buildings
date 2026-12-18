@@ -563,7 +563,7 @@ Restricted the Level 2 high-CO2 alarm to occupied mode so that it does not
 trigger when ventilation is off or suppress the Level 3 unoccupied sensor
 calibration alarm.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

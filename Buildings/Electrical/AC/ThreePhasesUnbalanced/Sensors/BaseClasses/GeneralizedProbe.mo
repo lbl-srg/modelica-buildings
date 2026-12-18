@@ -31,7 +31,7 @@ Set unit of output <code>V</code> to <code>\"V\"</code> when
 <code>perUnit = false</code> and added <code>Evaluate=true</code> to
 <code>perUnit</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 24, 2014, by Marco Bonvini:<br/>

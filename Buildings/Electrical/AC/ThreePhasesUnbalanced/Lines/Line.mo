@@ -146,7 +146,7 @@ Divided <code>P_nominal</code> by <code>sqrt(3)</code> in automatic three-phase
 cable selection and added conditional shunt capacitance when
 <code>use_C = true</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 5, 2026, by Michael Wetter:<br/>

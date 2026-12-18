@@ -76,7 +76,7 @@ Enforced zero net current across all four terminal conductors so capacitor
 current returns on the negative conductor, and set zero shunt capacitor current
 when capacitance is disabled to avoid a singularity at zero resistance.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 19, 2015, by Michael Wetter:<br/>

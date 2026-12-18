@@ -201,7 +201,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Set <code>reverseActing=false</code> on <code>con</code> and connected <code>TSupSet</code> to <code>con.u_s</code>
 and <code>TSup</code> to <code>con.u_m</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 27, 2020, by Antoine Gautier:<br/>

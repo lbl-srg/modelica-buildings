@@ -329,7 +329,7 @@ annotation(Documentation(
     December 9, 2026, by Michael Wetter:<br/>
     Corrected swapped control bus connections and reversed fluid port orientations for <code>TConWatRet</code> and <code>TConWatSup</code>, propagated <code>allowFlowReversal</code>, and removed the special-case override on <code>coo.typValCooInlIso</code>.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />

@@ -262,7 +262,7 @@ takes 1.5 seconds (<code>byPasSetTim</code>).
 December 9, 2026, by Michael Wetter:<br/>
 Used distinct <code>minFloSet</code> values across chillers and switched <code>onOffStaUp.uChi</code> to chillers 1 and 3 when <code>uSubCha</code> becomes <code>true</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 28, 2019, by Jianjun Hu:<br/>

@@ -982,7 +982,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>nConWatPum</code> to <code>conWatPumCon</code> and <code>chiIsoValTyp</code> to <code>enaChiIsoVal</code> and <code>endUp</code>.
 Connected latched signal <code>lat5.y</code> to <code>swi1.u2</code>, gated air-cooled isolation valve trigger with <code>lat.y</code>, and enabled <code>conWatPumCon.uLeaChiEna</code> during stage-up step 4.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 23, 2019, by Jianjun Hu:<br/>

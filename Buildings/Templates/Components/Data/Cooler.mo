@@ -79,7 +79,7 @@ Buildings.Templates.Components.Coolers</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Set the lower bound of <code>y_min</code> to <code>0.01</code> when a cooler is present.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

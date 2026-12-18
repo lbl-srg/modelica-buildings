@@ -40,7 +40,7 @@ is not correct, the model will stop with an assert statement.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected trajectory of <code>X_w</code> so it remains within <i>(0, 1)</i> and avoids the singularity at <code>X_w = 1</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 22, 2016, by Michael Wetter:<br/>

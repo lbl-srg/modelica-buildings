@@ -396,7 +396,7 @@ Changed overload check to a differentiable squared comparison with
 Added assertion for positive <code>Rm</code> and <code>Lm</code> when
 <code>magEffects</code> is enabled.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 23, 2026, by Michael Wetter:<br/>

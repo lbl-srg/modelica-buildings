@@ -113,7 +113,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Enabled <code>have_CO2Sen</code> for all outdoor air section configurations under
 California Title 24.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

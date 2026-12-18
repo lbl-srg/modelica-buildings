@@ -824,7 +824,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Checked <code>u &gt; 0</code> and <code>uDown == 0</code> for the stage-0 <code>yStaDow</code> override, verified stage type 2 before selecting variable speed SPLR, guarded lift range division against zero denominator, set <code>yOpe</code> to zero when <code>uCapDes</code> is zero, and corrected minimal OPLR definitions in the documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 03, 2020, by Milica Grahovac:<br/>

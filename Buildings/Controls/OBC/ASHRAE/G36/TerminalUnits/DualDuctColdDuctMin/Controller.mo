@@ -834,23 +834,23 @@ leaking dampers, and airflow sensor(s) calibration alarm.
 <p>
 The subsequence is implemented according to Section 5.3.4. The measured zone
 temperature <code>TZon</code>, zone setpoints temperatures <code>THeaSet</code> and
-<code>TCooSet</code> are inputs to the instance of class 
+<code>TCooSet</code> are inputs to the instance of class
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ZoneStates\">
 Buildings.Controls.OBC.ASHRAE.G36.ThermalZones.ZoneStates</a> to generate the
-heating and cooling control loop signal. 
+heating and cooling control loop signal.
 </p>
 <h4>b. Active airflow setpoint calculation</h4>
 <p>
 This sequence sets the active maximum airflow according to
 Section 5.14.4. Depending on operation modes <code>uOpeMod</code>, it sets the
-airflow rate limits for cooling and heating supply. 
+airflow rate limits for cooling and heating supply.
 See <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctColdDuctMin.Subsequences.ActiveAirFlow\">
 Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctColdDuctMin.Subsequences.ActiveAirFlow</a>.
 </p>
 <h4>c. Dampers control</h4>
 <p>
 This sequence sets the dampers position setpoints.
-The implementation is according to Section 5.14.5. The sequence outputs 
+The implementation is according to Section 5.14.5. The sequence outputs
 discharge airflow rate setpoint <code>VSet_flow</code>, cold and hot ducts damper
 position setpoints (<code>yCooDam</code>, <code>yHeaDam</code>). See
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctColdDuctMin.Subsequences.Dampers\">
@@ -863,7 +863,7 @@ cooling and heating supply air temperature reset requests (<code>yZonCooTemResRe
 <code>yZonHeaTemResReq</code>),
 cold and hot duct static pressure reset requests (<code>yColDucPreResReq</code> and
 <code>yHotDucPreResReq</code>), and the heating fan requests
-<code>yHeaFanReq</code>. 
+<code>yHeaFanReq</code>.
 See <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctColdDuctMin.Subsequences.SystemRequests\">
 Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctColdDuctMin.Subsequences.SystemRequests</a>.
 </p>
@@ -886,7 +886,7 @@ Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.DualDuctColdDuctMin.Subsequences
 December 9, 2026, by Michael Wetter:<br/>
 Checked the design parameter <code>VMin_flow</code> plus <code>VHeaMax_flow</code> against <code>VCooMax_flow</code> in <code>assMes</code> instead of the dynamic ventilation reset signal, and allowed equality without triggering a warning.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 3, 2026, by Jianjun Hu:<br/>

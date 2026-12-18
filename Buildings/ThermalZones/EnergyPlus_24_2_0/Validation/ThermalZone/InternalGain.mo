@@ -78,7 +78,7 @@ Simple test case for one building with one thermal zone with different inputs fo
 December 9, 2026, by Michael Wetter:<br/>
 Included air density in <code>bui.m_flow_nominal</code> to match the ventilation mass flow rate.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 30, 2020, by Michael Wetter:<br/>

@@ -126,7 +126,7 @@ Exhaust damper shall be closed when return fan is disabled.
 December 9, 2026, by Michael Wetter:<br/>
 Added limiter <code>lim</code> to clamp the commanded return fan speed <code>yRetFan</code> to <code>[0, 1]</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 20, 2021, by Jianjun Hu:<br/>

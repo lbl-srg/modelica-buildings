@@ -697,7 +697,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Aligned <code>heaPum.TConHea_nominal</code> and <code>heaPum.TEvaHea_nominal</code> with performance table temperature axes, set <code>senTChiWatRet.m_flow_nominal</code> to <code>dat.mEva_flow_nominal</code>, and propagated <code>allowFlowReversal</code> to return sensors.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 27, 2024, by David Blum:<br/>

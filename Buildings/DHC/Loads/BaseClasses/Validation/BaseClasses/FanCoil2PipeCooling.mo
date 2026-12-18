@@ -229,7 +229,7 @@ Buildings.DHC.Loads.BaseClasses.SimpleRoomODE</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Set mass fraction <code>X</code> on <code>retAir</code> from <code>w_aLoaCoo_nominal</code> to match <code>hexWetNtu</code> nominal humidity ratio.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>

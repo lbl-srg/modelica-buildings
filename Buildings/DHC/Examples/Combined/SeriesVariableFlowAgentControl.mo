@@ -245,7 +245,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Corrected pipe lengths in <code>pipeGroundCouplingMulti</code>, outer radius <code>rPip</code>, and type of <code>lDisPip</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 20, 2023, by Ettore Zanetti:<br/>

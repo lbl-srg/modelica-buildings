@@ -27,7 +27,7 @@ Documentation(info="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected layer thicknesses <code>x</code> of plywood and gypsum board layers in <code>material</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 17, 2013, by Peter Grant:<br/>

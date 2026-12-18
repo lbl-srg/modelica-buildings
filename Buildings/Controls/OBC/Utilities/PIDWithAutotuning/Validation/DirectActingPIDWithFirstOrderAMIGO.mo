@@ -136,7 +136,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected <code>yRef</code> on <code>PIDWitTun</code> to match the steady-state operating point of the direct-acting plant.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 1, 2023, by Sen Huang:<br/>

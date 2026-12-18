@@ -62,7 +62,7 @@ This component calculates the output according to two piecewise linear function 
 December 9, 2026, by Michael Wetter:<br/>
 Corrected interpolation formula for <code>y[1]</code> in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 20, 2011, by Wangda Zuo:<br/>

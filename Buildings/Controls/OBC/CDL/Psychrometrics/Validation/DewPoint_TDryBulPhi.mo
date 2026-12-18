@@ -56,7 +56,7 @@ Buildings.Controls.OBC.CDL.Psychrometrics.DewPoint_TDryBulPhi</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>height</code> of relative humidity ramp <code>phi</code> to <code>0.999</code> so that relative humidity stays within <code>[0, 1]</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 17, 2023, by Jianjun Hu:<br/>

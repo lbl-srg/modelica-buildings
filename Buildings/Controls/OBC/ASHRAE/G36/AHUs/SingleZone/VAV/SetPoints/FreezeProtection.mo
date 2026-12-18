@@ -1098,7 +1098,7 @@ Corrected Stage 2 timer and latch clearing logic using <code>preSta2</code> and 
 Enabled Stage 1, Stage 2, and low-temperature Stage 3 actuator overrides when <code>freSta</code> is <code>Hardwired_to_equipment</code>.
 Corrected unit of controller gain <code>k</code> to <code>1/K</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 26, 2025, by Jianjun Hu:<br/>

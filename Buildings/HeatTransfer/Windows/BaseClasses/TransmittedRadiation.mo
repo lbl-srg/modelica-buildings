@@ -150,7 +150,7 @@ Dissertation. University of California at Berkeley. 2004.
 December 9, 2026, by Michael Wetter:<br/>
 Separated hemispherical transmittance <code>coeTraWinExtIrrHem</code> from angular spline array <code>coeTraWinExtIrr</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 7, 2016, by Michael Wetter:<br/>

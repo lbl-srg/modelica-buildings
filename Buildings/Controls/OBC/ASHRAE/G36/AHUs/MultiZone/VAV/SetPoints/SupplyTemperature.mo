@@ -14,7 +14,7 @@ block SupplyTemperature
     final unit="K",
     displayUnit="degC",
     final quantity="ThermodynamicTemperature")=291.15
-    "Highest cooling supply air temperature setpoint. It is typically 18 degC (65 degF) 
+    "Highest cooling supply air temperature setpoint. It is typically 18 degC (65 degF)
     in mild and dry climates, 16 degC (60 degF) or lower in humid climates"
     annotation (__cdl(ValueInReference=false),
                 Dialog(group="Temperatures"));
@@ -143,7 +143,7 @@ protected
     annotation (Dialog(group="Trim and respond logic"));
 
   Buildings.Controls.OBC.CDL.Reals.Line lin
-    "Supply temperature distributes linearly between minimum and maximum supply 
+    "Supply temperature distributes linearly between minimum and maximum supply
     air temperature, according to outdoor temperature"
     annotation (Placement(transformation(extent={{0,110},{20,130}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant minOutTem(
@@ -409,7 +409,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Replaced hardcoded operation mode integer thresholds with <code>OperationModes</code> enumeration constants so Cool-down, Setup, and Freeze Protection Setback modes apply the intended setpoints.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

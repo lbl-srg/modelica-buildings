@@ -106,7 +106,7 @@ Model for the infrared radiosity balance of the outdoor environment.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected calculation of <code>TRad</code> and linearized <code>TRad4</code> and <code>JOut</code> when <code>linearize</code> is <code>true</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 30, 2014, by Michael Wetter:<br/>

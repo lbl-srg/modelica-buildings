@@ -725,7 +725,7 @@ annotation (
 <p>
 This sequence outputs the system reset requests for dual-duct terminal unit using
 mixing control with inlet flow sensor. The implementation is according to the Section 5.12.8 of ASHRAE
-Guideline 36, May 2020. 
+Guideline 36, May 2020.
 </p>
 <h4>Cooling SAT reset requests <code>yZonCooTemResReq</code></h4>
 <ol>
@@ -832,7 +832,7 @@ Else if the heating loop is less than 15%, send 0 requests.
 December 9, 2026, by Michael Wetter:<br/>
 Set hysteresis to <code>0.1</code> for single temperature and static pressure reset requests, and corrected documentation typos.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

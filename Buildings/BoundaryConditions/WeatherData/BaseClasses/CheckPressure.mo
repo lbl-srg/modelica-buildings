@@ -29,7 +29,7 @@ This component ensures that the interpolated pressure is between <i>31,000</i> P
 December 9, 2026, by Michael Wetter:<br/>
 Corrected <code>PMin</code> from 3,100 Pa to 31,000 Pa.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 14, 2020, by Michael Wetter:<br/>

@@ -137,7 +137,7 @@ Connected <code>mulOut.u</code> and <code>pow.u1</code> to the constant fan coun
 <code>max(1, nFan)</code> to avoid discontinuous flow and power changes during
 fan ramp-down and ramp-up.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 17, 2026, by Antoine Gautier:<br/>

@@ -316,7 +316,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Sampled pulse width input on trigger events in <code>Cycle</code>, removed fixed decimal rounding in <code>t_sta</code>,
 and added boundary guards for zero and unit duty cycles.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 11, 2022, by Jianjun Hu:<br/>

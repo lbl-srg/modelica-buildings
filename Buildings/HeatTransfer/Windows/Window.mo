@@ -525,7 +525,7 @@ Validation of the window model of the Modelica Buildings library.</a>
 December 9, 2026, by Michael Wetter:<br/>
 Used room-facing glass thickness <code>matGla.x</code> instead of exterior pane thickness <code>glaSys.glass[1].x</code> in <code>capGla</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 11, 2021, by Michael Wetter:<br/>

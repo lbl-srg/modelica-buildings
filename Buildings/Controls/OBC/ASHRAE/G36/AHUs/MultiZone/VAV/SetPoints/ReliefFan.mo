@@ -304,7 +304,7 @@ by 5 minutes, shut off the relief fan.
 December 9, 2026, by Michael Wetter:<br/>
 Zeroed pressure control loop output and cleared staging latches when <code>u1SupFan</code> is <code>false</code>, and enforced minimum speed <code>relFanSpe_min</code> on <code>yRelFan</code> when the relief fan is on.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 5, 2024, by Michael Wetter:<br/>

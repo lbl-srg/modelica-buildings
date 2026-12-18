@@ -198,7 +198,7 @@ then deactivate one more pump.
 December 9, 2026, by Michael Wetter:<br/>
 Added <code>on</code> condition to <code>con2</code> and gated pump stage output with <code>intSwi</code> so that pumps turn off immediately when <code>on</code> is <code>false</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 30, 2022, by Kathryn Hinkelman:<br/>

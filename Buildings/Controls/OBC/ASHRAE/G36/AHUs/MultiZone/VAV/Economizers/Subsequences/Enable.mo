@@ -480,7 +480,7 @@ after a <code>disDel</code> time delay.
 December 9, 2026, by Michael Wetter:<br/>
 Negated high-limit cutoff exceedance signal <code>or2.y</code> before <code>truFalHol</code> so the economizer is enabled below the cutoff and disabled above it.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 13, 2017, by Michael Wetter:<br/>

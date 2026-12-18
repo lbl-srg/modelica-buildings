@@ -1112,7 +1112,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected unit and quantity attributes of temperature-difference parameters <code>bouLim</code>, <code>uLow</code>, and <code>uHigh</code> to <code>K</code>, and changed <code>displayUnit</code> on <code>setAdj</code>, <code>cooSetAdj</code>, and <code>heaSetAdj</code> from <code>degC</code> to <code>K</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 20, 2025, by Karthik Devaprasad:<br/>

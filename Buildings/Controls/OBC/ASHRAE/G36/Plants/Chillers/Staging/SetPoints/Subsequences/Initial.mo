@@ -335,7 +335,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Sampled the initial stage when <code>uPla</code> is already <code>true</code> at initialization and replaced cross-startup hysteresis with threshold comparison <code>greThrWse</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 19, 2021, by Milica Grahovac:<br/>

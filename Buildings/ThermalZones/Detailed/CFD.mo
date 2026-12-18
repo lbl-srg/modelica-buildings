@@ -144,7 +144,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected <code>haveSensor</code>, <code>nSen</code>, and
 <code>air.sensorName</code> when no CFD sensors are declared.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>

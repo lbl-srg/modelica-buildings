@@ -103,7 +103,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Corrected phase load powers and unbalanced load label in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 12, 2019, by Michael Wetter:<br/>

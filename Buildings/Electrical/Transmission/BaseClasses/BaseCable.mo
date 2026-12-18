@@ -90,7 +90,7 @@ Added function and documentation
 December 9, 2026, by Michael Wetter:<br/>
 Added non-negative lower bound on <code>Amp</code> and corrected documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 30, 2024, by Michael Wetter:<br/>

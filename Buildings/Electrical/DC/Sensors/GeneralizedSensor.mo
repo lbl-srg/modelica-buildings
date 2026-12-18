@@ -61,7 +61,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected documentation to refer to scalar DC outputs <code>P</code>,
 <code>V</code>, and <code>I</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 12, 2019, by Michael Wetter:<br/>

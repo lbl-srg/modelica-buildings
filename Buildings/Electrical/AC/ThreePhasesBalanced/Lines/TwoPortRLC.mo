@@ -12,7 +12,7 @@ model TwoPortRLC "Model of a RLC element with two electrical ports"
 December 9, 2026, by Michael Wetter:<br/>
 Set start value of <code>V_nominal</code> to <code>480</code> V.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 25, 2014, by Marco Bonvini:<br/>

@@ -638,7 +638,7 @@ space dimension</i>. CRC Press. 1998.
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>smoothOrder</code> from <code>5</code> to <code>1</code> in <code>saturationPressure</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 9, 2022, by Michael Wetter:<br/>

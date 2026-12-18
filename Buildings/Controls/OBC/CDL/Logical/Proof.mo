@@ -513,7 +513,7 @@ Changed <code>cheDif</code> from logical <code>Or</code> to logical <code>And</c
 enforced <code>max(feedbackDelay, debounce)</code> with <code>delayOnInit = true</code> on feedback delay timers,
 updated latch clearing logic for fault transitions, and revised documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 28, 2023, by Michael Wetter:<br/>

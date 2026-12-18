@@ -92,7 +92,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Corrected phase angles of <code>vPhase</code> to follow positive-sequence phase
 rotation and propagated <code>definiteReference</code> to all three phases.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 26, 2016, by Michael Wetter:<br/>

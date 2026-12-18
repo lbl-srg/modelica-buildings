@@ -788,7 +788,7 @@ Corrected <code>portFlowDirection_2</code> and <code>portFlowDirection_3</code> 
 <code>junHeaWatRet</code> and connected <code>TAirCoiCooLvg.y</code> to
 <code>bus.TAirCoiCooLvg</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 5, 2023, by Antoine Gautier:<br/>

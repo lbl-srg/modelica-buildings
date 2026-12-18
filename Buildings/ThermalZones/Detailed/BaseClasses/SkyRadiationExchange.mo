@@ -101,7 +101,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Changed type of <code>h</code> from <code>CoefficientOfHeatTransfer</code> to
 <code>ThermalConductance</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 13, 2015, by Michael Wetter:<br/>

@@ -37,7 +37,7 @@ the minimum speed <code>yMin</code>.
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>yFanSpe</code> to transition smoothly to zero below <code>yMin</code> for consistency with the base class.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 12, 2024, by Jianjun Hu:<br/>

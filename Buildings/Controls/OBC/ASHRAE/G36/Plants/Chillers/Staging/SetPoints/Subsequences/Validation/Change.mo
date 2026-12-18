@@ -329,7 +329,7 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Staging.SetPoints.Subsequences
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>nSta=10</code> on <code>cha2</code> so <code>uAvaUp</code> stays within its declared upper bound.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 15, 2020, by Milica Grahovac:<br/>

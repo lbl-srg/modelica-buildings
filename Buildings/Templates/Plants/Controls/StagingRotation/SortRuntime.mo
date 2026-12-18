@@ -305,7 +305,7 @@ Reduced runtime weight offset <code>addWei.p</code> from <i>1E20</i>&nbsp;s to
 <i>1E11</i>&nbsp;s to preserve floating-point resolution of elapsed alarm time
 <code>timUna.y</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 10, 2026, by Antoine Gautier:<br/>

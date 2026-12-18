@@ -36,7 +36,7 @@ Computed phase angle <code>phi</code> from delivered complex power
 <code>zeros(PhaseSystem.n) - S</code> to avoid branch-cut jumps on shifted
 phases and bias at zero current.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 26, 2016, by Michael Wetter:<br/>

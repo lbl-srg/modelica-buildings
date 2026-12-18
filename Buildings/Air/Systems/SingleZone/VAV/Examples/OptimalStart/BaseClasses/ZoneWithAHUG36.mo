@@ -233,12 +233,12 @@ equation
           preserveAspectRatio=false, extent={{-160,-160},{160,160}})),
 Documentation(info="<html>
 <p>
-This base class contains a controller based on Guideline36 
+This base class contains a controller based on Guideline36
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller\">
 Buildings.Controls.OBC.ASHRAE.G36.AHUs.SingleZone.VAV.Controller</a>,
 a single-zone VAV system
 <a href=\"modelica://Buildings.Air.Systems.SingleZone.VAV.ChillerDXHeatingEconomizer\">
-Buildings.Air.Systems.SingleZone.VAV.ChillerDXHeatingEconomizer</a>, 
+Buildings.Air.Systems.SingleZone.VAV.ChillerDXHeatingEconomizer</a>,
 and a single-zone floor building
 <a href=\"modelica://Buildings.ThermalZones.Detailed.Validation.BaseClasses.SingleZoneFloor\">
 Buildings.ThermalZones.Detailed.Validation.BaseClasses.SingleZoneFloor</a>.
@@ -250,7 +250,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Configured outdoor air flow rates, minimum and maximum fan speeds, and outdoor air damper limits in <code>con</code> to match the zone ventilation requirements and supply airflow capacity.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 19, 2026, by Jianjun Hu:<br/>

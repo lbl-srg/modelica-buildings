@@ -271,7 +271,7 @@ true for 10 minutes:
 December 9, 2026, by Michael Wetter:<br/>
 Propagated parameter <code>staCon</code> to <code>con2</code> and added operating pump count bounds on <code>enaPum1</code> and <code>disPum1</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 28, 2019, by Jianjun Hu:<br/>

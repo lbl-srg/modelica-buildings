@@ -324,15 +324,15 @@ according to ASHRAE Guideline 36-2021, section 5.20.12.2, item c.2.
 </p>
 <ol>
 <li>
-Fan speed shall be modulated to maintain chilled water supply temperature 
-<code>TChiWatSup</code> at setpoint <code>TChiWatSupSet</code> by a direct acting 
+Fan speed shall be modulated to maintain chilled water supply temperature
+<code>TChiWatSup</code> at setpoint <code>TChiWatSupSet</code> by a direct acting
 PID loop that resets fan speed from minimum <code>fanSpeMin</code> at 0% loop output to
 maximum at 100% loop output.
 </li>
 <li>
 If chilled water supply temperature <code>TChiWatSup</code> drops below setpoint
-and fans have been at minimum speed <code>fanSpeMin</code> for 5 minutes (<code>cheCycOffTim</code>), 
-fans shall cycle off for at least 3 minutes (<code>minCycOffTim</code>) and until 
+and fans have been at minimum speed <code>fanSpeMin</code> for 5 minutes (<code>cheCycOffTim</code>),
+fans shall cycle off for at least 3 minutes (<code>minCycOffTim</code>) and until
 <code>TChiWatSup</code> rises above setpoint by 1 &deg;F.
 </li>
 </ol>
@@ -342,7 +342,7 @@ fans shall cycle off for at least 3 minutes (<code>minCycOffTim</code>) and unti
 December 9, 2026, by Michael Wetter:<br/>
 Propagated <code>yMax</code> and <code>yMin</code> to <code>chiWatTemCon</code>, gated the fan cycle-off timer <code>truDel</code> on <code>enaFan</code>, and cleared <code>fanCycOff</code> when not in WSE-only mode.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>

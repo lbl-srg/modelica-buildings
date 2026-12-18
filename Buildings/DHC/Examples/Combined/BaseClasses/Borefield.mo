@@ -87,7 +87,7 @@ double U-tube parallel configuration.
 December 9, 2026, by Michael Wetter:<br/>
 Negated <code>gaiQ_flow.y</code> so output <code>Q_flow</code> is positive when heat is extracted from soil.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 17, 2024, by Michael Wetter:<br/>

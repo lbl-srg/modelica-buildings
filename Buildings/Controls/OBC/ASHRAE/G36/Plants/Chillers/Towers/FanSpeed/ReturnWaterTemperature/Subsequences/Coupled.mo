@@ -208,22 +208,22 @@ annotation (
 Documentation(info="<html>
 <p>
 Block that outputs cooling tower fan speed <code>ySpeSet</code> based on the control
-of condenser water return temperature for the plant that is close coupled. 
+of condenser water return temperature for the plant that is close coupled.
 This is implemented according to ASHRAE Guideline 36-2021, section 5.20.12.2, item a.6-7.
 </p>
 <ul>
 <li>
 When any condenser water pump is proven on (<code>uConWatPumSpe</code> &gt; 0),
-condenser water return temperature <code>TConWatRet</code> shall be maintained at 
-setpoint <code>TConWatRetSet</code> by a direct acting PID loop. The loop output 
+condenser water return temperature <code>TConWatRet</code> shall be maintained at
+setpoint <code>TConWatRetSet</code> by a direct acting PID loop. The loop output
 shall be mapped to the variable tower speed. Map the tower speed from the minimum tower
 speed <code>fanSpeMin</code> at 0% loop output to 100% speed at 100% loop output.
 </li>
 <li>
 The output tower speed <code>ySpeSet</code> shall be the lowest value of tower speed
-from loop mapping, maximum cooling tower speed setpoint from each chiller head 
+from loop mapping, maximum cooling tower speed setpoint from each chiller head
 pressure control loop <code>uMaxSpeSet</code> (if the plant requires the chiller
-head pressure being controlled), and tower maximum speed that resets 
+head pressure being controlled), and tower maximum speed that resets
 based on plant partial load ratio <code>plrTowMaxSpe</code>. All operating fans shall
 receive the same speed signal.
 </li>
@@ -234,7 +234,7 @@ receive the same speed signal.
 December 9, 2026, by Michael Wetter:<br/>
 Decoupled maximum fan speed <code>1</code> and off fan speed <code>0</code> from controller output limits <code>yMax</code> and <code>yMin</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>

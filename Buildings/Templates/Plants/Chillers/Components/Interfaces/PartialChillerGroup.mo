@@ -1259,7 +1259,7 @@ annotation(Diagram(coordinateSystem(extent={{-200,-240},{200,200}})),
     December 9, 2026, by Michael Wetter:<br/>
     Enabled <code>have_senTChiWatChiSup</code> and <code>have_senTConWatChiRet</code> for water-cooled chillers with <code>ByChiller</code> head pressure control, guarded head-pressure sensor flags against non-water-cooled chillers, and sized <code>datValChiWatChiIsoSer.m_flow_nominal</code> with <code>mChiWatChi_flow_nominal</code>.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     September 1, 2026, by Antoine Gautier:<br />

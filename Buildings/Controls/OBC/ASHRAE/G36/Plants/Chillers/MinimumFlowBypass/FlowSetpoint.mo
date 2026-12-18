@@ -1105,7 +1105,7 @@ where <code>X = (NewSetpoint - OldSetpoint) / byPasSetTim</code>.
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>minFlo</code> instead of <code>maxFlo</code> to series-chiller switches and extractor, added linear ramps over <code>byPasSetTim</code> for on-off chiller staging, updated <code>yChaSet</code> during active ramps, and removed unconnected protected blocks.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 31, 2019, by Jianjun Hu:<br/>

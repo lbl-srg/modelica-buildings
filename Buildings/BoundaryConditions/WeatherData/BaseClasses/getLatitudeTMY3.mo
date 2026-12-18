@@ -37,7 +37,7 @@ This function returns the latitude of the TMY3 weather data file.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected bounds check for <code>lat</code> to limit the magnitude to <code>Modelica.Constants.pi/2</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 December 11, 2021, by Michael Wetter:<br/>

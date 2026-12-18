@@ -583,7 +583,7 @@ annotation(defaultComponentName="datCtl",
     December 9, 2026, by Michael Wetter:<br/>
     Corrected transposed array comprehension in default <code>staHp</code> and set default minimum flow rates <code>VHeaWatHp_flow_min</code>, <code>VChiWatHp_flow_min</code>, <code>VHeaWatPhp_flow_min</code>, and <code>VChiWatPhp_flow_min</code> equal to design flow rates.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />

@@ -79,7 +79,7 @@ Buildings.BoundaryConditions.UsersGuide</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Added missing conditional output connectors <code>HSkyDifTil</code> and <code>HGroDifTil</code> and connected them to <code>HDifTil</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 15, 2026, by Jianjun Hu:<br/>

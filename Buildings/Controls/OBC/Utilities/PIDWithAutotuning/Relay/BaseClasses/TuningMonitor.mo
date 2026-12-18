@@ -162,7 +162,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Monitored changes in <code>tOn</code> and <code>tOff</code> directly in units of seconds
 and gated <code>triEnd</code> detection with <code>greThr1.y</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 31, 2026, by Michael Wetter:<br/>

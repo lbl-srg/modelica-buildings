@@ -842,7 +842,7 @@ Latched waterside economizer state transitions with <code>wseLat</code> and
 <code>sufDis</code>, cleared <code>lat</code> on <code>disWse</code> or plant shutdown,
 and gated output <code>y</code> with <code>uPla</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 19, 2021, by Milica Grahovac:<br/>

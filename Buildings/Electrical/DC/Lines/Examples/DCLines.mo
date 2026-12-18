@@ -430,7 +430,7 @@ the bigger is the voltage drop and thus the error introduced by the linearizatio
 December 9, 2026, by Michael Wetter:<br/>
 Declared <code>L</code> as <code>Modelica.Units.SI.Length</code> and propagated <code>l=L</code> to <code>line14</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

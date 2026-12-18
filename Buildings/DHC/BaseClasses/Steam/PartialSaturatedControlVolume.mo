@@ -173,7 +173,7 @@ annotation (defaultComponentName="vol",
 December 9, 2026, by Michael Wetter:<br/>
 Removed redundant initial equation in <code>SteadyStateInitial</code>, replaced differential equations with algebraic equations in <code>SteadyState</code>, and added missing liquid enthalpy factor in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 4, 2022 by David Blum:<br/>

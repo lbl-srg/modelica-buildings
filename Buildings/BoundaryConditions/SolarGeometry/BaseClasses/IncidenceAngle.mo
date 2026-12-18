@@ -44,7 +44,7 @@ This component computes the solar incidence angle on a tilted surface using the 
 December 9, 2026, by Michael Wetter:<br/>
 Corrected description string of parameter <code>til</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 6, 2021, by Ettore Zanetti:<br/>

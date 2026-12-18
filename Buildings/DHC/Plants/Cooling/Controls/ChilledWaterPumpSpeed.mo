@@ -215,7 +215,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Converted <code>on</code> and <code>twoPum.y</code> into short reset pulses for <code>orRes</code> and set <code>conPID.y_reset</code> to <code>criPoiSpe</code> so that staging on the second pump resets the controller output.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 9, 2023, by Hongxiang Fu:<br/>

@@ -189,7 +189,7 @@ apparent sky temperature.
 December 9, 2026, by Michael Wetter:<br/>
 Applied hemispherical angular reduction to diffuse solar irradiation in <code>irr</code>, clamped negative values of <code>polynomial.y</code>, computed sky view factor from <code>surTil</code> in <code>theRadWin</code>, added unit attributes, and updated documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 15, 2024, by Alessandro Maccarini:<br/>

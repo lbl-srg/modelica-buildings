@@ -135,7 +135,7 @@ Updated <code>jun</code> and <code>pas</code> to use
 <code>allowFlowReversalLiq</code>, support <code>ThreeWayTwoPosition</code> valves,
 and propagate steady-state <code>energyDynamics</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

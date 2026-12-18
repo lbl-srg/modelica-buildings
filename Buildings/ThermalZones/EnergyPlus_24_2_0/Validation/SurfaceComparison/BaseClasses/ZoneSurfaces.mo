@@ -89,7 +89,7 @@ transfer through the garage exterior (east and west facing) and interior walls.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected insulation thickness <code>ins.x</code> to match the R-30 interior wall layer in the EnergyPlus input file.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 21, 2021, by Baptiste Ravache:<br/>

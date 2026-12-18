@@ -191,7 +191,7 @@ for cooling. These are for reporting only and not used in the heat pump model.
 December 9, 2026, by Michael Wetter:<br/>
 Evaluated performance tables using entering or leaving temperatures according to <code>datHea.use_TConOutForTab</code> and <code>datHea.use_TEvaOutForTab</code>, and scaled nominal flow rates in <code>datHeaSca</code> by <code>scaFac</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 14, 2025, by Michael Wetter:<br/>

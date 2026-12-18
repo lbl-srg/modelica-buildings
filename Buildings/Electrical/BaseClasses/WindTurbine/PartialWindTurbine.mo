@@ -185,7 +185,7 @@ Below and above these wind speeds, the generated power is zero.
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>extrapolation</code> of <code>per</code> to <code>HoldLastPoint</code> and enforced zero power outside <code>[per.u_min, per.u_max]</code> when <code>tableOnFile</code> is true.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 9, 2025, by Michael Wetter:<br/>

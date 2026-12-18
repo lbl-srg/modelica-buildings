@@ -146,7 +146,7 @@ for generating system requests.
 December 9, 2026, by Michael Wetter:<br/>
 Set initial temperature outputs <code>y_start</code> on <code>TZonCooSet</code> and <code>TZonHeaSet</code>, and increased peak values of <code>colDamPos</code> and <code>hotDamPos</code> to exercise static pressure reset requests.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 10, 2022, by Jianjun Hu:<br/>

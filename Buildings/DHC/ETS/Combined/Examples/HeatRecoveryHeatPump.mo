@@ -326,7 +326,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Removed extraneous temperature difference factors from tank volume calculations <code>VTanHeaWat</code>, <code>VTanChiWat</code>, and <code>datDhw.VTan</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 4, 2025, by Michael Wetter:<br/>

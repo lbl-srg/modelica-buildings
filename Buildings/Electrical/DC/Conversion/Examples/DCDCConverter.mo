@@ -60,7 +60,7 @@ This model illustrates the use of a model that converts between DC voltages.
 December 9, 2026, by Michael Wetter:<br/>
 Removed unused assignment of <code>P_nominal</code> on <code>conductor</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 30, 2019, by Michael Wetter:<br/>

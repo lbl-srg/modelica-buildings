@@ -883,7 +883,7 @@ Connected <code>swi.y</code> to <code>swi3.u1</code> to prevent staging on disab
 Added <code>mulMax1</code> and <code>swiLagOrd</code> so stage-down shuts off the lag relief fan rather than the lead relief fan.
 Gated per-fan commands with <code>greThr1</code> via <code>enaCmdFan</code>, zeroed pressure loop output via <code>pro</code> upstream of thresholds and latches when all supply fans are off, gated Level 2 alarm damper closure with <code>booRep5</code> above Stage 0, and excluded faulted fans from standby stage-up via <code>pro1Ala</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 5, 2024, by Michael Wetter:<br/>

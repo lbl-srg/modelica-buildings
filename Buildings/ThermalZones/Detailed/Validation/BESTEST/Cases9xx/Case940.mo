@@ -28,14 +28,14 @@ model Case940 "Case 900, but with heating schedule"
 December 9, 2026, by Michael Wetter:<br/>
 Changed <code>TSetHea.table</code> to ramp linearly from 10 &deg;C at 07:00 to 20 &deg;C at 08:00, and corrected the thermostat description in the documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 12, 2023, by Jianjun Hu:<br/>
 Added test acceptance criteria limits.
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/3396\">issue 3396</a>.
-</li> 
+</li>
 <li>
 July 16, 2012, by Michael Wetter:<br/>
 Revised implementation to extend from base case to avoid duplicate code.

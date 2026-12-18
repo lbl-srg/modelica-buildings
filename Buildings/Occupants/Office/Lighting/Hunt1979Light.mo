@@ -98,7 +98,7 @@ Mar. to Dec. 2000.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected discrete event logic so arrival switching uses <code>pArriv</code> even when coinciding with <code>sampleTrigger</code> and lights switch off immediately upon departure. Clamped <code>pArriv</code> to <code>[0, 1]</code> and guarded <code>log10</code> against non-positive <code>ill</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 26, 2018, by Zhe Wang:<br/>

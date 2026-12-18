@@ -279,7 +279,7 @@ Guarded <code>epsSha</code> with <code>haveInteriorShade</code>, used
 <code>tauIR_b</code> in <code>tauSha</code>, and corrected shaded-window equation
 in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 13, 2015, by Michael Wetter:<br/>

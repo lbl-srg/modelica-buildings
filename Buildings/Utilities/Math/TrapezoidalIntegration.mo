@@ -18,7 +18,7 @@ equation
 December 9, 2026, by Michael Wetter:<br/>
 Changed class from <code>model</code> to <code>block</code>, bound <code>nin=N</code>, and added lower bound on <code>N</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 29, 2013 by Marcus Fuchs:<br/>

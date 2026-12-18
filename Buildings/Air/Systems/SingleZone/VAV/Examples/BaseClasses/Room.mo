@@ -381,7 +381,7 @@ Propagated <code>mAir_flow_nominal</code> to <code>roo.m_flow_nominal</code>,
 converted infiltration trace substance concentration <code>C</code> from mole fraction to mass fraction,
 and sized trace substance connections using <code>MediumA.nC</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 16, 2021, by Michael Wetter:<br/>

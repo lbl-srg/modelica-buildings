@@ -220,7 +220,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Cleared <code>enaPro</code> when <code>uPla</code> becomes false, and checked
 <code>uIni &gt; 0</code> for chiller mode.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 20, 2022, by Jianjun Hu:<br/>

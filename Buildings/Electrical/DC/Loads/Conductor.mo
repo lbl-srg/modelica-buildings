@@ -144,7 +144,7 @@ Made piecewise-linearized DC load odd-symmetric for negative DC polarity with a
 continuous passive region near zero voltage, used passive linear conductance in
 homotopy initialization, and corrected parentheses in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>May 14, 2015, by Marco Bonvini:<br/>
 Changed parent class to <a href=\"modelica://Buildings.Electrical.Interfaces.ResistiveLoad\">

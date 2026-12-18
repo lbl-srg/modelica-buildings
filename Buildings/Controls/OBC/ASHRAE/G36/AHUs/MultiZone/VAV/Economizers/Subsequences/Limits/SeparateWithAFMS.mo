@@ -511,7 +511,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Zeroed minimum outdoor air loop output and cleared <code>enaDis</code> when <code>enaMinCon.y</code> is <code>false</code>, and corrected the return air damper limit switches <code>retDamPosMaxSwi</code> and <code>retDamPosMinSwi</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

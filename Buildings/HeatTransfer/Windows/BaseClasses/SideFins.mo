@@ -228,7 +228,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected shadow slope <code>tanLambda</code> and set <code>fraSun</code> to one when <code>haveSideFins</code> is <code>false</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 5, 2012, by Michael Wetter:<br/>

@@ -212,7 +212,7 @@ a uniform partition <code>areaFraction[3] = {1/3, 1/3, 1/3}</code>.
 December 9, 2026, by Michael Wetter:<br/>
 Relaxed tolerance for <code>areaFraction</code> summation check and added assertions for unplugged phases.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 25, 2014, by Marco Bonvini:<br/>

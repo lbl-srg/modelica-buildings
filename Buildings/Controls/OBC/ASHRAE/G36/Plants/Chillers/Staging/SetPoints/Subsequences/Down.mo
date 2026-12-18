@@ -353,7 +353,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Added enable delay <code>truDel</code> and failsafe inhibit <code>not1.y</code> to the waterside economizer stage-down branch, and propagated <code>faiSafTDif</code> and <code>TDifHys</code> to <code>faiSafCon</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 02, 2020, by Milica Grahovac:<br/>

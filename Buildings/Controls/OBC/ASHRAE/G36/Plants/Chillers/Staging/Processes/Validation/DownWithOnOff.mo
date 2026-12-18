@@ -336,7 +336,7 @@ process is done.
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>dowProCon.yChiDem</code> through <code>zerOrdHol7</code> so <code>uChiLoa</code> is sampled at 2000 W when stage-down begins and updated the documented sequence times and stage 1 minimum flow.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 30, 2024, by Jianjun Hu:<br/>

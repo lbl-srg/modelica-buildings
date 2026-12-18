@@ -129,7 +129,7 @@ At steady-state, all flow models have the same mass flow rate and pressure diffe
 December 9, 2026, by Michael Wetter:<br/>
 Corrected hysteresis thresholds <code>thr1</code> and <code>thr2</code> to be dimensionless and satisfy the minimum bound.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 11, 2019, by Michael Wetter:<br/>

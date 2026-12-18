@@ -25,7 +25,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Aligned voltage boundary inequalities in documentation with the implemented
 algorithm.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 Sept 19, 2014, by Marco Bonvini:<br/>

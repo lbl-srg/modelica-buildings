@@ -425,7 +425,7 @@ See therefore the documentation of that package.
 December 9, 2026, by Michael Wetter:<br/>
 Removed upper bound <code>X_a_max</code> on output <code>y</code> in <code>volumeToMassFraction</code> to match the input range of <code>phi</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 15, 2026, by Michael Wetter:<br/>

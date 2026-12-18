@@ -640,7 +640,7 @@ annotation(defaultComponentName="selMod",
     December 9, 2026, by Michael Wetter:<br/>
     Added default binding equation for <code>nStaHp</code>, guarded division by <code>nHp</code> in <code>staHp</code>, and indexed <code>traStaHp</code> using the dimensions of <code>staHp</code>.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />

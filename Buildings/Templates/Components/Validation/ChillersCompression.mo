@@ -278,7 +278,7 @@ chiller (component <code>chiWatCoo</code>).
 December 9, 2026, by Michael Wetter:<br/>
 Referenced water-cooled chiller parameters <code>datChiWatCoo</code> and <code>chiWatCoo</code> in <code>TRet2</code>, <code>TSup2</code>, <code>TChiWatRet1</code>, and <code>retChiWat1</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 17, 2025, by Antoine Gautier:<br/>

@@ -82,7 +82,7 @@ model.
 December 9, 2026, by Michael Wetter:<br/>
 Added liquid-phase temperature bounds <code>min=T_min</code> and <code>max=T_max_nominal</code> on <code>T_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 20, 2016, by Michael Wetter:<br/>

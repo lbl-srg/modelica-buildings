@@ -158,7 +158,7 @@ geometric bounds and assertions in <code>lineInductance</code> and
 <code>lineCapacitance</code>, and corrected inductance symbol and
 <code>GMD</code> description in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 23, 2014, by Marco Bonvini:<br/>

@@ -225,7 +225,7 @@ for checking group temperature status.
 </p>
 <p>
 The block takes 3 zones as input, but filters them
-down to only processing zone 1 and 3 
+down to only processing zone 1 and 3
 (reindexed in output to 1 and 2 respectively).
 </p>
 </html>", revisions="<html>
@@ -235,7 +235,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Set <code>k=1440</code> on <code>con</code> and <code>con1</code> to match the
 unoccupied duration of <code>zonOcc1</code> and <code>zonOcc3</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 16, 2020, by Jianjun Hu:<br/>

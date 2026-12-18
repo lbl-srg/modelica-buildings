@@ -88,7 +88,7 @@ secondary flow calculations, and accounted for polyvalent heat pump pressure
 drops in <code>pumHeaWatPri.dp_nominal</code> and
 <code>pumChiWatPri.dp_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

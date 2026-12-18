@@ -268,7 +268,7 @@ Used <code>PIDWithReset</code> for <code>conV_flow</code> and <code>yOATFre</cod
 to connect <code>have_reset</code> to <code>uEna</code>,
 and converted <code>controllerType</code> to the CDL enumeration.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 31, 2021, by Michael Wetter:<br/>

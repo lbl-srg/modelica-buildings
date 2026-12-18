@@ -302,7 +302,7 @@ outdoor airflow setpoint should be equal to the <code>VEffDesOutAir_flow</code>.
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>limitBelow=true</code> in <code>effOutAir</code> to clamp the outdoor airflow setpoint at <code>VEffAbsOutAir_flow</code> when <code>uCO2Loo_max</code> is below <code>0.5</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 6, 2024, by Michael Wetter:<br/>

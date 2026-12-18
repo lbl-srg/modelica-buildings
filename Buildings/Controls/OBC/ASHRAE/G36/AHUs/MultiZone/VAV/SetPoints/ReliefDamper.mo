@@ -130,7 +130,7 @@ Close damper when disabled.
 December 9, 2026, by Michael Wetter:<br/>
 Normalized the building pressure control error by <code>dpBuiSet</code> before feeding <code>conP.u_m</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 20, 2021, by Jianjun Hu:<br/>

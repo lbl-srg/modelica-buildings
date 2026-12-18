@@ -174,7 +174,7 @@ This partial class provides a standard interface for air terminal unit templates
 December 9, 2026, by Michael Wetter:<br/>
 Corrected flow direction bound on <code>port_Ret.m_flow</code> when flow reversal is disabled.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

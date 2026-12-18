@@ -97,7 +97,7 @@ Dols and Walton (2002) recommend to use for the flow exponent <i>m=0.6</i> to <i
 December 9, 2026, by Michael Wetter:<br/>
 Added missing exponent <code>m</code> in computation of <code>m_flow_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 19, 2025, by Michael Wetter:<br/>

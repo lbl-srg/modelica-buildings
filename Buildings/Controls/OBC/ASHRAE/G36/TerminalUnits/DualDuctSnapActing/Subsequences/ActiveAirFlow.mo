@@ -225,7 +225,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Computed <code>VActHeaMax_flow</code> in occupied mode as the maximum of
 <code>VHeaMax_flow</code> and <code>VOccMin_flow</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 1, 2020, by Jianjun Hu:<br/>

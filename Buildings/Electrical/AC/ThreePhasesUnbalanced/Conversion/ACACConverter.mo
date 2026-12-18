@@ -119,7 +119,7 @@ Added positive lower bounds on <code>conversionFactor</code> and
 <code>eta</code>, and corrected documentation of <code>P_tr</code> and reactive
 power conservation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 3, 2014, by Marco Bonvini:<br/>

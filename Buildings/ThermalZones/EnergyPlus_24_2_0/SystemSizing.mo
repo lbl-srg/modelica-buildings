@@ -2056,7 +2056,7 @@ Buildings.ThermalZones.EnergyPlus_24_2_0.OutputVariable</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Converted outdoor humidity ratios <code>sizCoo.XOut</code> and <code>sizHea.XOut</code> from dry-air basis to total-air mass fraction.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 18, 2021, by Michael Wetter:<br/>

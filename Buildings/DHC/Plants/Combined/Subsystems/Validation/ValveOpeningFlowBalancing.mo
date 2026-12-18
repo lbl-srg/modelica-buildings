@@ -89,7 +89,7 @@ configured with a pressure drop varying linearly with the flow rate.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected upper-bound conditions for <code>y1</code> and <code>y2</code> to compare against <code>dpv1</code> and <code>dpv2</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 24, 2023, by Antoine Gautier:<br/>

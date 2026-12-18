@@ -738,20 +738,20 @@ annotation (
           fillPattern=FillPattern.Solid)}),
   Documentation(info="<html>
 <p>
-Primary chilled water pump control sequence per ASHRAE Guideline 36-2021, 
+Primary chilled water pump control sequence per ASHRAE Guideline 36-2021,
 section 5.20.6.1 to section 5.20.6.11, except section 3 and 4. It includes:
 </p>
 <ul>
 <li>
-Subsequences to enable the lead pump, 
+Subsequences to enable the lead pump,
 <ul>
 <li>
-for plants with dedicated pumps 
+for plants with dedicated pumps
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequences.EnableLead_dedicated\">
 Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequences.EnableLead_dedicated</a>
 </li>
 <li>
-for plants with headered pumps 
+for plants with headered pumps
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequences.EnableLead_headered\">
 Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequences.EnableLead_headered</a>
 </li>
@@ -759,7 +759,7 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequence
 </li>
 <li>
 Subsequence to stage lag pumps of primary-only plants with headed variable-speed chilled water pump
-using differential pressure pump speed control 
+using differential pressure pump speed control
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequences.EnableLag_primary_dP\">
 Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequences.EnableLag_primary_dP</a>
 </li>
@@ -767,7 +767,7 @@ Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequence
 Subsequences to control pump speed for primary-only plants,
 <ul>
 <li>
-where the remote DP sensor(s) is not hardwired to the plant controller, 
+where the remote DP sensor(s) is not hardwired to the plant controller,
 but a local DP sensor is hardwired
 <a href=\"modelica://Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequences.Speed_primary_localDp\">
 Buildings.Controls.OBC.ASHRAE.G36.Plants.Chillers.Pumps.ChilledWater.Subsequences.Speed_primary_localDp</a>
@@ -787,7 +787,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Removed positive-feedback loop on <code>yLea</code>, connected proven pump status <code>uChiWatPum</code> to speed controllers, and added pump-count bounds and reset conditions on <code>enaNexLag</code> and <code>disLasLag</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 13, 2019, by Jianjun Hu:<br/>

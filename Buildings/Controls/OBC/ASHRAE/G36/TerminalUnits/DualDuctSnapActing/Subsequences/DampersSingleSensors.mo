@@ -574,7 +574,7 @@ entering deadband. The other damper shall remain closed. In other words, when go
 from cooling to deadband, the cooling damper shall maintain the discharge airflow at
 the zone minimum set point, and the heating damper shall be closed. When going from
 heating to deadband, the heating damper shall maintain the discharge airflow at the
-zone minimum set point, and the cooling damper shall be closed. 
+zone minimum set point, and the cooling damper shall be closed.
 </li>
 <li>
 When the zone state is heating (<code>uHea &gt; 0</code>), then the heating loop output
@@ -613,7 +613,7 @@ Corrected inverted air handler status multipliers in <code>booToRea</code> and
 <code>booToRea1</code>, reset <code>conCooDam</code> when the active deck becomes enabled,
 and tracked the last operative deck continuously in deadband.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>

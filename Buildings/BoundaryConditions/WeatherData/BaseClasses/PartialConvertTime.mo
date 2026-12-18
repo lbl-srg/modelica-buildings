@@ -56,7 +56,7 @@ or a multiple of it, if this is the length of the weather file.
 December 9, 2026, by Michael Wetter:<br/>
 Anchored periodic time wrapping at <code>weaDatStaTim</code> and used a symmetric multiple check for <code>canRepeatWeatherFile</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 18, 2026, by Jianjun Hu:<br/>

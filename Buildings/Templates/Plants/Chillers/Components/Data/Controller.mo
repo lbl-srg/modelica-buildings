@@ -421,7 +421,7 @@ annotation(defaultComponentName="datCtl",
     December 9, 2026, by Michael Wetter:<br/>
     Declared <code>TWetBulCooEnt_nominal</code> as <code>Modelica.Units.SI.Temperature</code> and enabled <code>VConWatEco_flow_nominal</code> and <code>dpChiWatEco_nominal</code> in the dialog for all waterside economizer configurations.<br/>
     This is for
-    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
   </li>
 </ul>
 </html>"));

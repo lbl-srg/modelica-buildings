@@ -265,8 +265,8 @@ equation
           extent={{-320,-200},{320,200}})),
 Documentation(info="<html>
 <p>
-Waterside economizer outlet temperature prediction tuning parameter subsequence 
-per ASHRAE Guideline 36-2021, section 5.20.3.3. 
+Waterside economizer outlet temperature prediction tuning parameter subsequence
+per ASHRAE Guideline 36-2021, section 5.20.3.3.
 </p>
 <p>
 The subsequence calculates the tuning parameter <code>y</code> as follows:
@@ -277,9 +277,9 @@ Decrease <code>y</code> in <code>step</code> when the WSE is disabled if the WSE
 enabled for more than <code>wseOnTimDec</code> period.
 </li>
 <li>
-Increase <code>y</code> in <code>step</code> when the WSE is disabled if the WSE 
-remained enabled for less than <code>wseOnTimInc</code> period and 
-the cooling tower fan speed signal <code>uTowFanSpeMax</code> did not decrease 
+Increase <code>y</code> in <code>step</code> when the WSE is disabled if the WSE
+remained enabled for less than <code>wseOnTimInc</code> period and
+the cooling tower fan speed signal <code>uTowFanSpeMax</code> did not decrease
 below 100% speed while the WSE was enabled.
 </li>
 </ul>
@@ -289,7 +289,7 @@ it holds its value when the plant is disabled, and tuning resumes from that valu
 plant is re-enabled. It is limited between -0.2 and 0.5.
 </p>
 <p>
-To avoid large integer values above <code>larInt</code>, the counters 
+To avoid large integer values above <code>larInt</code>, the counters
 get reset to 0 each time any of them reaches that value.
 </p>
 </html>",
@@ -301,7 +301,7 @@ Replaced constant zero reset <code>resVal</code> with a <code>TriggeredSampler</
 sampling <code>lim.y</code> on <code>intGreEquThr1.y</code> so counter resets preserve
 the current tuning parameter.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 12, 2019, by Milica Grahovac:<br/>

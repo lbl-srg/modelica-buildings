@@ -163,7 +163,7 @@ Used series branch current <code>Isr</code> instead of port current
 <code>terminal_n.phase[:].i</code> in the series impedance voltage drop
 equations.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 23, 2026, by Michael Wetter:<br/>

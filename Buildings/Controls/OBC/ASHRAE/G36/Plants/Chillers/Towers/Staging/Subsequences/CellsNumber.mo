@@ -283,22 +283,22 @@ It is implemented according to ASHRAE Guideline 36-2021, section 5.20.12.1,
 <li>item b which specifies number of enabled cooling tower cells according to
 plant stage.
 </li>
-<li>item c and d, which specifies when the cooling tower cells should be enabled 
+<li>item c and d, which specifies when the cooling tower cells should be enabled
 and disabled.
 </li>
 </ul>
 <p>
 The number of enabled tower cells shall be set by plant stage (chiller and economizer)
 per the table below.
-Note that the table would need to be edited by the system design team for each plant 
-based on the condenser water flow per stage, number of towers in the plant, and 
+Note that the table would need to be edited by the system design team for each plant
+based on the condenser water flow per stage, number of towers in the plant, and
 tower minimum flow requirements.
 </p>
 
 <table summary=\"summary\" border=\"1\">
 <tr>
-<th>Chiller stage </th> 
-<th>Number of enabled cells </th>  
+<th>Chiller stage </th>
+<th>Number of enabled cells </th>
 </tr>
 <tr>
 <td align=\"center\">0</td>
@@ -328,7 +328,7 @@ tower minimum flow requirements.
 <br/>
 
 <p>
-If there is change of plant stage <code>uChiSta</code> or waterside economizer 
+If there is change of plant stage <code>uChiSta</code> or waterside economizer
 status <code>uWseSta</code>, the cells should be enabled or disabled as below:
 </p>
 <ul>
@@ -338,7 +338,7 @@ cell(s) shall be disabled when all condenser water pumps are proven off.
 </li>
 <li>
 Tower stage changes shall be initiated concurrently with condenser water pump stage
-and/or condenser water pump speed changes. 
+and/or condenser water pump speed changes.
 </li>
 </ul>
 <p>
@@ -352,7 +352,7 @@ when to change the condenser water pump status so also stage the tower cells.
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>realTrue=0.5</code> in <code>booToRea1</code> to match the <code>0.5</code> waterside economizer stage increment in <code>staVec</code> and gated <code>yNumCel</code> with <code>yLeaCel</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 September 12, 2019, by Jianjun Hu:<br/>

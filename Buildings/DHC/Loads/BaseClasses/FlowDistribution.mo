@@ -650,7 +650,7 @@ src=\"modelica://Buildings/Resources/Images/DHC/Loads/FlowDistribution2.png\"/>
 December 9, 2026, by Michael Wetter:<br/>
 Corrected flow-limiting denominator in <code>mAct_flow</code> when <code>have_pum=false</code>, corrected slope in <code>dpPum</code> for <code>LinearHead</code>, and added unit conversion <code>uniConHeaCoo</code> for <code>heaCoo.u</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 30, 2022, by Hongxiang Fu:<br/>

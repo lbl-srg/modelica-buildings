@@ -712,7 +712,7 @@ which is Figure 5.13.5 in Guideline 36.
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>not1.y</code> to <code>or1.u2</code> so the heating damper modulates during heating state and closes during deadband state. Maintained <code>VDis_flow</code> at <code>VActMin_flow</code> with <code>conCooDam</code> in heating state, and mapped <code>uHea</code> to heating damper position limited by the proportional high-limit loop <code>conHeaDam</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 12, 2023, by Jianjun Hu:<br/>

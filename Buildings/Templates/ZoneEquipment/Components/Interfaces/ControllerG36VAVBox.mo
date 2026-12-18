@@ -297,7 +297,7 @@ plant and reset requests to <code>bus.reqPlaHeaWat</code> and
 <code>TZonSet</code> inputs, and updated description strings for
 <code>VOutAre_flow</code> and <code>VOutOcc_flow</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));

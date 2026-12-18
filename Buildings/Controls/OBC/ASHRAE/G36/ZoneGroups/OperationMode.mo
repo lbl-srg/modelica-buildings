@@ -724,7 +724,7 @@ Warm-up mode shall start based on the zone with the longest calculated warm-up
 time <code>maxWarUpTim</code> requirement, but no earlier than 3 hours
 (<code>preWarCooTim</code>) before the start of the scheduled occupied period,
 and shall end at the scheduled occupied start time. Zones where the window switch
-indicates that a window is open shall be ignored. Note that for each zone, 
+indicates that a window is open shall be ignored. Note that for each zone,
 the optimal warm-up time shall be obtained from an <i>Optimal Start</i> sequences,
 computed in a separate block. The figure below shows the sequence.
 </p>
@@ -793,7 +793,7 @@ cleared the setback and setup latches using level signals, set
 <code>falseHoldDuration=0</code> on <code>truFalHol</code> and <code>truFalHol1</code>,
 and set <code>t=0</code> on <code>intGreThr1</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 1, 2023, by Michael Wetter:<br/>

@@ -230,7 +230,7 @@ CHW network, or by a chiller that is local to the energy transfer station that c
 December 9, 2026, by Michael Wetter:<br/>
 Connected <code>senTemTop</code> and <code>senTemBot</code> to <code>tan.heaPorVol[1]</code> and <code>tan.heaPorVol[nSeg]</code> instead of exterior heat ports outside the tank insulation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 5, 2024, by Michael Wetter:<br/>

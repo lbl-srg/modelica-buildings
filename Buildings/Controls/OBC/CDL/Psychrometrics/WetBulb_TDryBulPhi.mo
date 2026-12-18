@@ -145,7 +145,7 @@ DOI: 10.1175/JAMC-D-11-0143.1
 December 9, 2026, by Michael Wetter:<br/>
 Added unit conversion constants <code>uniConK</code> and <code>uniConInvK</code> for dimensional consistency in <code>TWetBul</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 6, 2023, by Michael Wetter:<br/>

@@ -359,7 +359,7 @@ Geneva, Switzerland: ISO. 1994.
 December 9, 2026, by Michael Wetter:<br/>
 Clamped regulatory sweat heat loss at zero for metabolic heat generation below 58.15 W/m2, and corrected the sign of non-positive mechanical work <code>W</code> in internal heat production.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 27, 2020, by Donghun Kim and Michael Wetter:<br/>

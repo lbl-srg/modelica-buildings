@@ -128,7 +128,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Guarded computation of <code>v</code> against division by zero when <code>L</code> is zero.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 2, 2022, by Michael Wetter:<br/>

@@ -270,7 +270,7 @@ it to the same pipe.
 December 9, 2026, by Michael Wetter:<br/>
 Sized connection pumps with <code>mCon_flow_nominal</code> and <code>dpSou_nominal</code>, vectorized connection flow expressions using each unit valve flow fraction <code>phi</code>, and computed main loop <code>dp_nominal</code> from the main distribution pipes.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 22, 2024, by Ettore Zanetti:<br/>

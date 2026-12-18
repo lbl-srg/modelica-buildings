@@ -90,7 +90,7 @@ thus the duration of transient period is about 10 seconds.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected equivalent resistance and time constant expressions in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 4, 2014, by Marco Bonvini:<br/>

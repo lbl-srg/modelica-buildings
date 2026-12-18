@@ -158,7 +158,7 @@ Corrected supply and return descriptions for <code>port_aSerAmb</code>,
 <code>port_bSerAmb</code>, <code>port_aSerHea</code>, <code>port_bSerHea</code>,
 <code>port_aSerCoo</code>, and <code>port_bSerCoo</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 June 20, 2024, by Michael Wetter:<br/>

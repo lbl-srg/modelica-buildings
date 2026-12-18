@@ -155,7 +155,7 @@ Introduced <code>XCooAirMix_nominal</code> on a moist-air mass fraction basis to
 <code>QCooLatAHU_flow_nominal</code> and converted it to dry-air humidity ratio for
 <code>hvac.wCooAirMix_nominal</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 22, 2026, by David Blum:<br/>

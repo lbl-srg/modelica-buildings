@@ -123,7 +123,7 @@ and the fourth neutral conductor.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected documentation of neutral conductor connection.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 26, 2016, by Michael Wetter:<br/>

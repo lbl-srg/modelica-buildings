@@ -146,20 +146,20 @@ for fan coil units. The three instances of the controller are as follows:
 </p>
 <ul>
 <li>
-<code>plaReq</code> represents a controller instance for a system with both 
+<code>plaReq</code> represents a controller instance for a system with both
 heating and cooling coils.
 </li>
 <li>
-<code>plaReq1</code> represents a controller instance for a system with just a 
+<code>plaReq1</code> represents a controller instance for a system with just a
 cooling coil.
 </li>
 <li>
-<code>plaReq2</code> represents a controller instance for a system with just a 
+<code>plaReq2</code> represents a controller instance for a system with just a
 heating coil.
 </li>
 </ul>
 <p>
-Each instance is subjected to an increasing deviation of the measured supply 
+Each instance is subjected to an increasing deviation of the measured supply
 temperature <code>TAirSup</code> from the supply temperature setpoint <code>TSupSet</code>
 that results in an increasing number of requests from the controllers.
 </p>
@@ -169,7 +169,7 @@ that results in an increasing number of requests from the controllers.
 December 9, 2026, by Michael Wetter:<br/>
 Updated <code>supTem3</code> and <code>supTemSet2</code> so that <code>TAirSupSet</code> exceeds <code>TAirSup</code> and exercises two and three hot-water reset requests on <code>plaReq2</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 5,2022 by Karthik Devaprasad:<br/>

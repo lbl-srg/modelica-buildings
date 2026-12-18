@@ -37,7 +37,7 @@ https://www.chemours.com/Refrigerants/en_US/assets/downloads/h64423_Suva410A_the
 December 9, 2026, by Michael Wetter:<br/>
 Reduced transition width in <code>smoothMax</code> to keep the base of the fractional power positive.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 17, 2016, by Massimo Cimmino:<br/>

@@ -392,8 +392,8 @@ annotation (
           textString="yDow")}),
 Documentation(info="<html>
 <p>
-This block identifies the index of next enabling (<code>yNexEnaChi</code> and 
-<code>yEnaSmaChi</code>) or disabling chiller (<code>yDisSmaChi</code> and 
+This block identifies the index of next enabling (<code>yNexEnaChi</code> and
+<code>yEnaSmaChi</code>) or disabling chiller (<code>yDisSmaChi</code> and
 <code>yLasDisChi</code>) based on the current chiller stage setpoint
 <code>uStaSet</code> and the chiller status setpoint <code>uChiSet</code>.
 </p>
@@ -417,12 +417,12 @@ The <code>yOnOff</code> is <code>false</code>.
 <li>
 If it is in the staging up process (<code>yUp=true</code>), the outputs
 <code>yLasDisChi</code> and <code>yEnaSmaChi</code>, which become valid only when
-it is in the staging down process, equal the default 1. 
+it is in the staging down process, equal the default 1.
 </li>
 <li>
 If it is in the staging down process (<code>yDow=true</code>), the outputs
 <code>yNexEnaChi</code> and <code>yDisSmaChi</code>, which become valid only when
-it is in the staging up process, equal the default 1. 
+it is in the staging up process, equal the default 1.
 </li>
 </ul>
 </html>", revisions="<html>
@@ -431,7 +431,7 @@ it is in the staging up process, equal the default 1.
 December 9, 2026, by Michael Wetter:<br/>
 Gated <code>cha.up</code> and <code>cha.down</code> with <code>truDel</code> at initialization and cross-cleared <code>upPro</code> and <code>dowPro</code> on opposing stage transitions.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 06, 2020, by Jianjun Hu:<br/>

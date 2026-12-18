@@ -848,7 +848,7 @@ is above Stage 0.
 December 9, 2026, by Michael Wetter:<br/>
 Disabled relief fans when their associated supply fan turns off, excluded disabled and faulted-off fans from staging, zeroed loop output and cleared staging latches when the relief group is disabled, and selected the lag relief fan with maximum staging order during stage-down.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 4, 2024, by Michael Wetter:<br/>

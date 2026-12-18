@@ -311,7 +311,7 @@ over 10 minutes (<code>ramTim</code>).
 December 9, 2026, by Michael Wetter:<br/>
 Set <code>delayOnInit=true</code> in <code>delPlaEna</code> so the initial setpoint hold applies when the plant is enabled at initial time.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 August 9, 2019, by Jianjun Hu:<br/>

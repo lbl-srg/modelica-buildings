@@ -195,7 +195,7 @@ either with fluid ports or with heat ports.
 December 9, 2026, by Michael Wetter:<br/>
 Scaled heating and cooling controller outputs by <code>mLoaHea_flow_nominal</code> and <code>mLoaCoo_flow_nominal</code> prior to <code>smoothMax</code>, scaled coil nominal air-side pressure drops consistently, and updated documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 February 21, 2020, by Antoine Gautier:<br/>

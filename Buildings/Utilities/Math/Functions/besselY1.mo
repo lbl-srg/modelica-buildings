@@ -77,7 +77,7 @@ University Press (1986): 988 p.
 December 9, 2026, by Michael Wetter:<br/>
 Added assertion requiring <code>x &gt; 0</code>, moved evaluation of <code>z</code> into the <code>x &gt;= 8</code> branch, and removed <code>abs(x)</code> and <code>sign(x)</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 21, 2018 by Massimo Cimmino:<br/>

@@ -91,7 +91,7 @@ The setpoint reset strategy is to first increase the differential pressure, <i>&
 of the chilled water loop to increase the mass flow rate.
 If <i>&Delta;p</i> reaches the maximum value and further cooling is still needed,
 the chiller temperature setpoint, <i>T<sub>chi,set</sub></i>, is reduced.
-If there is too much cooling, the <i>T<sub>chi,set</sub></i> and <i>&Delta;p</i> 
+If there is too much cooling, the <i>T<sub>chi,set</sub></i> and <i>&Delta;p</i>
 will be changed in the reverse direction.
 </p>
 <p>
@@ -150,7 +150,7 @@ Reset. ASHRAE Journal, June, 24-32.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected waterside economizer enable equation and disable temperature offset in documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/#fixme\">Buildings, ##fixme</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 </ul>
 </html>"));
