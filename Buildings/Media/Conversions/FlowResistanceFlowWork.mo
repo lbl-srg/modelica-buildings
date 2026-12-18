@@ -99,7 +99,7 @@ the flow regime (laminar or turbulent) do not change when the medium changes.
 <h4>References</h4>
 <p>
 Melinder, Åke (2010a).
-<i>Handbook on Indirect Refrigeration and Heat Pump Systems</i>. 
+<i>Handbook on Indirect Refrigeration and Heat Pump Systems</i>.
 Kullavik, Sverige: Svenska Kyltekniska Föreningen.
 <a href=\"https://varmtochkallt.se/wp-content/uploads/Projekt/Effsys2/P02/ke-Melinder-engelsk-handbok.pdf\">
 https://varmtochkallt.se/wp-content/uploads/Projekt/Effsys2/P02/ke-Melinder-engelsk-handbok.pdf</a>
@@ -154,7 +154,7 @@ the flow regime (laminar or turbulent) do not change when the medium changes.
 <h4>References</h4>
 <p>
 Melinder, Åke (2010a).
-<i>Handbook on Indirect Refrigeration and Heat Pump Systems</i>. 
+<i>Handbook on Indirect Refrigeration and Heat Pump Systems</i>.
 Kullavik, Sverige: Svenska Kyltekniska Föreningen.
 <a href=\"https://varmtochkallt.se/wp-content/uploads/Projekt/Effsys2/P02/ke-Melinder-engelsk-handbok.pdf\">
 https://varmtochkallt.se/wp-content/uploads/Projekt/Effsys2/P02/ke-Melinder-engelsk-handbok.pdf</a>
@@ -179,7 +179,7 @@ First implementation.
 
   algorithm
     ratio_WFlo := rhoOri / rhoNew * cpOri / cpNew * pressureDrop_equalHeatFlowRate(n=n);
-  
+
     annotation (Documentation(info="<html>
 <p>
 Function that returns the ratio of flow work for equal heat flow rate.
@@ -199,7 +199,7 @@ adjust the mass flow rate according to
 m&#775; &frasl; m&#775;<sub>0</sub> = c<sub>p,0</sub> &frasl; c<sub>p</sub>,
 </p>
 <p>
-and use for the flow work the equation <i>W = V&#775; &Delta;p / rho</i>.
+and use for the flow work the equation <i>W&#775; = V&#775; &Delta;p = m&#775; &Delta;p &frasl; &rho;</i>.
 </p>
 <p>
 This function uses these equations to compute the ratio of the the flow work that
@@ -222,7 +222,7 @@ the flow regime (laminar or turbulent) do not change when the medium changes.
 <h4>References</h4>
 <p>
 Melinder, Åke (2010a).
-<i>Handbook on Indirect Refrigeration and Heat Pump Systems</i>. 
+<i>Handbook on Indirect Refrigeration and Heat Pump Systems</i>.
 Kullavik, Sverige: Svenska Kyltekniska Föreningen.
 <a href=\"https://varmtochkallt.se/wp-content/uploads/Projekt/Effsys2/P02/ke-Melinder-engelsk-handbok.pdf\">
 https://varmtochkallt.se/wp-content/uploads/Projekt/Effsys2/P02/ke-Melinder-engelsk-handbok.pdf</a>
@@ -249,7 +249,7 @@ First implementation.
     ratio_dp := pressureDrop_massFlowRate(
       ratio_m_flow=cpOri / cpNew,
       n=n);
-  
+
     annotation (Documentation(info="<html>
 <p>
 Function that returns the pressure drop ratio for equal heat flow rate.
@@ -289,7 +289,7 @@ the flow regime (laminar or turbulent) do not change when the medium changes.
 <h4>References</h4>
 <p>
 Melinder, Åke (2010a).
-<i>Handbook on Indirect Refrigeration and Heat Pump Systems</i>. 
+<i>Handbook on Indirect Refrigeration and Heat Pump Systems</i>.
 Kullavik, Sverige: Svenska Kyltekniska Föreningen.
 <a href=\"https://varmtochkallt.se/wp-content/uploads/Projekt/Effsys2/P02/ke-Melinder-engelsk-handbok.pdf\">
 https://varmtochkallt.se/wp-content/uploads/Projekt/Effsys2/P02/ke-Melinder-engelsk-handbok.pdf</a>
@@ -312,6 +312,12 @@ Package with functions that convert between different representations of flow re
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Corrected flow work equation in the documentation of <code>flowWork_equalHeatFlowRate</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+</li>
 <li>
 May 11, 2026, by Michael Wetter:<br/>
 First implementation.
