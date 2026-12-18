@@ -10,7 +10,7 @@ First implementation.
 </ul>
 </html>", info="<html>
 <p>
-This model validates the indirect dry evaporative cooler model
+This model validates the direct evaporative cooler model
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Direct\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.Direct</a>.
 </p>

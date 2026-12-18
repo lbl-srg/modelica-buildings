@@ -70,7 +70,7 @@ model WaterBasin "Water basin"
   Modelica.Blocks.Sources.RealExpression realExpression(y=tan.level)
     "Water level of the tank"
     annotation (Placement(transformation(extent={{-100,-100},{-80,-80}})));
-  Controls.OBC.CDL.Reals.MultiplyByParameter           gai(k=
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter           gai(k=
         mMakUpWat_flow_nominal)
     "Make-up water mass flow rate"
     annotation (Placement(transformation(extent={{40,-100},{60,-80}})));
@@ -99,23 +99,23 @@ model WaterBasin "Water basin"
         extent={{-10,-10},{10,10}},
         rotation=180,
         origin={30,70})));
-  Controls.OBC.CDL.Reals.MultiplyByParameter           gai1(k=-1) "Sign change"
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter           gai1(k=-1) "Sign change"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=180,
         origin={70,70})));
-  Controls.OBC.CDL.Conversions.BooleanToReal           booToRea
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal           booToRea
     "Convert make-up water enable signal to real"
     annotation (Placement(transformation(extent={{0,-100},{20,-80}})));
-  Controls.OBC.CDL.Reals.Hysteresis           hys(
+  Buildings.Controls.OBC.CDL.Reals.Hysteresis           hys(
     uLow=levTar - 0.05,
     uHigh=levTar + 0.05,
     pre_y_start=true)
     "Hysteresis for the water level control"
     annotation (Placement(transformation(extent={{-60,-100},{-40,-80}})));
-  Controls.OBC.CDL.Logical.Not           not1
+  Buildings.Controls.OBC.CDL.Logical.Not           not1
     "Negation of the hysteresis output"
     annotation (Placement(transformation(extent={{-30,-100},{-10,-80}})));
-  Controls.OBC.CDL.Reals.MultiplyByParameter gai2(k=-1)
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter gai2(k=-1)
     "Negation of the evaporation mass flow rate"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=180,
@@ -123,34 +123,34 @@ model WaterBasin "Water basin"
   inner Modelica.Fluid.System system(p_ambient=101325, T_ambient=293.15)
     "System-wide properties"
     annotation (Placement(transformation(extent={{-100,40},{-80,60}})));
-  Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow "Makeup water flow"
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow "Makeup water flow"
     annotation (Placement(transformation(extent={{100,-110},{140,-70}}),
         iconTransformation(extent={{100,-80},{140,-40}})));
-  Controls.OBC.CDL.Interfaces.RealInput mEvaWat_flow
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput mEvaWat_flow
     "Mass flow of water evaporation that leaves the water recirculation loop"
     annotation (Placement(transformation(extent={{-180,80},{-140,120}}),
         iconTransformation(extent={{-140,40},{-100,80}})));
-  Controls.OBC.CDL.Interfaces.BooleanInput wetMod
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "True: the basin is operating on the wet mode; false: the basin is operating on the dry mode"
     annotation (Placement(transformation(extent={{-180,-40},{-140,0}}),
         iconTransformation(extent={{-140,-80},{-100,-40}})));
-  Controls.OBC.CDL.Conversions.BooleanToReal booToRea1
+  Buildings.Controls.OBC.CDL.Conversions.BooleanToReal booToRea1
     "Pump speed for the recirculation pump group"
     annotation (Placement(transformation(extent={{-120,-30},{-100,-10}})));
-  Controls.OBC.CDL.Reals.Switch swi
+  Buildings.Controls.OBC.CDL.Reals.Switch swi
     annotation (Placement(transformation(extent={{-60,120},{-40,140}})));
-  Controls.OBC.CDL.Reals.Sources.Constant con(k=0)
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant con(k=0)
     "Zero mass flow of water evaporation during the dry mode"
     annotation (Placement(transformation(extent={{-100,100},{-80,120}})));
-  Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow
     "Blowdown water mass flow rate" annotation (Placement(transformation(extent
           ={{100,90},{140,130}}), iconTransformation(extent={{100,40},{140,80}})));
-  Controls.OBC.CDL.Reals.MultiplyByParameter           gai3(k=1/(cycCon - 1))
+  Buildings.Controls.OBC.CDL.Reals.MultiplyByParameter           gai3(k=1/(cycCon - 1))
     "Blowdown water mass flow rate in relation to the cycle of concentration"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}},
         rotation=0,
         origin={70,110})));
-  Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro
     "Recirculation pump group total electrical power" annotation (Placement(
         transformation(extent={{100,-20},{140,20}}), iconTransformation(extent={
             {100,-20},{140,20}})));

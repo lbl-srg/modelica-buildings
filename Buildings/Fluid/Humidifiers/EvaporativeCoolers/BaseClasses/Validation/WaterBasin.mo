@@ -18,7 +18,7 @@ model WaterBasin "Water basin"
     offset=0.12)
     "Mass flow of water evaporation that leaves the water recirculation loop"
     annotation (Placement(transformation(extent={{-40,40},{-20,60}})));
-  Controls.OBC.CDL.Logical.Sources.Pulse wetMod(period=86400)
+  Buildings.Controls.OBC.CDL.Logical.Sources.Pulse wetMod(period=86400)
     "True: the basin is operating on the wet mode; false: the basin is operating on the dry mode"
     annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
 equation

@@ -68,7 +68,7 @@ model IndirectDry
   Modelica.Blocks.Sources.Constant TSetLea(k=273.15 + 18)
     "Setpoint for leaving temperature"
     annotation (Placement(transformation(extent={{-160,-120},{-140,-100}})));
-  Controls.Continuous.LimPID conFan(
+  Buildings.Controls.Continuous.LimPID conFan(
     k=1,
     Ti=60,
     Td=10,
@@ -156,47 +156,75 @@ This model validates the indirect dry evaporative cooler model
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry</a>.
 </p>
+<h4>Model description</h4>
 <p>
-The EnergyPlus results were generated using the example file <code>IndirectDry.idf</code>
-from EnergyPlus 23.1. The results were then used to set-up the boundary conditions
-for the model as well as the input signals. To compare the results, the Modelica
-outputs are averaged over 600 seconds.
+The primary medium of the evaporative cooler is water <code>MediumW</code>.
+A water storage tank <code>vol</code> is heated with a fixed heat flow rate of
+<i>90%</i> of the nominal heat transfer rate of the dry coil,
+<code>perIndDryEvaCoo.perDryCoiHex.Q_flow_nominal</code>, which represents the
+heat to be rejected by the evaporative cooler. The water circulation pump
+<code>pum</code> is switched on and off by the on/off controller
+<code>onOffCon</code>, which keeps the tank temperature within the bandwidth of
+<i>2 K</i> around the switch temperature <code>TSwi = 35&deg;C</code>.
+The water flows through the dry coil of the evaporative cooler, where it is
+cooled by the evaporatively cooled secondary air. The water temperatures
+entering and leaving the cooler are measured by <code>TEnt</code> and
+<code>TLvg</code>, respectively.
 </p>
 <p>
-Note that EnergyPlus mass fractions (Xi) are in mass of water vapor per mass
-of dry air, whereas Modelica uses the total mass as a reference. Also, the
-temperatures in Modelica are in Kelvin whereas they are in Celsius in EnergyPlus.
-Hence, the EnergyPlus values are corrected by using the appropriate conversion
-blocks.
+The evaporative cooler operates in the wet mode (<code>wetMod = true</code>).
+The fan group of the cooler is controlled by the PI controller
+<code>conFan</code>, which modulates the fan control signal
+<code>indDryEvaCoo.uFan</code> to track the leaving water temperature set
+point of <i>18&deg;C</i>.
+The weather data are read from the Denver TMY3 weather file
+<code>USA_CO_Denver.Intl.AP.725650_TMY3.mos</code>.
 </p>
 <p>
-The validation generates three subplots.
+The performance of the evaporative cooler is set by the data record
+<code>perIndDryEvaCoo</code> of type
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic</a>.
+</p>
+<h4>Simulation and plots</h4>
+<p>
+The simulation starts on day <i>176</i> of the year
+(<code>startTime = 15206400</code> s) and lasts for one day
+(<code>stopTime = 15292800</code> s).
+The command <i>Simulate and plot</i> runs the simulation and generates three
+subplots:
 </p>
 <ul>
 <li>
-Subplot 1 shows the inlet air mass flowrate measured from the EnergyPlus model
-used to activate the component model.
+Subplot 1 shows the water temperature entering the cooler <code>TEnt.T</code>
+and leaving the cooler <code>TLvg.T</code>, which demonstrates the cooling
+effect of the indirect dry evaporative cooler.
 </li>
 <li>
-Subplot 2 compares the outlet air dry bulb temperature measurements from the Modelica
-(<code>TOut_mean.y</code>) and EnergyPlus (<code>combiTimeTable.y[7]</code>) models.
-The Modelica measurements converge on and then track the EnergyPlus measurements
-with continuous operation of the component.
+Subplot 2 shows the water mass flow rate <code>pum.m_flow_in</code> and the
+fan control signal <code>conFan.y</code>, which demonstrates the on/off
+control of the water circulation pump and the modulating control of the fan
+group.
 </li>
 <li>
-Subplot 3 compares the outlet air humidity ratio measurements from the Modelica
-(<code>XOut_mean.y</code>) and EnergyPlus (<code>toTotAirPriOut.XiTotalAir</code>)
-models. Again, the Modelica measurements converge on and then closely track the
-EnergyPlus measurements with continuous operation of the component.
+Subplot 3 shows the evaporated water flow rate
+<code>indDryEvaCoo.mEvaWat_flow</code> and the makeup water flow rate
+<code>indDryEvaCoo.mMakUpWat_flow</code>, which demonstrate the water
+consumption of the evaporative cooler.
 </li>
 </ul>
-<p>
-The validation results demostrate that, with time-varying air flow rate, the
-Modelica model can effectively capture the dynamics of outlet air humidity ratio
-and dry bulb temperature.
-</p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 18, 2026, by Weiping Huang:<br/>
+Updated the documentation to describe the current validation set-up with the
+performance data record <code>perIndDryEvaCoo</code> and the water-side
+on/off and fan speed controls, and updated the simulation and plot script to
+use the start and end time of the validation model and to plot the water
+temperatures, water mass flow rate, fan control signal, and evaporated and
+makeup water flow rates. The outdated description of the comparison against
+the EnergyPlus example file <code>IndirectDry.idf</code> was removed.
+</li>
 <li>
 September 20, 2023 by Cerrina Mouchref, Karthikeya Devaprasad, Lingzhe Wang:<br/>
 First implementation.

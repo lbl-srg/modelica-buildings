@@ -44,7 +44,8 @@ First implementation.
 <p>
 Record containing the design parameters of the Baltimore Aircoil Company (BAC)
 TrilliumSeries&reg; Adiabatic Cooler TRF 1010-C80F-17E indirect dry evaporative
-cooler.
+cooler, which is an all-purpose cooler used in commercial and industrial
+evaporative cooling applications.
 </p>
 <h4>Where the default values come from</h4>
 <p>

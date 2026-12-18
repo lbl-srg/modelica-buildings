@@ -43,7 +43,8 @@ First implementation.
 </html>", info="<html>
 <p>
 Record containing the design parameters of the Vertiv&trade; Liebert&reg; AFC
-R134a Freecooling FH4-065 indirect dry evaporative cooler.
+R134a Freecooling FH4-065 indirect dry evaporative cooler, which is specifically
+used in data center evaporative cooling applications.
 </p>
 <h4>Where the default values come from</h4>
 <p>

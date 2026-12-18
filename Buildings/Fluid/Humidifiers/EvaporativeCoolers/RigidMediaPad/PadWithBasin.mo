@@ -17,16 +17,16 @@ model PadWithBasin "Rigid media pad and sink for blowdown"
     "Number of recirculation pumps";
   replaceable package MediumRecWat =
     Buildings.Media.Water "Recirculation water medium";
-  Controls.OBC.CDL.Interfaces.BooleanInput wetMod
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
     annotation (Placement(transformation(extent={{-140,-80},{-100,-40}}),
         iconTransformation(extent={{-140,40},{-100,80}})));
-  Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(final unit="kg/s", final
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(final unit="kg/s", final
       quantity="MassFlowRate")
     "Water vapor mass flow rate that is evaporated into the air" annotation (
       Placement(transformation(origin={120,70}, extent={{-20,-20},{20,20}}),
         iconTransformation(origin={120,80}, extent={{-20,-20},{20,20}})));
-  Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow "Makeup water flow"
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow "Makeup water flow"
     annotation (Placement(transformation(extent={{100,-150},{140,-110}}),
       iconTransformation(extent={{100,-100},{140,-60}})));
   replaceable parameter Buildings.Fluid.Movers.Data.Generic perRecPum
@@ -46,10 +46,10 @@ model PadWithBasin "Rigid media pad and sink for blowdown"
     redeclare package MediumRecWat = MediumRecWat,
     perRecPum=perRecPum)
     annotation (Placement(transformation(extent={{0,-120},{20,-100}})));
-  Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow
     "Blowdown water mass flow rate" annotation (Placement(transformation(extent
           ={{100,-70},{140,-30}}), iconTransformation(extent={{100,20},{140,60}})));
-  Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro
     "Recirculation pump group total electrical power" annotation (Placement(
         transformation(extent={{100,-110},{140,-70}}), iconTransformation(
           extent={{100,-60},{140,-20}})));

@@ -107,7 +107,7 @@ partial model PartialFlowMachine
 
   // Quantity to control
 
-  // Copied from Fluid.Interfaces.PartialTwoPortInterface
+  // Copied from Buildings.Fluid.Interfaces.PartialTwoPortInterface
   parameter Modelica.Units.SI.MassFlowRate m_flow_small(min=0) = 1E-4*abs(
     _m_flow_nominal) "Small mass flow rate for regularization of zero flow"
     annotation (Dialog(tab="Advanced"));
@@ -154,7 +154,7 @@ protected
     max(eff.per.pressure.V_flow)*rho_default
     "Nominal mass flow rate";
 
-  // Copied from Fluid.Interfaces.PartialTwoPortInterface
+  // Copied from Buildings.Fluid.Interfaces.PartialTwoPortInterface
   final parameter Modelica.Units.SI.MassFlowRate _m_flow_start=0
     "Start value for m_flow, used to avoid a warning if not set in m_flow, and to avoid m_flow.start in parameter window";
   final parameter Modelica.Units.SI.PressureDifference _dp_start(displayUnit=

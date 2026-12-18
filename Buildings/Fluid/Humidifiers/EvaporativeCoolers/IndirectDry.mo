@@ -95,17 +95,17 @@ model IndirectDry "Indirect dry evaporative cooler"
   Buildings.BoundaryConditions.WeatherData.Bus weaBus annotation (Placement(
         transformation(extent={{-130,-40},{-90,0}}),    iconTransformation(
       extent={{20,-60},{40,-40}})));
-  Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow
     "Blowdown water mass flow rate" annotation (Placement(transformation(extent
           ={{240,-10},{280,30}}), iconTransformation(extent={{70,20},{110,60}})));
-  Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro
     "Recirculation pump group total electrical power" annotation (Placement(
         transformation(extent={{240,-50},{280,-10}}), iconTransformation(extent
           ={{70,-40},{110,0}})));
-  Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow "Makeup water flow"
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow "Makeup water flow"
     annotation (Placement(transformation(extent={{240,-80},{280,-40}}),
       iconTransformation(extent={{70,-60},{110,-20}})));
-  Controls.OBC.CDL.Interfaces.RealOutput PFanGro
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput PFanGro
     "Fan group total electrical power" annotation (Placement(transformation(
           extent={{240,-110},{280,-70}}), iconTransformation(extent={{70,-80},{110,
             -40}})));
@@ -206,25 +206,61 @@ Documentation(info="<html>
 <p>
 Model for an indirect dry evaporative cooler.
 </p>
+<h4>Model description</h4>
 <p>
-This model contains two components, a direct evaporative cooler 
-(<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Direct\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.Direct</a>) 
-and a heat exchanger with constant effectiveness
-(<a href=\"modelica://Buildings.Fluid.HeatExchangers.ConstantEffectiveness\">
-Buildings.Fluid.HeatExchangers.ConstantEffectiveness</a>). 
-The secondary air travels through the evaporative cooler and enters the heat
-exchanger where it cools the primary fluid flowing through the heat exchanger tubes.
+The model consists of a finned dry coil heat exchanger and a secondary air
+loop. The primary fluid (e.g., water or a brine) to be cooled flows through
+the tubes of the dry coil, which is implemented using the constant
+effectiveness NTU model
+<a href=\"modelica://Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU\">
+Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU</a> with an unmixed
+cross flow configuration.
 </p>
 <p>
-The input variable <code>wetMod</code> determines whether evaporative cooling is
-active. When evaporative cooling is not active (the rigid media pad is dry), no water
-vapor is added to the air.
+In the secondary air loop, ambient air is drawn through the rigid media pad
+and its water basin, which is implemented by
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin</a>.
+Evaporative cooling of the secondary air takes place in the rigid media pad,
+and the cooled air then passes through the fins of the dry coil where it cools
+the primary fluid. The secondary air is moved by the fan group
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.MoverGroup_SpeedControlled_y\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.MoverGroup_SpeedControlled_y</a>
+and a pressure drop component represents the pressure drop of the
+miscellaneous air-side components.
+The ambient air conditions are obtained from the weather bus <code>weaBus</code>.
+</p>
+<h4>Controls</h4>
+<p>
+The Boolean input signal <code>wetMod</code> determines whether the rigid
+media pad and its basin operate in the wet mode or in the dry mode. When
+<code>wetMod = true</code>, the pad is wetted and evaporative cooling is
+active; when <code>wetMod = false</code>, no water is evaporated and the
+secondary air is not evaporatively cooled.
+The real input signal <code>uFan</code> is the control signal for the fan group.
 </p>
 <p>
-<b>Note:</b> The model works correctly only when the ports a1 and a2 are used as
-inlet ports, and ports b1 and b2 are used as outlet ports, for the primary and
-secondary flow respectively.
+The model outputs the evaporated water flow rate <code>mEvaWat_flow</code>,
+the blowdown water flow rate <code>mBloDowWat_flow</code>, the makeup water
+flow rate <code>mMakUpWat_flow</code>, the total electrical power of the
+recirculation pump group <code>PRecPumGro</code>, and the total electrical
+power of the fan group <code>PFanGro</code>.
+</p>
+<h4>Configuration</h4>
+<p>
+All design parameters of the evaporative cooler are set through the
+replaceable performance data record <code>perIndDryEvaCoo</code> of type
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic</a>.
+This record contains the design parameters of the evaporative cooler, and the
+replaceable data records for the finned dry coil heat exchanger
+<code>perDryCoiHex</code>, the fans <code>perFan</code>, the rigid media pads
+<code>perPad</code>, and the recirculation pumps <code>perRecPum</code>.
+</p>
+<p>
+<b>Note:</b> The model works correctly only when <code>port_a</code> is used
+as the inlet port and <code>port_b</code> is used as the outlet port for the
+primary fluid flow.
 </p>
 <p>
 A diagram for this model is shown below:
@@ -234,6 +270,14 @@ A diagram for this model is shown below:
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 18, 2026, by Weiping Huang:<br/>
+Updated the documentation to describe the current implementation, which uses
+the effectiveness-NTU dry coil model, the rigid media pad with water basin,
+the fan group, and the single performance data record
+<code>perIndDryEvaCoo</code>. The outdated description of a direct evaporative
+cooler combined with a constant effectiveness heat exchanger was removed.
+</li>
 <li>
 July 21, 2026, by Weiping Huang:<br/>
 Added a Modelica data record to calculate saturation efficiency and pressure drop,
