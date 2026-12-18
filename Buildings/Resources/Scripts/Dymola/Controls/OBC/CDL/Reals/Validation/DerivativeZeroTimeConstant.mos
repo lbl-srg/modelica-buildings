@@ -1,0 +1,2 @@
+simulateModel("Buildings.Controls.OBC.CDL.Reals.Validation.DerivativeZeroTimeConstant", stopTime=1.0, method="Cvode", tolerance=1e-06, resultFile="DerivativeZeroTimeConstant");
+createPlot(id=1, position={15, 15, 900, 700}, y={"derZerT.y", "derSmaT.y"}, range={0.0, 1.0, -4.0, 6.0}, grid=true, colors={{28,108,200}, {238,46,47}});

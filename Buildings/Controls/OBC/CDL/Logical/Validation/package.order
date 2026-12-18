@@ -10,11 +10,14 @@ Nor
 Not
 Or
 Proof
+ProofDelayAndDebounce
 Switch
 Timer
 TimerAccumulating
 TimerAccumulatingNegativeStartTime
+TimerAccumulatingZeroThreshold
 TimerNegativeStartTime
+TimerZeroThreshold
 Toggle
 TrueDelay
 TrueFalseHold

@@ -1,0 +1,2 @@
+simulateModel("Buildings.Controls.OBC.CDL.Discrete.Validation.FirstOrderHoldNonMultipleStartTime", startTime=0.7, stopTime=4.7, method="Cvode", tolerance=1e-06, resultFile="FirstOrderHoldNonMultipleStartTime");
+createPlot(id=1, position={15, 15, 900, 700}, y={"firOrdHol.u", "firOrdHol.y"}, range={0.7, 4.7, 0.0, 10.0}, grid=true, colors={{28,108,200}, {238,46,47}});

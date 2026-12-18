@@ -1,0 +1,3 @@
+simulateModel("Buildings.Controls.OBC.CDL.Reals.Validation.RampSimultaneousActivation", stopTime=18.0, method="Cvode", tolerance=1e-06, resultFile="RampSimultaneousActivation");
+createPlot(id=1, position={15, 15, 900, 800}, y={"ram.u", "ram.y"}, range={0.0, 18.0, -0.2, 1.2}, grid=true, subPlot=1, colors={{28,108,200}, {238,46,47}}, timeUnit="s");
+createPlot(id=1, position={15, 15, 900, 800}, y={"ram.active"}, range={0.0, 18.0, -0.2, 1.2}, grid=true, subPlot=2, colors={{28,108,200}}, timeUnit="s");

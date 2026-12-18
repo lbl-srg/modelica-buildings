@@ -1,0 +1,7 @@
+simulateModel("Buildings.Controls.OBC.CDL.Logical.Validation.ProofDelayAndDebounce", stopTime=20.0, method="Cvode", tolerance=1e-06, resultFile="ProofDelayAndDebounce");
+createPlot(id=1, position={15, 15, 600, 900}, y={"proDel.u_s", "proDel.u_m"}, range={0.0, 20.0, -0.2, 1.2}, grid=true, subPlot=1, colors={{28,108,200}, {238,46,47}}, timeUnit="s");
+createPlot(id=1, position={15, 15, 600, 900}, y={"proDel.yLocFal", "proDel.yLocTru"}, range={0.0, 20.0, -0.2, 1.2}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}}, timeUnit="s");
+createPlot(id=2, position={630, 15, 600, 900}, y={"proGli.u_s", "proGli.u_m"}, range={0.0, 20.0, -0.2, 1.2}, grid=true, subPlot=1, colors={{28,108,200}, {238,46,47}}, timeUnit="s");
+createPlot(id=2, position={630, 15, 600, 900}, y={"proGli.yLocFal", "proGli.yLocTru"}, range={0.0, 20.0, -0.2, 1.2}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}}, timeUnit="s");
+createPlot(id=3, position={1245, 15, 600, 900}, y={"proTra.u_s", "proTra.u_m"}, range={0.0, 20.0, -0.2, 1.2}, grid=true, subPlot=1, colors={{28,108,200}, {238,46,47}}, timeUnit="s");
+createPlot(id=3, position={1245, 15, 600, 900}, y={"proTra.yLocFal", "proTra.yLocTru"}, range={0.0, 20.0, -0.2, 1.2}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}}, timeUnit="s");
