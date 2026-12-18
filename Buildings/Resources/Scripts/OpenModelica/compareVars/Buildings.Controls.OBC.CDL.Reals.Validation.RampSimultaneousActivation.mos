@@ -1,0 +1,6 @@
+compareVars :=
+  {
+    "ram.u",
+    "ram.y",
+    "ram.active"
+  };

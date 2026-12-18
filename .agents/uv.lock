@@ -1,0 +1,23 @@
+version = 1
+revision = 5
+requires-python = ">=3.10"
+
+[options]
+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
+exclude-newer-span = "P3D"
+
+[manifest]
+members = [
+    "filter-documentation-changes",
+    "modelica-buildings-agents",
+]
+
+[[package]]
+name = "filter-documentation-changes"
+version = "0.1.0"
+source = { virtual = "skills/filter-documentation-changes" }
+
+[[package]]
+name = "modelica-buildings-agents"
+version = "0.1.0"
+source = { virtual = "." }

@@ -1,0 +1,4 @@
+// Conversion script for Buildings.Examples.DocFilterDemo (v2)
+convertClear();
+convertClass("Buildings.Examples.DocFilterDemo.LegacySensor",
+             "Buildings.Examples.DocFilterDemo.SupplyTemperatureSensor");

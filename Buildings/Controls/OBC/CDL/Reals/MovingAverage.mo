@@ -107,12 +107,12 @@ y =   -  &int;   u(s) ds
 where <i>&delta;</i> is a parameter that determines the time window over
 which the input is averaged.
 For
-<i> t &lt; &delta;</i> seconds, it outputs
-</P>
+<i>t - t<sub>0</sub> &lt; &delta;</i>, it outputs
+</p>
 <pre>
            1      t
-y =   --------    &int;   u(s) ds
-      t-t<sub>0</sub>+10<sup>-10</sup>   t<sub>0</sub>
+y =   ---------   &int;   u(s) ds
+      t-t<sub>0</sub>+10<sup>-3</sup>    t<sub>0</sub>
 </pre>
 <p>
 where <i>t<sub>0</sub></i> is the initial time.
@@ -133,6 +133,12 @@ for example.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated documentation equation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
+</li>
 <li>
 January 27, 2022, by Jianjun Hu:<br/>
 Renamed the block name from MovingMean to MovingAverage.<br/>

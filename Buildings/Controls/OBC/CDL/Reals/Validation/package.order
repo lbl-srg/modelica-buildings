@@ -8,6 +8,7 @@ Atan2
 Average
 Cos
 Derivative
+DerivativeZeroTimeConstant
 Divide
 Exp
 Greater
@@ -41,6 +42,7 @@ PIDScale
 PIDWithReset
 PIDWithResetScale
 Ramp
+RampSimultaneousActivation
 Round
 Sin
 Sort

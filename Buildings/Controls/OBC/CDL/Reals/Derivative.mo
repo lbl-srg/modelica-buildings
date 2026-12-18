@@ -11,7 +11,7 @@ block Derivative
   Buildings.Controls.OBC.CDL.Interfaces.RealInput T(
     final quantity="Time",
     final unit="s",
-    min=100*Buildings.Controls.OBC.CDL.Constants.eps)
+    min=0)
     "Input for the time constant (T>0 required; T=0 is ideal derivative block)"
     annotation (Placement(transformation(extent={{-140,20},{-100,60}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput u
@@ -27,7 +27,7 @@ protected
     "State of block";
 
 initial equation
-  x= if abs(k) < Buildings.Controls.OBC.CDL.Constants.eps then u else u - T*y_start/k;
+  x = if abs(k) < Buildings.Controls.OBC.CDL.Constants.eps then u else u - T_nonZero*y_start/k;
 
 equation
   T_nonZero = max(T, 100*Buildings.Controls.OBC.CDL.Constants.eps);
@@ -54,6 +54,13 @@ If <code>k=0</code>, the block reduces to <code>y=0</code>.
 </html>",
         revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Used <code>T_nonZero</code> instead of <code>T</code> in the initial equation for state <code>x</code>,
+and set <code>min=0</code> on input <code>T</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
+</li>
 <li>
 May 20, 2022, by Michael Wetter:<br/>
 First implementation.<br/>

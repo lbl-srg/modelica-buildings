@@ -1,0 +1,6 @@
+compareVars :=
+  {
+    "tabLarVal.y[1]",
+    "tabShi.y[1]",
+    "tabShi.y[2]"
+  };

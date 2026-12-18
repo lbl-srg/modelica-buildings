@@ -103,7 +103,7 @@ protected
   Buildings.Controls.OBC.CDL.Integers.Add addInt "Chiller stage"
     annotation (Placement(transformation(extent={{-40,-250},{-20,-230}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable intTimTab(
-    table=[0,0; 360,1; 1560,2; 3600,2],
+    table=[0,0; 360,1; 1560,2],
     period=3600) "Chiller stage setpoint"
     annotation (Placement(transformation(extent={{-40,-290},{-20,-270}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Pulse conWatPum(
