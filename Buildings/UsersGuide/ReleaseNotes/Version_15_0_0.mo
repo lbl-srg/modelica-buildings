@@ -730,9 +730,7 @@ that can lead to wrong simulation results):
 <tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.Ramp
     </td>
     <td valign=\"top\">Removed <code>reinit</code> of <code>y_internal</code> when <code>active</code>
-                       becomes <code>true</code> so simultaneous input steps are rate-limited,
-                       corrected the default value of <code>Td</code> to have consistent time units,
-                       and fixed the documentation reference to <code>active</code>.<br/>
+                       becomes <code>true</code> so simultaneous input steps are rate-limited.<br/>
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
     </td>
 </tr>
