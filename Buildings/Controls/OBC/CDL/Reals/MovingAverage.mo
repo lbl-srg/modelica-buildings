@@ -112,7 +112,7 @@ For
 <pre>
            1      t
 y =   ---------   &int;   u(s) ds
-      t-t<sub>0</sub>+10<sup>-3</sup>     t<sub>0</sub>
+      t-t<sub>0</sub>+10<sup>-3</sup>    t<sub>0</sub>
 </pre>
 <p>
 where <i>t<sub>0</sub></i> is the initial time.
