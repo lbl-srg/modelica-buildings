@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -475,6 +476,62 @@ class FilterDocChangesVerificationTests(unittest.TestCase):
         self.assertTrue(res.documentation_only)
         self.assertIn("html_info", res.doc_change_kinds)
         self.assertIn("html_revisions", res.doc_change_kinds)
+
+    def test_strip_within_header_and_redos_resilience(self) -> None:
+        """Verify linear-time within-header parsing and immunity to CodeQL py/redos inputs."""
+        scripts_dir = str(SCRIPT_PATH.parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from filter_doc_changes import _strip_within_header  # type: ignore
+
+        # Standard and edge-case `within` headers
+        pkg, rewritten = _strip_within_header("within Buildings.Controls;\nmodel M\nend M;\n")
+        self.assertEqual(pkg, "Buildings.Controls")
+        self.assertEqual(rewritten, "within;\nmodel M\nend M;\n")
+
+        pkg, rewritten = _strip_within_header("within ;\nmodel M\nend M;\n")
+        self.assertEqual(pkg, "")
+        self.assertEqual(rewritten, "within;\nmodel M\nend M;\n")
+
+        pkg, rewritten = _strip_within_header(
+            "\ufeff// header\n/* block */\nwithin /* c1 */ Buildings.'2026 Models'.Controls /* c2 */ ;\nmodel M\nend M;\n"
+        )
+        self.assertEqual(pkg, "Buildings.'2026 Models'.Controls")
+        self.assertEqual(
+            rewritten,
+            "\ufeff// header\n/* block */\nwithin;\nmodel M\nend M;\n",
+        )
+
+        pkg, rewritten = _strip_within_header("model NoWithin\nend NoWithin;\n")
+        self.assertEqual(pkg, "")
+        self.assertEqual(rewritten, "within;\nmodel NoWithin\nend NoWithin;\n")
+
+        pkg, rewritten = _strip_within_header("withinFoo;\nmodel M\nend M;\n")
+        self.assertEqual(pkg, "")
+        self.assertEqual(rewritten, "within;\nwithinFoo;\nmodel M\nend M;\n")
+
+        # ReDoS adversarial payloads: '/*' followed by many '*//*' repetitions
+        adversarial_unclosed = "/*" + "*//*" * 50_000 + "\nmodel M\nend M;\n"
+        adversarial_no_within = "/*" + "*//*" * 50_000 + "*/\nmodel M\nend M;\n"
+        adversarial_with_within = (
+            "/*" + "*//*" * 50_000 + "*/\nwithin Buildings.Controls;\nmodel M\nend M;\n"
+        )
+
+        t0 = time.perf_counter()
+        pkg1, _ = _strip_within_header(adversarial_unclosed)
+        pkg2, _ = _strip_within_header(adversarial_no_within)
+        pkg3, out3 = _strip_within_header(adversarial_with_within)
+        elapsed = time.perf_counter() - t0
+
+        self.assertEqual(pkg1, "")
+        self.assertEqual(pkg2, "")
+        self.assertEqual(pkg3, "Buildings.Controls")
+        self.assertTrue(out3.endswith("\nwithin;\nmodel M\nend M;\n"))
+        self.assertLess(
+            elapsed,
+            1.0,
+            msg=f"_strip_within_header took {elapsed:.3f}s on *//* repetition payload",
+        )
 
     def test_added_and_removed_files_across_all_modes(self) -> None:
         """Ensure files added in v2 or removed in v2 never raise exceptions in any CLI mode."""

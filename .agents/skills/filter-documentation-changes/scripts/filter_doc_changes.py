@@ -1932,20 +1932,127 @@ def compare_via_python(
 # Shared Helpers for Tier 2 (OpenModelica MCP) & Tier 3 (omc CLI)
 # ---------------------------------------------------------------------------
 
-_WITHIN_RE = re.compile(
-    r"^(\ufeff?(?:\s|//[^\n]*\n|/\*.*?\*/)*)within(?:\s+([A-Za-z0-9_.']+))?\s*;",
-    re.DOTALL,
-)
+def _skip_ws_and_comments(source: str, pos: int) -> Optional[int]:
+    """Advance past whitespace, ``//`` line comments, and ``/* ... */`` block comments.
+
+    Returns the updated index, or ``None`` if an unterminated ``/*`` block
+    comment is encountered. Executes in linear O(n) time without backtracking.
+    """
+    n = len(source)
+    i = pos
+    while i < n:
+        ch = source[i]
+        if ch.isspace():
+            i += 1
+            continue
+        if ch == "/" and i + 1 < n:
+            nxt = source[i + 1]
+            if nxt == "/":
+                nl = source.find("\n", i + 2)
+                if nl == -1:
+                    return n
+                i = nl + 1
+                continue
+            if nxt == "*":
+                end = source.find("*/", i + 2)
+                if end == -1:
+                    return None
+                i = end + 2
+                continue
+        break
+    return i
+
+
+def _scan_modelica_ident(source: str, pos: int) -> Optional[tuple[str, int]]:
+    """Scan a single Modelica IDENT (unquoted or single-quoted) at ``pos``."""
+    n = len(source)
+    if pos >= n:
+        return None
+    ch = source[pos]
+    if ch.isalpha() or ch == "_":
+        k = pos + 1
+        while k < n and (source[k].isalnum() or source[k] == "_"):
+            k += 1
+        word = source[pos:k]
+        if word in MODELICA_KEYWORDS:
+            return None
+        return word, k
+    if ch == "'":
+        k = pos + 1
+        while k < n:
+            c = source[k]
+            if c == "\\":
+                if k + 1 >= n or source[k + 1] == "\n":
+                    return None
+                k += 2
+                continue
+            if c == "'":
+                if k == pos + 1:
+                    return None
+                return source[pos : k + 1], k + 1
+            if c == "\n":
+                return None
+            k += 1
+        return None
+    return None
 
 
 def _strip_within_header(source: str) -> tuple[str, str]:
     """Extract ``within`` package name and rewrite header to standalone ``within;``."""
-    m = _WITHIN_RE.match(source)
-    if not m:
-        return "", "within;\n" + source
-    pkg = (m.group(2) or "").strip()
-    rest = source[m.end() :]
-    return pkg, f"{m.group(1)}within;{rest}"
+    has_bom = source.startswith("\ufeff")
+    fallback = ("\ufeffwithin;\n" + source[1:]) if has_bom else ("within;\n" + source)
+
+    within_pos = _skip_ws_and_comments(source, 1 if has_bom else 0)
+    if within_pos is None or not source.startswith("within", within_pos):
+        return "", fallback
+
+    n = len(source)
+    j: Optional[int] = within_pos + 6
+    if j < n and (source[j].isalnum() or source[j] == "_"):
+        return "", fallback
+
+    prefix = source[:within_pos]
+    j = _skip_ws_and_comments(source, j)
+    if j is None or j >= n:
+        return "", fallback
+
+    if source[j] == ";":
+        return "", f"{prefix}within;{source[j + 1 :]}"
+
+    parts: list[str] = []
+    if source[j] == ".":
+        parts.append("")
+        j = _skip_ws_and_comments(source, j + 1)
+        if j is None:
+            return "", fallback
+
+    first = _scan_modelica_ident(source, j)
+    if first is None:
+        return "", fallback
+    ident_text, j = first
+    parts.append(ident_text)
+
+    while True:
+        j = _skip_ws_and_comments(source, j)
+        if j is None or j >= n:
+            return "", fallback
+        if source[j] != ".":
+            break
+        j = _skip_ws_and_comments(source, j + 1)
+        if j is None:
+            return "", fallback
+        nxt = _scan_modelica_ident(source, j)
+        if nxt is None:
+            return "", fallback
+        ident_text, j = nxt
+        parts.append(ident_text)
+
+    if source[j] != ";":
+        return "", fallback
+
+    pkg = ".".join(parts)
+    rest = source[j + 1 :]
+    return pkg, f"{prefix}within;{rest}"
 
 
 # ---------------------------------------------------------------------------
