@@ -1,20 +1,13 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils;
 record VertivLiebertAFCR134aFreecoolingFH4dash065
   "Data record for the finned dry coil from Vertiv_Liebert_AFC_R134a_Freecooling_FH4_065"
-  extends Modelica.Icons.Record;
-
-  parameter Modelica.Units.SI.Temperature T_a1_nominal=298.70
-    "Nominal inlet temperature of the process fluid in the primary loop";
-  parameter Modelica.Units.SI.Temperature T_a2_nominal=283.25
-    "Nominal inlet temperature of the air in the secondary loop";
-  parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal=30.91
-    "Nominal mass flow rate of the process fluid in the primary loop";
-  parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=48.5
-    "Nominal mass flow rate of the air in the secondary loop";
-  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal=669000
-    "Nominal heat flow rate (positive for heat transfer from medium 1 to medium 2)";
-  parameter Modelica.Units.SI.Pressure dp2_nominal(displayUnit="Pa")=300
-    "Nominal pressure drop on the secondary air side";
+  extends Generic(
+    T_a1_nominal=298.70,
+    T_a2_nominal=283.25,
+    m1_flow_nominal=30.91,
+    m2_flow_nominal=48.5,
+    Q_flow_nominal=669000,
+    dp2_nominal=300);
 
   annotation (
   defaultComponentPrefixes = "parameter",

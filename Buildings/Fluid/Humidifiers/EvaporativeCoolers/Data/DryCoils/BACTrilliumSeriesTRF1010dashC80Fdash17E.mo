@@ -1,20 +1,13 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils;
 record BACTrilliumSeriesTRF1010dashC80Fdash17E
   "Data record for the finned dry coil from BAC_TrilliumSeries_TRF_1010_C80F_17E"
-  extends Modelica.Icons.Record;
-
-  parameter Modelica.Units.SI.Temperature T_a1_nominal=313.15
-    "Nominal inlet temperature of the process fluid in the primary loop";
-  parameter Modelica.Units.SI.Temperature T_a2_nominal=298.15
-    "Nominal inlet temperature of the air in the secondary loop";
-  parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal=16.73
-    "Nominal mass flow rate of the process fluid in the primary loop";
-  parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=32.5
-    "Nominal mass flow rate of the air in the secondary loop";
-  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal=350000
-    "Nominal heat flow rate (positive for heat transfer from medium 1 to medium 2)";
-  parameter Modelica.Units.SI.Pressure dp2_nominal(displayUnit="Pa")=300
-    "Nominal pressure drop on the secondary air side";
+  extends Generic(
+    T_a1_nominal=313.15,
+    T_a2_nominal=298.15,
+    m1_flow_nominal=16.73,
+    m2_flow_nominal=32.5,
+    Q_flow_nominal=350000,
+    dp2_nominal=300);
 
   annotation (
   defaultComponentPrefixes = "parameter",

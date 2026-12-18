@@ -1,54 +1,28 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry;
 record VertivLiebertAFCR134aFreecoolingFH4dash065
   "Data record for the indirect dry evaporative cooler Vertiv Liebert AFC R134a Freecooling FH4-065"
-  extends Modelica.Icons.Record;
-
-  parameter Modelica.Units.SI.Area padAre=26.97
-    "Pad cross section area";
-  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal(displayUnit="Pa")=400000
-    "Recirculation loop pressure drop";
-  parameter Integer numFan=10
-    "Number of fans";
-  parameter Integer numRecPum=2
-    "Number of recirculation pumps";
-  parameter Real cycCon=7.5
-    "Cycle of concentration for blowdown";
-  parameter Modelica.Units.SI.Pressure dpAirMis_nominal(displayUnit="Pa")=50
-    "Nominal pressure drop of miscellaneous components within the air side of the
-     evaporative cooler, excluding the pressure drop of the rigid media pads and
-     the finned dry coils";
-  parameter Modelica.Units.SI.Area basBasAre=1.5
-    "Basin base area";
-  parameter Modelica.Units.SI.Height basHei=0.5
-    "Basin height";
-  parameter Modelica.Units.SI.MassFlowRate mMakUp_flow_nominal=0.5
-    "Make up water mass flow nominal";
-
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.VertivLiebertAFCR134aFreecoolingFH4dash065
-    perDryCoiHex
-    constrainedby
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.Generic
-    "Record with performance data for the finned dry coil heat exchanger"
-    annotation (choicesAllMatching=true);
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03
-    perFan
-    constrainedby Buildings.Fluid.Movers.Data.Generic
-    "Record with performance data for the fans"
-    annotation (choicesAllMatching=true);
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Munters.CELdek7090dash15slash150mm
-    perPad
-    constrainedby
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic
-    "Record with performance data for the rigid media pads"
-    annotation (choicesAllMatching=true);
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabEuroinox40dash506 perRecPum
-    constrainedby Buildings.Fluid.Movers.Data.Generic
-    "Record with performance data for the recirculation pumps"
-    annotation (choicesAllMatching=true);
+  extends Generic(
+    padAre=26.97,
+    dpRecLoo_nominal=400000,
+    numFan=10,
+    numRecPum=2,
+    cycCon=7.5,
+    dpAirMis_nominal=50,
+    basBasAre=1.5,
+    basHei=0.5,
+    mMakUp_flow_nominal=0.5,
+    redeclare parameter
+      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.VertivLiebertAFCR134aFreecoolingFH4dash065
+      perDryCoiHex,
+    redeclare parameter
+      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03
+      perFan,
+    redeclare parameter
+      Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Munters.CELdek7090dash15slash150mm
+      perPad,
+    redeclare parameter
+      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabEuroinox40dash506
+      perRecPum);
 
   annotation (
   defaultComponentPrefixes = "parameter",
@@ -149,11 +123,11 @@ evaporative cooler using a declaration such as:
 <pre>
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
-    dat(padAre=14.74,
-        dpRecLoo_nominal=40000,
-        numFan=4,
+    dat(padAre=26.97,
+        dpRecLoo_nominal=400000,
+        numFan=10,
         numRecPum=2,
-        cycCon=3,
+        cycCon=7.5,
         dpAirMis_nominal=50,
         basBasAre=1.5,
         basHei=0.5,

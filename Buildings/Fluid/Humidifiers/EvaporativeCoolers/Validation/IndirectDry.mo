@@ -5,17 +5,17 @@ model IndirectDry
   extends Modelica.Icons.Example;
   replaceable package MediumW = Buildings.Media.Water
     "Medium Water";
+  /*
   parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal= 0.5
     "Primary water nominal mass flow rate";
-  parameter Modelica.Units.SI.Pressure dp1_nominal=6000
-    "Nominal heat exchanger pressure drop of medium flow to be cooled";
+  */
+  parameter Modelica.Units.SI.Temperature TSwi=308.15
+    "Switch temperature for switching tower pump on";
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = MediumW,
-    final dp1_nominal(displayUnit="Pa") = 200,
-    redeclare
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic
-      perIndDryEvaCoo)
+    final dp1_nominal(displayUnit="Pa") = 6000,
+    perIndDryEvaCoo=perIndDryEvaCoo)
                  "Indirect dry evaporative cooler" annotation (Placement(
         transformation(origin={-2,0}, extent={{-10,-10},{10,10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant wetMod(final k=true)
@@ -24,21 +24,23 @@ model IndirectDry
   Movers.FlowControlled_m_flow                 pum(
     redeclare package Medium = MediumW,
     addPowerToMedium=false,
-    m_flow_nominal=m1_flow_nominal,
+    m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal,
     nominalValuesDefineDefaultPressureCurve=true)
     "Pump for condenser water loop"
     annotation (Placement(transformation(extent={{-140,20},{-120,40}})));
   Sensors.TemperatureTwoPort                 TEnt(redeclare package Medium =
-        MediumW, m_flow_nominal=m1_flow_nominal) "Water entering temperature"
+        MediumW, m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal) "Water entering temperature"
     annotation (Placement(transformation(extent={{-100,20},{-80,40}})));
-  Modelica.Thermal.HeatTransfer.Sources.FixedHeatFlow fixHeaFlo(Q_flow=0.5*
-        m1_flow_nominal*4200*5)       "Fixed heat flow rate"
+  Modelica.Thermal.HeatTransfer.Sources.FixedHeatFlow fixHeaFlo(Q_flow=
+        perIndDryEvaCoo.perDryCoiHex.Q_flow_nominal*0.9)
+                                      "Fixed heat flow rate"
     annotation (Placement(transformation(extent={{-20,100},{0,120}})));
   MixingVolumes.MixingVolume                 vol(
+    T_start=TSwi,
     nPorts=2,
     redeclare package Medium = MediumW,
-    m_flow_nominal=m1_flow_nominal,
-    V=0.5,
+    m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal,
+    V=15,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial)
     annotation (Placement(transformation(extent={{40,60},{60,80}})));
   Sources.Boundary_pT                 exp(redeclare package Medium = MediumW, nPorts=1)
@@ -52,12 +54,12 @@ model IndirectDry
     annotation (Placement(transformation(extent={{-110,120},{-90,140}})));
   Modelica.Blocks.Logical.Switch swi "Control switch for chilled water pump"
     annotation (Placement(transformation(extent={{-70,120},{-50,140}})));
-  Modelica.Blocks.Sources.Constant TSwi(k=273.15 + 22)
-    "Switch temperature for switching tower pump on"
+  Modelica.Blocks.Sources.Constant TSwiVal(k=TSwi)
+    "Switch temperature value for switching tower pump on"
     annotation (Placement(transformation(extent={{-170,114},{-150,134}})));
   Modelica.Blocks.Sources.Constant zer(k=0) "Zero flow rate"
     annotation (Placement(transformation(extent={{-110,90},{-90,110}})));
-  Modelica.Blocks.Sources.Constant m_flow(k=m1_flow_nominal)
+  Modelica.Blocks.Sources.Constant m_flow(k=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal)
     "Water flow rate"
     annotation (Placement(transformation(extent={{-110,150},{-90,170}})));
   Modelica.Thermal.HeatTransfer.Sensors.TemperatureSensor TVol
@@ -80,8 +82,11 @@ model IndirectDry
         "modelica://Buildings/Resources/weatherdata/USA_CA_San.Francisco.Intl.AP.724940_TMY3.mos"))
     annotation (Placement(transformation(extent={{-180,-50},{-160,-30}})));
   Sensors.TemperatureTwoPort TLvg(redeclare package Medium = MediumW,
-      m_flow_nominal=m1_flow_nominal) "Water leaving temperature"
+      m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal) "Water leaving temperature"
     annotation (Placement(transformation(extent={{20,0},{40,20}})));
+  parameter Data.IndirectDry.Generic perIndDryEvaCoo
+    "Performance record of the indirect dry evaporative cooler"
+    annotation (Placement(transformation(extent={{80,60},{100,80}})));
 equation
 
   connect(wetMod.y, indDryEvaCoo.wetMod) annotation (Line(points={{-118,-10},{
@@ -104,8 +109,8 @@ equation
   connect(m_flow.y,swi. u1)
    annotation (Line(points={{-89,160},{-80,160},{-80,138},{-72,138}},
      color={0,0,127}));
-  connect(onOffCon.u,TSwi. y)
-   annotation (Line(points={{-112,124},{-149,124}},color={0,0,127}));
+  connect(onOffCon.u, TSwiVal.y)
+    annotation (Line(points={{-112,124},{-149,124}}, color={0,0,127}));
   connect(TVol.T,onOffCon. reference)
    annotation (Line(points={{-139,170},{-130,170},{-130,136},{-112,136}},
       color={0,0,127}));
