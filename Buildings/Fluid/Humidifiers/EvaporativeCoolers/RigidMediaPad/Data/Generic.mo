@@ -57,8 +57,8 @@ for pressure drop <i>n</i> are provided.
 </p>
 <p>
 This data record can be used with
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Direct\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.Direct</a>.
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin</a>.
 </p>
 </html>"));
 end Generic;
