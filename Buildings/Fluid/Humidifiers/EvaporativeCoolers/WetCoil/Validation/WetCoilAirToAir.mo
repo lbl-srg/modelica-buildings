@@ -1,5 +1,5 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.Validation;
-model WetCoilAirToAir "Validation model for indirect wet evaporative cooler"
+model WetCoilAirToAir "Validation model for an air-to-air wet coil"
   extends Modelica.Icons.Example;
 
   final package MediumA = Buildings.Media.Air
@@ -18,7 +18,7 @@ model WetCoilAirToAir "Validation model for indirect wet evaporative cooler"
     final m2_flow_nominal=m2_flow_nominal,
     final maxEff=0.8,
     final effRedCof=0.16)
-    "Indirect wet evaporative cooler"
+    "Air-to-air wet coil"
     annotation (Placement(transformation(origin={-2,0}, extent={{-10,-10},{10,10}})));
 
   Buildings.Fluid.Sources.Boundary_pT sin(
@@ -160,7 +160,7 @@ annotation (
   __Dymola_Commands(file = "modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoil/Validation/WetCoilAirToAir.mos" "Simulate and plot"),
   Documentation(info = "<html>
 <p>
-This model validates the indirect wet evaporative cooler model
+This model validates the air-to-air wet coil model
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAir\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAir</a>.
 </p>

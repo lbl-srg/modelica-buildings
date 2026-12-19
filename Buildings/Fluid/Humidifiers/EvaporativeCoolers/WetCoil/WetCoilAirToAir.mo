@@ -1,5 +1,5 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil;
-model WetCoilAirToAir "Indirect wet evaporative cooler"
+model WetCoilAirToAir "Air-to-air wet coil"
   extends Buildings.Fluid.Interfaces.PartialFourPortParallel;
 
   redeclare final package Medium1 = Buildings.Media.Air
@@ -70,7 +70,7 @@ protected
     annotation (Placement(transformation(origin={70,40}, extent={{-10,-10},{10,10}})));
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal(final
       maxEff=maxEff, final effRedCof=effRedCof)
-    "Indirect wet evaporative cooling calculations"
+    "Air-to-air wet coil calculations"
     annotation (Placement(transformation(extent={{20,70},{40,90}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTemDrySec(
     redeclare final package Medium = Medium2,
@@ -149,7 +149,7 @@ equation
 annotation (defaultComponentName = "indWetEva",
 Documentation(info="<html>
 <p>
-Model for an indirect wet evaporative cooler. In this component, the primary airflow
+Model for an air-to-air wet coil. In this component, the primary airflow
 is cooled within the heat exchanger by an evaporative effect when water is directly
 sprayed on to the secondary surface of the heat exchanger to saturate the secondary
 air-flow. Therefore, it is assumed that the secondary air is completely saturated,
@@ -177,7 +177,7 @@ Buildings.Fluid.Sensors.VolumeFlowRate</a>) for the primary and secondary fluid
 inlet.
 </li>
 <li>
-Indirect wet evaporative cooling calculations for calculating primary outlet drybulb 
+Air-to-air wet coil calculations for determining the primary outlet drybulb
 temperature
 (<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.Baseclasses.IndirectWet</a>).
