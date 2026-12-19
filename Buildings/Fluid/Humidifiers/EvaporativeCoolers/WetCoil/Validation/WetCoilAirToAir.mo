@@ -16,7 +16,8 @@ model WetCoilAirToAir "Validation model for an air-to-air wet coil"
     final dp2_nominal=200,
     final m1_flow_nominal=m1_flow_nominal,
     final m2_flow_nominal=m2_flow_nominal,
-    final maxEff=0.8,
+    final maxEffDry=0.65,
+    final maxEffWet=0.8,
     final effRedCof=0.16)
     "Air-to-air wet coil"
     annotation (Placement(transformation(origin={-2,0}, extent={{-10,-10},{10,10}})));
@@ -111,7 +112,13 @@ model WetCoilAirToAir "Validation model for an air-to-air wet coil"
     "Mass flowrate for secondary fluid"
     annotation (Placement(transformation(extent={{-120,-40},{-100,-20}})));
 
+  Modelica.Blocks.Sources.BooleanConstant wetModSig(final k=true)
+    "Wet-mode selection matching the EnergyPlus reference simulation"
+    annotation (Placement(transformation(extent={{-80,130},{-60,150}})));
+
 equation
+  connect(wetModSig.y, indWetEvaCoo.wetMod) annotation (
+    Line(points={{-59,140},{-30,140},{-30,0},{-12,0}}, color={255,0,255}));
   connect(combiTimeTable.y[5], from_degCPriIn.u) annotation (
     Line(points={{-159,90},{-140,90},{-140,50},{-122,50}},  color = {0, 0, 127}));
   connect(from_degCPriIn.y, souPri.T_in) annotation (
@@ -171,6 +178,13 @@ for the model as well as the input signals. To compare the results, the Modelica
 outputs are averaged over 600 seconds.
 </p>
 <p>
+The input <code>wetMod</code> is held at <code>true</code>, so the component uses
+<code>maxEffWet=0.8</code> as in the indirect wet-coil reference simulation. The dry-mode
+selection and <code>maxEffDry</code> are tested separately in
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAir\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAir</a>.
+</p>
+<p>
 Note that EnergyPlus mass fractions (Xi) are in mass of water vapor per mass
 of dry air, whereas Modelica uses the total mass as a reference. Also, the
 temperatures in Modelica are in Kelvin whereas they are in Celsius in EnergyPlus.
@@ -209,6 +223,11 @@ been validated here.
 </p>
 </html>", revisions = "<html>
 <ul>
+<li>
+December 19, 2026 by Weiping Huang:<br/>
+Updated the component parameters for separate wet and dry maximum efficiencies and
+connected the wet-mode Boolean input so that the reference simulation remains in wet mode.
+</li>
 <li>
 December 18, 2026 by Weiping Huang:<br/>
 Improved documentation by specifying that this model represents an air-to-air wet

@@ -1,11 +1,16 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil;
 model WetCoilAirToAir "Air-to-air wet coil"
-  extends Buildings.Fluid.Interfaces.PartialFourPortParallel;
+  extends Buildings.Fluid.Interfaces.PartialFourPortParallel(
+    redeclare final package Medium1 = Buildings.Media.Air,
+    redeclare final package Medium2 = Buildings.Media.Air
+    );
 
+  /*  
   redeclare final package Medium1 = Buildings.Media.Air
     "Primary air stream to be cooled";
   redeclare final package Medium2 = Buildings.Media.Air
     "Secondary air stream to which heat is rejected to outdoor air";
+  */
   parameter Modelica.Units.SI.PressureDifference dp1_nominal
     "Pressure drop at nominal mass flow rate of medium being cooled";
   parameter Modelica.Units.SI.PressureDifference dp2_nominal
@@ -14,15 +19,22 @@ model WetCoilAirToAir "Air-to-air wet coil"
     "Cooled air nominal mass flow rate";
   parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal
     "Rejected air nominal mass flow rate";
-  parameter Real maxEff(
-    unit="1")
-    "Maximum efficiency of heat exchanger coil";
+  parameter Real maxEffDry(
+    unit="1")=0.65
+    "Maximum efficiency of heat exchanger coil in dry mode";
+  parameter Real maxEffWet(
+    unit="1")=0.8
+    "Maximum efficiency of heat exchanger coil in wet mode";
   parameter Real effRedCof(
-    unit="1")
+    unit="1")=0.16
     "Effectiveness reduction coefficient for primary-to-secondary flow ratio";
   parameter Modelica.Units.SI.Time tau=30
     "Time constant at nominal flow rate (if energyDynamics <> SteadyState)"
     annotation (Dialog(tab="Dynamics", group="Nominal condition"));
+
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
+    "Whether the system is operating in the wet mode"
+    annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
 
 protected
   parameter Medium1.ThermodynamicState staPri_default=Medium1.setState_pTX(
@@ -68,8 +80,10 @@ protected
     nPorts=2)
     "Mixing volume for primary fluid"
     annotation (Placement(transformation(origin={70,40}, extent={{-10,-10},{10,10}})));
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal(final
-      maxEff=maxEff, final effRedCof=effRedCof)
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal(
+    final maxEffDry=maxEffDry,
+    final maxEffWet=maxEffWet,
+    final effRedCof=effRedCof)
     "Air-to-air wet coil calculations"
     annotation (Placement(transformation(extent={{20,70},{40,90}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTemDrySec(
@@ -102,6 +116,9 @@ protected
     annotation (Placement(transformation(extent={{60,70},{80,90}})));
 
 equation
+  connect(wetMod, indWetCal.wetMod)
+    annotation (Line(points={{-100,0},{-112,0},{-112,85},{18.3333,85}},
+      color={255,0,255}));
   connect(senTemDryPri.port_b, senTemWetPri.port_a)
     annotation (Line(points={{-70,20},{-60,20}}, color={0,127,255}));
   connect(senTemWetPri.port_b, senVolFloPri.port_a)
@@ -156,6 +173,15 @@ air-flow. Therefore, it is assumed that the secondary air is completely saturate
 and typically vented away after use.
 </p>
 <p>
+The Boolean input <code>wetMod</code> selects the operating mode of the internal
+calculation block. If <code>wetMod=true</code>, the maximum efficiency is
+<code>maxEffWet</code>, whose default value is 0.8. Otherwise, it is
+<code>maxEffDry</code>, whose default value is 0.65. The effectiveness-reduction
+coefficient <code>effRedCof</code>, shared by both modes, has a default value of 0.16.
+These empirical parameters should be calibrated for the specific equipment and
+operating mode.
+</p>
+<p>
 The medium on both the primary and secondary sides is fixed to
 <a href=\"modelica://Buildings.Media.Air\">Buildings.Media.Air</a>.
 The medium packages cannot be redeclared because the model uses air-specific
@@ -200,6 +226,12 @@ connecting any downstream components to it.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 19, 2026 by Weiping Huang:<br/>
+Added separate wet- and dry-mode maximum-efficiency parameters and the Boolean input
+<code>wetMod</code>. Added default values for these efficiencies and for
+<code>effRedCof</code>.
+</li>
 <li>
 December 18, 2026 by Weiping Huang:<br/>
 Improved documentation by specifying that this model represents an air-to-air wet
