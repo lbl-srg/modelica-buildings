@@ -122,6 +122,11 @@ EnergyPlus 23.1 Engineering Reference</a>, July 26, 2026.
 </html>", revisions="<html>
 <ul>
 <li>
+December 18, 2026 by Weiping Huang:<br/>
+Improved documentation. Renamed the parameter <code>floRat</code> to
+<code>effRedCof</code>.
+</li>
+<li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>
 First implementation.
 </li>

@@ -177,6 +177,11 @@ On plot 4, an increasing <code>TWetBulSecIn</code> leads to an increase in
 </html>", revisions="<html>
 <ul>
 <li>
+December 18, 2026 by Weiping Huang:<br/>
+Improved documentation. Renamed the parameter <code>floRat</code> to
+<code>effRedCof</code>.
+</li>
+<li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>
 First implementation.
 </li>

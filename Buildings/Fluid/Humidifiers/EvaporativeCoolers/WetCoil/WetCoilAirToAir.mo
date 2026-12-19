@@ -201,6 +201,11 @@ connecting any downstream components to it.
 </html>", revisions="<html>
 <ul>
 <li>
+December 18, 2026 by Weiping Huang:<br/>
+Improved documentation by specifying that this model represents an air-to-air wet
+coil, rather than a full indirect wet evaporative cooler.
+</li>
+<li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>
 First implementation.
 </li>

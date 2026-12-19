@@ -216,14 +216,58 @@ equation
     annotation (Line(points={{-79,-9},{-79,0},{120,0}}, color={0,0,127}));
   annotation (defaultComponentName="watBas",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}},
-    grid={2,2}), graphics={Rectangle(
-      extent={{-100,100},{100,-100}},
-      lineColor={0,0,0},
-      fillColor={255,255,255},
-      fillPattern=FillPattern.Solid), Text(
-      extent={{-100,140},{100,100}},
-      textColor={0,0,255},
-          textString="%name")}), Diagram(
+    grid={2,2}), graphics={
+      Rectangle(
+        extent={{-100,100},{100,-100}},
+        lineColor={0,0,0},
+        fillColor={255,255,255},
+        fillPattern=FillPattern.Solid),
+      Text(
+        extent={{-100,140},{100,100}},
+        textColor={0,0,255},
+        textString="%name"),
+      Line(
+        points={{-45,-50},{-72,-50},{-72,35},{-10,35},{-10,45}},
+        color={28,108,200},
+        thickness=1),
+      Ellipse(
+        extent={{-84,-11},{-60,-35}},
+        lineColor={0,0,0},
+        fillColor={255,255,255},
+        fillPattern=FillPattern.Solid),
+      Polygon(
+        points={{-78,-29},{-66,-29},{-72,-15},{-78,-29}},
+        lineColor={28,108,200},
+        fillColor={28,108,200},
+        fillPattern=FillPattern.Solid),
+      Polygon(
+        points={{-18,45},{-2,45},{-10,32},{-18,45}},
+        lineColor={28,108,200},
+        fillColor={28,108,200},
+        fillPattern=FillPattern.Solid),
+      Line(
+        points={{75,30},{35,30},{35,15}},
+        color={28,108,200},
+        thickness=1),
+      Polygon(
+        points={{27,15},{43,15},{35,2},{27,15}},
+        lineColor={28,108,200},
+        fillColor={28,108,200},
+        fillPattern=FillPattern.Solid),
+      Rectangle(
+        extent={{-45,-25},{55,-70}},
+        lineColor={28,108,200},
+        fillColor={28,108,200},
+        pattern=LinePattern.None,
+        fillPattern=FillPattern.Solid),
+      Line(
+        points={{-50,40},{-50,-75},{60,-75},{60,40}},
+        color={95,95,95},
+        thickness=1),
+      Line(
+        points={{-45,-25},{-30,-21},{-15,-25},{0,-21},{15,-25},{30,-21},{45,-25},{55,-25}},
+        color={28,108,200},
+        thickness=1)}), Diagram(
     coordinateSystem(preserveAspectRatio=false,
     grid={2,2},
         extent={{-140,-120},{100,140}})),
