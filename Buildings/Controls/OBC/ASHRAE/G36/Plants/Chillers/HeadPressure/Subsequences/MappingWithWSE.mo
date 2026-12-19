@@ -95,25 +95,25 @@ protected
     "Head pressure control valve position"
     annotation (Placement(transformation(extent={{0,-90},{20,-70}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi
-    "Switch the maximum tower speed setpoint based on the economizer status"
+    "Switch the maximum tower speed setpoint to 0 when the head pressure control is disabled"
     annotation (Placement(transformation(extent={{80,120},{100,140}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi1
-    "Switch the condenser water pump speed setpoint based on the economizer status"
+    "Switch the condenser water pump speed setpoint to 0 when the head pressure control is disabled"
     annotation (Placement(transformation(extent={{80,20},{100,40}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi2
     "Switch the head pressure control valve setpoint based on the economizer status"
     annotation (Placement(transformation(extent={{80,-140},{100,-120}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi3
-    "Switch the valve setpoint to 0 when the head pressure control  is disabled"
+    "Switch the valve setpoint to 0 when the head pressure control is disabled"
     annotation (Placement(transformation(extent={{140,-170},{160,-150}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant zer2(final k=0)
     "Constant value"
     annotation (Placement(transformation(extent={{0,-190},{20,-170}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi4
-    "Switch the pump speed setpoint to 0 when the head pressure control  is disabled"
+    "Switch the condenser water pump speed setpoint based on the economizer status"
     annotation (Placement(transformation(extent={{140,50},{160,70}})));
   Buildings.Controls.OBC.CDL.Reals.Switch swi5
-    "Switch the maximum tower speed setpoint to 0 when the head pressure control  is disabled"
+    "Switch the maximum tower speed setpoint based on the economizer status"
     annotation (Placement(transformation(extent={{140,170},{160,190}})));
 
 equation
@@ -243,30 +243,30 @@ annotation (
           preserveAspectRatio=false, extent={{-180,-200},{180,200}})),
   Documentation(info="<html>
 <p>
-Block that resets maximum cooling tower speed setpoint <code>yMaxTowSpeSet</code>, 
-controls condenser water pump speed <code>yConWatPumSpeSet</code>, and 
+Block that resets maximum cooling tower speed setpoint <code>yMaxTowSpeSet</code>,
+controls condenser water pump speed <code>yConWatPumSpeSet</code>, and
 head pressure control valve position <code>yHeaPreConVal</code>
-for plants with water side economizers and headered condenser water pumps. 
-The development follows ASHRAE Guideline 36-2021, 
+for plants with water side economizers and headered condenser water pumps.
+The development follows ASHRAE Guideline 36-2021,
 section 5.20.10 Head pressure control, part 5.20.10.5, 5.20.10.6, and 5.20.10.7.
 </p>
 <p>
-1. For each chiller, when the waterside economizer is disabled (<code>uWSE</code> = false), 
+1. For each chiller, when the waterside economizer is disabled (<code>uWSE</code> = false),
 map the chiller head pressure control loop signal <code>uHeaPreCon</code> as follows:
 </p>
 <ul>
 <li>
 When <code>uHeaPreCon</code> changes from 0 to 50%, reset the maximum cooling tower
-speed setpoint <code>yMaxTowSpeSet</code> from 100% to the minimum speed 
+speed setpoint <code>yMaxTowSpeSet</code> from 100% to the minimum speed
 <code>minTowSpe</code>.
 </li>
 <li>
-When <code>uHeaPreCon</code> changes from 50% to 100%, reset condenser water 
-pump speed <code>yConWatPumSpeSet</code> from design speed for the stage 
+When <code>uHeaPreCon</code> changes from 50% to 100%, reset condenser water
+pump speed <code>yConWatPumSpeSet</code> from design speed for the stage
 <code>desConWatPumSpe</code> to the minimum speed <code>minConWatPumSpe</code>.
 </li>
 <li>
-Each head pressure control valve <code>yHeaPreConVal</code> of the enabled chiller shall 
+Each head pressure control valve <code>yHeaPreConVal</code> of the enabled chiller shall
 be 100% open, irrespective of the loop output.
 </li>
 </ul>
@@ -277,11 +277,11 @@ be 100% open, irrespective of the loop output.
 </p>
 
 <p>
-2. When the waterside economizer is enabled (<code>uWSE</code> = true), 
+2. When the waterside economizer is enabled (<code>uWSE</code> = true),
 </p>
 <ul>
 <li>
-The maximum cooling tower speed setpoint <code>yMaxTowSpeSet</code> shall be 100% 
+The maximum cooling tower speed setpoint <code>yMaxTowSpeSet</code> shall be 100%
 irrespective of loop output.
 </li>
 <li>
@@ -289,8 +289,8 @@ Condenser water pump speed <code>yConWatPumSpeSet</code> shall be equal to the d
 speed for the stage <code>desConWatPumSpe</code>, irrespective of loop output.
 </li>
 <li>
-Each enabled chiller head pressure control loop output <code>uHeaPreCon</code> 
-shall reset the head pressure control valve position <code>yHeaPreConVal</code> 
+Each enabled chiller head pressure control loop output <code>uHeaPreCon</code>
+shall reset the head pressure control valve position <code>yHeaPreConVal</code>
 from 100% open at 0% loop output to the minimum position <code>minHeaPreValPos</code>
 at 100% loop output.
 </li>
@@ -302,13 +302,24 @@ at 100% loop output.
 </p>
 
 <p>
-3. When the head pressure control loop is disabled (<code>uHeaPreEna</code> = false), 
-the head pressure control valve shall be closed; the maximum tower speed setpoint
-and the condenser water pump speed setpoints become 0.
+3. When the head pressure control loop is disabled (<code>uHeaPreEna</code> = false),
+the head pressure control valve shall be closed. If the waterside economizer is
+disabled (<code>uWSE</code> = false), the maximum tower speed setpoint and the
+condenser water pump speed setpoint also become 0. Otherwise, when
+<code>uWSE</code> = true, they remain 100% and <code>desConWatPumSpe</code>,
+respectively.
 </p>
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Updated documentation and switch descriptions for <code>swi</code>, <code>swi1</code>,
+<code>swi4</code>, and <code>swi5</code> to match the <code>uWSE</code> override when
+<code>uHeaPreEna</code> is false.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+</li>
 <li>
 January 30, 2019, by Jianjun Hu:<br/>
 First implementation.
