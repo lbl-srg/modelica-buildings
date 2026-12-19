@@ -1,0 +1,5 @@
+simulateModel("Buildings.Fluid.Humidifiers.EvaporativeCoolers.Validation.IndirectDry", method="CVode", tolerance=1e-6, startTime=15206400, stopTime=15292800, resultFile="IndirectDry");
+createPlot(id=1, position={0, 0, 1093, 1162}, y={"TEnt.T", "TLvg.T"}, range={176.0, 177.0, 15.0, 40.0}, grid=true, subPlot=101, colors={{28,108,200}, {238,46,47}}, timeUnit="d", displayUnits={"degC", "degC"});
+createPlot(id=1, position={0, 0, 1093, 1162}, y={"pum.m_flow_in", "conFan.y"}, range={176.0, 177.0, -1.0, 18.0}, grid=true, subPlot=102, colors={{28,108,200}, {238,46,47}}, range2={-0.5, 1.5}, axes={1, 2}, timeUnit="d", displayUnits={"kg/s", ""});
+createPlot(id=1, position={0, 0, 1093, 1162}, y={"indDryEvaCoo.mEvaWat_flow", "indDryEvaCoo.mMakUpWat_flow"}, range={176.0, 177.0, -0.02, 0.55}, grid=true, subPlot=103, colors={{28,108,200}, {238,46,47}}, timeUnit="d", displayUnits={"kg/s", "kg/s"});
+
