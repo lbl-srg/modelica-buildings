@@ -76,7 +76,8 @@ protected
 
 equation
   maxEff = if wetMod then maxEffWet else maxEffDry;
-  eff = max((maxEff - effRedCof*abs(VPri_flow)/abs(VSec_flow)),0);
+  eff = if VSec_flow == 0 then 0
+    else max((maxEff - effRedCof*abs(VPri_flow)/abs(VSec_flow)),0);
   TDryBulPriOut = TDryBulPriIn - eff*(TDryBulSecIn - TWetBulSecIn);
 
 annotation (defaultComponentName="indWetCal",
@@ -104,7 +105,8 @@ The effective efficiency of the heat exchanger <code>eff</code> is calculated us
 the formula
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-eff = max((maxEff - effRedCof*abs(VPri_flow)/abs(VSec_flow)), 0)
+eff = if VSec_flow == 0 then 0
+      else max((maxEff - effRedCof*abs(VPri_flow)/abs(VSec_flow)), 0)
 </p>
 <p>
 where <code>VPri_flow</code> and <code>VSec_flow</code> are the volume flow 
@@ -113,6 +115,12 @@ coefficient <code>effRedCof</code> has a default value of 0.16. This coefficient
 mode-specific maximum efficiencies <code>maxEffWet</code> and <code>maxEffDry</code>
 are empirical quantities that should be calibrated for the specific equipment and
 applicable operating mode.
+</p>
+<p>
+If <code>VSec_flow=0</code>, the effectiveness is set directly to zero, which avoids
+division by zero and represents disabled heat transfer due to the absence of secondary
+airflow. Consequently, <code>TDryBulPriOut=TDryBulPriIn</code>. For nonzero secondary
+flow, the empirical effectiveness correlation above is used.
 </p>
 <p>
 The outlet primary fluid drybulb temperature <code>TDryBulPriOut</code> is calculated 
@@ -150,6 +158,11 @@ EnergyPlus 23.1 Engineering Reference</a>, July 26, 2026.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 19, 2026 by Weiping Huang:<br/>
+Handled zero secondary airflow by setting the effectiveness to zero, thereby avoiding
+division by zero and leaving the primary-air temperature unchanged.
+</li>
 <li>
 December 19, 2026 by Weiping Huang:<br/>
 Added separate maximum efficiencies for wet and dry modes and the Boolean input
