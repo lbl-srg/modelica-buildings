@@ -5,7 +5,7 @@ model WetCoilAirToAir "Air-to-air wet coil"
     redeclare final package Medium2 = Buildings.Media.Air
     );
 
-  /*  
+  /*
   redeclare final package Medium1 = Buildings.Media.Air
     "Primary air stream to be cooled";
   redeclare final package Medium2 = Buildings.Media.Air
@@ -28,6 +28,13 @@ model WetCoilAirToAir "Air-to-air wet coil"
   parameter Real effRedCof(
     unit="1")=0.16
     "Effectiveness reduction coefficient for primary-to-secondary flow ratio";
+  parameter Real phiSecOut(
+    final unit="1",
+    min=0,
+    max=1)=1
+    "Relative humidity of the secondary outlet air in wet mode";
+  parameter Modelica.Units.SI.Temperature TWatSpray=293.15
+    "Temperature of the liquid water sprayed onto the coil";
   parameter Modelica.Units.SI.Time tau=30
     "Time constant at nominal flow rate (if energyDynamics <> SteadyState)"
     annotation (Dialog(tab="Dynamics", group="Nominal condition"));
@@ -35,6 +42,19 @@ model WetCoilAirToAir "Air-to-air wet coil"
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "Whether the system is operating in the wet mode"
     annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
+
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput TDryBulSecOut(
+    final unit="K",
+    displayUnit="degC",
+    final quantity="ThermodynamicTemperature")
+    "Calculated dry bulb temperature of the secondary outlet air"
+    annotation (Placement(transformation(extent={{100,-10},{120,10}})));
+
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mWatEva_flow(
+    final unit="kg/s",
+    final quantity="MassFlowRate")
+    "Liquid-water mass flow rate calculated to evaporate into the secondary air"
+    annotation (Placement(transformation(extent={{100,-30},{120,-10}})));
 
 protected
   parameter Medium1.ThermodynamicState staPri_default=Medium1.setState_pTX(
@@ -83,7 +103,9 @@ protected
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
-    final effRedCof=effRedCof)
+    final effRedCof=effRedCof,
+    final phiSecOut=phiSecOut,
+    final TWatSpray=TWatSpray)
     "Air-to-air wet coil calculations"
     annotation (Placement(transformation(extent={{20,70},{40,90}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTemDrySec(
@@ -163,14 +185,21 @@ equation
     annotation (Line(points={{71,30},{72,30},{72,20},{92,20},{92,60},{100,60}},
       color={0,127,255}));
 
+  indWetCal.XPriIn = inStream(port_a1.Xi_outflow[Medium1.Water]);
+
+  connect(indWetCal.TDryBulSecOut, TDryBulSecOut);
+  connect(indWetCal.mWatEva_flow, mWatEva_flow);
+
 annotation (defaultComponentName = "indWetEva",
 Documentation(info="<html>
 <p>
 Model for an air-to-air wet coil. In this component, the primary airflow
 is cooled within the heat exchanger by an evaporative effect when water is directly
-sprayed on to the secondary surface of the heat exchanger to saturate the secondary
-air-flow. Therefore, it is assumed that the secondary air is completely saturated,
-and typically vented away after use.
+sprayed on to the secondary surface of the heat exchanger to humidify the secondary
+airflow. The parameter <code>phiSecOut</code> specifies the outlet secondary-air
+relative humidity on the wet side and defaults to 1 (100%). It can be set below 1
+when complete saturation is not an appropriate assumption. The secondary air is
+typically vented away after use.
 </p>
 <p>
 The Boolean input <code>wetMod</code> selects the operating mode of the internal
@@ -180,6 +209,16 @@ calculation block. If <code>wetMod=true</code>, the maximum efficiency is
 coefficient <code>effRedCof</code>, shared by both modes, has a default value of 0.16.
 These empirical parameters should be calibrated for the specific equipment and
 operating mode.
+</p>
+<p>
+The outputs <code>TDryBulSecOut</code> and <code>mWatEva_flow</code> provide diagnostic
+secondary outlet temperature and evaporated liquid-water flow calculated from the
+measured volume flows, primary inlet humidity, secondary inlet temperatures, and the
+energy and water balances in the base class. Both volume-to-mass conversions assume a
+density of 1.2 kg/m3. Secondary psychrometric relations use a fixed pressure of 101325 Pa.
+The parameter <code>TWatSpray</code>,
+with a default of 293.15 K, sets the liquid-water enthalpy. These calculations do not
+determine total spray-water flow or makeup-water consumption.
 </p>
 <p>
 The medium on both the primary and secondary sides is fixed to
@@ -220,12 +259,23 @@ air temperature.
 <p>
 <b>Note:</b> The model works correctly only when the ports a1 and a2 are used as inlet ports, 
 and ports b1 and b2 are used as outlet ports, for the primary and secondary flow 
-respectively. Also, the secondary air outlet conditions are not validated,
-and it is recommended that it be vented to an object acting as a sink without
+respectively. Also, the calculated secondary air outlet conditions are diagnostic and
+are not imposed on the secondary fluid stream or validated against equipment data.
+It is recommended that the stream be vented to an object acting as a sink without
 connecting any downstream components to it.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 19, 2026 by Weiping Huang:<br/>
+Removed redundant mass-flow, secondary-humidity and pressure connections. These
+quantities are now calculated internally in the base class.
+</li>
+<li>
+December 19, 2026 by Weiping Huang:<br/>
+Added diagnostic secondary outlet temperature and evaporated-water-flow outputs.
+Connected the actual stream conditions required by the new energy and water balances.
+</li>
 <li>
 December 19, 2026 by Weiping Huang:<br/>
 Added separate wet- and dry-mode maximum-efficiency parameters and the Boolean input
