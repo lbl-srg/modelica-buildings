@@ -554,7 +554,7 @@ model AirToWater
     final allowFlowReversal=allowFlowReversal,
     final energyDynamics=energyDynamics,
     linearized=linearized,
-    from_dp=true)
+    from_dp=false)
     if have_valChiWatMinByp or have_bypChiWatFix
     "CHW minimum flow bypass valve or fixed bypass depending on type of distribution"
     annotation(Placement(transformation(extent={{-10,-10},{10,10}},
@@ -809,7 +809,7 @@ model AirToWater
     final allowFlowReversal=allowFlowReversal,
     final energyDynamics=energyDynamics,
     linearized=linearized,
-    from_dp=true)
+    from_dp=false)
     if have_valHeaWatMinByp or have_bypHeaWatFix
     "HW minimum flow bypass valve or fixed bypass depending on type of distribution"
     annotation(Placement(transformation(extent={{-10,-10},{10,10}},
@@ -1864,6 +1864,13 @@ annotation(defaultComponentName="pla",
 </html>",
     revisions="<html>
 <ul>
+  <li>
+    December 18, 2026, by Michael Wetter:<br/>
+    Set <code>valChiWatMinByp.from_dp=false</code> and
+    <code>valHeaWatMinByp.from_dp=false</code>.<br/>
+    This is for
+    <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4977\">Buildings, #4977</a>.
+  </li>
   <li>
     July 10, 2026, by Antoine Gautier:<br />
     Refactored for plants with polyvalent heat pumps.<br />
