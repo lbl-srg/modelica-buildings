@@ -2,19 +2,10 @@ within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil;
 model WetCoilAirToAir "Indirect wet evaporative cooler"
   extends Buildings.Fluid.Interfaces.PartialFourPortParallel;
 
-  replaceable package Medium1 = Modelica.Media.Interfaces.PartialMedium
-    "Medium to be cooled"
-    annotation (choices(
-      choice(redeclare package Medium = Buildings.Media.Air "Moist air"),
-      choice(redeclare package Medium = Buildings.Media.Water "Water"),
-      choice(redeclare package Medium =
-        Buildings.Media.Antifreeze.PropyleneGlycolWater (
-        property_T=293.15,
-        X_a=0.40) "Propylene glycol water, 40% mass fraction")));
-  replaceable package Medium2 = Modelica.Media.Interfaces.PartialMedium
-    "Secondary Air stream to which heat is rejected to outdoor air"
-    annotation (choices(
-      choice(redeclare package Medium = Buildings.Media.Air "Moist air")));
+  redeclare final package Medium1 = Buildings.Media.Air
+    "Primary air stream to be cooled";
+  redeclare final package Medium2 = Buildings.Media.Air
+    "Secondary air stream to which heat is rejected to outdoor air";
   parameter Modelica.Units.SI.PressureDifference dp1_nominal
     "Pressure drop at nominal mass flow rate of medium being cooled";
   parameter Modelica.Units.SI.PressureDifference dp2_nominal
@@ -26,9 +17,9 @@ model WetCoilAirToAir "Indirect wet evaporative cooler"
   parameter Real maxEff(
     unit="1")
     "Maximum efficiency of heat exchanger coil";
-  parameter Real floRat(
+  parameter Real effRedCof(
     unit="1")
-    "Coil flow ratio of actual to maximum heat transfer";
+    "Effectiveness reduction coefficient for primary-to-secondary flow ratio";
   parameter Modelica.Units.SI.Time tau=30
     "Time constant at nominal flow rate (if energyDynamics <> SteadyState)"
     annotation (Dialog(tab="Dynamics", group="Nominal condition"));
@@ -78,7 +69,7 @@ protected
     "Mixing volume for primary fluid"
     annotation (Placement(transformation(origin={70,40}, extent={{-10,-10},{10,10}})));
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal(final
-      maxEff=maxEff, final floRat=floRat)
+      maxEff=maxEff, final effRedCof=effRedCof)
     "Indirect wet evaporative cooling calculations"
     annotation (Placement(transformation(extent={{20,70},{40,90}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTemDrySec(
@@ -163,6 +154,13 @@ is cooled within the heat exchanger by an evaporative effect when water is direc
 sprayed on to the secondary surface of the heat exchanger to saturate the secondary
 air-flow. Therefore, it is assumed that the secondary air is completely saturated,
 and typically vented away after use.
+</p>
+<p>
+The medium on both the primary and secondary sides is fixed to
+<a href=\"modelica://Buildings.Media.Air\">Buildings.Media.Air</a>.
+The medium packages cannot be redeclared because the model uses air-specific
+psychrometric relations, including the secondary-air wet-bulb temperature.
+Liquid media such as water are therefore not supported.
 </p>
 <p>
 This model consists of the following components:

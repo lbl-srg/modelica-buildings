@@ -6,9 +6,9 @@ block WetCoilAirToAir
     final unit="1")
     "Maximum efficiency of heat exchanger coil";
 
-  parameter Real floRat(
+  parameter Real effRedCof(
     final unit="1")
-    "Coil flow efficency ratio of actual to maximum heat transfer rate";
+    "Effectiveness reduction coefficient for primary-to-secondary flow ratio";
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput VPri_flow(
     final unit="m3/s",
@@ -61,7 +61,7 @@ block WetCoilAirToAir
     "Actual efficiency of component";
 
 equation
-  eff = max((maxEff - floRat*abs(VPri_flow)/abs(VSec_flow)),0);
+  eff = max((maxEff - effRedCof*abs(VPri_flow)/abs(VSec_flow)),0);
   TDryBulPriOut = TDryBulPriIn - eff*(TDryBulSecIn - TWetBulSecIn);
 
 annotation (defaultComponentName="indWetCal",
@@ -76,13 +76,13 @@ The effective efficiency of the heat exchanger <code>eff</code> is calculated us
 the formula
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-eff = max((maxEff - floRat*abs(VPri_flow)/abs(VSec_flow)), 0)
+eff = max((maxEff - effRedCof*abs(VPri_flow)/abs(VSec_flow)), 0)
 </p>
 <p>
 where <code>VPri_flow</code> and <code>VSec_flow</code> are the volume flow 
 rates of the primary and secondary fluid media respectively. The maximum 
-efficiency of the heat exchanger <code>maxEff</code> and the efficiency-reduction
-coil flow ratio <code>floRat</code> are empirically determined for the specific
+efficiency of the heat exchanger <code>maxEff</code> and the effectiveness-reduction
+coefficient <code>effRedCof</code> are empirically determined for the specific
 equipment based on experiments.
 </p>
 <p>
@@ -97,6 +97,23 @@ where <code>TDryBulPriIn</code> is the inlet primary fluid drybulb temperature,
 <code>TDryBulSecIn</code> is the inlet secondary fluid drybulb temperature and 
 <code>TWetBulSecIn</code> is the inlet secondary fluid wetbulb temperature.
 </p>
+<p>
+For unchanged values of the other inputs, the equations have the following trends:
+</p>
+<ul>
+<li>
+Increasing primary flow increases <code>VPri_flow/VSec_flow</code>, reduces
+<code>eff</code>, and reduces the primary-air temperature drop.
+</li>
+<li>
+Increasing secondary flow reduces <code>VPri_flow/VSec_flow</code>, increases
+<code>eff</code>, and increases the primary-air temperature drop.
+</li>
+<li>
+A larger secondary wet-bulb depression
+<code>TDryBulSecIn - TWetBulSecIn</code> produces more cooling for the same effectiveness.
+</li>
+</ul>
 <h4>References</h4>
 <p>
 <a href=\"https://bigladdersoftware.com/epx/docs/23-1/engineering-reference/evaporative-coolers.html\">

@@ -2,8 +2,8 @@ within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.Validation;
 model WetCoilAirToAir "Validation model for indirect wet evaporative cooler"
   extends Modelica.Icons.Example;
 
-  replaceable package MediumA = Buildings.Media.Air
-    "Medium";
+  final package MediumA = Buildings.Media.Air
+    "Moist air medium";
 
   parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal=2*1.225
     "Primary nominal mass flow rate";
@@ -12,14 +12,12 @@ model WetCoilAirToAir "Validation model for indirect wet evaporative cooler"
     "Secondary nominal mass flow rate";
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAir indWetEvaCoo(
-    redeclare final package Medium1 = MediumA,
-    redeclare final package Medium2 = MediumA,
     final dp1_nominal=200,
     final dp2_nominal=200,
     final m1_flow_nominal=m1_flow_nominal,
     final m2_flow_nominal=m2_flow_nominal,
     final maxEff=0.8,
-    final floRat=0.16)
+    final effRedCof=0.16)
     "Indirect wet evaporative cooler"
     annotation (Placement(transformation(origin={-2,0}, extent={{-10,-10},{10,10}})));
 

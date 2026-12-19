@@ -6,9 +6,9 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
     unit="1") = 0.8
     "Maximum efficiency of heat exchanger coil";
 
-  parameter Real floRat(
+  parameter Real effRedCof(
     unit="1") = 0.16
-    "Coil flow ratio";
+    "Effectiveness reduction coefficient for primary-to-secondary flow ratio";
 
   parameter Modelica.Units.SI.ThermodynamicTemperature TDryBulSup_nominal = 296.15
     "Nominal supply air drybulb temperature";
@@ -20,25 +20,25 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
     "Nominal supply air volume flowrate";
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal(final
-      maxEff=maxEff, final floRat=floRat)
+      maxEff=maxEff, final effRedCof=effRedCof)
     "Calculation instance with time-varying primary air volume flowrate"
     annotation (Placement(transformation(origin={50,50}, extent={{-12,-12},{12,
             12}})));
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal1(final
-      maxEff=maxEff, final floRat=floRat)
+      maxEff=maxEff, final effRedCof=effRedCof)
     "Calculation instance with time-varying secondary air volume flowrate"
     annotation (Placement(transformation(origin={50,0}, extent={{-12,-12},{12,
             12}})));
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal2(final
-      maxEff=maxEff, final floRat=floRat)
+      maxEff=maxEff, final effRedCof=effRedCof)
     "Calculation instance with time-varying secondary air drybulb temperature"
     annotation (Placement(transformation(origin={50,-50}, extent={{-12,-12},{12,
             12}})));
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal3(final
-      maxEff=maxEff, final floRat=floRat)
+      maxEff=maxEff, final effRedCof=effRedCof)
     "Calculation instance with time-varying secondary air wetbulb temperature"
     annotation (Placement(transformation(origin={50,-90}, extent={{-12,-12},{12,
             12}})));
