@@ -1,5 +1,5 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil;
-model WetCoilAirToAir "Air-to-air wet coil"
+partial model WetCoilAirToAir "Air-to-air wet coil"
   extends Buildings.Fluid.Interfaces.PartialFourPortParallel(
     redeclare final package Medium1 = Buildings.Media.Air,
     redeclare final package Medium2 = Buildings.Media.Air
@@ -44,19 +44,6 @@ model WetCoilAirToAir "Air-to-air wet coil"
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "Whether the system is operating in the wet mode"
     annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
-
-  Buildings.Controls.OBC.CDL.Interfaces.RealOutput TDryBulSecOut(
-    final unit="K",
-    displayUnit="degC",
-    final quantity="ThermodynamicTemperature")
-    "Calculated dry bulb temperature of the secondary outlet air"
-    annotation (Placement(transformation(extent={{100,-10},{120,10}})));
-
-  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(
-    final unit="kg/s",
-    final quantity="MassFlowRate")
-    "Liquid-water mass flow rate calculated to evaporate into the secondary air"
-    annotation (Placement(transformation(extent={{100,-30},{120,-10}})));
 
 protected
   parameter Medium1.ThermodynamicState staPri_default=Medium1.setState_pTX(
@@ -142,7 +129,7 @@ protected
 
 equation
   connect(wetMod, indWetCal.wetMod)
-    annotation (Line(points={{-100,0},{-112,0},{-112,85},{18.3333,85}},
+    annotation (Line(points={{-120,0},{6,0},{6,85},{18.3333,85}},
       color={255,0,255}));
   connect(senTemDryPri.port_b, senTemWetPri.port_a)
     annotation (Line(points={{-70,20},{-60,20}}, color={0,127,255}));
@@ -178,7 +165,7 @@ equation
   connect(indWetCal.TDryBulPriOut, preTem.T)
     annotation (Line(points={{41.6667,80},{58,80}}, color={0,0,127}));
   connect(preTem.port, volPri.heatPort)
-    annotation (Line(points={{80,80},{90,80},{90,60},{50,60},{50,40},{60,40}},
+    annotation (Line(points={{80,80},{86,80},{86,60},{50,60},{50,40},{60,40}},
       color={191,0,0}));
   connect(resSec.port_b, port_b2)
     annotation (Line(points={{60,-60},{100,-60}}, color={0,127,255}));
@@ -188,83 +175,96 @@ equation
     annotation (Line(points={{71,30},{72,30},{72,20},{92,20},{92,60},{100,60}},
       color={0,127,255}));
 
-  connect(indWetCal.TDryBulSecOut, TDryBulSecOut);
-  connect(indWetCal.mEvaWat_flow, mEvaWat_flow);
+
 
 annotation (defaultComponentName = "indWetEva",
 Documentation(info="<html>
 <p>
-Model for an air-to-air wet coil. In this component, the primary airflow
-is cooled within the heat exchanger by an evaporative effect when water is directly
-sprayed on to the secondary surface of the heat exchanger to humidify the secondary
-airflow. The parameter <code>phiSecOut</code> specifies the outlet secondary-air
-relative humidity on the wet side and defaults to 1 (100%). It can be set below 1
+Partial base model for an air-to-air wet-coil heat exchanger. The primary and
+secondary air streams remain separate. In wet operation, water sprayed onto the
+secondary side of the heat exchanger evaporates into the secondary air and cools
+the primary air indirectly, without adding moisture to the primary air stream.
+The parameter <code>phiSecOut</code> specifies the relative humidity of the
+secondary outlet air in wet mode. It defaults to 1 (100%), but can be set below 1
 when complete saturation is not an appropriate assumption. The secondary air is
-typically vented away after use.
+typically vented after passing through the heat exchanger.
 </p>
+<p>
+This partial model contains the air-side components and coil calculations, but no
+water basin, recirculation loop, or make-up water control. It is intended to be
+extended by models that provide the required water-system functionality. For
+example,
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAirWithBasin\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAirWithBasin</a>
+adds a water basin and exposes the calculated secondary-air and water-flow
+quantities as outputs.
+</p>
+<h4>Operating modes and coil calculations</h4>
 <p>
 The Boolean input <code>wetMod</code> selects the operating mode of the internal
 calculation block. If <code>wetMod=true</code>, the maximum efficiency is
 <code>maxEffWet</code>, whose default value is 0.8. Otherwise, it is
 <code>maxEffDry</code>, whose default value is 0.65. The effectiveness-reduction
-coefficient <code>effRedCof</code>, shared by both modes, has a default value of 0.16.
-These empirical parameters should be calibrated for the specific equipment and
-operating mode.
+coefficient <code>effRedCof</code>, shared by both modes, has a default value of
+0.16. These empirical parameters should be calibrated for the specific equipment
+and operating mode.
 </p>
 <p>
-The outputs <code>TDryBulSecOut</code> and <code>mEvaWat_flow</code> provide diagnostic
-secondary outlet temperature and evaporated liquid-water flow calculated from the
-measured volume flows, secondary inlet temperatures, the primary water mass-fraction
-parameter <code>XPriIn</code> (default 0.01), and the energy and water balances in the
-base class. Both volume-to-mass conversions assume a density of 1.2 kg/m3. Secondary
-psychrometric relations use a fixed pressure of 101325 Pa.
-The parameter <code>TWatSpray</code>,
-with a default of 293.15 K, sets the liquid-water enthalpy. These calculations do not
-determine total spray-water flow or makeup-water consumption.
+The internal calculation block <code>indWetCal</code> determines the primary
+outlet dry-bulb temperature, which is imposed on the primary air stream. It also
+calculates the diagnostic secondary outlet dry-bulb temperature
+<code>indWetCal.TDryBulSecOut</code> and evaporated liquid-water mass flow rate
+<code>indWetCal.mEvaWat_flow</code>. These two quantities are internal to this
+partial model rather than public outputs. An extending model can expose them and
+use the evaporation rate to drive a water-system model.
 </p>
 <p>
-The medium on both the primary and secondary sides is fixed to
-<a href=\"modelica://Buildings.Media.Air\">Buildings.Media.Air</a>.
-The medium packages cannot be redeclared because the model uses air-specific
-psychrometric relations, including the secondary-air wet-bulb temperature.
-Liquid media such as water are therefore not supported.
+The calculations use the measured air volume flow rates, inlet temperatures, the
+primary inlet water mass-fraction parameter <code>XPriIn</code> (default 0.01),
+and the energy and water balances in
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir</a>.
+Both volume-to-mass flow conversions assume an air density of 1.2 kg/m<sup>3</sup>,
+and the secondary psychrometric relations use a fixed pressure of 101325 Pa.
+The parameter <code>TWatSpray</code>, with a default of 293.15 K, sets the liquid
+spray-water enthalpy. The model does not calculate the total spray-water flow or
+make-up water consumption.
 </p>
-<p>
-This model consists of the following components:
-</p>
+<h4>Main components and media</h4>
 <ul>
 <li>
-Drybulb temperature sensor 
-(<a href=\"modelica://Buildings.Fluid.Sensors.TemperatureTwoPort\">
-Buildings.Fluid.Sensors.TemperatureTwoPort</a>), wetbulb temperature sensor 
-(<a href=\"modelica://Buildings.Fluid.Sensors.TemperatureWetBulbTwoPort\">
-Buildings.Fluid.Sensors.TemperatureWetBulbTwoPort</a>) and volume flowrate sensor 
-(<a href=\"modelica://Buildings.Fluid.Sensors.VolumeFlowRate\">
-Buildings.Fluid.Sensors.VolumeFlowRate</a>) for the primary and secondary fluid 
-inlet.
+Dry-bulb and wet-bulb temperature sensors and a volume flow-rate sensor on each
+air stream.
 </li>
 <li>
-Air-to-air wet coil calculations for determining the primary outlet drybulb
-temperature
-(<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.Baseclasses.IndirectWet</a>).
+Pressure-drop elements with nominal pressure drops <code>dp1_nominal</code> and
+<code>dp2_nominal</code> on the primary and secondary air streams, respectively.
 </li>
 <li>
-Prescribed temperature block
-(<a href=\"modelica://Buildings.HeatTransfer.Sources.PrescribedTemperature\">
-Buildings.HeatTransfer.Sources.PrescribedTemperature</a>) and mixing volume 
-(<a href=\"modelica://Buildings.Fluid.MixingVolumes.MixingVolume\">
-Buildings.Fluid.MixingVolumes.MixingVolume</a>) for enforcing calculated outlet 
-air temperature.
+The air-to-air wet-coil calculation block
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir</a>.
+</li>
+<li>
+A prescribed-temperature source and a mixing volume that impose the calculated
+dry-bulb temperature at the primary outlet.
 </li>
 </ul>
 <p>
-<b>Note:</b> The model works correctly only when the ports a1 and a2 are used as inlet ports, 
-and ports b1 and b2 are used as outlet ports, for the primary and secondary flow 
-respectively. Also, the calculated secondary air outlet conditions are diagnostic and
-are not imposed on the secondary fluid stream or validated against equipment data.
-It is recommended that the stream be vented to an object acting as a sink without
-connecting any downstream components to it.
+The medium on both air streams is fixed to
+<a href=\"modelica://Buildings.Media.Air\">Buildings.Media.Air</a>.
+The medium packages cannot be redeclared because the model uses air-specific
+psychrometric relations, including the secondary-air wet-bulb temperature.
+Liquid media such as water are therefore not supported on the air-side ports.
+</p>
+<p>
+The model works correctly only when <code>port_a1</code> and
+<code>port_a2</code> are the primary and secondary inlets, and
+<code>port_b1</code> and <code>port_b2</code> are the corresponding outlets.
+The calculated secondary outlet conditions are diagnostic: they are not imposed
+on the secondary fluid stream and have not been validated against equipment data.
+The secondary stream should therefore be vented to a sink without downstream
+components that depend on its calculated outlet state.
 </p>
 </html>", revisions="<html>
 <ul>

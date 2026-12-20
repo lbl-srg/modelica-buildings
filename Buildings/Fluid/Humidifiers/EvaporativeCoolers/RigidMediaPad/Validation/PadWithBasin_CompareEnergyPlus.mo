@@ -16,7 +16,6 @@ model PadWithBasin_CompareEnergyPlus
       perPad(d=0.2),
     basHei=0.5,
     basBasAre=2,
-    levTar=0.15,
     mMakUpWat_flow_nominal=0.5,
     mRecLoo_flow_nominal=1.261,
     dpRecLoo_nominal(displayUnit="Pa") = 40000,

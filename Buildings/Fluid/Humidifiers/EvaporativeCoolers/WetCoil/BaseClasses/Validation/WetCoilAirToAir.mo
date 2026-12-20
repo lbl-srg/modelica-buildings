@@ -118,7 +118,7 @@ protected
 
   Modelica.Blocks.Sources.Constant VSecLowCon(final k=0.0005)
     "Secondary-air volume flow rate below the zero-effectiveness threshold"
-    annotation (Placement(transformation(origin={10,-110}, extent={{-10,-10},{10,10}})));
+    annotation (Placement(transformation(origin={-70,-140},extent={{-10,-10},{10,10}})));
 
 equation
   connect(wetModSig.y, indWetCal.wetMod) annotation (Line(points={{-19,90},{-10,
@@ -200,8 +200,9 @@ equation
           {-50,70},{-50,-131.6667},{58.3333,-131.6667}}, color={0,0,127}));
   connect(V_flowCon.y, indWetCal4.VPri_flow) annotation (Line(points={{-59,-10},
           {-20,-10},{-20,-135},{58.3333,-135}}, color={0,0,127}));
-  connect(VSecLowCon.y, indWetCal4.VSec_flow) annotation (Line(points={{21,-110},
-          {40,-110},{40,-138.3333},{58.3333,-138.3333}}, color={0,0,127}));
+  connect(VSecLowCon.y, indWetCal4.VSec_flow) annotation (Line(points={{-59,
+          -140},{40,-140},{40,-138.333},{58.3333,-138.333}},
+                                                         color={0,0,127}));
 initial equation
   assert(abs(indWetCal4.eff) < 1e-12,
     "The effectiveness must be zero when the secondary-air volume flow rate is below the threshold.");
@@ -351,6 +352,6 @@ experiment(
       Tolerance=1e-6),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoil/BaseClasses/Validation/WetCoilAirToAir.mos"
         "Simulate and plot"),
-    Diagram(coordinateSystem(extent={{-100,-150},{100,120}})),
-    Icon(coordinateSystem(extent={{-100,-100},{100,100}})));
+    Diagram(coordinateSystem(extent={{-100,-180},{100,120}})),
+    Icon(coordinateSystem(extent={{-100,-180},{100,120}})));
 end WetCoilAirToAir;

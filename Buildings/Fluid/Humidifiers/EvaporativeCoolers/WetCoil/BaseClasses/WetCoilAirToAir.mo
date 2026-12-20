@@ -28,21 +28,21 @@ block WetCoilAirToAir
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "Whether the system is operating in the wet mode"
-    annotation (Placement(transformation(origin={-120,60}, extent={{-20,-20},{20,20}}),
+    annotation (Placement(transformation(origin={-140,60}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={-140,60}, extent={{-20,-20},{20,20}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput VPri_flow(
     final unit="m3/s",
     final quantity = "VolumeFlowRate")
     "Primary air volume flow rate"
-    annotation (Placement(transformation(origin={-120,-60}, extent={{-20,-20},{20,20}}),
+    annotation (Placement(transformation(origin={-140,-60}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={-140,-60}, extent={{-20,-20},{20,20}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput VSec_flow(
     final unit="m3/s",
     final quantity = "VolumeFlowRate")
     "Secondary air volume flow rate"
-    annotation (Placement(transformation(origin={-120,-100}, extent={{-20,-20},{20,20}}),
+    annotation (Placement(transformation(origin={-140,-100}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={-140,-100}, extent={{-20,-20},{20,20}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TDryBulPriIn(
@@ -50,7 +50,7 @@ block WetCoilAirToAir
     displayUnit="degC",
     final quantity="ThermodynamicTemperature")
     "Dry bulb temperature of the primary inlet air"
-    annotation (Placement(transformation(origin={-120,100}, extent={{-20,-20},{20,20}}),
+    annotation (Placement(transformation(origin={-140,100}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={-140,100}, extent={{-20,-20},{20,20}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TDryBulSecIn(
@@ -58,7 +58,7 @@ block WetCoilAirToAir
     displayUnit="degC",
     final quantity="ThermodynamicTemperature")
     "Dry bulb temperature of the secondary inlet air"
-    annotation (Placement(transformation(origin={-120,20}, extent={{-20,-20},{20,20}}),
+    annotation (Placement(transformation(origin={-140,20}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={-140,20}, extent={{-20,-20},{20,20}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TWetBulSecIn(
@@ -66,7 +66,7 @@ block WetCoilAirToAir
     displayUnit="degC",
     final quantity="ThermodynamicTemperature")
     "Wet bulb temperature of the secondary inlet air"
-    annotation (Placement(transformation(origin={-120,-20}, extent={{-20,-20},{20,20}}),
+    annotation (Placement(transformation(origin={-140,-20}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={-140,-20}, extent={{-20,-20},{20,20}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput TDryBulPriOut(
@@ -74,7 +74,7 @@ block WetCoilAirToAir
     final unit="K",
     final quantity="ThermodynamicTemperature")
     "Dry bulb temperature of the outlet air"
-    annotation (Placement(transformation(origin={120,0}, extent={{-20,-20},{20,20}}),
+    annotation (Placement(transformation(origin={140,0}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={140,0}, extent={{-20,-20},{20,20}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput TDryBulSecOut(
@@ -84,15 +84,15 @@ block WetCoilAirToAir
     start=293.15,
     nominal=300)
     "Dry bulb temperature of the secondary outlet air"
-    annotation (Placement(transformation(origin={120,40}, extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={140,40}, extent={{-20,-20},{20,20}})));
+    annotation (Placement(transformation(origin={140,60}, extent={{-20,-20},{20,20}}),
+      iconTransformation(origin={140,60}, extent={{-20,-20},{20,20}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(
     final unit="kg/s",
     final quantity="MassFlowRate")
     "Liquid-water mass flow rate evaporated into the secondary air"
-    annotation (Placement(transformation(origin={120,-40}, extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={140,-40}, extent={{-20,-20},{20,20}})));
+    annotation (Placement(transformation(origin={140,-60}, extent={{-20,-20},{20,20}}),
+      iconTransformation(origin={140,-60}, extent={{-20,-20},{20,20}})));
 
   Real eff(
     unit="1")
@@ -476,11 +476,11 @@ First implementation.
   Text(extent={{38,10},{118,-10}},
     textColor={0,0,127},
     textString="TDryBulPriOut"),
-  Text(extent={{38,50},{118,30}},
+  Text(extent={{38,70},{118,50}},
     textColor={0,0,127},
     textString="TDryBulSecOut"),
-  Text(extent={{48,-30},{118,-50}},
+  Text(extent={{48,-50},{118,-70}},
     textColor={0,0,127},
     textString="mEvaWat_flow")}),
-    Diagram(coordinateSystem(extent={{-120,-160},{120,160}})));
+    Diagram(coordinateSystem(extent={{-120,-120},{120,120}})));
 end WetCoilAirToAir;

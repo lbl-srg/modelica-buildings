@@ -1,5 +1,5 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.Validation;
-model WetCoilAirToAir "Validation model for an air-to-air wet coil"
+model WetCoilAirToAirWithBasin "Validation model for an air-to-air wet coil"
   extends Modelica.Icons.Example;
 
   final package MediumA = Buildings.Media.Air
@@ -11,14 +11,19 @@ model WetCoilAirToAir "Validation model for an air-to-air wet coil"
   parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=1*1.225
     "Secondary nominal mass flow rate";
 
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAir indWetEvaCoo(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAirWithBasin wetCoiAirToAirWitBas(
     final dp1_nominal=200,
     final dp2_nominal=200,
     final m1_flow_nominal=m1_flow_nominal,
     final m2_flow_nominal=m2_flow_nominal,
-    final maxEffDry=0.65,
-    final maxEffWet=0.8,
-    final effRedCof=0.16)
+    basHei=0.5,
+    basBasAre=2,
+    mMakUpWat_flow_nominal=0.5,
+    mRecLoo_flow_nominal=1.261,
+    dpRecLoo_nominal(displayUnit="Pa") = 40000,
+    cycCon=4,
+    redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
+      perRecPum)
     "Air-to-air wet coil"
     annotation (Placement(transformation(origin={-2,0}, extent={{-10,-10},{10,10}})));
 
@@ -117,8 +122,8 @@ model WetCoilAirToAir "Validation model for an air-to-air wet coil"
     annotation (Placement(transformation(extent={{-80,130},{-60,150}})));
 
 equation
-  connect(wetModSig.y, indWetEvaCoo.wetMod) annotation (
-    Line(points={{-59,140},{-30,140},{-30,0},{-12,0}}, color={255,0,255}));
+  connect(wetModSig.y, wetCoiAirToAirWitBas.wetMod) annotation (Line(points={{-59,
+          140},{-30,140},{-30,0},{-14,0}}, color={255,0,255}));
   connect(combiTimeTable.y[5], from_degCPriIn.u) annotation (
     Line(points={{-159,90},{-140,90},{-140,50},{-122,50}},  color = {0, 0, 127}));
   connect(from_degCPriIn.y, souPri.T_in) annotation (
@@ -127,8 +132,8 @@ equation
     Line(points = {{60, 31}, {60, 60}, {78, 60}}, color = {0, 0, 127}));
   connect(from_degCSecIn.y, souSec.T_in) annotation (
     Line(points={{-99,-80},{-90,-80},{-90,-56},{-62,-56}}, color = {0, 0, 127}));
-  connect(indWetEvaCoo.port_b1, senTem.port_a) annotation (
-    Line(points = {{8, 6}, {12, 6}, {12, 20}, {20, 20}}, color = {0, 127, 255}));
+  connect(wetCoiAirToAirWitBas.port_b1, senTem.port_a) annotation (Line(points={
+          {8,6},{12,6},{12,20},{20,20}}, color={0,127,255}));
   connect(combiTimeTable.y[6], toTotAirPriIn.XiDry) annotation (
     Line(points={{-159,90},{-150,90},{-150,10},{-121,10}}, color = {0, 0, 127}));
   connect(toTotAirPriIn.XiTotalAir, souPri.Xi_in[1]) annotation (
@@ -153,73 +158,80 @@ equation
     Line(points={{-159,90},{-140,90},{-140,-80},{-122,-80}}, color = {0, 0, 127}));
   connect(combiTimeTable.y[11], toTotAirSecIn.XiDry) annotation (
     Line(points={{-159,90},{-150,90},{-150,-120},{-121,-120}}, color = {0, 0, 127}));
-  connect(indWetEvaCoo.port_b2, sin1.ports[1]) annotation (
-    Line(points={{8,-6},{40,-6},{40,-40},{120,-40}}, color = {0, 127, 255}));
-  connect(souPri.ports[1], indWetEvaCoo.port_a1) annotation (
-    Line(points={{-40,30},{-20,30},{-20,6},{-12,6}}, color = {0, 127, 255}));
-  connect(souSec.ports[1], indWetEvaCoo.port_a2) annotation (
-    Line(points={{-40,-60},{-20,-60},{-20,-6},{-12,-6}}, color = {0, 127, 255}));
+  connect(wetCoiAirToAirWitBas.port_b2, sin1.ports[1]) annotation (Line(points={
+          {8,-6},{40,-6},{40,-40},{120,-40}}, color={0,127,255}));
+  connect(souPri.ports[1], wetCoiAirToAirWitBas.port_a1) annotation (Line(
+        points={{-40,30},{-20,30},{-20,6},{-12,6}}, color={0,127,255}));
+  connect(souSec.ports[1], wetCoiAirToAirWitBas.port_a2) annotation (Line(
+        points={{-40,-60},{-20,-60},{-20,-6},{-12,-6}}, color={0,127,255}));
 
 annotation (
   Diagram(coordinateSystem(extent = {{-200, -180}, {180, 180}})),
   Icon(coordinateSystem(extent = {{-100, -100}, {100, 100}})),
   experiment(StartTime=350000, StopTime = 604800, Interval = 60, Tolerance = 1e-6),
-  __Dymola_Commands(file = "modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoil/Validation/WetCoilAirToAir.mos" "Simulate and plot"),
+  __Dymola_Commands(file = "modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoil/Validation/WetCoilAirToAirWithBasin.mos" "Simulate and plot"),
   Documentation(info = "<html>
 <p>
-This model validates the air-to-air wet coil model
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAir\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAir</a>.
+This model validates the air-to-air wet coil with water basin
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAirWithBasin\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAirWithBasin</a>
+by comparing its primary-air outlet dry-bulb temperature and water mass fraction
+with EnergyPlus results. The basin and recirculation pump are included in the
+simulated component, and the evaporated-water flow calculated by the wet coil is
+used as the evaporation input to the basin.
 </p>
 <p>
-The EnergyPlus results were generated using the example file <code>IndirectWet.idf</code>
-from EnergyPlus 23.1. The results were then used to set-up the boundary conditions
-for the model as well as the input signals. To compare the results, the Modelica
-outputs are averaged over 600 seconds.
+The EnergyPlus results were generated using the example file
+<code>IndirectWet.idf</code> from EnergyPlus 23.1 and are stored in
+<code>IndirectWet.dat</code>. They provide the time-varying primary and secondary
+inlet conditions and the primary inlet mass flow rate used as Modelica inputs.
+The secondary mass flow rate is held at <code>m2_flow_nominal</code>. For
+comparison with the reference data, the Modelica primary outlet temperature and
+water mass fraction are averaged over 600 seconds.
 </p>
 <p>
-The input <code>wetMod</code> is held at <code>true</code>, so the component uses
-<code>maxEffWet=0.8</code> as in the indirect wet-coil reference simulation. The dry-mode
-selection and <code>maxEffDry</code> are tested separately in
+The component input <code>wetMod</code> is held at <code>true</code> throughout
+the simulation. The coil therefore uses <code>maxEffWet=0.8</code>, matching the
+indirect wet-coil reference simulation, and the basin operates in wet mode. The
+dry-mode selection and <code>maxEffDry</code> are tested separately in
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAir\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAir</a>.
 </p>
 <p>
-Note that EnergyPlus mass fractions (Xi) are in mass of water vapor per mass
-of dry air, whereas Modelica uses the total mass as a reference. Also, the
-temperatures in Modelica are in Kelvin whereas they are in Celsius in EnergyPlus.
-Hence, the EnergyPlus values are corrected by using the appropriate conversion blocks.
+EnergyPlus reports humidity ratios as mass of water vapor per mass of dry air,
+whereas <code>Buildings.Media.Air</code> uses water mass per mass of total moist
+air. EnergyPlus temperatures are in degrees Celsius, whereas Modelica uses
+Kelvin. Conversion blocks in this validation model account for both differences.
 </p>
 <p>
-The validation generates three subplots.
+The validation script generates three subplots:
 </p>
 <ul>
 <li>
-Subplot 1 shows the inlet air mass flowrate measured from the EnergyPlus model
-used to activate the component model.
+Subplot 1 shows the time-varying primary inlet air mass flow rate
+<code>souPri.m_flow_in</code> obtained from EnergyPlus and prescribed to the
+Modelica component.
 </li>
 <li>
-Subplot 2 compares the outlet air dry bulb temperature measurements from the Modelica
-(<code>TOut_mean.y</code>) and EnergyPlus (<code>combiTimeTable.y[7]</code>) models.
-The Modelica measurements converge on and then track the EnergyPlus measurements
-with continuous operation of the component.
+Subplot 2 compares the primary outlet air dry-bulb temperature from Modelica
+(<code>TOut_mean.y</code>) with EnergyPlus
+(<code>combiTimeTable.y[7]</code>). The Modelica result converges towards and
+then tracks the EnergyPlus result during continuous operation.
 </li>
 <li>
-Subplot 3 compares the outlet air humidity ratio measurements from the Modelica
-(<code>XOut_mean.y</code>) and EnergyPlus (<code>toTotAirPriOut.XiTotalAir</code>)
-models. Again, the Modelica measurements converge on and then closely track the
-EnergyPlus measurements with continuous operation of the component.
+Subplot 3 compares the primary outlet water mass fraction from Modelica
+(<code>XOut_mean.y</code>) with the converted EnergyPlus value
+(<code>toTotAirPriOut.XiTotalAir</code>). The Modelica result again converges
+towards and then closely tracks the EnergyPlus result.
 </li>
 </ul>
 <p>
-The validation results demostrate that, with time-varying air flow rate,
-the Modelica model can effectively capture the dynamics of outlet air humidity
-ratio and dry bulb temperature.
-</p>
-<p>
-Note: There is no validation reference data for the secondary outlet air,
-which is assumed to be vented to outdoor air. Hence, those conditions have not
-been validated here.
+The comparison shows that the expanded component retains the air-side response
+of the wet-coil model for the reference case with time-varying primary airflow.
+The EnergyPlus comparison covers the primary-air outlet only. There is no
+reference data here for the diagnostic secondary outlet temperature, evaporation
+rate, basin water level, blowdown, make-up water, or pump power, so these
+quantities are not validated by this example.
 </p>
 </html>", revisions = "<html>
 <ul>
@@ -239,4 +251,4 @@ First implementation.
 </li>
 </ul>
 </html>"));
-end WetCoilAirToAir;
+end WetCoilAirToAirWithBasin;
