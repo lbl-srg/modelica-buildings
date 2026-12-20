@@ -1,5 +1,5 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses;
-block WetCoilAirToAir
+block WetCoilAirToAirCalculation
   "Calculates the heat transfer in an indirect wet evaporative cooler"
 
   parameter Real maxEffDry(
@@ -182,7 +182,7 @@ equation
     + ". Check the inlet conditions, phiSecOut and heat-transfer assumptions.",
     AssertionLevel.warning);
 
-annotation (defaultComponentName="indWetCal",
+annotation (defaultComponentName="wetCoiAirToAirCal",
   Documentation(info="<html>
 <p>
 Block that calculates the primary- and secondary-air outlet dry-bulb temperatures
@@ -483,4 +483,4 @@ First implementation.
     textColor={0,0,127},
     textString="mEvaWat_flow")}),
     Diagram(coordinateSystem(extent={{-120,-120},{120,120}})));
-end WetCoilAirToAir;
+end WetCoilAirToAirCalculation;

@@ -65,13 +65,14 @@ equation
           {60,124},{60,120},{110,120}},color={0,0,127}));
   connect(watBas.wetMod, wetMod) annotation (Line(points={{-22,124},{-34,124},{-34,
           0},{-120,0}}, color={255,0,255}));
-  connect(indWetCal.TDryBulSecOut, TDryBulSecOut) annotation (Line(points={{41.6667,
-          85},{50,85},{50,100},{110,100}}, color={0,0,127}));
-  connect(indWetCal.mEvaWat_flow, mEvaWat_flow) annotation (Line(points={{41.6667,
-          75},{50,75},{50,64},{90,64},{90,80},{110,80}}, color={0,0,127}));
-  connect(indWetCal.mEvaWat_flow, watBas.mEvaWat_flow) annotation (Line(points={
-          {41.6667,75},{50,75},{50,64},{90,64},{90,170},{-40,170},{-40,136},{-22,
-          136}}, color={0,0,127}));
+  connect(wetCoiAirToAirCal.TDryBulSecOut, TDryBulSecOut) annotation (Line(
+        points={{41.6667,85},{50,85},{50,100},{110,100}}, color={0,0,127}));
+  connect(wetCoiAirToAirCal.mEvaWat_flow, mEvaWat_flow) annotation (Line(points
+        ={{41.6667,75},{50,75},{50,64},{90,64},{90,80},{110,80}}, color={0,0,
+          127}));
+  connect(wetCoiAirToAirCal.mEvaWat_flow, watBas.mEvaWat_flow) annotation (Line(
+        points={{41.6667,75},{50,75},{50,64},{90,64},{90,170},{-40,170},{-40,
+          136},{-22,136}}, color={0,0,127}));
   annotation (defaultComponentName="wetCoiAirToAirWitBas",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}},
     grid={2,2}), graphics={Rectangle(

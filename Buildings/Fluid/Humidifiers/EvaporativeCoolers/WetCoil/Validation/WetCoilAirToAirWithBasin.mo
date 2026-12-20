@@ -23,8 +23,7 @@ model WetCoilAirToAirWithBasin "Validation model for an air-to-air wet coil"
     dpRecLoo_nominal(displayUnit="Pa") = 40000,
     cycCon=4,
     redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
-      perRecPum)
-    "Air-to-air wet coil"
+      perRecPum) "Air-to-air wet coil with basin"
     annotation (Placement(transformation(origin={-2,0}, extent={{-10,-10},{10,10}})));
 
   Buildings.Fluid.Sources.Boundary_pT sin(
@@ -194,8 +193,8 @@ The component input <code>wetMod</code> is held at <code>true</code> throughout
 the simulation. The coil therefore uses <code>maxEffWet=0.8</code>, matching the
 indirect wet-coil reference simulation, and the basin operates in wet mode. The
 dry-mode selection and <code>maxEffDry</code> are tested separately in
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAir\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAir</a>.
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAirCalculation\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAirCalculation</a>.
 </p>
 <p>
 EnergyPlus reports humidity ratios as mass of water vapor per mass of dry air,

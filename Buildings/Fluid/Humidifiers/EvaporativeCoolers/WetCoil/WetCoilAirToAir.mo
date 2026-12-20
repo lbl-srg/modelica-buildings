@@ -89,14 +89,14 @@ protected
     nPorts=2)
     "Mixing volume for primary fluid"
     annotation (Placement(transformation(origin={70,40}, extent={{-10,-10},{10,10}})));
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation
+    wetCoiAirToAirCal(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
     final phiSecOut=phiSecOut,
     final TWatSpray=TWatSpray,
-    final XPriIn=XPriIn)
-    "Air-to-air wet coil calculations"
+    final XPriIn=XPriIn) "Air-to-air wet coil calculations"
     annotation (Placement(transformation(extent={{20,70},{40,90}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTemDrySec(
     redeclare final package Medium = Medium2,
@@ -128,9 +128,8 @@ protected
     annotation (Placement(transformation(extent={{60,70},{80,90}})));
 
 equation
-  connect(wetMod, indWetCal.wetMod)
-    annotation (Line(points={{-120,0},{6,0},{6,85},{18.3333,85}},
-      color={255,0,255}));
+  connect(wetMod, wetCoiAirToAirCal.wetMod) annotation (Line(points={{-120,0},{
+          6,0},{6,85},{18.3333,85}}, color={255,0,255}));
   connect(senTemDryPri.port_b, senTemWetPri.port_a)
     annotation (Line(points={{-70,20},{-60,20}}, color={0,127,255}));
   connect(senTemWetPri.port_b, senVolFloPri.port_a)
@@ -140,17 +139,14 @@ equation
   connect(port_a1, senTemDryPri.port_a)
     annotation (Line(points={{-100,60},{-94,60},{-94,20},{-90,20}},
       color={0,127,255}));
-  connect(senTemDryPri.T, indWetCal.TDryBulPriIn)
-    annotation (Line(points={{-80,31},{-80,88.3333},{18.3333,88.3333}},
-      color={0,0,127}));
-  connect(senTemDrySec.T, indWetCal.TDryBulSecIn)
-    annotation (Line(points={{-64,-49},{-64,81.6667},{18.3333,81.6667}},
-      color={0,0,127}));
-  connect(senTemWetSec.T, indWetCal.TWetBulSecIn)
-    annotation (Line(points={{-30,-49},{-30,78.3333},{18.3333,78.3333}},
-      color={0,0,127}));
-  connect(senVolFloPri.V_flow, indWetCal.VPri_flow)
-    annotation (Line(points={{-10,31},{-10,75},{18.3333,75}}, color={0,0,127}));
+  connect(senTemDryPri.T, wetCoiAirToAirCal.TDryBulPriIn) annotation (Line(
+        points={{-80,31},{-80,88.3333},{18.3333,88.3333}}, color={0,0,127}));
+  connect(senTemDrySec.T, wetCoiAirToAirCal.TDryBulSecIn) annotation (Line(
+        points={{-64,-49},{-64,81.6667},{18.3333,81.6667}}, color={0,0,127}));
+  connect(senTemWetSec.T, wetCoiAirToAirCal.TWetBulSecIn) annotation (Line(
+        points={{-30,-49},{-30,78.3333},{18.3333,78.3333}}, color={0,0,127}));
+  connect(senVolFloPri.V_flow, wetCoiAirToAirCal.VPri_flow) annotation (Line(
+        points={{-10,31},{-10,75},{18.3333,75}}, color={0,0,127}));
   connect(port_a2, senTemDrySec.port_a)
     annotation (Line(points={{-100,-60},{-74,-60}}, color={0,127,255}));
   connect(senTemDrySec.port_b, senTemWetSec.port_a)
@@ -159,10 +155,9 @@ equation
     annotation (Line(points={{-20,-60},{0,-60}},   color={0,127,255}));
   connect(senVolFloSec.port_b, resSec.port_a)
     annotation (Line(points={{20,-60},{40,-60}}, color={0,127,255}));
-  connect(senVolFloSec.V_flow, indWetCal.VSec_flow)
-    annotation (Line(points={{10,-49},{10,71.6667},{18.3333,71.6667}},
-        color={0,0,127}));
-  connect(indWetCal.TDryBulPriOut, preTem.T)
+  connect(senVolFloSec.V_flow, wetCoiAirToAirCal.VSec_flow) annotation (Line(
+        points={{10,-49},{10,71.6667},{18.3333,71.6667}}, color={0,0,127}));
+  connect(wetCoiAirToAirCal.TDryBulPriOut, preTem.T)
     annotation (Line(points={{41.6667,80},{58,80}}, color={0,0,127}));
   connect(preTem.port, volPri.heatPort)
     annotation (Line(points={{80,80},{86,80},{86,60},{50,60},{50,40},{60,40}},
@@ -222,8 +217,8 @@ use the evaporation rate to drive a water-system model.
 The calculations use the measured air volume flow rates, inlet temperatures, the
 primary inlet water mass-fraction parameter <code>XPriIn</code> (default 0.01),
 and the energy and water balances in
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir</a>.
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation</a>.
 Both volume-to-mass flow conversions assume an air density of 1.2 kg/m<sup>3</sup>,
 and the secondary psychrometric relations use a fixed pressure of 101325 Pa.
 The parameter <code>TWatSpray</code>, with a default of 293.15 K, sets the liquid
@@ -242,8 +237,8 @@ Pressure-drop elements with nominal pressure drops <code>dp1_nominal</code> and
 </li>
 <li>
 The air-to-air wet-coil calculation block
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir</a>.
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation</a>.
 </li>
 <li>
 A prescribed-temperature source and a mixing volume that impose the calculated

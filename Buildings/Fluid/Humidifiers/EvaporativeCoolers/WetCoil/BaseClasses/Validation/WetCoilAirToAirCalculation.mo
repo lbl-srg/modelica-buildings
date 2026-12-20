@@ -1,5 +1,5 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation;
-model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
+model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation block"
   extends Modelica.Icons.Example;
 
   parameter Real maxEffDry(
@@ -25,7 +25,7 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
   parameter Modelica.Units.SI.MassFraction XPriIn_nominal=0.01
     "Primary inlet water mass fraction per kilogram of total moist air";
 
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal1(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
@@ -34,7 +34,7 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
     annotation (Placement(transformation(origin={70,50}, extent={{-10,-10},{10,
             10}})));
 
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal1(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal2(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
@@ -44,7 +44,7 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
     annotation (Placement(transformation(origin={70,10},extent={{-10,-10},{10,
             10}})));
 
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal2(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal3(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
@@ -53,7 +53,7 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
     annotation (Placement(transformation(origin={70,-30}, extent={{-10,-10},{10,
             10}})));
 
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal3(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal4(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
@@ -62,7 +62,7 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
     annotation (Placement(transformation(origin={70,-90}, extent={{-10,-10},{10,
             10}})));
 
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal4(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal5(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
@@ -121,117 +121,117 @@ protected
     annotation (Placement(transformation(origin={-70,-140},extent={{-10,-10},{10,10}})));
 
 equation
-  connect(wetModSig.y, indWetCal.wetMod) annotation (Line(points={{-19,90},{-10,
+  connect(wetModSig.y, wetCoiAirToAirCal1.wetMod) annotation (Line(points={{-19,90},{-10,
           90},{-10,55},{58.3333,55}},  color={255,0,255}));
-  connect(wetModSig.y, indWetCal1.wetMod) annotation (Line(points={{-19,90},{
+  connect(wetModSig.y, wetCoiAirToAirCal2.wetMod) annotation (Line(points={{-19,90},{
           -10,90},{-10,15},{58.3333,15}},
                                      color={255,0,255}));
-  connect(dryModSig.y, indWetCal2.wetMod) annotation (Line(points={{21,-60},{40,
+  connect(dryModSig.y, wetCoiAirToAirCal3.wetMod) annotation (Line(points={{21,-60},{40,
           -60},{40,-25},{58.3333,-25}},color={255,0,255}));
-  connect(dryModSig.y, indWetCal3.wetMod) annotation (Line(points={{21,-60},{40,
+  connect(dryModSig.y, wetCoiAirToAirCal4.wetMod) annotation (Line(points={{21,-60},{40,
           -60},{40,-85},{58.3333,-85}},color={255,0,255}));
-  connect(TDryBulSupCon.y, indWetCal.TDryBulPriIn) annotation (Line(points={{-59,30},
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal1.TDryBulPriIn) annotation (Line(points={{-59,30},
           {-40,30},{-40,58.3333},{58.3333,58.3333}},
                                       color={0,0,127}));
-  connect(TDryBulSupCon.y, indWetCal.TDryBulSecIn) annotation (Line(points={{-59,30},
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal1.TDryBulSecIn) annotation (Line(points={{-59,30},
           {-40,30},{-40,51.6667},{58.3333,51.6667}},
                                       color={0,0,127}));
-  connect(TWetBulSupCon.y, indWetCal.TWetBulSecIn) annotation (Line(points={{-59,70},
+  connect(TWetBulSupCon.y, wetCoiAirToAirCal1.TWetBulSecIn) annotation (Line(points={{-59,70},
           {-30,70},{-30,48.3333},{58.3333,48.3333}},
                                       color={0,0,127}));
-  connect(V_flowRam.y, indWetCal.VPri_flow) annotation (Line(points={{21,80},{
+  connect(V_flowRam.y, wetCoiAirToAirCal1.VPri_flow) annotation (Line(points={{21,80},{
           40,80},{40,45},{58.3333,45}},
                                 color={0,0,127}));
-  connect(V_flowCon.y, indWetCal.VSec_flow) annotation (Line(points={{-59,-10},
+  connect(V_flowCon.y, wetCoiAirToAirCal1.VSec_flow) annotation (Line(points={{-59,-10},
           {-20,-10},{-20,41.6667},{58.3333,41.6667}},
                                       color={0,0,127}));
-  connect(TDryBulSupCon.y, indWetCal1.TDryBulPriIn) annotation (Line(points={{-59,30},
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal2.TDryBulPriIn) annotation (Line(points={{-59,30},
           {-40,30},{-40,18.3333},{58.3333,18.3333}},
                                       color={0,0,127}));
-  connect(TDryBulSupCon.y, indWetCal1.TDryBulSecIn) annotation (Line(points={{-59,30},
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal2.TDryBulSecIn) annotation (Line(points={{-59,30},
           {-40,30},{-40,11.6667},{58.3333,11.6667}},
                                     color={0,0,127}));
-  connect(TWetBulSupCon.y, indWetCal1.TWetBulSecIn) annotation (Line(points={{-59,70},
+  connect(TWetBulSupCon.y, wetCoiAirToAirCal2.TWetBulSecIn) annotation (Line(points={{-59,70},
           {-30,70},{-30,8.33333},{58.3333,8.33333}},
                                         color={0,0,127}));
-  connect(V_flowRam.y, indWetCal1.VSec_flow) annotation (Line(points={{21,80},{
+  connect(V_flowRam.y, wetCoiAirToAirCal2.VSec_flow) annotation (Line(points={{21,80},{
           40,80},{40,1.66667},{58.3333,1.66667}},
                                   color={0,0,127}));
-  connect(V_flowCon.y, indWetCal1.VPri_flow) annotation (Line(points={{-59,-10},
+  connect(V_flowCon.y, wetCoiAirToAirCal2.VPri_flow) annotation (Line(points={{-59,-10},
           {-20,-10},{-20,5},{58.3333,5}},
                                        color={0,0,127}));
-  connect(TDryBulSupCon.y, indWetCal2.TDryBulPriIn) annotation (Line(points={{-59,30},
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal3.TDryBulPriIn) annotation (Line(points={{-59,30},
           {-40,30},{-40,-21.6667},{58.3333,-21.6667}},
                                             color={0,0,127}));
-  connect(TDryBulSupRam.y, indWetCal2.TDryBulSecIn) annotation (Line(points={{-59,
+  connect(TDryBulSupRam.y, wetCoiAirToAirCal3.TDryBulSecIn) annotation (Line(points={{-59,
           -100},{-34,-100},{-34,-28.3333},{58.3333,-28.3333}},
                                                 color={0,0,127}));
-  connect(TWetBulSupCon.y, indWetCal2.TWetBulSecIn) annotation (Line(points={{-59,70},
+  connect(TWetBulSupCon.y, wetCoiAirToAirCal3.TWetBulSecIn) annotation (Line(points={{-59,70},
           {-30,70},{-30,-31.6667},{58.3333,-31.6667}},
                                             color={0,0,127}));
-  connect(V_flowCon.y, indWetCal2.VPri_flow) annotation (Line(points={{-59,-10},
+  connect(V_flowCon.y, wetCoiAirToAirCal3.VPri_flow) annotation (Line(points={{-59,-10},
           {-20,-10},{-20,-35},{58.3333,-35}},
                                          color={0,0,127}));
-  connect(V_flowCon.y, indWetCal2.VSec_flow) annotation (Line(points={{-59,-10},
+  connect(V_flowCon.y, wetCoiAirToAirCal3.VSec_flow) annotation (Line(points={{-59,-10},
           {-20,-10},{-20,-38.3333},{58.3333,-38.3333}},
                                          color={0,0,127}));
-  connect(TDryBulSupCon.y, indWetCal3.TDryBulPriIn) annotation (Line(points={{-59,30},
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal4.TDryBulPriIn) annotation (Line(points={{-59,30},
           {-40,30},{-40,-81.6667},{58.3333,-81.6667}},
                                             color={0,0,127}));
-  connect(TDryBulSupCon.y, indWetCal3.TDryBulSecIn) annotation (Line(points={{-59,30},
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal4.TDryBulSecIn) annotation (Line(points={{-59,30},
           {-40,30},{-40,-88.3333},{58.3333,-88.3333}},
                                             color={0,0,127}));
-  connect(TWetBulSupRam.y, indWetCal3.TWetBulSecIn) annotation (Line(points={{-59,-50},
+  connect(TWetBulSupRam.y, wetCoiAirToAirCal4.TWetBulSecIn) annotation (Line(points={{-59,-50},
           {-44,-50},{-44,-91.6667},{58.3333,-91.6667}},
                                               color={0,0,127}));
-  connect(V_flowCon.y, indWetCal3.VPri_flow) annotation (Line(points={{-59,-10},
+  connect(V_flowCon.y, wetCoiAirToAirCal4.VPri_flow) annotation (Line(points={{-59,-10},
           {-20,-10},{-20,-95},{58.3333,-95}},
                                          color={0,0,127}));
-  connect(V_flowCon.y, indWetCal3.VSec_flow) annotation (Line(points={{-59,-10},
+  connect(V_flowCon.y, wetCoiAirToAirCal4.VSec_flow) annotation (Line(points={{-59,-10},
           {-20,-10},{-20,-98.3333},{58.3333,-98.3333}},
                                            color={0,0,127}));
-  connect(wetModSig.y, indWetCal4.wetMod) annotation (Line(points={{-19,90},
+  connect(wetModSig.y, wetCoiAirToAirCal5.wetMod) annotation (Line(points={{-19,90},
           {-10,90},{-10,-125},{58.3333,-125}}, color={255,0,255}));
-  connect(TDryBulSupCon.y, indWetCal4.TDryBulPriIn) annotation (Line(points={{-59,30},
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal5.TDryBulPriIn) annotation (Line(points={{-59,30},
           {-40,30},{-40,-121.6667},{58.3333,-121.6667}}, color={0,0,127}));
-  connect(TDryBulSupCon.y, indWetCal4.TDryBulSecIn) annotation (Line(points={{-59,30},
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal5.TDryBulSecIn) annotation (Line(points={{-59,30},
           {-40,30},{-40,-128.3333},{58.3333,-128.3333}}, color={0,0,127}));
-  connect(TWetBulSupCon.y, indWetCal4.TWetBulSecIn) annotation (Line(points={{-59,70},
+  connect(TWetBulSupCon.y, wetCoiAirToAirCal5.TWetBulSecIn) annotation (Line(points={{-59,70},
           {-50,70},{-50,-131.6667},{58.3333,-131.6667}}, color={0,0,127}));
-  connect(V_flowCon.y, indWetCal4.VPri_flow) annotation (Line(points={{-59,-10},
+  connect(V_flowCon.y, wetCoiAirToAirCal5.VPri_flow) annotation (Line(points={{-59,-10},
           {-20,-10},{-20,-135},{58.3333,-135}}, color={0,0,127}));
-  connect(VSecLowCon.y, indWetCal4.VSec_flow) annotation (Line(points={{-59,
+  connect(VSecLowCon.y, wetCoiAirToAirCal5.VSec_flow) annotation (Line(points={{-59,
           -140},{40,-140},{40,-138.333},{58.3333,-138.333}},
                                                          color={0,0,127}));
 initial equation
-  assert(abs(indWetCal4.eff) < 1e-12,
+  assert(abs(wetCoiAirToAirCal5.eff) < 1e-12,
     "The effectiveness must be zero when the secondary-air volume flow rate is below the threshold.");
-  assert(abs(indWetCal4.TDryBulPriOut - TDryBulSup_nominal) < 1e-12,
+  assert(abs(wetCoiAirToAirCal5.TDryBulPriOut - TDryBulSup_nominal) < 1e-12,
     "The primary-air outlet temperature must equal its inlet temperature when secondary airflow is below the threshold.");
-  assert(abs(indWetCal4.TDryBulSecOut - TDryBulSup_nominal) < 1e-12,
+  assert(abs(wetCoiAirToAirCal5.TDryBulSecOut - TDryBulSup_nominal) < 1e-12,
     "The secondary-air outlet temperature must equal its inlet temperature when secondary airflow is below the threshold.");
-  assert(abs(indWetCal4.mEvaWat_flow) < 1e-12,
+  assert(abs(wetCoiAirToAirCal5.mEvaWat_flow) < 1e-12,
     "There must be no evaporated water flow when secondary airflow is below the threshold.");
 
-  assert(abs(indWetCal.TDryBulSecOut - 290.841301002334) < 1e-4,
+  assert(abs(wetCoiAirToAirCal1.TDryBulSecOut - 290.841301002334) < 1e-4,
     "Incorrect secondary outlet temperature at the nominal wet operating point with phiSecOut=1.");
-  assert(abs(indWetCal.mEvaWat_flow - 0.004812820557248) < 1e-8,
+  assert(abs(wetCoiAirToAirCal1.mEvaWat_flow - 0.004812820557248) < 1e-8,
     "Incorrect evaporated-water flow at the nominal wet operating point with phiSecOut=1.");
-  assert(abs(indWetCal1.TDryBulSecOut - 291.377575854570) < 1e-4,
+  assert(abs(wetCoiAirToAirCal2.TDryBulSecOut - 291.377575854570) < 1e-4,
     "Incorrect secondary outlet temperature at the nominal wet operating point with phiSecOut=0.95.");
-  assert(abs(indWetCal1.mEvaWat_flow - 0.004544833312323) < 1e-8,
+  assert(abs(wetCoiAirToAirCal2.mEvaWat_flow - 0.004544833312323) < 1e-8,
     "Incorrect evaporated-water flow at the nominal wet operating point with phiSecOut=0.95.");
 
-  assert(abs(indWetCal2.mEvaWat_flow) < 1e-12,
+  assert(abs(wetCoiAirToAirCal3.mEvaWat_flow) < 1e-12,
     "The evaporated-water flow must be zero in dry mode.");
-  assert(abs(indWetCal2.TDryBulSecOut - 299.510550521172) < 1e-5,
+  assert(abs(wetCoiAirToAirCal3.TDryBulSecOut - 299.510550521172) < 1e-5,
     "The dry-mode secondary outlet temperature does not satisfy the heat balance.");
 
 annotation (Documentation(info="<html>
 <p>
 This model validates
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir</a>,
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation</a>,
 which calculates the primary- and secondary-air outlet dry-bulb temperatures and the
 evaporated liquid-water flow using inlet-air conditions, volume flow rates,
 and empirically determined performance coefficients.
@@ -269,8 +269,8 @@ Time-varying secondary air inlet wetbulb temperature <code>TWetBulSecIn</code>.
 <li>
 Negligible secondary-air volume flow rate, <code>VSec_flow=0.0005 m3/s</code>, below
 <code>0.001 m3/s</code>. Initialization assertions
-verify that <code>indWetCal4.eff=0</code> and that
-<code>indWetCal4.TDryBulPriOut=TDryBulSup_nominal</code>.
+verify that <code>wetCoiAirToAirCal5.eff=0</code> and that
+<code>wetCoiAirToAirCal5.TDryBulPriOut=TDryBulSup_nominal</code>.
 </li>
 </ul>
 <p>
@@ -350,8 +350,8 @@ experiment(
     StopTime=60,
     Interval=1,
       Tolerance=1e-6),
-    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoil/BaseClasses/Validation/WetCoilAirToAir.mos"
+    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoil/BaseClasses/Validation/WetCoilAirToAirCalculation.mos"
         "Simulate and plot"),
     Diagram(coordinateSystem(extent={{-100,-180},{100,120}})),
     Icon(coordinateSystem(extent={{-100,-180},{100,120}})));
-end WetCoilAirToAir;
+end WetCoilAirToAirCalculation;

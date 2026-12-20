@@ -1,0 +1,25 @@
+simulateModel("Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAirCalculation", method="CVode", tolerance=1e-06, stopTime=60, resultFile="WetCoilAirToAirCalculationCalculations");
+
+createPlot(id=1, position={0, 0, 1577, 950}, y={"wetCoiAirToAirCal1.TDryBulPriIn"}, range={0.0, 60.0, 15.0, 25.0}, grid=true, colors={{28,108,200}}, displayUnits={"degC"});
+createPlot(id=1, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal1.TDryBulSecIn", "wetCoiAirToAirCal1.TWetBulSecIn"}, range={0.0, 60.0, 15.0, 25.0}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}}, displayUnits={"degC", "degC"});
+createPlot(id=1, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal1.VPri_flow", "wetCoiAirToAirCal1.VSec_flow"}, range={0.0, 60.0, 0.5, 2.0}, grid=true, subPlot=3, colors={{28,108,200}, {238,46,47}});
+createPlot(id=1, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal1.eff"}, range={0.0, 60.0, 0.55, 0.65}, grid=true, subPlot=4, colors={{28,108,200}});
+createPlot(id=1, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal1.TDryBulPriOut"}, range={0.0, 60.0, 18.6, 19.2}, grid=true, subPlot=5, colors={{28,108,200}}, displayUnits={"degC"});
+
+createPlot(id=2, position={0, 0, 1577, 950}, y={"wetCoiAirToAirCal2.TDryBulPriIn"}, range={0.0, 60.0, 15.0, 25.0}, grid=true, colors={{28,108,200}}, displayUnits={"degC"});
+createPlot(id=2, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal2.TDryBulSecIn", "wetCoiAirToAirCal2.TWetBulSecIn"}, range={0.0, 60.0, 15.0, 25.0}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}}, displayUnits={"degC", "degC"});
+createPlot(id=2, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal2.VPri_flow", "wetCoiAirToAirCal2.VSec_flow"}, range={0.0, 60.0, 0.5, 2.0}, grid=true, subPlot=3, colors={{28,108,200}, {238,46,47}});
+createPlot(id=2, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal2.eff"}, range={0.0, 60.0, 0.55, 0.65}, grid=true, subPlot=4, colors={{28,108,200}});
+createPlot(id=2, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal2.TDryBulPriOut"}, range={0.0, 60.0, 18.6, 19.2}, grid=true, subPlot=5, colors={{28,108,200}}, displayUnits={"degC"});
+
+createPlot(id=3, position={0, 0, 1577, 950}, y={"wetCoiAirToAirCal3.TDryBulPriIn"}, range={0.0, 60.0, 15.0, 25.0}, grid=true, colors={{28,108,200}}, displayUnits={"degC"});
+createPlot(id=3, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal3.TDryBulSecIn", "wetCoiAirToAirCal3.TWetBulSecIn"}, range={0.0, 60.0, 15.0, 25.0}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}}, displayUnits={"degC", "degC"});
+createPlot(id=3, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal3.VPri_flow", "wetCoiAirToAirCal3.VSec_flow"}, range={0.0, 60.0, 0.5, 2.0}, grid=true, subPlot=3, colors={{28,108,200}, {238,46,47}});
+createPlot(id=3, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal3.eff"}, range={0.0, 60.0, 0.45, 0.55}, grid=true, subPlot=4, colors={{28,108,200}});
+createPlot(id=3, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal3.TDryBulPriOut"}, range={0.0, 60.0, 12.0, 20.0}, grid=true, subPlot=5, colors={{28,108,200}}, displayUnits={"degC"});
+
+createPlot(id=4, position={0, 0, 1577, 950}, y={"wetCoiAirToAirCal4.TDryBulPriIn"}, range={0.0, 60.0, 15.0, 25.0}, grid=true, colors={{28,108,200}}, displayUnits={"degC"});
+createPlot(id=4, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal4.TDryBulSecIn", "wetCoiAirToAirCal4.TWetBulSecIn"}, range={0.0, 60.0, 15.0, 25.0}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}}, displayUnits={"degC", "degC"});
+createPlot(id=4, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal4.VPri_flow", "wetCoiAirToAirCal4.VSec_flow"}, range={0.0, 60.0, 0.5, 2.0}, grid=true, subPlot=3, colors={{28,108,200}, {238,46,47}});
+createPlot(id=4, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal4.eff"}, range={0.0, 60.0, 0.45, 0.55}, grid=true, subPlot=4, colors={{28,108,200}});
+createPlot(id=4, position={0, 0, 1577, 186}, y={"wetCoiAirToAirCal4.TDryBulPriOut"}, range={0.0, 60.0, 19.0, 23.0}, grid=true, subPlot=5, colors={{28,108,200}}, displayUnits={"degC"});
