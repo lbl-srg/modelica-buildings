@@ -35,6 +35,8 @@ model WetCoilAirToAir "Air-to-air wet coil"
     "Relative humidity of the secondary outlet air in wet mode";
   parameter Modelica.Units.SI.Temperature TWatSpray=293.15
     "Temperature of the liquid water sprayed onto the coil";
+  parameter Modelica.Units.SI.MassFraction XPriIn=0.01
+    "Primary inlet water mass fraction per kilogram of total moist air";
   parameter Modelica.Units.SI.Time tau=30
     "Time constant at nominal flow rate (if energyDynamics <> SteadyState)"
     annotation (Dialog(tab="Dynamics", group="Nominal condition"));
@@ -50,7 +52,7 @@ model WetCoilAirToAir "Air-to-air wet coil"
     "Calculated dry bulb temperature of the secondary outlet air"
     annotation (Placement(transformation(extent={{100,-10},{120,10}})));
 
-  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mWatEva_flow(
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(
     final unit="kg/s",
     final quantity="MassFlowRate")
     "Liquid-water mass flow rate calculated to evaporate into the secondary air"
@@ -105,7 +107,8 @@ protected
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
     final phiSecOut=phiSecOut,
-    final TWatSpray=TWatSpray)
+    final TWatSpray=TWatSpray,
+    final XPriIn=XPriIn)
     "Air-to-air wet coil calculations"
     annotation (Placement(transformation(extent={{20,70},{40,90}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTemDrySec(
@@ -185,10 +188,8 @@ equation
     annotation (Line(points={{71,30},{72,30},{72,20},{92,20},{92,60},{100,60}},
       color={0,127,255}));
 
-  indWetCal.XPriIn = inStream(port_a1.Xi_outflow[Medium1.Water]);
-
   connect(indWetCal.TDryBulSecOut, TDryBulSecOut);
-  connect(indWetCal.mWatEva_flow, mWatEva_flow);
+  connect(indWetCal.mEvaWat_flow, mEvaWat_flow);
 
 annotation (defaultComponentName = "indWetEva",
 Documentation(info="<html>
@@ -211,11 +212,12 @@ These empirical parameters should be calibrated for the specific equipment and
 operating mode.
 </p>
 <p>
-The outputs <code>TDryBulSecOut</code> and <code>mWatEva_flow</code> provide diagnostic
+The outputs <code>TDryBulSecOut</code> and <code>mEvaWat_flow</code> provide diagnostic
 secondary outlet temperature and evaporated liquid-water flow calculated from the
-measured volume flows, primary inlet humidity, secondary inlet temperatures, and the
-energy and water balances in the base class. Both volume-to-mass conversions assume a
-density of 1.2 kg/m3. Secondary psychrometric relations use a fixed pressure of 101325 Pa.
+measured volume flows, secondary inlet temperatures, the primary water mass-fraction
+parameter <code>XPriIn</code> (default 0.01), and the energy and water balances in the
+base class. Both volume-to-mass conversions assume a density of 1.2 kg/m3. Secondary
+psychrometric relations use a fixed pressure of 101325 Pa.
 The parameter <code>TWatSpray</code>,
 with a default of 293.15 K, sets the liquid-water enthalpy. These calculations do not
 determine total spray-water flow or makeup-water consumption.
@@ -266,6 +268,12 @@ connecting any downstream components to it.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 19, 2026 by Weiping Huang:<br/>
+Made the primary inlet water mass fraction a parameter with a default value of 0.01,
+removed its <code>inStream</code> assignment, and renamed the evaporated-water output
+to <code>mEvaWat_flow</code>.
+</li>
 <li>
 December 19, 2026 by Weiping Huang:<br/>
 Removed redundant mass-flow, secondary-humidity and pressure connections. These

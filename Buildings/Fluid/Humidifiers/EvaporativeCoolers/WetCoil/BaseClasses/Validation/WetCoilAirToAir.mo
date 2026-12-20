@@ -28,7 +28,8 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
-    final effRedCof=effRedCof)
+    final effRedCof=effRedCof,
+    final XPriIn=XPriIn_nominal)
     "Calculation instance with time-varying primary air volume flowrate in wet mode"
     annotation (Placement(transformation(origin={70,50}, extent={{-10,-10},{10,
             10}})));
@@ -37,7 +38,8 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
-    final phiSecOut=0.95)
+    final phiSecOut=0.95,
+    final XPriIn=XPriIn_nominal)
     "Calculation instance with time-varying secondary air volume flowrate in wet mode"
     annotation (Placement(transformation(origin={70,10},extent={{-10,-10},{10,
             10}})));
@@ -45,7 +47,8 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal2(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
-    final effRedCof=effRedCof)
+    final effRedCof=effRedCof,
+    final XPriIn=XPriIn_nominal)
     "Calculation instance with time-varying secondary air drybulb temperature in dry mode"
     annotation (Placement(transformation(origin={70,-30}, extent={{-10,-10},{10,
             10}})));
@@ -53,7 +56,8 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal3(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
-    final effRedCof=effRedCof)
+    final effRedCof=effRedCof,
+    final XPriIn=XPriIn_nominal)
     "Calculation instance with time-varying secondary air wetbulb temperature in dry mode"
     annotation (Placement(transformation(origin={70,-90}, extent={{-10,-10},{10,
             10}})));
@@ -61,7 +65,8 @@ model WetCoilAirToAir "Validation of the WetCoilAirToAir block"
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAir indWetCal4(
     final maxEffDry=maxEffDry,
     final maxEffWet=maxEffWet,
-    final effRedCof=effRedCof)
+    final effRedCof=effRedCof,
+    final XPriIn=XPriIn_nominal)
     "Calculation instance with negligible secondary airflow"
     annotation (Placement(transformation(origin={70,-130}, extent={{-10,-10},{10,
             10}})));
@@ -197,12 +202,6 @@ equation
           {-20,-10},{-20,-135},{58.3333,-135}}, color={0,0,127}));
   connect(VSecLowCon.y, indWetCal4.VSec_flow) annotation (Line(points={{21,-110},
           {40,-110},{40,-138.3333},{58.3333,-138.3333}}, color={0,0,127}));
-  indWetCal.XPriIn = XPriIn_nominal;
-  indWetCal1.XPriIn = XPriIn_nominal;
-  indWetCal2.XPriIn = XPriIn_nominal;
-  indWetCal3.XPriIn = XPriIn_nominal;
-  indWetCal4.XPriIn = XPriIn_nominal;
-
 initial equation
   assert(abs(indWetCal4.eff) < 1e-12,
     "The effectiveness must be zero when the secondary-air volume flow rate is below the threshold.");
@@ -210,19 +209,19 @@ initial equation
     "The primary-air outlet temperature must equal its inlet temperature when secondary airflow is below the threshold.");
   assert(abs(indWetCal4.TDryBulSecOut - TDryBulSup_nominal) < 1e-12,
     "The secondary-air outlet temperature must equal its inlet temperature when secondary airflow is below the threshold.");
-  assert(abs(indWetCal4.mWatEva_flow) < 1e-12,
+  assert(abs(indWetCal4.mEvaWat_flow) < 1e-12,
     "There must be no evaporated water flow when secondary airflow is below the threshold.");
 
   assert(abs(indWetCal.TDryBulSecOut - 290.841301002334) < 1e-4,
     "Incorrect secondary outlet temperature at the nominal wet operating point with phiSecOut=1.");
-  assert(abs(indWetCal.mWatEva_flow - 0.004812820557248) < 1e-8,
+  assert(abs(indWetCal.mEvaWat_flow - 0.004812820557248) < 1e-8,
     "Incorrect evaporated-water flow at the nominal wet operating point with phiSecOut=1.");
   assert(abs(indWetCal1.TDryBulSecOut - 291.377575854570) < 1e-4,
     "Incorrect secondary outlet temperature at the nominal wet operating point with phiSecOut=0.95.");
-  assert(abs(indWetCal1.mWatEva_flow - 0.004544833312323) < 1e-8,
+  assert(abs(indWetCal1.mEvaWat_flow - 0.004544833312323) < 1e-8,
     "Incorrect evaporated-water flow at the nominal wet operating point with phiSecOut=0.95.");
 
-  assert(abs(indWetCal2.mWatEva_flow) < 1e-12,
+  assert(abs(indWetCal2.mEvaWat_flow) < 1e-12,
     "The evaporated-water flow must be zero in dry mode.");
   assert(abs(indWetCal2.TDryBulSecOut - 299.510550521172) < 1e-5,
     "The dry-mode secondary outlet temperature does not satisfy the heat balance.");
@@ -245,8 +244,9 @@ in wet mode with zero secondary airflow. All instances use <code>effRedCof=0.16<
 Both mass flow rates are derived internally from the input volume flows using
 <code>Buildings.Media.Air.dStp=1.2 kg/m3</code>. The secondary inlet water mass fraction
 is derived from the secondary dry- and wet-bulb temperatures using the fixed pressure
-101325 Pa. The primary inlet water mass fraction is 0.01, and the spray-water
-temperature retains its default value of 293.15 K. Thus, the validation exercises both
+101325 Pa. The primary inlet water mass fraction parameter has a default value of
+<code>XPriIn=0.01</code>, and the spray-water temperature retains its default value
+of 293.15 K. Thus, the validation exercises both
 operating-mode selections and two outlet humidity levels.
 </p>
 <p>
@@ -307,6 +307,11 @@ On plot 4, an increasing <code>TWetBulSecIn</code> leads to an increase in
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 19, 2026 by Weiping Huang:<br/>
+Changed the primary inlet water mass fraction assignments to parameter bindings and
+renamed the evaporated-water output to <code>mEvaWat_flow</code>.
+</li>
 <li>
 December 19, 2026 by Weiping Huang:<br/>
 Removed mass-flow, secondary-humidity and pressure assignments after these quantities

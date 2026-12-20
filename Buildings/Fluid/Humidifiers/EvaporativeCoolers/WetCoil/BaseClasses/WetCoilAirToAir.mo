@@ -23,6 +23,9 @@ block WetCoilAirToAir
   parameter Modelica.Units.SI.Temperature TWatSpray=293.15
     "Temperature of the liquid water sprayed onto the coil";
 
+  parameter Modelica.Units.SI.MassFraction XPriIn=0.01
+    "Primary inlet water mass fraction per kilogram of total moist air";
+
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "Whether the system is operating in the wet mode"
     annotation (Placement(transformation(origin={-120,60}, extent={{-20,-20},{20,20}}),
@@ -41,14 +44,6 @@ block WetCoilAirToAir
     "Secondary air volume flow rate"
     annotation (Placement(transformation(origin={-120,-100}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={-140,-100}, extent={{-20,-20},{20,20}})));
-
-  Buildings.Controls.OBC.CDL.Interfaces.RealInput XPriIn(
-    final unit="1",
-    min=0,
-    max=1)
-    "Primary inlet water mass fraction per kilogram of total moist air"
-    annotation (Placement(transformation(origin={-120,140}, extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={-140,140}, extent={{-20,-20},{20,20}})));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TDryBulPriIn(
     final unit="K",
@@ -92,7 +87,7 @@ block WetCoilAirToAir
     annotation (Placement(transformation(origin={120,40}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={140,40}, extent={{-20,-20},{20,20}})));
 
-  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mWatEva_flow(
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(
     final unit="kg/s",
     final quantity="MassFlowRate")
     "Liquid-water mass flow rate evaporated into the secondary air"
@@ -172,17 +167,17 @@ equation
       pSat=Buildings.Utilities.Psychrometrics.Functions.saturationPressure(TDryBulSecOut),
       p=pAir,
       phi=phiSecOut);
-  mWatEva_flow = if not wetMod or abs(VSec_flow) <= 0.001 then 0
+  mEvaWat_flow = if not wetMod or abs(VSec_flow) <= 0.001 then 0
     else mSec_flow*(XSecOut - XSecIn)/(1 - XSecOut);
-  mSecOut_flow = mSec_flow + mWatEva_flow;
+  mSecOut_flow = mSec_flow + mEvaWat_flow;
 
   if abs(VSec_flow) <= 0.001 then
     TDryBulSecOut = TDryBulSecIn;
   else
-    mSecOut_flow*hSecOut = mSec_flow*hSecIn + QPri_flow + mWatEva_flow*hWatSpray;
+    mSecOut_flow*hSecOut = mSec_flow*hSecIn + QPri_flow + mEvaWat_flow*hWatSpray;
   end if;
 
-  assert(noEvent(mWatEva_flow >= -1e-12),
+  assert(noEvent(mEvaWat_flow >= -1e-12),
     "Negative evaporation was calculated in " + getInstanceName()
     + ". Check the inlet conditions, phiSecOut and heat-transfer assumptions.",
     AssertionLevel.warning);
@@ -261,6 +256,11 @@ is calculated directly from the primary moist-air heat capacity and temperature 
 QPri_flow = rhoAir*abs(VPri_flow)
   *((1 - XPriIn)*cpAir + XPriIn*cpSte)*(TDryBulPriIn - TDryBulPriOut)
 </p>
+<p>
+The public parameter <code>XPriIn</code> specifies the primary inlet water mass
+fraction used to calculate its moist-air heat capacity. It defaults to 0.01 and is
+constant during a simulation.
+</p>
 <h4>Derived secondary quantities and flow assumptions</h4>
 <p>
 Both mass flow rates are calculated internally from the absolute volume flow rates using
@@ -275,7 +275,7 @@ humidity calculation.
 </p>
 <h4>Dry operation</h4>
 <p>
-When <code>wetMod=false</code>, <code>mWatEva_flow=0</code> and
+When <code>wetMod=false</code>, <code>mEvaWat_flow=0</code> and
 <code>XSecOut=XSecIn</code>. The total secondary mass flow is unchanged, and the
 energy balance determines the secondary outlet temperature.
 </p>
@@ -293,8 +293,8 @@ Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi</a> from
 The outlet total moist-air flow and evaporated liquid-water flow are
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-mSecOut_flow = mSec_flow + mWatEva_flow<br/>
-mWatEva_flow = mSec_flow*(XSecOut - XSecIn)/(1 - XSecOut)
+mSecOut_flow = mSec_flow + mEvaWat_flow<br/>
+mEvaWat_flow = mSec_flow*(XSecOut - XSecIn)/(1 - XSecOut)
 </p>
 <p>
 The last equation conserves dry air and is required because the inlet mass flow is
@@ -302,7 +302,7 @@ specified per kilogram of total moist air, not per kilogram of dry air. The coup
 secondary energy balance is
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-mSecOut_flow*hSecOut = mSec_flow*hSecIn + QPri_flow + mWatEva_flow*hWatSpray
+mSecOut_flow*hSecOut = mSec_flow*hSecIn + QPri_flow + mEvaWat_flow*hWatSpray
 </p>
 <p>
 where
@@ -360,6 +360,11 @@ EnergyPlus 23.1 Engineering Reference</a>, July 26, 2026.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 19, 2026 by Weiping Huang:<br/>
+Changed <code>XPriIn</code> from an input to a parameter with a default value of 0.01
+and renamed the output <code>mWatEva_flow</code> to <code>mEvaWat_flow</code>.
+</li>
 <li>
 December 19, 2026 by Weiping Huang:<br/>
 Simplified the input interface. The mass flow rates are now derived from volume flow,
@@ -476,6 +481,6 @@ First implementation.
     textString="TDryBulSecOut"),
   Text(extent={{48,-30},{118,-50}},
     textColor={0,0,127},
-    textString="mWatEva_flow")}),
+    textString="mEvaWat_flow")}),
     Diagram(coordinateSystem(extent={{-120,-160},{120,160}})));
 end WetCoilAirToAir;
