@@ -95,7 +95,7 @@ This is within the 2010-2050 range and is therefore allowed.
 December 9, 2026, by Michael Wetter:<br/>
 Updated <code>lastYear</code> and supported year range in the documentation to 2050.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 March 30, 2022, by Michael Wetter:<br/>

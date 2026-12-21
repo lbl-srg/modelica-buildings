@@ -486,7 +486,7 @@ American Society of Heating Refrigerating and Air-Conditioning Engineers Inc. At
 December 9, 2026, by Michael Wetter:<br/>
 Corrected output limiter equation, derivative approximation equation, and tuning guidance for <code>Ti</code> in the documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 April 13, 2026, by Michael Wetter:<br/>

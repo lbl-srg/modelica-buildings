@@ -137,7 +137,7 @@ revisions="<html>
 December 9, 2026, by Michael Wetter:<br/>
 Updated documentation equation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 27, 2022, by Jianjun Hu:<br/>

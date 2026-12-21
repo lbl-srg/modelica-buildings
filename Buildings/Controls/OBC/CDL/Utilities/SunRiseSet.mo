@@ -349,7 +349,7 @@ Buildings.Controls.OBC.CDL.Utilities.Validation.SunRiseSet</a>.
 December 9, 2026, by Michael Wetter:<br/>
 Anchored solar declination and event search in <code>computeSunRise</code> and <code>computeSunSet</code> to local solar midnight and solar noon with strict future-time filtering.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 January 4, 2022, by Michael Wetter:<br/>

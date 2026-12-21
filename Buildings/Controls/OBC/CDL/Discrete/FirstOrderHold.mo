@@ -112,7 +112,7 @@ values of the last two sampled input signals, delayed by one
 December 9, 2026, by Michael Wetter:<br/>
 Corrected detection of <code>firstTrigger</code> when the simulation start time is not an integer multiple of <code>samplePeriod</code>, and updated documentation.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 12, 2020, by Michael Wetter:<br/>

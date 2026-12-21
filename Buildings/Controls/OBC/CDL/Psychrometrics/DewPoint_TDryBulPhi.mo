@@ -66,7 +66,7 @@ ASHRAE Handbook Fundamentals, p. 1.9, equation 39.
 December 9, 2026, by Michael Wetter:<br/>
 Regularized water vapor pressure <code>p_w</code> using <code>smoothMax</code> to prevent a domain error at <code>phi = 0</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 12, 2020, by Michael Wetter:<br/>

@@ -166,7 +166,7 @@ The table scope is repeated periodically with periodicity <code>period</code>.
 December 9, 2026, by Michael Wetter:<br/>
 Corrected last time stamp check to use <code>timeStamps[end]</code> and aligned <code>getIndex</code> with <code>t0</code> and periodic boundaries.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 October 21, 2021, by Michael Wetter:<br/>

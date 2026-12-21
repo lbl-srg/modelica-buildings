@@ -59,7 +59,7 @@ December 9, 2026, by Michael Wetter:<br/>
 Used <code>T_nonZero</code> instead of <code>T</code> in the initial equation for state <code>x</code>,
 and set <code>min=0</code> on input <code>T</code>.<br/>
 This is for
-<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4971\">Buildings, #4971</a>.
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 May 20, 2022, by Michael Wetter:<br/>
