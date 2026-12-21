@@ -17,7 +17,8 @@ model IndirectDry
     final dp1_nominal(displayUnit="Pa") = 6000,
     perIndDryEvaCoo=perIndDryEvaCoo)
                  "Indirect dry evaporative cooler" annotation (Placement(
-        transformation(origin={-2,0}, extent={{-10,-10},{10,10}})));
+        transformation(origin={-10,10},
+                                      extent={{-10,-10},{10,10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant wetMod(final k=true)
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
     annotation (Placement(transformation(extent={{-140,-20},{-120,0}})));
@@ -90,12 +91,13 @@ model IndirectDry
 equation
 
   connect(wetMod.y, indDryEvaCoo.wetMod) annotation (Line(points={{-118,-10},{
-          -100,-10},{-100,4},{-11,4}},
+          -100,-10},{-100,16},{-22,16}},
                                  color={255,0,255}));
   connect(pum.port_b, TEnt.port_a)
     annotation (Line(points={{-120,30},{-100,30}}, color={0,127,255}));
   connect(TEnt.port_b, indDryEvaCoo.port_a) annotation (Line(points={{-80,30},{
-          -60,30},{-60,0},{-12,0}}, color={0,127,255}));
+          -60,30},{-60,10},{-20,10}},
+                                    color={0,127,255}));
   connect(vol.ports[1], pum.port_a) annotation (Line(points={{49,60},{-160,60},{
           -160,30},{-140,30}},  color={0,127,255}));
   connect(fixHeaFlo.port, vol.heatPort) annotation (Line(points={{0,110},{20,
@@ -123,13 +125,13 @@ equation
     annotation (Line(points={{-139,-110},{-102,-110}},
                                                     color={0,0,127}));
   connect(weaDat.weaBus, indDryEvaCoo.weaBus) annotation (Line(
-      points={{-160,-40},{0,-40},{0,-5},{1,-5}},
+      points={{-160,-40},{-8,-40},{-8,5},{-7,5}},
       color={255,204,51},
       thickness=0.5));
   connect(conFan.y, indDryEvaCoo.uFan) annotation (Line(points={{-79,-110},{-40,
-          -110},{-40,-4},{-11,-4}},color={0,0,127}));
+          -110},{-40,4},{-22,4}},  color={0,0,127}));
   connect(indDryEvaCoo.port_b, TLvg.port_a)
-    annotation (Line(points={{8,0},{14,0},{14,10},{20,10}},
+    annotation (Line(points={{0,10},{20,10}},
                                             color={0,127,255}));
   connect(TLvg.port_b, exp.ports[1]) annotation (Line(points={{40,10},{120,10}},
                          color={0,127,255}));

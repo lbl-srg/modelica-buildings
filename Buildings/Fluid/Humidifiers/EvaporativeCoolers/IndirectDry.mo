@@ -71,13 +71,14 @@ model IndirectDry "Indirect dry evaporative cooler"
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
     annotation (Placement(transformation(extent={{-140,0},{-100,40}}),
-        iconTransformation(extent={{-110,20},{-70,60}})));
+        iconTransformation(extent={{-140,40},{-100,80}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(
     final unit="kg/s",
     final quantity="MassFlowRate")
     "Water vapor mass flow rate that is evaporated into the air"
     annotation (Placement(transformation(origin={260,50},extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={90,60},extent={{-20,-20},{20,20}})));
+      iconTransformation(origin={120,70},
+                                        extent={{-20,-20},{20,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput uFan annotation (Placement(
         transformation(
         extent={{-20,-20},{20,20}},
@@ -85,7 +86,7 @@ model IndirectDry "Indirect dry evaporative cooler"
         origin={-120,-80}), iconTransformation(
         extent={{-20,-20},{20,20}},
         rotation=0,
-      origin={-90,-40})));
+      origin={-120,-60})));
   Modelica.Fluid.Interfaces.FluidPort_a port_a(redeclare package Medium =
         Medium) annotation (Placement(transformation(extent={{-110,70},{-90,90}}),
         iconTransformation(extent={{-110,-10},{-90,10}})));
@@ -97,18 +98,18 @@ model IndirectDry "Indirect dry evaporative cooler"
       extent={{20,-60},{40,-40}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow
     "Blowdown water mass flow rate" annotation (Placement(transformation(extent
-          ={{240,-10},{280,30}}), iconTransformation(extent={{70,20},{110,60}})));
+          ={{240,-10},{280,30}}), iconTransformation(extent={{100,10},{140,50}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro
     "Recirculation pump group total electrical power" annotation (Placement(
-        transformation(extent={{240,-50},{280,-10}}), iconTransformation(extent
-          ={{70,-40},{110,0}})));
+        transformation(extent={{240,-50},{280,-10}}), iconTransformation(extent={{100,-50},
+            {140,-10}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow "Makeup water flow"
     annotation (Placement(transformation(extent={{240,-80},{280,-40}}),
-      iconTransformation(extent={{70,-60},{110,-20}})));
+      iconTransformation(extent={{100,-80},{140,-40}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput PFanGro
     "Fan group total electrical power" annotation (Placement(transformation(
-          extent={{240,-110},{280,-70}}), iconTransformation(extent={{70,-80},{110,
-            -40}})));
+          extent={{240,-110},{280,-70}}), iconTransformation(extent={{100,-110},
+            {140,-70}})));
 protected
   Buildings.Fluid.Sources.Outside sou(redeclare final package Medium = MediumA, nPorts=1)
     "Source for secondary airflow" annotation (Placement(transformation(
@@ -226,8 +227,8 @@ and the cooled air then passes through the fins of the dry coil where it cools
 the primary fluid. The secondary air is moved by the fan group
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.MoverGroup_SpeedControlled_y\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.MoverGroup_SpeedControlled_y</a>
-and a pressure drop component represents the pressure drop of the
-miscellaneous air-side components.
+and a pressure drop component represents the pressure drop of
+miscellaneous air-side components, such as inlet filters and moisture eliminators.
 The ambient air conditions are obtained from the weather bus <code>weaBus</code>.
 </p>
 <h4>Controls</h4>
@@ -266,7 +267,7 @@ primary fluid flow.
 A diagram for this model is shown below:
 </p>
 <p align=\"center\">
-<img alt=\"image\" src=\"modelica://Buildings/Resources/Images/Fluid/Humidifiers/EvaporativeCoolers/IndirectDryEvaporativeCooler.svg\"/>
+<img alt=\"image\" src=\"modelica://Buildings/Resources/Images/Fluid/Humidifiers/EvaporativeCoolers/IndirectDry.svg\"/>
 </p>
 </html>", revisions="<html>
 <ul>
@@ -290,69 +291,124 @@ First implementation.
 </li>
 </ul>
 </html>"),
-Icon(coordinateSystem(extent={{-100,-100},{100,100}}),
-     graphics={Rectangle(lineColor = {0, 0, 255}, fillColor = {95, 95, 95}, pattern = LinePattern.None,
-            fillPattern = FillPattern.Solid, extent={{-70,60},{70,-60}}),
-  Rectangle(lineColor = {0, 0, 255}, pattern = LinePattern.None,
-            fillPattern = FillPattern.Solid, extent={{-102,5},{98,-4}}),
-  Polygon(lineColor = {255, 255, 255}, fillColor = {255, 255, 255},
-          fillPattern = FillPattern.Solid,
-          points={{42,42},{54,34},{54,34},{42,28},{42,30},{50,34},{50,34},{42,40},{42,42}}),
-  Rectangle(lineColor = {255, 255, 255}, fillColor = {255, 255, 255},
-            fillPattern = FillPattern.Solid, extent={{58,-54},{54,52}}),
-  Polygon(lineColor = {255, 255, 255}, fillColor = {255, 255, 255},
-          fillPattern = FillPattern.Solid,
-          points={{42,10},{54,2},{54,2},{42,-4},{42,-2},{50,2},{50,2},{42,8},{42,10}}),
-  Polygon(lineColor = {255, 255, 255}, fillColor = {255, 255, 255},
-          fillPattern = FillPattern.Solid,
-          points={{42,-26},{54,-34},{54,-34},{42,-40},{42,-38},{50,-34},{50,-34},{42,-28},{42,-26}}),
-  Rectangle(lineColor = {0, 0, 255}, fillColor = {0, 62, 0}, pattern = LinePattern.None,
-            fillPattern = FillPattern.Solid, extent={{-70,68},{70,-66}}),
-  Rectangle(extent={{10,40},{20,-40}},
-          fillColor={95,95,95},
-          fillPattern=FillPattern.Solid,
-          pattern=LinePattern.None),
-  Rectangle(extent={{20,40},{30,-40}},
-          fillColor={0,127,0},
-          fillPattern=FillPattern.Solid,
-          pattern=LinePattern.None,
-          lineColor={0,0,0}),
-  Rectangle(extent={{30,40},{40,-40}},
-          fillColor={95,95,95},
-          fillPattern=FillPattern.Solid,
-          pattern=LinePattern.None),
-  Rectangle(extent={{40,40},{50,-40}},
-          fillColor={0,127,0},
-          fillPattern=FillPattern.Solid,
-          pattern=LinePattern.None,
-          lineColor={0,0,0}),
-  Rectangle(extent={{50,40},{60,-40}},
-          fillColor={95,95,95},
-          fillPattern=FillPattern.Solid,
-          pattern=LinePattern.None),
-  Rectangle(lineColor={255, 255, 255}, fillColor={255,236,32},
-            fillPattern=FillPattern.Solid, extent={{-20,52},{-60,56}}),
-  Rectangle(lineColor={255, 255, 255}, fillColor={255,236,32},
-            fillPattern=FillPattern.Solid, extent={{-56,-52},{-60,52}}),
-  Polygon(points={{-46,38},{-48,28},{-42,24},{-34,28},{-36,38},{-42,50},{-46,38}},
-          lineColor={0,255,255},
-          fillColor={0,255,255},
-          fillPattern=FillPattern.Solid,
-          smooth=Smooth.Bezier),
-  Polygon(points={{-46,2},{-48,-8},{-42,-12},{-34,-8},{-36,2},{-42,14},{-46,2}},
-          lineColor={0,255,255},
-          fillColor={0,255,255},
-          fillPattern=FillPattern.Solid,
-          smooth=Smooth.Bezier),
-  Polygon(points={{-46,-32},{-48,-42},{-42,-46},{-34,-42},{-36,-32},{-42,-20},{
-              -46,-32}},
-          lineColor={0,255,255},
-          fillColor={0,255,255},
-          fillPattern=FillPattern.Solid,
-          smooth=Smooth.Bezier),
-  Rectangle(lineColor={255, 255, 255}, fillColor={255,236,32},
-            fillPattern=FillPattern.Solid, extent={{-20,-56},{-60,-52}}),
-  Rectangle(lineColor={255, 255, 255}, fillColor={255,236,32},
-            fillPattern=FillPattern.Solid, extent={{-20,-52},{-24,52}})}),
+Icon(coordinateSystem(preserveAspectRatio=false,
+    extent={{-100,-100},{100,100}}, grid={2,2}), graphics={
+    Rectangle(
+      extent={{-100,100},{100,-100}},
+      lineColor={0,0,0},
+      fillColor={255,255,255},
+      fillPattern=FillPattern.Solid),
+    Text(
+      extent={{-100,140},{100,100}},
+      textColor={0,0,255},
+      textString="%name"),
+    Rectangle(
+      extent={{-75,-15},{-45,-50}},
+      lineColor={160,120,0},
+      fillColor={255,249,196},
+      fillPattern=FillPattern.CrossDiag),
+    Polygon(
+      points={{-64,-24},{-66,-31},{-60,-34},{-54,-31},{-56,-24},{-60,-17},{-64,-24}},
+      lineColor={28,108,200},
+      fillColor={28,108,200},
+      fillPattern=FillPattern.Solid,
+      smooth=Smooth.Bezier),
+    Polygon(
+      points={{-64,-39},{-66,-45},{-60,-48},{-54,-45},{-56,-39},{-60,-32},{-64,-39}},
+      lineColor={28,108,200},
+      fillColor={28,108,200},
+      fillPattern=FillPattern.Solid,
+      smooth=Smooth.Bezier),
+    Rectangle(
+      extent={{-80,-69},{-40,-81}},
+      lineColor={28,108,200},
+      fillColor={28,108,200},
+      pattern=LinePattern.None,
+      fillPattern=FillPattern.Solid),
+    Line(
+      points={{-83,-61},{-83,-85},{-37,-85},{-37,-61}},
+      color={95,95,95},
+      thickness=1),
+    Line(
+      points={{-80,-69},{-70,-66},{-60,-69},{-50,-66},{-40,-69}},
+      color={28,108,200},
+      thickness=1),
+    Line(
+      points={{-70,-69},{-70,-8},{-60,-8},{-60,-15}},
+      color={28,108,200},
+      thickness=1),
+    Ellipse(
+      extent={{-78,-48},{-62,-64}},
+      lineColor={0,0,0},
+      fillColor={255,255,255},
+      fillPattern=FillPattern.Solid),
+    Polygon(
+      points={{-75,-60},{-65,-60},{-70,-50},{-75,-60}},
+      lineColor={28,108,200},
+      fillColor={28,108,200},
+      fillPattern=FillPattern.Solid),
+    Line(
+      points={{-60,-15},{-60,-40},{5,-40},{5,-30}},
+      color={0,127,255},
+      thickness=1),
+    Polygon(
+      points={{0,-35},{10,-35},{5,-26},{0,-35}},
+      lineColor={0,127,255},
+      fillColor={0,127,255},
+      fillPattern=FillPattern.Solid),
+    Rectangle(
+      extent={{-25,30},{35,-30}},
+      lineColor={0,127,0},
+      fillColor={213,255,170},
+      fillPattern=FillPattern.Solid),
+    Line(points={{-20,25},{-20,-25}}, color={95,95,95}, thickness=1),
+    Line(points={{-10,25},{-10,-25}}, color={95,95,95}, thickness=1),
+    Line(points={{0,25},{0,-25}}, color={95,95,95}, thickness=1),
+    Line(points={{10,25},{10,-25}}, color={95,95,95}, thickness=1),
+    Line(points={{20,25},{20,-25}}, color={95,95,95}, thickness=1),
+    Line(points={{30,25},{30,-25}}, color={95,95,95}, thickness=1),
+    Rectangle(
+      extent={{-100,5},{-25,-5}},
+      lineColor={0,0,255},
+      fillColor={0,0,255},
+      pattern=LinePattern.None,
+      fillPattern=FillPattern.Solid),
+    Rectangle(
+      extent={{35,5},{100,-5}},
+      lineColor={255,0,0},
+      fillColor={255,0,0},
+      pattern=LinePattern.None,
+      fillPattern=FillPattern.Solid),
+    Line(points={{-25,0},{35,0}}, color={0,127,0}, thickness=1),
+    Line(points={{5,30},{5,48}}, color={0,127,255}, thickness=1),
+    Line(points={{35,30},{35,48}}, color={0,127,255}, thickness=1),
+    Polygon(
+      points={{0,40},{10,40},{5,49},{0,40}},
+      lineColor={0,127,255},
+      fillColor={0,127,255},
+      fillPattern=FillPattern.Solid),
+    Polygon(
+      points={{30,40},{40,40},{35,49},{30,40}},
+      lineColor={0,127,255},
+      fillColor={0,127,255},
+      fillPattern=FillPattern.Solid),
+    Ellipse(
+      extent={{-9,76},{19,48}},
+      lineColor={0,100,199},
+      lineThickness=0.5,
+      fillColor={255,255,255},
+      fillPattern=FillPattern.Solid),
+    Line(points={{5,62},{5,73}}, color={0,100,199}, thickness=0.5),
+    Line(points={{5,62},{-3,55}}, color={0,100,199}, thickness=0.5),
+    Line(points={{5,62},{13,55}}, color={0,100,199}, thickness=0.5),
+    Ellipse(
+      extent={{21,76},{51,48}},
+      lineColor={0,100,199},
+      lineThickness=0.5,
+      fillColor={255,255,255},
+      fillPattern=FillPattern.Solid),
+    Line(points={{36,62},{36,73}}, color={0,100,199}, thickness=0.5),
+    Line(points={{36,62},{28,55}}, color={0,100,199}, thickness=0.5),
+    Line(points={{36,62},{44,55}}, color={0,100,199}, thickness=0.5)}),
     Diagram(coordinateSystem(extent={{-100,-100},{240,100}})));
 end IndirectDry;

@@ -13,7 +13,7 @@ model IndirectWetAirToAir
     Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectWetAirToAir.Generic
     "Performance record for the indirect wet air-to-air evaporative cooler"
     annotation (choicesAllMatching=true,
-      Placement(transformation(extent={{180,80},{200,100}})));
+      Placement(transformation(extent={{-80,82},{-60,102}})));
 
   parameter Modelica.Units.SI.Height levTar(
     min=0,
@@ -24,53 +24,53 @@ model IndirectWetAirToAir
   Modelica.Fluid.Interfaces.FluidPort_a port_a(
     redeclare final package Medium=MediumA)
     "Primary air inlet"
-    annotation (Placement(transformation(extent={{-110,50},{-90,70}}),
+    annotation (Placement(transformation(extent={{-170,50},{-150,70}}),
       iconTransformation(extent={{-110,-10},{-90,10}})));
   Modelica.Fluid.Interfaces.FluidPort_b port_b(
     redeclare final package Medium=MediumA)
     "Primary air outlet"
-    annotation (Placement(transformation(extent={{230,50},{250,70}}),
+    annotation (Placement(transformation(extent={{150,50},{170,70}}),
       iconTransformation(extent={{90,-10},{110,10}})));
   Buildings.BoundaryConditions.WeatherData.Bus weaBus
     "Weather data for the secondary air boundary conditions"
-    annotation (Placement(transformation(extent={{-130,-30},{-90,10}}),
+    annotation (Placement(transformation(extent={{-190,-30},{-150,10}}),
       iconTransformation(extent={{-10,-110},{10,-90}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "True for wet operation with spray-water recirculation; false for dry operation"
-    annotation (Placement(transformation(extent={{-140,10},{-100,50}}),
-      iconTransformation(extent={{-120,20},{-80,60}})));
+    annotation (Placement(transformation(extent={{-200,80},{-160,120}}),
+      iconTransformation(extent={{-140,40},{-100,80}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput uFan(final unit="1")
     "Normalized fan speed"
-    annotation (Placement(transformation(extent={{-140,-120},{-100,-80}}),
-      iconTransformation(extent={{-120,-60},{-80,-20}})));
+    annotation (Placement(transformation(extent={{-200,-120},{-160,-80}}),
+      iconTransformation(extent={{-140,-80},{-100,-40}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput TDryBulSecOut(
     final unit="K", displayUnit="degC")
     "Calculated dry-bulb temperature of the secondary outlet air"
-    annotation (Placement(transformation(extent={{240,90},{260,110}}),
-      iconTransformation(extent={{80,70},{120,110}})));
+    annotation (Placement(transformation(extent={{160,-50},{180,-30}}),
+      iconTransformation(extent={{100,70},{140,110}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(
     final unit="kg/s")
     "Liquid-water mass flow rate evaporated into the secondary air"
-    annotation (Placement(transformation(extent={{240,60},{260,80}}),
-      iconTransformation(extent={{80,40},{120,80}})));
+    annotation (Placement(transformation(extent={{160,-80},{180,-60}}),
+      iconTransformation(extent={{100,40},{140,80}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput mBloDowWat_flow(
     final unit="kg/s")
     "Blowdown water mass flow rate"
-    annotation (Placement(transformation(extent={{240,30},{260,50}}),
-      iconTransformation(extent={{80,10},{120,50}})));
+    annotation (Placement(transformation(extent={{160,90},{180,110}}),
+      iconTransformation(extent={{100,10},{140,50}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput mMakUpWat_flow(
     final unit="kg/s")
     "Makeup-water mass flow rate"
-    annotation (Placement(transformation(extent={{240,0},{260,20}}),
-      iconTransformation(extent={{80,-20},{120,20}})));
+    annotation (Placement(transformation(extent={{160,-20},{180,0}}),
+      iconTransformation(extent={{100,-50},{140,-10}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput PRecPumGro(final unit="W")
     "Recirculation pump group total electrical power"
-    annotation (Placement(transformation(extent={{240,-30},{260,-10}}),
-      iconTransformation(extent={{80,-50},{120,-10}})));
+    annotation (Placement(transformation(extent={{160,10},{180,30}}),
+      iconTransformation(extent={{100,-80},{140,-40}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput PFanGro(final unit="W")
     "Fan group total electrical power"
-    annotation (Placement(transformation(extent={{240,-60},{260,-40}}),
-      iconTransformation(extent={{80,-80},{120,-40}})));
+    annotation (Placement(transformation(extent={{160,-110},{180,-90}}),
+      iconTransformation(extent={{100,-110},{140,-70}})));
 
 protected
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAirWithBasin
@@ -98,7 +98,7 @@ protected
       redeclare package MediumRecWat=MediumRecWat,
       perRecPum=perIndWetAirToAirEvaCoo.perRecPum)
     "Unfinned air-to-air wet coil with water basin and recirculation pumps"
-    annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
+    annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
 
   BaseClasses.MoverGroup_SpeedControlled_y fanGro(
     redeclare final package Medium=MediumA,
@@ -106,84 +106,167 @@ protected
     nMovers=perIndWetAirToAirEvaCoo.numFan,
     addPowerToMedium=true)
     "Secondary air fan group"
-    annotation (Placement(transformation(extent={{70,-70},{90,-50}})));
+    annotation (Placement(transformation(extent={{-20,-70},{0,-50}})));
 
   Buildings.Fluid.Sources.Outside sou(
     redeclare final package Medium=MediumA,
     final nPorts=1)
     "Outdoor source for secondary air"
-    annotation (Placement(transformation(origin={-50,-60},
+    annotation (Placement(transformation(origin={-130,-60},
       extent={{10,-10},{-10,10}}, rotation=180)));
   Buildings.Fluid.Sources.Outside sin(
     redeclare final package Medium=MediumA,
     final nPorts=1)
     "Outdoor sink for secondary air"
-    annotation (Placement(transformation(origin={150,-60},
+    annotation (Placement(transformation(origin={50,-60},
       extent={{10,-10},{-10,10}})));
 
 equation
   connect(port_a, wetCoiWitBas.port_a1)
-    annotation (Line(points={{-100,60},{-40,60},{-40,6},{-10,6}},
+    annotation (Line(points={{-160,60},{-120,60},{-120,6},{-80,6}},
       color={0,127,255}));
   connect(wetCoiWitBas.port_b1, port_b)
-    annotation (Line(points={{10,6},{40,6},{40,60},{240,60}},
+    annotation (Line(points={{-60,6},{-40,6},{-40,60},{160,60}},
       color={0,127,255}));
   connect(sou.ports[1], wetCoiWitBas.port_a2)
-    annotation (Line(points={{-40,-60},{-20,-60},{-20,-6},{-10,-6}},
+    annotation (Line(points={{-120,-60},{-100,-60},{-100,-6},{-80,-6}},
       color={0,127,255}));
   connect(wetCoiWitBas.port_b2, fanGro.port_a)
-    annotation (Line(points={{10,-6},{50,-6},{50,-60},{70,-60}},
+    annotation (Line(points={{-60,-6},{-40,-6},{-40,-60},{-20,-60}},
       color={0,127,255}));
   connect(fanGro.port_b, sin.ports[1])
-    annotation (Line(points={{90,-60},{140,-60}}, color={0,127,255}));
+    annotation (Line(points={{0,-60},{40,-60}},   color={0,127,255}));
   connect(weaBus, sou.weaBus) annotation (Line(
-      points={{-110,-10},{-70,-10},{-70,-60},{-60,-60},{-60,-59.8}},
+      points={{-170,-10},{-150,-10},{-150,-60},{-140,-60},{-140,-60.2}},
       color={255,204,51}, thickness=0.5));
   connect(weaBus, sin.weaBus) annotation (Line(
-      points={{-110,-10},{-80,-10},{-80,-30},{180,-30},{180,-60},{160,-60},
-        {160,-59.8}}, color={255,204,51}, thickness=0.5));
+      points={{-170,-10},{-150,-10},{-150,-30},{80,-30},{80,-60},{60,-60},{60,-59.8}},
+                      color={255,204,51}, thickness=0.5));
   connect(wetMod, wetCoiWitBas.wetMod)
-    annotation (Line(points={{-120,30},{-30,30},{-30,0},{-12,0}},
+    annotation (Line(points={{-180,100},{-100,100},{-100,0},{-82,0}},
       color={255,0,255}));
   connect(uFan, fanGro.y)
-    annotation (Line(points={{-120,-100},{80,-100},{80,-48}}, color={0,0,127}));
+    annotation (Line(points={{-180,-100},{-80,-100},{-80,-40},{-10,-40},{-10,-48}},
+                                                              color={0,0,127}));
   connect(wetCoiWitBas.TDryBulSecOut, TDryBulSecOut)
-    annotation (Line(points={{11,-3},{120,-3},{120,100},{250,100}},
+    annotation (Line(points={{-59,-3},{120,-3},{120,-40},{170,-40}},
       color={0,0,127}));
   connect(wetCoiWitBas.mEvaWat_flow, mEvaWat_flow)
-    annotation (Line(points={{11,-9},{110,-9},{110,70},{250,70}},
+    annotation (Line(points={{-59,-9},{100,-9},{100,-70},{170,-70}},
       color={0,0,127}));
   connect(wetCoiWitBas.mBloDowWat_flow, mBloDowWat_flow)
-    annotation (Line(points={{11,9},{130,9},{130,40},{250,40}},
+    annotation (Line(points={{-59,9},{-20,9},{-20,100},{170,100}},
       color={0,0,127}));
   connect(wetCoiWitBas.mMakUpWat_flow, mMakUpWat_flow)
-    annotation (Line(points={{11,0},{100,0},{100,10},{250,10}},
+    annotation (Line(points={{-59,0},{140,0},{140,-10},{170,-10}},
       color={0,0,127}));
   connect(wetCoiWitBas.PRecPumGro, PRecPumGro)
-    annotation (Line(points={{11,3},{140,3},{140,-20},{250,-20}},
+    annotation (Line(points={{-59,3},{0,3},{0,20},{170,20}},
       color={0,0,127}));
   connect(fanGro.P, PFanGro)
-    annotation (Line(points={{91,-51},{120,-51},{120,-50},{250,-50}},
+    annotation (Line(points={{1,-51},{18,-51},{18,-100},{170,-100}},
       color={0,0,127}));
 
   annotation (defaultComponentName="indWetEvaCoo",
-    Diagram(coordinateSystem(extent={{-100,-120},{250,120}})),
-    Icon(coordinateSystem(extent={{-100,-100},{100,100}}), graphics={
-      Rectangle(extent={{-80,70},{80,-70}}, lineColor={0,0,0},
-        fillColor={255,255,255}, fillPattern=FillPattern.Solid),
-      Rectangle(extent={{-20,50},{20,-50}}, lineColor={0,127,0},
-        fillColor={213,255,170}, fillPattern=FillPattern.Solid),
-      Line(points={{-70,30},{70,30}}, color={0,127,255}),
-      Line(points={{-70,-30},{70,-30}}, color={0,127,255}),
-      Polygon(points={{58,36},{74,30},{58,24},{58,36}},
-        lineColor={0,127,255}, fillColor={0,127,255},
+    Diagram(coordinateSystem(extent={{-160,-120},{160,120}}, grid={2,2})),
+    Icon(coordinateSystem(preserveAspectRatio=false,
+      extent={{-100,-100},{100,100}}, grid={2,2}), graphics={
+      Rectangle(
+        extent={{-100,100},{100,-100}},
+        lineColor={0,0,0},
+        fillColor={255,255,255},
         fillPattern=FillPattern.Solid),
-      Ellipse(extent={{-8,42},{8,26}}, lineColor={0,0,255},
-        fillColor={0,127,255}, fillPattern=FillPattern.Solid),
-      Ellipse(extent={{-8,-20},{8,-36}}, lineColor={0,0,255},
-        fillColor={0,127,255}, fillPattern=FillPattern.Solid),
-      Text(extent={{-100,140},{100,100}}, textColor={0,0,255},
-        textString="%name")}),
+      Text(
+        extent={{-100,140},{100,100}},
+        textColor={0,0,255},
+        textString="%name"),
+      Rectangle(
+        extent={{-45,48},{25,-45}},
+        lineColor={0,127,0},
+        fillColor={213,255,170},
+        fillPattern=FillPattern.Solid),
+      Line(
+        points={{-32,35},{12,35},{12,21},{-32,21},{-32,7},{12,7},{12,-7},
+          {-32,-7},{-32,-21},{12,-21},{12,-32},{-32,-32}},
+        color={95,95,95},
+        thickness=1),
+      Rectangle(
+        extent={{-100,5},{-45,-5}},
+        lineColor={0,0,255},
+        fillColor={0,0,255},
+        pattern=LinePattern.None,
+        fillPattern=FillPattern.Solid),
+      Rectangle(
+        extent={{25,5},{100,-5}},
+        lineColor={255,0,0},
+        fillColor={255,0,0},
+        pattern=LinePattern.None,
+        fillPattern=FillPattern.Solid),
+      Line(points={{-45,0},{25,0}}, color={0,127,0}, thickness=1),
+      Line(points={{-85,-35},{90,-35}}, color={0,127,255}, thickness=1),
+      Polygon(
+        points={{-78,-30},{-66,-35},{-78,-40},{-78,-30}},
+        lineColor={0,127,255},
+        fillColor={0,127,255},
+        fillPattern=FillPattern.Solid),
+      Rectangle(
+        extent={{-45,-65},{25,-82}},
+        lineColor={28,108,200},
+        fillColor={28,108,200},
+        pattern=LinePattern.None,
+        fillPattern=FillPattern.Solid),
+      Line(
+        points={{-50,-57},{-50,-87},{30,-87},{30,-57}},
+        color={95,95,95},
+        thickness=1),
+      Line(
+        points={{-45,-65},{-32,-61},{-19,-65},{-6,-61},{7,-65},{25,-61}},
+        color={28,108,200},
+        thickness=1),
+      Line(
+        points={{-30,-65},{-30,56},{-10,56},{-10,47}},
+        color={28,108,200},
+        thickness=1),
+      Ellipse(
+        extent={{-38,-47},{-22,-63}},
+        lineColor={0,0,0},
+        fillColor={255,255,255},
+        fillPattern=FillPattern.Solid),
+      Polygon(
+        points={{-35,-59},{-25,-59},{-30,-49},{-35,-59}},
+        lineColor={28,108,200},
+        fillColor={28,108,200},
+        fillPattern=FillPattern.Solid),
+      Line(points={{10,-45},{10,-65}}, color={28,108,200}, thickness=1),
+      Polygon(
+        points={{5,-59},{15,-59},{10,-67},{5,-59}},
+        lineColor={28,108,200},
+        fillColor={28,108,200},
+        fillPattern=FillPattern.Solid),
+      Polygon(
+        points={{2,52},{0,46},{5,43},{11,46},{9,52},{5,58},{2,52}},
+        lineColor={28,108,200},
+        fillColor={28,108,200},
+        fillPattern=FillPattern.Solid,
+        smooth=Smooth.Bezier),
+      Ellipse(
+        extent={{37,-22},{63,-48}},
+        lineColor={0,100,199},
+        lineThickness=0.5,
+        fillColor={255,255,255},
+        fillPattern=FillPattern.Solid),
+      Line(points={{50,-35},{50,-24}}, color={0,100,199}, thickness=0.5),
+      Line(points={{50,-35},{41,-42}}, color={0,100,199}, thickness=0.5),
+      Line(points={{50,-35},{59,-42}}, color={0,100,199}, thickness=0.5),
+      Ellipse(
+        extent={{65,-22},{91,-48}},
+        lineColor={0,100,199},
+        lineThickness=0.5,
+        fillColor={255,255,255},
+        fillPattern=FillPattern.Solid),
+      Line(points={{78,-35},{78,-24}}, color={0,100,199}, thickness=0.5),
+      Line(points={{78,-35},{69,-42}}, color={0,100,199}, thickness=0.5),
+      Line(points={{78,-35},{87,-42}}, color={0,100,199}, thickness=0.5)}),
     Documentation(info="<html>
 <p>
 Model of an indirect wet evaporative cooler for air-to-air heat exchange.
@@ -240,9 +323,12 @@ outlet state is not imposed on the secondary fluid stream. The generic data are
 engineering defaults and should be calibrated when equipment-specific data are
 available.
 </p>
+<p>
+A diagram for this model is shown below:
+</p>
 <p align=\"center\">
 <img alt=\"Indirect wet air-to-air evaporative cooler diagram\"
-src=\"modelica://Buildings/Resources/Images/Fluid/Humidifiers/EvaporativeCoolers/IndirectWetAirToAirEvaporativeCooler.svg\"/>
+src=\"modelica://Buildings/Resources/Images/Fluid/Humidifiers/EvaporativeCoolers/IndirectWetAirToAir.svg\"/>
 </p>
 </html>",
     revisions="<html>

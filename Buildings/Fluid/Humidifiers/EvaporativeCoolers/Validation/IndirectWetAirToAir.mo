@@ -26,7 +26,7 @@ model IndirectWetAirToAir
     redeclare final package Medium=MediumA,
     final m_flow=perIndWetAirToAirEvaCoo.m1_flow_nominal,
     final T=TPriIn,
-    final X={XPriIn, 1 - XPriIn},
+    final X={XPriIn,1 - XPriIn},
     final nPorts=1)
     "Prescribed primary air inlet conditions"
     annotation (Placement(transformation(extent={{-160,10},{-140,30}})));
