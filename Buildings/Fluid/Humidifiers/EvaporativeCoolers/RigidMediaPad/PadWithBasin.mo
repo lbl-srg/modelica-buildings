@@ -55,20 +55,21 @@ model PadWithBasin "Rigid media pad and sink for blowdown"
         transformation(extent={{100,-110},{140,-70}}), iconTransformation(
           extent={{100,-60},{140,-20}})));
 equation
-  connect(mEvaWat_flow, swiDryWetMod.y) annotation (Line(points={{120,70},{90,70},
-          {90,-30},{82,-30}}, color={0,0,127}));
   connect(watBas.mMakUpWat_flow, mMakUpWat_flow) annotation (Line(points={{22,-116},{80,
           -116},{80,-130},{120,-130}}, color={0,0,127}));
-  connect(swiDryWetMod.y, watBas.mEvaWat_flow) annotation (Line(points={{82,-30},
-          {90,-30},{90,-80},{-20,-80},{-20,-104},{-2,-104}}, color={0,0,127}));
-  connect(wetMod, swiDryWetMod.u2) annotation (Line(points={{-120,-60},{-60,-60},
-          {-60,-30},{58,-30}}, color={255,0,255}));
   connect(wetMod, watBas.wetMod) annotation (Line(points={{-120,-60},{-80,-60},
           {-80,-116},{-2,-116}}, color={255,0,255}));
-  connect(watBas.mBloDowWat_flow, mBloDowWat_flow) annotation (Line(points={{22,
-          -104},{60,-104},{60,-50},{120,-50}}, color={0,0,127}));
+  connect(watBas.mBloDowWat_flow, mBloDowWat_flow) annotation (Line(points={{22,-104},
+          {72,-104},{72,-50},{120,-50}},       color={0,0,127}));
   connect(watBas.PRecPumGro, PRecPumGro) annotation (Line(points={{22,-110},{80,
           -110},{80,-90},{120,-90}}, color={0,0,127}));
+  connect(rigMedPadCal.mEvaWat_flow, mEvaWat_flow) annotation (Line(points={{42,
+          45},{92,45},{92,70},{120,70}}, color={0,0,127}));
+  connect(rigMedPadCal.mEvaWat_flow, watBas.mEvaWat_flow) annotation (Line(
+        points={{42,45},{60,45},{60,-80},{-20,-80},{-20,-104},{-2,-104}}, color
+        ={0,0,127}));
+  connect(wetMod, rigMedPadCal.wetMod) annotation (Line(points={{-120,-60},{-70,
+          -60},{-70,58},{18,58}}, color={255,0,255}));
   annotation (defaultComponentName="padWitBas",
     Icon(coordinateSystem(preserveAspectRatio=false,
       extent={{-100,-100},{100,100}}, grid={2,2}),

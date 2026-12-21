@@ -24,36 +24,40 @@ block RigidMediaPadCalculation
     displayUnit="degC")
     "Dry bulb temperature of the outlet air";
 
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
+    "True: the system is operating in the wet mode; false: the system is operating in the dry mode"
+    annotation (Placement(transformation(origin={-120,80}, extent={{-20,-20},{20,20}}),
+      iconTransformation(origin={-120,80},  extent={{-20,-20},{20,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput m_flow(
     final unit="kg/s",
     final quantity="MassFlowRate")
     "Mass flow rate"
-    annotation (Placement(transformation(origin={-120,-20},extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={-120,-20}, extent={{-20,-20},{20,20}})));
+    annotation (Placement(transformation(origin={-120,-40},extent={{-20,-20},{20,20}}),
+      iconTransformation(origin={-120,-40}, extent={{-20,-20},{20,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TDryBulIn(
     final unit="K",
     displayUnit="degC",
     final quantity="ThermodynamicTemperature")
     "Dry bulb temperature of the inlet air"
-    annotation (Placement(transformation(origin={-120,60},extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={-120,20}, extent={{-20,-20},{20,20}})));
+    annotation (Placement(transformation(origin={-120,40},extent={{-20,-20},{20,20}}),
+      iconTransformation(origin={-120,0},  extent={{-20,-20},{20,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TWetBulIn(
     final unit="K",
     displayUnit="degC",
     final quantity="ThermodynamicTemperature")
     "Wet bulb temperature of the inlet air"
-    annotation (Placement(transformation(origin={-120,20}, extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={-120,60}, extent={{-20,-20},{20,20}})));
+    annotation (Placement(transformation(origin={-120,0},  extent={{-20,-20},{20,20}}),
+      iconTransformation(origin={-120,40}, extent={{-20,-20},{20,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput p(
     final unit="Pa",
     final quantity="Pressure")
     "Inlet air pressure"
-    annotation (Placement(transformation(origin={-120,-60},extent={{-20,-20},{20,20}}),
-      iconTransformation(origin={-120,-60}, extent={{-20,-20},{20,20}})));
-  Buildings.Controls.OBC.CDL.Interfaces.RealOutput dmWat_flow(
+    annotation (Placement(transformation(origin={-120,-80},extent={{-20,-20},{20,20}}),
+      iconTransformation(origin={-120,-80}, extent={{-20,-20},{20,20}})));
+  Buildings.Controls.OBC.CDL.Interfaces.RealOutput mEvaWat_flow(
     final unit="kg/s",
     final quantity="MassFlowRate")
-    "Water vapor mass flow rate difference between inlet and outlet"
+    "Water vapor mass flow rate that is evaporated into the air"
     annotation (Placement(transformation(origin={120,-50},
       extent={{-20,-20},{20,20}}), iconTransformation(origin={120,-50},
       extent={{-20,-20},{20,20}})));
@@ -89,11 +93,11 @@ equation
   TWetBulIn = XWOut.TWetBul;
   p = XWOut.p;
   TDryBulOut = XWOut.TDryBul;
-  dmWat_flow = (XWOut.X_w - XWIn.X_w)*m_flow;
+  mEvaWat_flow = if wetMod then (XWOut.X_w - XWIn.X_w)*m_flow else 0;
 
 annotation (defaultComponentName="rigMedPadCal",
   Icon(graphics={
-  Text(extent={{-152,144},{148,104}}, textString="%name", textColor={0,0,255}),
+  Text(extent={{-152,124},{148,84}},  textString="%name", textColor={0,0,255}),
   Rectangle(extent={{-100,100},{100,-100}}, lineColor={0,0,0},
      fillColor={255,255,255}, fillPattern=FillPattern.Solid),
   Line(
@@ -161,7 +165,7 @@ annotation (defaultComponentName="rigMedPadCal",
     textString="eta"),
   Text(extent={{38,-40},{98,-60}},
     textColor={0,0,127},
-    textString="dmWat_flow")}),
+    textString="mEvaWat_flow")}),
 
     Documentation(info="<html>
 <p>
@@ -197,9 +201,15 @@ where <code>TDryBulIn</code> is the inlet air drybulb temperature and
 </p>
 <p>
 The humidity ratio difference between the inlet and outlet air is used to calculate
-the added mass of water vapor <code>dmWat_flow</code>, with the humidity ratios
+the added mass of water vapor <code>mEvaWat_flow</code>, with the humidity ratios
 being determined from psychrometric relationships, while assuming the outlet air
 wetbulb temperature is the same as inlet air wetbulb temperature.
+</p>
+<p>
+The boolean input <code>wetMod</code> specifies whether the system operates
+in the wet mode. If <code>wetMod = true</code>, <code>mEvaWat_flow</code> is
+calculated as described above. If <code>wetMod = false</code>, no water
+evaporates and <code>mEvaWat_flow = 0</code>.
 </p>
 <p>
 This block also enforces the saturation efficiency value <code>eta</code> to be
@@ -207,6 +217,11 @@ between <i>0</i> and <i>1</i>.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 20, 2026, by Weiping Huang:<br/>
+Added the boolean input <code>wetMod</code> to set the water evaporation rate
+to zero in the dry mode.
+</li>
 <li>
 June 26, 2026, by Weiping Huang:<br/>
 Replaced the EnergyPlus equation with a Modelica data record.

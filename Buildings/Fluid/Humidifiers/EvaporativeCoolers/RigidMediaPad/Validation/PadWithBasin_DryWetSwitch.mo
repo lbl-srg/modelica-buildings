@@ -42,7 +42,7 @@ model PadWithBasin_DryWetSwitch
     period=86400,
     shift=0)
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
-    annotation (Placement(transformation(extent={{-110,40},{-90,60}})));
+    annotation (Placement(transformation(extent={{-120,40},{-100,60}})));
   Buildings.BoundaryConditions.WeatherData.ReaderTMY3 weaDat(
     filNam=ModelicaServices.ExternalReferences.loadResource("modelica://Buildings/Resources/weatherdata/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.mos"))
     "Weather data"
@@ -87,7 +87,7 @@ equation
   connect(senMasFraIn.port_b, padWitBas.port_a)
     annotation (Line(points={{-10,0},{10,0}}, color={0,127,255}));
   connect(wetMod.y, padWitBas.wetMod)
-    annotation (Line(points={{-88,50},{0,50},{0,6},{8,6}}, color={255,0,255}));
+    annotation (Line(points={{-98,50},{0,50},{0,6},{8,6}}, color={255,0,255}));
   connect(weaDat.weaBus, sou.weaBus)
     annotation (Line(points={{-130,0},{-120,0},{-120,0.2},{-110,0.2}},
       color={255,204,51}, thickness=0.5));

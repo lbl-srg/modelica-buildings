@@ -51,33 +51,25 @@ protected
     redeclare package Medium = Medium)
     "Calculate wet bulb temperature from inlet medium state"
     annotation (Placement(transformation(extent={{-20,70},{0,90}})));
-  Buildings.Controls.OBC.CDL.Reals.Switch swiDryWetMod
-    "Switch between the dry and wet modes"
-    annotation (Placement(transformation(extent={{60,-40},{80,-20}})));
-  Buildings.Controls.OBC.CDL.Reals.Sources.Constant zerWatFlo(k=0)
-    "Zero water flow"
-    annotation (Placement(transformation(extent={{0,-60},{20,-40}})));
 equation
   connect(TDryBul.y, rigMedPadCal.TDryBulIn) annotation (Line(points={{-39,90},
-          {-30,90},{-30,52},{18,52}}, color={0,0,127}));
+          {-30,90},{-30,50},{18,50}}, color={0,0,127}));
   connect(TDryBul.y, wetBul.TDryBul)
     annotation (Line(points={{-39,90},{-30,90},{-30,88},{-21,88}}, color={0,0,127}));
-  connect(wetBul.TWetBul, rigMedPadCal.TWetBulIn) annotation (Line(points={{1,
-          80},{10,80},{10,56},{18,56}}, color={0,0,127}));
+  connect(wetBul.TWetBul, rigMedPadCal.TWetBulIn) annotation (Line(points={{1,80},{
+          10,80},{10,54},{18,54}},      color={0,0,127}));
   connect(XInl.y, wetBul.Xi)
     annotation (Line(points={{-79,80},{-21,80}}, color={0,0,127}));
-  connect(pInl.y, rigMedPadCal.p) annotation (Line(points={{-79,60},{-60,60},{-60,
-          44},{18,44}}, color={0,0,127}));
+  connect(pInl.y, rigMedPadCal.p) annotation (Line(points={{-79,60},{-60,60},{
+          -60,42},{18,42}},
+                        color={0,0,127}));
   connect(masflo.y, rigMedPadCal.m_flow) annotation (Line(points={{-79,30},{0,
-          30},{0,48},{18,48}}, color={0,0,127}));
-  connect(rigMedPadCal.dmWat_flow, swiDryWetMod.u1) annotation (Line(points={{
-          42,45},{50,45},{50,-22},{58,-22}}, color={0,0,127}));
-  connect(swiDryWetMod.y, vol.mWat_flow) annotation (Line(points={{82,-30},{90,
-          -30},{90,-80},{-20,-80},{-20,-18},{-11,-18}}, color={0,0,127}));
-  connect(zerWatFlo.y, swiDryWetMod.u3) annotation (Line(points={{22,-50},{40,-50},
-          {40,-38},{58,-38}}, color={0,0,127}));
+          30},{0,46},{18,46}}, color={0,0,127}));
   connect(pInl.y, wetBul.p)
     annotation (Line(points={{-79,60},{-60,60},{-60,72},{-21,72}}, color={0,0,127}));
+  connect(rigMedPadCal.mEvaWat_flow, vol.mWat_flow) annotation (Line(points={{
+          42,45},{60,45},{60,-40},{-20,-40},{-20,-18},{-11,-18}}, color={0,0,
+          127}));
 annotation (defaultComponentName="rigMedPad",
   Icon(coordinateSystem(preserveAspectRatio=false,
     extent={{-100,-100},{100,100}}, grid={2,2}),
@@ -153,13 +145,13 @@ Model for a rigid media pad of an evaporative cooler.
 This model describes a rigid media pad, which cools down the
 airstream by adiabatically increasing the humidity mass fraction of the air. The
 mass of water vapor added to the air is reported by the output signal
-<code>dmWat_flow</code>.
+<code>mEvaWat_flow</code>.
 </p>
 <p>
 This model can operate in a wet and a dry mode. In the wet mode, water is
 distributed over the rigid media pad and a part of it evaporates into the
 airstream. In the dry mode, no water is distributed over the rigid media pad,
-no water vapor is added to the air, and thus <code>dmWat_flow = 0</code>.
+no water vapor is added to the air, and thus <code>mEvaWat_flow = 0</code>.
 The switch between the wet and the dry mode is provided by the models that
 extend this partial model. For example,
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin\">
