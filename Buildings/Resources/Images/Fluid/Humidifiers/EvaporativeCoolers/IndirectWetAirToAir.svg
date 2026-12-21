@@ -6,7 +6,7 @@
    version="1.1"
    id="svg-root"
    sodipodi:docname="IndirectWetAirToAir.svg"
-   inkscape:version="1.4.4"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -15,10 +15,26 @@
      id="namedview"
      pagecolor="#ffffff"
      inkscape:pageopacity="0.0"
-     inkscape:current-layer="layer-diagram" />
-  <title id="title">Indirect wet air-to-air evaporative cooler</title>
-  <desc id="description">Primary air passes through an unfinned wet-coil heat exchanger. Outdoor secondary air passes over its wetted exterior and is exhausted by a parallel fan group. Water is recirculated from a basin with make-up water and blowdown.</desc>
-  <defs id="defs">
+     inkscape:current-layer="layer-diagram"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.90823529"
+     inkscape:cx="599.51425"
+     inkscape:cy="425"
+     inkscape:window-width="1920"
+     inkscape:window-height="1076"
+     inkscape:window-x="-12"
+     inkscape:window-y="-12"
+     inkscape:window-maximized="1" />
+  <title
+     id="title">Indirect wet air-to-air evaporative cooler</title>
+  <desc
+     id="description">Primary air passes through an unfinned wet-coil heat exchanger. Outdoor secondary air passes over its wetted exterior and is exhausted by a parallel fan group. Water is recirculated from a basin with make-up water and blowdown.</desc>
+  <defs
+     id="defs">
     <marker
        id="primaryArrow"
        viewBox="0 0 10 10"
@@ -27,7 +43,10 @@
        markerWidth="7"
        markerHeight="7"
        orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333333" />
+      <path
+         d="M 0 0 L 10 5 L 0 10 z"
+         fill="#333333"
+         id="path1" />
     </marker>
     <marker
        id="secondaryArrow"
@@ -37,7 +56,10 @@
        markerWidth="7"
        markerHeight="7"
        orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0077b6" />
+      <path
+         d="M 0 0 L 10 5 L 0 10 z"
+         fill="#0077b6"
+         id="path2" />
     </marker>
     <marker
        id="waterArrow"
@@ -47,7 +69,10 @@
        markerWidth="7"
        markerHeight="7"
        orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#008b8b" />
+      <path
+         d="M 0 0 L 10 5 L 0 10 z"
+         fill="#008b8b"
+         id="path3" />
     </marker>
   </defs>
   <g
@@ -57,15 +82,6 @@
      stroke="#333333"
      fill="none"
      font-family="Arial,Helvetica,sans-serif">
-    <text
-       id="diagram-title"
-       x="600"
-       y="38"
-       text-anchor="middle"
-       font-size="28"
-       font-weight="bold"
-       fill="#222222"
-       stroke="none">Indirect wet air-to-air evaporative cooler</text>
     <rect
        id="casing"
        x="250"
@@ -79,40 +95,168 @@
        stroke="#0077b6"
        stroke-width="3"
        marker-end="url(#secondaryArrow)">
-      <polyline id="secondary-path-left" points="430,560 430,300 475,198" />
-      <polyline id="secondary-path-right" points="770,560 770,300 725,198" />
-      <line id="secondary-inlet-arrow-left" x1="430" y1="562" x2="430" y2="520" />
-      <line id="secondary-inlet-arrow-right" x1="770" y1="562" x2="770" y2="520" />
-      <line id="secondary-discharge-left" x1="475" y1="100" x2="475" y2="58" />
-      <line id="secondary-discharge-right" x1="725" y1="100" x2="725" y2="58" />
+      <polyline
+         id="secondary-path-left"
+         points="430,560 430,300 475,198" />
+      <polyline
+         id="secondary-path-right"
+         points="770,560 770,300 725,198" />
+      <line
+         id="secondary-inlet-arrow-left"
+         x1="430"
+         y1="562"
+         x2="430"
+         y2="520" />
+      <line
+         id="secondary-inlet-arrow-right"
+         x1="770"
+         y1="562"
+         x2="770"
+         y2="520" />
+      <line
+         id="secondary-discharge-left"
+         x1="475"
+         y1="100"
+         x2="475"
+         y2="58" />
+      <line
+         id="secondary-discharge-right"
+         x1="725"
+         y1="100"
+         x2="725"
+         y2="58" />
     </g>
     <!-- Two parallel fans exhaust the secondary air to outdoors. -->
-    <g id="fans" stroke-width="3">
-      <g id="fan-left">
-        <circle cx="475" cy="150" r="48" fill="#ffffff" />
-        <line x1="475" y1="150" x2="475" y2="116" />
-        <line x1="475" y1="150" x2="448" y2="168" />
-        <line x1="475" y1="150" x2="502" y2="168" />
-        <circle cx="475" cy="150" r="8" fill="#ffffff" />
+    <g
+       id="fans"
+       stroke-width="3">
+      <g
+         id="fan-left">
+        <circle
+           cx="475"
+           cy="150"
+           r="48"
+           fill="#ffffff"
+           id="circle3" />
+        <line
+           x1="475"
+           y1="150"
+           x2="475"
+           y2="116"
+           id="line3" />
+        <line
+           x1="475"
+           y1="150"
+           x2="448"
+           y2="168"
+           id="line4" />
+        <line
+           x1="475"
+           y1="150"
+           x2="502"
+           y2="168"
+           id="line5" />
+        <circle
+           cx="475"
+           cy="150"
+           r="8"
+           fill="#ffffff"
+           id="circle5" />
       </g>
-      <g id="fan-right">
-        <circle cx="725" cy="150" r="48" fill="#ffffff" />
-        <line x1="725" y1="150" x2="725" y2="116" />
-        <line x1="725" y1="150" x2="698" y2="168" />
-        <line x1="725" y1="150" x2="752" y2="168" />
-        <circle cx="725" cy="150" r="8" fill="#ffffff" />
+      <g
+         id="fan-right">
+        <circle
+           cx="725"
+           cy="150"
+           r="48"
+           fill="#ffffff"
+           id="circle6" />
+        <line
+           x1="725"
+           y1="150"
+           x2="725"
+           y2="116"
+           id="line6" />
+        <line
+           x1="725"
+           y1="150"
+           x2="698"
+           y2="168"
+           id="line7" />
+        <line
+           x1="725"
+           y1="150"
+           x2="752"
+           y2="168"
+           id="line8" />
+        <circle
+           cx="725"
+           cy="150"
+           r="8"
+           fill="#ffffff"
+           id="circle8" />
       </g>
     </g>
     <!-- Unfinned tube bank: primary air inside the tubes, wet secondary air outside. -->
-    <g id="wet-coil" stroke="#333333">
-      <rect id="coil-frame" x="385" y="300" width="430" height="240" stroke-width="2.5" />
-      <line x1="410" y1="325" x2="410" y2="510" stroke-width="10" />
-      <line x1="790" y1="325" x2="790" y2="510" stroke-width="10" />
-      <line x1="410" y1="340" x2="790" y2="340" stroke-width="8" />
-      <line x1="410" y1="375" x2="790" y2="375" stroke-width="8" />
-      <line x1="410" y1="410" x2="790" y2="410" stroke-width="8" />
-      <line x1="410" y1="445" x2="790" y2="445" stroke-width="8" />
-      <line x1="410" y1="480" x2="790" y2="480" stroke-width="8" />
+    <g
+       id="wet-coil"
+       stroke="#333333">
+      <rect
+         id="coil-frame"
+         x="385"
+         y="300"
+         width="430"
+         height="240"
+         stroke-width="2.5" />
+      <line
+         x1="410"
+         y1="325"
+         x2="410"
+         y2="510"
+         stroke-width="10"
+         id="line9" />
+      <line
+         x1="790"
+         y1="325"
+         x2="790"
+         y2="510"
+         stroke-width="10"
+         id="line10" />
+      <line
+         x1="410"
+         y1="340"
+         x2="790"
+         y2="340"
+         stroke-width="8"
+         id="line11" />
+      <line
+         x1="410"
+         y1="375"
+         x2="790"
+         y2="375"
+         stroke-width="8"
+         id="line12" />
+      <line
+         x1="410"
+         y1="410"
+         x2="790"
+         y2="410"
+         stroke-width="8"
+         id="line13" />
+      <line
+         x1="410"
+         y1="445"
+         x2="790"
+         y2="445"
+         stroke-width="8"
+         id="line14" />
+      <line
+         x1="410"
+         y1="480"
+         x2="790"
+         y2="480"
+         stroke-width="8"
+         id="line15" />
     </g>
     <g
        id="primary-air-path"
@@ -120,22 +264,79 @@
        stroke-width="3"
        stroke-dasharray="24 4"
        marker-end="url(#primaryArrow)">
-      <line id="primary-inlet" x1="60" y1="410" x2="410" y2="410" />
-      <line id="primary-outlet" x1="790" y1="410" x2="1140" y2="410" />
+      <line
+         id="primary-inlet"
+         x1="60"
+         y1="410"
+         x2="410"
+         y2="410" />
+      <line
+         id="primary-outlet"
+         x1="790"
+         y1="410"
+         x2="1140"
+         y2="410" />
     </g>
     <!-- Recirculated water is sprayed over the secondary side of the coil. -->
-    <g id="water-distribution" stroke="#008b8b" stroke-width="3">
-      <line id="spray-header" x1="410" y1="275" x2="790" y2="275" stroke-width="5" />
-      <line x1="460" y1="275" x2="460" y2="294" marker-end="url(#waterArrow)" />
-      <line x1="600" y1="275" x2="600" y2="294" marker-end="url(#waterArrow)" />
-      <line x1="740" y1="275" x2="740" y2="294" marker-end="url(#waterArrow)" />
-      <path d="M 490 548 C 480 562 482 570 490 570 C 498 570 500 562 490 548 Z" fill="#008b8b" stroke="none" />
-      <path d="M 600 548 C 590 562 592 570 600 570 C 608 570 610 562 600 548 Z" fill="#008b8b" stroke="none" />
-      <path d="M 710 548 C 700 562 702 570 710 570 C 718 570 720 562 710 548 Z" fill="#008b8b" stroke="none" />
+    <g
+       id="water-distribution"
+       stroke="#008b8b"
+       stroke-width="3">
+      <line
+         id="spray-header"
+         x1="410"
+         y1="275"
+         x2="790"
+         y2="275"
+         stroke-width="5" />
+      <line
+         x1="460"
+         y1="275"
+         x2="460"
+         y2="294"
+         marker-end="url(#waterArrow)"
+         id="line16" />
+      <line
+         x1="600"
+         y1="275"
+         x2="600"
+         y2="294"
+         marker-end="url(#waterArrow)"
+         id="line17" />
+      <line
+         x1="740"
+         y1="275"
+         x2="740"
+         y2="294"
+         marker-end="url(#waterArrow)"
+         id="line18" />
+      <path
+         d="M 490 548 C 480 562 482 570 490 570 C 498 570 500 562 490 548 Z"
+         fill="#008b8b"
+         stroke="none"
+         id="path18" />
+      <path
+         d="M 600 548 C 590 562 592 570 600 570 C 608 570 610 562 600 548 Z"
+         fill="#008b8b"
+         stroke="none"
+         id="path19" />
+      <path
+         d="M 710 548 C 700 562 702 570 710 570 C 718 570 720 562 710 548 Z"
+         fill="#008b8b"
+         stroke="none"
+         id="path20" />
     </g>
     <!-- Basin, recirculation pump, make-up water, and blowdown. -->
-    <g id="water-basin">
-      <rect x="390" y="640" width="430" height="29" fill="#d9f3f0" stroke="none" />
+    <g
+       id="water-basin">
+      <rect
+         x="390"
+         y="640"
+         width="430"
+         height="29"
+         fill="#d9f3f0"
+         stroke="none"
+         id="rect20" />
       <path
          id="basin-outline"
          d="M 380 600 V 675 H 830 V 600"
@@ -147,8 +348,16 @@
          stroke="#008b8b"
          stroke-width="2.5" />
     </g>
-    <g id="water-recirculation" stroke="#008b8b" stroke-width="3">
-      <line id="pump-suction" x1="380" y1="640" x2="240" y2="640" />
+    <g
+       id="water-recirculation"
+       stroke="#008b8b"
+       stroke-width="3">
+      <line
+         id="pump-suction"
+         x1="380"
+         y1="640"
+         x2="240"
+         y2="640" />
       <polyline
          id="pump-discharge"
          points="210,610 210,275 410,275"
@@ -160,9 +369,16 @@
          r="30"
          fill="#ffffff"
          stroke="#333333" />
-      <path d="M 198 650 L 222 650 L 210 622 Z" fill="#008b8b" stroke="none" />
+      <path
+         d="M 198 650 L 222 650 L 210 622 Z"
+         fill="#008b8b"
+         stroke="none"
+         id="path21" />
     </g>
-    <g id="basin-water-exchanges" stroke="#008b8b" stroke-width="3">
+    <g
+       id="basin-water-exchanges"
+       stroke="#008b8b"
+       stroke-width="3">
       <line
          id="makeup-water"
          x1="470"
@@ -179,28 +395,87 @@
          marker-end="url(#waterArrow)" />
     </g>
     <!-- Equipment and flow labels. -->
-    <g id="labels" fill="#222222" stroke="none" font-size="20">
-      <text x="60" y="260">
-        <tspan x="60" dy="0">unfinned air-to-air</tspan>
-        <tspan x="60" dy="25">wet coil</tspan>
-      </text>
-      <text x="40" y="370" font-size="19">hot primary air in</text>
-      <text x="825" y="370">cooled primary air out</text>
-      <text x="425" y="222" text-anchor="middle">fan</text>
-      <text x="775" y="222" text-anchor="middle">fan</text>
-      <text x="790" y="112" font-size="17">secondary air to outdoors</text>
-      <text x="840" y="540">
-        <tspan x="840" dy="0">outdoor secondary air</tspan>
-        <tspan x="840" dy="25">in</tspan>
-      </text>
-      <text x="815" y="266" font-size="17" fill="#008b8b">water spray</text>
-      <text x="60" y="704">
-        <tspan x="60" dy="0">recirculation</tspan>
-        <tspan x="60" dy="23">pump group</tspan>
-      </text>
-      <text x="635" y="715" text-anchor="middle">water basin with level control</text>
-      <text x="490" y="790" fill="#008b8b">make-up water</text>
-      <text x="1035" y="630" text-anchor="middle" fill="#008b8b">blowdown</text>
+    <g
+       id="labels"
+       fill="#222222"
+       stroke="none"
+       font-size="20">
+      <text
+         x="60"
+         y="260"
+         id="text22"><tspan
+           x="60"
+           dy="0"
+           id="tspan21">unfinned air-to-air</tspan><tspan
+           x="60"
+           dy="25"
+           id="tspan22">wet coil</tspan></text>
+      <text
+         x="40"
+         y="370"
+         font-size="19"
+         id="text23">hot primary air in</text>
+      <text
+         x="825"
+         y="370"
+         id="text24">cooled primary air out</text>
+      <text
+         x="425"
+         y="222"
+         text-anchor="middle"
+         id="text25">fan</text>
+      <text
+         x="775"
+         y="222"
+         text-anchor="middle"
+         id="text26">fan</text>
+      <text
+         x="790"
+         y="112"
+         font-size="17"
+         id="text27">secondary air to outdoors</text>
+      <text
+         x="840"
+         y="540"
+         id="text28"><tspan
+           x="840"
+           dy="0"
+           id="tspan27">outdoor secondary air</tspan><tspan
+           x="840"
+           dy="25"
+           id="tspan28">in</tspan></text>
+      <text
+         x="815"
+         y="266"
+         font-size="17"
+         fill="#008b8b"
+         id="text29">water spray</text>
+      <text
+         x="60"
+         y="704"
+         id="text30"><tspan
+           x="60"
+           dy="0"
+           id="tspan29">recirculation</tspan><tspan
+           x="60"
+           dy="23"
+           id="tspan30">pump group</tspan></text>
+      <text
+         x="635"
+         y="715"
+         text-anchor="middle"
+         id="text31">water basin with level control</text>
+      <text
+         x="490"
+         y="790"
+         fill="#008b8b"
+         id="text32">make-up water</text>
+      <text
+         x="1035"
+         y="630"
+         text-anchor="middle"
+         fill="#008b8b"
+         id="text33">blowdown</text>
       <text
          id="diagram-note"
          x="600"

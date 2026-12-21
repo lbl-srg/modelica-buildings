@@ -304,10 +304,6 @@ Icon(coordinateSystem(preserveAspectRatio=false,
       lineColor={0,0,0},
       fillColor={255,255,255},
       fillPattern=FillPattern.Solid),
-    Text(
-      extent={{-100,140},{100,100}},
-      textColor={0,0,255},
-      textString="%name"),
     Rectangle(
       extent={{-42,70},{42,-66}},
       lineColor={0,127,0},

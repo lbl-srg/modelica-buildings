@@ -81,10 +81,6 @@ equation
         lineColor={0,0,0},
         fillColor={255,255,255},
         fillPattern=FillPattern.Solid),
-      Text(
-        extent={{-100,140},{100,100}},
-        textColor={0,0,255},
-        textString="%name"),
       Rectangle(
         extent={{-40,70},{40,-10}},
         lineColor={0,127,0},
@@ -164,8 +160,7 @@ equation
         lineColor={28,108,200},
         fillColor={28,108,200},
         fillPattern=FillPattern.Solid,
-        smooth=Smooth.Bezier)}),
-                                 Diagram(
+        smooth=Smooth.Bezier)}), Diagram(
     coordinateSystem(preserveAspectRatio=false,
     grid={2,2},
         extent={{-100,-100},{100,180}})),
