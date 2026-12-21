@@ -13,8 +13,8 @@ record SmallScale_Configuration
       dBor=0.019*375,
       rTub=0.125*0.0254/2*375,
       kTub=401.0,
-      eTub=0.06*0.0254/2*375,
-      xC=0.0050/2*375);
+      eTub=(0.125-0.065)/2*0.0254*375,
+      xC=0.0051/2*375);
 
 annotation (
 defaultComponentPrefixes="parameter",

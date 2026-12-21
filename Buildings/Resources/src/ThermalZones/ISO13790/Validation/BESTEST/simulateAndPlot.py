@@ -153,7 +153,7 @@ def _move_results(resultDirs):
                 source = os.path.join(resultsFolder, file)
                 destination = os.path.join(mat_dir, file)
                 shutil.copyfile(source, destination)
-        
+
         if not haveMat:
             raise ValueError("*** There is no result file in tmp folder: {}. Check the simulation. ***".format(resultDir))
 
