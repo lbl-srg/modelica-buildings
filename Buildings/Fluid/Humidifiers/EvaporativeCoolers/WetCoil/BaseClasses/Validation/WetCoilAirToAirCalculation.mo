@@ -353,5 +353,5 @@ experiment(
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoil/BaseClasses/Validation/WetCoilAirToAirCalculation.mos"
         "Simulate and plot"),
     Diagram(coordinateSystem(extent={{-100,-180},{100,120}})),
-    Icon(coordinateSystem(extent={{-100,-180},{100,120}})));
+    Icon(coordinateSystem(extent={{-100,-100},{100,100}})));
 end WetCoilAirToAirCalculation;

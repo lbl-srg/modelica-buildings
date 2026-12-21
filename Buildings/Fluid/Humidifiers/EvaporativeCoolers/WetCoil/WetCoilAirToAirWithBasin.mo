@@ -93,7 +93,7 @@ First implementation.
 </ul>
 </html>", info="<html>
 <p>
-Model of an air-to-air wet-coil heat exchanger with a recirculation water basin.
+Model of an unfinned air-to-air wet-coil heat exchanger with a recirculation water basin.
 This model extends
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAir\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAir</a>

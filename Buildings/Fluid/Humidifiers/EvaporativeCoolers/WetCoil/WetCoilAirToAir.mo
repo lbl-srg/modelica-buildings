@@ -175,7 +175,7 @@ equation
 annotation (defaultComponentName = "indWetEva",
 Documentation(info="<html>
 <p>
-Partial base model for an air-to-air wet-coil heat exchanger. The primary and
+Partial base model for an unfinned air-to-air wet-coil heat exchanger. The primary and
 secondary air streams remain separate. In wet operation, water sprayed onto the
 secondary side of the heat exchanger evaporates into the secondary air and cools
 the primary air indirectly, without adding moisture to the primary air stream.
