@@ -142,6 +142,7 @@ HVAC&amp;R Research,
 <i>Thermal resistance and capacity models for borehole heat exchangers</i>.
 International Journal of Energy Research, 35:312&ndash;320, 2011.</p>
 </html>", revisions="<html>
+<ul>
 <li>
 November 15, 2026, by Michael Wetter:<br/>
 Corrected the short-circuit resistance <code>Ra</code>, which is now the resistance
