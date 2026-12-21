@@ -8,7 +8,9 @@ model MultiplePumpsFlow
       final dp_nominal=dpPum_nominal),
     redeclare final Buildings.Fluid.Movers.FlowControlled_m_flow pum2(
       final m_flow_nominal=mPum_flow_nominal,
-      final dp_nominal=dpPum_nominal));
+      final dp_nominal=dpPum_nominal),
+    y1Pum(table=[0,0,0; 1,0,0; 1,1,0; 4,1,1; 4,1,1])
+                                     );
 
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp floSet(height=
         mPum_flow_nominal, duration=500) "Mass flow rate setpoint (each pump)"

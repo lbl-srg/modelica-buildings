@@ -41,7 +41,7 @@ model CoolingTowerGroup "Validation of cooling tower group model"
     "CW supply temperature setpoint"
     annotation (Placement(transformation(extent={{-110,50},{-90,70}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1(
-    table=[0,1,1; 0.4,1,1; 0.4,1,0; 0.8,1,0; 0.8,0,0; 1,0,0],
+    table=[0,1,1; 0.4,1,1; 0.4,1,0; 0.8,1,0; 0.8,0,0],
     timeScale=1000,
     period=1000)
     "On/Off command"

@@ -8,7 +8,9 @@ model MultiplePumpsDp
       final dp_nominal=dpPum_nominal),
     redeclare final Buildings.Fluid.Movers.FlowControlled_dp pum2(
       final m_flow_nominal=mPum_flow_nominal,
-      final dp_nominal=dpPum_nominal));
+      final dp_nominal=dpPum_nominal),
+    y1Pum(table=[0,0,0; 1,0,0; 1,1,0; 4,1,1; 4,1,1])
+                                     );
 
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp dpSet(
     height=dpPum_nominal, duration=500)
