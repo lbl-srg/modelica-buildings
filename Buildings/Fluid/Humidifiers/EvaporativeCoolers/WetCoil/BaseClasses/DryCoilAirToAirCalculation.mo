@@ -186,11 +186,7 @@ equation
     Documentation(info="<html>
 <p>
 Block that calculates the primary- and secondary-air outlet dry-bulb temperatures of a
-dry air-to-air heat exchanger using the effectiveness-NTU method. Its real-valued input
-and output connectors follow those of
-<a href=\"modelica://CCC_test.EvaporativeCooler.archived_20261218.DryHxCalculation\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.DryHxCalculation</a>,
-except that effectiveness is calculated internally instead of being an input.
+dry air-to-air heat exchanger using the effectiveness-NTU method.
 </p>
 <h4>Nominal performance</h4>
 <p>
@@ -272,17 +268,11 @@ to zero and the outlet temperatures equal their respective inlet temperatures.
 there is no effectiveness input connector.
 </p>
 </html>", revisions="<html>
-<ul><li>December 21, 2026 by Cline:<br/>
-Restructured the nominal parameters after
-<a href=\"modelica://Buildings.Fluid.HeatExchangers.BaseClasses.PartialEffectivenessNTU\">
-Buildings.Fluid.HeatExchangers.BaseClasses.PartialEffectivenessNTU</a>, using
-<code>fixed=use_Q_flow_nominal</code>, <code>fixed=not use_Q_flow_nominal</code> and
-<code>fixed=false</code> together with an <code>initial equation</code> section, so that
-<code>eps_nominal</code> and <code>NTU_nominal</code> are computed from
-<code>Q_flow_nominal</code> and the nominal temperatures when
-<code>use_Q_flow_nominal=true</code> rather than taking on inconsistent values.
+<ul>
+<li>
+December 21, 2026 by Weiping Huang:<br/>
+First implementation.
 </li>
-<li>December 21, 2026 by Cline:<br/>First implementation.</li>
 </ul>
 </html>"), Icon(coordinateSystem(extent={{-100,-100},{100,100}}), graphics={
       Rectangle(extent={{-100,100},{100,-100}}, lineColor={0,0,0},

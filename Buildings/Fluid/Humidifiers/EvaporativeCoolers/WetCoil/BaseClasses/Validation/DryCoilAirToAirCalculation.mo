@@ -1,5 +1,5 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation;
-model DryCoilAirToAirCalculation "DryCoilAirToAirCalculation"
+model DryCoilAirToAirCalculation "Validation of the DryCoilAirToAirCalculation block"
   extends Modelica.Icons.Example;
 
   parameter Modelica.Units.SI.Temperature TPri_nominal=273.15 + 35
@@ -56,8 +56,56 @@ equation
           {0,-50},{0,-32},{38,-32}},                    color={0,0,127}));
   connect(V_flowCon.y,dryCoiAirToAirCal2. VSec_flow) annotation (Line(points={{-59,-50},
           {0,-50},{0,-36},{38,-36}},                              color={0,0,127}));
-  annotation (experiment(
+  annotation (Documentation(info="<html>
+<p>
+This model validates
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.DryCoilAirToAirCalculation\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.DryCoilAirToAirCalculation</a>,
+which computes the outlet air dry-bulb temperatures of a dry air-to-air heat exchanger
+using the effectiveness-NTU method.
+</p>
+<p>
+Both instances are configured as an unmixed cross-flow heat exchanger with equal
+nominal primary and secondary volume flow rates of <code>4 m3/s</code>.
+All inputs are held constant at their nominal values, so each instance operates exactly
+at its nominal operating point and its effectiveness equals the nominal effectiveness.
+The two instances differ in how the nominal performance is specified.
+</p>
+<ul>
+<li>
+The first instance specifies the nominal performance with <code>use_Q_flow_nominal=true</code>,
+a nominal heat flow rate of <code>Q_flow_nominal=10000 W</code> from primary to secondary air,
+and nominal inlet temperatures of <code>308.15 K</code> and <code>298.15 K</code>.
+This yields a nominal effectiveness of about <code>0.207</code>. At the operating point,
+the block transfers <code>Q_flow = 10000 W</code>, cooling the primary air to about
+<code>306.08 K</code> and heating the secondary air to about <code>300.22 K</code>.
+</li>
+<li>
+The second instance specifies the nominal performance directly with
+<code>use_Q_flow_nominal=false</code> and <code>eps_nominal=0.4</code>.
+At the operating point, the block transfers about <code>19315 W</code>, cooling the
+primary air to <code>304.15 K</code> and heating the secondary air to <code>302.15 K</code>.
+</li>
+</ul>
+<p>
+The heat capacity flow rates are computed internally from the air density
+<code>Buildings.Media.Air.dStp=1.2 kg/m3</code>, the dry-air specific heat capacity,
+and the input volume flow rates. The validation therefore confirms that both
+parameterization options yield the effectiveness at which they were specified, and that
+the computed outlet temperatures satisfy the sensible heat balance.
+</p>
+</html>", revisions="<html>
+<ul>
+<li>
+December 22, 2026 by Weiping Huang:<br/>
+First implementation.
+</li>
+</ul>
+</html>"),
+    experiment(
       StopTime=3600,
       Interval=60,
-      __Dymola_Algorithm="Dassl"));
+    __Dymola_Algorithm="Dassl"),
+    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoil/BaseClasses/Validation/DryCoilAirToAirCalculation.mos"
+        "Simulate and plot"));
 end DryCoilAirToAirCalculation;
