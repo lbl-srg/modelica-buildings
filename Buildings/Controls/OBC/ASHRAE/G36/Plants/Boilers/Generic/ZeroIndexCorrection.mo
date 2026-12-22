@@ -57,6 +57,7 @@ protected
     annotation (Placement(transformation(extent={{0,90},{20,110}})));
 
   Buildings.Controls.OBC.CDL.Integers.Multiply mulInt
+    "Multiply the input index signal by zero to nullify it"
     annotation (Placement(transformation(extent={{40,100},{60,120}})));
 
 equation
