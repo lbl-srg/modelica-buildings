@@ -1,5 +1,5 @@
 within Buildings.Controls.OBC.ASHRAE.G36.Plants.Boilers;
-model PrimaryController
+block PrimaryController
   "Boiler plant primary loop controller"
 
   parameter Buildings.Controls.OBC.CDL.Types.SimpleController controllerType_priPum= Buildings.Controls.OBC.CDL.Types.SimpleController.PI
