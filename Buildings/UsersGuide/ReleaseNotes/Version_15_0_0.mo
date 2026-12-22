@@ -112,6 +112,25 @@ have been <b style=\"color:blue\">improved</b> in a
 <tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Logical</b>
     </td>
 </tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Logical.Change<br/>
+                       Buildings.Controls.OBC.CDL.Logical.Edge<br/>
+                       Buildings.Controls.OBC.CDL.Logical.TrueFalseHold
+    </td>
+    <td valign=\"top\">Removed <code>fixed</code> and <code>start</code> attributes from input <code>u</code>
+                       and used a local protected variable <code>not_u</code> to avoid an overdetermined
+                       initialization system in Optimica when connected to blocks that also initialize
+                       <code>pre(...)</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Logical.TrueDelay
+    </td>
+    <td valign=\"top\">Removed redundant initial equation <code>pre(u) = false</code> on input <code>u</code>
+                       to avoid an overdetermined initialization system in Optimica when connected to blocks
+                       that also initialize <code>pre(...)</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
 <tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Logical.TrueFalseHold
     </td>
     <td valign=\"top\">Refactored the relational expression in the <code>elsewhen</code> condition into a

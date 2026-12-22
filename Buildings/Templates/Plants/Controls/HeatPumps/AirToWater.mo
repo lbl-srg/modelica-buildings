@@ -578,12 +578,24 @@ block AirToWater
     "Set to true to provide schedule via software input point"
     annotation(Dialog(group="Plant enable"),
       Evaluate=true);
-  parameter Real schHea[:, 2](start=[0, 1; 24 * 3600, 1]) = [0, 1; 24 * 3600, 1]
+  parameter Real schHea[:, 2] = [0, 1]
     "Heating mode enable schedule"
     annotation(Dialog(enable=not have_inpSch,
       group="Plant enable"));
-  parameter Real schCoo[:, 2](start=[0, 1; 24 * 3600, 1]) = [0, 1; 24 * 3600, 1]
+  parameter Real schHeaPer(
+    final quantity="Time",
+    final unit="s")=24*3600
+    "Periodicity of heating schedule table"
+    annotation(Dialog(enable=not have_inpSch,
+      group="Plant enable"));
+  parameter Real schCoo[:, 2] = [0, 1]
     "Cooling mode enable schedule"
+    annotation(Dialog(enable=not have_inpSch,
+      group="Plant enable"));
+  parameter Real schCooPer(
+    final quantity="Time",
+    final unit="s")=24*3600
+    "Periodicity of cooling schedule table"
     annotation(Dialog(enable=not have_inpSch,
       group="Plant enable"));
   parameter Integer nReqIgnHeaWat(min=0) = 0
@@ -1421,6 +1433,7 @@ block AirToWater
       iconTransformation(extent={{-240,220},{-200,260}})));
   Enabling.Enable enaHea(
     final typ=Buildings.Templates.Plants.Controls.Types.Application.Heating,
+    final schPer=schHeaPer,
     final TOutLck=TOutHeaWatLck,
     final dTOutLck=dTOutLck,
     final dtReq=dtReqDis,
@@ -1497,6 +1510,7 @@ block AirToWater
     annotation(Placement(transformation(extent={{-40,306},{-20,334}})));
   Enabling.Enable enaCoo(
     final typ=Buildings.Templates.Plants.Controls.Types.Application.Cooling,
+    final schPer=schCooPer,
     final TOutLck=TOutChiWatLck,
     final dTOutLck=dTOutLck,
     final dtReq=dtReqDis,

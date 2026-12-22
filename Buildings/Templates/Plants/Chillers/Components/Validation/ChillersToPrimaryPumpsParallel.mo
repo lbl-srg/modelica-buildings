@@ -118,7 +118,7 @@ model ChillersToPrimaryPumpsParallel
     "Chiller CHW flow"
     annotation(Placement(transformation(extent={{-130,-30},{-150,-10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1PumChiWatPri[nChi](
-    each table=[0, 0; 1, 0; 1, 1; 2, 1],
+    each table=[0,0; 1,0; 1,1],
     each timeScale=1000,
     each period=2000)
     "Primary CHW pumps Start/Stop signal"
@@ -162,7 +162,7 @@ model ChillersToPrimaryPumpsParallel
     "CHW supply temperature set point"
     annotation(Placement(transformation(extent={{-250,70},{-230,90}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValChiWatChiByp(
-    table=[0, 0; 1.8, 0; 1.8, 1; 2, 1],
+    table=[0,0; 1.8,0; 1.8,1],
     timeScale=1000,
     period=2000)
     "CHW bypass valve opening signal"

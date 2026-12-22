@@ -110,7 +110,7 @@ model ChillerGroupWaterCooled
     "Chiller CW isolation valve opening signal"
     annotation(Placement(transformation(extent={{-10,270},{-30,290}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValConWatChiIso[nChi](
-    each table=[0, 0; 1, 0; 1, 1; 2, 1],
+    each table=[0,0; 1,0; 1,1],
     each timeScale=1000,
     each period=2000)
     if chi.typValConWatChiIso ==
@@ -118,7 +118,7 @@ model ChillerGroupWaterCooled
     "Chiller CW isolation valve opening signal"
     annotation(Placement(transformation(extent={{20,290},{0,310}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1PumConWat[nChi](
-    each table=[0, 0; 1, 0; 1, 1; 2, 1],
+    each table=[0,0; 1,0; 1,1],
     each timeScale=1000,
     each period=2000)
     "CW pump Start/Stop signal"

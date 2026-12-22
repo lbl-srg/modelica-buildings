@@ -142,7 +142,9 @@ alt=\"Input and output of the block\"/>
 December 21, 2026, by Jianjun Hu:<br/>
 Removed <code>fixed</code> and <code>start</code> attributes from input <code>u</code>
 and triggered on <code>change(not_u)</code> to avoid an overdetermined initialization
-system in Optimica when connected to blocks that also initialize <code>pre(...)</code>.
+system in Optimica when connected to blocks that also initialize <code>pre(...)</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 2, 2026, by Michael Wetter:<br/>

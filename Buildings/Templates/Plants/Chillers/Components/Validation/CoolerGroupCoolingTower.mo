@@ -82,7 +82,7 @@ model CoolerGroupCoolingTower
     "Parameter record for cooler group"
     annotation(Placement(transformation(extent={{220,260},{240,280}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1[nCoo](
-    each table=[0, 0; 1.2, 0; 1.2, 1; 2, 1],
+    each table=[0,0; 1.2,0; 1.2,1],
     each timeScale=1000,
     each period=2000)
     "CW pump and cooler Start/Stop signal"
@@ -98,7 +98,7 @@ model CoolerGroupCoolingTower
       rotation=90,
       origin={20,20})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValIso[nCoo](
-    each table=[0, 0; 1, 0; 1, 1; 2, 1],
+    each table=[0,0; 1,0; 1,1],
     each timeScale=1000,
     each period=2000)
     "CW isolation valve opening signal"

@@ -84,7 +84,9 @@ model AirToWater
     final rho_default=if cfg.have_heaWat
       then cfg.rhoHeaWat_default else cfg.rhoChiWat_default,
     final schCoo=dat.schCoo,
+    final schCooPer=dat.schCooPer,
     final schHea=dat.schHea,
+    final schHeaPer=dat.schHeaPer,
     final staHp=dat.staHp,
     final idxAltHp_select=dat.idxAltHp,
     final yPumChiWatPri_min=dat.yPumChiWatPri_min,

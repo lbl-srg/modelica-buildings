@@ -27,8 +27,8 @@ model StagingHeadered
     "Flow rate"
     annotation (Placement(transformation(extent={{-68,-10},{-48,10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable u1(
-    table=[0,0,0,0; 0.1,1,0,0; 0.5,1,1,0; 1,1,1,1; 1.5,1,1,1; 2,0,1,1; 2.5,0,0,1;
-        3,0,0,0],
+    table=[0,0,0,0; 0.1,1,0,0; 0.5,1,1,0; 1,1,1,1; 1.5,1,1,1; 2,0,1,1; 2.5,0,0,
+        1],
     timeScale=3600,
     period=10800)
     "Command signal – Plant, equipment or isolation valve depending on tested configuration"

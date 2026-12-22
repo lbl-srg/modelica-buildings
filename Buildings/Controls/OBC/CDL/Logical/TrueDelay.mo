@@ -122,7 +122,9 @@ is shown below.
 December 21, 2026, by Jianjun Hu:<br/>
 Removed redundant initial equation <code>pre(u) = false</code> on input <code>u</code>
 to avoid an overdetermined initialization system in Optimica when connected to blocks
-that also initialize <code>pre(...)</code>.
+that also initialize <code>pre(...)</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 November 12, 2020, by Michael Wetter:<br/>

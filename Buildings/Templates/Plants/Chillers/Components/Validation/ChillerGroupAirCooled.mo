@@ -200,13 +200,13 @@ model ChillerGroupAirCooled
     "Chiller CHW isolation valve opening signal"
     annotation(Placement(transformation(extent={{-170,270},{-150,290}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1Chi[nChi](
-    each table=[0, 0; 1, 0; 1, 1; 2, 1],
+    each table=[0,0; 1,0; 1,1],
     each timeScale=1000,
     each period=2000)
     "Chiller Start/Stop signal"
     annotation(Placement(transformation(extent={{-200,170},{-180,190}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValChiWatChiIso[nChi](
-    each table=[0, 0; 1, 0; 1, 1; 2, 1],
+    each table=[0,0; 1,0; 1,1],
     each timeScale=1000,
     each period=2000)
     if chi.typValChiWatChiIso ==
@@ -214,13 +214,13 @@ model ChillerGroupAirCooled
     "Chiller CHW isolation valve opening signal"
     annotation(Placement(transformation(extent={{-200,290},{-180,310}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValChiWatChiBypSer[nChi](
-    each table=[0, 0; 1, 0; 1, 1; 2, 1],
+    each table=[0,0; 1,0; 1,1],
     each timeScale=1000,
     each period=2000)
     "Chiller CHW bypass valve opening signal - Series chillers"
     annotation(Placement(transformation(extent={{-170,230},{-150,250}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1PumChiWatPri[nChi](
-    each table=[0, 0; 1, 0; 1, 1; 2, 1],
+    each table=[0,0; 1,0; 1,1],
     each timeScale=1000,
     each period=2000)
     "Primary CHW pump Start/Stop signal"

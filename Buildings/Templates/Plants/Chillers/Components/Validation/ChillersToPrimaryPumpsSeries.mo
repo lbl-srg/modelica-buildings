@@ -71,7 +71,7 @@ model ChillersToPrimaryPumpsSeries
     dpValve_nominal=Buildings.Templates.Data.Defaults.dpValIso)
     "Parameter record for chiller CHW bypass valve";
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1PumChiWatPri[nChi](
-    each table=[0, 0; 1, 0; 1, 1; 2, 1],
+    each table=[0, 0; 1, 0; 1, 1],
     each timeScale=1000,
     each period=2000)
     "Primary CHW pumps Start/Stop signal"
