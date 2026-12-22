@@ -250,7 +250,7 @@ December 22, 2026 by Weiping Huang:<br/>
 First implementation.
 </li>
 <li>
-December 22, 2026, by Cline:<br/>
+December 22, 2026, by Weiping Huang:<br/>
 Added instances that ramp the primary, the secondary, or both volume flow rates to
 zero, with corresponding assertions, to validate the negligible-flow handling.
 </li>
@@ -258,8 +258,8 @@ zero, with corresponding assertions, to validate the negligible-flow handling.
 </html>"),
     experiment(
       StopTime=3600,
-      Interval=60,
-    __Dymola_Algorithm="Dassl"),
+      Tolerance=1e-06,
+      __Dymola_Algorithm="Dassl"),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoil/BaseClasses/Validation/DryCoilAirToAirCalculation.mos"
         "Simulate and plot"),
     Diagram(coordinateSystem(extent={{-100,-140},{100,140}})),
