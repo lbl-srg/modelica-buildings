@@ -11,3 +11,18 @@ createPlot(id=2, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal2.VPri_flow", 
 createPlot(id=2, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal2.eff"}, range={0.0, 3600.0, 0.3, 0.5}, grid=true, subPlot=3, colors={{28,108,200}});
 createPlot(id=2, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal2.Q_flow"}, range={0.0, 3600.0, 18000.0, 20000.0}, grid=true, subPlot=4, colors={{28,108,200}});
 createPlot(id=2, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal2.TDryBulPriOut", "dryCoiAirToAirCal2.TDryBulSecOut"}, range={0.0, 3600.0, 28.0, 32.0}, grid=true, subPlot=5, colors={{28,108,200}, {238,46,47}}, displayUnits={"degC", "degC"});
+
+createPlot(id=3, position={0, 0, 1577, 950}, y={"dryCoiAirToAirCal3.TDryBulPriIn", "dryCoiAirToAirCal3.TDryBulSecIn", "dryCoiAirToAirCal3.TDryBulPriOut", "dryCoiAirToAirCal3.TDryBulSecOut"}, range={0.0, 3600.0, 20.0, 40.0}, grid=true, colors={{28,108,200}, {238,46,47}, {0,140,72}, {0,0,0}}, displayUnits={"degC", "degC", "degC", "degC"});
+createPlot(id=3, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal3.VPri_flow", "dryCoiAirToAirCal3.VSec_flow"}, range={0.0, 3600.0, 0.0, 5.0}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}});
+createPlot(id=3, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal3.eff"}, range={0.0, 3600.0, 0.0, 1.1}, grid=true, subPlot=3, colors={{28,108,200}});
+createPlot(id=3, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal3.Q_flow"}, range={0.0, 3600.0, -500.0, 11000.0}, grid=true, subPlot=4, colors={{28,108,200}});
+
+createPlot(id=4, position={0, 0, 1577, 950}, y={"dryCoiAirToAirCal4.TDryBulPriIn", "dryCoiAirToAirCal4.TDryBulSecIn", "dryCoiAirToAirCal4.TDryBulPriOut", "dryCoiAirToAirCal4.TDryBulSecOut"}, range={0.0, 3600.0, 20.0, 40.0}, grid=true, colors={{28,108,200}, {238,46,47}, {0,140,72}, {0,0,0}}, displayUnits={"degC", "degC", "degC", "degC"});
+createPlot(id=4, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal4.VPri_flow", "dryCoiAirToAirCal4.VSec_flow"}, range={0.0, 3600.0, 0.0, 5.0}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}});
+createPlot(id=4, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal4.eff"}, range={0.0, 3600.0, 0.0, 1.1}, grid=true, subPlot=3, colors={{28,108,200}});
+createPlot(id=4, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal4.Q_flow"}, range={0.0, 3600.0, -500.0, 21000.0}, grid=true, subPlot=4, colors={{28,108,200}});
+
+createPlot(id=5, position={0, 0, 1577, 950}, y={"dryCoiAirToAirCal5.TDryBulPriIn", "dryCoiAirToAirCal5.TDryBulSecIn", "dryCoiAirToAirCal5.TDryBulPriOut", "dryCoiAirToAirCal5.TDryBulSecOut"}, range={0.0, 3600.0, 20.0, 40.0}, grid=true, colors={{28,108,200}, {238,46,47}, {0,140,72}, {0,0,0}}, displayUnits={"degC", "degC", "degC", "degC"});
+createPlot(id=5, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal5.VPri_flow", "dryCoiAirToAirCal5.VSec_flow"}, range={0.0, 3600.0, 0.0, 5.0}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}});
+createPlot(id=5, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal5.eff"}, range={0.0, 3600.0, 0.0, 1.1}, grid=true, subPlot=3, colors={{28,108,200}});
+createPlot(id=5, position={0, 0, 1577, 186}, y={"dryCoiAirToAirCal5.Q_flow"}, range={0.0, 3600.0, -500.0, 11000.0}, grid=true, subPlot=4, colors={{28,108,200}});
