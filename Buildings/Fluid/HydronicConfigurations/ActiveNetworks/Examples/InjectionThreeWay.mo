@@ -69,7 +69,7 @@ model InjectionThreeWay
     "Pipe pressure drop"
     annotation (Placement(transformation(extent={{50,30},{70,50}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable mode(
-    table=[0,0; 6,0; 6,1; 22,1; 22,0; 24,0],
+    table=[0,0; 6,0; 6,1; 22,1; 22,0],
     timeScale=3600,
     period=86400) "Operating mode (time schedule)"
     annotation (Placement(transformation(extent={{-120,10},{-100,30}})));

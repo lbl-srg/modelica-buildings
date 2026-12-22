@@ -32,7 +32,7 @@ model PIDWithOperatingMode "Test model for PID controller with operating mode"
     annotation (Placement(transformation(extent={{-80,30},{-60,50}})));
 
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable mode(table=[0,0; 1,0; 1,
-        1; 5,1; 5,2; 9,2; 9,0; 10,0], period=10)
+        1; 5,1; 5,2; 9,2; 9,0],       period=10)
                                       "Operating mode"
     annotation (Placement(transformation(extent={{-80,70},{-60,90}})));
 equation

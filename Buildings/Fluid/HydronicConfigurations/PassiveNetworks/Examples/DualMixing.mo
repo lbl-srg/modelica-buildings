@@ -55,7 +55,7 @@ model DualMixing
     "Load"
     annotation (Placement(transformation(extent={{20,20},{40,40}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable mode(
-    table=[0,0; 6,0; 6,1; 15,1; 15,1; 22,1; 22,0; 24,0],
+    table=[0,0; 6,0; 6,1; 15,1; 15,1; 22,1; 22,0],
     timeScale=3600,
     period=86400) "Operating mode (time schedule)"
     annotation (Placement(transformation(extent={{-120,70},{-100,90}})));
