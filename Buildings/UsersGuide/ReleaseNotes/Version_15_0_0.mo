@@ -2127,6 +2127,19 @@ that can lead to wrong simulation results):
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4871\">Buildings, #4871</a>.
     </td>
 </tr>
+<tr><td colspan=\"2\"><b>Buildings.Utilities.IO.Python_3_12</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Utilities.IO.Python_3_12
+    </td>
+    <td valign=\"top\">Fixed a use-after-free in <code>pythonExchangeValuesNoModelica</code> when passing
+                       a single double, integer, or string argument by passing newly created scalar Python
+                       objects directly to <code>PyTuple_SetItem</code> instead of a borrowed reference
+                       from a leaked single-element list, and corrected the integer type check on
+                       <code>pItemInt</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4968\">Buildings, #4968</a>.
+    </td>
+</tr>
 </table>
 <!-- Uncritical errors -->
 <p>

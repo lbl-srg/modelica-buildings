@@ -333,7 +333,20 @@ PyString_AsString(PyObject_Repr(pValue)));
 
     /* Convert the arguments*/
     /* a) Convert double[]*/
-    if (nDblWri > 0) {
+    if (nDblWri == 1) {
+        pValue = PyFloat_FromDouble(dblValWri[0]);
+        if (!pValue) {
+            Py_DECREF(pArgs);
+            Py_DECREF(ptrMemory->pModule);
+            /* According to the Modelica specification,*/
+            /* the function ModelicaError never returns to the calling function.*/
+            (*ModelicaFormatError)("Cannot convert double argument number 0 to Python format.");
+        }
+        /* pValue reference stolen here*/
+        PyTuple_SetItem(pArgs, iArg, pValue);
+        iArg++;
+    }
+    else if (nDblWri > 1) {
         pArgsDbl = PyList_New(nDblWri);
         for (i = 0; i < nDblWri; ++i) {
             /* Convert argument to a python float*/
@@ -341,6 +354,7 @@ PyString_AsString(PyObject_Repr(pValue)));
             if (!pValue) {
                 /* Failed to convert argument.*/
                 Py_DECREF(pArgsDbl);
+                Py_DECREF(pArgs);
                 Py_DECREF(ptrMemory->pModule);
                 /* According to the Modelica specification,*/
                 /* the function ModelicaError never returns to the calling function.*/
@@ -349,16 +363,24 @@ PyString_AsString(PyObject_Repr(pValue)));
             /* pValue reference stolen here*/
             PyList_SetItem(pArgsDbl, i, pValue);
         }
-        /* If there is only a scalar double, then don't build a list.*/
-        /* Just put the scalar value into the list of arguments*/
-        if (nDblWri == 1)
-            PyTuple_SetItem(pArgs, iArg, PyList_GetItem(pArgsDbl, (Py_ssize_t)0));
-        else
-            PyTuple_SetItem(pArgs, iArg, pArgsDbl);
+        PyTuple_SetItem(pArgs, iArg, pArgsDbl);
         iArg++;
     }
     /* b) Convert int[]*/
-    if (nIntWri > 0) {
+    if (nIntWri == 1) {
+        pValue = PyLong_FromLong((long)intValWri[0]);
+        if (!pValue) {
+            Py_DECREF(pArgs);
+            Py_DECREF(ptrMemory->pModule);
+            /* According to the Modelica specification,*/
+            /* the function ModelicaError never returns to the calling function.*/
+            (*ModelicaFormatError)("Cannot convert integer argument number 0 to Python format.");
+        }
+        /* pValue reference stolen here*/
+        PyTuple_SetItem(pArgs, iArg, pValue);
+        iArg++;
+    }
+    else if (nIntWri > 1) {
         pArgsInt = PyList_New(nIntWri);
         for (i = 0; i < nIntWri; ++i) {
             /* Convert argument to a python integer*/
@@ -366,6 +388,7 @@ PyString_AsString(PyObject_Repr(pValue)));
             if (!pValue) {
                 /* Failed to convert argument.*/
                 Py_DECREF(pArgsInt);
+                Py_DECREF(pArgs);
                 Py_DECREF(ptrMemory->pModule);
                 /* According to the Modelica specification,*/
                 /* the function ModelicaError never returns to the calling function.*/
@@ -374,31 +397,33 @@ PyString_AsString(PyObject_Repr(pValue)));
             /* pValue reference stolen here*/
             PyList_SetItem(pArgsInt, i, pValue);
         }
-        /* If there is only a scalar integer, then don't build a list.*/
-        /* Just put the scalar value into the list of arguments*/
-        if (nIntWri == 1)
-            PyTuple_SetItem(pArgs, iArg, PyList_GetItem(pArgsInt, (Py_ssize_t)0));
-        else
-            PyTuple_SetItem(pArgs, iArg, pArgsInt);
+        PyTuple_SetItem(pArgs, iArg, pArgsInt);
         iArg++;
     }
     /* c) Convert char **, an array of character arrays*/
-    if (nStrWri > 0) {
+    if (nStrWri == 1) {
+        pValue = PyString_FromString(strValWri[0]);
+        if (!pValue) {
+            Py_DECREF(pArgs);
+            Py_DECREF(ptrMemory->pModule);
+            /* According to the Modelica specification,*/
+            /* the function ModelicaError never returns to the calling function.*/
+            (*ModelicaFormatError)("Cannot convert string argument number 0 to Python format.");
+        }
+        /* pValue reference stolen here*/
+        PyTuple_SetItem(pArgs, iArg, pValue);
+        iArg++;
+    }
+    else if (nStrWri > 1) {
         pArgsStr = PyList_New(nStrWri);
 
         for (i = 0; i < nStrWri; ++i) {
-            /* Convert argument to a python float*/
-            /*      Py_ssize_t len = 0;*/
-            /* According to the Modelica Specification, strings are terminated by '\0'*/
-            /* Seek the string length*/
-            /*      while (strValWri[i][len] != '\0')*/
-            /*    len++;*/
-
-            /*      pValue = PyString_FromStringAndSize(strValWri[i], len);*/
+            /* Convert argument to a python string*/
             pValue = PyString_FromString(strValWri[i]);
             if (!pValue) {
                 /* Failed to convert argument.*/
                 Py_DECREF(pArgsStr);
+                Py_DECREF(pArgs);
                 Py_DECREF(ptrMemory->pModule);
                 /* According to the Modelica specification,*/
                 /* the function ModelicaError never returns to the calling function.*/
@@ -407,12 +432,7 @@ PyString_AsString(PyObject_Repr(pValue)));
             /* pValue reference stolen here*/
             PyList_SetItem(pArgsStr, i, pValue);
         }
-        /* If there is only a scalar string, then don't build a list.*/
-        /* Just put the scalar value into the list of arguments.*/
-        if (nStrWri == 1)
-            PyTuple_SetItem(pArgs, iArg, PyList_GetItem(pArgsStr, (Py_ssize_t)0));
-        else
-            PyTuple_SetItem(pArgs, iArg, pArgsStr);
+        PyTuple_SetItem(pArgs, iArg, pArgsStr);
         iArg++;
     }
 
@@ -580,7 +600,7 @@ PyString_AsString(PyObject_Repr(pValue)));
             /* If nDblRea == 1, then it is a scalar, else it is a list*/
             if (nIntRea == 1) {
                 /* Check whether it is an integer.*/
-                if (!(PyLong_Check(pItemInt) || PyInt_Check(pItemDbl)))
+                if (!(PyLong_Check(pItemInt) || PyInt_Check(pItemInt)))
                     (*ModelicaFormatError)("Python function \"%s\" returns an invalid object for a scalar integer value.\n\
 The returned object is \"%s\".",
 functionName, PyString_AsString(PyObject_Repr(pValue)));
