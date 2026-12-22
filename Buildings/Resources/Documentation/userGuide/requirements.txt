@@ -24,6 +24,7 @@ python-dateutil==2.9.0.post0
 pytz==2024.1
 PyYAML==6.0.2
 requests==2.33.0
+roman==5.0
 scipy==1.17.1
 six==1.16.0
 snowballstemmer==2.2.0
