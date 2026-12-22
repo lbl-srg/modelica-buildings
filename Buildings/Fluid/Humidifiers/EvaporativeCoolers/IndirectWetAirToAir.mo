@@ -79,7 +79,16 @@ protected
       final m2_flow_nominal=perIndWetAirToAirEvaCoo.m2_flow_nominal,
       final dp1_nominal=perIndWetAirToAirEvaCoo.dp1_nominal,
       final dp2_nominal=perIndWetAirToAirEvaCoo.dp2_nominal,
-      final maxEffDry=perIndWetAirToAirEvaCoo.maxEffDry,
+      final configuration=perIndWetAirToAirEvaCoo.configuration,
+      final use_Q_flow_nominal=perIndWetAirToAirEvaCoo.use_Q_flow_nominal,
+      final VPri_flow_nominal=perIndWetAirToAirEvaCoo.VPri_flow_nominal,
+      final VSec_flow_nominal=perIndWetAirToAirEvaCoo.VSec_flow_nominal,
+      final Q_flow_nominal(fixed=true)=perIndWetAirToAirEvaCoo.Q_flow_nominal,
+      final T_a1_nominal(fixed=true)=perIndWetAirToAirEvaCoo.T_a1_nominal,
+      final T_a2_nominal(fixed=true)=perIndWetAirToAirEvaCoo.T_a2_nominal,
+      final eps_nominal(fixed=true)=perIndWetAirToAirEvaCoo.eps_nominal,
+      final nPri=perIndWetAirToAirEvaCoo.nPri,
+      final nSec=perIndWetAirToAirEvaCoo.nSec,
       final maxEffWet=perIndWetAirToAirEvaCoo.maxEffWet,
       final effRedCof=perIndWetAirToAirEvaCoo.effRedCof,
       final phiSecOut=perIndWetAirToAirEvaCoo.phiSecOut,
@@ -295,7 +304,8 @@ separate.
 The Boolean input <code>wetMod</code> controls both the wet coil and its basin.
 In wet mode, the recirculation pumps operate and water evaporates into the
 secondary air. In dry mode, the pumps are off, evaporation and blowdown are zero,
-and the coil uses its dry-mode effectiveness. The normalized fan speed is set by
+and the nested dry-coil block calculates effectiveness using the effectiveness-NTU
+method and the nominal dry-coil data in the performance record. The normalized fan speed is set by
 <code>uFan</code>. All fans in the group operate at the same speed and are
 arranged in parallel.
 </p>
@@ -333,6 +343,11 @@ src=\"modelica://Buildings/Resources/Images/Fluid/Humidifiers/EvaporativeCoolers
 </html>",
     revisions="<html>
 <ul>
+<li>
+December 22, 2026, by Weiping Huang:<br/>
+Forwarded the dry-coil effectiveness-NTU parameters from the performance record to
+replace the former dry-mode empirical correlation.
+</li>
 <li>
 December 20, 2026, by Weiping Huang:<br/>
 First implementation.

@@ -19,9 +19,43 @@ partial model WetCoilAirToAir "Air-to-air wet coil"
     "Cooled air nominal mass flow rate";
   parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal
     "Rejected air nominal mass flow rate";
-  parameter Real maxEffDry(
-    unit="1")=0.65
-    "Maximum efficiency of heat exchanger coil in dry mode";
+  parameter Buildings.Fluid.Types.HeatExchangerConfiguration configuration=
+    Buildings.Fluid.Types.HeatExchangerConfiguration.CrossFlowUnmixed
+    "Heat exchanger configuration in dry mode"
+    annotation(Evaluate=true, Dialog(group="Dry coil"));
+  parameter Boolean use_Q_flow_nominal=false
+    "Set to true to specify Q_flow_nominal and temperatures, or to false to specify effectiveness"
+    annotation(Evaluate=true, Dialog(group="Dry coil"));
+  parameter Modelica.Units.SI.VolumeFlowRate VPri_flow_nominal=
+    m1_flow_nominal/Buildings.Media.Air.dStp
+    "Nominal primary air volume flow rate for the dry coil"
+    annotation(Dialog(group="Dry coil"));
+  parameter Modelica.Units.SI.VolumeFlowRate VSec_flow_nominal=
+    m2_flow_nominal/Buildings.Media.Air.dStp
+    "Nominal secondary air volume flow rate for the dry coil"
+    annotation(Dialog(group="Dry coil"));
+  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal(fixed=use_Q_flow_nominal)
+    "Nominal dry-coil heat flow rate (positive from primary to secondary air)"
+    annotation(Dialog(group="Dry coil", enable=use_Q_flow_nominal));
+  parameter Modelica.Units.SI.Temperature T_a1_nominal(fixed=use_Q_flow_nominal)
+    "Nominal primary inlet air temperature for the dry coil"
+    annotation(Dialog(group="Dry coil", enable=use_Q_flow_nominal));
+  parameter Modelica.Units.SI.Temperature T_a2_nominal(fixed=use_Q_flow_nominal)
+    "Nominal secondary inlet air temperature for the dry coil"
+    annotation(Dialog(group="Dry coil", enable=use_Q_flow_nominal));
+  parameter Real eps_nominal(
+    min=0,
+    max=1,
+    unit="1",
+    fixed=not use_Q_flow_nominal)=0.65
+    "Nominal dry heat exchanger effectiveness"
+    annotation(Dialog(group="Dry coil", enable=not use_Q_flow_nominal));
+  parameter Real nPri(min=1e-6, max=1, unit="1")=0.8
+    "Primary air exponent for dry-coil convective conductance"
+    annotation(Dialog(tab="Heat transfer", group="Dry coil"));
+  parameter Real nSec(min=1e-6, max=1, unit="1")=0.8
+    "Secondary air exponent for dry-coil convective conductance"
+    annotation(Dialog(tab="Heat transfer", group="Dry coil"));
   parameter Real maxEffWet(
     unit="1")=0.8
     "Maximum efficiency of heat exchanger coil in wet mode";
@@ -91,7 +125,16 @@ protected
     annotation (Placement(transformation(origin={70,40}, extent={{-10,-10},{10,10}})));
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation
     wetCoiAirToAirCal(
-    final maxEffDry=maxEffDry,
+    final configuration=configuration,
+    final use_Q_flow_nominal=use_Q_flow_nominal,
+    final VPri_flow_nominal=VPri_flow_nominal,
+    final VSec_flow_nominal=VSec_flow_nominal,
+    final Q_flow_nominal(fixed=true)=Q_flow_nominal,
+    final T_a1_nominal(fixed=true)=T_a1_nominal,
+    final T_a2_nominal(fixed=true)=T_a2_nominal,
+    final eps_nominal(fixed=true)=eps_nominal,
+    final nPri=nPri,
+    final nSec=nSec,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
     final phiSecOut=phiSecOut,
@@ -197,19 +240,29 @@ quantities as outputs.
 <h4>Operating modes and coil calculations</h4>
 <p>
 The Boolean input <code>wetMod</code> selects the operating mode of the internal
-calculation block. If <code>wetMod=true</code>, the maximum efficiency is
-<code>maxEffWet</code>, whose default value is 0.8. Otherwise, it is
-<code>maxEffDry</code>, whose default value is 0.65. The effectiveness-reduction
-coefficient <code>effRedCof</code>, shared by both modes, has a default value of
-0.16. These empirical parameters should be calibrated for the specific equipment
-and operating mode.
+calculation block. If <code>wetMod=true</code>, its empirical effectiveness correlation
+uses <code>maxEffWet</code> (default 0.8) and <code>effRedCof</code> (default 0.16).
+If <code>wetMod=false</code>, an instance of
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.DryCoilAirToAirCalculation\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.DryCoilAirToAirCalculation</a>
+uses the effectiveness-NTU method to calculate effectiveness and both outlet temperatures.
+The empirical wet-mode parameters are not used in dry mode.
 </p>
 <p>
-The internal calculation block <code>indWetCal</code> determines the primary
+The dry coil defaults to unmixed cross flow and direct specification of
+<code>eps_nominal=0.65</code>. Its nominal volume flow rates default to the nominal
+air mass flow rates divided by <code>Buildings.Media.Air.dStp</code>. Alternatively,
+set <code>use_Q_flow_nominal=true</code> and specify <code>Q_flow_nominal</code>,
+<code>T_a1_nominal</code>, and <code>T_a2_nominal</code>. The configuration,
+nominal flow rates, nominal performance, and convective-conductance exponents are
+forwarded to the dry calculation block.
+</p>
+<p>
+The internal calculation block <code>wetCoiAirToAirCal</code> determines the primary
 outlet dry-bulb temperature, which is imposed on the primary air stream. It also
 calculates the diagnostic secondary outlet dry-bulb temperature
-<code>indWetCal.TDryBulSecOut</code> and evaporated liquid-water mass flow rate
-<code>indWetCal.mEvaWat_flow</code>. These two quantities are internal to this
+<code>wetCoiAirToAirCal.TDryBulSecOut</code> and evaporated liquid-water mass flow rate
+<code>wetCoiAirToAirCal.mEvaWat_flow</code>. These two quantities are internal to this
 partial model rather than public outputs. An extending model can expose them and
 use the evaporation rate to drive a water-system model.
 </p>
@@ -263,6 +316,12 @@ components that depend on its calculated outlet state.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 22, 2026 by Weiping Huang:<br/>
+Replaced the dry-mode empirical effectiveness parameters with the nominal performance
+parameters for <code>DryCoilAirToAirCalculation</code> and forwarded them to the
+updated calculation block.
+</li>
 <li>
 December 19, 2026 by Weiping Huang:<br/>
 Made the primary inlet water mass fraction a parameter with a default value of 0.01,

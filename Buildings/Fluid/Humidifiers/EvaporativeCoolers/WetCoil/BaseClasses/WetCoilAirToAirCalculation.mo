@@ -2,17 +2,44 @@ within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses;
 block WetCoilAirToAirCalculation
   "Calculates the heat transfer in an indirect wet evaporative cooler"
 
-  parameter Real maxEffDry(
-    final unit="1")=0.65
-    "Maximum efficiency of heat exchanger coil in dry mode";
-
   parameter Real maxEffWet(
     final unit="1")=0.8
     "Maximum efficiency of heat exchanger coil in wet mode";
 
   parameter Real effRedCof(
     final unit="1")=0.16
-    "Effectiveness reduction coefficient for primary-to-secondary flow ratio";
+    "Effectiveness reduction coefficient for primary-to-secondary flow ratio in wet mode";
+
+  parameter Buildings.Fluid.Types.HeatExchangerConfiguration configuration
+    "Heat exchanger configuration in dry mode"
+    annotation(Evaluate=true, Dialog(group="Dry coil"));
+  parameter Boolean use_Q_flow_nominal=true
+    "Set to true to specify Q_flow_nominal and temperatures, or to false to specify effectiveness"
+    annotation(Evaluate=true, Dialog(group="Dry coil"));
+  parameter Modelica.Units.SI.VolumeFlowRate VPri_flow_nominal(min=0)
+    "Nominal primary air volume flow rate for the dry coil"
+    annotation(Dialog(group="Dry coil"));
+  parameter Modelica.Units.SI.VolumeFlowRate VSec_flow_nominal(min=0)
+    "Nominal secondary air volume flow rate for the dry coil"
+    annotation(Dialog(group="Dry coil"));
+  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal(fixed=use_Q_flow_nominal)
+    "Nominal dry-coil heat flow rate (positive from primary to secondary air)"
+    annotation(Dialog(group="Dry coil", enable=use_Q_flow_nominal));
+  parameter Modelica.Units.SI.Temperature T_a1_nominal(fixed=use_Q_flow_nominal)
+    "Nominal primary inlet air temperature for the dry coil"
+    annotation(Dialog(group="Dry coil", enable=use_Q_flow_nominal));
+  parameter Modelica.Units.SI.Temperature T_a2_nominal(fixed=use_Q_flow_nominal)
+    "Nominal secondary inlet air temperature for the dry coil"
+    annotation(Dialog(group="Dry coil", enable=use_Q_flow_nominal));
+  parameter Real eps_nominal(fixed=not use_Q_flow_nominal)
+    "Nominal dry heat exchanger effectiveness"
+    annotation(Dialog(group="Dry coil", enable=not use_Q_flow_nominal));
+  parameter Real nPri(min=1e-6, max=1, unit="1")=0.8
+    "Primary air exponent for dry-coil convective conductance"
+    annotation(Dialog(tab="Heat transfer", group="Dry coil"));
+  parameter Real nSec(min=1e-6, max=1, unit="1")=0.8
+    "Secondary air exponent for dry-coil convective conductance"
+    annotation(Dialog(tab="Heat transfer", group="Dry coil"));
 
   parameter Real phiSecOut(
     final unit="1",
@@ -94,15 +121,26 @@ block WetCoilAirToAirCalculation
     annotation (Placement(transformation(origin={140,-60}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={140,-60}, extent={{-20,-20},{20,20}})));
 
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.DryCoilAirToAirCalculation
+    dryCoiAirToAirCal(
+      final configuration=configuration,
+      final use_Q_flow_nominal=use_Q_flow_nominal,
+      final VPri_flow_nominal=VPri_flow_nominal,
+      final VSec_flow_nominal=VSec_flow_nominal,
+      final Q_flow_nominal(fixed=true)=Q_flow_nominal,
+      final T_a1_nominal(fixed=true)=T_a1_nominal,
+      final T_a2_nominal(fixed=true)=T_a2_nominal,
+      final eps_nominal(fixed=true)=eps_nominal,
+      final nPri=nPri,
+      final nSec=nSec)
+    "Dry-coil calculation used when wetMod=false"
+    annotation(Placement(transformation(extent={{-40,-40},{-20,-20}})));
+
   Real eff(
     unit="1")
     "Actual efficiency of component";
 
 protected
-  Real maxEff(
-    final unit="1")
-    "Internal maximum efficiency selected by the operating mode";
-
   constant Modelica.Units.SI.Density rhoAir=Buildings.Media.Air.dStp
     "Assumed air density used to convert volume flow to mass flow";
   constant Modelica.Units.SI.AbsolutePressure pAir=101325
@@ -132,10 +170,18 @@ protected
     "Secondary inlet water mass fraction";
 
 equation
-  maxEff = if wetMod then maxEffWet else maxEffDry;
-  eff = if abs(VSec_flow) <= 0.001 then 0
-    else max((maxEff - effRedCof*abs(VPri_flow)/abs(VSec_flow)),0);
-  TDryBulPriOut = TDryBulPriIn - eff*(TDryBulSecIn - TWetBulSecIn);
+  connect(TDryBulPriIn, dryCoiAirToAirCal.TDryBulPriIn);
+  connect(TDryBulSecIn, dryCoiAirToAirCal.TDryBulSecIn);
+  connect(VPri_flow, dryCoiAirToAirCal.VPri_flow);
+  connect(VSec_flow, dryCoiAirToAirCal.VSec_flow);
+
+  eff = if wetMod then
+    (if abs(VSec_flow) <= 0.001 then 0 else
+      max(maxEffWet - effRedCof*abs(VPri_flow)/abs(VSec_flow), 0))
+    else dryCoiAirToAirCal.eff;
+  TDryBulPriOut = if wetMod then
+    TDryBulPriIn - eff*(TDryBulSecIn - TWetBulSecIn)
+    else dryCoiAirToAirCal.TDryBulPriOut;
 
   mPri_flow = rhoAir*abs(VPri_flow);
   mSec_flow = rhoAir*abs(VSec_flow);
@@ -171,10 +217,14 @@ equation
     else mSec_flow*(XSecOut - XSecIn)/(1 - XSecOut);
   mSecOut_flow = mSec_flow + mEvaWat_flow;
 
-  if abs(VSec_flow) <= 0.001 then
-    TDryBulSecOut = TDryBulSecIn;
+  if wetMod then
+    if abs(VSec_flow) <= 0.001 then
+      TDryBulSecOut = TDryBulSecIn;
+    else
+      mSecOut_flow*hSecOut = mSec_flow*hSecIn + QPri_flow + mEvaWat_flow*hWatSpray;
+    end if;
   else
-    mSecOut_flow*hSecOut = mSec_flow*hSecIn + QPri_flow + mEvaWat_flow*hWatSpray;
+    TDryBulSecOut = dryCoiAirToAirCal.TDryBulSecOut;
   end if;
 
   assert(noEvent(mEvaWat_flow >= -1e-12),
@@ -192,51 +242,46 @@ evaporative cooler model in the EnergyPlus 23.1 Engineering Reference. The secon
 and evaporation calculations use the additional balances documented below.
 </p>
 <p>
-The Boolean input <code>wetMod</code> specifies whether the system operates in wet mode.
-The protected internal quantity <code>maxEff</code> is selected according to
+The Boolean input <code>wetMod</code> selects the calculation method. In wet mode,
+the empirical effectiveness correlation and the coupled secondary moisture and energy
+balances below are used. In dry mode, an instance of
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.DryCoilAirToAirCalculation\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.DryCoilAirToAirCalculation</a>
+calculates the effectiveness and both outlet dry-bulb temperatures using the
+effectiveness-NTU method.
+</p>
+<h4>Wet-mode empirical effectiveness</h4>
+<p>
+When <code>wetMod=true</code>, the effectiveness of the heat exchanger
+<code>eff</code> is calculated using
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-maxEff = if wetMod then maxEffWet else maxEffDry
+eff = if abs(VSec_flow) &lt;= 0.001 then 0
+      else max(maxEffWet - effRedCof*abs(VPri_flow)/abs(VSec_flow), 0)
 </p>
 <p>
-The public parameter <code>maxEffWet</code> has a default value of 0.8 and is used when
-<code>wetMod=true</code>. The public parameter <code>maxEffDry</code> has a default value
-of 0.65 and is used when <code>wetMod=false</code>. The internal <code>maxEff</code>
-is not accessible for modification from outside the block.
+where <code>VPri_flow</code> and <code>VSec_flow</code> are the volume flow
+rates of the primary and secondary air, respectively. The public parameter
+<code>maxEffWet</code> has a default value of 0.8, and the effectiveness-reduction
+coefficient <code>effRedCof</code> has a default value of 0.16. These empirical
+quantities apply only to wet operation and should be calibrated for the specific equipment.
 </p>
 <p>
-The effective efficiency of the heat exchanger <code>eff</code> is calculated using 
-the formula
-</p>
-<p align=\"center\" style=\"font-style:italic;\">
-eff = if abs(VSec_flow) <= 0.001 then 0
-      else max((maxEff - effRedCof*abs(VPri_flow)/abs(VSec_flow)), 0)
-</p>
-<p>
-where <code>VPri_flow</code> and <code>VSec_flow</code> are the volume flow 
-rates of the primary and secondary fluid media respectively. The effectiveness-reduction
-coefficient <code>effRedCof</code> has a default value of 0.16. This coefficient and the
-mode-specific maximum efficiencies <code>maxEffWet</code> and <code>maxEffDry</code>
-are empirical quantities that should be calibrated for the specific equipment and
-applicable operating mode.
-</p>
-<p>
-If <code>abs(VSec_flow) &lt;= 0.001 m3/s</code>, the effectiveness is set directly to
-zero, which avoids division by zero and represents disabled heat transfer due to negligible
+If <code>abs(VSec_flow) &lt;= 0.001 m3/s</code> in wet mode, the effectiveness is zero,
+which avoids division by zero and represents disabled heat transfer due to negligible
 secondary airflow. Consequently, <code>TDryBulPriOut=TDryBulPriIn</code>. For larger
 secondary flows, the empirical effectiveness correlation above is used.
 </p>
 <p>
-The outlet primary fluid drybulb temperature <code>TDryBulPriOut</code> is calculated 
-using the energy-balance equation
+In wet mode, the primary outlet dry-bulb temperature is calculated using
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
 TDryBulPriOut = TDryBulPriIn - eff*(TDryBulSecIn - TWetBulSecIn)
 </p>
 <p>
-where <code>TDryBulPriIn</code> is the inlet primary fluid drybulb temperature, 
-<code>TDryBulSecIn</code> is the inlet secondary fluid drybulb temperature and 
-<code>TWetBulSecIn</code> is the inlet secondary fluid wetbulb temperature.
+where <code>TDryBulPriIn</code> is the primary inlet dry-bulb temperature,
+<code>TDryBulSecIn</code> is the secondary inlet dry-bulb temperature, and
+<code>TWetBulSecIn</code> is the secondary inlet wet-bulb temperature.
 </p>
 <h4>Total-air basis and primary-side heat transfer</h4>
 <p>
@@ -249,8 +294,9 @@ For water mass fraction <code>X</code>, the enthalpy is
 h = (T - T_ref)*((1 - X)*cpAir + X*cpSte) + X*h_fg
 </p>
 <p>
-The primary-air humidity does not change. The heat transferred to the secondary side
-is calculated directly from the primary moist-air heat capacity and temperature drop:
+The primary-air humidity does not change. In wet mode, the heat transferred to the
+secondary side is calculated directly from the primary moist-air heat capacity and
+temperature drop:
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
 QPri_flow = rhoAir*abs(VPri_flow)
@@ -273,11 +319,31 @@ Buildings.Utilities.Psychrometrics.Xw_TDryBulTWetBul</a> at the fixed absolute p
 <code>pAir=101325 Pa</code>. That pressure is also used for the secondary outlet
 humidity calculation.
 </p>
-<h4>Dry operation</h4>
+<h4>Dry operation and effectiveness-NTU calculation</h4>
 <p>
-When <code>wetMod=false</code>, <code>mEvaWat_flow=0</code> and
-<code>XSecOut=XSecIn</code>. The total secondary mass flow is unchanged, and the
-energy balance determines the secondary outlet temperature.
+When <code>wetMod=false</code>, the inputs <code>TDryBulPriIn</code>,
+<code>TDryBulSecIn</code>, <code>VPri_flow</code>, and <code>VSec_flow</code>
+are connected to the identically named inputs of <code>dryCoiAirToAirCal</code>.
+The public <code>eff</code>, <code>TDryBulPriOut</code>, and
+<code>TDryBulSecOut</code> then take their values directly from that block.
+Consequently, dry operation does not use <code>maxEffWet</code>,
+<code>effRedCof</code>, or <code>TWetBulSecIn</code> in its heat-transfer calculation.
+</p>
+<p>
+The parameters <code>configuration</code>, <code>VPri_flow_nominal</code>,
+<code>VSec_flow_nominal</code>, <code>nPri</code>, and <code>nSec</code> are forwarded
+to the dry block. If <code>use_Q_flow_nominal=true</code>, nominal performance is specified
+by <code>Q_flow_nominal</code>, <code>T_a1_nominal</code>, and
+<code>T_a2_nominal</code>. Otherwise, it is specified directly by
+<code>eps_nominal</code>. The nominal dry effectiveness is not treated as a maximum;
+the dry block determines off-design effectiveness from its UA and capacity-flow relations.
+See the dry block documentation for its equations, supported heat-exchanger configurations,
+and negligible-flow regularization.
+</p>
+<p>
+In dry mode, <code>mEvaWat_flow=0</code> and <code>XSecOut=XSecIn</code>.
+The wet-mode secondary energy and outlet-humidity balance is bypassed because
+<code>TDryBulSecOut</code> is supplied by the dry block.
 </p>
 <h4>Wet operation and water evaporation</h4>
 <p>
@@ -326,10 +392,11 @@ zero because doing so would violate the mass and energy balances.
 </p>
 <h4>Secondary zero-flow policy and result scope</h4>
 <p>
-If <code>abs(VSec_flow) &lt;= 0.001 m3/s</code>, the effectiveness and
+If <code>abs(VSec_flow) &lt;= 0.001 m3/s</code> in wet mode, the effectiveness and
 evaporated-water flow are zero, <code>TDryBulSecOut=TDryBulSecIn</code>, and the
 primary outlet temperature equals its inlet. The nonlinear wet-mode relation and the
-division by secondary volume flow are bypassed in this branch.
+division by secondary volume flow are bypassed in this branch. In dry mode, the
+negligible-flow policy of <code>dryCoiAirToAirCal</code> applies instead.
 </p>
 <p>
 The outputs are calculations only. They do not calculate the total spray-water flow,
@@ -337,7 +404,8 @@ makeup-water consumption, or change a downstream secondary fluid state. Any comp
 that enforces these conditions on its secondary stream must do so separately.
 </p>
 <p>
-For unchanged values of the other inputs, the equations have the following trends:
+For unchanged values of the other inputs in wet mode, the empirical equations have the
+following trends:
 </p>
 <ul>
 <li>
@@ -360,6 +428,12 @@ EnergyPlus 23.1 Engineering Reference</a>, July 26, 2026.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 22, 2026 by Weiping Huang:<br/>
+Replaced the dry-mode empirical effectiveness correlation with an instance of
+<code>DryCoilAirToAirCalculation</code>. Removed <code>maxEffDry</code> and
+<code>maxEff</code>, and added the nominal dry-coil performance parameters.
+</li>
 <li>
 December 19, 2026 by Weiping Huang:<br/>
 Changed <code>XPriIn</code> from an input to a parameter with a default value of 0.01

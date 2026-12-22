@@ -167,7 +167,11 @@ equation
 annotation (
   Diagram(coordinateSystem(extent = {{-200, -180}, {180, 180}})),
   Icon(coordinateSystem(extent = {{-100, -100}, {100, 100}})),
-  experiment(StartTime=350000, StopTime = 604800, Interval = 60, Tolerance = 1e-6),
+  experiment(
+      StartTime=350000,
+      StopTime=604800,
+      Tolerance=1e-06,
+      __Dymola_Algorithm="Dassl"),
   __Dymola_Commands(file = "modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoil/Validation/WetCoilAirToAirWithBasin.mos" "Simulate and plot"),
   Documentation(info = "<html>
 <p>
@@ -192,7 +196,7 @@ water mass fraction are averaged over 600 seconds.
 The component input <code>wetMod</code> is held at <code>true</code> throughout
 the simulation. The coil therefore uses <code>maxEffWet=0.8</code>, matching the
 indirect wet-coil reference simulation, and the basin operates in wet mode. The
-dry-mode selection and <code>maxEffDry</code> are tested separately in
+dry-mode selection and the effectiveness-NTU calculation are tested separately in
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAirCalculation\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Validation.WetCoilAirToAirCalculation</a>.
 </p>
@@ -234,6 +238,10 @@ quantities are not validated by this example.
 </p>
 </html>", revisions = "<html>
 <ul>
+<li>
+December 22, 2026 by Weiping Huang:<br/>
+Updated the cross-reference to the dry-mode effectiveness-NTU validation.
+</li>
 <li>
 December 19, 2026 by Weiping Huang:<br/>
 Updated the component parameters for separate wet and dry maximum efficiencies and

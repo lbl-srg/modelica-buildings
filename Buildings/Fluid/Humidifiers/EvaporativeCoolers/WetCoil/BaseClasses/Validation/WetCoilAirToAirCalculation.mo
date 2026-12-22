@@ -2,9 +2,15 @@ within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.Valida
 model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation block"
   extends Modelica.Icons.Example;
 
-  parameter Real maxEffDry(
-    unit="1")=0.65
-    "Maximum efficiency of heat exchanger coil in dry mode";
+  parameter Buildings.Fluid.Types.HeatExchangerConfiguration configuration=
+    Buildings.Fluid.Types.HeatExchangerConfiguration.CrossFlowUnmixed
+    "Heat exchanger configuration in dry mode";
+
+  parameter Real eps_nominal(
+    unit="1",
+    min=0,
+    max=1)=0.65
+    "Nominal dry heat exchanger effectiveness";
 
   parameter Real maxEffWet(
     unit="1")=0.8
@@ -26,7 +32,11 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
     "Primary inlet water mass fraction per kilogram of total moist air";
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal1(
-    final maxEffDry=maxEffDry,
+    final configuration=configuration,
+    final use_Q_flow_nominal=false,
+    final VPri_flow_nominal=V_flow_nominal,
+    final VSec_flow_nominal=V_flow_nominal,
+    final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
     final XPriIn=XPriIn_nominal)
@@ -35,7 +45,11 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
             10}})));
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal2(
-    final maxEffDry=maxEffDry,
+    final configuration=configuration,
+    final use_Q_flow_nominal=false,
+    final VPri_flow_nominal=V_flow_nominal,
+    final VSec_flow_nominal=V_flow_nominal,
+    final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
     final phiSecOut=0.95,
@@ -45,7 +59,11 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
             10}})));
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal3(
-    final maxEffDry=maxEffDry,
+    final configuration=configuration,
+    final use_Q_flow_nominal=false,
+    final VPri_flow_nominal=V_flow_nominal,
+    final VSec_flow_nominal=V_flow_nominal,
+    final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
     final XPriIn=XPriIn_nominal)
@@ -54,7 +72,11 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
             10}})));
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal4(
-    final maxEffDry=maxEffDry,
+    final configuration=configuration,
+    final use_Q_flow_nominal=false,
+    final VPri_flow_nominal=V_flow_nominal,
+    final VSec_flow_nominal=V_flow_nominal,
+    final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
     final XPriIn=XPriIn_nominal)
@@ -63,7 +85,11 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
             10}})));
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal5(
-    final maxEffDry=maxEffDry,
+    final configuration=configuration,
+    final use_Q_flow_nominal=false,
+    final VPri_flow_nominal=V_flow_nominal,
+    final VSec_flow_nominal=V_flow_nominal,
+    final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
     final XPriIn=XPriIn_nominal)
@@ -203,6 +229,20 @@ equation
   connect(VSecLowCon.y, wetCoiAirToAirCal5.VSec_flow) annotation (Line(points={{-59,
           -140},{40,-140},{40,-138.333},{58.3333,-138.333}},
                                                          color={0,0,127}));
+
+  when terminal() then
+    assert(abs(wetCoiAirToAirCal3.eff - eps_nominal) < 1e-8,
+      "The dry-mode effectiveness must equal eps_nominal at nominal air flow rates.");
+    assert(abs(wetCoiAirToAirCal3.TDryBulPriOut - 305.9) < 1e-5,
+      "Incorrect dry-mode final primary outlet temperature.");
+    assert(abs(wetCoiAirToAirCal3.TDryBulSecOut - 301.4) < 1e-5,
+      "Incorrect dry-mode final secondary outlet temperature.");
+    assert(abs(wetCoiAirToAirCal4.TDryBulPriOut - TDryBulSup_nominal) < 1e-8,
+      "The dry-mode primary outlet temperature must not depend on the secondary wet-bulb temperature.");
+    assert(abs(wetCoiAirToAirCal4.TDryBulSecOut - TDryBulSup_nominal) < 1e-8,
+      "The dry-mode secondary outlet temperature must equal its inlet when both dry-bulb inlet temperatures are equal.");
+  end when;
+
 initial equation
   assert(abs(wetCoiAirToAirCal5.eff) < 1e-12,
     "The effectiveness must be zero when the secondary-air volume flow rate is below the threshold.");
@@ -224,31 +264,41 @@ initial equation
 
   assert(abs(wetCoiAirToAirCal3.mEvaWat_flow) < 1e-12,
     "The evaporated-water flow must be zero in dry mode.");
-  assert(abs(wetCoiAirToAirCal3.TDryBulSecOut - 299.510550521172) < 1e-5,
-    "The dry-mode secondary outlet temperature does not satisfy the heat balance.");
+  assert(abs(wetCoiAirToAirCal3.eff - eps_nominal) < 1e-8,
+    "The dry-mode effectiveness must equal eps_nominal at nominal air flow rates.");
+  assert(abs(wetCoiAirToAirCal3.TDryBulPriOut - TDryBulSup_nominal) < 1e-8,
+    "The initial primary outlet temperature must equal its inlet when both dry-bulb inlet temperatures are equal.");
+  assert(abs(wetCoiAirToAirCal3.TDryBulSecOut - TDryBulSup_nominal) < 1e-8,
+    "The initial secondary outlet temperature must equal its inlet when both dry-bulb inlet temperatures are equal.");
 
 annotation (Documentation(info="<html>
 <p>
 This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation</a>,
-which calculates the primary- and secondary-air outlet dry-bulb temperatures and the
-evaporated liquid-water flow using inlet-air conditions, volume flow rates,
-and empirically determined performance coefficients.
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.WetCoilAirToAirCalculation</a>.
+The wet-mode instances test the empirical effectiveness correlation and coupled secondary
+moisture and energy balances. The dry-mode instances test delegation to
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.DryCoilAirToAirCalculation\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.BaseClasses.DryCoilAirToAirCalculation</a>
+and its effectiveness-NTU calculation.
 </p>
 <p>
-The first two instances use <code>wetMod=true</code> and therefore select
-<code>maxEffWet</code>. Their respective secondary outlet relative humidity parameters
-are <code>phiSecOut=1</code> and <code>phiSecOut=0.95</code>. The third and fourth instances
-use <code>wetMod=false</code> and select <code>maxEffDry</code>. The fifth instance operates
-in wet mode with zero secondary airflow. All instances use <code>effRedCof=0.16</code>.
-Both mass flow rates are derived internally from the input volume flows using
+The first two instances use <code>wetMod=true</code>, with
+<code>maxEffWet=0.8</code> and secondary outlet relative humidity parameters of
+<code>phiSecOut=1</code> and <code>phiSecOut=0.95</code>, respectively. The third
+and fourth instances use <code>wetMod=false</code>. The fifth instance operates in wet
+mode with negligible secondary airflow. All instances use <code>effRedCof=0.16</code>
+for their wet-mode calculation and the same dry-coil nominal data:
+<code>configuration=CrossFlowUnmixed</code>, nominal primary and secondary volume
+flow rates of <code>1 m3/s</code>, and <code>eps_nominal=0.65</code> with
+<code>use_Q_flow_nominal=false</code>.
+</p>
+<p>
+Mass flow rates are derived internally from the input volume flows using
 <code>Buildings.Media.Air.dStp=1.2 kg/m3</code>. The secondary inlet water mass fraction
-is derived from the secondary dry- and wet-bulb temperatures using the fixed pressure
-101325 Pa. The primary inlet water mass fraction parameter has a default value of
-<code>XPriIn=0.01</code>, and the spray-water temperature retains its default value
-of 293.15 K. Thus, the validation exercises both
-operating-mode selections and two outlet humidity levels.
+is derived from the secondary dry- and wet-bulb temperatures at 101325 Pa for the wet
+calculations. The primary inlet water mass fraction is <code>XPriIn=0.01</code>, and
+the spray-water temperature retains its default value of 293.15 K.
 </p>
 <p>
 This model considers five validation instances with:
@@ -278,36 +328,50 @@ In each of the first four instances, only the input identified above varies with
 the other physical inputs and the operating-mode signal are held constant.
 </p>
 <p>
-Initialization assertions independently check the wet-mode
-outlet temperatures and evaporation flows at 100% and 95% relative humidity, and the
-dry-mode heat balance with zero evaporation. For the fifth instance, additional assertions
+Initialization assertions check the unchanged wet-mode outlet temperatures and evaporation
+flows at 100% and 95% relative humidity. In dry mode, they check zero evaporation,
+<code>eff=eps_nominal</code> at nominal flow, and unchanged outlet temperatures when
+both inlet dry-bulb temperatures are equal. For the fifth instance, additional assertions
 check zero effectiveness, zero evaporation, and unchanged primary and secondary temperatures.
 </p>
 <p>
-The plots generated by the validation scripts show that the outlet primary fluid
-drybulb temperature <code>TDryBulPriOut</code>, and hence the cooling rate,
-changes as follows.
+At the end of the simulation, assertions check that the third instance retains
+<code>eff=0.65</code> and produces <code>TDryBulPriOut=305.9 K</code> and
+<code>TDryBulSecOut=301.4 K</code> when the secondary inlet reaches 311.15 K.
+The fourth instance must keep both outlet temperatures at 296.15 K despite its
+secondary wet-bulb temperature ramp, confirming that this signal does not affect dry heat transfer.
+</p>
+<p>
+The plots generated by the validation scripts demonstrate the mode-specific dependencies:
 </p>
 <ul>
 <li>
-On plot 1, an increasing <code>VPri_flow</code> leads to an increase in
-<code>TDryBulPriOut</code>.
+In wet-mode plot 1, increasing <code>VPri_flow</code> reduces the wet effectiveness,
+so <code>TDryBulPriOut</code> increases (less primary-air cooling).
 </li>
 <li>
-On plot 2, an increasing <code>VSec_flow</code> results in a decrease in
-<code>TDryBulPriOut</code>.
+In wet-mode plot 2, increasing <code>VSec_flow</code> increases the wet effectiveness,
+so <code>TDryBulPriOut</code> decreases (more primary-air cooling).
 </li>
 <li>
-On plot 3, an increasing <code>TDryBulSecIn</code> leads to a decrease in
-<code>TDryBulPriOut.
-</code></li>
+In dry-mode plot 3, the primary and secondary flow rates remain at their nominal values,
+so <code>eff=0.65</code>. As the secondary inlet becomes hotter than the primary inlet,
+the primary outlet temperature increases and the secondary outlet temperature decreases.
+</li>
 <li>
-On plot 4, an increasing <code>TWetBulSecIn</code> leads to an increase in
-<code>TDryBulPriOut.</code>
+In dry-mode plot 4, changing <code>TWetBulSecIn</code> has no effect because both
+dry-bulb inlet temperatures and both flow rates are constant. Both outlet temperatures
+remain at <code>TDryBulSup_nominal</code>.
 </li>
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 22, 2026 by Weiping Huang:<br/>
+Replaced <code>maxEffDry</code> with nominal dry-coil effectiveness-NTU data and
+updated the dry-mode assertions and expected temperature trends. The wet-mode reference
+assertions and negligible-secondary-flow test are unchanged.
+</li>
 <li>
 December 19, 2026 by Weiping Huang:<br/>
 Changed the primary inlet water mass fraction assignments to parameter bindings and

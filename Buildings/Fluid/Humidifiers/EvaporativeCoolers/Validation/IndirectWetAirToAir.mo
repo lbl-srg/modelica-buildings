@@ -18,7 +18,12 @@ model IndirectWetAirToAir
     "Primary air inlet water mass fraction per kilogram of total moist air";
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir
-    indWetEvaCoo(final perIndWetAirToAirEvaCoo=perIndWetAirToAirEvaCoo)
+    indWetEvaCoo(
+      final perIndWetAirToAirEvaCoo(
+        Q_flow_nominal(fixed=true),
+        T_a1_nominal(fixed=true),
+        T_a2_nominal(fixed=true),
+        eps_nominal(fixed=true))=perIndWetAirToAirEvaCoo)
     "Indirect wet air-to-air evaporative cooler"
     annotation (Placement(transformation(extent={{-10,10},{10,30}})));
 
@@ -166,6 +171,11 @@ they are not validated here against independent measurements.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 22, 2026, by Weiping Huang:<br/>
+Updated the performance-record assignment for the nominal dry-coil parameters
+required by the effectiveness-NTU calculation.
+</li>
 <li>
 December 20, 2026, by Weiping Huang:<br/>
 First implementation.

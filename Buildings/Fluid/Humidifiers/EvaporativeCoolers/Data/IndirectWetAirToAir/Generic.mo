@@ -11,8 +11,30 @@ record Generic
     "Nominal primary air pressure drop";
   parameter Modelica.Units.SI.PressureDifference dp2_nominal=150
     "Nominal secondary air pressure drop";
-  parameter Real maxEffDry(unit="1", min=0, max=1)=0.65
-    "Maximum heat exchanger efficiency in dry mode";
+  parameter Buildings.Fluid.Types.HeatExchangerConfiguration configuration=
+    Buildings.Fluid.Types.HeatExchangerConfiguration.CrossFlowUnmixed
+    "Heat exchanger configuration in dry mode";
+  parameter Boolean use_Q_flow_nominal=false
+    "Set to true to specify Q_flow_nominal and temperatures, or to false to specify effectiveness";
+  parameter Modelica.Units.SI.VolumeFlowRate VPri_flow_nominal=
+    m1_flow_nominal/Buildings.Media.Air.dStp
+    "Nominal primary air volume flow rate for the dry coil";
+  parameter Modelica.Units.SI.VolumeFlowRate VSec_flow_nominal=
+    m2_flow_nominal/Buildings.Media.Air.dStp
+    "Nominal secondary air volume flow rate for the dry coil";
+  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal(fixed=use_Q_flow_nominal)
+    "Nominal dry-coil heat flow rate (positive from primary to secondary air)";
+  parameter Modelica.Units.SI.Temperature T_a1_nominal(fixed=use_Q_flow_nominal)
+    "Nominal primary inlet air temperature for the dry coil";
+  parameter Modelica.Units.SI.Temperature T_a2_nominal(fixed=use_Q_flow_nominal)
+    "Nominal secondary inlet air temperature for the dry coil";
+  parameter Real eps_nominal(unit="1", min=0, max=1,
+    fixed=not use_Q_flow_nominal)=0.65
+    "Nominal dry heat exchanger effectiveness";
+  parameter Real nPri(unit="1", min=1e-6, max=1)=0.8
+    "Primary air exponent for dry-coil convective conductance";
+  parameter Real nSec(unit="1", min=1e-6, max=1)=0.8
+    "Secondary air exponent for dry-coil convective conductance";
   parameter Real maxEffWet(unit="1", min=0, max=1)=0.8
     "Maximum heat exchanger efficiency in wet mode";
   parameter Real effRedCof(unit="1")=0.16
@@ -68,10 +90,13 @@ Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir</a>.
 <h4>Contents</h4>
 <p>
 The parameters specify the nominal primary and secondary air flow rates and
-pressure drops, the dry- and wet-mode coil effectiveness, the effectiveness
-reduction coefficient, the secondary outlet relative humidity, spray-water
-temperature, primary inlet humidity, primary air time constant, number of fans,
-basin geometry, makeup-water flow, and recirculation-loop operation.
+pressure drops, the wet-mode empirical coefficients, the dry-coil configuration and
+nominal effectiveness-NTU performance data, the secondary outlet relative humidity,
+spray-water temperature, primary inlet humidity, primary air time constant, number
+of fans, basin geometry, makeup-water flow, and recirculation-loop operation.
+By default, dry-mode performance is specified using <code>eps_nominal=0.65</code>;
+setting <code>use_Q_flow_nominal=true</code> instead enables nominal heat-flow and
+inlet-temperature data.
 The target basin water level is a parameter of the cooler model rather than of
 this record.
 </p>
@@ -111,6 +136,11 @@ when equipment-specific information becomes available.
 </html>",
     revisions="<html>
 <ul>
+<li>
+December 22, 2026, by Weiping Huang:<br/>
+Replaced <code>maxEffDry</code> with the nominal dry-coil effectiveness-NTU parameters
+used by <code>DryCoilAirToAirCalculation</code>.
+</li>
 <li>
 December 20, 2026, by Weiping Huang:<br/>
 First implementation.

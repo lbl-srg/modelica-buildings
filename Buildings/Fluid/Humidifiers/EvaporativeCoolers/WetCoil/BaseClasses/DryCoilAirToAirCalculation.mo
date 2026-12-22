@@ -57,10 +57,6 @@ block DryCoilAirToAirCalculation
   Modelica.Units.SI.ThermalConductance CMin "Minimum heat capacity flow rate";
   Modelica.Units.SI.ThermalConductance hAPri "Primary convective conductance";
   Modelica.Units.SI.ThermalConductance hASec "Secondary convective conductance";
-  Modelica.Units.SI.ThermalConductance CHot "Capacity flow rate of the hotter stream";
-  Modelica.Units.SI.ThermalConductance CCold "Capacity flow rate of the colder stream";
-  Modelica.Units.SI.Temperature THotIn "Higher inlet air temperature";
-  Modelica.Units.SI.Temperature TColdIn "Lower inlet air temperature";
 
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TDryBulPriIn(
     final unit="K", displayUnit="degC", final quantity="ThermodynamicTemperature")
@@ -165,21 +161,14 @@ equation
     CMax_flow_nominal=CMax_flow_nominal,
     delta=delta);
 
-  THotIn = max(TDryBulPriIn, TDryBulSecIn);
-  TColdIn = min(TDryBulPriIn, TDryBulSecIn);
-  CHot = if TDryBulPriIn >= TDryBulSecIn then CPri else CSec;
-  CCold = if TDryBulPriIn >= TDryBulSecIn then CSec else CPri;
-  Q_flow = eff*CMin*(THotIn - TColdIn);
+  Q_flow = eff*CMin*(TDryBulPriIn - TDryBulSecIn);
 
   if CMin <= delta*CMin_flow_nominal then
     TDryBulPriOut = TDryBulPriIn;
     TDryBulSecOut = TDryBulSecIn;
-  elseif TDryBulPriIn >= TDryBulSecIn then
-    TDryBulPriOut = THotIn - Q_flow/CHot;
-    TDryBulSecOut = TColdIn + Q_flow/CCold;
   else
-    TDryBulPriOut = TColdIn + Q_flow/CCold;
-    TDryBulSecOut = THotIn - Q_flow/CHot;
+    TDryBulPriOut = TDryBulPriIn - Q_flow/CPri;
+    TDryBulSecOut = TDryBulSecIn + Q_flow/CSec;
   end if;
 
   annotation(defaultComponentName="dryCoiAirToAirCal", preferredView="info",

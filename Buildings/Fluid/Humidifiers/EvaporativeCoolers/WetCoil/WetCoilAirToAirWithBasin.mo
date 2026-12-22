@@ -167,6 +167,10 @@ equation
     Documentation(revisions="<html>
 <ul>
 <li>
+December 22, 2026, by Weiping Huang:<br/>
+Updated the dry-operation documentation for the nested effectiveness-NTU coil calculation.
+</li>
+<li>
 December 20, 2026, by Weiping Huang:<br/>
 First implementation.
 </li>
@@ -190,8 +194,9 @@ heat exchanger evaporates into the secondary air, indirectly cooling the primary
 air without adding moisture to the primary air stream. The secondary outlet
 relative humidity used by the evaporation calculation is set by
 <code>phiSecOut</code>. In dry mode (<code>wetMod=false</code>), the
-recirculation pump is off, the coil uses <code>maxEffDry</code>, and the
-evaporation and blowdown mass flow rates are zero.
+recirculation pump is off, the coil uses the nested
+<code>DryCoilAirToAirCalculation</code> block and its effectiveness-NTU relations,
+and the evaporation and blowdown mass flow rates are zero.
 </p>
 <p>
 The inherited air-side model imposes the calculated dry-bulb temperature at the
