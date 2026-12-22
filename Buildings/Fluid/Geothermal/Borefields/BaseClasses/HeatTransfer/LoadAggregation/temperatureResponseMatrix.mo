@@ -97,7 +97,11 @@ the thermal response will be calculated and written as a
 <code>.mat</code> file. Otherwise, the
 thermal response will simply be read from the
 <code>.mat</code> file. In the <code>.mat</code> file, the data
-is saved in a matrix with the name <code>TStep</code>, where the first column is
+is saved in a matrix with the name <code>gFun</code>, where the first column is
+the time (in seconds) and the second column is the g-function. After reading, it is
+divided by <i>2 &pi; H n<sub>Bor</sub> k<sub>soi</sub></i> to obtain the temperature
+step response, with <code>H</code> being the borehole length, <i>n<sub>Bor</sub></i>
+the number of boreholes and <i>k<sub>soi</sub></i> the thermal conductivity of the soil.
 the time (in seconds) and the second column is the temperature step response,
 which is the g-function divided by <i>2 &pi; H k<sub>soi</sub></i>, with
 <code>H</code> being the borehole length and <i>k<sub>soi</sub></i> being the thermal
