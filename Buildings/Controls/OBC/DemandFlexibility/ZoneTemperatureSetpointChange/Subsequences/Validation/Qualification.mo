@@ -9,7 +9,7 @@ model Qualification
     final TZonHys=0.5,
     airConMod=Buildings.Controls.OBC.DemandFlexibility.Types.AirConditioningMode.Cooling)
     "Zone qualification check"
-    annotation (Placement(transformation(extent={{40,-20},{80,20}})));
+    annotation (Placement(transformation(extent={{60,0},{80,20}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Sin TZon[2](
     each final amplitude=2,
     each final freqHz=1/86400,
@@ -32,12 +32,13 @@ model Qualification
 
 equation
   connect(TZon.y, qua.TZon)
-    annotation (Line(points={{-38,60},{0,60},{0,12},{36,12}},
+    annotation (Line(points={{-38,60},{0,60},{0,16},{58,16}},
       color={0,0,127}));
   connect(uStaZon.y, qua.uStaZon)
-    annotation (Line(points={{-38,0},{36,0}}, color={255,0,255}));
+    annotation (Line(points={{-38,0},{2,0},{2,10},{58,10}},
+                                              color={255,0,255}));
   connect(uRogZon.y, qua.uRogZon)
-    annotation (Line(points={{-38,-60},{0,-60},{0,-12},{36,-12}},
+    annotation (Line(points={{-38,-60},{0,-60},{0,4},{58,4}},
       color={255,0,255}));
 
   annotation (experiment(StopTime=86400, Interval=1, Tolerance=1e-06),

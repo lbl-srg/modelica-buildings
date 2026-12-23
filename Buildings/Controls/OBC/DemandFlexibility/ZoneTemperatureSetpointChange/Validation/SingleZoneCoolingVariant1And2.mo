@@ -90,11 +90,11 @@ equation
   connect(setChaConCooVar2.TComZonSet[1], delTZonSetVar2.u)
     annotation (Line(points={{62,-90},{78,-90}}, color={0,0,127}));
   connect(delTZonSetVar1.y, setChaConCooVar1.TCurZonSet[1]) annotation (Line(
-        points={{102,50},{120,50},{120,20},{30,20},{30,39.7143},{38,39.7143}},
+        points={{102,50},{120,50},{120,20},{20,20},{20,39.7143},{38,39.7143}},
                                                                       color={0,0,
           127}));
   connect(delTZonSetVar2.y, setChaConCooVar2.TCurZonSet[1]) annotation (Line(
-        points={{102,-90},{120,-90},{120,-120},{30,-120},{30,-100.286},{38,
+        points={{102,-90},{120,-90},{120,-120},{20,-120},{20,-100.286},{38,
           -100.286}},
         color={0,0,127}));
   connect(qua.yQua, setChaConCooVar1.uQua) annotation (Line(points={{-18,110},{
