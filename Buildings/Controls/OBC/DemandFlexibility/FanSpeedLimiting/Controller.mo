@@ -131,7 +131,7 @@ protected
     final priCri=priCri,
     final fanSiz=fanSiz)
     "Prioritization of the air handling units for fan speed limiting"
-    annotation (Placement(transformation(extent={{-40,0},{-20,20}})));
+    annotation (Placement(transformation(extent={{60,0},{80,20}})));
   Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.LowerUpperBound lowUppBou(
     final nAHU=nAHU,
     final fanSpeDel_small=fanSpeDel_small,
@@ -169,18 +169,15 @@ protected
   Buildings.Controls.OBC.CDL.Logical.Not notLowUppBou[nAHU]
     "Check if the current fan speed limit has not reached a lower bound or an upper bound"
     annotation (Placement(transformation(extent={{-120,-40},{-100,-20}})));
-  Buildings.Controls.OBC.CDL.Logical.Not notQua[nAHU]
-    "Disqualification flag for the prioritization"
-    annotation (Placement(transformation(extent={{-100,120},{-80,140}})));
   Buildings.Controls.OBC.CDL.Logical.And andQuaPBuiShe[nAHU]
     "Fan is qualified, and the building needs electricity demand shed"
     annotation (Placement(transformation(extent={{-100,80},{-80,100}})));
-  Buildings.Controls.OBC.CDL.Logical.And andQuaPri[nAHU]
-    "Fan is qualified and the building needs electricity demand shed, and the fan is prioritized"
-    annotation (Placement(transformation(extent={{20,120},{40,140}})));
   Buildings.Controls.OBC.CDL.Logical.And andAll[nAHU]
     "All conditions are satisfied for a fan to be enabled for fan speed limit operation"
-    annotation (Placement(transformation(extent={{80,100},{100,120}})));
+    annotation (Placement(transformation(extent={{-40,80},{-20,100}})));
+  Buildings.Controls.OBC.CDL.Logical.Not notEna[nAHU]
+    "Fan is not enabled, used as the disqualification flag for the prioritization"
+    annotation (Placement(transformation(extent={{0,80},{20,100}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant conNotEleDem[nAHU](
     final k=fill(true, nAHU))
     if zonConVar <> Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
@@ -212,30 +209,22 @@ equation
                                                  color={255,0,255}));
   connect(uQua, andQuaPBuiShe.u1) annotation (Line(points={{-280,140},{-140,140},
           {-140,90},{-102,90}}, color={255,0,255}));
-  connect(uQua, notQua.u) annotation (Line(points={{-280,140},{-140,140},{-140,130},
-          {-102,130}},color={255,0,255}));
-  connect(notQua.y, pri.disFla) annotation (Line(points={{-78,130},{-60,130},{-60,
-          16},{-42,16}},
-                     color={255,0,255}));
-  connect(fanSpe, pri.fanSpe) annotation (Line(points={{-280,-60},{-60,-60},{-60,
-          10},{-42,10}},  color={0,0,127}));
+  connect(fanSpe, pri.fanSpe) annotation (Line(points={{-280,-60},{40,-60},{40,10},
+          {58,10}}, color={0,0,127}));
   connect(nSel, pri.nSel) annotation (Line(points={{-280,-20},{-240,-20},{-240,4},
-          {-42,4}},       color={255,127,0}));
+          {58,4}}, color={255,127,0}));
   connect(repPBuiShe.y, andQuaPBuiShe.u2) annotation (Line(points={{-138,30},{-120,
           30},{-120,82},{-102,82}}, color={255,0,255}));
-  connect(andQuaPBuiShe.y, andQuaPri.u1) annotation (Line(points={{-78,90},{-20,
-          90},{-20,130},{18,130}},
-                              color={255,0,255}));
-  connect(pri.yEna, andQuaPri.u2) annotation (Line(points={{-18,10},{0,10},{0,122},
-          {18,122}},                      color={255,0,255}));
-  connect(andQuaPri.y, andAll.u1) annotation (Line(points={{42,130},{60,130},{60,
-          110},{78,110}}, color={255,0,255}));
-  connect(notLowUppBou.y, andAll.u2) annotation (Line(points={{-98,-30},{60,-30},
-          {60,102},{78,102}},
-                          color={255,0,255}));
-  connect(andAll.y, adj.uEna) annotation (Line(points={{102,110},{120,110},{120,
-          -126},{138,-126}},
-                     color={255,0,255}));
+  connect(andQuaPBuiShe.y, andAll.u1)
+    annotation (Line(points={{-78,90},{-42,90}}, color={255,0,255}));
+  connect(notLowUppBou.y, andAll.u2) annotation (Line(points={{-98,-30},{-60,-30},
+          {-60,82},{-42,82}}, color={255,0,255}));
+  connect(andAll.y, notEna.u)
+    annotation (Line(points={{-18,90},{-2,90}}, color={255,0,255}));
+  connect(notEna.y, pri.disFla) annotation (Line(points={{22,90},{40,90},{40,16},
+          {58,16}}, color={255,0,255}));
+  connect(pri.yEna, adj.uEna) annotation (Line(points={{82,10},{120,10},{120,-126},
+          {138,-126}}, color={255,0,255}));
   connect(adj.fanSpeLimCom, samSetCha.u) annotation (Line(points={{162,-130},{180,
           -130},{180,0},{198,0}},  color={0,0,127}));
   connect(conPBuiRedTar.y, eleDem.PBuiRedTar) annotation (Line(points={{-218,80},
@@ -260,6 +249,12 @@ equation
     Documentation(revisions="<html>
 <ul>
 <li>
+December 23, 2026, by Weiping Huang:<br/>
+Changed the prioritization to only consider the air handling units that meet all
+enablement conditions, and changed the fan speed limit adjustment to be enabled by
+the output of the prioritization.
+</li>
+<li>
 December 9, 2026, by Weiping Huang and Liam Cochrane:<br/>
 Implemented the fan speed limiting control logic, including the
 prioritization of the air handling units.
@@ -272,9 +267,10 @@ First implementation.
 </html>", info="<html>
 <p>
 This block performs fan speed limit operation for all air handling
-units in a building. This block first checks whether an air handling
-unit is enabled for the fan speed limit, then executes the
-fan speed limit operation by outputting new fan speed limits.
+units in a building. This block first checks whether each air handling
+unit is enabled for the fan speed limit operation, then prioritizes among the
+enabled air handling units, and lastly executes the fan speed limit operation
+for the prioritized air handling units by outputting new fan speed limits.
 </p>
 <h4>Parameter Definitions</h4>
 <p>
@@ -306,7 +302,7 @@ for more information. The parameter <code>fanSiz</code> is only used when
 <h4>Fan Enablement</h4>
 <p>
 This block checks whether each air handling unit is enabled for the fan
-speed limit operation. There are <i>4</i> conditions to check, as follows:
+speed limit operation. There are <i>3</i> conditions to check, as follows:
 </p>
 <ol>
 <li>
@@ -323,16 +319,6 @@ The building, where the air handling unit is located, has not reached an electri
 demand reduction goal. Specific logic of this electricity demand check is represented by
 <a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.Generic.ElectricityDemand\">
 Buildings.Controls.OBC.DemandFlexibility.Generic.ElectricityDemand</a>.
-<li>
-The air handling unit is prioritized for fan speed limiting by the
-<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Prioritization\">
-Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Prioritization</a>
-block. Note that an air
-handling unit needs to be both qualified and prioritized before it can go
-through the fan speed limit operation. Air handling units that are not
-qualified, i.e., <code>uQua = false</code>, are excluded from the
-prioritization. The number of air handling units to be prioritized is
-specified by the input variable <code>nSel</code>.
 </li>
 <li>
 <code>fanSpeLimCur</code> has not reached a lower bound or an upper bound. Specific
@@ -343,27 +329,51 @@ Note that different air handling units can have different lower bounds or upper 
 </li>
 </ol>
 <p>
-All <i>4</i> conditions need to be met for an air handling unit to be enabled for
+All <i>3</i> conditions need to be met for an air handling unit to be enabled for
 the fan speed limit operation. If <code>zonConVar</code> has a value of Variant <i>1</i>
-or Variant <i>2</i>, Condition <i>2</i> is not used, thus the remaining <i>3</i>
+or Variant <i>2</i>, Condition <i>2</i> is not used, thus the remaining <i>2</i>
 conditions need to be met for the fan speed limit operation enablement.
+</p>
+<h4>Fan Prioritization</h4>
+<p>
+Only the air handling units that are enabled, i.e., that meet all of the above
+conditions, are considered in the prioritization. All other air handling units are
+excluded through the input <code>disFla</code> of the
+<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Prioritization\">
+Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Prioritization</a>
+block. Among the enabled air handling units, this block selects the <code>nSel</code>
+units with the largest values of the prioritization criterion <code>priCri</code>.
+If fewer than <code>nSel</code> air handling units are enabled, all enabled units
+are prioritized.
+</p>
+<p>
+Note that an air handling unit whose <code>fanSpeLimCur</code> has reached a lower
+bound or an upper bound is no longer enabled. It therefore no longer takes up one of
+the <code>nSel</code> selections, and the enabled air handling unit that ranks next
+is prioritized instead. Thus, during the load-shed mode and the load-rebound mode,
+the fan speed limits of the air handling units are changed one group after another
+in the order of their priority.
 </p>
 <h4>Fan Speed Limit Adjustment</h4>
 <p>
-For all air handling units that are enabled for the fan speed limit operation,
-this block takes the input variable <code>fanSpeLimCur</code>, executes the
-fan speed limit operation, and outputs the new fan speed limit
-<code>fanSpeLimCom</code>. The fan speed limit operation operation is executed
-every <code>setChaWaiTim</code> seconds. Refer to the
+For all air handling units that are both enabled and prioritized for the fan speed
+limit operation, this block takes the input variable <code>fanSpeLimCur</code>,
+executes the fan speed limit operation, and outputs the new fan speed limit
+<code>fanSpeLimCom</code>. The fan speed limit operation is executed
+every <code>setChaWaiTim</code> seconds. In the load-shed mode and the load-rebound
+mode, air handling units that are not both enabled and prioritized keep their current
+fan speed limit. In the default mode, the fan speed limits of all air handling units
+are set to <code>fanSpeLimDef</code>, regardless of the enablement and the
+prioritization. Refer to the
 <a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Adjustment\">
 Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Adjustment</a>
 block for more detailed description.
 </p>
 <p>
 Note that the fan speed limit operation execution for each air handling unit is
-independent, meaning that if different air handling units are enabled for the
-fan speed limit operation at different times, the fan speed limits will be
-different for different air handling units.
+independent, meaning that if different air handling units are enabled and
+prioritized for the fan speed limit operation at different times, the fan speed
+limits will be different for different air handling units.
 </p>
 <p>
 Also note that if <code>zonConVar</code> has a value of Variant <i>1</i>, the

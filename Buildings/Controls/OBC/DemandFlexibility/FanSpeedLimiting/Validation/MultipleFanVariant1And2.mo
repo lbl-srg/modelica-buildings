@@ -124,11 +124,13 @@ otherwise.
 </p>
 <p>
 The fans are prioritized by fan size, with <code>fanSiz = {20, 10}</code>,
-and only <code>nSel = 1</code> air handling unit is prioritized. Thus,
-air handling unit <i>1</i>, which has the larger fan, is prioritized
-whenever it is qualified, and air handling unit <i>2</i> is prioritized
-only when air handling unit <i>1</i> is disqualified. The output of the
-block
+and only <code>nSel = 1</code> air handling unit is prioritized at a time.
+Only air handling units that are enabled, i.e., that are qualified and
+whose fan speed limit has not reached a lower bound or an upper bound, are
+considered in the prioritization. Thus, air handling unit <i>1</i>, which
+has the larger fan, is prioritized whenever it is enabled, and air handling
+unit <i>2</i> is prioritized only when air handling unit <i>1</i> is
+disqualified or has reached its bound. The output of the block
 <a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Qualification\">
 FanSpeedLimiting.Subsequences.Qualification</a>
 is connected to the input <code>uQua</code>. Air handling unit <i>1</i>
@@ -143,39 +145,68 @@ commanded fan speed limit back to <code>fanSpeLimCur</code> after
 </p>
 <p>
 Expected results for Variant <i>1</i> (<code>uniDelVar1.y</code>):
-on day <i>1</i>, air handling unit <i>1</i>, which is qualified and
-prioritized, changes to its target <i>0.7</i> at <i>51310</i> s and back
-to the default <i>1</i> at <i>65710</i> s. Air handling unit <i>2</i>
-stays at the default because it is qualified but not prioritized.
+</p>
+<ul>
+<li>
+On day <i>1</i>, both air handling units are qualified. Air handling unit
+<i>1</i> is prioritized first and changes to its target <i>0.7</i> at
+<i>51310</i> s. As it has then reached its lower bound, air handling unit
+<i>2</i> is prioritized and changes to its target <i>0.8</i> at
+<i>52210</i> s. During rebound, air handling unit <i>1</i> returns to the
+default <i>1</i> at <i>65710</i> s, followed by air handling unit <i>2</i>
+at <i>66610</i> s.
+</li>
+<li>
 On day <i>2</i>, air handling unit <i>1</i> is disqualified from
 <i>136000</i> s to <i>144300</i> s, so air handling unit <i>2</i> is
-prioritized instead and changes to its target <i>0.8</i> at
-<i>137710</i> s. After air handling unit <i>1</i> is re-qualified at
-<i>144300</i> s, it is prioritized again and changes to its target
-<i>0.7</i> at <i>144910</i> s, and returns to the default at
-<i>152110</i> s. Air handling unit <i>2</i> remains at <i>0.8</i>
-because it is no longer prioritized.
-</p>
+prioritized first and changes to its target <i>0.8</i> at <i>137710</i> s.
+After air handling unit <i>1</i> is re-qualified at <i>144300</i> s, it is
+prioritized and changes to its target <i>0.7</i> at <i>144910</i> s. During
+rebound, air handling unit <i>1</i> returns to the default at
+<i>152110</i> s, followed by air handling unit <i>2</i> at
+<i>153010</i> s.
+</li>
+</ul>
 <p>
 Expected results for Variant <i>2</i> (<code>uniDelVar2.y</code>):
-on day <i>1</i>, air handling unit <i>1</i> decreases by one step of
-<i>0.05</i> at <i>51310</i>, <i>52210</i>, <i>53110</i>, <i>54010</i>,
-<i>54910</i>, and <i>55810</i> s, where it reaches its target <i>0.7</i>.
-During rebound, it increases by one step at <i>65710</i>, <i>66610</i>,
-<i>67510</i>, <i>68410</i>, <i>69310</i>, and <i>70210</i> s, where it
-reaches the default <i>1</i>. On day <i>2</i>, air handling unit <i>2</i>
-decreases by one step at <i>137710</i>, <i>138610</i>, <i>139510</i>, and
-<i>140410</i> s, where it reaches its target <i>0.8</i>. Air handling
-unit <i>1</i> decreases by one step at <i>144910</i>, <i>145810</i>,
-<i>146710</i>, <i>147610</i>, <i>148510</i>, and <i>149410</i> s, where
-it reaches its target <i>0.7</i>, and increases by one step at
-<i>152110</i>, <i>153010</i>, <i>153910</i>, <i>154810</i>, <i>155710</i>,
-and <i>156610</i> s, where it reaches the default <i>1</i>. Air handling
-unit <i>2</i> remains at <i>0.8</i> because it is no longer prioritized
-after <i>144300</i> s.
 </p>
+<ul>
+<li>
+On day <i>1</i>, air handling unit <i>1</i> decreases by one step of
+<i>0.05</i> every <i>900</i> s from <i>51310</i> s to <i>55810</i> s, where
+it reaches its target <i>0.7</i>. Air handling unit <i>2</i> is then
+prioritized and decreases by one step every <i>900</i> s from
+<i>56710</i> s to <i>59410</i> s, where it reaches its target <i>0.8</i>.
+During rebound, air handling unit <i>1</i> increases by one step every
+<i>900</i> s from <i>65710</i> s to <i>70210</i> s, where it reaches the
+default <i>1</i>. Air handling unit <i>2</i> then increases by one step at
+<i>71110</i> s and <i>72010</i> s to <i>0.9</i>. The load-rebound mode ends
+at <i>72300</i> s, before air handling unit <i>2</i> has completed its
+rebound steps, so it changes directly to the default <i>1</i> at
+<i>72910</i> s because of the default mode.
+</li>
+<li>
+On day <i>2</i>, air handling unit <i>2</i> is prioritized first because air
+handling unit <i>1</i> is disqualified. It decreases by one step every
+<i>900</i> s from <i>137710</i> s to <i>140410</i> s, where it reaches its
+target <i>0.8</i>. After air handling unit <i>1</i> is re-qualified at
+<i>144300</i> s, it decreases by one step every <i>900</i> s from
+<i>144910</i> s to <i>149410</i> s, where it reaches its target <i>0.7</i>.
+During rebound, air handling unit <i>1</i> increases by one step every
+<i>900</i> s from <i>152110</i> s to <i>156610</i> s, where it reaches the
+default <i>1</i>. Air handling unit <i>2</i> then increases by one step at
+<i>157510</i> s and <i>158410</i> s to <i>0.9</i>, and changes directly to
+the default <i>1</i> at <i>159310</i> s, after the default mode starts at
+<i>158700</i> s.
+</li>
+</ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 23, 2026, by Weiping Huang:<br/>
+Updated the expected results for the controller change in which only the enabled
+air handling units are considered in the prioritization.
+</li>
 <li>
 December 9, 2026, by Weiping Huang and Liam Cochrane:<br/>
 First implementation.

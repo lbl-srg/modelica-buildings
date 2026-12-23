@@ -11,8 +11,7 @@ model Guideline36
     redeclare Buildings.Examples.VAVReheat.BaseClasses.Guideline36 hvac(
         TCooWatInl_nominal=TCooWatInl_nominal),
     redeclare Buildings.Examples.VAVReheat.BaseClasses.Floor flo(sampleModel=
-          true
-    )          );
+          true));
 
   parameter Real ACHCor(final unit="1/h")=6
     "Design air change per hour core";
@@ -117,7 +116,7 @@ model Guideline36
     final dTChiSetReb=0.25,
     final TChiSetDef={TCooWatInl_nominal},
     final TChiSetTarShe={TCooWatInl_nominal + 4}) "Chiller setpoint controller"
-    annotation (Placement(transformation(extent={{-260,-14},{-240,14}})));
+    annotation (Placement(transformation(extent={{-260,-10},{-240,10}})));
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Qualification           qua(
     final nChi=1,
     final uCooCoiMax={0.95},
@@ -174,9 +173,10 @@ equation
   connect(coo.port_b, hvac.portCooCoiSup) annotation (Line(points={{-60,-130},{-2,
           -130},{-2,-28}}, color={0,127,255}));
   connect(qua.yQua, conChiSet.uQua) annotation (Line(points={{-338,10},{-300,10},
-          {-300,12},{-262,12}}, color={255,0,255}));
-  connect(demFleMod.y[1], conChiSet.demFleMod) annotation (Line(points={{-318,-30},
-          {-300,-30},{-300,-0.2},{-262,-0.2}}, color={255,127,0}));
+          {-300,8},{-262,8}},   color={255,0,255}));
+  connect(demFleMod.y[1], conChiSet.demFleMod) annotation (Line(points={{-318,
+          -30},{-300,-30},{-300,-4.2},{-262,-4.2}},
+                                               color={255,127,0}));
   connect(fanSpe.y, qua.fanSpe[1])
     annotation (Line(points={{-399,10},{-362,10}}, color={0,0,127}));
   connect(TZon.y, qua.TZon[1]) annotation (Line(points={{-399,40},{-370,40},{-370,
@@ -190,8 +190,8 @@ equation
         color={0,0,127}));
   connect(conChiSet.TChiSetCom[1], uniDel.u)
     annotation (Line(points={{-238,0},{-222,0}}, color={0,0,127}));
-  connect(uniDel.y, conChiSet.TChiSetCur[1]) annotation (Line(points={{-198,0},{
-          -190,0},{-190,-20},{-280,-20},{-280,-4},{-262,-4}}, color={0,0,127}));
+  connect(uniDel.y, conChiSet.TChiSetCur[1]) annotation (Line(points={{-198,0},
+          {-190,0},{-190,-20},{-280,-20},{-280,-8},{-262,-8}},color={0,0,127}));
   connect(uniDel.y, conPID.u_s) annotation (Line(points={{-198,0},{-190,0},{-190,
           -30},{-182,-30}}, color={0,0,127}));
   connect(TChiWatSup.y, conPID.u_m) annotation (Line(points={{-399,-30},{-370,-30},

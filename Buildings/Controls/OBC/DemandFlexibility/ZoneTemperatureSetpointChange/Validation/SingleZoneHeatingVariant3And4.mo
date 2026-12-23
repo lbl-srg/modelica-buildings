@@ -8,8 +8,41 @@ model SingleZoneHeatingVariant3And4
     "Emulates an external zone temperature setpoint controller that has a small delay of setpoint change after a new setpoint is received; used for Variant 3 of zone control"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}}, rotation=0,
       origin={90,30})));
-  Buildings.Controls.OBC.CDL.Logical.Sources.Pulse rouZonFla(period=172800) "Rogue zone flag"
-    annotation (Placement(transformation(extent={{-120,80},{-100,100}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Pulse TDisAir(
+    amplitude=17,
+    width=0.5,
+    period=172800,
+    shift=86400,
+    offset=286.15)
+    "VAV box discharge air temperature, equal to the supply air temperature during the first day"
+    annotation (Placement(transformation(extent={{-240,120},{-220,140}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant TSupAir(
+    k=286.15)
+    "AHU supply air temperature"
+    annotation (Placement(transformation(extent={{-240,80},{-220,100}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant uVal(
+    k=0.95)
+    "Reheat valve position"
+    annotation (Placement(transformation(extent={{-240,40},{-220,60}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant VDis_flow(
+    k=0.5)
+    "Measured VAV box discharge airflow"
+    annotation (Placement(transformation(extent={{-240,0},{-220,20}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant VDisSet_flow(
+    k=0.5)
+    "VAV box discharge airflow setpoint"
+    annotation (Placement(transformation(extent={{-240,-40},{-220,-20}})));
+  Buildings.Controls.OBC.CDL.Reals.Sources.Constant THeaSet(
+    k=293.15)
+    "Zone heating temperature setpoint"
+    annotation (Placement(transformation(extent={{-240,-80},{-220,-60}})));
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant uExe(
+    k=false)
+    "Heating setpoint upper limit exemption"
+    annotation (Placement(transformation(extent={{-240,-120},{-220,-100}})));
+  Subsequences.RogueZoneHeating rogZonHea(nZon=1)
+    "Rogue zone detection for heating"
+    annotation (Placement(transformation(extent={{-120,76},{-100,104}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable tabDemFleMod(
     table=[0,1; 2,5; 4,2; 9,3; 11,1; 24,1],
     timeScale=3600,
@@ -80,9 +113,9 @@ model SingleZoneHeatingVariant3And4
     annotation (Placement(transformation(extent={{-120,120},{-100,140}})));
   Subsequences.Qualification qua(
     nZon=1,
-    TZonMax(each displayUnit="K") = fill(301.15, 1),
+    TZonMin(each displayUnit="K") = fill(289.15, 1),
     TZonHys=1,
-    airConMod=Buildings.Controls.OBC.DemandFlexibility.Types.AirConditioningMode.Cooling)
+    airConMod=Buildings.Controls.OBC.DemandFlexibility.Types.AirConditioningMode.Heating)
     "The zone qualification block"
     annotation (Placement(transformation(extent={{-40,80},{-20,100}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable occSta(
@@ -91,6 +124,27 @@ model SingleZoneHeatingVariant3And4
     period=86400) "Occupancy status"
     annotation (Placement(transformation(extent={{-80,-100},{-60,-80}})));
 equation
+  connect(TDisAir.y, rogZonHea.TDisAir[1])
+    annotation (Line(points={{-218,130},{-140,130},{-140,102},{-122,102}},
+      color={0,0,127}));
+  connect(TSupAir.y, rogZonHea.TSupAir)
+    annotation (Line(points={{-218,90},{-180,90},{-180,98},{-122,98}},
+      color={0,0,127}));
+  connect(uVal.y, rogZonHea.uVal[1])
+    annotation (Line(points={{-218,50},{-170,50},{-170,94},{-122,94}},
+      color={0,0,127}));
+  connect(VDis_flow.y, rogZonHea.VDis_flow[1])
+    annotation (Line(points={{-218,10},{-160,10},{-160,90},{-122,90}},
+      color={0,0,127}));
+  connect(VDisSet_flow.y, rogZonHea.VDisSet_flow[1])
+    annotation (Line(points={{-218,-30},{-150,-30},{-150,86},{-122,86}},
+      color={0,0,127}));
+  connect(THeaSet.y, rogZonHea.THeaSet[1])
+    annotation (Line(points={{-218,-70},{-140,-70},{-140,82},{-122,82}},
+      color={0,0,127}));
+  connect(uExe.y, rogZonHea.uExe[1])
+    annotation (Line(points={{-218,-110},{-130,-110},{-130,78},{-122,78}},
+      color={255,0,255}));
   connect(tabDemFleMod.y[1],setChaConHeaVar3. demFleMod)
     annotation (Line(points={{-58,-50},{-20,-50},{-20,14.5714},{38,14.5714}},
       color={255,127,0}));
@@ -130,7 +184,7 @@ equation
   connect(qua.yQua, setChaConHeaVar4.uQua) annotation (Line(points={{-18,90},{
           -10,90},{-10,-99.7143},{38,-99.7143}},
                                     color={255,0,255}));
-  connect(rouZonFla.y, qua.uRogZon[1]) annotation (Line(points={{-98,90},{-80,
+  connect(rogZonHea.yRogZon[1], qua.uRogZon[1]) annotation (Line(points={{-98,90},{-80,
           90},{-80,84},{-42,84}},     color={255,0,255}));
   connect(staZonFla.y, qua.uStaZon[1]) annotation (Line(points={{-98,130},{-60,
           130},{-60,90},{-42,90}},    color={255,0,255}));
@@ -155,12 +209,48 @@ rogue zone flag signal and the electricity demand of the building.
 </p>
 <p>
 A
-<a href=\"Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.Qualification\">
+<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.Qualification\">
 Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.Qualification</a>
-block is used to indicate whether a zone is qualified for the setpoint change operation.
+block is used to indicate whether a zone is qualified for the setpoint change operation. It is configured for heating, with
+a minimum zone temperature <code>TZonMin</code> of <i>289.15 K</i>, which is equal
+to the load shed target setpoint, and a hysteresis of <i>1 K</i>.
+</p>
+<p>
+The rogue zone flag of the qualification block is determined by the
+<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.RogueZoneHeating\">
+Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.RogueZoneHeating</a>
+block.
+Its inputs are prescribed such that the zone is rogue during the first day and
+not rogue during the second day:
+</p>
+<ul>
+<li>
+During the first day, the VAV box discharge air temperature is equal to the AHU
+supply air temperature although the reheat valve is <i>95%</i> open. This
+indicates that the VAV box provides no heating, and hence the zone is rogue and
+not qualified for the setpoint change.
+</li>
+<li>
+During the second day, the discharge air temperature is <i>17 K</i> higher than
+the supply air temperature. No fault is detected, and hence the zone is not rogue.
+</li>
+</ul>
+<p>
+On both days, the measured airflow is equal to its setpoint.
+The zone heating setpoint <code>THeaSet</code> that is used for the rogue zone
+detection is a constant of <i>293.15 K</i>, which is below its upper limit. It is
+not the setpoint commanded by the controllers, so that the rogue zone flag does
+not depend on their response.
 </p>
 </html>",revisions="<html>
 <ul>
+<li>
+December 23, 2026, by Weiping Huang:<br/>
+Replaced the prescribed rogue zone flag with the
+<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.RogueZoneHeating\">
+Buildings.Controls.OBC.DemandFlexibility.ZoneTemperatureSetpointChange.Subsequences.RogueZoneHeating</a>
+block, and configured the qualification block for heating rather than cooling.
+</li>
 <li>
 August 25, 2026, by Weiping Huang:<br/>
 First implementation.
@@ -179,6 +269,6 @@ First implementation.
                 pattern = LinePattern.None,
                 fillPattern = FillPattern.Solid,
                 points = {{-36,60},{64,0},{-36,-60},{-36,60}})}),
-    Diagram(coordinateSystem(preserveAspectRatio=false,extent={{-140,-160},{140,
+    Diagram(coordinateSystem(preserveAspectRatio=false,extent={{-260,-160},{140,
             160}})));
 end SingleZoneHeatingVariant3And4;
