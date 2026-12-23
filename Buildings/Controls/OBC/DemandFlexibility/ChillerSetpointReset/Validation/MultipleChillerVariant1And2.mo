@@ -13,7 +13,7 @@ model MultipleChillerVariant1And2
     final TChiSetDef=fill(279.82, 2),
     final TChiSetTarShe={281.48,280.93})
     "Controller in Variant 1 (single-step setpoint change)"
-    annotation (Placement(transformation(extent={{40,40},{60,68}})));
+    annotation (Placement(transformation(extent={{40,40},{60,60}})));
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Controller conVar2(
     final nChi=nChi,
     final zonConVar=Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_2,
@@ -23,7 +23,7 @@ model MultipleChillerVariant1And2
     final TChiSetDef=fill(279.82, 2),
     final TChiSetTarShe={281.48,280.93})
     "Controller in Variant 2 (multiple-step setpoint change)"
-    annotation (Placement(transformation(extent={{40,-68},{60,-40}})));
+    annotation (Placement(transformation(extent={{40,-60},{60,-40}})));
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Qualification qua(
     final nChi=nChi,
     final uCooCoiMax={0.95,0.95},
@@ -73,12 +73,12 @@ model MultipleChillerVariant1And2
     each final samplePeriod=10,
     each final y_start=279.82)
     "Emulates external chilled water setpoint controllers for Variant 1"
-    annotation (Placement(transformation(extent={{90,44},{110,64}})));
+    annotation (Placement(transformation(extent={{80,40},{100,60}})));
   Buildings.Controls.OBC.CDL.Discrete.UnitDelay uniDelVar2[nChi](
     each final samplePeriod=10,
     each final y_start=279.82)
     "Emulates external chilled water setpoint controllers for Variant 2"
-    annotation (Placement(transformation(extent={{90,-64},{110,-44}})));
+    annotation (Placement(transformation(extent={{80,-60},{100,-40}})));
 
 equation
   connect(uCooCoi.y, qua.uCooCoi) annotation (Line(points={{-138,120},{-120,120},
@@ -92,22 +92,22 @@ equation
                       color={0,0,127}));
   connect(TChiWatSup.y, qua.TChiWatSup) annotation (Line(points={{-138,-40},{-110,
           -40},{-110,72},{-102,72}},       color={0,0,127}));
-  connect(qua.yQua, conVar1.uQua) annotation (Line(points={{-78,80},{-60,80},
-          {-60,66},{38,66}}, color={255,0,255}));
-  connect(qua.yQua, conVar2.uQua) annotation (Line(points={{-78,80},{-60,80},
-          {-60,-42},{38,-42}}, color={255,0,255}));
+  connect(qua.yQua, conVar1.uQua) annotation (Line(points={{-78,80},{-60,80},{
+          -60,58},{38,58}},  color={255,0,255}));
+  connect(qua.yQua, conVar2.uQua) annotation (Line(points={{-78,80},{-60,80},{
+          -60,-42},{38,-42}},  color={255,0,255}));
   connect(demFleMod.y[1], conVar1.demFleMod) annotation (Line(points={{-138,0},
-          {-40,0},{-40,53.8},{38,53.8}}, color={255,127,0}));
+          {-40,0},{-40,45.8},{38,45.8}}, color={255,127,0}));
   connect(demFleMod.y[1], conVar2.demFleMod) annotation (Line(points={{-138,0},
           {-40,0},{-40,-54.2},{38,-54.2}}, color={255,127,0}));
   connect(conVar1.TChiSetCom, uniDelVar1.u)
-    annotation (Line(points={{62,54},{88,54}}, color={0,0,127}));
-  connect(uniDelVar1.y, conVar1.TChiSetCur) annotation (Line(points={{112,54},{
-          130,54},{130,30},{30,30},{30,50},{38,50}},  color={0,0,127}));
+    annotation (Line(points={{62,50},{78,50}}, color={0,0,127}));
+  connect(uniDelVar1.y, conVar1.TChiSetCur) annotation (Line(points={{102,50},{
+          120,50},{120,20},{20,20},{20,42},{38,42}},  color={0,0,127}));
   connect(conVar2.TChiSetCom, uniDelVar2.u)
-    annotation (Line(points={{62,-54},{88,-54}}, color={0,0,127}));
-  connect(uniDelVar2.y, conVar2.TChiSetCur) annotation (Line(points={{112,-54},
-          {130,-54},{130,-80},{30,-80},{30,-58},{38,-58}}, color={0,0,127}));
+    annotation (Line(points={{62,-50},{78,-50}}, color={0,0,127}));
+  connect(uniDelVar2.y, conVar2.TChiSetCur) annotation (Line(points={{102,-50},
+          {120,-50},{120,-80},{20,-80},{20,-58},{38,-58}}, color={0,0,127}));
 
 annotation (experiment(StopTime=172800, Interval=60, Tolerance=1e-06),
   __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Controls/OBC/DemandFlexibility/ChillerSetpointReset/Validation/MultipleChillerVariant1And2.mos"

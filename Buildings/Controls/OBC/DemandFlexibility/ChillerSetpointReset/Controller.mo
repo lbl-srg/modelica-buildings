@@ -1,5 +1,5 @@
 within Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset;
-block Controller "Controller"
+block Controller "Chiller setpoint reset controller"
 
   parameter Integer nChi(min=1)
     "Number of chillers";
@@ -83,36 +83,36 @@ block Controller "Controller"
     if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
       or zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "Electricity demand reduction of the building (baseline demand minus actual demand)"
-    annotation (Placement(transformation(extent={{-200,0},{-160,40}}),
-        iconTransformation(extent={{-140,20},{-100,60}})));
+    annotation (Placement(transformation(extent={{-200,-40},{-160,0}}),
+        iconTransformation(extent={{-140,-20},{-100,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput PBuiRedTarVar(
     final unit="W",
     final quantity="Power")
     if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "Variable target electricity demand reduction of the building"
-    annotation (Placement(transformation(extent={{-200,40},{-160,80}}),
-        iconTransformation(extent={{-140,58},{-100,98}})));
+    annotation (Placement(transformation(extent={{-200,0},{-160,40}}),
+        iconTransformation(extent={{-140,18},{-100,58}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TChiSetCur[nChi](
     each final unit="K",
     each displayUnit="degC",
     each final quantity="ThermodynamicTemperature")
     "Current chilled water temperature setpoint"
-    annotation (Placement(transformation(extent={{-200,-80},{-160,-40}}),
-      iconTransformation(extent={{-140,-60},{-100,-20}})));
+    annotation (Placement(transformation(extent={{-200,-120},{-160,-80}}),
+      iconTransformation(extent={{-140,-100},{-100,-60}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput TChiSetCom[nChi](
     each final unit="K",
     each displayUnit="degC")
     "Commanded chilled water temperature setpoint"
-    annotation (Placement(transformation(extent={{160,0},{200,40}}),
+    annotation (Placement(transformation(extent={{160,-40},{200,0}}),
         iconTransformation(extent={{100,-20},{140,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uQua[nChi]
     "True if the chiller plant is qualified for chilled water setpoint reset"
-    annotation (Placement(transformation(extent={{-200,120},{-160,160}}),
-        iconTransformation(extent={{-140,100},{-100,140}})));
+    annotation (Placement(transformation(extent={{-200,80},{-160,120}}),
+        iconTransformation(extent={{-140,60},{-100,100}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
     "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound"
-    annotation (Placement(transformation(extent={{-200,-40},{-160,0}}),
-      iconTransformation(extent={{-140,-22},{-100,18}})));
+    annotation (Placement(transformation(extent={{-200,-80},{-160,-40}}),
+      iconTransformation(extent={{-140,-62},{-100,-22}})));
 protected
   Buildings.Controls.OBC.DemandFlexibility.Generic.ElectricityDemand eleDem(
     final PBuiRedDifMin=PBuiRedDifMin,
@@ -120,14 +120,14 @@ protected
     final PBuiRedHys=PBuiRedHys) if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
      or zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "Electricity demand check"
-    annotation (Placement(transformation(extent={{-100,60},{-80,80}})));
+    annotation (Placement(transformation(extent={{-100,20},{-80,40}})));
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.LowerUpperBound lowUppBou(
     final nChi=nChi,
     final dT_small=dT_small,
     final TChiSetDef=TChiSetDef,
     final TChiSetTarShe=TChiSetTarShe)
     "Check if the current chilled water temperature setpoint has reached a lower bournd or an upper bound"
-    annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
+    annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
   Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Subsequences.Adjustment adj[nChi](
     final dTChiSetShe=fill(dTChiSetShe, nChi),
     final dTChiSetReb=fill(dTChiSetReb, nChi),
@@ -135,82 +135,88 @@ protected
     TChiSetDef={TChiSetDef[i] for i in 1:nChi},
     TChiSetTarShe={TChiSetTarShe[i] for i in 1:nChi})
     "Chiller  setpoint adjustment"
-    annotation (Placement(transformation(extent={{80,-80},{100,-60}})));
+    annotation (Placement(transformation(extent={{80,-120},{100,-100}})));
   Buildings.Controls.OBC.CDL.Discrete.Sampler samSetCha[nChi](
     final samplePeriod=fill(setChaWaiTim, nChi))
     "Sampling block for the setpoint change"
-    annotation (Placement(transformation(extent={{120,10},{140,30}})));
+    annotation (Placement(transformation(extent={{120,-30},{140,-10}})));
   Buildings.Controls.OBC.CDL.Routing.IntegerScalarReplicator repDemFleMod(
     final nout=nChi)
     "Repeat the demand flexibility mode as a vector"
-    annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
+    annotation (Placement(transformation(extent={{-60,-80},{-40,-60}})));
   Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator repPBuiShe(
     final nout=nChi)
     if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
       or zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "Repeat the flag of needing electricity demand shed as a vector"
-    annotation (Placement(transformation(extent={{-60,60},{-40,80}})));
+    annotation (Placement(transformation(extent={{-60,20},{-40,40}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant conPBuiRedTar(
     final k=PBuiRedTarCon)
     if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
     "A constant for the target electricity demand reduction of the building"
-    annotation (Placement(transformation(extent={{-140,100},{-120,120}})));
+    annotation (Placement(transformation(extent={{-140,60},{-120,80}})));
   Buildings.Controls.OBC.CDL.Logical.Not notLowUppBou[nChi]
     "Check if the current chilled water temperature setpoint has not reached a lower bournd or an upper bound"
-    annotation (Placement(transformation(extent={{-20,0},{0,20}})));
+    annotation (Placement(transformation(extent={{-20,-40},{0,-20}})));
   Buildings.Controls.OBC.CDL.Logical.And andQuaPBuiShe[nChi]
     "Chiller is qualified, and the building needs electricity demand shed"
-    annotation (Placement(transformation(extent={{-20,100},{0,120}})));
+    annotation (Placement(transformation(extent={{-20,60},{0,80}})));
   Buildings.Controls.OBC.CDL.Logical.And andAll[nChi]
     "All conditions are satisfied for a chiller to be enabled for setpoint change"
-    annotation (Placement(transformation(extent={{40,60},{60,80}})));
+    annotation (Placement(transformation(extent={{40,20},{60,40}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant conNotEleDem[nChi](
     final k=fill(true, nChi))
     if zonConVar <> Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
       and zonConVar <> Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "When the electricity demand check is disabled, output true in place of the electricity demand check logic"
-    annotation (Placement(transformation(extent={{-100,100},{-80,120}})));
+    annotation (Placement(transformation(extent={{-100,60},{-80,80}})));
 equation
-  connect(PBuiRedTarVar, eleDem.PBuiRedTar) annotation (Line(points={{-180,60},{
-          -140,60},{-140,76},{-102,76}}, color={0,0,127}));
-  connect(PBuiRed, eleDem.PBuiRed) annotation (Line(points={{-180,20},{-120,20},
-          {-120,64},{-102,64}}, color={0,0,127}));
-  connect(demFleMod, lowUppBou.demFleMod) annotation (Line(points={{-180,-20},{-140,
-          -20},{-140,17.8},{-62,17.8}},    color={255,127,0}));
-  connect(TChiSetCur, lowUppBou.TChiSetCur) annotation (Line(points={{-180,-60},
-          {-120,-60},{-120,12},{-62,12}},    color={0,0,127}));
+  connect(PBuiRedTarVar, eleDem.PBuiRedTar) annotation (Line(points={{-180,20},{
+          -140,20},{-140,36},{-102,36}}, color={0,0,127}));
+  connect(PBuiRed, eleDem.PBuiRed) annotation (Line(points={{-180,-20},{-120,-20},
+          {-120,24},{-102,24}}, color={0,0,127}));
+  connect(demFleMod, lowUppBou.demFleMod) annotation (Line(points={{-180,-60},{-140,
+          -60},{-140,-22.2},{-62,-22.2}},  color={255,127,0}));
+  connect(TChiSetCur, lowUppBou.TChiSetCur) annotation (Line(points={{-180,-100},
+          {-120,-100},{-120,-28},{-62,-28}}, color={0,0,127}));
   connect(samSetCha.y, TChiSetCom)
-    annotation (Line(points={{142,20},{180,20}}, color={0,0,127}));
-  connect(demFleMod, repDemFleMod.u) annotation (Line(points={{-180,-20},{-140,-20},
-          {-140,-30},{-62,-30}}, color={255,127,0}));
-  connect(repDemFleMod.y, adj.demFleMod) annotation (Line(points={{-38,-30},{40,
-          -30},{40,-62},{78,-62}}, color={255,127,0}));
-  connect(TChiSetCur, adj.TChiSetCur) annotation (Line(points={{-180,-60},{-120,
-          -60},{-120,-70},{78,-70}}, color={0,0,127}));
+    annotation (Line(points={{142,-20},{180,-20}},
+                                                 color={0,0,127}));
+  connect(demFleMod, repDemFleMod.u) annotation (Line(points={{-180,-60},{-140,-60},
+          {-140,-70},{-62,-70}}, color={255,127,0}));
+  connect(repDemFleMod.y, adj.demFleMod) annotation (Line(points={{-38,-70},{40,
+          -70},{40,-102},{78,-102}},
+                                   color={255,127,0}));
+  connect(TChiSetCur, adj.TChiSetCur) annotation (Line(points={{-180,-100},{-120,
+          -100},{-120,-110},{78,-110}},
+                                     color={0,0,127}));
   connect(eleDem.need_PBuiShe, repPBuiShe.u)
-    annotation (Line(points={{-78,70},{-62,70}}, color={255,0,255}));
+    annotation (Line(points={{-78,30},{-62,30}}, color={255,0,255}));
   connect(lowUppBou.reach_lowUppBou, notLowUppBou.u)
-    annotation (Line(points={{-38,10},{-22,10}}, color={255,0,255}));
-  connect(uQua, andQuaPBuiShe.u1) annotation (Line(points={{-180,140},{-40,140},
-          {-40,110},{-22,110}}, color={255,0,255}));
-  connect(repPBuiShe.y, andQuaPBuiShe.u2) annotation (Line(points={{-38,70},{-30,
-          70},{-30,102},{-22,102}}, color={255,0,255}));
-  connect(andQuaPBuiShe.y, andAll.u1) annotation (Line(points={{2,110},{20,110},
-          {20,70},{38,70}}, color={255,0,255}));
-  connect(notLowUppBou.y, andAll.u2) annotation (Line(points={{2,10},{20,10},{20,
-          62},{38,62}}, color={255,0,255}));
-  connect(andAll.y, adj.uEna) annotation (Line(points={{62,70},{70,70},{70,-66},
-          {78,-66}}, color={255,0,255}));
-  connect(adj.TChiSetCom, samSetCha.u) annotation (Line(points={{102,-70},{110,-70},
-          {110,20},{118,20}}, color={0,0,127}));
-  connect(conPBuiRedTar.y, eleDem.PBuiRedTar) annotation (Line(points={{-118,110},
-          {-110,110},{-110,76},{-102,76}}, color={0,0,127}));
-  connect(conNotEleDem.y, andQuaPBuiShe.u2) annotation (Line(points={{-78,110},{
-          -60,110},{-60,102},{-22,102}}, color={255,0,255}));
+    annotation (Line(points={{-38,-30},{-22,-30}},
+                                                 color={255,0,255}));
+  connect(uQua, andQuaPBuiShe.u1) annotation (Line(points={{-180,100},{-40,100},
+          {-40,70},{-22,70}},   color={255,0,255}));
+  connect(repPBuiShe.y, andQuaPBuiShe.u2) annotation (Line(points={{-38,30},{-30,
+          30},{-30,62},{-22,62}},   color={255,0,255}));
+  connect(andQuaPBuiShe.y, andAll.u1) annotation (Line(points={{2,70},{20,70},{20,
+          30},{38,30}},     color={255,0,255}));
+  connect(notLowUppBou.y, andAll.u2) annotation (Line(points={{2,-30},{20,-30},{
+          20,22},{38,22}},
+                        color={255,0,255}));
+  connect(andAll.y, adj.uEna) annotation (Line(points={{62,30},{70,30},{70,-106},
+          {78,-106}},color={255,0,255}));
+  connect(adj.TChiSetCom, samSetCha.u) annotation (Line(points={{102,-110},{110,
+          -110},{110,-20},{118,-20}},
+                              color={0,0,127}));
+  connect(conPBuiRedTar.y, eleDem.PBuiRedTar) annotation (Line(points={{-118,70},
+          {-110,70},{-110,36},{-102,36}},  color={0,0,127}));
+  connect(conNotEleDem.y, andQuaPBuiShe.u2) annotation (Line(points={{-78,70},{-60,
+          70},{-60,62},{-22,62}},        color={255,0,255}));
   annotation (defaultComponentName="con",
-    Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-140},{100,140}},
+    Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-100},{100,100}},
     grid={2,2}), graphics={Rectangle(
-      extent={{-100,-140},{100,140}},
+      extent={{-100,-100},{100,100}},
       lineColor={0,0,0},
       fillColor={255,255,255},
       fillPattern=FillPattern.Solid), Text(
@@ -219,7 +225,7 @@ equation
           textString="%name")}), Diagram(
     coordinateSystem(preserveAspectRatio=false,
     grid={2,2},
-        extent={{-160,-160},{160,160}})),
+        extent={{-160,-140},{160,140}})),
     Documentation(revisions="<html>
 <ul>
 <li>

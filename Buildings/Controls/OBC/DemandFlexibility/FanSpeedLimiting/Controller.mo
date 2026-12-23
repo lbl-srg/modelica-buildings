@@ -1,5 +1,5 @@
 within Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting;
-block Controller "Controller"
+block Controller "Fan speed limiting controller"
 
   parameter Integer nAHU(min=1)
     "Number of air handling units";
@@ -53,14 +53,14 @@ block Controller "Controller"
     min=0,
     start=0.1,
     unit="1")
-    "Fan speed limit change amount for the load-shed mode (positive value)"
+    "fan speed limit operation amount for the load-shed mode (positive value)"
     annotation (Dialog(enable=zonConVar <> Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_1,
       group="Fan speed limit parameters"));
   parameter Real delFanSpeLimReb(
     min=0,
     start=0.1,
     unit="1")
-    "Fan speed limit change amount for the load-rebound mode (positive value)"
+    "fan speed limit operation amount for the load-rebound mode (positive value)"
     annotation (Dialog(enable=zonConVar <> Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_1,
       group="Fan speed limit parameters"));
   parameter Real fanSpeLimDef[nAHU](
@@ -77,14 +77,14 @@ block Controller "Controller"
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput uQua[nAHU]
     "True if the air handling unit is qualified for fan speed limiting"
-    annotation (Placement(transformation(extent={{-200,120},{-160,160}}),
+    annotation (Placement(transformation(extent={{-300,120},{-260,160}}),
         iconTransformation(extent={{-140,100},{-100,140}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput PBuiRedTarVar(
     final unit="W",
     final quantity="Power")
     if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "Variable target electricity demand reduction of the building"
-    annotation (Placement(transformation(extent={{-200,80},{-160,120}}),
+    annotation (Placement(transformation(extent={{-300,80},{-260,120}}),
         iconTransformation(extent={{-140,58},{-100,98}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput PBuiRed(
     final unit="W",
@@ -92,31 +92,31 @@ block Controller "Controller"
     if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
       or zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "Electricity demand reduction of the building (baseline demand minus actual demand)"
-    annotation (Placement(transformation(extent={{-200,40},{-160,80}}),
+    annotation (Placement(transformation(extent={{-300,40},{-260,80}}),
         iconTransformation(extent={{-140,20},{-100,60}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput nSel
     "Number of air handling unit fans to select for prioritization"
-    annotation (Placement(transformation(extent={{-200,-40},{-160,0}}),
+    annotation (Placement(transformation(extent={{-300,-40},{-260,0}}),
       iconTransformation(extent={{-140,-20},{-100,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpe[nAHU](
     each final unit="1")
     if priCri == Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Types.PrioritizationCriteria.CurrentFanSpeed
     "Fan speed of the air handling unit, used for the prioritization"
-    annotation (Placement(transformation(extent={{-200,-80},{-160,-40}}),
+    annotation (Placement(transformation(extent={{-300,-80},{-260,-40}}),
         iconTransformation(extent={{-140,-60},{-100,-20}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealInput fanSpeLimCur[nAHU](
     each final unit="1")
     "Current fan speed limit"
-    annotation (Placement(transformation(extent={{-200,-120},{-160,-80}}),
+    annotation (Placement(transformation(extent={{-300,-120},{-260,-80}}),
       iconTransformation(extent={{-140,-100},{-100,-60}})));
   Buildings.Controls.OBC.CDL.Interfaces.IntegerInput demFleMod
     "Demand flexibility mode; 1 = default, 2 = load-shed, 3 = load-rebound"
-    annotation (Placement(transformation(extent={{-200,-160},{-160,-120}}),
+    annotation (Placement(transformation(extent={{-300,-160},{-260,-120}}),
       iconTransformation(extent={{-140,-140},{-100,-100}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput fanSpeLimCom[nAHU](
     each final unit="1")
     "Commanded fan speed limit"
-    annotation (Placement(transformation(extent={{160,0},{200,40}}),
+    annotation (Placement(transformation(extent={{260,-20},{300,20}}),
         iconTransformation(extent={{100,-20},{140,20}})));
 protected
   Buildings.Controls.OBC.DemandFlexibility.Generic.ElectricityDemand eleDem(
@@ -125,20 +125,20 @@ protected
     final PBuiRedHys=PBuiRedHys) if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
      or zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "Electricity demand check"
-    annotation (Placement(transformation(extent={{-100,60},{-80,80}})));
+    annotation (Placement(transformation(extent={{-200,20},{-180,40}})));
   Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Prioritization pri(
     final nAHU=nAHU,
     final priCri=priCri,
     final fanSiz=fanSiz)
     "Prioritization of the air handling units for fan speed limiting"
-    annotation (Placement(transformation(extent={{40,140},{60,160}})));
+    annotation (Placement(transformation(extent={{-40,0},{-20,20}})));
   Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.LowerUpperBound lowUppBou(
     final nAHU=nAHU,
     final fanSpeDel_small=fanSpeDel_small,
     final fanSpeLimDef=fanSpeLimDef,
     final fanSpeLimTarShe=fanSpeLimTarShe)
     "Check if the current fan speed limit has reached a lower bound or an upper bound"
-    annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
+    annotation (Placement(transformation(extent={{-160,-40},{-140,-20}})));
   Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Adjustment adj[nAHU](
     final delFanSpeLimShe=fill(delFanSpeLimShe, nAHU),
     final delFanSpeLimReb=fill(delFanSpeLimReb, nAHU),
@@ -146,104 +146,104 @@ protected
     fanSpeLimDef={fanSpeLimDef[i] for i in 1:nAHU},
     fanSpeLimTarShe={fanSpeLimTarShe[i] for i in 1:nAHU})
     "Fan speed limit adjustment"
-    annotation (Placement(transformation(extent={{80,-80},{100,-60}})));
+    annotation (Placement(transformation(extent={{140,-140},{160,-120}})));
   Buildings.Controls.OBC.CDL.Discrete.Sampler samSetCha[nAHU](
     final samplePeriod=fill(setChaWaiTim, nAHU))
     "Sampling block for the setpoint change"
-    annotation (Placement(transformation(extent={{120,10},{140,30}})));
+    annotation (Placement(transformation(extent={{200,-10},{220,10}})));
   Buildings.Controls.OBC.CDL.Routing.IntegerScalarReplicator repDemFleMod(
     final nout=nAHU)
     "Repeat the demand flexibility mode as a vector"
-    annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
+    annotation (Placement(transformation(extent={{-160,-100},{-140,-80}})));
   Buildings.Controls.OBC.CDL.Routing.BooleanScalarReplicator repPBuiShe(
     final nout=nAHU)
     if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
       or zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "Repeat the flag of needing electricity demand shed as a vector"
-    annotation (Placement(transformation(extent={{-60,60},{-40,80}})));
+    annotation (Placement(transformation(extent={{-160,20},{-140,40}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Constant conPBuiRedTar(
     final k=PBuiRedTarCon)
     if zonConVar == Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
     "A constant for the target electricity demand reduction of the building"
-    annotation (Placement(transformation(extent={{-140,100},{-120,120}})));
+    annotation (Placement(transformation(extent={{-240,70},{-220,90}})));
   Buildings.Controls.OBC.CDL.Logical.Not notLowUppBou[nAHU]
     "Check if the current fan speed limit has not reached a lower bound or an upper bound"
-    annotation (Placement(transformation(extent={{-20,0},{0,20}})));
+    annotation (Placement(transformation(extent={{-120,-40},{-100,-20}})));
   Buildings.Controls.OBC.CDL.Logical.Not notQua[nAHU]
     "Disqualification flag for the prioritization"
-    annotation (Placement(transformation(extent={{-20,140},{0,160}})));
+    annotation (Placement(transformation(extent={{-100,120},{-80,140}})));
   Buildings.Controls.OBC.CDL.Logical.And andQuaPBuiShe[nAHU]
     "Fan is qualified, and the building needs electricity demand shed"
-    annotation (Placement(transformation(extent={{-20,100},{0,120}})));
+    annotation (Placement(transformation(extent={{-100,80},{-80,100}})));
   Buildings.Controls.OBC.CDL.Logical.And andQuaPri[nAHU]
     "Fan is qualified and the building needs electricity demand shed, and the fan is prioritized"
-    annotation (Placement(transformation(extent={{20,100},{40,120}})));
+    annotation (Placement(transformation(extent={{20,120},{40,140}})));
   Buildings.Controls.OBC.CDL.Logical.And andAll[nAHU]
-    "All conditions are satisfied for a fan to be enabled for fan speed limit change"
-    annotation (Placement(transformation(extent={{60,100},{80,120}})));
+    "All conditions are satisfied for a fan to be enabled for fan speed limit operation"
+    annotation (Placement(transformation(extent={{80,100},{100,120}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant conNotEleDem[nAHU](
     final k=fill(true, nAHU))
     if zonConVar <> Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_3
       and zonConVar <> Buildings.Controls.OBC.DemandFlexibility.Types.ZoneControlVariant.Variant_4
     "When the electricity demand check is disabled, output true in place of the electricity demand check logic"
-    annotation (Placement(transformation(extent={{-100,100},{-80,120}})));
+    annotation (Placement(transformation(extent={{-200,60},{-180,80}})));
 equation
-  connect(PBuiRedTarVar, eleDem.PBuiRedTar) annotation (Line(points={{-180,100},
-          {-110,100},{-110,76},{-102,76}},color={0,0,127}));
-  connect(PBuiRed, eleDem.PBuiRed) annotation (Line(points={{-180,60},{-110,60},
-          {-110,64},{-102,64}},color={0,0,127}));
-  connect(demFleMod, lowUppBou.demFleMod) annotation (Line(points={{-180,-140},
-          {-130,-140},{-130,17.8},{-62,17.8}},
-                                            color={255,127,0}));
-  connect(fanSpeLimCur, lowUppBou.fanSpeLimCur) annotation (Line(points={{-180,
-          -100},{-120,-100},{-120,12},{-62,12}},
-                                              color={0,0,127}));
+  connect(PBuiRedTarVar, eleDem.PBuiRedTar) annotation (Line(points={{-280,100},
+          {-210,100},{-210,36},{-202,36}},color={0,0,127}));
+  connect(PBuiRed, eleDem.PBuiRed) annotation (Line(points={{-280,60},{-240,60},
+          {-240,24},{-202,24}},color={0,0,127}));
+  connect(fanSpeLimCur, lowUppBou.fanSpeLimCur) annotation (Line(points={{-280,-100},
+          {-180,-100},{-180,-28},{-162,-28}}, color={0,0,127}));
   connect(samSetCha.y, fanSpeLimCom)
-    annotation (Line(points={{142,20},{180,20}}, color={0,0,127}));
-  connect(demFleMod, repDemFleMod.u) annotation (Line(points={{-180,-140},{-120,
-          -140},{-120,-30},{-62,-30}}, color={255,127,0}));
-  connect(repDemFleMod.y, adj.demFleMod) annotation (Line(points={{-38,-30},{40,
-          -30},{40,-62},{78,-62}}, color={255,127,0}));
-  connect(fanSpeLimCur, adj.fanSpeLimCur) annotation (Line(points={{-180,-100},
-          {-120,-100},{-120,-70},{78,-70}},
+    annotation (Line(points={{222,0},{280,0}},   color={0,0,127}));
+  connect(demFleMod, repDemFleMod.u) annotation (Line(points={{-280,-140},{-220,
+          -140},{-220,-90},{-162,-90}},color={255,127,0}));
+  connect(repDemFleMod.y, adj.demFleMod) annotation (Line(points={{-138,-90},{-60,
+          -90},{-60,-122},{138,-122}},
+                                   color={255,127,0}));
+  connect(fanSpeLimCur, adj.fanSpeLimCur) annotation (Line(points={{-280,-100},{
+          -180,-100},{-180,-130},{138,-130}},
                                       color={0,0,127}));
   connect(eleDem.need_PBuiShe, repPBuiShe.u)
-    annotation (Line(points={{-78,70},{-62,70}}, color={255,0,255}));
+    annotation (Line(points={{-178,30},{-162,30}},
+                                                 color={255,0,255}));
   connect(lowUppBou.reach_lowUppBou, notLowUppBou.u)
-    annotation (Line(points={{-38,10},{-22,10}}, color={255,0,255}));
-  connect(uQua, andQuaPBuiShe.u1) annotation (Line(points={{-180,140},{-40,140},
-          {-40,110},{-22,110}}, color={255,0,255}));
-  connect(uQua, notQua.u) annotation (Line(points={{-180,140},{-40,140},{-40,
-          150},{-22,150}},
-                      color={255,0,255}));
-  connect(notQua.y, pri.disFla) annotation (Line(points={{2,150},{10,150},{10,
-          156},{38,156}},
+    annotation (Line(points={{-138,-30},{-122,-30}},
+                                                 color={255,0,255}));
+  connect(uQua, andQuaPBuiShe.u1) annotation (Line(points={{-280,140},{-140,140},
+          {-140,90},{-102,90}}, color={255,0,255}));
+  connect(uQua, notQua.u) annotation (Line(points={{-280,140},{-140,140},{-140,130},
+          {-102,130}},color={255,0,255}));
+  connect(notQua.y, pri.disFla) annotation (Line(points={{-78,130},{-60,130},{-60,
+          16},{-42,16}},
                      color={255,0,255}));
-  connect(fanSpe, pri.fanSpe) annotation (Line(points={{-180,-60},{10,-60},{10,
-          150},{38,150}}, color={0,0,127}));
-  connect(nSel, pri.nSel) annotation (Line(points={{-180,-20},{-130,-20},{-130,
-          144},{38,144}}, color={255,127,0}));
-  connect(repPBuiShe.y, andQuaPBuiShe.u2) annotation (Line(points={{-38,70},{-30,
-          70},{-30,102},{-22,102}}, color={255,0,255}));
-  connect(andQuaPBuiShe.y, andQuaPri.u1) annotation (Line(points={{2,110},{10,
-          110},{10,110},{18,110}},
+  connect(fanSpe, pri.fanSpe) annotation (Line(points={{-280,-60},{-60,-60},{-60,
+          10},{-42,10}},  color={0,0,127}));
+  connect(nSel, pri.nSel) annotation (Line(points={{-280,-20},{-240,-20},{-240,4},
+          {-42,4}},       color={255,127,0}));
+  connect(repPBuiShe.y, andQuaPBuiShe.u2) annotation (Line(points={{-138,30},{-120,
+          30},{-120,82},{-102,82}}, color={255,0,255}));
+  connect(andQuaPBuiShe.y, andQuaPri.u1) annotation (Line(points={{-78,90},{-20,
+          90},{-20,130},{18,130}},
                               color={255,0,255}));
-  connect(pri.yEna, andQuaPri.u2) annotation (Line(points={{62,150},{90,150},{
-          90,92},{10,92},{10,102},{18,102}},
-                                          color={255,0,255}));
-  connect(andQuaPri.y, andAll.u1) annotation (Line(points={{42,110},{50,110},{
-          50,110},{58,110}},
+  connect(pri.yEna, andQuaPri.u2) annotation (Line(points={{-18,10},{0,10},{0,122},
+          {18,122}},                      color={255,0,255}));
+  connect(andQuaPri.y, andAll.u1) annotation (Line(points={{42,130},{60,130},{60,
+          110},{78,110}}, color={255,0,255}));
+  connect(notLowUppBou.y, andAll.u2) annotation (Line(points={{-98,-30},{60,-30},
+          {60,102},{78,102}},
                           color={255,0,255}));
-  connect(notLowUppBou.y, andAll.u2) annotation (Line(points={{2,10},{50,10},{50,
-          104},{58,104}}, color={255,0,255}));
-  connect(andAll.y, adj.uEna) annotation (Line(points={{82,110},{90,110},{90,-66},
-          {78,-66}}, color={255,0,255}));
-  connect(adj.fanSpeLimCom, samSetCha.u) annotation (Line(points={{102,-70},{110,
-          -70},{110,20},{118,20}}, color={0,0,127}));
-  connect(conPBuiRedTar.y, eleDem.PBuiRedTar) annotation (Line(points={{-118,110},
-          {-110,110},{-110,76},{-102,76}}, color={0,0,127}));
-  connect(conNotEleDem.y, andQuaPBuiShe.u2) annotation (Line(points={{-78,110},{
-          -60,110},{-60,102},{-22,102}}, color={255,0,255}));
+  connect(andAll.y, adj.uEna) annotation (Line(points={{102,110},{120,110},{120,
+          -126},{138,-126}},
+                     color={255,0,255}));
+  connect(adj.fanSpeLimCom, samSetCha.u) annotation (Line(points={{162,-130},{180,
+          -130},{180,0},{198,0}},  color={0,0,127}));
+  connect(conPBuiRedTar.y, eleDem.PBuiRedTar) annotation (Line(points={{-218,80},
+          {-210,80},{-210,36},{-202,36}},  color={0,0,127}));
+  connect(conNotEleDem.y, andQuaPBuiShe.u2) annotation (Line(points={{-178,70},{
+          -160,70},{-160,82},{-102,82}}, color={255,0,255}));
+  connect(demFleMod, lowUppBou.demFleMod) annotation (Line(points={{-280,-140},{
+          -220,-140},{-220,-22.2},{-162,-22.2}}, color={255,127,0}));
   annotation (defaultComponentName="con",
     Icon(coordinateSystem(preserveAspectRatio=false, extent={{-100,-160},{100,160}},
     grid={2,2}), graphics={Rectangle(
@@ -256,7 +256,7 @@ equation
           textString="%name")}), Diagram(
     coordinateSystem(preserveAspectRatio=false,
     grid={2,2},
-        extent={{-160,-160},{160,160}})),
+        extent={{-260,-160},{260,160}})),
     Documentation(revisions="<html>
 <ul>
 <li>
@@ -271,10 +271,10 @@ First implementation.
 </ul>
 </html>", info="<html>
 <p>
-This block performs fan speed limit change for all air handling
+This block performs fan speed limit operation for all air handling
 units in a building. This block first checks whether an air handling
-unit is enabled for the fan speed limit change, then executes the
-fan speed limit change operation by outputting new fan speed limits.
+unit is enabled for the fan speed limit, then executes the
+fan speed limit operation by outputting new fan speed limits.
 </p>
 <h4>Parameter Definitions</h4>
 <p>
@@ -306,7 +306,7 @@ for more information. The parameter <code>fanSiz</code> is only used when
 <h4>Fan Enablement</h4>
 <p>
 This block checks whether each air handling unit is enabled for the fan
-speed limit change. There are <i>4</i> conditions to check, as follows:
+speed limit operation. There are <i>4</i> conditions to check, as follows:
 </p>
 <ol>
 <li>
@@ -327,12 +327,9 @@ Buildings.Controls.OBC.DemandFlexibility.Generic.ElectricityDemand</a>.
 The air handling unit is prioritized for fan speed limiting by the
 <a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Prioritization\">
 Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Prioritization</a>
-block. Note that unlike the
-<a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Controller\">
-Buildings.Controls.OBC.DemandFlexibility.ChillerSetpointReset.Controller</a>,
-where all qualified chillers can go through the setpoint change, an air
+block. Note that an air
 handling unit needs to be both qualified and prioritized before it can go
-through the fan speed limit change. Air handling units that are not
+through the fan speed limit operation. Air handling units that are not
 qualified, i.e., <code>uQua = false</code>, are excluded from the
 prioritization. The number of air handling units to be prioritized is
 specified by the input variable <code>nSel</code>.
@@ -347,25 +344,25 @@ Note that different air handling units can have different lower bounds or upper 
 </ol>
 <p>
 All <i>4</i> conditions need to be met for an air handling unit to be enabled for
-the fan speed limit change. If <code>zonConVar</code> has a value of Variant <i>1</i>
+the fan speed limit operation. If <code>zonConVar</code> has a value of Variant <i>1</i>
 or Variant <i>2</i>, Condition <i>2</i> is not used, thus the remaining <i>3</i>
-conditions need to be met for the fan speed limit change enablement.
+conditions need to be met for the fan speed limit operation enablement.
 </p>
 <h4>Fan Speed Limit Adjustment</h4>
 <p>
-For all air handling units that are enabled for the fan speed limit change,
+For all air handling units that are enabled for the fan speed limit operation,
 this block takes the input variable <code>fanSpeLimCur</code>, executes the
-fan speed limit change, and outputs the new fan speed limit
-<code>fanSpeLimCom</code>. The fan speed limit change operation is executed
+fan speed limit operation, and outputs the new fan speed limit
+<code>fanSpeLimCom</code>. The fan speed limit operation operation is executed
 every <code>setChaWaiTim</code> seconds. Refer to the
 <a href=\"modelica://Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Adjustment\">
 Buildings.Controls.OBC.DemandFlexibility.FanSpeedLimiting.Subsequences.Adjustment</a>
 block for more detailed description.
 </p>
 <p>
-Note that the fan speed limit change execution for each air handling unit is
+Note that the fan speed limit operation execution for each air handling unit is
 independent, meaning that if different air handling units are enabled for the
-fan speed limit change at different times, the fan speed limits will be
+fan speed limit operation at different times, the fan speed limits will be
 different for different air handling units.
 </p>
 <p>

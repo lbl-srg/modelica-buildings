@@ -117,11 +117,11 @@ equation
     annotation (Line(points={{-58,-130},{-50,-130},{-50,-104.857},{38,-104.857}},
       color={0,0,127}));
   connect(delTZonSetVar3.y, setChaConHeaVar3.TCurZonSet[1]) annotation (Line(
-        points={{102,30},{120,30},{120,0},{30,0},{30,19.7143},{38,19.7143}},
+        points={{102,30},{120,30},{120,0},{20,0},{20,19.7143},{38,19.7143}},
                                                                       color={0,
           0,127}));
   connect(delTZonSetVar4.y, setChaConHeaVar4.TCurZonSet[1]) annotation (Line(
-        points={{102,-110},{120,-110},{120,-140},{30,-140},{30,-120.286},{38,
+        points={{102,-110},{120,-110},{120,-140},{20,-140},{20,-120.286},{38,
           -120.286}},
         color={0,0,127}));
   connect(qua.yQua, setChaConHeaVar3.uQua) annotation (Line(points={{-18,90},{
