@@ -11,10 +11,8 @@ make build html
 
 To get the same configuration as is used during development, run
 ```
-python -m venv virEnv
-source virEnv/bin/activate
-pip install -r requirements.txt --no-deps
-make build
-deactivate
+uv venv virEnv
+uv pip install --python virEnv/bin/python -r requirements.txt --no-deps
+virEnv/bin/sphinx-build -b html -d build/doctrees source build/html
 rm -rf virEnv
 ```
