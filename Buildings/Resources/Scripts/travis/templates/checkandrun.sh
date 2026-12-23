@@ -22,7 +22,7 @@
 # ./Resources/Scripts/travis/templates/checkandrun.sh --checksum --skip --diffhead
 #
 # To update the checksums and run simulations, execute:
-# uv run --with BuildingsPy,pandas ./Resources/Scripts/travis/templates/checkandrun.sh --checksum [--tool SIMULATOR]
+# uv run --locked --project .. --extra energyplus ./Resources/Scripts/travis/templates/checkandrun.sh --checksum [--tool SIMULATOR]
 #
 
 DIFFHEAD=false
@@ -71,7 +71,7 @@ while [[ "$1" != "" ]]; do
       ;;
     * )
         echo "Invalid option: $1"
-        echo "Usage: uv run --with BuildingsPy,pandas checkandrun.sh --checksum [--local] [--skip] [--tool SIMULATOR] [--cover FRACTION_TEST_COVERAGE] [--single-class PACKAGE_NAME]"
+        echo "Usage: uv run --locked --project .. --extra energyplus checkandrun.sh --checksum [--local] [--skip] [--tool SIMULATOR] [--cover FRACTION_TEST_COVERAGE] [--single-class PACKAGE_NAME]"
         echo "     --checksum triggers testing based on checksum verification (only method currently available, mandatory option)."
         echo "     --diffhead is to check that the current checksum matches the value from the last commit."
         echo "     --skip disables all simulations (use this option to simply update the checksums locally)."
@@ -147,7 +147,7 @@ for type in "${!test_script[@]}"; do
       if (( $? == 0 )); then
         printf "${CRED}Computed checksum does not match checksum on HEAD${CEND}: please commit updated checksum for %s.\n" $type
         echo "Computed checksum: $checksum"
-        echo "Generated checksum with: uv run --with BuildingsPy,pandas ./Resources/Scripts/travis/templates/checkandrun.sh --checksum"
+        echo "Generated checksum with: uv run --locked --project .. --extra energyplus ./Resources/Scripts/travis/templates/checkandrun.sh --checksum"
         checksum_head=$(git show HEAD:Buildings/Resources/Scripts/travis/templates/$type.checksum 2>/dev/null)
         if [[ -z "$checksum_head" ]]; then
           echo "There is no checksum on HEAD for $type."
