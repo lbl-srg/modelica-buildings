@@ -16,6 +16,7 @@ protected
   Real b "Upper bound of integration";
 
 algorithm
+  // G = 0 before the heat front reaches dis, i.e., for (p-1)/(2*sqrt(Fo)) > 4
   if Fo <= 0 or (p > 1 and (p - 1)^2 > 64*Fo) then
     G := 0;
   elseif abs(p - 1) <= 1e-12 then

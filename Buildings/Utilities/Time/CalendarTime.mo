@@ -434,7 +434,7 @@ such as <code>floor()</code> and <code>ceil()</code>.
 </p>
 <h4>Assumption and limitations</h4>
 <p>
-The implementation only supports date computations from year 2010 up to and including 2020.
+The implementation only supports date computations from year 2010 up to and including 2050.
 Daylight saving is not supported.
 </p>
 <h4>Typical use and important parameters</h4>
