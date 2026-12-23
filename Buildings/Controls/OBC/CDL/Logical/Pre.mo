@@ -86,7 +86,9 @@ December 23, 2026, by Jianjun Hu:<br/>
 Removed <code>fixed</code> and <code>start</code> attributes from input <code>u</code>
 and used a local protected variable <code>not_u</code> to avoid an overdetermined
 initialization system in Optimica when connected to blocks that also initialize
-<code>pre(...)</code>.
+<code>pre(...)</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
 <li>
 July 17, 2026, by Antoine Gautier:<br/>

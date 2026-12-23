@@ -114,6 +114,7 @@ have been <b style=\"color:blue\">improved</b> in a
 </tr>
 <tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Logical.Change<br/>
                        Buildings.Controls.OBC.CDL.Logical.Edge<br/>
+                       Buildings.Controls.OBC.CDL.Logical.Pre<br/>
                        Buildings.Controls.OBC.CDL.Logical.TrueFalseHold
     </td>
     <td valign=\"top\">Removed <code>fixed</code> and <code>start</code> attributes from input <code>u</code>
@@ -742,7 +743,9 @@ that can lead to wrong simulation results):
 <tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.Derivative
     </td>
     <td valign=\"top\">Used <code>T_nonZero</code> instead of <code>T</code> in the initial equation
-                       for state <code>x</code>, and set <code>min=0</code> on input <code>T</code>.<br/>
+                       for state <code>x</code>, set <code>min=0</code> on input <code>T</code>, and
+                       increased the lower bound of <code>T_nonZero</code> to <code>1e-9</code>&nbsp;s
+                       to avoid floating-point cancellation.<br/>
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
     </td>
 </tr>
