@@ -25,7 +25,8 @@ model IntegratorWithReset
     "Boolean pulse"
     annotation (Placement(transformation(extent={{-60,-80},{-40,-60}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.SampleTrigger sampleTrigger(
-    final period=0.2)
+    final period=0.2,
+    final shift=0.1)
     "Sample trigger"
     annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant noTri(
@@ -75,17 +76,17 @@ and reset values.
 </p>
 <p>
 The integrator <code>intWitRes1</code> is triggered by a sample trigger
-which becomes true at <i>t=0</i>, while <code>intWitRes2</code> is triggered
+with <code>shift=0.1</code> and <code>period=0.2</code>, while <code>intWitRes2</code> is triggered
 by a boolean pulse that is already true at <i>t=0</i>.
-Hence, <code>intWitRes1</code> starts with <code>y(0)=y_reset_in(0)</code> while
-<code>intWitRes2</code> starts with <code>y(0)=y_start</code>.
+Hence, both <code>intWitRes1</code> and <code>intWitRes2</code> start with <code>y(0)=y_start</code>,
+and <code>intWitRes1</code> resets at <i>t=0.1, 0.3, ...</i> while <code>intWitRes2</code> resets at <i>t=0.2, 0.4, ...</i>.
 </p>
 </html>",
       revisions="<html>
 <ul>
 <li>
 December 9, 2026, by Michael Wetter:<br/>
-Set <code>intWitRes1.y_start</code> distinct from <code>ramp.offset</code> and connected <code>intDef.trigger</code> to constant <code>false</code> to validate both initial reset and unreset operation.<br/>
+Set <code>intWitRes1.y_start</code> distinct from <code>ramp.offset</code>, added <code>shift=0.1</code> to <code>sampleTrigger</code> to avoid a <i>t=0</i> discontinuity, and connected <code>intDef.trigger</code> to constant <code>false</code> to validate both reset and unreset operation.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>

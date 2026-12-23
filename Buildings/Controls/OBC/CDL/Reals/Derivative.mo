@@ -30,7 +30,7 @@ initial equation
   x = if abs(k) < Buildings.Controls.OBC.CDL.Constants.eps then u else u - T_nonZero*y_start/k;
 
 equation
-  T_nonZero = max(T, 100*Buildings.Controls.OBC.CDL.Constants.eps);
+  T_nonZero = max(T, 1e-9);
   der(x) = (u-x)/T_nonZero;
   y = (k/T_nonZero)*(u-x);
 
@@ -57,7 +57,8 @@ If <code>k=0</code>, the block reduces to <code>y=0</code>.
 <li>
 December 9, 2026, by Michael Wetter:<br/>
 Used <code>T_nonZero</code> instead of <code>T</code> in the initial equation for state <code>x</code>,
-and set <code>min=0</code> on input <code>T</code>.<br/>
+set <code>min=0</code> on input <code>T</code>, and increased the lower bound of <code>T_nonZero</code>
+to <code>1e-9</code> s to avoid floating-point cancellation.<br/>
 This is for
 <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
 </li>
