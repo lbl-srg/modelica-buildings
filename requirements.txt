@@ -1,0 +1,25 @@
+# Pinned CI and BuildingsPy (v5.1.0) dependencies installed via uv.
+buildingspy @ https://github.com/lbl-srg/BuildingsPy/archive/47f67bafdac05edb512fc64df89d89c74948d0f9.tar.gz --hash=sha256:768f83d0f1fff904e7072ebb6d52d629e613d54eea8e443114fe01cd65b0161b
+cerberus==1.3.8
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+gitdb==4.0.12
+gitpython==3.2.1
+Jinja2==3.1.6
+kiwisolver==1.5.1
+MarkupSafe==3.0.4
+matplotlib==3.10.7
+numpy==1.26.4
+packaging==26.4
+pillow==13.0.0
+pyfunnel==2.1.2
+pyparsing==3.3.3
+python-dateutil==4.0.0
+pytidylib==0.3.2
+PyYAML==6.0.4
+scipy==1.15.2
+simplejson==3.20.2
+six==1.17.0
+smmap==5.0.3
+tzdata==2026.6

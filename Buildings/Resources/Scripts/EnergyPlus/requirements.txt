@@ -1,0 +1,7 @@
+# Pinned dependencies required by energyplus_csv_to_mos.py
+numpy==1.26.4
+pandas==2.2.3
+python-dateutil==4.0.0
+pytz==2024.1
+six==1.17.0
+tzdata==2026.6
