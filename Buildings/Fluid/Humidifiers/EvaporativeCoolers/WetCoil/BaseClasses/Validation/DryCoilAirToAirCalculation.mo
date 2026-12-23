@@ -233,7 +233,7 @@ for <code>1250 s &lt; time &lt; 2350 s</code>. When plotting the ramp transition
 that as a capacity flow rate crosses the regularization band of
 <code>epsilon_C</code>, the effectiveness tends toward one for the vanishing flow
 (that stream leaves the coil close to the other stream's inlet temperature) before
-the negligible-flow guard switches the outlet temperatures back to their inlet values.
+the regularization smoothly returns the outlet temperatures to their inlet values.
 </p>
 <p>
 The heat capacity flow rates are computed internally from the air density

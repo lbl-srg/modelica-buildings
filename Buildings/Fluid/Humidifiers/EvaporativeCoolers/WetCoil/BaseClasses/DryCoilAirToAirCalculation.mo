@@ -109,6 +109,18 @@ protected
     "Nominal primary outlet air temperature";
   parameter Modelica.Units.SI.Temperature T_b2_nominal(fixed=false)
     "Nominal secondary outlet air temperature";
+  Modelica.Units.SI.ThermalConductance CPriNonZer(min=Modelica.Constants.eps)=
+    Buildings.Utilities.Math.Functions.smoothMax(
+      x1=CPri,
+      x2=delta*CPri_flow_nominal,
+      deltaX=0.25*delta*CPri_flow_nominal)
+    "Primary heat capacity flow rate, bounded away from zero";
+  Modelica.Units.SI.ThermalConductance CSecNonZer(min=Modelica.Constants.eps)=
+    Buildings.Utilities.Math.Functions.smoothMax(
+      x1=CSec,
+      x2=delta*CSec_flow_nominal,
+      deltaX=0.25*delta*CSec_flow_nominal)
+    "Secondary heat capacity flow rate, bounded away from zero";
 
 initial equation
   assert(VPri_flow_nominal > Modelica.Constants.eps,
@@ -163,13 +175,10 @@ equation
 
   Q_flow = eff*CMin*(TDryBulPriIn - TDryBulSecIn);
 
-  if CMin <= delta*CMin_flow_nominal then
-    TDryBulPriOut = TDryBulPriIn;
-    TDryBulSecOut = TDryBulSecIn;
-  else
-    TDryBulPriOut = TDryBulPriIn - Q_flow/CPri;
-    TDryBulSecOut = TDryBulSecIn + Q_flow/CSec;
-  end if;
+  // The denominators are bounded away from zero. At negligible flow, eff and hence
+  // Q_flow go smoothly to zero, and the outlet temperatures approach the inlet temperatures.
+  TDryBulPriOut = TDryBulPriIn - Q_flow/CPriNonZer;
+  TDryBulSecOut = TDryBulSecIn + Q_flow/CSecNonZer;
 
   annotation(defaultComponentName="dryCoiAirToAirCal", preferredView="info",
     Documentation(info="<html>
@@ -253,11 +262,21 @@ T<sub>cold,out</sub> = T<sub>cold,in</sub> + Q&#775;/C<sub>cold</sub>
 <p>
 Either inlet stream can be hotter. At negligible flow the effectiveness is regularized
 to zero and the outlet temperatures equal their respective inlet temperatures.
+To avoid a division by zero, the capacity flow rates in the denominators of the outlet
+temperature equations are bounded from below, using a once continuously differentiable
+function, at <code>delta=0.1%</code> of their nominal values. This only affects the
+results if a flow rate is below <i>0.125%</i> of its nominal value, and it does not
+trigger state events.
 <code>eff</code>, <code>UA</code> and <code>Q_flow</code> are public diagnostic variables;
 there is no effectiveness input connector.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 23, 2026, by Weiping Huang:<br/>
+Replaced the <code>if-then-else</code> switch for negligible flow with regularized
+capacity flow rates to avoid a division by zero when using the CVode solver.
+</li>
 <li>
 December 21, 2026 by Weiping Huang:<br/>
 First implementation.
@@ -270,6 +289,33 @@ First implementation.
       Line(points={{-76,84},{-40,80},{0,60},{40,16}},
         color={0,0,0}, smooth=Smooth.Bezier),
       Line(points={{-80,90},{-80,10}},    color={0,0,0}),
-      Line(points={{-80,10},{60,10}},  color={0,0,0})}),
+      Line(points={{-80,10},{60,10}},  color={0,0,0}),
+  Rectangle(
+    extent={{-44,-12},{-34,-92}},
+    fillColor={95,95,95},
+    fillPattern=FillPattern.Solid,
+    pattern=LinePattern.None),
+  Rectangle(
+    extent={{-24,-12},{-14,-92}},
+    fillColor={95,95,95},
+    fillPattern=FillPattern.Solid,
+    pattern=LinePattern.None),
+  Rectangle(
+    extent={{-14,-12},{-4,-92}},
+    fillColor={0,127,0},
+    fillPattern=FillPattern.Solid,
+    pattern=LinePattern.None,
+    lineColor={0,0,0}),
+  Rectangle(
+    extent={{-34,-12},{-24,-92}},
+    fillColor={0,127,0},
+    fillPattern=FillPattern.Solid,
+    pattern=LinePattern.None,
+    lineColor={0,0,0}),
+  Rectangle(
+    extent={{-4,-12},{6,-92}},
+    fillColor={95,95,95},
+    fillPattern=FillPattern.Solid,
+    pattern=LinePattern.None)}),
     Diagram(coordinateSystem(extent={{-100,-100},{100,100}})));
 end DryCoilAirToAirCalculation;
