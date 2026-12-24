@@ -19,7 +19,7 @@ record VertivLiebertAFCR134aFreecoolingFH4dash065
       Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03
       perFan,
     redeclare parameter
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Munters.CELdek7090dash15slash150mm
+      Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELdek7090dash15slash150mm
       perPad,
     redeclare parameter
       Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabEuroinox40dash506
@@ -155,8 +155,8 @@ from
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils</a>,
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans</a>,
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data</a>, and
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data</a>, and
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps</a>, respectively.
 </p>
@@ -194,8 +194,8 @@ pad-depth evidence was found for the Vertiv Liebert AFC.
 Munters, CELdek and GLASdek media for data-center cooling applications</a>.
 Used to support the selection of CELdek as a representative data-center pad;
 the detailed performance data and their source are documented in
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Munters.CELdek7090dash15slash150mm\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Munters.CELdek7090dash15slash150mm</a>.
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELdek7090dash15slash150mm\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELdek7090dash15slash150mm</a>.
 </p>
 <p>
 <a href=\"https://dabpumps.us/sites/dabpumps.us/files/2021-08/EUROINOX%20Data%20sheets.pdf\">

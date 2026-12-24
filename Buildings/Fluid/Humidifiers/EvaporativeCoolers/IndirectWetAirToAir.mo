@@ -73,7 +73,7 @@ model IndirectWetAirToAir
       iconTransformation(extent={{100,-110},{140,-70}})));
 
 protected
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAirWithBasin
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin
     wetCoiWitBas(
       final m1_flow_nominal=perIndWetAirToAirEvaCoo.m1_flow_nominal,
       final m2_flow_nominal=perIndWetAirToAirEvaCoo.m2_flow_nominal,
@@ -285,8 +285,8 @@ without adding moisture to it.
 <h4>Model description</h4>
 <p>
 The model contains an unfinned wet coil with a water basin,
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAirWithBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.WetCoilAirToAirWithBasin</a>,
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin</a>,
 and a group of speed-controlled fans. It does not contain a rigid media pad or a
 separate finned dry-coil heat exchanger. Evaporation and heat exchange between
 the separate air streams are both represented by the wet-coil component.

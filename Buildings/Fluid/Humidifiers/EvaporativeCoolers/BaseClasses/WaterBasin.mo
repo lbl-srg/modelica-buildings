@@ -288,8 +288,8 @@ This is a model of a water basin for evaporative coolers.
 The water basin is represented by an open tank and consists of
 a recirculation loop and a make-up water control loop.
 This model is used in the rigid media pad with basin model
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin</a>.
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin</a>.
 </p>
 <h4>Water recirculation loop</h4>
 <p>

@@ -39,10 +39,10 @@ record Generic "Generic data record for an indirect dry evaporative cooler"
     "Record with performance data for the fans"
     annotation (choicesAllMatching=true);
   replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Munters.CELdek7090dash15slash150mm
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELdek7090dash15slash150mm
     perPad
     constrainedby
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic
     "Record with performance data for the rigid media pads"
     annotation (choicesAllMatching=true);
   replaceable parameter
@@ -95,8 +95,8 @@ from
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils</a>,
 <a href=\"modelica://Buildings.Fluid.Movers.Data.Fans.Greenheck\">
 Buildings.Fluid.Movers.Data.Fans.Greenheck</a>,
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data</a>, and
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data</a>, and
 <a href=\"modelica://Buildings.Fluid.Movers.Data.Pumps.Wilo\">
 Buildings.Fluid.Movers.Data.Pumps.Wilo</a>, respectively.
 </p>

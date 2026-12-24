@@ -163,8 +163,8 @@ temperature, and outdoor dry- and wet-bulb temperatures.</li>
 This is a functional integration test, not a comparison with manufacturer data
 for a complete cooler. The generic scalar parameters are engineering defaults.
 The underlying wet-coil calculation has a separate comparison with EnergyPlus in
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.Validation.WetCoilAirToAirWithBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoil.Validation.WetCoilAirToAirWithBasin</a>.
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin</a>.
 The secondary outlet temperature and evaporation rate remain diagnostic outputs;
 they are not validated here against independent measurements.
 </p>

@@ -55,9 +55,9 @@ model IndirectDry "Indirect dry evaporative cooler"
     annotation (choicesAllMatching=true,
       Placement(transformation(extent={{-80,40},{-60,60}})));
   replaceable parameter 
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic perPad
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic perPad
     constrainedby 
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.Data.Generic
+    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic
     "Record with performance data for rigid media pads" annotation (
       choicesAllMatching=true, Placement(transformation(extent={{-40,40},{-20,60}})));
   */
@@ -133,7 +133,7 @@ protected
     dp_nominal=perIndDryEvaCoo.dpAirMis_nominal)
     "Pressure drop of air for miscellaneous evaporative cooler components"
     annotation (Placement(transformation(extent={{180,-30},{200,-10}})));
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin padWitBas(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin padWitBas(
     redeclare final package Medium = MediumA,
     final padAre=perIndDryEvaCoo.padAre,
     perPad=perIndDryEvaCoo.perPad,
@@ -220,8 +220,8 @@ cross flow configuration.
 <p>
 In the secondary air loop, ambient air is drawn through the rigid media pad
 and its water basin, which is implemented by
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPad.PadWithBasin</a>.
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin</a>.
 Evaporative cooling of the secondary air takes place in the rigid media pad,
 and the cooled air then passes through the fins of the dry coil where it cools
 the primary fluid. The secondary air is moved by the fan group
