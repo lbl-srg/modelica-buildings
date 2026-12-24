@@ -13,9 +13,9 @@ branches:
     - release
 
 cache:
-  pip: true
   directories:
     - .git/lfs
+    - $HOME/.cache/uv
 
 notifications:
   email: false
@@ -161,12 +161,15 @@ before_install:
 # the test to fail
 install:
   - git lfs pull
-  - pip3 install --upgrade pip wheel
-  - pip3 install git+https://github.com/lbl-srg/${BUILDINGSPY_VERSION}
+  - curl -LsSf https://astral.sh/uv/0.13.7/install.sh | sh
+  - export PATH="$HOME/.local/bin:$PATH"
+  - uv venv "${TRAVIS_BUILD_DIR}/.venv"
+  - uv pip install --python "${TRAVIS_BUILD_DIR}/.venv/bin/python" --no-deps -r "${TRAVIS_BUILD_DIR}/requirements.txt"
+  - export PATH="${TRAVIS_BUILD_DIR}/.venv/bin:$PATH"
   - if [[ "$TEST_ARG" == *test-energyplus* ]] || [[ "$TEST_ARG" == *test-templates* ]]; then
       export ENERGYPLUS_9_6_0=${ENERGYPLUS_9_6_0};
       export ENERGYPLUS_23_1_0=${ENERGYPLUS_23_1_0};
-      pip3 install -r Buildings/Resources/Scripts/EnergyPlus/requirements.txt;
+      uv pip install --python "${TRAVIS_BUILD_DIR}/.venv/bin/python" --no-deps -r Buildings/Resources/Scripts/EnergyPlus/requirements.txt;
     fi;
   - if [[ "$TEST_ARG" == *EnergyPlus_24_2_0* ]] || [[ "$TEST_ARG" == *Buildings.{Obsolete* ]] || [[ "$TEST_ARG" == *Buildings.DHC.{ETS,Loads,Networks,Plants}* ]] || [[ "$TEST_ARG" == *spawn* ]]; then
       echo "Installing Spawn binaries";
