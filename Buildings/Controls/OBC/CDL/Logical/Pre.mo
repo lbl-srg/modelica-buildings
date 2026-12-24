@@ -3,17 +3,21 @@ block Pre
   "Breaks algebraic loops by adding a delay of the output without advancing time (y = pre(u): event iteration continues until u = pre(u))"
   parameter Boolean pre_u_start=false
     "Start value of pre(u) at initial time";
-  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u(
-    final fixed=true,
-    final start=pre_u_start)
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u
     "Input to be delayed by one event iteration"
     annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput y
     "Input delayed by one event iteration"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
 
+protected
+  Boolean not_u(
+    final fixed=true,
+    final start=not pre_u_start)=not u
+    "Boolean not of the input";
+
 equation
-  y=pre(u);
+  y=not pre(not_u);
   annotation (
     defaultComponentName="pre",
     Icon(
@@ -77,6 +81,15 @@ values are identical, i.e., if <code>u = pre(u)</code>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 23, 2026, by Jianjun Hu:<br/>
+Removed <code>fixed</code> and <code>start</code> attributes from input <code>u</code>
+and used a local protected variable <code>not_u</code> to avoid an overdetermined
+initialization system in Optimica when connected to blocks that also initialize
+<code>pre(...)</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+</li>
 <li>
 July 17, 2026, by Antoine Gautier:<br/>
 Replaced initial equation with start attribute on input.

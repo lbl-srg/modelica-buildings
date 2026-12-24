@@ -3,16 +3,21 @@ block Change
   "Output y is true, if the input u has a rising or falling edge (y = change(u))"
   parameter Boolean pre_u_start=false
     "Start value of pre(u) at initial time";
-  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u(
-    final fixed=true,
-    final start=pre_u_start)
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u
     "Input to be monitored for a change"
     annotation (Placement(transformation(extent={{-140,-20},{-100,20}})));
   Buildings.Controls.OBC.CDL.Interfaces.BooleanOutput y
     "Output with true when the input changes"
     annotation (Placement(transformation(extent={{100,-20},{140,20}})));
+
+protected
+  Boolean not_u(
+    final fixed=true,
+    final start=not pre_u_start)=not u
+    "Boolean not of the input";
+
 equation
-  y=change(u);
+  y=change(not_u);
   annotation (
     defaultComponentName="cha",
     Icon(
@@ -58,6 +63,15 @@ Otherwise the output is <code>false</code>.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 21, 2026, by Jianjun Hu:<br/>
+Removed <code>fixed</code> and <code>start</code> attributes from input <code>u</code>
+and used a local protected variable <code>not_u</code> to avoid an overdetermined
+initialization system in Optimica when connected to blocks that also initialize
+<code>pre(...)</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+</li>
 <li>
 May 6, 2026, by Antoine Gautier:<br/>
 Replaced initial equation with start attribute on input.

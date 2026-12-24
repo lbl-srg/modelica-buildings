@@ -112,6 +112,26 @@ have been <b style=\"color:blue\">improved</b> in a
 <tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Logical</b>
     </td>
 </tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Logical.Change<br/>
+                       Buildings.Controls.OBC.CDL.Logical.Edge<br/>
+                       Buildings.Controls.OBC.CDL.Logical.Pre<br/>
+                       Buildings.Controls.OBC.CDL.Logical.TrueFalseHold
+    </td>
+    <td valign=\"top\">Removed <code>fixed</code> and <code>start</code> attributes from input <code>u</code>
+                       and used a local protected variable <code>not_u</code> to avoid an overdetermined
+                       initialization system in Optimica when connected to blocks that also initialize
+                       <code>pre(...)</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Logical.TrueDelay
+    </td>
+    <td valign=\"top\">Removed redundant initial equation <code>pre(u) = false</code> on input <code>u</code>
+                       to avoid an overdetermined initialization system in Optimica when connected to blocks
+                       that also initialize <code>pre(...)</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
 <tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Logical.TrueFalseHold
     </td>
     <td valign=\"top\">Refactored the relational expression in the <code>elsewhen</code> condition into a
@@ -119,6 +139,16 @@ have been <b style=\"color:blue\">improved</b> in a
                        condition and the <code>if</code> condition inside the <code>when</code> body are guaranteed
                        to evaluate identically.<br/>
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4836\">Buildings, #4836</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Reals.Sources</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.Sources.CalendarTime
+    </td>
+    <td valign=\"top\">Increased <code>lastYear</code> and updated the supported year range in the
+                       documentation to 2050.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
     </td>
 </tr>
 <tr><td colspan=\"2\"><b>Buildings.DHC.ETS</b>
@@ -637,6 +667,106 @@ The following <b style=\"color:red\">critical errors</b> have been fixed (i.e., 
 that can lead to wrong simulation results):
 </p>
 <table class=\"releaseTable\" summary=\"summary\" border=\"1\" cellspacing=\"0\" cellpadding=\"2\" style=\"border-collapse:collapse;\">
+<tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Discrete</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Discrete.FirstOrderHold
+    </td>
+    <td valign=\"top\">Corrected detection of <code>firstTrigger</code> when the simulation start
+                       time is not an integer multiple of <code>samplePeriod</code>, initialized
+                       <code>pre_uSample</code> on the first sample, and updated the documentation.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Integers</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Integers.Stage
+    </td>
+    <td valign=\"top\">Corrected <code>upperThreshold</code>, <code>lowerThreshold</code>,
+                       <code>checkUpper</code>, and <code>checkLower</code> to prevent lockup
+                       and spurious hold-timer resets at boundary stages.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Integers.Sources</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable
+    </td>
+    <td valign=\"top\">Corrected the last time stamp assertion to check <code>timeStamps[end]</code>
+                       instead of <code>table[1,end]</code>, and aligned <code>getIndex</code> with
+                       <code>t0</code> and periodic boundaries.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Logical</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Logical.Proof
+    </td>
+    <td valign=\"top\">Changed <code>cheDif</code> from logical <code>Or</code> to logical
+                       <code>And</code>, enforced <code>max(feedbackDelay, debounce)</code> with
+                       <code>delayOnInit=true</code> on the feedback delay timers, updated latch
+                       clearing logic for fault transitions, and revised the documentation.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Logical.Timer
+    </td>
+    <td valign=\"top\">Initialized <code>pre(passed)</code> to require <code>u</code> to be
+                       <code>true</code> when <code>t &le; 0</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Logical.TimerAccumulating
+    </td>
+    <td valign=\"top\">Required <code>u</code> to be <code>true</code> for <code>passed</code> at
+                       initialization and reset when <code>t &le; 0</code>, and replaced
+                       <code>pre(y)</code> with discrete-time variables in <code>yAcc</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Psychrometrics</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Psychrometrics.DewPoint_TDryBulPhi
+    </td>
+    <td valign=\"top\">Regularized water vapor pressure <code>p_w</code> using <code>smoothMax</code>
+                       to prevent a domain error at <code>phi = 0</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Reals</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.Derivative
+    </td>
+    <td valign=\"top\">Used <code>T_nonZero</code> instead of <code>T</code> in the initial equation
+                       for state <code>x</code>, set <code>min=0</code> on input <code>T</code>, and
+                       increased the lower bound of <code>T_nonZero</code> to <code>1e-9</code>&nbsp;s
+                       to avoid floating-point cancellation.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.Ramp
+    </td>
+    <td valign=\"top\">Removed <code>reinit</code> of <code>y_internal</code> when <code>active</code>
+                       becomes <code>true</code> so simultaneous input steps are rate-limited.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Utilities</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Utilities.SunRiseSet
+    </td>
+    <td valign=\"top\">Anchored solar declination and event search in <code>computeSunRise</code> and
+                       <code>computeSunSet</code> to local solar midnight and solar noon with strict
+                       future-time filtering.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.Electrical.AC.OnePhase.Lines</b>
     </td>
 </tr>
@@ -2135,6 +2265,41 @@ that do <b style=\"color:red\">not</b> lead to wrong simulation results, e.g.,
 units are wrong or errors in documentation):
 </p>
 <table class=\"releaseTable\" summary=\"summary\" border=\"1\" cellspacing=\"0\" cellpadding=\"2\" style=\"border-collapse:collapse;\">
+<tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Psychrometrics</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Psychrometrics.WetBulb_TDryBulPhi
+    </td>
+    <td valign=\"top\">Added unit conversion constants <code>uniConK</code> and <code>uniConInvK</code>
+                       and set <code>unit=\"1\"</code> on <code>rh_per</code> for dimensional
+                       consistency in <code>TWetBul</code>.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td colspan=\"2\"><b>Buildings.Controls.OBC.CDL.Reals</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.IntegratorWithReset
+    </td>
+    <td valign=\"top\">Corrected the integral equation and reset description for <code>k</code> and
+                       <code>y_reset_in</code> in the documentation.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.MovingAverage
+    </td>
+    <td valign=\"top\">Updated the documentation equation.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Controls.OBC.CDL.Reals.PID<br/>
+                       Buildings.Controls.OBC.CDL.Reals.PIDWithReset
+    </td>
+    <td valign=\"top\">Corrected the output limiter equation, derivative approximation equation, and
+                       tuning guidance for <code>Ti</code> in the documentation.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.Electrical.AC.Interfaces</b>
     </td>
 </tr>

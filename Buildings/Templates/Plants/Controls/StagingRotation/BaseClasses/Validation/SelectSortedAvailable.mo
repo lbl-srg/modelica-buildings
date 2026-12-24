@@ -26,8 +26,7 @@ model SelectSortedAvailable
     "Extract equipment required at given stage"
     annotation (Placement(transformation(extent={{-30,-10},{-10,10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable u1AvaEqu(
-    table=[0,0,0,0; 1,1,0,0; 2,0,1,0; 3,0,0,1; 4,1,1,0; 5,0,1,1; 6,1,1,1; 7,0,0,
-        0],
+    table=[0,0,0,0; 1,1,0,0; 2,0,1,0; 3,0,0,1; 4,1,1,0; 5,0,1,1; 6,1,1,1],
     timeScale=1,
     period=7) "Equipment available signal"
     annotation (Placement(transformation(extent={{-90,-90},{-70,-70}})));

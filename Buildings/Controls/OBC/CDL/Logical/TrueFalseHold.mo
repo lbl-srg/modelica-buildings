@@ -11,9 +11,7 @@ block TrueFalseHold
     final unit="s")=trueHoldDuration
     "Duration of false hold"
     annotation (Evaluate=true);
-  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u(
-    final fixed=true,
-    final start=pre_u_start)
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u
     "Input signal that is to be delayed"
     annotation (Placement(transformation(extent={{-140,-20},{-100,20}}),
       iconTransformation(extent={{-140,-20},{-100,20}})));
@@ -55,8 +53,7 @@ equation
     y = u;
     entryTimeTrue = if y then time else pre(entryTimeTrue);
     entryTimeFalse = if not y then time else pre(entryTimeFalse);
-  elsewhen {edge(u),
-            edge(not_u),
+  elsewhen {change(not_u),
             timeTrigger} then
     y = if timeTrigger then u else pre(y);
     entryTimeTrue = if edge(y) then time else pre(entryTimeTrue);
@@ -141,6 +138,14 @@ alt=\"Input and output of the block\"/>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 21, 2026, by Jianjun Hu:<br/>
+Removed <code>fixed</code> and <code>start</code> attributes from input <code>u</code>
+and triggered on <code>change(not_u)</code> to avoid an overdetermined initialization
+system in Optimica when connected to blocks that also initialize <code>pre(...)</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+</li>
 <li>
 November 2, 2026, by Michael Wetter:<br/>
 Introduced helper variable <code>timeTrigger</code> to avoid evaluating the same

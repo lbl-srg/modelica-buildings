@@ -10,7 +10,7 @@ model EventSequencingSingle
     "Event sequencing – Heating-only system with primary-secondary distribution"
     annotation(Placement(transformation(extent={{20,6},{40,34}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable u1(
-    table=[0, 0, 0; 1, 1, 0; 2, 0, 0; 3, 0, 1; 4, 0, 0; 5, 0, 0],
+    table=[0,0,0; 1,1,0; 2,0,0; 3,0,1; 4,0,0],
     timeScale=900,
     period=4500)
     "Command signal – Index 1 for heating command, 2 for cooling command"

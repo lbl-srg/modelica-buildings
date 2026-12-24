@@ -26,7 +26,7 @@ partial model PartialInjectionTwoWay
     "Differential pressure"
     annotation (Placement(transformation(extent={{20,-30},{40,-50}})));
   Buildings.Controls.OBC.CDL.Integers.Sources.TimeTable mode(
-    table=[0,0; 6,0; 6,1; 22,1; 22,0; 24,0],
+    table=[0,0; 6,0; 6,1; 22,1; 22,0],
     timeScale=3600,
     period=86400) "Operating mode (time schedule)"
     annotation (Placement(transformation(extent={{-140,-10},{-120,10}})));

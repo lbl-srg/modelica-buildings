@@ -6,7 +6,7 @@ model DecouplingMixing
     ctlPum2(k=0.1, r=1e4),
     typ=Buildings.Fluid.HydronicConfigurations.Types.Control.Cooling,
     con(typPum=Buildings.Fluid.HydronicConfigurations.Types.Pump.None),
-    mode(table=[0,0; 6,0; 6,1; 15,1; 15,1; 22,1; 22,0; 24,0]),
+    mode(table=[0,0; 6,0; 6,1; 15,1; 15,1; 22,1; 22,0]),
     del2(nPorts=4));
 
   PassiveNetworks.SingleMixing con1(

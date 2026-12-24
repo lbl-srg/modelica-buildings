@@ -1,0 +1,16 @@
+[project]
+name = "modelica-buildings-agents"
+version = "0.1.0"
+description = "Agent skills and Python tooling for the Modelica Buildings Library"
+requires-python = ">=3.10"
+# Zero third-party runtime dependencies (stdlib only; no PyPI CVEs/advisories).
+dependencies = []
+
+[tool.uv]
+package = false
+# Enforce that any PyPI dependency resolved in the future has been published
+# on PyPI for at least 3 days to mitigate supply-chain/typosquatting risks.
+exclude-newer = "3 days"
+
+[tool.uv.workspace]
+members = ["skills/filter-documentation-changes"]

@@ -28,14 +28,14 @@ block OpenLoop
     "Heat pump outlet HW isolation valve opening signal"
     annotation(Placement(transformation(extent={{-100,210},{-120,230}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValChiWatHpInlIso[nHp](
-    each table=[0, 0; 3.1, 1; 5, 0],
+    each table=[0,0; 3.1,1],
     each timeScale=1000,
     each period=5000)
     if cfg.have_hp and cfg.have_chiWat and cfg.have_valHpInlIso
     "Heat pump inlet CHW isolation valve opening signal"
     annotation(Placement(transformation(extent={{-100,-90},{-120,-70}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValChiWatHpOutIso[nHp](
-    each table=[0, 0; 3.1, 1; 5, 0],
+    each table=[0,0; 3.1,1],
     each timeScale=1000,
     each period=5000)
     if cfg.have_hp and cfg.have_chiWat and cfg.have_valHpOutIso
@@ -56,19 +56,19 @@ block OpenLoop
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1PumHeaWatPri[cfg.nPumHeaWatPri](
     each table=if cfg.typArrPumPri == Buildings.Templates.Components.Types.PumpArrangement.Headered
          or cfg.have_pumChiWatPriDedHp or not cfg.have_chiWat then [0,0; 1,1; 3,
-        0; 5,0] else [0,0; 1,1; 3,0; 3.1,1; 5,0],
+        0] else [0,0; 1,1; 3,0; 3.1,1],
     each timeScale=1000,
     each period=5000) if cfg.have_heaWat "Primary CHW pump start/stop command"
     annotation (Placement(transformation(extent={{-100,170},{-120,190}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1PumChiWatPri[cfg.nPumChiWatPri](
-    each table=[0, 0; 3.1, 1; 5, 0],
+    each table=[0,0; 3.1,1],
     each timeScale=1000,
     each period=5000)
     if cfg.typPumChiWatPri <> Buildings.Templates.Plants.HeatPumps.Types.PumpsPrimary.None
     "Primary CHW pump start/stop command"
     annotation(Placement(transformation(extent={{-100,-210},{-120,-190}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1PumHeaWatSec[cfg.nPumHeaWatSec](
-    each table=[0, 0; 1, 1; 3, 0; 5, 0],
+    each table=[0,0; 1,1; 3,0],
     each timeScale=1000,
     each period=5000)
     if cfg.typPumHeaWatSec <>
@@ -76,7 +76,7 @@ block OpenLoop
     "Secondary HW pump start/stop command"
     annotation(Placement(transformation(extent={{-100,130},{-120,150}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1PumChiWatSec[cfg.nPumChiWatSec](
-    each table=[0, 0; 3.1, 1; 5, 1],
+    each table=[0,0; 3.1,1],
     each timeScale=1000,
     each period=5000)
     if cfg.typPumChiWatSec <>
@@ -120,28 +120,28 @@ block OpenLoop
     "Dedicated primary CHW pump speed signal"
     annotation (Placement(transformation(extent={{-20,-210},{-40,-190}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValChiWatPhpInlIso[nPhp](
-    each table=[0, 0; 3.1, 1; 5, 0],
+    each table=[0,0; 3.1,1],
     each timeScale=1000,
     each period=5000)
     if cfg.have_php and cfg.have_chiWat and cfg.have_valPhpInlIso
     "Polyvalent HP inlet CHW isolation valve opening signal"
     annotation(Placement(transformation(extent={{-40,-90},{-60,-70}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValChiWatPhpOutIso[nPhp](
-    each table=[0, 0; 3.1, 1; 5, 0],
+    each table=[0,0; 3.1,1],
     each timeScale=1000,
     each period=5000)
     if cfg.have_php and cfg.have_chiWat and cfg.have_valPhpOutIso
     "Polyvalent HP outlet CHW isolation valve opening signal"
     annotation(Placement(transformation(extent={{-40,-130},{-60,-110}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValHeaWatPhpInlIso[nPhp](
-    each table=[0, 0; 1, 1; 3, 0; 5, 0],
+    each table=[0,0; 1,1; 3,0],
     each timeScale=1000,
     each period=5000)
     if cfg.have_php and cfg.have_heaWat and cfg.have_valPhpInlIso
     "Polyvalent HP inlet HW isolation valve opening signal"
     annotation(Placement(transformation(extent={{-60,250},{-80,270}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValHeaWatPhpOutIso[nPhp](
-    each table=[0, 0; 1, 1; 3, 0; 5, 0],
+    each table=[0,0; 1,1; 3,0],
     each timeScale=1000,
     each period=5000)
     if cfg.have_php and cfg.have_heaWat and cfg.have_valPhpOutIso

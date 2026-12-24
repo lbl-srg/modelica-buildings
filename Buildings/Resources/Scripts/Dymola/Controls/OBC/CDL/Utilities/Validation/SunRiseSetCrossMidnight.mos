@@ -1,0 +1,5 @@
+simulateModel("Buildings.Controls.OBC.CDL.Utilities.Validation.SunRiseSetCrossMidnight", startTime=14688000, stopTime=15552000, method="Cvode", tolerance=1e-06, resultFile="SunRiseSetCrossMidnight");
+createPlot(id=1, position={15, 15, 900, 900}, y={"sunArc.sunUp"}, range={14688000.0, 15552000.0, -0.2, 1.2}, grid=true, subPlot=1, colors={{28,108,200}});
+createPlot(id=1, position={15, 15, 900, 900}, y={"sunArc.nextSunRise", "sunArc.nextSunSet"}, range={14688000.0, 15552000.0, 14500000.0, 19000000.0}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}});
+createPlot(id=2, position={930, 15, 900, 900}, y={"sunCroMid.sunUp"}, range={14688000.0, 15552000.0, -0.2, 1.2}, grid=true, subPlot=1, colors={{28,108,200}});
+createPlot(id=2, position={930, 15, 900, 900}, y={"sunCroMid.nextSunRise", "sunCroMid.nextSunSet"}, range={14688000.0, 15552000.0, 14600000.0, 15700000.0}, grid=true, subPlot=2, colors={{28,108,200}, {238,46,47}});

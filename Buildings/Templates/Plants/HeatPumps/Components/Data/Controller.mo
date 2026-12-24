@@ -4,8 +4,17 @@ record Controller
   extends Modelica.Icons.Record;
   parameter Buildings.Templates.Plants.HeatPumps.Configuration.HeatPumpPlant cfg
     "Plant configuration parameters";
-  parameter Real schHea[:, 2](start=[0, 1; 24 * 3600, 1]) = [0, 1; 24 * 3600, 1]
+  parameter Real schHea[:, 2] = [0, 1]
     "Heating mode enable schedule"
+    annotation(Dialog(
+      enable=not cfg.have_inpSch
+        and cfg.typCtl ==
+          Buildings.Templates.Plants.HeatPumps.Types.Controller.AirToWater,
+      group="Hot water plant"));
+  parameter Real schHeaPer(
+    final quantity="Time",
+    final unit="s")=24*3600
+    "Periodicity of heating schedule table"
     annotation(Dialog(
       enable=not cfg.have_inpSch
         and cfg.typCtl ==
@@ -69,8 +78,17 @@ record Controller
       enable=cfg.have_heaWat
         and cfg.typCtl ==
           Buildings.Templates.Plants.HeatPumps.Types.Controller.AirToWater));
-  parameter Real schCoo[:, 2](start=[0, 1; 24 * 3600, 1]) = [0, 1; 24 * 3600, 1]
+  parameter Real schCoo[:, 2] = [0, 1]
     "Cooling mode enable schedule"
+    annotation(Dialog(
+      enable=not cfg.have_inpSch
+        and cfg.typCtl ==
+          Buildings.Templates.Plants.HeatPumps.Types.Controller.AirToWater,
+      group="Chilled water plant"));
+  parameter Real schCooPer(
+    final quantity="Time",
+    final unit="s")=24*3600
+    "Periodicity of cooling schedule table"
     annotation(Dialog(
       enable=not cfg.have_inpSch
         and cfg.typCtl ==

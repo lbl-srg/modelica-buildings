@@ -27,7 +27,6 @@ protected
 
 initial equation
   t_past=time-1000;
-  pre(u)=false;
   pre(t_next)=time-1000;
 
 equation
@@ -119,6 +118,14 @@ is shown below.
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 21, 2026, by Jianjun Hu:<br/>
+Removed redundant initial equation <code>pre(u) = false</code> on input <code>u</code>
+to avoid an overdetermined initialization system in Optimica when connected to blocks
+that also initialize <code>pre(...)</code>.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+</li>
 <li>
 November 12, 2020, by Michael Wetter:<br/>
 Reformulated to remove dependency to <code>Modelica.Units.SI</code>.<br/>

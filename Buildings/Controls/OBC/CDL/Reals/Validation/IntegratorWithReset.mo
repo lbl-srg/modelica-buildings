@@ -5,8 +5,8 @@ model IntegratorWithReset
       y_start=-2)
     "Integrator with default values"
     annotation (Placement(transformation(extent={{0,60},{20,80}})));
-  Buildings.Controls.OBC.CDL.Reals.IntegratorWithReset intWitRes1(final
-      y_start=-2,
+  Buildings.Controls.OBC.CDL.Reals.IntegratorWithReset intWitRes1(
+    final y_start=5,
     final k=0.5)
     "Integrator with reset"
     annotation (Placement(transformation(extent={{0,20},{20,40}})));
@@ -25,9 +25,14 @@ model IntegratorWithReset
     "Boolean pulse"
     annotation (Placement(transformation(extent={{-60,-80},{-40,-60}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.SampleTrigger sampleTrigger(
-    final period=0.2)
+    final period=0.2,
+    final shift=0.1)
     "Sample trigger"
     annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
+  Buildings.Controls.OBC.CDL.Logical.Sources.Constant noTri(
+    final k=false)
+    "Constant false trigger for integrator without reset"
+    annotation (Placement(transformation(extent={{-60,30},{-40,50}})));
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp ramp(
     final height=-1,
     final duration=1,
@@ -52,8 +57,8 @@ equation
     annotation (Line(points={{-38,-30},{-14,-30},{-14,22},{-2,22}},color={0,0,127}));
   connect(ramp.y,intDef.y_reset_in)
     annotation (Line(points={{-38,-30},{-14,-30},{-14,62},{-2,62}},color={0,0,127}));
-  connect(sampleTrigger.y,intDef.trigger)
-    annotation (Line(points={{-38,10},{-26,10},{-26,52},{10,52},{10,58}},color={255,0,255}));
+  connect(noTri.y,intDef.trigger)
+    annotation (Line(points={{-38,40},{10,40},{10,58}},color={255,0,255}));
   annotation (
     experiment(
       StopTime=1.0,
@@ -71,14 +76,20 @@ and reset values.
 </p>
 <p>
 The integrator <code>intWitRes1</code> is triggered by a sample trigger
-which becomes true at <i>t=0</i>, while <code>intWitRes2</code> is triggered
-by a boolean pulse with is true at <i>t=0</i>.
-Hence, <code>intWitRes1</code> starts with <code>y(0)=y_reset</code> while
-<code>intWitRes2</code> starts with <code>y(0)=y_start</code>.
+with <code>shift=0.1</code> and <code>period=0.2</code>, while <code>intWitRes2</code> is triggered
+by a boolean pulse that is already true at <i>t=0</i>.
+Hence, both <code>intWitRes1</code> and <code>intWitRes2</code> start with <code>y(0)=y_start</code>,
+and <code>intWitRes1</code> resets at <i>t=0.1, 0.3, ...</i> while <code>intWitRes2</code> resets at <i>t=0.2, 0.4, ...</i>.
 </p>
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 9, 2026, by Michael Wetter:<br/>
+Set <code>intWitRes1.y_start</code> distinct from <code>ramp.offset</code>, added <code>shift=0.1</code> to <code>sampleTrigger</code> to avoid a <i>t=0</i> discontinuity, and connected <code>intDef.trigger</code> to constant <code>false</code> to validate both reset and unreset operation.<br/>
+This is for
+<a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4960\">Buildings, #4960</a>.
+</li>
 <li>
 March 23, 2017, by Jianjun Hu:<br/>
 First implementation.

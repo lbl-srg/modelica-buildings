@@ -129,7 +129,7 @@ model Economizers
     annotation(Placement(transformation(extent={{-20,-40},{20,0}}),
       iconTransformation(extent={{-316,184},{-276,224}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1PumChiWatEco(
-    table=[0, 0; 1, 0; 1, 1; 2, 1],
+    table=[0,0; 1,0; 1,1],
     timeScale=1000,
     period=2000)
     "WSE CHW pump Start/Stop signal"
@@ -152,7 +152,7 @@ model Economizers
     annotation(Placement(transformation(extent={{20,-60},{60,-20}}),
       iconTransformation(extent={{-316,184},{-276,224}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1ValConWatEcoIso(
-    table=[0, 0; 1, 0; 1, 1; 2, 1],
+    table=[0,0; 1,0; 1,1],
     timeScale=1000,
     period=2000)
     "WSE CW isolation valve opening signal"

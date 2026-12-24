@@ -52,19 +52,19 @@ model ChillerHeatRecoveryGroup
         origin={120,-190})));
 
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1(
-    table=[0,1,1; 0.8,1,1; 0.8,1,0; 0.9,1,0; 0.9,0,0; 1,0,0],
+    table=[0,1,1; 0.8,1,1; 0.8,1,0; 0.9,1,0; 0.9,0,0],
     timeScale=2000,
     period=2000) "Chiller On/Off command"
     annotation (Placement(transformation(extent={{-240,170},{-220,190}})));
 
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1Coo(
-    table=[0,0,0; 0.2,0,0; 0.2,0,1; 0.6,0,1; 0.6,1,1; 1,1,1],
+    table=[0,0,0; 0.2,0,0; 0.2,0,1; 0.6,0,1; 0.6,1,1],
     timeScale=2000,
     period=2000)
     "Cooling mode switchover command"
     annotation (Placement(transformation(extent={{-240,90},{-220,110}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1HeaCoo(
-    table=[0,0,0; 0.4,0,0; 0.4,1,0; 0.6,1,0; 0.6,0,0; 1,0,0],
+    table=[0,0,0; 0.4,0,0; 0.4,1,0; 0.6,1,0; 0.6,0,0],
     timeScale=2000,
     period=2000)
     "Direct heat recovery switchover command"

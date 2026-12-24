@@ -1,0 +1,15 @@
+compareVars :=
+  {
+    "proDel.u_s",
+    "proDel.u_m",
+    "proDel.yLocFal",
+    "proDel.yLocTru",
+    "proGli.u_s",
+    "proGli.u_m",
+    "proGli.yLocFal",
+    "proGli.yLocTru",
+    "proTra.u_s",
+    "proTra.u_m",
+    "proTra.yLocFal",
+    "proTra.yLocTru"
+  };

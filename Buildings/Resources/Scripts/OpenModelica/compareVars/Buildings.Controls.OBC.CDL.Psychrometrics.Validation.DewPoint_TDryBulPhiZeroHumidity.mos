@@ -1,0 +1,7 @@
+compareVars :=
+  {
+    "dewZerPhi.phi",
+    "dewZerPhi.TDewPoi",
+    "dewConZer.TDryBul",
+    "dewConZer.TDewPoi"
+  };

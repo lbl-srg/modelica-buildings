@@ -1,0 +1,5 @@
+simulateModel("Buildings.Controls.OBC.CDL.Psychrometrics.Validation.DewPoint_TDryBulPhiZeroHumidity", stopTime=1.0, method="Cvode", tolerance=1e-06, resultFile="DewPoint_TDryBulPhiZeroHumidity");
+createPlot(id=1, position={13, 9, 900, 900}, y={"dewZerPhi.phi"}, range={0.0, 1.0, -0.02, 0.12}, grid=true, subPlot=1, colors={{28,108,200}}, timeUnit="s", displayUnits={"1"});
+createPlot(id=1, position={13, 9, 900, 900}, y={"dewZerPhi.TDewPoi"}, range={0.0, 1.0, 180.0, 270.0}, grid=true, subPlot=2, colors={{28,108,200}}, timeUnit="s", displayUnits={"K"});
+createPlot(id=2, position={927, 9, 900, 900}, y={"dewConZer.TDryBul"}, range={0.0, 1.0, 270.0, 320.0}, grid=true, subPlot=1, colors={{28,108,200}}, timeUnit="s", displayUnits={"K"});
+createPlot(id=2, position={927, 9, 900, 900}, y={"dewConZer.TDewPoi"}, range={0.0, 1.0, 180.0, 220.0}, grid=true, subPlot=2, colors={{28,108,200}}, timeUnit="s", displayUnits={"K"});

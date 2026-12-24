@@ -1,8 +1,8 @@
 within Buildings.Templates.Plants.Controls.StagingRotation.Validation;
 model StageAvailability "Validation model for the evaluation of stage availability"
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable u1AvaEqu(
-    table=[0,0,0,0,0; 1,1,0,0,1; 2,0,1,0,1; 3,0,0,1,1; 4,1,1,0,1; 5,0,1,1,0; 6,1,
-        1,1,0; 7,0,0,0,0],
+    table=[0,0,0,0,0; 1,1,0,0,1; 2,0,1,0,1; 3,0,0,1,1; 4,1,1,0,1; 5,0,1,1,0; 6,
+        1,1,1,0],
     timeScale=1,
     period=7)
     "Equipment available signal"

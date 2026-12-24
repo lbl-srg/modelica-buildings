@@ -81,11 +81,7 @@ model Pumps "Validation model for pump components"
     "Fixed flow resistance"
     annotation (Placement(transformation(extent={{70,-70},{90,-50}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable y1(
-    table=[
-      0, 0, 0;
-      1, 1, 0;
-      2, 1, 1;
-      3, 0, 0],
+    table=[0,0,0; 1,1,0; 2,1,1],
     timeScale=100,
     period=300) "Pump enable signal"
     annotation (Placement(transformation(extent={{-130,-52},{-110,-32}})));

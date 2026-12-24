@@ -4,7 +4,8 @@ model MultiplePumpsSpeed
   extends BaseClasses.PartialMultiplePumps(
     redeclare final Buildings.DHC.Plants.Combined.Subsystems.MultiplePumpsSpeed pum,
     redeclare final Fluid.Movers.SpeedControlled_y pum1,
-    redeclare final Fluid.Movers.SpeedControlled_y pum2);
+    redeclare final Fluid.Movers.SpeedControlled_y pum2,
+    y1Pum(table=[0,0,0; 1,0,0; 1,1,0; 4,1,1; 4,1,1]));
 
   Buildings.Controls.OBC.CDL.Reals.Sources.Ramp spe(duration=500)
     "Pump speed signal"

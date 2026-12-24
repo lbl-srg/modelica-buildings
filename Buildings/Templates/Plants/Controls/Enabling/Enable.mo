@@ -8,9 +8,13 @@ block Enable
     "Set to true to provide schedule via software input point"
     annotation (Evaluate=true);
   parameter Real sch[:, 2]=[
-    0, 1;
-    24 * 3600, 1]
+    0, 1]
     "Enable schedule"
+    annotation (Dialog(enable=not have_inpSch));
+  parameter Real schPer(
+    final quantity="Time",
+    final unit="s")=24*3600
+    "Periodicity of schedule table"
     annotation (Dialog(enable=not have_inpSch));
   parameter Real TOutLck(
     final min=100,
@@ -52,8 +56,7 @@ block Enable
     annotation (Placement(transformation(extent={{160,-20},{200,20}}),
       iconTransformation(extent={{100,-20},{140,20}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable schEna(
-    final table=sch,
-    final period=max(sch[:, 1]))
+    final table=sch, final period=schPer)
     if not have_inpSch
     "Enable schedule"
     annotation (Placement(transformation(extent={{-150,50},{-130,70}})));

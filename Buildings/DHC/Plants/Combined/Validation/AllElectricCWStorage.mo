@@ -144,7 +144,7 @@ model AllElectricCWStorage "Validation of all-electric plant model"
     "Source signal for CHW return temperature"
     annotation (Placement(transformation(extent={{-220,-110},{-200,-90}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.TimeTable u1(
-    table=[0,0,0; 4,1,1; 72,0,1; 96,0,0],
+    table=[0,0,0; 4,1,1; 72,0,1],
     timeScale=3600,
     period=96*3600) "Plant enable signal: y[1] for cooling, y[2] for heating"
     annotation (Placement(transformation(extent={{-220,50},{-200,70}})));
