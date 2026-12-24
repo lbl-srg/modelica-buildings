@@ -1,0 +1,11 @@
+# Explicit temporary allowlist for upstream advisories with NO patched PyPI
+# release yet (or whose patched release is < 3 days old on PyPI).
+# Every entry requires id, package, expires (YYYY-MM-DD), and reason.
+# verify_pins.py automatically fails when an entry expires OR as soon as a
+# patched version has been available on PyPI for >= 3 days.
+
+[[ignore]]
+id = "GHSA-rr9w-vmjp-9cg9"
+package = "pillow"
+expires = "2027-03-23"
+reason = "Pillow 13.0.0 is the latest release on PyPI with no upstream fix yet (fixed_in=[]); ImageMath integer division/modulo is unused."
