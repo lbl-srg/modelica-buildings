@@ -73,3 +73,4 @@ Buildings/Resources/src/fluid/heatpumps/calibration/doc/build/doctrees
 eplus*
 sqlite*
 Buildings/spawn-*
+.venv/
