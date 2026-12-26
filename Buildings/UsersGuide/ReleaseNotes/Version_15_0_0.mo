@@ -34,6 +34,15 @@ to <b style=\"color:blue\">existing</b> libraries:
                        This is for <a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/2217\">IBPSA, issue 2217</a>.
     </td>
 </tr>
+<tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters.CDUs.BaseClasses</b>
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.DataCenters.CDUs.BaseClasses.PumpFailover
+    </td>
+    <td valign=\"top\">Added a block that replaces an unavailable CDU pump with a standby pump.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4932\">Buildings, #4932</a>.
+    </td>
+</tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters</b>
     </td>
 </tr>
@@ -41,6 +50,12 @@ to <b style=\"color:blue\">existing</b> libraries:
     </td>
     <td valign=\"top\">Added an example of a CDU for which the pump speed and the valve position are provided by an external controller.<br/>
                        This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4905\">Buildings, #4905</a>.
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.DataCenters.CDUs.LiquidToLiquid.Examples.CDU_epsNTU_pumpFailover
+    </td>
+    <td valign=\"top\">Added an example of a CDU in which a standby pump replaces a failed pump.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4932\">Buildings, #4932</a>.
     </td>
 </tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.BaseClasses.FlowModels</b>
@@ -260,6 +275,16 @@ have been <b style=\"color:blue\">improved</b> in a
     <td valign=\"top\">Removed the unused parameters <code>computeFlowResistancePla</code> and
                        <code>computeFlowResistanceRac</code>.
                        This change is not backward compatible, and a conversion script is provided.
+    </td>
+</tr>
+<tr><td valign=\"top\">Buildings.Fluid.DataCenters.CDUs.BaseClasses.PartialCDU
+    </td>
+    <td valign=\"top\">Added parallel and standby pumps, configured with the parameters <code>nRun</code> and <code>nSta</code>.
+                       The default is one pump, as before.
+                       Models that modify or refer to <code>pum</code> or <code>fil</code> of a CDU
+                       need to be revised because these are now arrays.
+                       The conversion script does not make this change.<br/>
+                       This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4932\">Buildings, #4932</a>.
     </td>
 </tr>
 <tr><td colspan=\"2\"><b>Buildings.Fluid.DataCenters.CDUs.LiquidToLiquid</b>
