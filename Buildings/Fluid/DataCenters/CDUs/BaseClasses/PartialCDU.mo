@@ -54,6 +54,23 @@ model PartialCDU "Partial model for a CDU"
   parameter Boolean addPowerToMedium=true
     "Set to false to avoid any power from the pump (=heat and flow work) being added to medium (may give simpler equations)";
 
+  // Parallel pumps. The nominal flow rate is split among the nRun running pumps.
+  // The standby pumps do not affect the sizing.
+  parameter Integer nRun(min=1)=1
+    "Number of pumps that run in parallel in normal operation"
+    annotation (Evaluate=true, Dialog(group="Pumps"));
+  parameter Integer nSta(min=0)=0
+    "Number of standby pumps"
+    annotation (Evaluate=true, Dialog(group="Pumps"));
+  parameter Modelica.Units.SI.PressureDifference dpValChe_nominal(
+    displayUnit="Pa",
+    min=Modelica.Constants.eps)=Buildings.Templates.Data.Defaults.dpValChe
+    "Pressure drop of each fully open check valve at mass flow rate mRac_flow_nominal/nRun"
+    annotation (Dialog(group="Pumps", enable=nRun + nSta > 1));
+  parameter Modelica.Units.SI.Time tDel(min=0)=5
+    "Time a pump must be unavailable before a standby pump is commanded on"
+    annotation (Dialog(group="Pumps", enable=nSta > 0));
+
   parameter Boolean use_yPum_in=false
     "Set to true to enable an input connector for the pump speed, which replaces the internal pump controller"
     annotation(Evaluate=true, Dialog(group="Pump controller"));
@@ -92,6 +109,10 @@ model PartialCDU "Partial model for a CDU"
       enable=not use_yPum_in and controllerTypePum==Buildings.Controls.OBC.CDL.Types.SimpleController.PID));
 
   // Connectors
+  final parameter Integer nPum=nRun + nSta
+    "Total number of pumps"
+    annotation (Evaluate=true);
+
   Buildings.Controls.OBC.CDL.Interfaces.RealInput TSet(
     final unit="K",
     displayUnit="degC") if not use_yVal_in
@@ -114,9 +135,13 @@ model PartialCDU "Partial model for a CDU"
     "Set point for static pressure provided by CDU (removed if use_yPum_in = true)" annotation (Placement(
         transformation(extent={{-140,-120},{-100,-80}}), iconTransformation(
           extent={{-140,-40},{-100,0}})));
+  Buildings.Controls.OBC.CDL.Interfaces.BooleanInput u1Ava[nPum] if nPum > 1
+    "True if the pump can run, false if it failed or is out of service (enabled if nRun + nSta > 1)"
+    annotation (Placement(transformation(extent={{-140,-200},{-100,-160}}),
+      iconTransformation(extent={{-140,-100},{-100,-60}})));
   Modelica.Blocks.Interfaces.RealOutput P(
     final unit="W")
-    "Electrical power consumed by pump"
+    "Electrical power consumed by all pumps"
     annotation (Placement(transformation(extent={{100,80},{120,100}}),
         iconTransformation(extent={{100,80},{120,100}})));
 
@@ -175,50 +200,73 @@ model PartialCDU "Partial model for a CDU"
         rotation=0,
         origin={-50,60})));
 
+  // Reverse flow is allowed if nPum > 1 because of the leakage of the closed check valves.
   // Use sqrt for efficiency because input is the total efficiency, but this is split up into a
   // motor and a hydraulic efficiency which are then multiplied with each other.
-  Fluid.Movers.SpeedControlled_y pum(
-    redeclare final package Medium = MediumRac,
-    energyDynamics=energyDynamics,
-    final allowFlowReversal=allowFlowReversalRac,
-    addPowerToMedium=addPowerToMedium,
-    final tau=tau,
-    final use_riseTime=use_riseTime,
-    final riseTime=dat.riseTime,
-    final y_start=yPum_start,
-    per(
+  Fluid.Movers.SpeedControlled_y pum[nPum](
+    redeclare each final package Medium = MediumRac,
+    each energyDynamics=energyDynamics,
+    each final allowFlowReversal=nPum > 1 or allowFlowReversalRac,
+    each addPowerToMedium=addPowerToMedium,
+    each final tau=tau,
+    each final use_riseTime=use_riseTime,
+    each final riseTime=dat.riseTime,
+    final y_start={if i <= nRun then yPum_start else 0 for i in 1:nPum},
+    each per(
       pressure=pumpHeadMonotone,
       powerOrEfficiencyIsHydraulic=true,
       etaHydMet=Buildings.Fluid.Movers.BaseClasses.Types.HydraulicEfficiencyMethod.Efficiency_VolumeFlowRate,
       etaMotMet=Buildings.Fluid.Movers.BaseClasses.Types.MotorEfficiencyMethod.Efficiency_VolumeFlowRate,
       efficiency(
-        V_flow=dat.pumpEfficiency.V_flow,
+        V_flow=dat.pumpEfficiency.V_flow/nRun,
         eta={sqrt(dat.pumpEfficiency.eta[i]) for i in 1:size(dat.pumpEfficiency.eta, 1)}),
       motorEfficiency(
-        V_flow=dat.pumpEfficiency.V_flow,
+        V_flow=dat.pumpEfficiency.V_flow/nRun,
         eta={sqrt(dat.pumpEfficiency.eta[i]) for i in 1:size(dat.pumpEfficiency.eta, 1)})),
-    final inputType=Buildings.Fluid.Types.InputType.Continuous,
-    final init=Modelica.Blocks.Types.Init.InitialOutput)
-    "Pump on IT side" annotation (
-      Placement(transformation(
+    each final inputType=Buildings.Fluid.Types.InputType.Continuous,
+    each final init=Modelica.Blocks.Types.Init.InitialOutput)
+    "Pumps on IT side, in parallel"
+    annotation (Placement(transformation(
         extent={{10,10},{-10,-10}},
         rotation=90,
         origin={-20,-40})));
 
-  Fluid.FixedResistances.PressureDrop fil(
-    redeclare final package Medium = MediumRac,
-    final allowFlowReversal=allowFlowReversalRac,
-    final m_flow_nominal=mRac_flow_nominal,
-    final dp_nominal=dat.dpFilRac_nominal,
-    final from_dp=from_dpRac,
-    final linearized=linearizeFlowResistanceRac,
-    final deltaM=dat.deltaMRac,
-    final n=dat.nFilRac)
-    "Filter"
+  Buildings.Fluid.FixedResistances.CheckValve valChe[nPum](
+    redeclare each final package Medium = MediumRac,
+    each final m_flow_nominal=mRac_flow_nominal/nRun,
+    each final dpValve_nominal=dpValChe_nominal) if nPum > 1
+    "Check valve at the outlet of each pump (enabled if nRun + nSta > 1)"
+    annotation (Placement(transformation(
+        extent={{-10,-10},{10,10}},
+        rotation=270,
+        origin={-20,-70})));
+
+  Fluid.FixedResistances.PressureDrop fil[nPum](
+    redeclare each final package Medium = MediumRac,
+    each final allowFlowReversal=nPum > 1 or allowFlowReversalRac,
+    each final m_flow_nominal=mRac_flow_nominal/nRun,
+    each final dp_nominal=dat.dpFilRac_nominal,
+    each final from_dp=from_dpRac,
+    each final linearized=linearizeFlowResistanceRac,
+    each final deltaM=dat.deltaMRac,
+    each final n=dat.nFilRac)
+    "Filter in the branch of each pump"
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=180,
-      origin={-40,-60})));
+        origin={-40,-60})));
+
+  Buildings.Fluid.DataCenters.CDUs.BaseClasses.PumpFailover pumFai(
+    final nPum=nPum,
+    final nRun=nRun,
+    final tDel=tDel) if nPum > 1
+    "Selection of the running pumps (enabled if nRun + nSta > 1)"
+    annotation (Placement(transformation(extent={{40,-190},{60,-170}})));
+
+  Buildings.Controls.OBC.CDL.Reals.MultiSum sumPow(
+    final nin=nPum)
+    "Sum of the electrical power of all pumps"
+    annotation (Placement(transformation(extent={{60,-150},{80,-130}})));
 
   Fluid.Storage.ExpansionVessel exp(
     redeclare package Medium = MediumRac,
@@ -238,21 +286,28 @@ model PartialCDU "Partial model for a CDU"
     annotation (Placement(transformation(extent={{-60,-70},{-80,-50}})));
 
   parameter Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters pumpHeadMonotone(
-    V_flow=dat.pumpHead.V_flow,
-    dp=if pumpDP_isMonotonicDecreasing then dat.pumpHead.dp
+    V_flow=dat.pumpHead.V_flow/nRun,
+    dp=if pumpDP_isMonotonicDecreasing then dpPum
        else
         cat(1,
-          {max(dat.pumpHead.dp[i], (1 + (nPumpDat-i)/nPumpDat/100) * max(dat.pumpHead.dp[i+1:nPumpDat])) for i in 1:nPumpDat-1},
-           {dat.pumpHead.dp[nPumpDat]}))
-    "Actual head of the pump, corrected to impose a minimum descent of the pump curve";
+          {max(dpPum[i], (1 + (nPumpDat-i)/nPumpDat/100) * max(dpPum[i+1:nPumpDat])) for i in 1:nPumpDat-1},
+           {dpPum[nPumpDat]}))
+    "Actual head of each pump, corrected to impose a minimum descent of the pump curve";
 
 protected
   final parameter Integer nPumpDat = size(dat.pumpHead.dp, 1)
     "Number of support points for pump data";
 
-  final parameter Boolean pumpDP_isMonotonicDecreasing = (dat.pumpHead.dp[1] > dat.pumpHead.dp[end]) and
+  // The check valve is not part of the data record. Its pressure drop is added to the pump head
+  // so that the head at the outlet of the CDU remains dat.pumpExtHead.
+  final parameter Modelica.Units.SI.PressureDifference dpPum[nPumpDat]=
+    dat.pumpHead.dp + (if nPum > 1 then dpValChe_nominal else 0)*
+      {(V_flow*dat.rhoRac_default/mRac_flow_nominal)^2 for V_flow in dat.pumpHead.V_flow}
+    "Head of each pump, including the pressure drop of its check valve if nRun + nSta > 1";
+
+  final parameter Boolean pumpDP_isMonotonicDecreasing = (dpPum[1] > dpPum[end]) and
     Buildings.Utilities.Math.Functions.isMonotonic(
-      x=dat.pumpHead.dp,
+      x=dpPum,
       strict=true)
     "Flag, true if the pump pressure rise is monotonically decreasing";
 initial equation
@@ -282,12 +337,13 @@ initial equation
       + "\nSet the parameter checkMedia=false to avoid this check.");
   end if;
   assert(pumpDP_isMonotonicDecreasing,
-    "In " + getInstanceName() + ": Parameter dat.pumpHead is not monotonically decreasing.
-This usually occurs if dat.dpHexRac_nominal + dat.dpFilRac_nominal is too large compared to the decrease in dat.pumpExtHead.
-The model will use pumpHeadMonotone instead of dat.pumpHead. Please check your data to avoid this warning.
+    "In " + getInstanceName() + ": The pump head, which is dat.pumpHead plus, if nRun + nSta > 1, the check valve pressure drop, is not monotonically decreasing.
+This usually occurs if dat.dpHexRac_nominal + dat.dpFilRac_nominal, or dpValChe_nominal, is too large compared to the decrease in dat.pumpExtHead.
+The model will use the corrected curve pumpHeadMonotone. Please check your data to avoid this warning.
 Model has the following parameters:
   dat.dpHexRac_nominal + dat.dpFilRac_nominal = " + String(dat.dpHexRac_nominal) + " + " + String(dat.dpFilRac_nominal) + " = " + String(dat.dpHexRac_nominal + dat.dpFilRac_nominal) + " Pa
-  dat.pumpExtHead.dp[1] - dat.pumpExtHead.dp[end] =          " + String(dat.pumpExtHead.dp[1] - dat.pumpExtHead.dp[end]) + " Pa.",
+  dat.pumpExtHead.dp[1] - dat.pumpExtHead.dp[end] =          " + String(dat.pumpExtHead.dp[1] - dat.pumpExtHead.dp[end]) + " Pa
+  dpValChe_nominal = " + String(dpValChe_nominal) + " Pa (used if nRun + nSta > 1).",
     level=AssertionLevel.warning);
 equation
   connect(port_aPla, val.port_a)
@@ -297,11 +353,7 @@ equation
                                                         color={0,127,255}));
   connect(hex.port_b1, port_bPla) annotation (Line(points={{10,6},{40,6},{40,60},{
           100,60}}, color={0,127,255}));
-  connect(pum.port_a, hex.port_b2)
-    annotation (Line(points={{-20,-30},{-20,-6},{-10,-6}}, color={0,127,255}));
-  connect(pum.P, P) annotation (Line(points={{-11,-51},{-11,-80},{68,-80},{68,90},
-          {110,90}}, color={0,0,127}));
-  connect(pum.port_a, exp.port_a)
+  connect(pum[1].port_a, exp.port_a)
     annotation (Line(points={{-20,-30},{-20,-20},{-50,-20},{-50,-8}},
                                                          color={0,127,255}));
   connect(senRelPre.port_b, port_aRac) annotation (Line(points={{10,-140},{40,-140},
@@ -317,19 +369,59 @@ equation
   connect(senTemRacSup.T, conVal.u_m)
     annotation (Line(points={{-70,-49},{-70,108}},color={0,0,127}));
   connect(yVal_in, val.y);
-  connect(yPum_in, pum.y);
   connect(conVal.y, val.y)
     annotation (Line(points={{-58,120},{-50,120},{-50,72}}, color={0,0,127}));
-  connect(conPum.y, pum.y) annotation (Line(points={{12,-100},{20,-100},{20,-40},
-          {-8,-40}}, color={0,0,127}));
   connect(senTemRacSup.port_b, port_bRac)
     annotation (Line(points={{-80,-60},{-100,-60}}, color={0,127,255}));
-  connect(senTemRacSup.port_a, fil.port_b)
-    annotation (Line(points={{-60,-60},{-50,-60}}, color={0,127,255}));
-  connect(fil.port_a, pum.port_b) annotation (Line(points={{-30,-60},{-20,-60},
-          {-20,-50}}, color={0,127,255}));
   connect(hex.port_a2, port_aRac) annotation (Line(points={{10,-6},{40,-6},{40,
           -60},{100,-60}}, color={0,127,255}));
+
+  // All pump branches start at the heat exchanger and end at the supply temperature sensor
+  for i in 1:nPum loop
+    connect(hex.port_b2, pum[i].port_a)
+      annotation (Line(points={{-10,-6},{-20,-6},{-20,-30}}, color={0,127,255}));
+    connect(fil[i].port_b, senTemRacSup.port_a)
+      annotation (Line(points={{-50,-60},{-60,-60}}, color={0,127,255}));
+  end for;
+  connect(pum.P, sumPow.u)
+    annotation (Line(points={{-11,-51},{-11,-88},{50,-88},{50,-140},{58,-140}},
+      color={0,0,127}));
+  connect(sumPow.y, P)
+    annotation (Line(points={{82,-140},{90,-140},{90,90},{110,90}},
+      color={0,0,127}));
+
+  // If nPum > 1, a check valve is between each pump and its filter, and pumFai sends the
+  // speed signal to the running pumps. If nPum = 1, Modelica removes these connections
+  // because valChe, pumFai and u1Ava are removed.
+  connect(pum.port_b, valChe.port_a)
+    annotation (Line(points={{-20,-50},{-20,-60}}, color={0,127,255}));
+  connect(valChe.port_b, fil.port_a)
+    annotation (Line(points={{-20,-80},{-26,-80},{-26,-60},{-30,-60}}, color={0,127,255}));
+  connect(conPum.y, pumFai.u)
+    annotation (Line(points={{12,-100},{30,-100},{30,-184},{38,-184}},
+      color={0,0,127}));
+  connect(yPum_in, pumFai.u)
+    annotation (Line(points={{-120,-140},{-90,-140},{-90,-160},{30,-160},{30,-184},{38,-184}},
+      color={0,0,127}));
+  connect(u1Ava, pumFai.u1Ava)
+    annotation (Line(points={{-120,-180},{20,-180},{20,-176},{38,-176}},
+      color={255,0,255}));
+  connect(pumFai.y, pum.y)
+    annotation (Line(points={{62,-184},{86,-184},{86,-40},{-8,-40}},
+      color={0,0,127}));
+
+  // If nPum = 1, the pump is connected directly to its filter and to the speed signal.
+  // Either conPum or yPum_in exists, depending on use_yPum_in.
+  if nPum == 1 then
+    connect(pum.port_b, fil.port_a)
+      annotation (Line(points={{-20,-50},{-20,-60},{-30,-60}}, color={0,127,255}));
+    connect(conPum.y, pum[1].y)
+      annotation (Line(points={{12,-100},{20,-100},{20,-40},{-8,-40}},
+        color={0,0,127}));
+    connect(yPum_in, pum[1].y)
+      annotation (Line(points={{-120,-140},{-90,-140},{-90,-160},{30,-160},{30,-40},{-8,-40}},
+        color={0,0,127}));
+  end if;
   annotation (Icon(
     coordinateSystem(
       extent={{-100,-100},{100,100}}),
@@ -488,7 +580,12 @@ equation
           color={0,0,0},
           thickness=0.5,
           origin={-56,-46},
-          rotation=270)}),
+          rotation=270),
+        Text(
+          visible=nRun + nSta > 1,
+          extent={{-100,-80},{100,-100}},
+          textColor={0,0,0},
+          textString="%nRun + %nSta pumps")}),
   defaultComponentName="cdu",
   Documentation(
     info="<html>
@@ -556,8 +653,70 @@ Note, however, that to improve computing performance, the medium
 Buildings.Media.Antifreeze.PropyleneGlycolWater</a>
 assumes density as constant during the simulation.
 </p>
+<h4>Parallel and standby pumps</h4>
+<p>
+If <code>nRun + nSta &gt; 1</code>, each pump has a check valve and a filter in series,
+and these branches are in parallel.
+Vertiv (SL-70643) specifies a CDU with this arrangement.
+If a CDU has one filter for all pumps instead, the pressure drop is about the same as long as
+<code>nRun</code> pumps run.
+</p>
+<p>
+Set <code>nRun</code> to the number of running pumps for which the data record gives the
+head curve <code>dat.pumpExtHead</code>.
+Each pump and its filter are sized for <i>1/nRun</i> of the flow rate.
+The pressure drop of the check valve is added to the pump head so that the CDU provides
+the external head <code>dat.pumpExtHead</code> at the nominal flow rate.
+At a lower flow rate, the external head is slightly lower because the check valve is not
+fully open.
+If the resulting pump curve does not decrease with flow, the model corrects it and writes
+a warning.
+</p>
+<p>
+A closed check valve has a small leakage flow. Therefore, if <code>nRun + nSta &gt; 1</code>,
+reverse flow is allowed in the pumps and filters, independent of
+<code>allowFlowReversalRac</code>.
+</p>
+<p>
+The block
+<a href=\"modelica://Buildings.Fluid.DataCenters.CDUs.BaseClasses.PumpFailover\">
+Buildings.Fluid.DataCenters.CDUs.BaseClasses.PumpFailover</a>
+replaces a pump that is unavailable.
+If <code>use_riseTime = true</code>, the speed of this pump decreases at the same rate as in
+a normal speed change, see <code>dat.riseTime</code>.
+If a failed pump stops faster, the flow rate drops more than in this model.
+At the start of the simulation, pumps <i>1</i> to <i>nRun</i> have the speed
+<code>yPum_start</code>, even if they are unavailable.
+</p>
+<p>
+The following are assumptions and not manufacturer data:
+</p>
+<ul>
+<li>
+The default values of <code>dpValChe_nominal</code> and <code>tDel</code>, and the leakage
+of the check valves.
+</li>
+<li>
+All running pumps receive the same speed signal.
+</li>
+<li>
+The external head <code>dat.pumpExtHead</code> is the head downstream of the check valves.
+</li>
+</ul>
+<h4>References</h4>
+<p>
+Vertiv. Liebert XDU 450/1350 guide specifications, SL-70643.
+<a href=\"https://www.vertiv.com/4a4de9/globalassets/products/thermal-management/high-density-solutions/liebert-xdu-4501350-row-based-coolant-distribution-unit-guide-specifications-sl--70643.pdf\">
+[pdf]</a>
+</p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 1, 2026, by Nauman Rafique:<br/>
+Added parallel and standby pumps.
+This change is not backward compatible because <code>pum</code> and <code>fil</code> are now arrays.<br/>
+This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4932\">Buildings, #4932</a>.
+</li>
 <li>
 November 18, 2026, by Nauman Rafique:<br/>
 Added the parameters <code>use_yPum_in</code> and <code>use_yVal_in</code> and the
@@ -583,5 +742,5 @@ First implementation.
 </li>
 </ul>
 </html>"),
-    Diagram(coordinateSystem(extent={{-100,-160},{100,140}})));
+    Diagram(coordinateSystem(extent={{-100,-220},{100,140}})));
 end PartialCDU;

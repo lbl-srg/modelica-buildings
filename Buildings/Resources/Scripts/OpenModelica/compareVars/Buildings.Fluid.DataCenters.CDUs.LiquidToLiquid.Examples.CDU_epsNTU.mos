@@ -10,10 +10,10 @@ compareVars :=
     "rac.casTem.TCas",
     "cdu.hex.Q1_flow",
     "rac.vol.heatPort.Q_flow",
-    "cdu.pum.P",
+    "cdu.pum[1].P",
     "rac.dat.dp_nominal",
     "cdu.hex.dp1",
     "cdu.hex.dp2",
-    "cdu.pum.dp",
+    "cdu.pum[1].dp",
     "rac.dp"
   };
