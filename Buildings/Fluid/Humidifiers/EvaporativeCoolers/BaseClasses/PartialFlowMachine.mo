@@ -621,68 +621,52 @@ equation
           textStyle={TextStyle.Bold})}),
     Documentation(info="<html>
 <p>
-This is the base model for fans and pumps.
-It provides an interface
-between the equations that compute head and power consumption,
-and the implementation of the energy and pressure balance
-of the fluid.
+This model is a copy of
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.PartialFlowMachine\">
+Buildings.Fluid.Movers.BaseClasses.PartialFlowMachine</a>,
+except that it adds the parameter <code>nMovers</code> and scales the performance data
+to represent a group of identical movers operating in parallel.
 </p>
 <p>
-Optionally, the fluid volume
-is computed using a dynamic balance or a steady-state balance.
+The record <code>per</code> contains the performance data of one mover.
+The changes are as follows:
 </p>
+<ul>
+<li>
+The protected record <code>perEff</code> contains the performance data of the group.
+It multiplies all volume flow rates and power values of <code>per</code>, including the
+volume flow rate at the peak condition, by <code>nMovers</code>. The pressure rises,
+efficiencies and motor part load ratios remain unchanged.
+</li>
+<li>
+The instance <code>eff</code> uses
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FlowMachineInterface\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FlowMachineInterface</a>
+with <code>perEff</code> and <code>nMovers</code>, rather than
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.FlowMachineInterface\">
+Buildings.Fluid.Movers.BaseClasses.FlowMachineInterface</a>
+with <code>per</code>.
+</li>
+<li>
+The record <code>perEff</code> also sets the pressure curve and the methods for computing
+the hydraulic and motor efficiencies, <code>etaHydMet</code> and <code>etaMotMet</code>.
+In the original model, the models that extend it make these assignments.
+</li>
+</ul>
 <p>
-The parameter <code>addPowerToMedium</code> determines whether
-any power is added to the fluid. The default is <code>addPowerToMedium=true</code>,
-and hence the outlet enthalpy is higher than the inlet enthalpy if the
-flow device is operating.
-The setting <code>addPowerToMedium=false</code> is physically incorrect
-(since the flow work, the flow friction and the fan heat do not increase
-the enthalpy of the medium), but this setting does in some cases lead to simpler equations
-and more robust simulation, in particular if the mass flow is equal to zero.
-</p>
-<p>
-For this mover-group implementation, <code>per</code> contains single-mover data.
-An internal record multiplies every volume-flow-rate axis, power value and
-peak volume flow rate by <code>nMovers</code>. The derived rated motor power
-scales consistently from these curves. Pressure and efficiency values are
-unchanged. The generic motor-efficiency
-curve remains the curve for one motor because its shape depends on the rated
-power of the individual motor. All power and heat-transfer signals connected
-to the fluid volume therefore represent the aggregate group.
-</p>
-<p>
-In the previous implementation, this model extends from
-<a href=\"Modelica://Buildings.Fluid.Interfaces.PartialTwoPortInterface\">
-Buildings.Fluid.Interfaces.PartialTwoPortInterface</a>.
-Now it copies much of the code instead.
-This is to resolve a potential circular parameter binding that occurs when
-<a href=\"Modelica://Buildings.Fluid.Movers.Preconfigured.SpeedControlled_y\">
-Buildings.Fluid.Movers.Preconfigured.SpeedControlled_y</a>
-extends from
-<a href=\"Modelica://Buildings.Fluid.Movers.SpeedControlled_y\">
-Buildings.Fluid.Movers.SpeedControlled_y</a>.
-The former uses the nominal flow rate provided by user to construct
-the pressure curve, whilst the latter uses the user-provided pressure curve
-to determine the nominal flow rate. The new implementation removes the
-original declaration of nominal flow rate from
-<a href=\"Modelica://Buildings.Fluid.Interfaces.PartialTwoPortInterface\">
-Buildings.Fluid.Interfaces.PartialTwoPortInterface</a>
-and hides it (<code>protected _m_flow_nominal</code>) from the user.
-This way, A higher-level model (e.g.
-<a href=\"Modelica://Buildings.Fluid.Movers.FlowControlled_dp\">
-Buildings.Fluid.Movers.FlowControlled_dp</a>),
-can still provide a default but not the other way around.
-See discussions in
-<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/1705\">#1705</a>.
+The mass flow rate, the electric power, and the heat and flow work added to the medium
+are therefore those of the group.
 </p>
 </html>",
 revisions="<html>
 <ul>
 <li>
-December 14, 2026:<br/>
-Copied from the Movers package and added internal performance-data scaling
-for identical movers operating in parallel.
+December 14, 2026, by Weiping Huang:<br/>
+Copied from
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.PartialFlowMachine\">
+Buildings.Fluid.Movers.BaseClasses.PartialFlowMachine</a>,
+and added the parameter <code>nMovers</code> to scale the performance data
+for identical movers in parallel.
 </li>
 </ul>
 </html>"));

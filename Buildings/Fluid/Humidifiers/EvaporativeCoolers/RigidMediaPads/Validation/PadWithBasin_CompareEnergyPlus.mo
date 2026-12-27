@@ -169,11 +169,11 @@ and dry bulb temperature.
 <ul>
 <li>
 November 27, 2026, by Weiping Huang:<br/>
-Revised the documentation.
+Replaced the rigid media pad model with a pad with basin model.
 </li>
 <li>
 June 18, 2026, by Weiping Huang:<br/>
-Added the wet and dry mode switch signal for the rigid media pad with basin model.
+Added the wet and dry mode switch signal.
 </li>
 <li>
 September 14, 2023 by Cerrina Mouchref, Karthikeya Devaprasad, Lingzhe Wang:<br/>

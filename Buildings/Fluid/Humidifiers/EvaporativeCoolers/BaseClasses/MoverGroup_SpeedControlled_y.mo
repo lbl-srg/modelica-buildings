@@ -66,10 +66,12 @@ equation
           textString=DynamicSelect("y", if inputType == Buildings.Fluid.Types.InputType.Continuous then String(y, format=".2f") else String(stage)))}),
     Documentation(info="<html>
 <p>
-This model represents <code>nMovers</code> identical fans or pumps connected
-in parallel and operating at the same prescribed normalized speed.
-The input connector <code>y</code> provides the normalized rotational speed,
-between 0 and 1, of every mover.
+This model is based on
+<a href=\"modelica://Buildings.Fluid.Movers.SpeedControlled_y\">
+Buildings.Fluid.Movers.SpeedControlled_y</a>. It represents <code>nMovers</code>
+identical fans or pumps connected in parallel and operating at the same prescribed
+normalized speed. The input connector <code>y</code> provides the normalized
+rotational speed, between 0 and 1, of every mover.
 </p>
 <p>
 The record <code>per</code> contains the performance data of <b>one</b> mover,
@@ -105,7 +107,7 @@ Movers User's Guide</a> for the performance-data options.
       revisions="<html>
 <ul>
 <li>
-December 14, 2026:<br/>
+December 14, 2026, by Weiping Huang:<br/>
 First implementation as a group of identical movers in parallel, based on
 <a href=\"modelica://Buildings.Fluid.Movers.SpeedControlled_y\">
 Buildings.Fluid.Movers.SpeedControlled_y</a>.

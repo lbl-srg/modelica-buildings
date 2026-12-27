@@ -275,7 +275,7 @@ there is no effectiveness input connector.
 <li>
 December 23, 2026, by Weiping Huang:<br/>
 Replaced the <code>if-then-else</code> switch for negligible flow with regularized
-capacity flow rates to avoid a division by zero when using the CVode solver.
+capacity flow rates to avoid a division by zero when using the Cvode solver.
 </li>
 <li>
 December 21, 2026 by Weiping Huang:<br/>

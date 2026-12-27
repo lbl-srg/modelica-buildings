@@ -62,52 +62,39 @@ algorithm
 annotation(smoothOrder=1,
               Documentation(info="<html>
 <p>
-This function outputs power values as well as its derivative versus
-volumetric flow rate in the following steps:
-</p>
-<ul>
-<li>
-It first interpolates the input pressure curve to find a new pressure curve of
-11 points on 10% increments of max flow rate.
-It assumes that the last point on the input pressure curve corresponds to
-<i>&Delta;p = 0</i>, which is ensured when this function is called by
-<a href=\"Modelica://Buildings.Fluid.Movers.BaseClasses.FlowMachineInterface\">
-Buildings.Fluid.Movers.BaseClasses.FlowMachineInterface</a>.
-</li>
-<li>
-It then computes power using efficiency evaluated with the Euler number
-from 10% to 90% of max flow rate on 10% increments.
-</li>
-<li>
-With the incomplete power curve it computes the spline derivatives
-with respect to flow rate at the same points.
-</li>
-<li>
-Once the derivatives are available, the power values at the two boundary points
-are found through linear extrapolation.
-</li>
-</ul>
-<p>
-These steps are designed to ensure that power and efficiency computation with
-the Euler number is handled correctly near zero flow or zero pressure, where<br/>
-<p align=\"center\" style=\"font-style:italic;\">
-W&#775;<sub>flo</sub> = 0,<br/>
-&eta; = 0,<br/>
-P &gt; 0
+This function is a copy of
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Euler.power\">
+Buildings.Fluid.Movers.BaseClasses.Euler.power</a>,
+except that it adds the input <code>nMovers</code> and scales the regularization
+of the Euler number calculation for a group of identical movers in parallel.
 </p>
 <p>
-in the equation
+The inputs <code>peak</code> and <code>pressure</code> contain the data of the group,
+in which the volume flow rates are <code>nMovers</code> times those of one mover.
+The function
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Euler.efficiency\">
+Buildings.Fluid.Movers.BaseClasses.Euler.efficiency</a>
+compares products of pressure rise and squared volume flow rate with a small
+regularization value. These products scale with <code>nMovers</code><sup>2</sup>,
+whereas the regularization value in the original function scales only with
+<code>nMovers</code>. This function therefore multiplies the regularization value
+by <code>nMovers</code>.
 </p>
-<p align=\"center\" style=\"font-style:italic;\">
-&eta; = W&#775;<sub>flo</sub> &frasl; P.
+<p>
+As a result, the efficiency of the group at the volume flow rate <i>V&#775;</i>
+equals the efficiency of one mover at <i>V&#775; &frasl; </i><code>nMovers</code>,
+and the power of the group is <code>nMovers</code> times the power of one mover.
 </p>
 </html>",
 revisions="<html>
 <ul>
 <li>
-December 14, 2026:<br/>
-Copied from the Euler power function and made the regularization consistent
-with the scaling of identical movers in parallel.
+December 14, 2026, by Weiping Huang:<br/>
+Copied from
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Euler.power\">
+Buildings.Fluid.Movers.BaseClasses.Euler.power</a>,
+and added the input <code>nMovers</code> to scale the regularization
+for identical movers in parallel.
 </li>
 </ul>
 </html>"));

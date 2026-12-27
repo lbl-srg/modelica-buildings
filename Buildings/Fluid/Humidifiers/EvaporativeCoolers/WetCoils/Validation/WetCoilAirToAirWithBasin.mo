@@ -240,17 +240,9 @@ quantities are not validated by this example.
 <ul>
 <li>
 December 22, 2026 by Weiping Huang:<br/>
-Updated the cross-reference to the dry-mode effectiveness-NTU validation.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Updated the component parameters for separate wet and dry maximum efficiencies and
-connected the wet-mode Boolean input so that the reference simulation remains in wet mode.
-</li>
-<li>
-December 18, 2026 by Weiping Huang:<br/>
-Improved documentation by specifying that this model represents an air-to-air wet
-coil, rather than a full indirect wet evaporative cooler.
+Updated the component parameters, connected the wet-mode input to keep the
+reference simulation in wet mode, and updated the documentation and the
+cross-reference to the dry-mode validation.
 </li>
 <li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>

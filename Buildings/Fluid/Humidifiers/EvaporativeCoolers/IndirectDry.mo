@@ -273,11 +273,10 @@ A diagram for this model is shown below:
 <ul>
 <li>
 December 18, 2026, by Weiping Huang:<br/>
-Updated the documentation to describe the current implementation, which uses
-the effectiveness-NTU dry coil model, the rigid media pad with water basin,
-the fan group, and the single performance data record
-<code>perIndDryEvaCoo</code>. The outdated description of a direct evaporative
-cooler combined with a constant effectiveness heat exchanger was removed.
+Updated the documentation to describe the current implementation with the
+effectiveness-NTU dry coil, rigid media pad, water basin, fan group, and
+performance data record <code>perIndDryEvaCoo</code>, replacing the outdated
+constant effectiveness description.
 </li>
 <li>
 July 21, 2026, by Weiping Huang:<br/>

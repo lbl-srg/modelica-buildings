@@ -219,13 +219,9 @@ consumption of the evaporative cooler.
 <ul>
 <li>
 December 18, 2026, by Weiping Huang:<br/>
-Updated the documentation to describe the current validation set-up with the
-performance data record <code>perIndDryEvaCoo</code> and the water-side
-on/off and fan speed controls, and updated the simulation and plot script to
-use the start and end time of the validation model and to plot the water
-temperatures, water mass flow rate, fan control signal, and evaporated and
-makeup water flow rates. The outdated description of the comparison against
-the EnergyPlus example file <code>IndirectDry.idf</code> was removed.
+Updated the documentation, simulation script and plots for the current
+validation set-up, and removed the outdated comparison against the EnergyPlus
+example file <code>IndirectDry.idf</code>.
 </li>
 <li>
 September 20, 2023 by Cerrina Mouchref, Karthikeya Devaprasad, Lingzhe Wang:<br/>

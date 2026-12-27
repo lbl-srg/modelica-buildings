@@ -430,43 +430,10 @@ EnergyPlus 23.1 Engineering Reference</a>, July 26, 2026.
 <ul>
 <li>
 December 22, 2026 by Weiping Huang:<br/>
-Replaced the dry-mode empirical effectiveness correlation with an instance of
-<code>DryCoilAirToAirCalculation</code>. Removed <code>maxEffDry</code> and
-<code>maxEff</code>, and added the nominal dry-coil performance parameters.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Changed <code>XPriIn</code> from an input to a parameter with a default value of 0.01
-and renamed the output <code>mWatEva_flow</code> to <code>mEvaWat_flow</code>.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Simplified the input interface. The mass flow rates are now derived from volume flow,
-secondary inlet humidity is derived from dry- and wet-bulb temperatures, and secondary
-psychrometric relations use fixed atmospheric pressure. Replaced the exact secondary
-zero-flow test with the threshold <code>abs(VSec_flow) &lt;= 0.001 m3/s</code>.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Added secondary outlet dry-bulb temperature and evaporated-water-flow calculations.
-Added the configurable wet outlet relative humidity and spray-water temperature and
-documented the coupled secondary energy and water balances.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Handled zero secondary airflow by setting the effectiveness to zero, thereby avoiding
-division by zero and leaving the primary-air temperature unchanged.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Added separate maximum efficiencies for wet and dry modes and the Boolean input
-<code>wetMod</code>. Added default values for these efficiencies and for
-<code>effRedCof</code>.
-</li>
-<li>
-December 18, 2026 by Weiping Huang:<br/>
-Improved documentation. Renamed the parameter <code>floRat</code> to
-<code>effRedCof</code>.
+Added the wet-mode input <code>wetMod</code>, the dry-mode calculation with
+<code>DryCoilAirToAirCalculation</code>, secondary-side energy and water balances,
+and zero secondary flow handling. Simplified the inputs, renamed <code>floRat</code>
+to <code>effRedCof</code>, and updated the documentation.
 </li>
 <li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>

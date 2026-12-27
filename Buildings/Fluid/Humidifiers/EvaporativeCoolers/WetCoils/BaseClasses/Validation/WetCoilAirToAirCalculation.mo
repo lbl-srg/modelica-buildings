@@ -368,41 +368,10 @@ remain at <code>TDryBulSup_nominal</code>.
 <ul>
 <li>
 December 22, 2026 by Weiping Huang:<br/>
-Replaced <code>maxEffDry</code> with nominal dry-coil effectiveness-NTU data and
-updated the dry-mode assertions and expected temperature trends. The wet-mode reference
-assertions and negligible-secondary-flow test are unchanged.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Changed the primary inlet water mass fraction assignments to parameter bindings and
-renamed the evaporated-water output to <code>mEvaWat_flow</code>.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Removed mass-flow, secondary-humidity and pressure assignments after these quantities
-were made internal to the calculation block. Updated the nominal evaporation references
-for mass flow calculated using a fixed air density of 1.2 kg/m3.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Added mass-flow, moisture and pressure inputs required for the secondary balances.
-Added wet-mode cases at 100% and 95% outlet relative humidity and dry-mode and wet-mode
-reference assertions for the secondary outlet temperature and evaporated-water flow.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Added a zero-secondary-airflow instance with assertions for zero effectiveness and
-unchanged primary-air temperature.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Updated the validation for separate wet and dry maximum efficiencies. The first two
-instances exercise wet mode and the last two exercise dry mode.
-</li>
-<li>
-December 18, 2026 by Weiping Huang:<br/>
-Improved documentation. Renamed the parameter <code>floRat</code> to
-<code>effRedCof</code>.
+Added wet-mode, dry-mode and negligible secondary airflow instances, with assertions
+for effectiveness, outlet temperatures and evaporated water flow. Updated the
+parameters for the revised calculation block, renamed <code>floRat</code> to
+<code>effRedCof</code>, and updated the documentation.
 </li>
 <li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>

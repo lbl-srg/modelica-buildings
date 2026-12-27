@@ -25,17 +25,29 @@ equation
   annotation (
     Documentation(info="<html>
 <p>
-Simple validation model for the flow machine interface model of the
-evaporative cooler package.
-The model uses the default value of <code>nMovers=1</code> and therefore
-computes the power using the Euler number method for a single mover,
-with the generic motor efficiency curve of one motor.
+This model is a copy of
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Validation.FlowMachineInterface\">
+Buildings.Fluid.Movers.BaseClasses.Validation.FlowMachineInterface</a>,
+except that it validates
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FlowMachineInterface\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FlowMachineInterface</a>.
+</p>
+<p>
+The instance <code>eff</code> uses the default value <code>nMovers=1</code>.
+The model therefore tests the case of a single mover, for which the results are
+expected to equal those of the original validation model. It does not test the
+scaling for multiple movers.
 </p>
 </html>", revisions="<html>
 <ul>
 <li>
 December 18, 2026, by Weiping Huang:<br/>
-First implementation.
+Copied from
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Validation.FlowMachineInterface\">
+Buildings.Fluid.Movers.BaseClasses.Validation.FlowMachineInterface</a>,
+and changed the instance <code>eff</code> to use
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FlowMachineInterface\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FlowMachineInterface</a>.
 </li>
 </ul>
 </html>"),

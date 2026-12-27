@@ -318,36 +318,9 @@ components that depend on its calculated outlet state.
 <ul>
 <li>
 December 22, 2026 by Weiping Huang:<br/>
-Replaced the dry-mode empirical effectiveness parameters with the nominal performance
-parameters for <code>DryCoilAirToAirCalculation</code> and forwarded them to the
-updated calculation block.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Made the primary inlet water mass fraction a parameter with a default value of 0.01,
-removed its <code>inStream</code> assignment, and renamed the evaporated-water output
-to <code>mEvaWat_flow</code>.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Removed redundant mass-flow, secondary-humidity and pressure connections. These
-quantities are now calculated internally in the base class.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Added diagnostic secondary outlet temperature and evaporated-water-flow outputs.
-Connected the actual stream conditions required by the new energy and water balances.
-</li>
-<li>
-December 19, 2026 by Weiping Huang:<br/>
-Added separate wet- and dry-mode maximum-efficiency parameters and the Boolean input
-<code>wetMod</code>. Added default values for these efficiencies and for
-<code>effRedCof</code>.
-</li>
-<li>
-December 18, 2026 by Weiping Huang:<br/>
-Improved documentation by specifying that this model represents an air-to-air wet
-coil, rather than a full indirect wet evaporative cooler.
+Added the wet-mode input <code>wetMod</code>, nominal dry-mode performance
+parameters, and outputs for secondary outlet temperature and evaporated water flow.
+Made the primary inlet water mass fraction a parameter and updated the documentation.
 </li>
 <li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>

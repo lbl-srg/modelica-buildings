@@ -801,81 +801,51 @@ equation
           textString="WHyd")}),
     Documentation(info="<html>
 <p>
-This is an interface that implements the functions to compute the head, power draw
-and efficiency of fans and pumps.
+This model is a copy of
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.FlowMachineInterface\">
+Buildings.Fluid.Movers.BaseClasses.FlowMachineInterface</a>,
+except that it adds the parameter <code>nMovers</code> and adapts the generic motor
+efficiency curve and the Euler number method to a group of identical movers in parallel.
 </p>
 <p>
-The nominal hydraulic characteristic (total pressure rise versus volume flow rate)
-is given by a set of data points
-using the data record <code>per</code>, which is an instance of
-<a href=\"modelica://Buildings.Fluid.Movers.Data.Generic\">
-Buildings.Fluid.Movers.Data.Generic</a>.
-A cubic hermite spline with linear extrapolation is used to compute
-the performance at other operating points.
-</p>
-<p>
-The model computes the power and efficiency items in the list below.
+The record <code>per</code> contains performance data that are already scaled for the
+group, as done in
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.PartialFlowMachine\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.PartialFlowMachine</a>.
+The changes are as follows:
 </p>
 <ul>
 <li>
-Flow work:<br/>
-<i>W&#775;<sub>flo</sub> = V&#775; &sdot; &Delta;p</i>
+The parameter <code>motorEfficiency_yMot_one</code> replaces
+<code>per.motorEfficiency_yMot_generic</code>. It evaluates the generic motor efficiency
+curve with the rated power of one motor, <code>per.WMot_nominal/nMovers</code>, because
+the shape of this curve depends on the size of the individual motor. Using the rated
+power of the group would yield the efficiency of a single larger motor.
 </li>
 <li>
-Total efficiency and consumed electric power:<br/>
-<i>&eta; = W&#775;<sub>flo</sub> &frasl; P<sub>ele</sub></i>
-</li>
-<li>
-Hydraulic effiency and hydraulic work (shaft work, brake horsepower):<br/>
-<i>&eta;<sub>hyd</sub> = W&#775;<sub>flo</sub> &frasl; W&#775;<sub>hyd</sub></i>
-</li>
-<li>
-Motor efficiency:<br/>
-<i>&eta;<sub>mot</sub> = W&#775;<sub>hyd</sub> &frasl; P<sub>ele</sub></i>
+The Euler number method calls
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.EulerPower\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.EulerPower</a>
+instead of
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Euler.power\">
+Buildings.Fluid.Movers.BaseClasses.Euler.power</a>,
+so that the regularization is consistent with the scaled performance data.
 </li>
 </ul>
 <p>
-See
-<a href=\"modelica://Buildings.Fluid.Movers.UsersGuide\">
-Buildings.Fluid.Movers.UsersGuide</a>
-for how the user can provide power and efficiency information to the model.
-</p>
-<h4>Implementation</h4>
-<p>
-For numerical reasons, the user-provided data points for volume flow rate
-versus pressure rise are modified to add a fan internal flow resistance.
-Because this flow resistance is subtracted during the simulation when
-computing the fan pressure rise, the model reproduces the exact points
-that were provided by the user.
-</p>
-<p>
-Also for numerical reasons, the pressure rise at zero flow rate and
-the flow rate at zero pressure rise is added to the user-provided data,
-unless the user already provides these data points.
-Since Modelica 3.2 does not allow dynamic memory allocation, this
-implementation required the use of three different arrays for the
-situation where no additional point is added, where one additional
-point is added and where two additional points are added.
-The parameter <code>curve</code> causes the correct data record
-to be used during the simulation.
-</p>
-<p>
-In order to prevent the model from producing negative mover power
-when either the flow rate or pressure rise is forced to be negative,
-the flow work <i>W&#775;<sub>flo</sub></i> is constrained to be non-negative.
-The regularisation starts around 0.01% of the characteristic maximum power
-<i>W&#775;<sub>max</sub> = V&#775;<sub>max</sub> &Delta;p<sub>max</sub></i>.
-See discussions and an example of this situation in
-<a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/1621\">IBPSA, #1621</a>.
+The computed flow work, hydraulic power and electric power are those of the group,
+whereas the efficiencies are equal to those of one mover.
 </p>
 </html>",
 revisions="<html>
 <ul>
 <li>
-December 14, 2026:<br/>
-Copied from the Movers package. Preserved the generic efficiency curve
-of one motor and applied consistent regularization to the Euler power table
-when the hydraulic power and rated power represent a parallel group.
+December 14, 2026, by Weiping Huang:<br/>
+Copied from
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.FlowMachineInterface\">
+Buildings.Fluid.Movers.BaseClasses.FlowMachineInterface</a>,
+and added the parameter <code>nMovers</code> to use the generic efficiency curve of
+one motor and the Euler power function for identical movers in parallel.
 </li>
 </ul>
 </html>"));

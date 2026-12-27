@@ -275,7 +275,7 @@ equation
 <ul>
 <li>
 November 27, 2026, by Weiping Huang:<br/>
-Revised the documentation.
+Revised the documentation. Added an icon.
 </li>
 <li>
 November 20, 2026, by Weiping Huang:<br/>

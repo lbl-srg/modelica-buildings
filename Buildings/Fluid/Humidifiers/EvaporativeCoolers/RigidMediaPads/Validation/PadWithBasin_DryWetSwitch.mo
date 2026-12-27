@@ -151,7 +151,11 @@ between the dry and wet modes.
 <ul>
 <li>
 November 27, 2026, by Weiping Huang:<br/>
-Revised the documentation.
+Replaced the rigid media pad model with a pad with basin model.
+</li>
+<li>
+November 20, 2026, by Weiping Huang:<br/>
+Revised this validation model to use only one rigid media pad model instead of two.
 </li>
 <li>
 June 18, 2026, by Weiping Huang:<br/>
