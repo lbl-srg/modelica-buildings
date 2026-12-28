@@ -154,67 +154,19 @@ annotation (
       "Simulate and plot"),
   Documentation(info="<html>
 <p>
-This model validates the indirect dry evaporative cooler model
+This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry</a>.
 </p>
-<h4>Model description</h4>
 <p>
-The primary medium of the evaporative cooler is water <code>MediumW</code>.
-A water storage tank <code>vol</code> is heated with a fixed heat flow rate of
-<i>90%</i> of the nominal heat transfer rate of the dry coil,
-<code>perIndDryEvaCoo.perDryCoiHex.Q_flow_nominal</code>, which represents the
-heat to be rejected by the evaporative cooler. The water circulation pump
-<code>pum</code> is switched on and off by the on/off controller
-<code>onOffCon</code>, which keeps the tank temperature within the bandwidth of
-<i>2 K</i> around the switch temperature <code>TSwi = 35&deg;C</code>.
-The water flows through the dry coil of the evaporative cooler, where it is
-cooled by the evaporatively cooled secondary air. The water temperatures
-entering and leaving the cooler are measured by <code>TEnt</code> and
-<code>TLvg</code>, respectively.
+The validation considers the cooler operating in the wet mode to cool a water
+loop with a constant heat load. The water pump is switched on and off based on the
+temperature of the water loop, and the fan speed is modulated to track a set point
+for the leaving water temperature.
 </p>
 <p>
-The evaporative cooler operates in the wet mode (<code>wetMod = true</code>).
-The fan group of the cooler is controlled by the PI controller
-<code>conFan</code>, which modulates the fan control signal
-<code>indDryEvaCoo.uFan</code> to track the leaving water temperature set
-point of <i>18&deg;C</i>.
-The weather data are read from the Denver TMY3 weather file
-<code>USA_CO_Denver.Intl.AP.725650_TMY3.mos</code>.
+The outdoor air conditions are obtained from the Denver TMY3 weather file.
 </p>
-<p>
-The performance of the evaporative cooler is set by the data record
-<code>perIndDryEvaCoo</code> of type
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic</a>.
-</p>
-<h4>Simulation and plots</h4>
-<p>
-The simulation starts on day <i>176</i> of the year
-(<code>startTime = 15206400</code> s) and lasts for one day
-(<code>stopTime = 15292800</code> s).
-The command <i>Simulate and plot</i> runs the simulation and generates three
-subplots:
-</p>
-<ul>
-<li>
-Subplot 1 shows the water temperature entering the cooler <code>TEnt.T</code>
-and leaving the cooler <code>TLvg.T</code>, which demonstrates the cooling
-effect of the indirect dry evaporative cooler.
-</li>
-<li>
-Subplot 2 shows the water mass flow rate <code>pum.m_flow_in</code> and the
-fan control signal <code>conFan.y</code>, which demonstrates the on/off
-control of the water circulation pump and the modulating control of the fan
-group.
-</li>
-<li>
-Subplot 3 shows the evaporated water flow rate
-<code>indDryEvaCoo.mEvaWat_flow</code> and the makeup water flow rate
-<code>indDryEvaCoo.mMakUpWat_flow</code>, which demonstrate the water
-consumption of the evaporative cooler.
-</li>
-</ul>
 </html>", revisions="<html>
 <ul>
 <li>

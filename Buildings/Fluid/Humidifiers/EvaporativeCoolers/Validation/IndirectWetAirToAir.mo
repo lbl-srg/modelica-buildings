@@ -118,55 +118,17 @@ equation
       "Simulate and plot"),
     Documentation(info="<html>
 <p>
-This model exercises the complete indirect wet air-to-air evaporative cooler
+This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir</a>,
-including its unfinned wet coil, water basin, recirculation pump group, fan group,
-and outdoor-air boundary conditions.
-</p>
-<h4>Test setup</h4>
-<p>
-The primary boundary <code>souPri</code> supplies moist air at a constant
-dry-bulb temperature of 35 &deg;C, the nominal primary mass flow rate, and a
-water mass fraction of <code>XPriIn=0.01</code> kg/kg total air. Temperature and
-mass-fraction sensors check the primary inlet and outlet streams. The primary
-mass flow is measured by <code>senMasFlo</code>.
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir</a>.
 </p>
 <p>
-Outdoor secondary air is obtained from the Denver TMY3 weather file. The cooler
-operates continuously in wet mode (<code>wetModSig.k=true</code>) with the fan
-control input set to one (<code>uFan.k=1</code>). The generic performance record
-supplies all component parameters. The simulation covers day 176 of the year,
-from 15206400 s to 15292800 s.
-</p>
-<h4>Checks and plots</h4>
-<p>
-The primary outlet temperature demonstrates the indirect cooling effect. Its
-water mass fraction remains unchanged because evaporation occurs only in the
-secondary air stream. The calculated secondary outlet temperature, evaporated
-water, basin makeup and blowdown, pump power, and fan power expose the coupled
-water-system and fan behavior for inspection.
+The validation considers the cooler operating in the wet mode at full fan speed,
+with constant primary air inlet conditions and time-varying outdoor air conditions
+for the secondary air.
 </p>
 <p>
-The <i>Simulate and plot</i> command generates five subplots:
-</p>
-<ol>
-<li>Primary inlet and outlet temperatures, calculated secondary outlet
-temperature, and outdoor dry- and wet-bulb temperatures.</li>
-<li>Primary outlet water mass fraction.</li>
-<li>Primary air mass flow rate and normalized fan control signal.</li>
-<li>Evaporated, makeup, and blowdown water mass flow rates.</li>
-<li>Fan-group and recirculation-pump-group electrical power.</li>
-</ol>
-<h4>Validation scope</h4>
-<p>
-This is a functional integration test, not a comparison with manufacturer data
-for a complete cooler. The generic scalar parameters are engineering defaults.
-The underlying wet-coil calculation has a separate comparison with EnergyPlus in
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin</a>.
-The secondary outlet temperature and evaporation rate remain diagnostic outputs;
-they are not validated here against independent measurements.
+The outdoor air conditions are obtained from the Denver TMY3 weather file.
 </p>
 </html>",
 revisions="<html>

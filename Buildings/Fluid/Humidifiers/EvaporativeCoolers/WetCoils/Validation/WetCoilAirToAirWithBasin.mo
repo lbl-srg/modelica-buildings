@@ -175,66 +175,21 @@ annotation (
   __Dymola_Commands(file = "modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoils/Validation/WetCoilAirToAirWithBasin.mos" "Simulate and plot"),
   Documentation(info = "<html>
 <p>
-This model validates the air-to-air wet coil with water basin
+This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin</a>
-by comparing its primary-air outlet dry-bulb temperature and water mass fraction
-with EnergyPlus results. The basin and recirculation pump are included in the
-simulated component, and the evaporated-water flow calculated by the wet coil is
-used as the evaporation input to the basin.
+against EnergyPlus results.
 </p>
 <p>
-The EnergyPlus results were generated using the example file
-<code>IndirectWet.idf</code> from EnergyPlus 23.1 and are stored in
-<code>IndirectWet.dat</code>. They provide the time-varying primary and secondary
-inlet conditions and the primary inlet mass flow rate used as Modelica inputs.
-The secondary mass flow rate is held at <code>m2_flow_nominal</code>. For
-comparison with the reference data, the Modelica primary outlet temperature and
-water mass fraction are averaged over 600 seconds.
+The validation considers the wet mode with time-varying primary and secondary inlet
+air conditions, a time-varying primary air mass flow rate and a constant secondary
+air mass flow rate. The primary air outlet dry-bulb temperature and water vapor
+mass fraction are compared with the EnergyPlus results.
 </p>
 <p>
-The component input <code>wetMod</code> is held at <code>true</code> throughout
-the simulation. The coil therefore uses <code>maxEffWet=0.8</code>, matching the
-indirect wet-coil reference simulation, and the basin operates in wet mode. The
-dry-mode selection and the effectiveness-NTU calculation are tested separately in
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.Validation.WetCoilAirToAirCalculation\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.Validation.WetCoilAirToAirCalculation</a>.
-</p>
-<p>
-EnergyPlus reports humidity ratios as mass of water vapor per mass of dry air,
-whereas <code>Buildings.Media.Air</code> uses water mass per mass of total moist
-air. EnergyPlus temperatures are in degrees Celsius, whereas Modelica uses
-Kelvin. Conversion blocks in this validation model account for both differences.
-</p>
-<p>
-The validation script generates three subplots:
-</p>
-<ul>
-<li>
-Subplot 1 shows the time-varying primary inlet air mass flow rate
-<code>souPri.m_flow_in</code> obtained from EnergyPlus and prescribed to the
-Modelica component.
-</li>
-<li>
-Subplot 2 compares the primary outlet air dry-bulb temperature from Modelica
-(<code>TOut_mean.y</code>) with EnergyPlus
-(<code>combiTimeTable.y[7]</code>). The Modelica result converges towards and
-then tracks the EnergyPlus result during continuous operation.
-</li>
-<li>
-Subplot 3 compares the primary outlet water mass fraction from Modelica
-(<code>XOut_mean.y</code>) with the converted EnergyPlus value
-(<code>toTotAirPriOut.XiTotalAir</code>). The Modelica result again converges
-towards and then closely tracks the EnergyPlus result.
-</li>
-</ul>
-<p>
-The comparison shows that the expanded component retains the air-side response
-of the wet-coil model for the reference case with time-varying primary airflow.
-The EnergyPlus comparison covers the primary-air outlet only. There is no
-reference data here for the diagnostic secondary outlet temperature, evaporation
-rate, basin water level, blowdown, make-up water, or pump power, so these
-quantities are not validated by this example.
+The inlet conditions and the reference results are read from the data file
+<code>IndirectWet.dat</code>, which was generated using the EnergyPlus 23.1 example
+file <code>IndirectWet.idf</code>.
 </p>
 </html>", revisions = "<html>
 <ul>

@@ -102,51 +102,17 @@ annotation (
       Tolerance=1e-06),
   Documentation(info="<html>
 <p>
-This model validates the rigid media pad with basin model
+This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin</a> by switching between the
-dry and wet modes.
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin</a>.
 </p>
 <p>
-The validation model consists of a single rigid media pad with basin model.
-It uses a Chicago weather file to represent outside air conditions, and it
-simulates how the dry bulb temperature and the water vapor mass fraction of the air
-change when air passes through the rigid media pad, for both the wet mode and
-the dry mode. The boolean input <code>wetMod</code> is a pulse signal with a
-period of one day and a width of <i>0.5</i>, so the model operates in the wet
-mode during the first half of each day and in the dry mode during the second half.
+The validation considers the switch between the wet mode and the dry mode, with a
+constant air mass flow rate and time-varying outdoor air conditions at the inlet.
 </p>
 <p>
-The validation generates four subplots.
+The outdoor air conditions are obtained from the Chicago TMY3 weather file.
 </p>
-<ul>
-<li>
-Subplot 1 compares the inlet air dry bulb temperature
-(<code>senTemIn.T</code>) and the outlet air dry bulb temperature
-(<code>senTemOut.T</code>). During the wet mode, the dry bulb temperature of the
-air decreases as it passes through the rigid media pad, approaching the wet bulb
-temperature of the air. During the dry mode, the dry bulb temperature of the air
-does not change.
-</li>
-<li>
-Subplot 2 compares the inlet air water vapor mass fraction
-(<code>senMasFraIn.X</code>) and the outlet air water vapor mass fraction
-(<code>senMasFraOut.X</code>). During the wet mode, the water vapor mass fraction
-increases as water evaporates into the air. During the dry mode, the water vapor
-mass fraction of the air does not change.
-</li>
-<li>
-Subplot 3 shows the wet mode signal <code>wetMod.y</code>.
-</li>
-<li>
-Subplot 4 compares the air pressure at the inlet
-(<code>padWitBas.port_a.p</code>) and at the outlet
-(<code>padWitBas.port_b.p</code>) of the rigid media pad. The pressure drop
-across the rigid media pad is the same in the wet and in the dry mode, which
-follows the assumption that the pressure drop does not change when switching
-between the dry and wet modes.
-</li>
-</ul>
 </html>", revisions="<html>
 <ul>
 <li>

@@ -122,48 +122,20 @@ annotation (
   experiment(StartTime=350000, StopTime=604800, Interval=60, Tolerance=1e-6),
   Documentation(info="<html>
 <p>
-This model validates the rigid media pad with basin model
+This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin</a> against EnergyPlus results.
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin</a>
+against EnergyPlus results.
 </p>
 <p>
-The EnergyPlus results were generated using the example file <code>Direct.idf</code>
-from EnergyPlus The results were then used to set-up the boundary conditions
-for the model as well as the input signals. To compare the results, the Modelica
-outputs are averaged over 600 seconds.
+The validation considers the wet mode with time-varying inlet air conditions and
+air mass flow rate. The outlet air dry-bulb temperature and water vapor mass
+fraction are compared with the EnergyPlus results.
 </p>
 <p>
-Note that EnergyPlus mass fractions (<code>Xi</code>) are in mass of water
-vapor per mass of dry air, whereas Modelica uses the total mass as a reference.
-Also, the temperatures in Modelica are in Kelvin whereas they are in Celsius in EnergyPlus.
-Hence, the EnergyPlus values are corrected by using the appropriate conversion blocks.
-</p>
-<p>
-The validation generates three subplots.
-</p>
-<ul>
-<li>
-Subplot 1 shows the inlet air mass flowrate measured from the EnergyPlus model
-used to activate the component model, as well as the wet mode signal
-<code>wetMod.y</code>, which is <code>true</code> throughout this validation.
-</li>
-<li>
-Subplot 2 compares the outlet air dry bulb temperature measurements from the Modelica
-(<code>to_degCOut.y</code>) and EnergyPlus (<code>combiTimeTable.y[7]</code>) models.
-The Modelica measurements converge on and then closely track the EnergyPlus
-measurements with continuous operation of the component.
-</li>
-<li>
-Subplot 3 compares the outlet air humidity ratio measurements from the Modelica
-(<code>mea1.y</code>) and EnergyPlus (<code>toTotAirOut.XiTotalAir</code>) models.
-Again, the Modelica measurements converge on and then closely track the EnergyPlus
-measurements with continuous operation of the component.
-</li>
-</ul>
-<p>
-The validation results demonstrate that, with time-varying air flow rate, the
-Modelica model can effectively capture the dynamics of outlet air humidity ratio
-and dry bulb temperature.
+The inlet conditions and the reference results are read from the data file
+<code>Direct.dat</code>, which was generated using the EnergyPlus example file
+<code>Direct.idf</code>.
 </p>
 </html>", revisions="<html>
 <ul>

@@ -39,40 +39,9 @@ This model validates
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin</a>.
 </p>
 <p>
-The water basin is configured with a tank height of <i>0.5</i> m, a
-cross-sectional area of <i>2</i> m<sup>2</sup>, a target water level of
-<i>0.25</i> m, a nominal make-up water mass flow rate of <i>0.5</i> kg/s,
-and a cycle of concentration of <i>4</i>. The mass flow rate of water that
-evaporates from the recirculation loop is prescribed as a sinusoidal signal
-with a period of one day and an amplitude of <i>0.01</i> kg/s around an
-offset of <i>0.12</i> kg/s. The boolean input <code>wetMod</code> is a pulse
-signal with a period of one day, so the basin operates in the wet mode during
-the first half of each day and in the dry mode during the second half.
+The validation considers the basin operating first in the wet mode and then in the
+dry mode, with a time-varying water evaporation rate as input.
 </p>
-<p>
-The validation generates three subplots.
-</p>
-<ul>
-<li>
-Subplot 1 shows the water level of the tank <code>watBas.tan.level</code>.
-During the wet mode, the level decreases due to the evaporation and blowdown
-water flows until the hysteresis enables the make-up water flow, which brings
-the level back toward the target. During the dry mode, the level remains
-constant because no water leaves the recirculation loop.
-</li>
-<li>
-Subplot 2 shows the evaporation mass flow rate <code>watBas.mEvaWat_flow</code>
-and the make-up water mass flow rate <code>watBas.mMakUpWat_flow</code>.
-The make-up water flow is enabled and disabled by the hysteresis of the water
-level control.
-</li>
-<li>
-Subplot 3 shows the prescribed recirculation pump mass flow rate
-<code>watBas.mov.m_flow_in</code> and the actual recirculation water mass flow
-rate <code>watBas.tan.ports[1].m_flow</code>. The pump operates at the nominal
-mass flow rate during the wet mode and is off during the dry mode.
-</li>
-</ul>
 </html>", revisions="<html>
 <ul>
 <li>

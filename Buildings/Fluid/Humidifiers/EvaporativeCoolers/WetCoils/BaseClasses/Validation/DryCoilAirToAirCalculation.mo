@@ -171,77 +171,32 @@ equation
 <p>
 This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.DryCoilAirToAirCalculation\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.DryCoilAirToAirCalculation</a>,
-which computes the outlet air dry-bulb temperatures of a dry air-to-air heat exchanger
-using the effectiveness-NTU method.
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.DryCoilAirToAirCalculation</a>.
 </p>
-<h4>Nominal operating point</h4>
 <p>
-Both instances are configured as an unmixed cross-flow heat exchanger with equal
-nominal primary and secondary volume flow rates of <code>4 m3/s</code>.
-All inputs are held constant at their nominal values, so each instance operates exactly
-at its nominal operating point and its effectiveness equals the nominal effectiveness.
-The two instances differ in how the nominal performance is specified.
+The validation considers the following cases:
 </p>
 <ul>
 <li>
-The first instance specifies the nominal performance with <code>use_Q_flow_nominal=true</code>,
-a nominal heat flow rate of <code>Q_flow_nominal=10000 W</code> from primary to secondary air,
-and nominal inlet temperatures of <code>308.15 K</code> and <code>298.15 K</code>.
-This yields a nominal effectiveness of about <code>0.207</code>. At the operating point,
-the block transfers <code>Q_flow = 10000 W</code>, cooling the primary air to about
-<code>306.08 K</code> and heating the secondary air to about <code>300.22 K</code>.
+Nominal operation, with the nominal performance specified by the heat flow rate and
+the inlet temperatures.
 </li>
 <li>
-The second instance specifies the nominal performance directly with
-<code>use_Q_flow_nominal=false</code> and <code>eps_nominal=0.4</code>.
-At the operating point, the block transfers about <code>19315 W</code>, cooling the
-primary air to <code>304.15 K</code> and heating the secondary air to <code>302.15 K</code>.
-</li>
-</ul>
-<h4>Zero-flow operation</h4>
-<p>
-The instances <code>dryCoiAirToAirCal3</code>, <code>dryCoiAirToAirCal4</code>, and
-<code>dryCoiAirToAirCal5</code> validate the handling of negligible flow rates. All three
-hold their inlet temperatures constant and ramp volume flow rates from the nominal
-<code>4 m3/s</code> down to zero between <code>600 s</code> and <code>1200 s</code>,
-hold zero flow from <code>1200 s</code> to <code>2400 s</code>, and ramp back up to the
-nominal flow rate between <code>2400 s</code> and <code>3000 s</code>:
-</p>
-<ul>
-<li>
-<code>dryCoiAirToAirCal3</code> ramps the primary volume flow rate to zero while the
-secondary volume flow rate remains at its nominal value, which drives the primary
-capacity flow rate <code>CPri</code> and hence <code>CMin</code> to zero.
+Nominal operation, with the nominal performance specified by the effectiveness.
 </li>
 <li>
-<code>dryCoiAirToAirCal4</code> ramps the secondary volume flow rate to zero while the
-primary volume flow rate remains at its nominal value, which drives the secondary
-capacity flow rate <code>CSec</code> and hence <code>CMin</code> to zero. This instance
-uses <code>use_Q_flow_nominal=false</code> with <code>eps_nominal=0.4</code>.
+Primary air volume flow rate ramped to zero and back.
 </li>
 <li>
-<code>dryCoiAirToAirCal5</code> ramps both volume flow rates to zero simultaneously.
+Secondary air volume flow rate ramped to zero and back.
+</li>
+<li>
+Both air volume flow rates ramped to zero and back.
 </li>
 </ul>
 <p>
-During the zero-flow hold, the capacity flow rates are zero, so the effectiveness and
-the heat transfer rate must be zero and both outlet temperatures must equal their
-respective inlet temperatures. Assertions with a tolerance of <code>0.01 K</code> for
-the temperatures and <code>1 W</code> for the heat transfer rate verify this behavior
-for <code>1250 s &lt; time &lt; 2350 s</code>. When plotting the ramp transitions, note
-that as a capacity flow rate crosses the regularization band of
-<code>epsilon_C</code>, the effectiveness tends toward one for the vanishing flow
-(that stream leaves the coil close to the other stream's inlet temperature) before
-the regularization smoothly returns the outlet temperatures to their inlet values.
-</p>
-<p>
-The heat capacity flow rates are computed internally from the air density
-<code>Buildings.Media.Air.dStp=1.2 kg/m3</code>, the dry-air specific heat capacity,
-and the input volume flow rates. The validation therefore confirms that both
-parameterization options yield the effectiveness at which they were specified, that
-the computed outlet temperatures satisfy the sensible heat balance, and that zero
-flow in either or both streams is handled without numerical failure.
+For the last three cases, assertions verify that there is no heat transfer at zero
+flow, and that the outlet temperatures are equal to the inlet temperatures.
 </p>
 </html>", revisions="<html>
 <ul>

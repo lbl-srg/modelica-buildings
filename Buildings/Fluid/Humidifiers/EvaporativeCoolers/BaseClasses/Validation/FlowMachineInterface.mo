@@ -25,18 +25,15 @@ equation
   annotation (
     Documentation(info="<html>
 <p>
-This model is a copy of
-<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Validation.FlowMachineInterface\">
-Buildings.Fluid.Movers.BaseClasses.Validation.FlowMachineInterface</a>,
-except that it validates
+This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FlowMachineInterface\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FlowMachineInterface</a>.
 </p>
 <p>
-The instance <code>eff</code> uses the default value <code>nMovers=1</code>.
-The model therefore tests the case of a single mover, for which the results are
-expected to equal those of the original validation model. It does not test the
-scaling for multiple movers.
+The validation considers a single mover that operates at full speed with an
+increasing mass flow rate. It is adapted from
+<a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Validation.FlowMachineInterface\">
+Buildings.Fluid.Movers.BaseClasses.Validation.FlowMachineInterface</a>.
 </p>
 </html>", revisions="<html>
 <ul>

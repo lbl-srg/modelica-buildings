@@ -146,43 +146,17 @@ equation
 <p>
 This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.MoverGroup_SpeedControlled_y\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.MoverGroup_SpeedControlled_y</a>
-against three explicit
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.MoverGroup_SpeedControlled_y</a>.
+</p>
+<p>
+The validation compares a group of three pumps with three individual pumps
+connected in parallel, each modeled with
 <a href=\"modelica://Buildings.Fluid.Movers.SpeedControlled_y\">
-Buildings.Fluid.Movers.SpeedControlled_y</a>
-pump models connected in parallel.
-The grouped model has <code>nMovers=3</code>.
-All four pump models use water and the single-pump performance data from
-<a href=\"modelica://Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8\">
-Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8</a>.
-</p>
-<p>
-The grouped pump and the three parallel reference pumps are in separate,
-equivalent hydraulic circuits. Both circuits have the same pressure boundaries
-and the same downstream water resistance. Consequently, the differential
-pressure across each configuration is determined by its own hydraulic
-simulation rather than being prescribed to be equal.
-The resistances have a pressure drop of <code>dp_nominal</code> at the total
-mass flow rate <code>m_flow_nominal</code>.
-The common normalized speed input increases linearly from zero to one during
-the one-second simulation.
-All pump models use steady-state fluid balances and have speed filtering
-disabled, so they receive exactly the same speed signal.
-</p>
-<p>
-Assertions verify that the differential pressure of the grouped pump equals
-that of each reference pump, that <code>pumGro.P</code> equals the sum of the
-reference pump powers <code>PElePar</code>, and that
-<code>pumGro.m_flow</code> equals the sum of the reference pump water mass
-flow rates <code>mFloPar</code>.
-The assertions use a relative tolerance of <i>10<sup>-6</sup></i>, with small
-absolute tolerances near zero.
-</p>
-<p>
-The validation generates three subplots showing the differential pressures,
-the grouped and reference total electrical powers, and the grouped and
-reference total water mass flow rates. Curves for the grouped model and the
-reference configuration overlap if the aggregation is correct.
+Buildings.Fluid.Movers.SpeedControlled_y</a>.
+Both configurations are in equivalent hydraulic circuits and receive the same
+speed signal, which increases from zero to full speed. Assertions verify that both
+configurations have the same pressure rise, total electrical power and total mass
+flow rate.
 </p>
 </html>", revisions="<html>
 <ul>
