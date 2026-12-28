@@ -173,11 +173,12 @@ Model for an indirect dry evaporative cooler.
 <p>
 The model consists of a finned dry coil heat exchanger and a secondary air
 loop. The primary fluid (e.g., water or a brine) to be cooled flows through
-the tubes of the dry coil, which is implemented using the constant
-effectiveness NTU model
+the tubes of the dry coil, which is implemented using the
+effectiveness-NTU model
 <a href=\"modelica://Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU\">
 Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU</a> with an unmixed
-cross flow configuration.
+cross flow configuration. The effectiveness varies with the flow rates of the
+primary fluid and the secondary air.
 </p>
 <p>
 In the secondary air loop, ambient air is drawn through the rigid media pad

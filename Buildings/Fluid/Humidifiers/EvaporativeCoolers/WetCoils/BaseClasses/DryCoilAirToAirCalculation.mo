@@ -268,7 +268,7 @@ approaches zero, and the outlet temperatures approach the inlet temperatures.
 <h4>References</h4>
 <p>
 Wetter Michael,
-<a href=\\\"http://www.osti.gov/energycitations/product.biblio.jsp?osti_id=7353\\\">
+<a href=\"http://www.osti.gov/energycitations/product.biblio.jsp?osti_id=7353\">
 Simulation model finned water-air-coil without condensation</a>, LBNL-42355,
 Lawrence Berkeley National Laboratory, Berkeley, CA, 1999.
 </p>

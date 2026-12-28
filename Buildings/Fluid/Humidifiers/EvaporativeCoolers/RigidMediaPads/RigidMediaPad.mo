@@ -36,7 +36,7 @@ protected
     annotation (Placement(transformation(extent={{-60,80},{-40,100}})));
   Modelica.Blocks.Sources.RealExpression XInl[Medium.nXi](
     y=inStream(port_a.Xi_outflow))
-    "Inlet air humidity ratio"
+    "Inlet air water vapor mass fraction per kilogram of total moist air"
     annotation (Placement(transformation(extent={{-100,70},{-80,90}})));
   Modelica.Blocks.Sources.RealExpression pInl(
     y=port_a.p)
@@ -181,6 +181,24 @@ reference the nominal pressure drop <code>dp_nominal</code>, the nominal air
 velocity <code>v_nominal</code>, and the flow exponent for pressure drop
 <code>n</code> from this data record.
 </p>
+<h4>Assumptions and limitations</h4>
+<p>
+The mass and energy balances of the air are simplified as follows, which causes small
+errors in the wet mode:
+</p>
+<ul>
+<li>
+The increase in the air mass flow rate due to the evaporated water is neglected.
+As a result, <code>mEvaWat_flow</code> is typically underestimated by <i>1%</i> to
+<i>2%</i>, and the outlet air mass flow rate is typically underestimated by less than
+<i>1%</i>. The water vapor mass fraction of the outlet air is not affected.
+</li>
+<li>
+The enthalpy of the liquid water that evaporates is neglected. As a result, the outlet
+air dry bulb temperature is typically about <i>0.1</i> K lower than the temperature
+<code>rigMedPadCal.TDryBulOut</code> that corresponds to the saturation efficiency.
+</li>
+</ul>
 <p>
 Note that this model works correctly only when the air flows from
 <code>port_a</code> to <code>port_b</code>.

@@ -81,11 +81,11 @@ protected
     "Water vapor mass fraction at the inlet";
 equation
   v =(abs(m_flow)/rho_default)/padAre;
-  eta = min(1, max(0,
+  eta = if wetMod then min(1, max(0,
     Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.BaseClasses.Characteristics.saturationEfficiency(
       per=per.efficiency,
       v=v,
-      d=etaDer)));
+      d=etaDer))) else 0;
   TDryBulOut = TDryBulIn - eta*(TDryBulIn - TWetBulIn);
   TDryBulIn = XWIn.TDryBul;
   TWetBulIn = XWIn.TWetBul;
@@ -200,16 +200,36 @@ where <code>TDryBulIn</code> is the inlet air drybulb temperature and
 <code>TWetBulIn</code> is the inlet air wetbulb temperature.
 </p>
 <p>
-The humidity ratio difference between the inlet and outlet air is used to calculate
-the added mass of water vapor <code>mEvaWat_flow</code>, with the humidity ratios
-being determined from psychrometric relationships, while assuming the outlet air
-wetbulb temperature is the same as inlet air wetbulb temperature.
+The water vapor mass flow rate <code>mEvaWat_flow</code> that is added to the air is
+</p>
+<p align=\"center\" style=\"font-style:italic;\">
+mEvaWat_flow = (XOut - XIn)*m_flow
+</p>
+<p>
+where <code>XIn</code> and <code>XOut</code> are the water vapor mass fractions of the
+inlet and outlet air, per kilogram of total moist air, and <code>m_flow</code> is the
+mass flow rate of the total moist air at the inlet. The mass fractions are determined
+from psychrometric relationships, while assuming the outlet air wetbulb temperature
+is the same as the inlet air wetbulb temperature.
+</p>
+<p>
+This equation neglects the increase in the air mass flow rate due to the evaporated
+water. This is consistent with the default setting <code>simplify_mWat_flow = true</code> in
+<a href=\"modelica://Buildings.Fluid.MixingVolumes.MixingVolumeMoistAir\">
+Buildings.Fluid.MixingVolumes.MixingVolumeMoistAir</a>, to which
+<code>mEvaWat_flow</code> is connected, and hence the outlet air of the rigid media pad
+has the water vapor mass fraction <code>XOut</code>. An exact mass balance would yield
+<i>mEvaWat_flow = (XOut - XIn)/(1 - XOut)*m_flow</i>. Therefore,
+<code>mEvaWat_flow</code> is underestimated by the fraction <code>XOut</code>, which is
+typically <i>1%</i> to <i>2%</i>.
 </p>
 <p>
 The boolean input <code>wetMod</code> specifies whether the system operates
-in the wet mode. If <code>wetMod = true</code>, <code>mEvaWat_flow</code> is
-calculated as described above. If <code>wetMod = false</code>, no water
-evaporates and <code>mEvaWat_flow = 0</code>.
+in the wet mode. If <code>wetMod = true</code>, <code>eta</code>,
+<code>TDryBulOut</code> and <code>mEvaWat_flow</code> are calculated as described
+above. If <code>wetMod = false</code>, no water evaporates. Hence,
+<code>eta = 0</code>, <code>TDryBulOut = TDryBulIn</code> and
+<code>mEvaWat_flow = 0</code>.
 </p>
 <p>
 This block also enforces the saturation efficiency value <code>eta</code> to be

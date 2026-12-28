@@ -8,11 +8,6 @@ model WaterBasin "Water basin"
     "Make up water mass flow nominal";
   parameter Modelica.Units.SI.Pressure dpRecLoo_nominal
     "Nominal pressure drop of the recirculation loop";
-  /*  
-  final parameter Modelica.Units.SI.MassFlowRate mRecLoo_flow_nominal=if perRecPum.havePressureCurve
-       then perRecPum.V_flow_max*rhoRecWat_default else 2
-    "Recirculation loop water nominal mass flow rate for the pump group";
-  */
   parameter Modelica.Units.SI.MassFlowRate mRecLoo_flow_nominal
     "Recirculation loop water nominal mass flow rate for the pump group";
   parameter Real cycCon
@@ -154,12 +149,6 @@ model WaterBasin "Water basin"
     "Recirculation pump group total electrical power" annotation (Placement(
         transformation(extent={{100,-20},{140,20}}), iconTransformation(extent={
             {100,-20},{140,20}})));
-protected
-  parameter MediumRecWat.Density rhoRecWat_default=MediumRecWat.density(staRecWat_default)
-    "Density, used to compute fluid volume";
-  parameter MediumRecWat.ThermodynamicState staRecWat_default=
-     MediumRecWat.setState_pTX(T=MediumRecWat.T_default, p=MediumRecWat.p_default, X=MediumRecWat.X_default)
-    "Default medium state";
 equation
   connect(tan.ports[1],pumGro. port_a) annotation (Line(points={{-41.3333,-50},{
           -41.3333,-60},{-70,-60},{-70,-30}}, color={0,127,255}));
@@ -289,12 +278,15 @@ The water basin is represented by an open tank and consists of
 a recirculation loop and a make-up water control loop.
 This model is used in the rigid media pad with basin model
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin</a>.
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin</a>
+and in the air-to-air wet coil with basin model
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin</a>.
 </p>
 <h4>Water recirculation loop</h4>
 <p>
 Water is drawn from the bottom of the tank by a recirculation pump group
-<code>movGro</code>, which is parameterized by the performance data
+<code>pumGro</code>, which is parameterized by the performance data
 <code>perRecPum</code>. The boolean input <code>wetMod</code> switches
 between the wet and the dry mode: In the wet mode
 (<code>wetMod = true</code>), the pump circulates water at full speed, and its
@@ -304,9 +296,9 @@ In the dry mode (<code>wetMod = false</code>), the pump is off.
 The water flows back to the tank through
 a pressure drop element that models the pressure loss of the water
 distribution network. The nominal recirculation loop mass flow rate
-<code>mRecLoo_flow_nominal</code> is computed from the maximum volume
-flow rate of the pump performance data, converted using the
-default water density of <code>MediumRecWat</code>.
+<code>mRecLoo_flow_nominal</code> of the pump group is a user-specified
+parameter. Together with <code>dpRecLoo_nominal</code>, it defines the flow
+resistance of the recirculation loop.
 </p>
 <h4>Evaporation and blowdown</h4>
 <p>
@@ -325,8 +317,8 @@ where <code>cycCon</code> is the cycle of concentration, i.e., the
 ratio of dissolved solids in the recirculating water to that in the
 make-up water. With this formulation, the cycle of concentration of
 the recirculating water equals <code>cycCon</code> in steady state.
-Both the evaporated water and the blowdown water are removed at
-constant temperature by ideal mass flow sources.
+Both the evaporated water and the blowdown water are removed by ideal
+mass flow sources at the temperature of the water in the recirculation loop.
 </p>
 <h4>Make-up water control</h4>
 <p>

@@ -90,12 +90,15 @@ using a declaration such as:
 <pre>
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
-    per(T_a1_nominal=298.70,
+    dp1_nominal=6000,
+    perIndDryEvaCoo(
+      perDryCoiHex(
+        T_a1_nominal=298.70,
         T_a2_nominal=283.25,
         m1_flow_nominal=30.91,
         m2_flow_nominal=48.5,
         Q_flow_nominal=669000,
-        dp2_nominal=360));
+        dp2_nominal=360)));
 </pre>
 <p>
 The nominal parameters are used to compute the heat exchanger effectiveness

@@ -32,13 +32,22 @@ This record may be used to assign rigid media pad performance data using declara
 such as:
 </p>
 <pre>
-  Buildings.Fluid.Humidifiers.EvaporativeCoolers.Direct dirEvaCoo(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin padWitBas(
     redeclare package Medium = MediumA,
-    per(efficiency(v={0,v_nominal,2*v_nominal},
-                   eta={1.1*eta_nominal,eta_nominal,0.9*eta_nominal}),
-        dp_nominal=1*dp_nominal,
-        v_nominal=1*v_nominal,
-        n=1.8));
+    padAre=0.6,
+    perPad(
+      efficiency(v={0,2.5,5}, eta={0.89,0.8,0.72}),
+      dp_nominal=200,
+      v_nominal=5,
+      n=1.8),
+    basHei=0.5,
+    basBasAre=2,
+    mMakUpWat_flow_nominal=0.5,
+    mRecLoo_flow_nominal=1.261,
+    dpRecLoo_nominal=40000,
+    cycCon=4,
+    redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
+      perRecPum);
 </pre>
 <p>
 This record provides performance data for both the saturation efficiency and the

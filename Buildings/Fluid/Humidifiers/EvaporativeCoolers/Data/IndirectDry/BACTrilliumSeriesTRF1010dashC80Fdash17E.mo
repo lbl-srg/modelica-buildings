@@ -134,16 +134,10 @@ evaporative cooler using a declaration such as:
 <pre>
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
-    dat(padAre=14.74,
-        mRecLoo_flow_nominal=1.261
-        dpRecLoo_nominal=63200,
-        numFan=4,
-        numRecPum=2,
-        cycCon=3,
-        dpAirMis_nominal=20,
-        basBasAre=1.5,
-        basHei=0.5,
-        mMakUpWat_flow_nominal=0.5));
+    dp1_nominal=6000,
+    redeclare parameter
+      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.BACTrilliumSeriesTRF1010dashC80Fdash17E
+      perIndDryEvaCoo);
 </pre>
 <p>
 The record also contains replaceable data records for the finned dry coil heat

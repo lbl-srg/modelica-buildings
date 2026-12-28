@@ -89,7 +89,7 @@ the installed fan model.
 On the other hand, matching the full fan curve of the ebm-papst axial fans
 used on this unit to this fan power yields an approximate air-side pressure
 drop for miscellaneous evaporative cooler components of about
-<i>20 Pa</i> at the nominal air flow rate of <i>48.5 kg/s</i>.
+<i>50 Pa</i> at the nominal air flow rate of <i>48.5 kg/s</i>.
 This nominal air flow rate of <i>48.5 kg/s</i> comes from
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.VertivLiebertAFCR134aFreecoolingFH4dash065\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.VertivLiebertAFCR134aFreecoolingFH4dash065</a>.
@@ -134,16 +134,10 @@ evaporative cooler using a declaration such as:
 <pre>
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = Medium,
-    dat(padAre=26.97,
-        mRecLoo_flow_nominal=2.522
-        dpRecLoo_nominal=325000,
-        numFan=10,
-        numRecPum=2,
-        cycCon=7.5,
-        dpAirMis_nominal=50,
-        basBasAre=1.5,
-        basHei=0.5,
-        mMakUpWat_flow_nominal=0.5));
+    dp1_nominal=6000,
+    redeclare parameter
+      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.VertivLiebertAFCR134aFreecoolingFH4dash065
+      perIndDryEvaCoo);
 </pre>
 <p>
 The record also contains replaceable data records for the finned dry coil heat
