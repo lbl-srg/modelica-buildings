@@ -97,6 +97,20 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
     annotation (Placement(transformation(origin={70,-130}, extent={{-10,-10},{10,
             10}})));
 
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.WetCoilAirToAirCalculation wetCoiAirToAirCal6(
+    final configuration=configuration,
+    final use_Q_flow_nominal=false,
+    final VPri_flow_nominal=V_flow_nominal,
+    final VSec_flow_nominal=V_flow_nominal,
+    final eps_nominal=eps_nominal,
+    final maxEffWet=maxEffWet,
+    final effRedCof=effRedCof,
+    final phiSecOut=0.7,
+    final XPriIn=XPriIn_nominal)
+    "Calculation instance with increasingly humid secondary inlet air in wet mode"
+    annotation (Placement(transformation(origin={70,-170}, extent={{-10,-10},{10,
+            10}})));
+
 protected
   Modelica.Blocks.Sources.Constant TWetBulSupCon(k=TWetBulSup_nominal)
     "Constant wet bulb temperature signal"
@@ -229,6 +243,18 @@ equation
   connect(VSecLowCon.y, wetCoiAirToAirCal5.VSec_flow) annotation (Line(points={{-59,
           -140},{40,-140},{40,-138.333},{58.3333,-138.333}},
                                                          color={0,0,127}));
+  connect(wetModSig.y, wetCoiAirToAirCal6.wetMod) annotation (Line(points={{-19,90},
+          {-10,90},{-10,-165},{58.3333,-165}}, color={255,0,255}));
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal6.TDryBulPriIn) annotation (Line(points={{-59,30},
+          {-40,30},{-40,-161.6667},{58.3333,-161.6667}}, color={0,0,127}));
+  connect(TDryBulSupCon.y, wetCoiAirToAirCal6.TDryBulSecIn) annotation (Line(points={{-59,30},
+          {-40,30},{-40,-168.3333},{58.3333,-168.3333}}, color={0,0,127}));
+  connect(TWetBulSupRam.y, wetCoiAirToAirCal6.TWetBulSecIn) annotation (Line(points={{-59,-50},
+          {-44,-50},{-44,-171.6667},{58.3333,-171.6667}}, color={0,0,127}));
+  connect(V_flowCon.y, wetCoiAirToAirCal6.VPri_flow) annotation (Line(points={{-59,-10},
+          {-20,-10},{-20,-175},{58.3333,-175}}, color={0,0,127}));
+  connect(V_flowCon.y, wetCoiAirToAirCal6.VSec_flow) annotation (Line(points={{-59,-10},
+          {-20,-10},{-20,-178.3333},{58.3333,-178.3333}}, color={0,0,127}));
 
   when terminal() then
     assert(abs(wetCoiAirToAirCal3.eff - eps_nominal) < 1e-8,
@@ -241,6 +267,10 @@ equation
       "The dry-mode primary outlet temperature must not depend on the secondary wet-bulb temperature.");
     assert(abs(wetCoiAirToAirCal4.TDryBulSecOut - TDryBulSup_nominal) < 1e-8,
       "The dry-mode secondary outlet temperature must equal its inlet when both dry-bulb inlet temperatures are equal.");
+    assert(abs(wetCoiAirToAirCal6.mEvaWat_flow) < 1e-12,
+      "The evaporated-water flow must be zero when the secondary inlet air is too humid to reach phiSecOut.");
+    assert(abs(wetCoiAirToAirCal6.TDryBulSecOut - 297.329228) < 1e-4,
+      "Incorrect secondary outlet temperature when the secondary outlet humidity limit is active.");
   end when;
 
 initial equation
@@ -261,6 +291,10 @@ initial equation
     "Incorrect secondary outlet temperature at the nominal wet operating point with phiSecOut=0.95.");
   assert(abs(wetCoiAirToAirCal2.mEvaWat_flow - 0.004544833312323) < 1e-8,
     "Incorrect evaporated-water flow at the nominal wet operating point with phiSecOut=0.95.");
+  assert(abs(wetCoiAirToAirCal6.TDryBulSecOut - 294.529871) < 1e-4,
+    "Incorrect secondary outlet temperature at the nominal wet operating point with phiSecOut=0.7.");
+  assert(abs(wetCoiAirToAirCal6.mEvaWat_flow - 0.002973966770) < 1e-8,
+    "Incorrect evaporated-water flow at the nominal wet operating point with phiSecOut=0.7.");
 
   assert(abs(wetCoiAirToAirCal3.mEvaWat_flow) < 1e-12,
     "The evaporated-water flow must be zero in dry mode.");
@@ -287,7 +321,8 @@ The first two instances use <code>wetMod=true</code>, with
 <code>maxEffWet=0.8</code> and secondary outlet relative humidity parameters of
 <code>phiSecOut=1</code> and <code>phiSecOut=0.95</code>, respectively. The third
 and fourth instances use <code>wetMod=false</code>. The fifth instance operates in wet
-mode with negligible secondary airflow. All instances use <code>effRedCof=0.16</code>
+mode with negligible secondary airflow. The sixth instance uses <code>wetMod=true</code>
+and <code>phiSecOut=0.7</code>. All instances use <code>effRedCof=0.16</code>
 for their wet-mode calculation and the same dry-coil nominal data:
 <code>configuration=CrossFlowUnmixed</code>, nominal primary and secondary volume
 flow rates of <code>1 m3/s</code>, and <code>eps_nominal=0.65</code> with
@@ -301,7 +336,7 @@ calculations. The primary inlet water mass fraction is <code>XPriIn=0.01</code>,
 the spray-water temperature retains its default value of 293.15 K.
 </p>
 <p>
-This model considers five validation instances with:
+This model considers six validation instances with:
 </p>
 <ul>
 <li>
@@ -322,14 +357,19 @@ Negligible secondary-air volume flow rate, <code>VSec_flow=0.0005 m3/s</code>, b
 verify that <code>wetCoiAirToAirCal5.eff=0</code> and that
 <code>wetCoiAirToAirCal5.TDryBulPriOut=TDryBulSup_nominal</code>.
 </li>
+<li>
+Increasingly humid secondary inlet air. The wet-bulb temperature <code>TWetBulSecIn</code>
+increases while <code>TDryBulSecIn</code> is constant, until the inlet air is too humid
+to reach <code>phiSecOut=0.7</code> by evaporation.
+</li>
 </ul>
 <p>
-In each of the first four instances, only the input identified above varies with time;
+In each of the first four instances and in the sixth instance, only the input identified above varies with time;
 the other physical inputs and the operating-mode signal are held constant.
 </p>
 <p>
 Initialization assertions check the unchanged wet-mode outlet temperatures and evaporation
-flows at 100% and 95% relative humidity. In dry mode, they check zero evaporation,
+flows at 100%, 95% and 70% relative humidity. In dry mode, they check zero evaporation,
 <code>eff=eps_nominal</code> at nominal flow, and unchanged outlet temperatures when
 both inlet dry-bulb temperatures are equal. For the fifth instance, additional assertions
 check zero effectiveness, zero evaporation, and unchanged primary and secondary temperatures.
@@ -340,6 +380,9 @@ At the end of the simulation, assertions check that the third instance retains
 <code>TDryBulSecOut=301.4 K</code> when the secondary inlet reaches 311.15 K.
 The fourth instance must keep both outlet temperatures at 296.15 K despite its
 secondary wet-bulb temperature ramp, confirming that this signal does not affect dry heat transfer.
+The sixth instance must have zero evaporation and <code>TDryBulSecOut=297.33 K</code>,
+which confirms that the limit on the secondary outlet humidity prevents negative evaporation
+and that the energy balance remains satisfied.
 </p>
 <p>
 The plots generated by the validation scripts demonstrate the mode-specific dependencies:
@@ -363,15 +406,20 @@ In dry-mode plot 4, changing <code>TWetBulSecIn</code> has no effect because bot
 dry-bulb inlet temperatures and both flow rates are constant. Both outlet temperatures
 remain at <code>TDryBulSup_nominal</code>.
 </li>
+<li>
+In wet-mode plot 5, evaporation in the sixth instance decreases as <code>TWetBulSecIn</code>
+increases, and remains zero after about 49 s. Before this time, <code>TDryBulSecOut</code>
+increases. Afterwards, it decreases because the secondary air is only heated by the primary
+air, whose temperature drop becomes smaller.
+</li>
 </ul>
 </html>", revisions="<html>
 <ul>
 <li>
 December 22, 2026 by Weiping Huang:<br/>
-Added wet-mode, dry-mode and negligible secondary airflow instances, with assertions
-for effectiveness, outlet temperatures and evaporated water flow. Updated the
-parameters for the revised calculation block, renamed <code>floRat</code> to
-<code>effRedCof</code>, and updated the documentation.
+Added wet-mode, dry-mode, negligible secondary airflow and humid secondary inlet
+instances, with assertions for effectiveness, outlet temperatures and evaporated water
+flow. Renamed <code>floRat</code> to <code>effRedCof</code>, and updated the documentation.
 </li>
 <li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>
@@ -385,6 +433,6 @@ experiment(
       Tolerance=1e-6),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoils/BaseClasses/Validation/WetCoilAirToAirCalculation.mos"
         "Simulate and plot"),
-    Diagram(coordinateSystem(extent={{-100,-180},{100,120}})),
+    Diagram(coordinateSystem(extent={{-100,-200},{100,120}})),
     Icon(coordinateSystem(extent={{-100,-100},{100,100}})));
 end WetCoilAirToAirCalculation;

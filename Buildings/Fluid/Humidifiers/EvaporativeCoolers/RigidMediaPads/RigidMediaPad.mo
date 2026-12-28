@@ -8,8 +8,6 @@ partial model RigidMediaPad
     final dp_nominal=perPad.dp_nominal,
     final n=perPad.n);
 
-  //final parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=per.v_nominal*padAre*Medium.dStp
-  //  "Mass flow nominal";
   parameter Modelica.Units.SI.Area padAre
     "Area of the rigid media pad";
   replaceable parameter

@@ -51,7 +51,7 @@ block DryCoilAirToAirCalculation
   Real eff(min=0, max=1, unit="1") "Actual heat exchanger effectiveness";
   Modelica.Units.SI.ThermalConductance UA "Actual overall heat exchanger conductance";
   Modelica.Units.SI.HeatFlowRate Q_flow
-    "Heat transfer rate from the hotter to the colder air stream";
+    "Heat flow rate (positive from primary to secondary air)";
   Modelica.Units.SI.ThermalConductance CPri "Primary heat capacity flow rate";
   Modelica.Units.SI.ThermalConductance CSec "Secondary heat capacity flow rate";
   Modelica.Units.SI.ThermalConductance CMin "Minimum heat capacity flow rate";
@@ -184,101 +184,108 @@ equation
     Documentation(info="<html>
 <p>
 Block that calculates the primary- and secondary-air outlet dry-bulb temperatures of a
-dry air-to-air heat exchanger using the effectiveness-NTU method.
+dry air-to-air heat exchanger using the effectiveness-NTU method. The block
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.WetCoilAirToAirCalculation\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.WetCoilAirToAirCalculation</a>
+uses it if <code>wetMod=false</code>.
 </p>
 <h4>Nominal performance</h4>
 <p>
-If <code>use_Q_flow_nominal=true</code>, the user specifies the nominal heat transfer rate
-and the two nominal inlet temperatures. A positive <code>Q_flow_nominal</code>
-denotes heat transfer from primary to secondary air. The nominal outlet temperatures,
-the nominal effectiveness
+The nominal performance can be specified in two ways:
 </p>
-<p align=\"center\" style=\"font-style:italic;\">
-&epsilon;<sub>0</sub> = |Q&#775;<sub>0</sub>/[(T<sub>a1,0</sub> -
-T<sub>a2,0</sub>) C<sub>min,0</sub>]|
-</p>
+<ul>
+<li>
+If <code>use_Q_flow_nominal=true</code>, specify the nominal heat flow rate
+<code>Q_flow_nominal</code>, which is positive from primary to secondary air, and the
+nominal inlet temperatures <code>T_a1_nominal</code> and <code>T_a2_nominal</code>.
+The block then calculates the nominal effectiveness.
+</li>
+<li>
+If <code>use_Q_flow_nominal=false</code>, specify the nominal effectiveness
+<code>eps_nominal</code>.
+</li>
+</ul>
 <p>
-and from it the nominal NTU and UA value are then computed during initialization,
-following the approach of
+The nominal conductance <i>UA<sub>0</sub></i> follows from the nominal effectiveness, the nominal
+volume flow rates and the heat exchanger configuration, as in
 <a href=\"modelica://Buildings.Fluid.HeatExchangers.BaseClasses.PartialEffectivenessNTU\">
-Buildings.Fluid.HeatExchangers.BaseClasses.PartialEffectivenessNTU</a>, which declares
-these parameters with <code>fixed=use_Q_flow_nominal</code>, <code>fixed=not use_Q_flow_nominal</code>
-or <code>fixed=false</code> and solves them in the <code>initial equation</code> section.
-This ensures that <code>eps_nominal</code> and <code>NTU_nominal</code> are always
-consistent with the specified nominal heat transfer rate and temperatures.
-</p>
-<p>
-If <code>use_Q_flow_nominal=false</code>, <code>eps_nominal</code> is specified directly.
-In this case, <code>Q_flow_nominal</code> is set to zero and the nominal inlet and outlet
-temperatures are set to <code>Buildings.Media.Air.T_default</code>.
-The nominal NTU is calculated with
-<a href=\"modelica://Buildings.Fluid.HeatExchangers.BaseClasses.ntu_epsilonZ\">
-Buildings.Fluid.HeatExchangers.BaseClasses.ntu_epsilonZ</a>, and
-<code>UA_nominal=NTU_nominal*CMin_flow_nominal</code>. The nominal and instantaneous
-capacity flow rates are <i>C<sub>i</sub>=&rho;<sub>air</sub>|V&#775;<sub>i</sub>|
-c<sub>p,air</sub></i>, using <code>Buildings.Media.Air.dStp</code> and dry-air specific heat
-capacity. <code>Z_nominal=CMin_flow_nominal/CMax_flow_nominal</code>.
-</p>
-<p>
+Buildings.Fluid.HeatExchangers.BaseClasses.PartialEffectivenessNTU</a>.
 All configurations in
 <a href=\"modelica://Buildings.Fluid.Types.HeatExchangerConfiguration\">
-Buildings.Fluid.Types.HeatExchangerConfiguration</a> are supported except
-<code>ConstantTemperaturePhaseChange</code>. Mixed/unmixed cross-flow regimes are selected
-from the nominal capacity flow rates. Absolute flow rates are used, and the flow regime
-does not change during a simulation. Both nominal volume flow rates and the nominal
-performance must be physically consistent; assertions check these requirements.
+Buildings.Fluid.Types.HeatExchangerConfiguration</a>
+are supported except <code>ConstantTemperaturePhaseChange</code>.
 </p>
-<h4>Off-design conductance and heat transfer</h4>
+<h4>Off-design performance</h4>
 <p>
-Equal nominal primary and secondary air-side conductances are assumed. With negligible
-wall and fouling resistances, <code>hAPri_nominal=hASec_nominal=2*UA_nominal</code>.
-The actual conductances vary with the absolute volume flow ratios raised to the exposed
-exponents <code>nPri</code> and <code>nSec</code>, both of which default to 0.8:
+The conductance varies with the air flow rates as
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
 UA = [1/(2 UA<sub>0</sub> f<sub>Pri</sub><sup>nPri</sup>) +
-1/(2 UA<sub>0</sub> f<sub>Sec</sub><sup>nSec</sup>)]<sup>-1</sup>
+1/(2 UA<sub>0</sub> f<sub>Sec</sub><sup>nSec</sup>)]<sup>-1</sup>,
 </p>
 <p>
-The power laws are regularized below 10% of nominal flow. The equal-conductance assumption
-is a modeling approximation, not a universal property of air-to-air heat exchangers.
-For substantially different surface areas, fin geometries or thermal resistances, the
-model should be calibrated or replaced by a more detailed component model. Constant air
-properties, sensible heat transfer only, no condensation or evaporation, and no leakage
-are assumed.
-</p>
-<p>
-The instantaneous effectiveness is computed with
+where <i>f<sub>Pri</sub></i> and <i>f<sub>Sec</sub></i> are the ratios of actual to nominal
+volume flow rate, and <code>nPri</code> and <code>nSec</code> are the exponents for the
+convective heat transfer. The function
 <a href=\"modelica://Buildings.Fluid.HeatExchangers.BaseClasses.epsilon_C\">
-Buildings.Fluid.HeatExchangers.BaseClasses.epsilon_C</a>. Heat transfer and temperatures
-are then calculated as
+Buildings.Fluid.HeatExchangers.BaseClasses.epsilon_C</a>
+calculates the effectiveness <i>&epsilon;</i>. The heat flow rate and the outlet temperatures are
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-Q&#775; = &epsilon; min(C<sub>Pri</sub>, C<sub>Sec</sub>)
-(T<sub>hot,in</sub> - T<sub>cold,in</sub>)<br/>
-T<sub>hot,out</sub> = T<sub>hot,in</sub> - Q&#775;/C<sub>hot</sub><br/>
-T<sub>cold,out</sub> = T<sub>cold,in</sub> + Q&#775;/C<sub>cold</sub>
+Q&#775; = &epsilon; min(C<sub>Pri</sub>, C<sub>Sec</sub>) (T<sub>Pri,in</sub> - T<sub>Sec,in</sub>)<br/>
+T<sub>Pri,out</sub> = T<sub>Pri,in</sub> - Q&#775;/C<sub>Pri</sub><br/>
+T<sub>Sec,out</sub> = T<sub>Sec,in</sub> + Q&#775;/C<sub>Sec</sub>,
 </p>
 <p>
-Either inlet stream can be hotter. At negligible flow the effectiveness is regularized
-to zero and the outlet temperatures equal their respective inlet temperatures.
-To avoid a division by zero, the capacity flow rates in the denominators of the outlet
-temperature equations are bounded from below, using a once continuously differentiable
-function, at <code>delta=0.1%</code> of their nominal values. This only affects the
-results if a flow rate is below <i>0.125%</i> of its nominal value, and it does not
-trigger state events.
-<code>eff</code>, <code>UA</code> and <code>Q_flow</code> are public diagnostic variables;
-there is no effectiveness input connector.
+where <i>C<sub>Pri</sub></i> and <i>C<sub>Sec</sub></i> are the heat capacity flow rates.
+<i>Q&#775;</i> is negative if the secondary inlet air is warmer than the primary inlet air.
 </p>
+<h4>Assumptions and limitations</h4>
+<ul>
+<li>
+The primary and secondary air-side conductances are equal at the nominal condition, and the wall
+and fouling resistances are negligible. Hence, each nominal conductance is <i>2 UA<sub>0</sub></i>.
+If the two sides differ substantially, for example in surface area or fin geometry, calibrate
+the block or use a more detailed model.
+</li>
+<li>
+The default exponents <code>nPri=nSec=0.8</code> are from Wetter (1999), who uses this value for
+finned water-air coils. Adjust them if data for the actual coil are available.
+</li>
+<li>
+The air density and the specific heat capacity are constant, using the values for dry air for
+the latter. Only sensible heat transfer is modeled, without condensation, evaporation or leakage.
+</li>
+<li>
+The flow regime is determined from the nominal flow rates and does not change during the
+simulation. The direction of the air flow has no effect.
+</li>
+<li>
+At negligible flow, the equations are regularized to avoid a division by zero. The effectiveness
+approaches zero, and the outlet temperatures approach the inlet temperatures.
+</li>
+</ul>
+<h4>References</h4>
+<ul>
+<li>
+Wetter Michael,
+<a href=\\\"http://www.osti.gov/energycitations/product.biblio.jsp?osti_id=7353\\\">
+Simulation model finned water-air-coil without condensation</a>,
+LBNL-42355,
+Lawrence Berkeley National Laboratory,
+Berkeley, CA, 1999.
+</li>
+</ul>
 </html>", revisions="<html>
 <ul>
 <li>
 December 23, 2026, by Weiping Huang:<br/>
-Replaced the <code>if-then-else</code> switch for negligible flow with regularized
-capacity flow rates to avoid a division by zero when using the Cvode solver.
+Regularized the capacity flow rates to avoid a division by zero at negligible flow when
+using the CVode solver. Revised the documentation and added the source of the default
+exponents.
 </li>
 <li>
-December 21, 2026 by Weiping Huang:<br/>
+December 21, 2026, by Weiping Huang:<br/>
 First implementation.
 </li>
 </ul>

@@ -180,7 +180,7 @@ equation
       max(maxEffWet - effRedCof*abs(VPri_flow)/abs(VSec_flow), 0))
     else dryCoiAirToAirCal.eff;
   TDryBulPriOut = if wetMod then
-    TDryBulPriIn - eff*(TDryBulSecIn - TWetBulSecIn)
+    TDryBulPriIn - eff*(TDryBulPriIn - TWetBulSecIn)
     else dryCoiAirToAirCal.TDryBulPriOut;
 
   mPri_flow = rhoAir*abs(VPri_flow);
@@ -208,11 +208,12 @@ equation
   hWatSpray = Buildings.Utilities.Psychrometrics.Constants.cpWatLiq
     *(TWatSpray - Buildings.Utilities.Psychrometrics.Constants.T_ref);
 
+  // The secondary air cannot leave drier than it enters.
   XSecOut = if not wetMod or abs(VSec_flow) <= 0.001 then XSecIn
-    else Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi(
+    else max(XSecIn, Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi(
       pSat=Buildings.Utilities.Psychrometrics.Functions.saturationPressure(TDryBulSecOut),
       p=pAir,
-      phi=phiSecOut);
+      phi=phiSecOut));
   mEvaWat_flow = if not wetMod or abs(VSec_flow) <= 0.001 then 0
     else mSec_flow*(XSecOut - XSecIn)/(1 - XSecOut);
   mSecOut_flow = mSec_flow + mEvaWat_flow;
@@ -227,200 +228,91 @@ equation
     TDryBulSecOut = dryCoiAirToAirCal.TDryBulSecOut;
   end if;
 
-  assert(noEvent(mEvaWat_flow >= -1e-12),
-    "Negative evaporation was calculated in " + getInstanceName()
-    + ". Check the inlet conditions, phiSecOut and heat-transfer assumptions.",
-    AssertionLevel.warning);
-
 annotation (defaultComponentName="wetCoiAirToAirCal",
   Documentation(info="<html>
 <p>
-Block that calculates the primary- and secondary-air outlet dry-bulb temperatures
-and the liquid-water mass flow rate evaporated into the secondary air of an indirect
-wet-coil evaporative cooler. The primary-air calculation is based on the indirect wet
-evaporative cooler model in the EnergyPlus 23.1 Engineering Reference. The secondary
-and evaporation calculations use the additional balances documented below.
+Block that calculates the primary- and secondary-air outlet dry-bulb temperatures and the
+evaporated water flow rate of an indirect evaporative cooler with a wet coil. The input
+<code>wetMod</code> selects between the dry-mode and wet-mode calculations below.
 </p>
+<h4>Dry mode</h4>
 <p>
-The Boolean input <code>wetMod</code> selects the calculation method. In wet mode,
-the empirical effectiveness correlation and the coupled secondary moisture and energy
-balances below are used. In dry mode, an instance of
+If <code>wetMod=false</code>, the block
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.DryCoilAirToAirCalculation\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.DryCoilAirToAirCalculation</a>
-calculates the effectiveness and both outlet dry-bulb temperatures using the
-effectiveness-NTU method.
+calculates the effectiveness and both outlet temperatures with the effectiveness-NTU method.
+See its documentation for the equations, the nominal performance parameters and the
+treatment of negligible flow. No water evaporates, and hence <code>mEvaWat_flow=0</code>.
 </p>
-<h4>Wet-mode empirical effectiveness</h4>
+<h4>Wet mode: effectiveness and primary outlet temperature</h4>
 <p>
-When <code>wetMod=true</code>, the effectiveness of the heat exchanger
-<code>eff</code> is calculated using
+If <code>wetMod=true</code>, the effectiveness and the primary outlet temperature are
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-eff = if abs(VSec_flow) &lt;= 0.001 then 0
-      else max(maxEffWet - effRedCof*abs(VPri_flow)/abs(VSec_flow), 0)
+eff = max(maxEffWet - effRedCof*abs(VPri_flow)/abs(VSec_flow), 0)<br/>
+TDryBulPriOut = TDryBulPriIn - eff*(TDryBulPriIn - TWetBulSecIn)
 </p>
 <p>
-where <code>VPri_flow</code> and <code>VSec_flow</code> are the volume flow
-rates of the primary and secondary air, respectively. The public parameter
-<code>maxEffWet</code> has a default value of 0.8, and the effectiveness-reduction
-coefficient <code>effRedCof</code> has a default value of 0.16. These empirical
-quantities apply only to wet operation and should be calibrated for the specific equipment.
+The coefficients <code>maxEffWet</code> and <code>effRedCof</code> are empirical and should be
+calibrated for the specific equipment. If <code>abs(VSec_flow) &lt;= 0.001 m3/s</code>,
+the effectiveness and the evaporation are set to zero, and both outlet temperatures equal
+their inlet temperatures.
 </p>
 <p>
-If <code>abs(VSec_flow) &lt;= 0.001 m3/s</code> in wet mode, the effectiveness is zero,
-which avoids division by zero and represents disabled heat transfer due to negligible
-secondary airflow. Consequently, <code>TDryBulPriOut=TDryBulPriIn</code>. For larger
-secondary flows, the empirical effectiveness correlation above is used.
+The effectiveness correlation is from the EnergyPlus 23.1 Engineering Reference. If
+<code>TDryBulPriIn</code> is below <code>TWetBulSecIn</code>, the primary air is heated.
 </p>
+<h4>Wet mode: secondary outlet state and evaporation</h4>
 <p>
-In wet mode, the primary outlet dry-bulb temperature is calculated using
+The secondary outlet state follows from the heat <code>QPri_flow</code> released by the
+primary air and the water and energy balances, which are solved simultaneously:
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-TDryBulPriOut = TDryBulPriIn - eff*(TDryBulSecIn - TWetBulSecIn)
+XSecOut = max(XSecIn, X(TDryBulSecOut, phiSecOut))<br/>
+mEvaWat_flow = mSec_flow*(XSecOut - XSecIn)/(1 - XSecOut)<br/>
+(mSec_flow + mEvaWat_flow)*hSecOut = mSec_flow*hSecIn + QPri_flow + mEvaWat_flow*hWatSpray
 </p>
 <p>
-where <code>TDryBulPriIn</code> is the primary inlet dry-bulb temperature,
-<code>TDryBulSecIn</code> is the secondary inlet dry-bulb temperature, and
-<code>TWetBulSecIn</code> is the secondary inlet wet-bulb temperature.
-</p>
-<h4>Total-air basis and primary-side heat transfer</h4>
-<p>
-All water mass fractions <code>X</code> are per kilogram of total moist air, and all
-moist-air enthalpies are per kilogram of total moist air on the
-<a href=\"modelica://Buildings.Media.Air\">Buildings.Media.Air</a> reference basis.
-For water mass fraction <code>X</code>, the enthalpy is
-</p>
-<p align=\"center\" style=\"font-style:italic;\">
-h = (T - T_ref)*((1 - X)*cpAir + X*cpSte) + X*h_fg
+where <code>X(TDryBulSecOut, phiSecOut)</code> is the water mass fraction at the outlet
+temperature and the relative humidity <code>phiSecOut</code>, and <code>hWatSpray</code> is the
+enthalpy of liquid water at <code>TWatSpray</code>. Water mass fractions and enthalpies are per
+kilogram of total moist air. The denominator <code>1 - XSecOut</code> is therefore needed
+to conserve dry air.
 </p>
 <p>
-The primary-air humidity does not change. In wet mode, the heat transferred to the
-secondary side is calculated directly from the primary moist-air heat capacity and
-temperature drop:
-</p>
-<p align=\"center\" style=\"font-style:italic;\">
-QPri_flow = rhoAir*abs(VPri_flow)
-  *((1 - XPriIn)*cpAir + XPriIn*cpSte)*(TDryBulPriIn - TDryBulPriOut)
+<b>The parameter <code>phiSecOut</code> is a modeling assumption.</b> It is not derived from a
+rigorous heat transfer, mass transfer or psychrometric analysis. The default value of
+<i>1</i> assumes that the secondary air leaves saturated. The secondary outlet temperature
+and the evaporated water flow rate depend on this assumption, whereas the primary outlet
+temperature does not.
 </p>
 <p>
-The public parameter <code>XPriIn</code> specifies the primary inlet water mass
-fraction used to calculate its moist-air heat capacity. It defaults to 0.01 and is
-constant during a simulation.
+Because spray water cannot dehumidify the secondary air, <code>XSecOut</code> is not allowed to
+fall below <code>XSecIn</code>. This limit applies if the secondary inlet air is too humid
+to reach <code>phiSecOut</code> by evaporation. The evaporation is then zero, the outlet
+relative humidity differs from <code>phiSecOut</code>, and the energy balance still
+determines <code>TDryBulSecOut</code>.
 </p>
-<h4>Derived secondary quantities and flow assumptions</h4>
-<p>
-Both mass flow rates are calculated internally from the absolute volume flow rates using
-<code>m = rhoAir*abs(V)</code>, where <code>rhoAir=1.2 kg/m3</code> is
-<code>Buildings.Media.Air.dStp</code>. No mass-flow inputs are required. The secondary
-inlet water mass fraction <code>XSecIn</code> is calculated from
-<code>TDryBulSecIn</code> and <code>TWetBulSecIn</code> using
-<a href=\"modelica://Buildings.Utilities.Psychrometrics.Xw_TDryBulTWetBul\">
-Buildings.Utilities.Psychrometrics.Xw_TDryBulTWetBul</a> at the fixed absolute pressure
-<code>pAir=101325 Pa</code>. That pressure is also used for the secondary outlet
-humidity calculation.
-</p>
-<h4>Dry operation and effectiveness-NTU calculation</h4>
-<p>
-When <code>wetMod=false</code>, the inputs <code>TDryBulPriIn</code>,
-<code>TDryBulSecIn</code>, <code>VPri_flow</code>, and <code>VSec_flow</code>
-are connected to the identically named inputs of <code>dryCoiAirToAirCal</code>.
-The public <code>eff</code>, <code>TDryBulPriOut</code>, and
-<code>TDryBulSecOut</code> then take their values directly from that block.
-Consequently, dry operation does not use <code>maxEffWet</code>,
-<code>effRedCof</code>, or <code>TWetBulSecIn</code> in its heat-transfer calculation.
-</p>
-<p>
-The parameters <code>configuration</code>, <code>VPri_flow_nominal</code>,
-<code>VSec_flow_nominal</code>, <code>nPri</code>, and <code>nSec</code> are forwarded
-to the dry block. If <code>use_Q_flow_nominal=true</code>, nominal performance is specified
-by <code>Q_flow_nominal</code>, <code>T_a1_nominal</code>, and
-<code>T_a2_nominal</code>. Otherwise, it is specified directly by
-<code>eps_nominal</code>. The nominal dry effectiveness is not treated as a maximum;
-the dry block determines off-design effectiveness from its UA and capacity-flow relations.
-See the dry block documentation for its equations, supported heat-exchanger configurations,
-and negligible-flow regularization.
-</p>
-<p>
-In dry mode, <code>mEvaWat_flow=0</code> and <code>XSecOut=XSecIn</code>.
-The wet-mode secondary energy and outlet-humidity balance is bypassed because
-<code>TDryBulSecOut</code> is supplied by the dry block.
-</p>
-<h4>Wet operation and water evaporation</h4>
-<p>
-When <code>wetMod=true</code>, the parameter <code>phiSecOut</code> specifies the
-secondary outlet relative humidity. Its default value is 1 (100%), but it can be set
-below 1 when the outlet is not saturated. The secondary outlet water mass fraction is
-calculated using
-<a href=\"modelica://Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi\">
-Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi</a> from
-<code>TDryBulSecOut</code>, <code>pAir</code>, and <code>phiSecOut</code>.
-</p>
-<p>
-The outlet total moist-air flow and evaporated liquid-water flow are
-</p>
-<p align=\"center\" style=\"font-style:italic;\">
-mSecOut_flow = mSec_flow + mEvaWat_flow<br/>
-mEvaWat_flow = mSec_flow*(XSecOut - XSecIn)/(1 - XSecOut)
-</p>
-<p>
-The last equation conserves dry air and is required because the inlet mass flow is
-specified per kilogram of total moist air, not per kilogram of dry air. The coupled
-secondary energy balance is
-</p>
-<p align=\"center\" style=\"font-style:italic;\">
-mSecOut_flow*hSecOut = mSec_flow*hSecIn + QPri_flow + mEvaWat_flow*hWatSpray
-</p>
-<p>
-where
-</p>
-<p align=\"center\" style=\"font-style:italic;\">
-hWatSpray = cpWatLiq*(TWatSpray - T_ref)
-</p>
-<p>
-The parameter <code>TWatSpray</code> is the liquid spray-water temperature and defaults
-to 293.15 K (20 degC). This makes the spray-water enthalpy contribution explicit while
-avoiding a total spray-water-flow calculation. Unevaporated spray water is assumed to
-make no net enthalpy contribution to the control volume. Coil and water-film heat storage,
-fan and pump heat, casing heat loss, drift, blowdown, and makeup-water consumption are
-not modeled.
-</p>
-<p>
-The wet outlet humidity relation and the energy balance are solved simultaneously for
-<code>TDryBulSecOut</code> and <code>XSecOut</code>. A negative evaporation result
-indicates incompatible input conditions or modeling assumptions; it is not clipped to
-zero because doing so would violate the mass and energy balances.
-</p>
-<h4>Secondary zero-flow policy and result scope</h4>
-<p>
-If <code>abs(VSec_flow) &lt;= 0.001 m3/s</code> in wet mode, the effectiveness and
-evaporated-water flow are zero, <code>TDryBulSecOut=TDryBulSecIn</code>, and the
-primary outlet temperature equals its inlet. The nonlinear wet-mode relation and the
-division by secondary volume flow are bypassed in this branch. In dry mode, the
-negligible-flow policy of <code>dryCoiAirToAirCal</code> applies instead.
-</p>
-<p>
-The outputs are calculations only. They do not calculate the total spray-water flow,
-makeup-water consumption, or change a downstream secondary fluid state. Any component
-that enforces these conditions on its secondary stream must do so separately.
-</p>
-<p>
-For unchanged values of the other inputs in wet mode, the empirical equations have the
-following trends:
-</p>
+<h4>Wet mode: other assumptions</h4>
 <ul>
 <li>
-Increasing primary flow increases <code>VPri_flow/VSec_flow</code>, reduces
-<code>eff</code>, and reduces the primary-air temperature drop.
+Mass flow rates are calculated with a constant air density of <i>1.2</i> kg/m<sup>3</sup>, and
+humidities with a constant pressure of <i>101325</i> Pa.
 </li>
 <li>
-Increasing secondary flow reduces <code>VPri_flow/VSec_flow</code>, increases
-<code>eff</code>, and increases the primary-air temperature drop.
+The primary-air humidity <code>XPriIn</code> is constant. Condensation of water vapor
+from the primary air is not modeled.
 </li>
 <li>
-A larger secondary wet-bulb depression
-<code>TDryBulSecIn - TWetBulSecIn</code> produces more cooling for the same effectiveness.
+Spray water that does not evaporate has no net effect on the energy balance. Heat storage,
+fan and pump heat, and heat loss to the ambient are neglected.
 </li>
 </ul>
+<h4>Limitations</h4>
+<p>
+The block does not calculate the total spray, drift, blowdown or makeup water flow rates, and
+it does not impose the secondary outlet state on a fluid stream.
+</p>
 <h4>References</h4>
 <p>
 <a href=\"https://bigladdersoftware.com/epx/docs/23-1/engineering-reference/evaporative-coolers.html\">
@@ -430,10 +322,10 @@ EnergyPlus 23.1 Engineering Reference</a>, July 26, 2026.
 <ul>
 <li>
 December 22, 2026 by Weiping Huang:<br/>
-Added the wet-mode input <code>wetMod</code>, the dry-mode calculation with
-<code>DryCoilAirToAirCalculation</code>, secondary-side energy and water balances,
-and zero secondary flow handling. Simplified the inputs, renamed <code>floRat</code>
-to <code>effRedCof</code>, and updated the documentation.
+Added wet-mode input <code>wetMod</code>, dry-mode calculation, secondary-side balances,
+zero-flow handling and secondary outlet humidity limit. Renamed <code>floRat</code> to
+<code>effRedCof</code>. Corrected wet-mode primary outlet temperature for different
+inlet temperatures.
 </li>
 <li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>

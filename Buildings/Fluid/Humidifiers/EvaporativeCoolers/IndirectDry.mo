@@ -1,6 +1,5 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers;
 model IndirectDry "Indirect dry evaporative cooler"
-  //extends Buildings.Fluid.Interfaces.PartialFourPortParallel;
 
   replaceable package Medium =
     Modelica.Media.Interfaces.PartialMedium
@@ -20,47 +19,10 @@ model IndirectDry "Indirect dry evaporative cooler"
       choice(redeclare package Medium = Buildings.Media.Air "Moist air")));
   parameter Modelica.Units.SI.Pressure dp1_nominal
     "Nominal heat exchanger pressure drop of medium flow to be cooled";
-  /*
-  parameter Modelica.Units.SI.Pressure dpAirMis_nominal
-    "Nominal pressure drop of miscellaneous system components";
-  parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal
-    "Nominal heat exchanger mass flow rate of medium to be cooled";
-  parameter Modelica.Units.SI.Pressure dpRecLoo_nominal
-    "Nominal pressure drop of the recirculation loop";
-  final parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=if perIndDryEvaCoo.perFan.havePressureCurve
-       then perIndDryEvaCoo.perFan.V_flow_max*MediumA.dStp*perIndDryEvaCoo.numFan else 30
-    "Nominal mass flow rate of secondary air, taken from the maximum defined flow rate from the fan performance record";
-  parameter Modelica.Units.SI.Area padAre
-    "Area of the rigid media pad";
-  parameter Modelica.Units.SI.Height basHei "Basin height";
-  parameter Modelica.Units.SI.Area basBasAre "Basin base area";
-  parameter Real cycCon
-    "Cycle of concentration for blowdown";
-  parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal
-    "Make up water mass flow nominal";
-  */
   parameter Modelica.Units.SI.Height levTar(min=0, max=perIndDryEvaCoo.basHei)=0.5*perIndDryEvaCoo.basHei
     "Target water level in the water basin";
   replaceable package MediumRecWat =
     Buildings.Media.Water "Recirculation water medium";
-  /*
-  replaceable parameter Buildings.Fluid.Movers.Data.Generic perFan
-    constrainedby Buildings.Fluid.Movers.Data.Generic
-    annotation (choicesAllMatching=true,
-      Placement(transformation(extent={{0,40},{20,60}})));
-  replaceable parameter Buildings.Fluid.Movers.Data.Generic perRecPum
-    constrainedby 
-    Buildings.Fluid.Movers.Data.Generic
-    "Performance record for the recirculation pump"
-    annotation (choicesAllMatching=true,
-      Placement(transformation(extent={{-80,40},{-60,60}})));
-  replaceable parameter 
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic perPad
-    constrainedby 
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic
-    "Record with performance data for rigid media pads" annotation (
-      choicesAllMatching=true, Placement(transformation(extent={{-40,40},{-20,60}})));
-  */
   replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic perIndDryEvaCoo
     constrainedby
     Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic

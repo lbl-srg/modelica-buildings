@@ -5,12 +5,6 @@ partial model WetCoilAirToAir "Air-to-air wet coil"
     redeclare final package Medium2 = Buildings.Media.Air
     );
 
-  /*
-  redeclare final package Medium1 = Buildings.Media.Air
-    "Primary air stream to be cooled";
-  redeclare final package Medium2 = Buildings.Media.Air
-    "Secondary air stream to which heat is rejected to outdoor air";
-  */
   parameter Modelica.Units.SI.PressureDifference dp1_nominal
     "Pressure drop at nominal mass flow rate of medium being cooled";
   parameter Modelica.Units.SI.PressureDifference dp2_nominal
