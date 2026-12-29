@@ -107,7 +107,7 @@ equation
 
   annotation (defaultComponentName="rigMedPadCal",
     Icon(graphics={
-        Text(extent={{-152,124},{148,84}}, textString="%name", textColor={0,0,255}),
+        Text(extent={{-100,140},{100,100}},textString="%name", textColor={0,0,255}),
         Rectangle(
           extent={{-100,100},{100,-100}},
           lineColor={0,0,0},

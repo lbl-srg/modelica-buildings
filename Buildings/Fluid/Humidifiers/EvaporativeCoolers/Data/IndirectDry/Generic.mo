@@ -23,6 +23,8 @@ record Generic
     "Basin base area";
   parameter Modelica.Units.SI.Height basHei=0.5
     "Basin height";
+  parameter Modelica.Units.SI.Height levTar(min=0, max=basHei)=0.5*basHei
+    "Target water level in the water basin";
   parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal=0.5
     "Make up water mass flow nominal";
   replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.BACTrilliumSeriesTRF1010dashC80Fdash17E perDryCoiHex
@@ -46,6 +48,13 @@ record Generic
     defaultComponentName="perIndDryEvaCoo",
     Documentation(revisions="<html>
 <ul>
+<li>
+December 29, 2026, by Weiping Huang:<br/>
+Added the target basin water level <code>levTar</code>, which was previously a
+parameter of
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry</a>.
+</li>
 <li>
 December 15, 2026, by Weiping Huang:<br/>
 First implementation.
@@ -76,6 +85,7 @@ evaporative cooler using a declaration such as:
       dpAirMis_nominal=20,
       basBasAre=1.5,
       basHei=0.5,
+      levTar=0.25,
       mMakUpWat_flow_nominal=0.5));
 </pre>
 <p>

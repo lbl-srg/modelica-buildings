@@ -5,10 +5,6 @@ model IndirectDry
 
   replaceable package MediumW = Buildings.Media.Water
     "Medium Water";
-  /*
-  parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal= 0.5
-    "Primary water nominal mass flow rate";
-  */
   parameter Modelica.Units.SI.Temperature TSwi=308.15
     "Switch temperature for switching tower pump on";
   parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic perIndDryEvaCoo
@@ -102,7 +98,7 @@ model IndirectDry
 
 equation
   connect(wetMod.y, indDryEvaCoo.wetMod)
-    annotation (Line(points={{-118,-10},{-100,-10},{-100,16},{-22,16}},
+    annotation (Line(points={{-118,-10},{-80,-10},{-80,16},{-22,16}},
       color={255,0,255}));
   connect(pum.port_b, TEnt.port_a)
     annotation (Line(points={{-120,30},{-100,30}}, color={0,127,255}));

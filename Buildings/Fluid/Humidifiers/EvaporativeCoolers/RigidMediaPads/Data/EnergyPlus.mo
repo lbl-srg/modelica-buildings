@@ -39,7 +39,7 @@ velocity <i>v</i> through the pad is as follows:
 </p>
 <p>
 However, the author of this data record believes that while curve fitting is an
-adequete method to describe the relationship between <i>&eta;</i> and <i>v</i>,
+adequate method to describe the relationship between <i>&eta;</i> and <i>v</i>,
 there exists a more accurate method to describe the relationship between
 <i>&eta;</i> and <i>d</i> than curve fitting. Therefore, this data record uses
 the following equations to express the relations between <i>&eta;</i>, <i>v</i>,

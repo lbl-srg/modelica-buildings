@@ -188,7 +188,7 @@ December 20, 2026, by Weiping Huang:<br/>
 Added validation of the wet and dry operating modes.
 </li>
 <li>
-Semptember 14, 2023 by Cerrina Mouchref, Karthikeya Devaprasad, Lingzhe Wang:<br/>
+September 14, 2023 by Cerrina Mouchref, Karthikeya Devaprasad, Lingzhe Wang:<br/>
 First implementation.
 </li>
 </ul>

@@ -22,6 +22,10 @@ record BACTrilliumSeriesTRF1010dashC80Fdash17E
     Documentation(revisions="<html>
 <ul>
 <li>
+December 29, 2026, by Weiping Huang:<br/>
+Documented the default target basin water level <code>levTar</code>.
+</li>
+<li>
 December 17, 2026, by Weiping Huang:<br/>
 Added equipment-specific default values, component performance records, and
 documentation of their sources and assumptions.
@@ -111,7 +115,8 @@ data in <code>DabFeka300</code>; it is not a pressure drop published by BAC.
 </li>
 <li>
 <code>basBasAre = 1.5 m<sup>2</sup></code>,
-<code>basHei = 0.5 m</code>, and <code>mMakUpWat_flow_nominal=0.5 kg/s</code>: These
+<code>basHei = 0.5 m</code>, <code>levTar = 0.5*basHei</code>, and
+<code>mMakUpWat_flow_nominal=0.5 kg/s</code>: These
 values are based on empirical experience, not on technical documents for this
 specific cooler. They are expected to have minimal impact on the accuracy of the
 calculated water consumption and electric power consumption. They can be replaced if

@@ -11,10 +11,6 @@ model IndirectWetAirToAir
     "Performance record for the indirect wet air-to-air evaporative cooler"
     annotation (choicesAllMatching=true,
       Placement(transformation(extent={{-80,80},{-60,100}})));
-  parameter Modelica.Units.SI.Height levTar(
-    min=0,
-    max=perIndWetAirToAirEvaCoo.basHei)=0.5*perIndWetAirToAirEvaCoo.basHei
-    "Target water level in the water basin";
 
   Modelica.Fluid.Interfaces.FluidPort_a port_a(
     redeclare final package Medium = MediumA)
@@ -89,7 +85,7 @@ protected
     final tau=perIndWetAirToAirEvaCoo.tau,
     final basHei=perIndWetAirToAirEvaCoo.basHei,
     final basBasAre=perIndWetAirToAirEvaCoo.basBasAre,
-    final levTar=levTar,
+    final levTar=perIndWetAirToAirEvaCoo.levTar,
     final mMakUpWat_flow_nominal=perIndWetAirToAirEvaCoo.mMakUpWat_flow_nominal,
     final mRecLoo_flow_nominal=perIndWetAirToAirEvaCoo.mRecLoo_flow_nominal,
     final dpRecLoo_nominal=perIndWetAirToAirEvaCoo.dpRecLoo_nominal,
@@ -292,8 +288,8 @@ The replaceable record <code>perIndWetAirToAirEvaCoo</code> of type
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectWetAirToAir.Generic\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectWetAirToAir.Generic</a>
 contains the air-side and basin parameters and the replaceable pump and fan
-records. The parameter <code>levTar</code> sets the target water level in the
-basin. Both air streams use <code>Buildings.Media.Air</code>; the recirculation
+records. The record parameter <code>levTar</code> sets the target water level in
+the basin. Both air streams use <code>Buildings.Media.Air</code>; the recirculation
 water medium can be selected with <code>MediumRecWat</code>.
 </p>
 <h4>Outputs and limitations</h4>
@@ -322,6 +318,11 @@ src=\"modelica://Buildings/Resources/Images/Fluid/Humidifiers/EvaporativeCoolers
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 29, 2026, by Weiping Huang:<br/>
+Moved the target basin water level <code>levTar</code> to the performance data
+record <code>perIndWetAirToAirEvaCoo</code>.
+</li>
 <li>
 December 22, 2026, by Weiping Huang:<br/>
 Forwarded the dry-coil effectiveness-NTU parameters from the performance record,

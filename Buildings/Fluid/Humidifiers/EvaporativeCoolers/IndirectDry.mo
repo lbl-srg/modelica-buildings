@@ -18,9 +18,6 @@ model IndirectDry
       choice(redeclare package Medium = Buildings.Media.Air "Moist air")));
   parameter Modelica.Units.SI.Pressure dp1_nominal
     "Nominal heat exchanger pressure drop of medium flow to be cooled";
-  parameter Modelica.Units.SI.Height levTar(min=0, max=perIndDryEvaCoo.basHei)=
-    0.5*perIndDryEvaCoo.basHei
-    "Target water level in the water basin";
   replaceable package MediumRecWat = Buildings.Media.Water
     "Recirculation water medium";
   replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic perIndDryEvaCoo
@@ -107,7 +104,7 @@ protected
     perPad=perIndDryEvaCoo.perPad,
     basHei=perIndDryEvaCoo.basHei,
     basBasAre=perIndDryEvaCoo.basBasAre,
-    levTar=levTar,
+    levTar=perIndDryEvaCoo.levTar,
     mMakUpWat_flow_nominal=perIndDryEvaCoo.mMakUpWat_flow_nominal,
     mRecLoo_flow_nominal=perIndDryEvaCoo.mRecLoo_flow_nominal,
     dpRecLoo_nominal=perIndDryEvaCoo.dpRecLoo_nominal,
@@ -249,6 +246,11 @@ A diagram for this model is shown below:
 </html>",
       revisions="<html>
 <ul>
+<li>
+December 29, 2026, by Weiping Huang:<br/>
+Moved the target basin water level <code>levTar</code> to the performance data
+record <code>perIndDryEvaCoo</code>.
+</li>
 <li>
 December 18, 2026, by Weiping Huang:<br/>
 Updated the documentation to describe the current implementation with the
