@@ -50,8 +50,10 @@ block WetCoilAirToAirCalculation
   parameter Modelica.Units.SI.Temperature TWatSpray=293.15
     "Temperature of the liquid water sprayed onto the coil";
 
-  parameter Modelica.Units.SI.MassFraction XPriIn=0.01
-    "Primary inlet water mass fraction per kilogram of total moist air";
+  parameter Modelica.Units.SI.MassFlowRate mSec_flow_small(
+    min=Modelica.Constants.small)=1E-4*VSec_flow_nominal*Buildings.Media.Air.dStp
+    "Small secondary air mass flow rate for regularization of zero flow"
+    annotation(Dialog(tab="Advanced"));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod
     "Whether the system is operating in the wet mode"
@@ -95,6 +97,27 @@ block WetCoilAirToAirCalculation
     "Wet bulb temperature of the secondary inlet air"
     annotation (Placement(transformation(origin={-140,-20}, extent={{-20,-20},{20,20}}),
       iconTransformation(origin={-140,-20}, extent={{-20,-20},{20,20}})));
+
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput XSecIn(
+    final unit="1",
+    final quantity="MassFraction")
+    "Secondary inlet water mass fraction per kilogram of total moist air"
+    annotation (Placement(transformation(origin={-80,-140}, extent={{-20,-20},{20,20}}, rotation=90),
+      iconTransformation(origin={-80,-140}, extent={{-20,-20},{20,20}}, rotation=90)));
+
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput pSec(
+    final unit="Pa",
+    final quantity="AbsolutePressure")
+    "Secondary air absolute pressure"
+    annotation (Placement(transformation(origin={0,-140},  extent={{-20,-20},{20,20}}, rotation=90),
+      iconTransformation(origin={0,-140},  extent={{-20,-20},{20,20}}, rotation=90)));
+
+  Buildings.Controls.OBC.CDL.Interfaces.RealInput QPri_flow(
+    final unit="W",
+    final quantity="HeatFlowRate")
+    "Heat flow rate released by the primary air to the secondary side"
+    annotation (Placement(transformation(origin={80,-140}, extent={{-20,-20},{20,20}}, rotation=90),
+      iconTransformation(origin={80,-140}, extent={{-20,-20},{20,20}}, rotation=90)));
 
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput TDryBulPriOut(
     displayUnit="degC",
@@ -141,33 +164,20 @@ block WetCoilAirToAirCalculation
     "Actual efficiency of component";
 
 protected
-  constant Modelica.Units.SI.Density rhoAir=Buildings.Media.Air.dStp
-    "Assumed air density used to convert volume flow to mass flow";
-  constant Modelica.Units.SI.AbsolutePressure pAir=101325
-    "Assumed absolute pressure for secondary psychrometric relations";
-  Modelica.Units.SI.MassFlowRate mPri_flow
-    "Primary inlet total moist-air mass flow rate calculated from volume flow";
   Modelica.Units.SI.MassFlowRate mSec_flow
-    "Secondary inlet total moist-air mass flow rate calculated from volume flow";
-  Modelica.Units.SI.MassFlowRate mSecOut_flow
-    "Secondary outlet total moist-air mass flow rate";
-  Modelica.Units.SI.MassFraction XSecIn
-    "Secondary inlet water mass fraction calculated from its dry- and wet-bulb temperatures";
+    "Secondary air mass flow rate, using the air density at the pressure pSec";
+  Real mSecInv_flow(unit="s/kg")
+    "Regularized inverse of the secondary air mass flow rate";
   Modelica.Units.SI.MassFraction XSecOut(
     start=0.01,
     nominal=0.01)
     "Secondary outlet water mass fraction per kilogram of total moist air";
-  Modelica.Units.SI.HeatFlowRate QPri_flow
-    "Heat released by the primary air and transferred to the secondary side";
   Modelica.Units.SI.SpecificEnthalpy hSecIn
     "Secondary inlet moist-air specific enthalpy";
   Modelica.Units.SI.SpecificEnthalpy hSecOut
     "Secondary outlet moist-air specific enthalpy";
   Modelica.Units.SI.SpecificEnthalpy hWatSpray
     "Liquid spray-water specific enthalpy on the psychrometric reference basis";
-  Buildings.Utilities.Psychrometrics.Xw_TDryBulTWetBul xSecIn(
-    redeclare package Medium=Buildings.Media.Air)
-    "Secondary inlet water mass fraction";
 
 equation
   connect(TDryBulPriIn, dryCoiAirToAirCal.TDryBulPriIn);
@@ -183,19 +193,7 @@ equation
     TDryBulPriIn - eff*(TDryBulPriIn - TWetBulSecIn)
     else dryCoiAirToAirCal.TDryBulPriOut;
 
-  mPri_flow = rhoAir*abs(VPri_flow);
-  mSec_flow = rhoAir*abs(VSec_flow);
-  XSecIn = xSecIn.X_w;
-  TDryBulSecIn = xSecIn.TDryBul;
-  TWetBulSecIn = xSecIn.TWetBul;
-  pAir = xSecIn.p;
-
-  QPri_flow = mPri_flow
-    *((1 - XPriIn)*Buildings.Utilities.Psychrometrics.Constants.cpAir
-    + XPriIn*Buildings.Utilities.Psychrometrics.Constants.cpSte)
-    *(TDryBulPriIn - TDryBulPriOut);
-
-  // Moist-air enthalpies use the total-air basis of Buildings.Media.Air.
+  // Moist-air enthalpies use the total-air basis and the constants of Buildings.Media.Air.
 
   hSecIn = (TDryBulSecIn - Buildings.Utilities.Psychrometrics.Constants.T_ref)
     *((1 - XSecIn)*Buildings.Utilities.Psychrometrics.Constants.cpAir
@@ -212,21 +210,23 @@ equation
   XSecOut = if not wetMod or abs(VSec_flow) <= 0.001 then XSecIn
     else max(XSecIn, Buildings.Utilities.Psychrometrics.Functions.X_pSatpphi(
       pSat=Buildings.Utilities.Psychrometrics.Functions.saturationPressure(TDryBulSecOut),
-      p=pAir,
+      p=pSec,
       phi=phiSecOut));
-  mEvaWat_flow = if not wetMod or abs(VSec_flow) <= 0.001 then 0
-    else mSec_flow*(XSecOut - XSecIn)/(1 - XSecOut);
-  mSecOut_flow = mSec_flow + mEvaWat_flow;
 
-  if wetMod then
-    if abs(VSec_flow) <= 0.001 then
-      TDryBulSecOut = TDryBulSecIn;
-    else
-      mSecOut_flow*hSecOut = mSec_flow*hSecIn + QPri_flow + mEvaWat_flow*hWatSpray;
-    end if;
-  else
-    TDryBulSecOut = dryCoiAirToAirCal.TDryBulSecOut;
-  end if;
+  // The density of Buildings.Media.Air is proportional to the pressure and independent
+  // of the temperature and the water mass fraction.
+  mSec_flow = abs(VSec_flow)*Buildings.Media.Air.dStp*pSec/Buildings.Media.Air.pStp;
+
+  // Mass and energy balances of the secondary air. The increase in the air mass flow
+  // rate due to evaporation is neglected, and the inverse of the mass flow rate is
+  // regularized, both as in Buildings.Fluid.Interfaces.StaticTwoPortConservationEquation.
+  // Hence, a steady-state mixing volume that receives the water mEvaWat_flow and the heat
+  // QPri_flow + mEvaWat_flow*hWatSpray has the outlet temperature TDryBulSecOut.
+  mSecInv_flow = Buildings.Utilities.Math.Functions.inverseXRegularized(
+    x=mSec_flow,
+    delta=mSec_flow_small/1E3);
+  mEvaWat_flow = mSec_flow*(XSecOut - XSecIn);
+  hSecOut = hSecIn + (QPri_flow + mEvaWat_flow*hWatSpray)*mSecInv_flow;
 
 annotation (defaultComponentName="wetCoiAirToAirCal",
   Documentation(info="<html>
@@ -240,9 +240,11 @@ evaporated water flow rate of an indirect evaporative cooler with a wet coil. Th
 If <code>wetMod=false</code>, the block
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.DryCoilAirToAirCalculation\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.DryCoilAirToAirCalculation</a>
-calculates the effectiveness and both outlet temperatures with the effectiveness-NTU method.
+calculates the dry coil performance with the effectiveness-NTU method.
 See its documentation for the equations, the nominal performance parameters and the
-treatment of negligible flow. No water evaporates, and hence <code>mEvaWat_flow=0</code>.
+treatment of negligible flow. This block uses its effectiveness and primary outlet
+temperature. No water evaporates, and hence <code>mEvaWat_flow=0</code>. The secondary
+outlet temperature follows from the energy balance below.
 </p>
 <h4>Wet mode: effectiveness and primary outlet temperature</h4>
 <p>
@@ -255,29 +257,59 @@ TDryBulPriOut = TDryBulPriIn - eff*(TDryBulPriIn - TWetBulSecIn)
 <p>
 The coefficients <code>maxEffWet</code> and <code>effRedCof</code> are empirical and should be
 calibrated for the specific equipment. If <code>abs(VSec_flow) &lt;= 0.001 m3/s</code>,
-the effectiveness and the evaporation are set to zero, and both outlet temperatures equal
-their inlet temperatures.
+the effectiveness and the evaporation are set to zero, and the primary outlet temperature
+equals its inlet temperature. If the resulting <code>QPri_flow</code> is zero, then the
+secondary outlet temperature also equals its inlet temperature.
 </p>
 <p>
 The effectiveness correlation is from the EnergyPlus 23.1 Engineering Reference. If
 <code>TDryBulPriIn</code> is below <code>TWetBulSecIn</code>, the primary air is heated.
 </p>
-<h4>Wet mode: secondary outlet state and evaporation</h4>
+<h4>Secondary outlet state and evaporation</h4>
 <p>
-The secondary outlet state follows from the heat <code>QPri_flow</code> released by the
-primary air and the water and energy balances, which are solved simultaneously:
+The input <code>QPri_flow</code> is the heat flow rate that the primary air releases
+if its outlet temperature is <code>TDryBulPriOut</code>. In both modes, the secondary outlet
+state follows from this heat flow rate and the water and energy balances, which are
+solved simultaneously:
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-XSecOut = max(XSecIn, X(TDryBulSecOut, phiSecOut))<br/>
-mEvaWat_flow = mSec_flow*(XSecOut - XSecIn)/(1 - XSecOut)<br/>
-(mSec_flow + mEvaWat_flow)*hSecOut = mSec_flow*hSecIn + QPri_flow + mEvaWat_flow*hWatSpray
+XSecOut = max(XSecIn, X(TDryBulSecOut, phiSecOut)) in wet mode, and XSecOut = XSecIn in dry mode<br/>
+mEvaWat_flow = mSec_flow*(XSecOut - XSecIn)<br/>
+mSec_flow*(hSecOut - hSecIn) = QPri_flow + mEvaWat_flow*hWatSpray
 </p>
 <p>
 where <code>X(TDryBulSecOut, phiSecOut)</code> is the water mass fraction at the outlet
-temperature and the relative humidity <code>phiSecOut</code>, and <code>hWatSpray</code> is the
+temperature, the pressure <code>pSec</code> and the relative humidity <code>phiSecOut</code>, and <code>hWatSpray</code> is the
 enthalpy of liquid water at <code>TWatSpray</code>. Water mass fractions and enthalpies are per
-kilogram of total moist air. The denominator <code>1 - XSecOut</code> is therefore needed
-to conserve dry air.
+kilogram of total moist air.
+</p>
+<p>
+The secondary air mass flow rate <code>mSec_flow</code> is calculated from the volume flow rate
+<code>VSec_flow</code>, using an air density that is adjusted by the pressure <code>pSec</code>:
+</p>
+<p align=\"center\" style=\"font-style:italic;\">
+mSec_flow = abs(VSec_flow)*dStp*pSec/pStp
+</p>
+<p>
+where <code>dStp</code> = <i>1.2</i> kg/m<sup>3</sup> is the density of
+<a href=\"modelica://Buildings.Media.Air\">Buildings.Media.Air</a> at the pressure
+<code>pStp</code> = <i>101325</i> Pa. This is the density equation of this medium, in which the
+density is proportional to the pressure and does not depend on the temperature or the water
+mass fraction. Hence, <code>mSec_flow</code> is equal to the mass flow rate of the fluid stream
+also if the pressure differs from <code>pStp</code>, for example at high altitude. Without this
+adjustment, <code>mSec_flow</code> would be overestimated by about <i>19%</i> at <i>85000</i> Pa,
+which would cause errors in <code>mEvaWat_flow</code> and <code>TDryBulSecOut</code>.
+</p>
+<p>
+These balances neglect the increase in the secondary air mass flow rate due to the evaporated
+water. This is the same simplification as is used by default in
+<a href=\"modelica://Buildings.Fluid.MixingVolumes.MixingVolumeMoistAir\">
+Buildings.Fluid.MixingVolumes.MixingVolumeMoistAir</a>.
+Hence, if the water <code>mEvaWat_flow</code> and the heat
+<code>QPri_flow + mEvaWat_flow*hWatSpray</code> are added to
+a steady-state instance of this volume, then its outlet temperature is equal to
+<code>TDryBulSecOut</code>. At typical operating conditions, <code>TDryBulSecOut</code> is
+<i>0.1</i> K to <i>0.3</i> K higher than if the added mass flow rate were taken into account.
 </p>
 <p>
 <b>The parameter <code>phiSecOut</code> is a modeling assumption.</b> It is not derived from a
@@ -293,15 +325,15 @@ to reach <code>phiSecOut</code> by evaporation. The evaporation is then zero, th
 relative humidity differs from <code>phiSecOut</code>, and the energy balance still
 determines <code>TDryBulSecOut</code>.
 </p>
-<h4>Wet mode: other assumptions</h4>
+<h4>Other assumptions</h4>
 <ul>
 <li>
-Mass flow rates are calculated with a constant air density of <i>1.2</i> kg/m<sup>3</sup>, and
-humidities with a constant pressure of <i>101325</i> Pa.
+The dry-mode effectiveness and primary outlet temperature are calculated with a constant air
+density of <i>1.2</i> kg/m<sup>3</sup>. The pressure adjustment of the density is used only for
+the secondary-side balances.
 </li>
 <li>
-The primary-air humidity <code>XPriIn</code> is constant. Condensation of water vapor
-from the primary air is not modeled.
+Condensation of water vapor from the primary air is not modeled.
 </li>
 <li>
 Spray water that does not evaporate has no net effect on the energy balance. Heat storage,
@@ -310,8 +342,11 @@ fan and pump heat, and heat loss to the ambient are neglected.
 </ul>
 <h4>Limitations</h4>
 <p>
-The block does not calculate the total spray, drift, blowdown or makeup water flow rates, and
-it does not impose the secondary outlet state on a fluid stream.
+The block does not calculate the total spray, drift, blowdown or makeup water flow rates.
+To impose the secondary outlet state on a fluid stream, the water <code>mEvaWat_flow</code> and the
+heat <code>QPri_flow + mEvaWat_flow*hWatSpray</code> need to be added to a mixing volume, as is done in
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAir\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAir</a>.
 </p>
 <h4>References</h4>
 <p>
@@ -322,10 +357,9 @@ EnergyPlus 23.1 Engineering Reference</a>, July 26, 2026.
 <ul>
 <li>
 December 22, 2026 by Weiping Huang:<br/>
-Added wet-mode input <code>wetMod</code>, dry-mode calculation, secondary-side balances,
-zero-flow handling and secondary outlet humidity limit. Renamed <code>floRat</code> to
-<code>effRedCof</code>. Corrected wet-mode primary outlet temperature for different
-inlet temperatures.
+Added wet and dry modes, and secondary-side water and energy balances with
+pressure-adjusted air density. Corrected the wet-mode primary outlet temperature, and
+renamed <code>floRat</code> to <code>effRedCof</code>.
 </li>
 <li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>

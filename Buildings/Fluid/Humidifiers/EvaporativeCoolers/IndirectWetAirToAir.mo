@@ -93,7 +93,6 @@ protected
       final effRedCof=perIndWetAirToAirEvaCoo.effRedCof,
       final phiSecOut=perIndWetAirToAirEvaCoo.phiSecOut,
       final TWatSpray=perIndWetAirToAirEvaCoo.TWatSpray,
-      final XPriIn=perIndWetAirToAirEvaCoo.XPriIn,
       final tau=perIndWetAirToAirEvaCoo.tau,
       final basHei=perIndWetAirToAirEvaCoo.basHei,
       final basBasAre=perIndWetAirToAirEvaCoo.basBasAre,
@@ -328,8 +327,9 @@ the wet coil as its water-removal input.
 <p>
 The model works correctly only when <code>port_a</code> is the primary inlet and
 <code>port_b</code> is the primary outlet. As documented for the wet-coil
-component, the calculated secondary outlet conditions are diagnostic: that
-outlet state is not imposed on the secondary fluid stream. The generic data are
+component, the calculated secondary outlet conditions are imposed on the secondary
+air stream that enters the fan group. They depend on the assumed relative humidity
+<code>phiSecOut</code> and have not been validated against equipment data. The generic data are
 engineering defaults and should be calibrated when equipment-specific data are
 available.
 </p>
@@ -345,8 +345,9 @@ src=\"modelica://Buildings/Resources/Images/Fluid/Humidifiers/EvaporativeCoolers
 <ul>
 <li>
 December 22, 2026, by Weiping Huang:<br/>
-Forwarded the dry-coil effectiveness-NTU parameters from the performance record to
-replace the former dry-mode empirical correlation.
+Forwarded the dry-coil effectiveness-NTU parameters from the performance record,
+removed <code>XPriIn</code>, and updated the documentation because the secondary outlet
+state is now imposed on the secondary air stream.
 </li>
 <li>
 December 20, 2026, by Weiping Huang:<br/>

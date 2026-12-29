@@ -1,5 +1,6 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation;
-model WetCoilAirToAirWithBasin "Validation model for an air-to-air wet coil"
+model WetCoilAirToAirWithBasin_CompareEnergyPlus
+  "Validation model for the air-to-air wet coil with basin that compares with EnergyPlus"
   extends Modelica.Icons.Example;
 
   final package MediumA = Buildings.Media.Air
@@ -172,7 +173,7 @@ annotation (
       StopTime=604800,
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
-  __Dymola_Commands(file = "modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoils/Validation/WetCoilAirToAirWithBasin.mos" "Simulate and plot"),
+  __Dymola_Commands(file = "modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoils/Validation/WetCoilAirToAirWithBasin_CompareEnergyPlus.mos" "Simulate and plot"),
   Documentation(info = "<html>
 <p>
 This model validates
@@ -195,9 +196,8 @@ file <code>IndirectWet.idf</code>.
 <ul>
 <li>
 December 22, 2026 by Weiping Huang:<br/>
-Updated the component parameters, connected the wet-mode input to keep the
-reference simulation in wet mode, and updated the documentation and the
-cross-reference to the dry-mode validation.
+Renamed the model, updated the component parameters, connected the wet-mode input to keep
+the reference simulation in wet mode, and updated the documentation.
 </li>
 <li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>
@@ -205,4 +205,4 @@ First implementation.
 </li>
 </ul>
 </html>"));
-end WetCoilAirToAirWithBasin;
+end WetCoilAirToAirWithBasin_CompareEnergyPlus;

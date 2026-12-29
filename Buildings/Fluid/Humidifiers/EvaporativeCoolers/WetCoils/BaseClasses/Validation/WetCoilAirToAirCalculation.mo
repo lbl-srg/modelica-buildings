@@ -38,8 +38,7 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
     final VSec_flow_nominal=V_flow_nominal,
     final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
-    final effRedCof=effRedCof,
-    final XPriIn=XPriIn_nominal)
+    final effRedCof=effRedCof)
     "Calculation instance with time-varying primary air volume flowrate in wet mode"
     annotation (Placement(transformation(origin={70,50}, extent={{-10,-10},{10,
             10}})));
@@ -52,8 +51,7 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
     final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
-    final phiSecOut=0.95,
-    final XPriIn=XPriIn_nominal)
+    final phiSecOut=0.95)
     "Calculation instance with time-varying secondary air volume flowrate in wet mode"
     annotation (Placement(transformation(origin={70,10},extent={{-10,-10},{10,
             10}})));
@@ -65,8 +63,7 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
     final VSec_flow_nominal=V_flow_nominal,
     final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
-    final effRedCof=effRedCof,
-    final XPriIn=XPriIn_nominal)
+    final effRedCof=effRedCof)
     "Calculation instance with time-varying secondary air drybulb temperature in dry mode"
     annotation (Placement(transformation(origin={70,-30}, extent={{-10,-10},{10,
             10}})));
@@ -78,8 +75,7 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
     final VSec_flow_nominal=V_flow_nominal,
     final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
-    final effRedCof=effRedCof,
-    final XPriIn=XPriIn_nominal)
+    final effRedCof=effRedCof)
     "Calculation instance with time-varying secondary air wetbulb temperature in dry mode"
     annotation (Placement(transformation(origin={70,-90}, extent={{-10,-10},{10,
             10}})));
@@ -91,8 +87,7 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
     final VSec_flow_nominal=V_flow_nominal,
     final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
-    final effRedCof=effRedCof,
-    final XPriIn=XPriIn_nominal)
+    final effRedCof=effRedCof)
     "Calculation instance with negligible secondary airflow"
     annotation (Placement(transformation(origin={70,-130}, extent={{-10,-10},{10,
             10}})));
@@ -105,8 +100,7 @@ model WetCoilAirToAirCalculation "Validation of the WetCoilAirToAirCalculation b
     final eps_nominal=eps_nominal,
     final maxEffWet=maxEffWet,
     final effRedCof=effRedCof,
-    final phiSecOut=0.7,
-    final XPriIn=XPriIn_nominal)
+    final phiSecOut=0.7)
     "Calculation instance with increasingly humid secondary inlet air in wet mode"
     annotation (Placement(transformation(origin={70,-170}, extent={{-10,-10},{10,
             10}})));
@@ -160,7 +154,63 @@ protected
     "Secondary-air volume flow rate below the zero-effectiveness threshold"
     annotation (Placement(transformation(origin={-70,-140},extent={{-10,-10},{10,10}})));
 
+  Buildings.Utilities.Psychrometrics.Xw_TDryBulTWetBul XSecIn[6](
+    redeclare each package Medium=Buildings.Media.Air)
+    "Secondary inlet water mass fraction for each instance"
+    annotation (Placement(transformation(extent={{20,-200},{40,-180}})));
+
+  constant Modelica.Units.SI.Density rhoAir=Buildings.Media.Air.dStp
+    "Air density used to convert volume flow rate to mass flow rate";
+  final parameter Modelica.Units.SI.SpecificHeatCapacity cpPri=
+    (1 - XPriIn_nominal)*Buildings.Utilities.Psychrometrics.Constants.cpAir
+    + XPriIn_nominal*Buildings.Utilities.Psychrometrics.Constants.cpSte
+    "Specific heat capacity of the primary air";
+
 equation
+  // Inputs that are obtained from the fluid streams if the block is used in a fluid model.
+  XSecIn[1].TDryBul = wetCoiAirToAirCal1.TDryBulSecIn;
+  XSecIn[1].TWetBul = wetCoiAirToAirCal1.TWetBulSecIn;
+  XSecIn[1].p = wetCoiAirToAirCal1.pSec;
+  wetCoiAirToAirCal1.XSecIn = XSecIn[1].X_w;
+  wetCoiAirToAirCal1.pSec = 101325;
+  wetCoiAirToAirCal1.QPri_flow = rhoAir*wetCoiAirToAirCal1.VPri_flow*cpPri
+    *(wetCoiAirToAirCal1.TDryBulPriIn - wetCoiAirToAirCal1.TDryBulPriOut);
+  XSecIn[2].TDryBul = wetCoiAirToAirCal2.TDryBulSecIn;
+  XSecIn[2].TWetBul = wetCoiAirToAirCal2.TWetBulSecIn;
+  XSecIn[2].p = wetCoiAirToAirCal2.pSec;
+  wetCoiAirToAirCal2.XSecIn = XSecIn[2].X_w;
+  wetCoiAirToAirCal2.pSec = 101325;
+  wetCoiAirToAirCal2.QPri_flow = rhoAir*wetCoiAirToAirCal2.VPri_flow*cpPri
+    *(wetCoiAirToAirCal2.TDryBulPriIn - wetCoiAirToAirCal2.TDryBulPriOut);
+  XSecIn[3].TDryBul = wetCoiAirToAirCal3.TDryBulSecIn;
+  XSecIn[3].TWetBul = wetCoiAirToAirCal3.TWetBulSecIn;
+  XSecIn[3].p = wetCoiAirToAirCal3.pSec;
+  wetCoiAirToAirCal3.XSecIn = XSecIn[3].X_w;
+  wetCoiAirToAirCal3.pSec = 101325;
+  wetCoiAirToAirCal3.QPri_flow = rhoAir*wetCoiAirToAirCal3.VPri_flow*cpPri
+    *(wetCoiAirToAirCal3.TDryBulPriIn - wetCoiAirToAirCal3.TDryBulPriOut);
+  XSecIn[4].TDryBul = wetCoiAirToAirCal4.TDryBulSecIn;
+  XSecIn[4].TWetBul = wetCoiAirToAirCal4.TWetBulSecIn;
+  XSecIn[4].p = wetCoiAirToAirCal4.pSec;
+  wetCoiAirToAirCal4.XSecIn = XSecIn[4].X_w;
+  wetCoiAirToAirCal4.pSec = 101325;
+  wetCoiAirToAirCal4.QPri_flow = rhoAir*wetCoiAirToAirCal4.VPri_flow*cpPri
+    *(wetCoiAirToAirCal4.TDryBulPriIn - wetCoiAirToAirCal4.TDryBulPriOut);
+  XSecIn[5].TDryBul = wetCoiAirToAirCal5.TDryBulSecIn;
+  XSecIn[5].TWetBul = wetCoiAirToAirCal5.TWetBulSecIn;
+  XSecIn[5].p = wetCoiAirToAirCal5.pSec;
+  wetCoiAirToAirCal5.XSecIn = XSecIn[5].X_w;
+  wetCoiAirToAirCal5.pSec = 101325;
+  wetCoiAirToAirCal5.QPri_flow = rhoAir*wetCoiAirToAirCal5.VPri_flow*cpPri
+    *(wetCoiAirToAirCal5.TDryBulPriIn - wetCoiAirToAirCal5.TDryBulPriOut);
+  XSecIn[6].TDryBul = wetCoiAirToAirCal6.TDryBulSecIn;
+  XSecIn[6].TWetBul = wetCoiAirToAirCal6.TWetBulSecIn;
+  XSecIn[6].p = wetCoiAirToAirCal6.pSec;
+  wetCoiAirToAirCal6.XSecIn = XSecIn[6].X_w;
+  wetCoiAirToAirCal6.pSec = 101325;
+  wetCoiAirToAirCal6.QPri_flow = rhoAir*wetCoiAirToAirCal6.VPri_flow*cpPri
+    *(wetCoiAirToAirCal6.TDryBulPriIn - wetCoiAirToAirCal6.TDryBulPriOut);
+
   connect(wetModSig.y, wetCoiAirToAirCal1.wetMod) annotation (Line(points={{-19,90},{-10,
           90},{-10,55},{58.3333,55}},  color={255,0,255}));
   connect(wetModSig.y, wetCoiAirToAirCal2.wetMod) annotation (Line(points={{-19,90},{
@@ -261,7 +311,7 @@ equation
       "The dry-mode effectiveness must equal eps_nominal at nominal air flow rates.");
     assert(abs(wetCoiAirToAirCal3.TDryBulPriOut - 305.9) < 1e-5,
       "Incorrect dry-mode final primary outlet temperature.");
-    assert(abs(wetCoiAirToAirCal3.TDryBulSecOut - 301.4) < 1e-5,
+    assert(abs(wetCoiAirToAirCal3.TDryBulSecOut - 301.338167) < 1e-5,
       "Incorrect dry-mode final secondary outlet temperature.");
     assert(abs(wetCoiAirToAirCal4.TDryBulPriOut - TDryBulSup_nominal) < 1e-8,
       "The dry-mode primary outlet temperature must not depend on the secondary wet-bulb temperature.");
@@ -283,17 +333,17 @@ initial equation
   assert(abs(wetCoiAirToAirCal5.mEvaWat_flow) < 1e-12,
     "There must be no evaporated water flow when secondary airflow is below the threshold.");
 
-  assert(abs(wetCoiAirToAirCal1.TDryBulSecOut - 290.841301002334) < 1e-4,
+  assert(abs(wetCoiAirToAirCal1.TDryBulSecOut - 290.906796235945) < 1e-4,
     "Incorrect secondary outlet temperature at the nominal wet operating point with phiSecOut=1.");
-  assert(abs(wetCoiAirToAirCal1.mEvaWat_flow - 0.004812820557248) < 1e-8,
+  assert(abs(wetCoiAirToAirCal1.mEvaWat_flow - 0.004815182655) < 1e-8,
     "Incorrect evaporated-water flow at the nominal wet operating point with phiSecOut=1.");
-  assert(abs(wetCoiAirToAirCal2.TDryBulSecOut - 291.377575854570) < 1e-4,
+  assert(abs(wetCoiAirToAirCal2.TDryBulSecOut - 291.440334676526) < 1e-4,
     "Incorrect secondary outlet temperature at the nominal wet operating point with phiSecOut=0.95.");
-  assert(abs(wetCoiAirToAirCal2.mEvaWat_flow - 0.004544833312323) < 1e-8,
+  assert(abs(wetCoiAirToAirCal2.mEvaWat_flow - 0.004547620560) < 1e-8,
     "Incorrect evaporated-water flow at the nominal wet operating point with phiSecOut=0.95.");
-  assert(abs(wetCoiAirToAirCal6.TDryBulSecOut - 294.529871) < 1e-4,
+  assert(abs(wetCoiAirToAirCal6.TDryBulSecOut - 294.574706) < 1e-4,
     "Incorrect secondary outlet temperature at the nominal wet operating point with phiSecOut=0.7.");
-  assert(abs(wetCoiAirToAirCal6.mEvaWat_flow - 0.002973966770) < 1e-8,
+  assert(abs(wetCoiAirToAirCal6.mEvaWat_flow - 0.002977798410) < 1e-8,
     "Incorrect evaporated-water flow at the nominal wet operating point with phiSecOut=0.7.");
 
   assert(abs(wetCoiAirToAirCal3.mEvaWat_flow) < 1e-12,
@@ -344,8 +394,8 @@ water flow rate for selected cases and operating points.
 <li>
 December 22, 2026 by Weiping Huang:<br/>
 Added wet-mode, dry-mode, negligible secondary airflow and humid secondary inlet
-instances, with assertions for effectiveness, outlet temperatures and evaporated water
-flow. Renamed <code>floRat</code> to <code>effRedCof</code>, and updated the documentation.
+instances with assertions. Provided the new block inputs, and renamed
+<code>floRat</code> to <code>effRedCof</code>.
 </li>
 <li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>

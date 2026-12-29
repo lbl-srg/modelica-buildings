@@ -33,7 +33,8 @@ model WetCoilAirToAirWithBasin "Wet coil air to air with basin"
   replaceable parameter Buildings.Fluid.Movers.Data.Generic                 perRecPum
     constrainedby Buildings.Fluid.Movers.Data.Generic
     "Performance record for the recirculation pump" annotation (
-      choicesAllMatching=true, Placement(transformation(extent={{40,-40},{60,-20}})));
+      choicesAllMatching=true, Placement(transformation(extent={{-80,140},{-60,
+            160}})));
   Buildings.Controls.OBC.CDL.Interfaces.RealOutput           PRecPumGro
     "Recirculation pump group total electrical power" annotation (Placement(
         transformation(extent={{100,130},{120,150}}),  iconTransformation(
@@ -63,8 +64,9 @@ equation
           {60,140},{110,140}},       color={0,0,127}));
   connect(watBas.mMakUpWat_flow,mMakUpWat_flow)  annotation (Line(points={{2,124},
           {60,124},{60,120},{110,120}},color={0,0,127}));
-  connect(watBas.wetMod, wetMod) annotation (Line(points={{-22,124},{-34,124},{-34,
-          0},{-120,0}}, color={255,0,255}));
+  connect(watBas.wetMod, wetMod) annotation (Line(points={{-22,124},{-90,124},{
+          -90,0},{-120,0}},
+                        color={255,0,255}));
   connect(wetCoiAirToAirCal.TDryBulSecOut, TDryBulSecOut) annotation (Line(
         points={{41.6667,85},{50,85},{50,100},{110,100}}, color={0,0,127}));
   connect(wetCoiAirToAirCal.mEvaWat_flow, mEvaWat_flow) annotation (Line(points
@@ -168,7 +170,8 @@ equation
 <ul>
 <li>
 December 22, 2026, by Weiping Huang:<br/>
-Updated the dry-operation documentation for the nested effectiveness-NTU coil calculation.
+Updated the documentation for the effectiveness-NTU dry-coil calculation and for the
+secondary outlet state, which is now imposed on the secondary air stream.
 </li>
 <li>
 December 20, 2026, by Weiping Huang:<br/>
@@ -201,8 +204,10 @@ and the evaporation and blowdown mass flow rates are zero.
 <p>
 The inherited air-side model imposes the calculated dry-bulb temperature at the
 primary outlet. It also calculates the secondary outlet dry-bulb temperature and
-the liquid-water mass flow rate evaporated into the secondary air. The latter is
-sent to <code>watBas.mEvaWat_flow</code>, so the water basin removes the same
+the liquid-water mass flow rate evaporated into the secondary air, and adds this water
+and the heat removed from the primary air to the secondary air stream. The temperature at
+<code>port_b2</code> is therefore equal to <code>TDryBulSecOut</code>. The evaporated
+water mass flow rate is also sent to <code>watBas.mEvaWat_flow</code>, so the water basin removes the same
 amount of water from its recirculation loop. This coupling is by input and output
 signals: the basin does not modify either air stream, and the inherited parameter
 <code>TWatSpray</code>, rather than the tank temperature, determines the liquid
@@ -247,17 +252,18 @@ WaterBasin</a> documentation for details of the hydraulic and control models.
 The model works correctly only when <code>port_a1</code> and
 <code>port_a2</code> are the primary and secondary inlets, and
 <code>port_b1</code> and <code>port_b2</code> are the corresponding outlets.
-The secondary outlet temperature and evaporation rate are calculated diagnostic
-quantities; the secondary outlet state is not imposed on the secondary fluid
-stream. The secondary air should therefore be vented to a sink without downstream
-components that depend on its calculated outlet state.
+The secondary outlet conditions depend on the assumed relative humidity
+<code>phiSecOut</code> and have not been validated against equipment data.
 </p>
 <p>
 See
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin</a>
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin_CompareEnergyPlus\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin_CompareEnergyPlus</a>
 for a validation model that compares the primary-air outlet conditions with
-EnergyPlus results.
+EnergyPlus results, and
+<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin_DryWetSwitch\">
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin_DryWetSwitch</a>
+for a validation model that verifies the secondary-air outlet conditions in wet and dry mode.
 </p>
 </html>"));
 end WetCoilAirToAirWithBasin;

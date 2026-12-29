@@ -13,8 +13,7 @@ model IndirectWetAirToAir
 
   parameter Modelica.Units.SI.Temperature TPriIn=308.15
     "Primary air inlet dry-bulb temperature";
-  final parameter Modelica.Units.SI.MassFraction XPriIn=
-    perIndWetAirToAirEvaCoo.XPriIn
+  parameter Modelica.Units.SI.MassFraction XPriIn=0.01
     "Primary air inlet water mass fraction per kilogram of total moist air";
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir
@@ -135,8 +134,8 @@ revisions="<html>
 <ul>
 <li>
 December 22, 2026, by Weiping Huang:<br/>
-Updated the performance-record assignment for the nominal dry-coil parameters
-required by the effectiveness-NTU calculation.
+Updated the performance-record assignment for the nominal dry-coil parameters, and
+assigned the primary inlet water mass fraction in this model.
 </li>
 <li>
 December 20, 2026, by Weiping Huang:<br/>

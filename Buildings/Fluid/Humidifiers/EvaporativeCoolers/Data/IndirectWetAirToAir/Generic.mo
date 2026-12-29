@@ -43,8 +43,6 @@ record Generic
     "Secondary outlet relative humidity in wet mode";
   parameter Modelica.Units.SI.Temperature TWatSpray=293.15
     "Temperature of liquid water sprayed onto the coil";
-  parameter Modelica.Units.SI.MassFraction XPriIn=0.01
-    "Primary inlet water mass fraction per kilogram of total moist air";
   parameter Modelica.Units.SI.Time tau=30
     "Time constant at nominal flow rate, used to size the primary air volume";
   parameter Integer numFan(min=1)=1
@@ -92,7 +90,7 @@ Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir</a>.
 The parameters specify the nominal primary and secondary air flow rates and
 pressure drops, the wet-mode empirical coefficients, the dry-coil configuration and
 nominal effectiveness-NTU performance data, the secondary outlet relative humidity,
-spray-water temperature, primary inlet humidity, primary air time constant, number
+spray-water temperature, primary air time constant, number
 of fans, basin geometry, makeup-water flow, and recirculation-loop operation.
 By default, dry-mode performance is specified using <code>eps_nominal=0.65</code>;
 setting <code>use_Q_flow_nominal=true</code> instead enables nominal heat-flow and
@@ -139,7 +137,7 @@ when equipment-specific information becomes available.
 <li>
 December 22, 2026, by Weiping Huang:<br/>
 Replaced <code>maxEffDry</code> with the nominal dry-coil effectiveness-NTU parameters
-used by <code>DryCoilAirToAirCalculation</code>.
+used by <code>DryCoilAirToAirCalculation</code>, and removed <code>XPriIn</code>.
 </li>
 <li>
 December 20, 2026, by Weiping Huang:<br/>
