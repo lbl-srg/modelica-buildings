@@ -11,8 +11,7 @@ record Generic
     "Nominal primary air pressure drop";
   parameter Modelica.Units.SI.PressureDifference dp2_nominal=150
     "Nominal secondary air pressure drop";
-  parameter Buildings.Fluid.Types.HeatExchangerConfiguration configuration=
-    Buildings.Fluid.Types.HeatExchangerConfiguration.CrossFlowUnmixed
+  parameter Buildings.Fluid.Types.HeatExchangerConfiguration configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.CrossFlowUnmixed
     "Heat exchanger configuration in dry mode";
   parameter Boolean use_Q_flow_nominal=false
     "Set to true to specify Q_flow_nominal and temperatures, or to false to specify effectiveness";
@@ -28,7 +27,10 @@ record Generic
     "Nominal primary inlet air temperature for the dry coil";
   parameter Modelica.Units.SI.Temperature T_a2_nominal(fixed=use_Q_flow_nominal)
     "Nominal secondary inlet air temperature for the dry coil";
-  parameter Real eps_nominal(unit="1", min=0, max=1,
+  parameter Real eps_nominal(
+    unit="1",
+    min=0,
+    max=1,
     fixed=not use_Q_flow_nominal)=0.65
     "Nominal dry heat exchanger effectiveness";
   parameter Real nPri(unit="1", min=1e-6, max=1)=0.8
@@ -61,22 +63,16 @@ record Generic
     "Basin height";
   parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal=0.5
     "Nominal makeup-water mass flow rate";
-
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03
-    perFan
+  replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03 perFan
     constrainedby Buildings.Fluid.Movers.Data.Generic
     "Record with performance data for one fan"
     annotation (choicesAllMatching=true);
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabFeka300
-    perRecPum
+  replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabFeka300 perRecPum
     constrainedby Buildings.Fluid.Movers.Data.Generic
     "Record with performance data for one recirculation pump"
     annotation (choicesAllMatching=true);
 
-  annotation (
-    defaultComponentPrefixes="parameter",
+  annotation (defaultComponentPrefixes="parameter",
     defaultComponentName="perIndWetAirToAirEvaCoo",
     Documentation(info="<html>
 <p>
@@ -132,12 +128,13 @@ when equipment-specific information becomes available.
       numFan=1));
 </pre>
 </html>",
-    revisions="<html>
+      revisions="<html>
 <ul>
 <li>
 December 22, 2026, by Weiping Huang:<br/>
-Replaced <code>maxEffDry</code> with the nominal dry-coil effectiveness-NTU parameters
-used by <code>DryCoilAirToAirCalculation</code>, and removed <code>XPriIn</code>.
+Replaced <code>maxEffDry</code> with the nominal dry-coil effectiveness-NTU
+parameters used by <code>DryCoilAirToAirCalculation</code>, and removed
+<code>XPriIn</code>.
 </li>
 <li>
 December 20, 2026, by Weiping Huang:<br/>

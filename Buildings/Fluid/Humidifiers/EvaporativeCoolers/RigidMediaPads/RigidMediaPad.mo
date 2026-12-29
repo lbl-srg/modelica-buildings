@@ -1,6 +1,6 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads;
 partial model RigidMediaPad
-                    "Rigid media pad"
+  "Rigid media pad"
   extends Buildings.Fluid.Interfaces.TwoPortHeatMassExchanger(
     energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
     redeclare Buildings.Fluid.MixingVolumes.MixingVolumeMoistAir vol,
@@ -10,36 +10,37 @@ partial model RigidMediaPad
 
   parameter Modelica.Units.SI.Area padAre
     "Area of the rigid media pad";
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic perPad
-    constrainedby
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic
-    "Record with performance data for rigid media pads" annotation (
-      choicesAllMatching=true, Placement(transformation(extent={{60,60},{80,80}})));
+  replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic perPad
+    constrainedby Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic
+    "Record with performance data for rigid media pads"
+    annotation (choicesAllMatching=true,
+      Placement(transformation(extent={{60,60},{80,80}})));
 
 protected
-  BaseClasses.RigidMediaPadCalculation rigMedPadCal(
+  Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.BaseClasses.RigidMediaPadCalculation rigMedPadCal(
     redeclare final package Medium = Medium,
     final padAre=padAre,
     per(
       final efficiency=perPad.efficiency,
       final v_nominal=perPad.v_nominal,
       final dp_nominal=perPad.dp_nominal,
-      final n=perPad.n)) "Rigid media pad calculation" annotation (Placement(
-        transformation(origin={30,50}, extent={{-10,-10},{10,10}})));
+      final n=perPad.n))
+    "Rigid media pad calculation"
+    annotation (Placement(transformation(origin={30,50},
+      extent={{-10,-10},{10,10}})));
   Medium.ThermodynamicState staInl=Medium.setState_phX(
-    p=port_a.p, h=inStream(port_a.h_outflow), X=inStream(port_a.Xi_outflow))
+      p=port_a.p,
+      h=inStream(port_a.h_outflow),
+      X=inStream(port_a.Xi_outflow))
     "State of inlet medium";
-  Modelica.Blocks.Sources.RealExpression TDryBul(
-    y=Medium.temperature(state=staInl))
+  Modelica.Blocks.Sources.RealExpression TDryBul(y=Medium.temperature(state=staInl))
     "Inlet air drybulb temperature"
     annotation (Placement(transformation(extent={{-60,80},{-40,100}})));
   Modelica.Blocks.Sources.RealExpression XInl[Medium.nXi](
     y=inStream(port_a.Xi_outflow))
     "Inlet air water vapor mass fraction per kilogram of total moist air"
     annotation (Placement(transformation(extent={{-100,70},{-80,90}})));
-  Modelica.Blocks.Sources.RealExpression pInl(
-    y=port_a.p)
+  Modelica.Blocks.Sources.RealExpression pInl(y=port_a.p)
     "Inlet air pressure"
     annotation (Placement(transformation(extent={{-100,50},{-80,70}})));
   Modelica.Blocks.Sources.RealExpression masflo(y=port_a.m_flow)
@@ -49,93 +50,94 @@ protected
     redeclare package Medium = Medium)
     "Calculate wet bulb temperature from inlet medium state"
     annotation (Placement(transformation(extent={{-20,70},{0,90}})));
+
 equation
-  connect(TDryBul.y, rigMedPadCal.TDryBulIn) annotation (Line(points={{-39,90},
-          {-30,90},{-30,50},{18,50}}, color={0,0,127}));
+  connect(TDryBul.y, rigMedPadCal.TDryBulIn)
+    annotation (Line(points={{-39,90},{-30,90},{-30,50},{18,50}}, color={0,0,127}));
   connect(TDryBul.y, wetBul.TDryBul)
     annotation (Line(points={{-39,90},{-30,90},{-30,88},{-21,88}}, color={0,0,127}));
-  connect(wetBul.TWetBul, rigMedPadCal.TWetBulIn) annotation (Line(points={{1,80},{
-          10,80},{10,54},{18,54}},      color={0,0,127}));
+  connect(wetBul.TWetBul, rigMedPadCal.TWetBulIn)
+    annotation (Line(points={{1,80},{10,80},{10,54},{18,54}}, color={0,0,127}));
   connect(XInl.y, wetBul.Xi)
     annotation (Line(points={{-79,80},{-21,80}}, color={0,0,127}));
-  connect(pInl.y, rigMedPadCal.p) annotation (Line(points={{-79,60},{-60,60},{
-          -60,42},{18,42}},
-                        color={0,0,127}));
-  connect(masflo.y, rigMedPadCal.m_flow) annotation (Line(points={{-79,30},{0,
-          30},{0,46},{18,46}}, color={0,0,127}));
+  connect(pInl.y, rigMedPadCal.p)
+    annotation (Line(points={{-79,60},{-60,60},{-60,42},{18,42}}, color={0,0,127}));
+  connect(masflo.y, rigMedPadCal.m_flow)
+    annotation (Line(points={{-79,30},{0,30},{0,46},{18,46}}, color={0,0,127}));
   connect(pInl.y, wetBul.p)
     annotation (Line(points={{-79,60},{-60,60},{-60,72},{-21,72}}, color={0,0,127}));
-  connect(rigMedPadCal.mEvaWat_flow, vol.mWat_flow) annotation (Line(points={{
-          42,45},{60,45},{60,-40},{-20,-40},{-20,-18},{-11,-18}}, color={0,0,
-          127}));
-annotation (defaultComponentName="rigMedPad",
-  Icon(coordinateSystem(preserveAspectRatio=false,
-    extent={{-100,-100},{100,100}}, grid={2,2}),
-  graphics={
-    Rectangle(
-      extent={{-100,100},{100,-100}},
-      lineColor={0,0,0},
-      fillColor={255,255,255},
-      fillPattern=FillPattern.Solid),
-    Text(
-      extent={{-100,140},{100,100}},
-      textColor={0,0,255},
-      textString="%name"),
-    Rectangle(
-      extent={{-100,5},{-55,-5}},
-      lineColor={0,0,255},
-      fillColor={0,0,255},
-      pattern=LinePattern.None,
-      fillPattern=FillPattern.Solid),
-    Rectangle(
-      extent={{55,5},{100,-5}},
-      lineColor={255,0,0},
-      fillColor={255,0,0},
-      pattern=LinePattern.None,
-      fillPattern=FillPattern.Solid),
-    Rectangle(
-      extent={{-55,70},{55,-70}},
-      lineColor={160,120,0},
-      fillColor={255,249,196},
-      fillPattern=FillPattern.CrossDiag),
-    Polygon(
-      points={{-30,40},{-32,30},{-26,26},{-18,30},{-20,40},{-26,52},{-30,40}},
-      lineColor={28,108,200},
-      fillColor={28,108,200},
-      fillPattern=FillPattern.Solid,
-      smooth=Smooth.Bezier),
-    Polygon(
-      points={{-30,4},{-32,-6},{-26,-10},{-18,-6},{-20,4},{-26,16},{-30,4}},
-      lineColor={28,108,200},
-      fillColor={28,108,200},
-      fillPattern=FillPattern.Solid,
-      smooth=Smooth.Bezier),
-    Polygon(
-      points={{-30,-32},{-32,-42},{-26,-46},{-18,-42},{-20,-32},{-26,-20},{-30,-32}},
-      lineColor={28,108,200},
-      fillColor={28,108,200},
-      fillPattern=FillPattern.Solid,
-      smooth=Smooth.Bezier),
-    Polygon(
-      points={{18,40},{16,30},{22,26},{30,30},{28,40},{22,52},{18,40}},
-      lineColor={28,108,200},
-      fillColor={28,108,200},
-      fillPattern=FillPattern.Solid,
-      smooth=Smooth.Bezier),
-    Polygon(
-      points={{18,4},{16,-6},{22,-10},{30,-6},{28,4},{22,16},{18,4}},
-      lineColor={28,108,200},
-      fillColor={28,108,200},
-      fillPattern=FillPattern.Solid,
-      smooth=Smooth.Bezier),
-    Polygon(
-      points={{18,-32},{16,-42},{22,-46},{30,-42},{28,-32},{22,-20},{18,-32}},
-      lineColor={28,108,200},
-      fillColor={28,108,200},
-      fillPattern=FillPattern.Solid,
-      smooth=Smooth.Bezier)}),
-Documentation(
-info="<html>
+  connect(rigMedPadCal.mEvaWat_flow, vol.mWat_flow)
+    annotation (Line(points={{42,45},{60,45},{60,-40},{-20,-40},{-20,-18},{-11,-18}},
+      color={0,0,127}));
+
+  annotation (defaultComponentName="rigMedPad",
+    Icon(coordinateSystem(preserveAspectRatio=false,
+        extent={{-100,-100},{100,100}}, grid={2,2}),
+      graphics={
+        Rectangle(
+          extent={{-100,100},{100,-100}},
+          lineColor={0,0,0},
+          fillColor={255,255,255},
+          fillPattern=FillPattern.Solid),
+        Text(
+          extent={{-100,140},{100,100}},
+          textColor={0,0,255},
+          textString="%name"),
+        Rectangle(
+          extent={{-100,5},{-55,-5}},
+          lineColor={0,0,255},
+          fillColor={0,0,255},
+          pattern=LinePattern.None,
+          fillPattern=FillPattern.Solid),
+        Rectangle(
+          extent={{55,5},{100,-5}},
+          lineColor={255,0,0},
+          fillColor={255,0,0},
+          pattern=LinePattern.None,
+          fillPattern=FillPattern.Solid),
+        Rectangle(
+          extent={{-55,70},{55,-70}},
+          lineColor={160,120,0},
+          fillColor={255,249,196},
+          fillPattern=FillPattern.CrossDiag),
+        Polygon(
+          points={{-30,40},{-32,30},{-26,26},{-18,30},{-20,40},{-26,52},{-30,40}},
+          lineColor={28,108,200},
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid,
+          smooth=Smooth.Bezier),
+        Polygon(
+          points={{-30,4},{-32,-6},{-26,-10},{-18,-6},{-20,4},{-26,16},{-30,4}},
+          lineColor={28,108,200},
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid,
+          smooth=Smooth.Bezier),
+        Polygon(
+          points={{-30,-32},{-32,-42},{-26,-46},{-18,-42},{-20,-32},{-26,-20},
+            {-30,-32}},
+          lineColor={28,108,200},
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid,
+          smooth=Smooth.Bezier),
+        Polygon(
+          points={{18,40},{16,30},{22,26},{30,30},{28,40},{22,52},{18,40}},
+          lineColor={28,108,200},
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid,
+          smooth=Smooth.Bezier),
+        Polygon(
+          points={{18,4},{16,-6},{22,-10},{30,-6},{28,4},{22,16},{18,4}},
+          lineColor={28,108,200},
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid,
+          smooth=Smooth.Bezier),
+        Polygon(
+          points={{18,-32},{16,-42},{22,-46},{30,-42},{28,-32},{22,-20},{18,-32}},
+          lineColor={28,108,200},
+          fillColor={28,108,200},
+          fillPattern=FillPattern.Solid,
+          smooth=Smooth.Bezier)}),
+    Documentation(info="<html>
 <p>
 Model for a rigid media pad of an evaporative cooler.
 </p>
@@ -194,9 +196,10 @@ As a result, <code>mEvaWat_flow</code> is typically underestimated by <i>1%</i> 
 <i>1%</i>. The water vapor mass fraction of the outlet air is not affected.
 </li>
 <li>
-The enthalpy of the liquid water that evaporates is neglected. As a result, the outlet
-air dry bulb temperature is typically about <i>0.1</i> K lower than the temperature
-<code>rigMedPadCal.TDryBulOut</code> that corresponds to the saturation efficiency.
+The enthalpy of the liquid water that evaporates is neglected. As a result, the
+outlet air dry bulb temperature is typically about <i>0.1</i> K lower than the
+temperature <code>rigMedPadCal.TDryBulOut</code> that corresponds to the saturation
+efficiency.
 </li>
 </ul>
 <p>
@@ -208,7 +211,8 @@ Note that this model works correctly only when the air flows from
 <a href=\"https://munters.sies.si/images/pdf/celdek7090.pdf\">Munters CELdek 7090-15
 Evaporative Pad Specification Sheet</a>, July 26, 2026.
 </p>
-</html>", revisions="<html>
+</html>",
+      revisions="<html>
 <ul>
 <li>
 November 27, 2026, by Weiping Huang:<br/>
@@ -228,6 +232,7 @@ First implementation.
 </li>
 </ul>
 </html>"),
-  Diagram(coordinateSystem(grid={2,2}),
-          graphics={Line(origin={28, 62}, points={{0, 0}})}));
+    Diagram(coordinateSystem(grid={2,2}),
+      graphics={
+        Line(origin={28,62}, points={{0,0}})}));
 end RigidMediaPad;

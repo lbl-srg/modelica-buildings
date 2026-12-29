@@ -1,5 +1,6 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry;
-record Generic "Generic data record for an indirect dry evaporative cooler"
+record Generic
+  "Generic data record for an indirect dry evaporative cooler"
   extends Modelica.Icons.Record;
 
   parameter Modelica.Units.SI.Area padAre=14.74
@@ -24,44 +25,34 @@ record Generic "Generic data record for an indirect dry evaporative cooler"
     "Basin height";
   parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal=0.5
     "Make up water mass flow nominal";
-
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.BACTrilliumSeriesTRF1010dashC80Fdash17E
-    perDryCoiHex
-    constrainedby
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.Generic
+  replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.BACTrilliumSeriesTRF1010dashC80Fdash17E perDryCoiHex
+    constrainedby Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.Generic
     "Record with performance data for the finned dry coil heat exchanger"
     annotation (choicesAllMatching=true);
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03
-    perFan
+  replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03 perFan
     constrainedby Buildings.Fluid.Movers.Data.Generic
     "Record with performance data for the fans"
     annotation (choicesAllMatching=true);
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELdek7090dash15slash150mm
-    perPad
-    constrainedby
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic
+  replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELdek7090dash15slash150mm perPad
+    constrainedby Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic
     "Record with performance data for the rigid media pads"
     annotation (choicesAllMatching=true);
-  replaceable parameter
-    Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabFeka300 perRecPum
+  replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabFeka300 perRecPum
     constrainedby Buildings.Fluid.Movers.Data.Generic
     "Record with performance data for the recirculation pumps"
     annotation (choicesAllMatching=true);
 
-  annotation (
-  defaultComponentPrefixes = "parameter",
-  defaultComponentName = "perIndDryEvaCoo",
-  Documentation(revisions="<html>
+  annotation (defaultComponentPrefixes="parameter",
+    defaultComponentName="perIndDryEvaCoo",
+    Documentation(revisions="<html>
 <ul>
 <li>
 December 15, 2026, by Weiping Huang:<br/>
 First implementation.
 </li>
 </ul>
-</html>", info="<html>
+</html>",
+      info="<html>
 <p>
 Record containing the design parameters of a generic indirect dry evaporative
 cooler.

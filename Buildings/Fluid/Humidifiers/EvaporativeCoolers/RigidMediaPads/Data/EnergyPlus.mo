@@ -1,31 +1,27 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data;
 record EnergyPlus
   "Data for a rigid media pad from the EnergyPlus engineering reference with varying pad depth"
-  extends Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic (
+  extends Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic(
     final efficiency(
       v={0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5},
-      eta={1 - (1 - 0.9133)^(d / 0.15),
-        1 - (1 - 0.8473)^(d / 0.15),
-        1 - (1 - 0.7926)^(d / 0.15),
-        1 - (1 - 0.7478)^(d / 0.15),
-        1 - (1 - 0.7110)^(d / 0.15),
-        1 - (1 - 0.6808)^(d / 0.15),
-        1 - (1 - 0.6555)^(d / 0.15),
-        1 - (1 - 0.6336)^(d / 0.15),
-        1 - (1 - 0.6136)^(d / 0.15),
-        1 - (1 - 0.5937)^(d / 0.15),
+      eta={1 - (1 - 0.9133)^(d / 0.15),1 - (1 - 0.8473)^(d / 0.15),
+        1 - (1 - 0.7926)^(d / 0.15),1 - (1 - 0.7478)^(d / 0.15),
+        1 - (1 - 0.7110)^(d / 0.15),1 - (1 - 0.6808)^(d / 0.15),
+        1 - (1 - 0.6555)^(d / 0.15),1 - (1 - 0.6336)^(d / 0.15),
+        1 - (1 - 0.6136)^(d / 0.15),1 - (1 - 0.5937)^(d / 0.15),
         1 - (1 - 0.5725)^(d / 0.15)}),
     final dp_nominal=95.545*d*3.5^1.9259,
     final v_nominal=3.5,
     final n=1.9259);
-  parameter Modelica.Units.SI.Length d = 0.15
+
+  parameter Modelica.Units.SI.Length d=0.15
     "Depth of the rigid media pad";
-  annotation (
-defaultComponentPrefixes="parameter",
-defaultComponentName="per",
-Documentation(info="<html>
+
+  annotation (defaultComponentPrefixes="parameter",
+    defaultComponentName="per",
+    Documentation(info="<html>
 <p>
-This data record contains rigid media pad performance data from the EnergyPlus 23.1 
+This data record contains rigid media pad performance data from the EnergyPlus 23.1
 Engineering Reference.
 </p>
 <p>
@@ -53,11 +49,11 @@ and <i>d</i>:
 <i>d<sub>0</sub> = 0.15</i>
 </p>
 <p align=\"center\">
-<i>&eta;<sub>0</sub> = 0.792714 + 0.958569 d<sub>0</sub> - 0.25193 v - 1.03215 d<sub>0</sub><sup>2</sup>
-+ 0.0262659 v<sup>2</sup> + 0.914869 d<sub>0</sub> v -
-1.48241 v d<sub>0</sub><sup>2</sup> - 0.018992 d<sub>0</sub> v<sup>3</sup> +
-1.13137 d<sub>0</sub><sup>3</sup> v + 0.0327622 d<sub>0</sub><sup>2</sup> v<sup>3</sup>
-- 0.145384 d<sub>0</sub><sup>3</sup> v<sup>2</sup></i>
+<i>&eta;<sub>0</sub> = 0.792714 + 0.958569 d<sub>0</sub> - 0.25193 v - 1.03215
+d<sub>0</sub><sup>2</sup> + 0.0262659 v<sup>2</sup> + 0.914869 d<sub>0</sub> v -
+1.48241 v d<sub>0</sub><sup>2</sup> - 0.018992 d<sub>0</sub> v<sup>3</sup> + 1.13137
+d<sub>0</sub><sup>3</sup> v + 0.0327622 d<sub>0</sub><sup>2</sup> v<sup>3</sup> -
+0.145384 d<sub>0</sub><sup>3</sup> v<sup>2</sup></i>
 </p>
 <p align=\"center\">
 <i>&eta; = 1 - (1 - &eta;<sub>0</sub>)<sup>d / d<sub>0</sub></sup></i>
@@ -75,8 +71,8 @@ pad.
 </p>
 <p>
 Data point pairs of saturation efficiency <i>&eta;</i> vs. air velocity <i>v</i> are
-digitized from the above equation set, where the pad depth <i>d</i> remains a parameter
-that users can modify. Data point pairs include air velocity values between
+digitized from the above equation set, where the pad depth <i>d</i> remains a
+parameter that users can modify. Data point pairs include air velocity values between
 <i>0 - 5 m/s</i>.
 </p>
 <p>
@@ -89,11 +85,12 @@ However, an equation of the following form is used:
 </p>
 <p>
 By setting <i>a = 95.545 Pa m<sup>-1</sup> (m/s)<sup>-n</sup></i> and
-<i>n = 1.9259</i>, the pressure drop and velocity value pairs (<i>dp</i> and <i>v</i>) align with the values from the
-rigid media pad with a <i>150 mm</i> depth (<i>d = 0.15 m</i>) in the Munters CELdek 7090-15 Evaporative Pad
-Specification Sheet. With nominal air velocity <i>v_nominal = 3.5 m/s</i>, the
-nominal pressure drop <i>dp_nominal</i> can be calculated with the above pressure
-drop equation if the depth of the rigid media pad <i>d</i> is known.
+<code>n = 1.9259</code>, the pressure drop and velocity value pairs (<i>dp</i> and
+<i>v</i>) align with the values from the rigid media pad with a <i>150 mm</i> depth
+(<i>d = 0.15 m</i>) in the Munters CELdek 7090-15 Evaporative Pad Specification
+Sheet. With nominal air velocity <code>v_nominal = 3.5 m/s</code>, the nominal
+pressure drop <code>dp_nominal</code> can be calculated with the above pressure drop
+equation if the depth of the rigid media pad <i>d</i> is known.
 </p>
 <h4>References</h4>
 <p>
@@ -104,7 +101,8 @@ EnergyPlus 23.1 Engineering Reference</a>, July 26, 2026.
 <a href=\"https://munters.sies.si/images/pdf/celdek7090.pdf\">Munters CELdek 7090-15
 Evaporative Pad Specification Sheet</a>, July 26, 2026.
 </p>
-</html>", revisions="<html>
+</html>",
+      revisions="<html>
 <ul>
 <li>
 November 14, 2026, by Weiping Huang:<br/>

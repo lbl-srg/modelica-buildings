@@ -1,7 +1,7 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry;
 record VertivLiebertAFCR134aFreecoolingFH4dash065
   "Data record for the indirect dry evaporative cooler Vertiv Liebert AFC R134a Freecooling FH4-065"
-  extends Generic(
+  extends Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic(
     padAre=26.97,
     mRecLoo_flow_nominal=2.522,
     dpRecLoo_nominal=325000,
@@ -12,23 +12,14 @@ record VertivLiebertAFCR134aFreecoolingFH4dash065
     basBasAre=1.5,
     basHei=0.5,
     mMakUpWat_flow_nominal=0.5,
-    redeclare parameter
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.VertivLiebertAFCR134aFreecoolingFH4dash065
-      perDryCoiHex,
-    redeclare parameter
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03
-      perFan,
-    redeclare parameter
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELdek7090dash15slash150mm
-      perPad,
-    redeclare parameter
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabEuroinox40dash506
-      perRecPum);
+    redeclare parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.VertivLiebertAFCR134aFreecoolingFH4dash065 perDryCoiHex,
+    redeclare parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03 perFan,
+    redeclare parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELdek7090dash15slash150mm perPad,
+    redeclare parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabEuroinox40dash506 perRecPum);
 
-  annotation (
-  defaultComponentPrefixes = "parameter",
-  defaultComponentName = "perIndDryEvaCoo",
-  Documentation(revisions="<html>
+  annotation (defaultComponentPrefixes="parameter",
+    defaultComponentName="perIndDryEvaCoo",
+    Documentation(revisions="<html>
 <ul>
 <li>
 December 17, 2026, by Weiping Huang:<br/>
@@ -40,7 +31,8 @@ December 15, 2026, by Weiping Huang:<br/>
 First implementation.
 </li>
 </ul>
-</html>", info="<html>
+</html>",
+      info="<html>
 <p>
 Record containing the design parameters of the Vertiv&trade; Liebert&reg; AFC
 R134a Freecooling FH4-065 indirect dry evaporative cooler, which is specifically
@@ -104,25 +96,25 @@ data are available, this equipment record therefore use the Munters CELdek
 not confirmation of the original pad supplier.
 </li>
 <li>
-<code>perRecPum</code>, <code>mRecLoo_flow_nominal=2.522</code>, and <code>dpRecLoo_nominal = 325000 Pa</code>:
-Vertiv states that each recirculation pump has a nominal flow rate of <i>76 L/min</i>;
-thus, two recirculation pumps together have a nominal flow rate of <i>152 L/min</i>,
-or <i>2.522 kg/s</i> if water density is assumed to be <i>995.586 kg/m3</i>.
-Vertiv states only that each recirculation pump has a motor nominal power of
-<i>1200 W</i>, without identifying its manufacturer. Separate research found
-the DAB EUROINOX 40/506 as a recirculation-suitable pump with similar power:
-its electric input power is <i>1300 W</i> and its mechanical output power is
-<i>1100 W</i>. It should therefore represent the pump power of this cooler with
-good accuracy. The default recirculation-loop pressure drop is selected to match
-the DAB EUROINOX 40/506 pressure-rise data in
+<code>perRecPum</code>, <code>mRecLoo_flow_nominal=2.522</code>, and
+<code>dpRecLoo_nominal = 325000 Pa</code>: Vertiv states that each recirculation pump
+has a nominal flow rate of <i>76 L/min</i>; thus, two recirculation pumps together
+have a nominal flow rate of <i>152 L/min</i>, or <i>2.522 kg/s</i> if water density
+is assumed to be <i>995.586 kg/m3</i>. Vertiv states only that each recirculation
+pump has a motor nominal power of <i>1200 W</i>, without identifying its
+manufacturer. Separate research found the DAB EUROINOX 40/506 as a
+recirculation-suitable pump with similar power: its electric input power is <i>1300
+W</i> and its mechanical output power is <i>1100 W</i>. It should therefore represent
+the pump power of this cooler with good accuracy. The default recirculation-loop
+pressure drop is selected to match the DAB EUROINOX 40/506 pressure-rise data in
 <code>DabEuroinox40dash506</code>; it is not a pressure drop published by Vertiv.
 </li>
 <li>
 <code>basBasAre = 1.5 m<sup>2</sup></code>,
-<code>basHei = 0.5 m</code>, and <code>mMakUpWat_flow_nominal=0.5 kg/s</code>: These values
-are based on empirical experience, not on technical documents for this specific
-cooler. They are expected to have minimal impact on the accuracy of the calculated
-water consumption and electric power consumption. They can be replaced if
+<code>basHei = 0.5 m</code>, and <code>mMakUpWat_flow_nominal=0.5 kg/s</code>: These
+values are based on empirical experience, not on technical documents for this
+specific cooler. They are expected to have minimal impact on the accuracy of the
+calculated water consumption and electric power consumption. They can be replaced if
 equipment-specific data become available.
 </li>
 </ul>
@@ -164,8 +156,8 @@ Used for the ten-fan configuration of FH4 model 065.
 <a href=\"https://www.vertiv.com/494e88/globalassets/shared/liebert-adiabatic-system-sl-71185.pdf\">
 Vertiv, Liebert Adiabatic System technical manual</a>.
 Used for the dimensions and diagrams underlying the pad-area estimate, the nominal
-electric power and flow rate of the two recirculation pumps, and the cycles-of-concentration
-range.
+electric power and flow rate of the two recirculation pumps, and the
+cycles-of-concentration range.
 </p>
 <p>
 <a href=\"https://vertivdirect.com/products/330765p1\">
@@ -196,6 +188,5 @@ Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELde
 DAB Pumps, EUROINOX data sheets</a>.
 Source of the EUROINOX 40/506 electrical and pressure-rise data.
 </p>
-
 </html>"));
 end VertivLiebertAFCR134aFreecoolingFH4dash065;

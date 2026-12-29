@@ -1,24 +1,22 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps;
-record DabEuroinox40dash506 "Pump data for a Dab EUROINOX 40/506 pump"
+record DabEuroinox40dash506
+  "Pump data for a Dab EUROINOX 40/506 pump"
   extends Buildings.Fluid.Movers.Data.Generic(
     final powerOrEfficiencyIsHydraulic=false,
     etaHydMet=Buildings.Fluid.Movers.BaseClasses.Types.HydraulicEfficiencyMethod.Power_VolumeFlowRate,
-    power(V_flow={0.0,        1.111e-04,  2.222e-04,  3.333e-04,  4.444e-04,
-                  5.556e-04,  6.667e-04,  7.778e-04,  8.889e-04,  1.000e-03,
-                  1.111e-03,  1.222e-03,  1.305e-03},
-           P={1300, 1300, 1300, 1300, 1300,
-              1300, 1300, 1300, 1300, 1300,
-              1300, 1300, 1300}),
-    pressure(V_flow={0.0,        1.111e-04,  2.222e-04,  3.333e-04,  4.444e-04,
-                     5.556e-04,  6.667e-04,  7.778e-04,  8.889e-04,  1.000e-03,
-                     1.111e-03,  1.222e-03,  1.305e-03},
-             dp={564583, 545530, 525636, 507704, 491734,
-                 474922, 443541, 412160, 376856, 337349,
-                 297001, 265237, 217147}));
-  annotation (
-defaultComponentPrefixes="parameter",
-defaultComponentName="per",
-Documentation(info="<html>
+    power(
+      V_flow={0.0,1.111e-04,2.222e-04,3.333e-04,4.444e-04,5.556e-04,6.667e-04,
+        7.778e-04,8.889e-04,1.000e-03,1.111e-03,1.222e-03,1.305e-03},
+      P={1300,1300,1300,1300,1300,1300,1300,1300,1300,1300,1300,1300,1300}),
+    pressure(
+      V_flow={0.0,1.111e-04,2.222e-04,3.333e-04,4.444e-04,5.556e-04,6.667e-04,
+        7.778e-04,8.889e-04,1.000e-03,1.111e-03,1.222e-03,1.305e-03},
+      dp={564583,545530,525636,507704,491734,474922,443541,412160,376856,337349,
+        297001,265237,217147}));
+
+  annotation (defaultComponentPrefixes="parameter",
+    defaultComponentName="per",
+    Documentation(info="<html>
 <p>
 This data record contains the performance data for a Dab EUROINOX 40/506
 centrifugal pump. The pressure rise versus flow rate data were digitized from
@@ -45,7 +43,8 @@ assumed to be constant across the whole flow range.
 <a href=\"https://dabpumps.us/sites/dabpumps.us/files/2021-08/EUROINOX%20Data%20sheets.pdf\">
 EUROINOX Data sheets</a>, DAB PUMPS.
 </p>
-</html>", revisions="<html>
+</html>",
+      revisions="<html>
 <ul>
 <li>
 December 15, 2026, by Weiping Huang:<br/>

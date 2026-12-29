@@ -1,24 +1,24 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps;
-record DabFeka300 "Pump data for a Dab FEKA 300 pump"
+record DabFeka300
+  "Pump data for a Dab FEKA 300 pump"
   extends Buildings.Fluid.Movers.Data.Generic(
     final powerOrEfficiencyIsHydraulic=false,
     etaHydMet=Buildings.Fluid.Movers.BaseClasses.Types.HydraulicEfficiencyMethod.Power_VolumeFlowRate,
-    power(V_flow={0.0,        2.083e-04,  4.167e-04,  6.250e-04,  8.333e-04,
-                  1.042e-03,  1.250e-03,  1.458e-03,  1.667e-03,  1.875e-03,
-                  2.083e-03,  2.292e-03,  2.500e-03,  2.667e-03,  2.840e-03},
-           P={440, 440, 440, 440, 440,
-              440, 440, 440, 440, 440,
-              440, 440, 440, 440, 440}),
-    pressure(V_flow={0.0,        2.083e-04,  4.167e-04,  6.250e-04,  8.333e-04,
-                     1.042e-03,  1.250e-03,  1.458e-03,  1.667e-03,  1.875e-03,
-                     2.083e-03,  2.292e-03,  2.500e-03,  2.667e-03,  2.840e-03},
-             dp={50529.2, 49173.8, 47611.8, 45956.3, 44180.4,
-                 42258.9, 40276.8, 38179.8, 36083.5, 33653.7,
-                 31235.5, 28708.8, 26033.8, 23628.6, 21603.6}));
-  annotation (
-defaultComponentPrefixes="parameter",
-defaultComponentName="per",
-Documentation(info="<html>
+    power(
+      V_flow={0.0,2.083e-04,4.167e-04,6.250e-04,8.333e-04,1.042e-03,1.250e-03,
+        1.458e-03,1.667e-03,1.875e-03,2.083e-03,2.292e-03,2.500e-03,2.667e-03,
+        2.840e-03},
+      P={440,440,440,440,440,440,440,440,440,440,440,440,440,440,440}),
+    pressure(
+      V_flow={0.0,2.083e-04,4.167e-04,6.250e-04,8.333e-04,1.042e-03,1.250e-03,
+        1.458e-03,1.667e-03,1.875e-03,2.083e-03,2.292e-03,2.500e-03,2.667e-03,
+        2.840e-03},
+      dp={50529.2,49173.8,47611.8,45956.3,44180.4,42258.9,40276.8,38179.8,36083.5,
+        33653.7,31235.5,28708.8,26033.8,23628.6,21603.6}));
+
+  annotation (defaultComponentPrefixes="parameter",
+    defaultComponentName="per",
+    Documentation(info="<html>
 <p>
 This data record contains the performance data for a Dab FEKA 300 submersible
 pump. The pressure rise versus flow rate data were digitized from the FEKA 300
@@ -53,7 +53,8 @@ constant across the whole flow range.
 NOVA-FEKA Submersible Pumps datasheet</a>, DAB PUMPS, document
 60191732 - 10/2019.
 </p>
-</html>", revisions="<html>
+</html>",
+      revisions="<html>
 <ul>
 <li>
 December 15, 2026, by Weiping Huang:<br/>

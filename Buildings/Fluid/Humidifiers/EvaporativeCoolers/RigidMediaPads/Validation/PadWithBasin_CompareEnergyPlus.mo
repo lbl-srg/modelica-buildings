@@ -5,41 +5,43 @@ model PadWithBasin_CompareEnergyPlus
 
   replaceable package MediumA = Buildings.Media.Air
     "Medium";
-  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal = 2
+  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=2
     "Nominal supply air volume flowrate";
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin padWitBas(
     redeclare final package Medium = MediumA,
     final padAre=0.6,
-    redeclare
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.EnergyPlus
-      perPad(d=0.2),
+    redeclare Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.EnergyPlus perPad(
+      d=0.2),
     basHei=0.5,
     basBasAre=2,
     mMakUpWat_flow_nominal=0.5,
     mRecLoo_flow_nominal=1.261,
-    dpRecLoo_nominal(displayUnit="Pa") = 40000,
+    dpRecLoo_nominal(displayUnit="Pa")=40000,
     cycCon=4,
     numRecPum=2,
-    redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
-      perRecPum) "Rigid media pad with basin model"
-                                   annotation (Placement(
-        transformation(origin={10,0},extent={{-10,-10},{10,10}})));
+    redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8 perRecPum)
+    "Rigid media pad with basin model"
+    annotation (Placement(transformation(origin={10,0},
+      extent={{-10,-10},{10,10}})));
   Buildings.Fluid.Sources.Boundary_pT sin(
     redeclare final package Medium = MediumA,
     final T=340,
     final use_T_in=false,
     final nPorts=1)
     "Sink"
-    annotation (Placement(transformation(origin={110,0}, extent={{10,-10},{-10,10}})));
+    annotation (Placement(transformation(origin={110,0},
+      extent={{10,-10},{-10,10}})));
   Modelica.Blocks.Sources.CombiTimeTable combiTimeTable(
-    final columns = 2:10,
-    final fileName=ModelicaServices.ExternalReferences.loadResource("modelica://Buildings/Resources/Data/Fluid/Humidifiers/EvaporativeCoolers/Direct/Direct.dat"),
-    final tableName = "EnergyPlus",
-    final tableOnFile = true,
-    final timeScale = 1)
+    final columns=2:10,
+    final fileName=ModelicaServices.ExternalReferences.loadResource(
+      "modelica://Buildings/Resources/Data/Fluid/Humidifiers/EvaporativeCoolers/Direct/Direct.dat"),
+    final tableName="EnergyPlus",
+    final tableOnFile=true,
+    final timeScale=1)
     "EnergyPlus data"
-    annotation (Placement(transformation(origin={-120,40}, extent ={{-10,-10},{10,10}})));
+    annotation (Placement(transformation(origin={-120,40},
+      extent={{-10,-10},{10,10}})));
   Buildings.Fluid.Sources.MassFlowSource_T sou(
     redeclare final package Medium = MediumA,
     final m_flow=1,
@@ -49,28 +51,32 @@ model PadWithBasin_CompareEnergyPlus
     final use_m_flow_in=true,
     final nPorts=1)
     "Mass flow rate source"
-    annotation (Placement(transformation(origin={-30,0}, extent={{-10,-10},{10,10}})));
+    annotation (Placement(transformation(origin={-30,0},
+      extent={{-10,-10},{10,10}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTem(
     redeclare final package Medium = MediumA,
     final initType=Modelica.Blocks.Types.Init.InitialOutput,
     final m_flow_nominal=m_flow_nominal,
     final T_start=293.15)
     "Outlet air temperature sensor"
-    annotation (Placement(transformation(origin={40,0}, extent={{-10,-10},{10,10}})));
+    annotation (Placement(transformation(origin={40,0},
+      extent={{-10,-10},{10,10}})));
   Buildings.Fluid.Sensors.MassFractionTwoPort senMasFra(
     redeclare final package Medium = MediumA,
     final m_flow_nominal=m_flow_nominal)
     "Outlet air water mass fraction sensor"
-    annotation (Placement(transformation(origin={70,0}, extent={{-10,-10},{10,10}})));
+    annotation (Placement(transformation(origin={70,0},
+      extent={{-10,-10},{10,10}})));
   Modelica.Blocks.Math.Mean mea(
     final f=1/600,
     x0=293.15)
     "Mean block to average output data"
-    annotation (Placement(transformation(origin={70,60}, extent={{-10,-10},{10,10}})));
-  Modelica.Blocks.Math.Mean mea1(
-    final f=1/600)
+    annotation (Placement(transformation(origin={70,60},
+      extent={{-10,-10},{10,10}})));
+  Modelica.Blocks.Math.Mean mea1(final f=1/600)
     "Mean block to average output data"
-    annotation (Placement(transformation(origin={110,30},extent={{-10,-10},{10,10}})));
+    annotation (Placement(transformation(origin={110,30},
+      extent={{-10,-10},{10,10}})));
   Buildings.Utilities.Psychrometrics.ToTotalAir toTotAirIn
     "Convert inlet air humidity ratio denominator from dry air to total air"
     annotation (Placement(transformation(extent={{-90,-70},{-70,-50}})));
@@ -86,41 +92,44 @@ model PadWithBasin_CompareEnergyPlus
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant wetMod(final k=true)
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
     annotation (Placement(transformation(extent={{-40,40},{-20,60}})));
+
 equation
   connect(padWitBas.port_b, senTem.port_a)
-    annotation (Line(points={{20,0},{26,0},{26,0},{30,0}},
-                                             color={0,127,255}));
+    annotation (Line(points={{20,0},{30,0}}, color={0,127,255}));
   connect(senTem.T, mea.u)
     annotation (Line(points={{40,11},{40,60},{58,60}}, color={0,0,127}));
   connect(senMasFra.X, mea1.u)
     annotation (Line(points={{70,11},{70,30},{98,30}}, color={0,0,127}));
-  connect(combiTimeTable.y[6], toTotAirIn.XiDry) annotation (Line(points={{-109,40},
-          {-100,40},{-100,-60},{-91,-60}}, color={0,0,127}));
-  connect(toTotAirIn.XiTotalAir, sou.Xi_in[1]) annotation (Line(points={{-69,-60},
-          {-50,-60},{-50,-4},{-42,-4}}, color={0,0,127}));
+  connect(combiTimeTable.y[6], toTotAirIn.XiDry)
+    annotation (Line(points={{-109,40},{-100,40},{-100,-60},{-91,-60}},
+      color={0,0,127}));
+  connect(toTotAirIn.XiTotalAir, sou.Xi_in[1])
+    annotation (Line(points={{-69,-60},{-50,-60},{-50,-4},{-42,-4}},
+      color={0,0,127}));
   connect(combiTimeTable.y[8], toTotAirOut.XiDry)
-    annotation (Line(points={{-109,40},{-81,40}},  color={0,0,127}));
-  connect(combiTimeTable.y[5], from_degCIn.u) annotation (Line(points={{-109,40},
-          {-100,40},{-100,-20},{-92,-20}}, color={0,0,127}));
-  connect(from_degCIn.y, sou.T_in) annotation (Line(points={{-69,-20},{-60,-20},
-          {-60,4},{-42,4}}, color={0,0,127}));
+    annotation (Line(points={{-109,40},{-81,40}}, color={0,0,127}));
+  connect(combiTimeTable.y[5], from_degCIn.u)
+    annotation (Line(points={{-109,40},{-100,40},{-100,-20},{-92,-20}},
+      color={0,0,127}));
+  connect(from_degCIn.y, sou.T_in)
+    annotation (Line(points={{-69,-20},{-60,-20},{-60,4},{-42,4}}, color={0,0,127}));
   connect(mea.y, to_degCOut.u)
     annotation (Line(points={{81,60},{98,60}}, color={0,0,127}));
-  connect(senMasFra.port_a, senTem.port_b)
-    annotation (Line(points={{60,0},{50,0}}, color={0,127,255}));
+  connect(senTem.port_b, senMasFra.port_a)
+    annotation (Line(points={{50,0},{60,0}}, color={0,127,255}));
   connect(senMasFra.port_b, sin.ports[1])
-    annotation (Line(points={{80,0},{100,0}},color={0,127,255}));
-  connect(sou.ports[1],padWitBas. port_a)
-    annotation (Line(points={{-20,0},{-10,0},{-10,0},{0,0}},
-                                               color={0,127,255}));
-  connect(wetMod.y, padWitBas.wetMod) annotation (Line(points={{-18,50},{-10,50},
-          {-10,6},{-2,6}}, color={255,0,255}));
-  connect(combiTimeTable.y[9], sou.m_flow_in) annotation (Line(points={{-109,40},
-          {-100,40},{-100,8},{-42,8}}, color={0,0,127}));
-annotation (
-  Diagram(coordinateSystem(extent={{-140,-100},{140,100}})),
-  experiment(StartTime=350000, StopTime=604800, Interval=60, Tolerance=1e-6),
-  Documentation(info="<html>
+    annotation (Line(points={{80,0},{100,0}}, color={0,127,255}));
+  connect(sou.ports[1], padWitBas.port_a)
+    annotation (Line(points={{-20,0},{0,0}}, color={0,127,255}));
+  connect(wetMod.y, padWitBas.wetMod)
+    annotation (Line(points={{-18,50},{-10,50},{-10,6},{-2,6}}, color={255,0,255}));
+  connect(combiTimeTable.y[9], sou.m_flow_in)
+    annotation (Line(points={{-109,40},{-100,40},{-100,8},{-42,8}},
+      color={0,0,127}));
+
+  annotation (Diagram(coordinateSystem(extent={{-140,-100},{140,100}})),
+    experiment(StartTime=350000, StopTime=604800, Interval=60, Tolerance=1e-6),
+    Documentation(info="<html>
 <p>
 This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin\">
@@ -137,7 +146,8 @@ The inlet conditions and the reference results are read from the data file
 <code>Direct.dat</code>, which was generated using the EnergyPlus example file
 <code>Direct.idf</code>.
 </p>
-</html>", revisions="<html>
+</html>",
+      revisions="<html>
 <ul>
 <li>
 November 27, 2026, by Weiping Huang:<br/>
@@ -154,6 +164,5 @@ First implementation.
 </ul>
 </html>"),
     Icon(coordinateSystem(extent={{-100,-100},{100,100}})),
-    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/RigidMediaPads/Validation/PadWithBasin_CompareEnergyPlus.mos"
-        "Simulate and plot"));
+    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/RigidMediaPads/Validation/PadWithBasin_CompareEnergyPlus.mos" "Simulate and plot"));
 end PadWithBasin_CompareEnergyPlus;

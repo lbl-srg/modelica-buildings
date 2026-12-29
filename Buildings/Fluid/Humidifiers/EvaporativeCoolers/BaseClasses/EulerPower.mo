@@ -4,12 +4,16 @@ function EulerPower
   extends Modelica.Icons.Function;
   input Buildings.Fluid.Movers.BaseClasses.Euler.peak peak
     "Peak operation point, with volume flow rate scaled for the group";
-  input Integer nMovers(min=1)=1 "Number of identical movers in parallel";
-  input Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParametersInternal
-    pressure "Pressure curve with both max flow rate and max pressure";
+  input Integer nMovers(min=1)=1
+    "Number of identical movers in parallel";
+  input Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParametersInternal pressure
+    "Pressure curve with both max flow rate and max pressure";
   output Buildings.Fluid.Movers.BaseClasses.Euler.powerWithDerivative power(
-    V_flow=zeros(11),P=zeros(11),d=zeros(11))
+    V_flow=zeros(11),
+    P=zeros(11),
+    d=zeros(11))
     "Power and its derivative vs. flow rate";
+
 protected
   Modelica.Units.SI.VolumeFlowRate V_flow[11]
     "Volumetric flow rate";
@@ -17,50 +21,51 @@ protected
     "Pressure rise";
   Real V_flow_dp_small(
     final unit="m3.Pa/s",
-    min = Modelica.Constants.eps) "Small value for regularisation";
+    min=Modelica.Constants.eps)
+    "Small value for regularisation";
 
 algorithm
   // Construct pressure curve of 10% max flow rate increments
-  //   from the given pressure curve
-  V_flow:={pressure.V_flow[end]*i*0.1 for i in 0:10};
+  // from the given pressure curve
+  V_flow := {pressure.V_flow[end]*i*0.1 for i in 0:10};
   for i in 1:11 loop
-    dp[i]:=Buildings.Utilities.Math.Functions.smoothInterpolation(
-             x=V_flow[i],
-             xSup=pressure.V_flow,
-             ySup=pressure.dp,
-             ensureMonotonicity=false);
+    dp[i] := Buildings.Utilities.Math.Functions.smoothInterpolation(
+      x=V_flow[i],
+      xSup=pressure.V_flow,
+      ySup=pressure.dp,
+      ensureMonotonicity=false);
   end for;
 
   // Compute the power and derivative on non-boundary points
-  //   using efficiency estimated by Euler number method
-  power.V_flow:=V_flow;
+  // using efficiency estimated by Euler number method
+  power.V_flow := V_flow;
   // In Euler.efficiency, the two flow-times-pressure terms scale with nMovers^2.
   // Scale the regularization consistently so that the Euler number ratio, and
   // hence the efficiency, are exactly those of one mover at V_flow/nMovers.
-  V_flow_dp_small :=nMovers*1E-4*max(pressure.V_flow)*max(pressure.dp);
+  V_flow_dp_small := nMovers*1E-4*max(pressure.V_flow)*max(pressure.dp);
 
   for i in 2:10 loop
-    power.P[i]:=V_flow[i] * dp[i]
-                / Buildings.Fluid.Movers.BaseClasses.Euler.efficiency(
-                    peak=peak,
-                    dp=dp[i],
-                    V_flow=V_flow[i],
-                    V_flow_dp_small=V_flow_dp_small/2);
+    power.P[i] := V_flow[i]*dp[i]/
+      Buildings.Fluid.Movers.BaseClasses.Euler.efficiency(
+        peak=peak,
+        dp=dp[i],
+        V_flow=V_flow[i],
+        V_flow_dp_small=V_flow_dp_small/2);
   end for;
 
-  power.d[2:10]:=Buildings.Utilities.Math.Functions.splineDerivatives(
-                   x=V_flow[2:10],
-                   y=power.P[2:10],
-                   ensureMonotonicity=false);
+  power.d[2:10] := Buildings.Utilities.Math.Functions.splineDerivatives(
+    x=V_flow[2:10],
+    y=power.P[2:10],
+    ensureMonotonicity=false);
 
   // Use linear extrapolation to find the boundary points
-  power.d[1]:=power.d[2];
-  power.d[11]:=power.d[10];
-  power.P[1]:=power.P[2]-power.d[2]*V_flow[2];
-  power.P[11]:=power.P[10]+power.d[10]*(V_flow[11]-V_flow[10]);
+  power.d[1] := power.d[2];
+  power.d[11] := power.d[10];
+  power.P[1] := power.P[2] - power.d[2]*V_flow[2];
+  power.P[11] := power.P[10] + power.d[10]*(V_flow[11] - V_flow[10]);
 
-annotation(smoothOrder=1,
-              Documentation(info="<html>
+  annotation (smoothOrder=1,
+    Documentation(info="<html>
 <p>
 This function is a copy of
 <a href=\"modelica://Buildings.Fluid.Movers.BaseClasses.Euler.power\">
@@ -86,7 +91,7 @@ equals the efficiency of one mover at <i>V&#775; &frasl; </i><code>nMovers</code
 and the power of the group is <code>nMovers</code> times the power of one mover.
 </p>
 </html>",
-revisions="<html>
+      revisions="<html>
 <ul>
 <li>
 December 14, 2026, by Weiping Huang:<br/>

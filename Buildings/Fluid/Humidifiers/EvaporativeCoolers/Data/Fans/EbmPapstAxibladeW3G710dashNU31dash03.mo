@@ -4,27 +4,20 @@ record EbmPapstAxibladeW3G710dashNU31dash03
   extends Buildings.Fluid.Movers.Data.Generic(
     final powerOrEfficiencyIsHydraulic=false,
     etaHydMet=Buildings.Fluid.Movers.BaseClasses.Types.HydraulicEfficiencyMethod.Power_VolumeFlowRate,
-    power(V_flow={4.3069, 4.5861, 4.8653, 5.1444,
-                   5.4236, 5.6479, 5.8722, 6.0965,
-                   6.3208, 6.5177, 6.7146, 6.9115,
-                   7.1083},
-               P={  3800.0, 3719.9, 3617.9, 3498.4,
-                    3366.0, 3242.7, 3098.7, 2941.8,
-                    2780.0, 2633.8, 2479.6, 2318.0,
-                    2150.0}),
-    pressure(V_flow={4.3069, 4.5861, 4.8653, 5.1444,
-                      5.4236, 5.6479, 5.8722, 6.0965,
-                      6.3208, 6.5177, 6.7146, 6.9115,
-                      7.1083},
-                 dp={  420.0, 396.5, 368.0, 335.6,
-                       300.0, 267.4, 230.2, 190.4,
-                       150.0, 114.2,  77.3,  39.2,
-                         0.0}));
+    power(
+      V_flow={4.3069,4.5861,4.8653,5.1444,5.4236,5.6479,5.8722,6.0965,6.3208,6.5177,
+        6.7146,6.9115,7.1083},
+      P={3800.0,3719.9,3617.9,3498.4,3366.0,3242.7,3098.7,2941.8,2780.0,2633.8,
+        2479.6,2318.0,2150.0}),
+    pressure(
+      V_flow={4.3069,4.5861,4.8653,5.1444,5.4236,5.6479,5.8722,6.0965,6.3208,6.5177,
+        6.7146,6.9115,7.1083},
+      dp={420.0,396.5,368.0,335.6,300.0,267.4,230.2,190.4,150.0,114.2,77.3,39.2,
+        0.0}));
 
-  annotation (
-defaultComponentPrefixes="parameter",
-defaultComponentName="per",
-Documentation(info="<html>
+  annotation (defaultComponentPrefixes="parameter",
+    defaultComponentName="per",
+    Documentation(info="<html>
 <p>
 Fan performance data for the ebm-papst AxiBlade axial fan
 W3G 710-NU31-03.
@@ -77,7 +70,7 @@ ebm-papst Mulfingen GmbH &amp; Co. KG, Item no. 57489-5-9980,
 Change 289792, approved 2024-02-20.
 </p>
 </html>",
-revisions="<html>
+      revisions="<html>
 <ul>
 <li>
 December 15, 2026, by Weiping Huang:<br/>

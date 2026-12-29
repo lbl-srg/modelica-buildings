@@ -5,7 +5,7 @@ model PadWithBasin_DryWetSwitch
 
   replaceable package MediumA = Buildings.Media.Air
     "Medium";
-  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal = 2
+  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=2
     "Nominal supply air volume flowrate";
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin padWitBas(
@@ -15,13 +15,13 @@ model PadWithBasin_DryWetSwitch
     basBasAre=2,
     mMakUpWat_flow_nominal=0.5,
     mRecLoo_flow_nominal=1.261,
-    dpRecLoo_nominal(displayUnit="Pa") = 40000,
+    dpRecLoo_nominal(displayUnit="Pa")=40000,
     cycCon=4,
     numRecPum=2,
-    redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
-      perRecPum) "Rigid media pad with basin model"
-                                             annotation (Placement(
-        transformation(origin={20,0}, extent={{-10,-10},{10,10}})));
+    redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8 perRecPum)
+    "Rigid media pad with basin model"
+    annotation (Placement(transformation(origin={20,0},
+      extent={{-10,-10},{10,10}})));
   Buildings.Fluid.Sources.Boundary_pT sin(
     redeclare final package Medium = MediumA,
     final nPorts=1)
@@ -44,7 +44,8 @@ model PadWithBasin_DryWetSwitch
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
     annotation (Placement(transformation(extent={{-120,40},{-100,60}})));
   Buildings.BoundaryConditions.WeatherData.ReaderTMY3 weaDat(
-    filNam=ModelicaServices.ExternalReferences.loadResource("modelica://Buildings/Resources/weatherdata/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.mos"))
+    filNam=ModelicaServices.ExternalReferences.loadResource(
+      "modelica://Buildings/Resources/weatherdata/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.mos"))
     "Weather data"
     annotation (Placement(transformation(extent={{-150,-10},{-130,10}})));
   Buildings.Fluid.Sensors.TemperatureTwoPort senTemIn(
@@ -61,29 +62,28 @@ model PadWithBasin_DryWetSwitch
     final m_flow_nominal=m_flow_nominal,
     final T_start=293.15)
     "Outlet air temperature sensor"
-    annotation (Placement(transformation(
-      extent={{50,-10},{70,10}})));
+    annotation (Placement(transformation(extent={{50,-10},{70,10}})));
   Buildings.Fluid.Sensors.MassFractionTwoPort senMasFraIn(
     redeclare final package Medium = MediumA,
     final m_flow_nominal=m_flow_nominal)
     "Inlet air water mass fraction sensor"
-    annotation (Placement(transformation(
-      extent={{-30,-10},{-10,10}})));
+    annotation (Placement(transformation(extent={{-30,-10},{-10,10}})));
   Buildings.Fluid.Sensors.MassFractionTwoPort senMasFraOut(
     redeclare final package Medium = MediumA,
     final m_flow_nominal=m_flow_nominal)
     "Outlet air water mass fraction sensor"
     annotation (Placement(transformation(origin={100,0},
       extent={{-10,-10},{10,10}})));
+
 equation
-  connect(senMasFraOut.port_a, senTemOut.port_b)
-    annotation (Line(points={{90,0},{70,0}},   color={0,127,255}));
+  connect(senTemOut.port_b, senMasFraOut.port_a)
+    annotation (Line(points={{70,0},{90,0}}, color={0,127,255}));
   connect(senMasFraOut.port_b, sin.ports[1])
     annotation (Line(points={{110,0},{130,0}}, color={0,127,255}));
   connect(sou.ports[1], senTemIn.port_a)
-    annotation (Line(points={{-90,0},{-70,0}},   color={0,127,255}));
+    annotation (Line(points={{-90,0},{-70,0}}, color={0,127,255}));
   connect(senTemIn.port_b, senMasFraIn.port_a)
-    annotation (Line(points={{-50,0},{-30,0}},   color={0,127,255}));
+    annotation (Line(points={{-50,0},{-30,0}}, color={0,127,255}));
   connect(senMasFraIn.port_b, padWitBas.port_a)
     annotation (Line(points={{-10,0},{10,0}}, color={0,127,255}));
   connect(wetMod.y, padWitBas.wetMod)
@@ -93,14 +93,14 @@ equation
       color={255,204,51}, thickness=0.5));
   connect(padWitBas.port_b, senTemOut.port_a)
     annotation (Line(points={{30,0},{50,0}}, color={0,127,255}));
-annotation (
-  Diagram(coordinateSystem(extent={{-160,-100},{160,100}})),
-  experiment(
+
+  annotation (Diagram(coordinateSystem(extent={{-160,-100},{160,100}})),
+    experiment(
       StartTime=18144000,
       StopTime=18230400,
       Interval=60,
       Tolerance=1e-06),
-  Documentation(info="<html>
+    Documentation(info="<html>
 <p>
 This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.PadWithBasin\">
@@ -113,7 +113,8 @@ constant air mass flow rate and time-varying outdoor air conditions at the inlet
 <p>
 The outdoor air conditions are obtained from the Chicago TMY3 weather file.
 </p>
-</html>", revisions="<html>
+</html>",
+      revisions="<html>
 <ul>
 <li>
 November 27, 2026, by Weiping Huang:<br/>
@@ -130,6 +131,5 @@ First implementation.
 </ul>
 </html>"),
     Icon(coordinateSystem(extent={{-100,-100},{100,100}})),
-    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/RigidMediaPads/Validation/PadWithBasin_DryWetSwitch.mos"
-        "Simulate and plot"));
+    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/RigidMediaPads/Validation/PadWithBasin_DryWetSwitch.mos" "Simulate and plot"));
 end PadWithBasin_DryWetSwitch;

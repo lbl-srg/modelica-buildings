@@ -1,8 +1,8 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Validation;
 model IndirectDry
   "Validation model for indirect dry evaporative cooler"
-
   extends Modelica.Icons.Example;
+
   replaceable package MediumW = Buildings.Media.Water
     "Medium Water";
   /*
@@ -11,41 +11,49 @@ model IndirectDry
   */
   parameter Modelica.Units.SI.Temperature TSwi=308.15
     "Switch temperature for switching tower pump on";
+  parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic perIndDryEvaCoo
+    "Performance record of the indirect dry evaporative cooler"
+    annotation (Placement(transformation(extent={{80,60},{100,80}})));
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry indDryEvaCoo(
     redeclare package Medium = MediumW,
-    final dp1_nominal(displayUnit="Pa") = 6000,
+    final dp1_nominal(displayUnit="Pa")=6000,
     perIndDryEvaCoo=perIndDryEvaCoo)
-                 "Indirect dry evaporative cooler" annotation (Placement(
-        transformation(origin={-10,10},
-                                      extent={{-10,-10},{10,10}})));
+    "Indirect dry evaporative cooler"
+    annotation (Placement(transformation(origin={-10,10},
+      extent={{-10,-10},{10,10}})));
   Buildings.Controls.OBC.CDL.Logical.Sources.Constant wetMod(final k=true)
     "True: the rigid media pad and its basin are operating on the wet mode; false: they are operating on the dry mode"
     annotation (Placement(transformation(extent={{-140,-20},{-120,0}})));
-  Movers.FlowControlled_m_flow                 pum(
+  Buildings.Fluid.Movers.FlowControlled_m_flow pum(
     redeclare package Medium = MediumW,
     addPowerToMedium=false,
     m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal,
     nominalValuesDefineDefaultPressureCurve=true)
     "Pump for condenser water loop"
     annotation (Placement(transformation(extent={{-140,20},{-120,40}})));
-  Sensors.TemperatureTwoPort                 TEnt(redeclare package Medium =
-        MediumW, m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal) "Water entering temperature"
+  Buildings.Fluid.Sensors.TemperatureTwoPort TEnt(
+    redeclare package Medium = MediumW,
+    m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal)
+    "Water entering temperature"
     annotation (Placement(transformation(extent={{-100,20},{-80,40}})));
-  Modelica.Thermal.HeatTransfer.Sources.FixedHeatFlow fixHeaFlo(Q_flow=
-        perIndDryEvaCoo.perDryCoiHex.Q_flow_nominal*0.9)
-                                      "Fixed heat flow rate"
+  Modelica.Thermal.HeatTransfer.Sources.FixedHeatFlow fixHeaFlo(
+    Q_flow=perIndDryEvaCoo.perDryCoiHex.Q_flow_nominal*0.9)
+    "Fixed heat flow rate"
     annotation (Placement(transformation(extent={{-20,100},{0,120}})));
-  MixingVolumes.MixingVolume                 vol(
+  Buildings.Fluid.MixingVolumes.MixingVolume vol(
     T_start=TSwi,
     nPorts=2,
     redeclare package Medium = MediumW,
     m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal,
     V=15,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial)
+    "Water volume to which the heat load is added"
     annotation (Placement(transformation(extent={{40,60},{60,80}})));
-  Sources.Boundary_pT                 exp(redeclare package Medium = MediumW, nPorts=1)
-              "Expansion vessel"
+  Buildings.Fluid.Sources.Boundary_pT exp(
+    redeclare package Medium = MediumW,
+    nPorts=1)
+    "Expansion vessel"
     annotation (Placement(transformation(extent={{140,0},{120,20}})));
   Modelica.Blocks.Logical.OnOffController onOffCon(
     bandwidth=2,
@@ -53,14 +61,17 @@ model IndirectDry
     u(unit="K", displayUnit="degC"))
     "On/off controller"
     annotation (Placement(transformation(extent={{-110,120},{-90,140}})));
-  Modelica.Blocks.Logical.Switch swi "Control switch for chilled water pump"
+  Modelica.Blocks.Logical.Switch swi
+    "Control switch for chilled water pump"
     annotation (Placement(transformation(extent={{-70,120},{-50,140}})));
   Modelica.Blocks.Sources.Constant TSwiVal(k=TSwi)
     "Switch temperature value for switching tower pump on"
-    annotation (Placement(transformation(extent={{-170,114},{-150,134}})));
-  Modelica.Blocks.Sources.Constant zer(k=0) "Zero flow rate"
+    annotation (Placement(transformation(extent={{-170,110},{-150,130}})));
+  Modelica.Blocks.Sources.Constant zer(k=0)
+    "Zero flow rate"
     annotation (Placement(transformation(extent={{-110,90},{-90,110}})));
-  Modelica.Blocks.Sources.Constant m_flow(k=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal)
+  Modelica.Blocks.Sources.Constant m_flow(
+    k=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal)
     "Water flow rate"
     annotation (Placement(transformation(extent={{-110,150},{-90,170}})));
   Modelica.Thermal.HeatTransfer.Sensors.TemperatureSensor TVol
@@ -77,82 +88,80 @@ model IndirectDry
     initType=Modelica.Blocks.Types.Init.InitialState)
     "Controller for tower fan"
     annotation (Placement(transformation(extent={{-100,-120},{-80,-100}})));
-  BoundaryConditions.WeatherData.ReaderTMY3           weaDat(final
-      computeWetBulbTemperature=false, filNam=
-        ModelicaServices.ExternalReferences.loadResource(
-        "modelica://Buildings/Resources/weatherdata/USA_CO_Denver.Intl.AP.725650_TMY3.mos"))
+  Buildings.BoundaryConditions.WeatherData.ReaderTMY3 weaDat(
+    final computeWetBulbTemperature=false,
+    filNam=ModelicaServices.ExternalReferences.loadResource(
+      "modelica://Buildings/Resources/weatherdata/USA_CO_Denver.Intl.AP.725650_TMY3.mos"))
+    "Weather data"
     annotation (Placement(transformation(extent={{-180,-50},{-160,-30}})));
-  Sensors.TemperatureTwoPort TLvg(redeclare package Medium = MediumW,
-      m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal) "Water leaving temperature"
+  Buildings.Fluid.Sensors.TemperatureTwoPort TLvg(
+    redeclare package Medium = MediumW,
+    m_flow_nominal=perIndDryEvaCoo.perDryCoiHex.m1_flow_nominal)
+    "Water leaving temperature"
     annotation (Placement(transformation(extent={{20,0},{40,20}})));
-  parameter Data.IndirectDry.Generic perIndDryEvaCoo
-    "Performance record of the indirect dry evaporative cooler"
-    annotation (Placement(transformation(extent={{80,60},{100,80}})));
-equation
 
-  connect(wetMod.y, indDryEvaCoo.wetMod) annotation (Line(points={{-118,-10},{
-          -100,-10},{-100,16},{-22,16}},
-                                 color={255,0,255}));
+equation
+  connect(wetMod.y, indDryEvaCoo.wetMod)
+    annotation (Line(points={{-118,-10},{-100,-10},{-100,16},{-22,16}},
+      color={255,0,255}));
   connect(pum.port_b, TEnt.port_a)
     annotation (Line(points={{-120,30},{-100,30}}, color={0,127,255}));
-  connect(TEnt.port_b, indDryEvaCoo.port_a) annotation (Line(points={{-80,30},{
-          -60,30},{-60,10},{-20,10}},
-                                    color={0,127,255}));
-  connect(vol.ports[1], pum.port_a) annotation (Line(points={{49,60},{-160,60},{
-          -160,30},{-140,30}},  color={0,127,255}));
-  connect(fixHeaFlo.port, vol.heatPort) annotation (Line(points={{0,110},{20,
-          110},{20,70},{40,70}},color={191,0,0}));
-  connect(onOffCon.y,swi. u2)
-   annotation (Line(points={{-89,130},{-72,130}},
-                                                color={255,0,255}));
-  connect(zer.y,swi. u3)
-   annotation (Line(points={{-89,100},{-80,100},{-80,122},{-72,122}},
-     color={0,0,127}));
-  connect(m_flow.y,swi. u1)
-   annotation (Line(points={{-89,160},{-80,160},{-80,138},{-72,138}},
-     color={0,0,127}));
-  connect(onOffCon.u, TSwiVal.y)
-    annotation (Line(points={{-112,124},{-149,124}}, color={0,0,127}));
-  connect(TVol.T,onOffCon. reference)
-   annotation (Line(points={{-139,170},{-130,170},{-130,136},{-112,136}},
+  connect(TEnt.port_b, indDryEvaCoo.port_a)
+    annotation (Line(points={{-80,30},{-60,30},{-60,10},{-20,10}},
+      color={0,127,255}));
+  connect(vol.ports[1], pum.port_a)
+    annotation (Line(points={{49,60},{-160,60},{-160,30},{-140,30}},
+      color={0,127,255}));
+  connect(fixHeaFlo.port, vol.heatPort)
+    annotation (Line(points={{0,110},{20,110},{20,70},{40,70}}, color={191,0,0}));
+  connect(onOffCon.y, swi.u2)
+    annotation (Line(points={{-89,130},{-72,130}}, color={255,0,255}));
+  connect(zer.y, swi.u3)
+    annotation (Line(points={{-89,100},{-80,100},{-80,122},{-72,122}},
       color={0,0,127}));
-  connect(vol.heatPort, TVol.port) annotation (Line(points={{40,70},{-190,70},{
-          -190,170},{-160,170}}, color={191,0,0}));
-  connect(swi.y, pum.m_flow_in) annotation (Line(points={{-49,130},{-40,130},{
-          -40,80},{-130,80},{-130,42}},
-                              color={0,0,127}));
+  connect(m_flow.y, swi.u1)
+    annotation (Line(points={{-89,160},{-80,160},{-80,138},{-72,138}},
+      color={0,0,127}));
+  connect(TSwiVal.y, onOffCon.u)
+    annotation (Line(points={{-149,120},{-130,120},{-130,124},{-112,124}},
+      color={0,0,127}));
+  connect(TVol.T, onOffCon.reference)
+    annotation (Line(points={{-139,170},{-130,170},{-130,136},{-112,136}},
+      color={0,0,127}));
+  connect(vol.heatPort, TVol.port)
+    annotation (Line(points={{40,70},{-190,70},{-190,170},{-160,170}},
+      color={191,0,0}));
+  connect(swi.y, pum.m_flow_in)
+    annotation (Line(points={{-49,130},{-40,130},{-40,80},{-130,80},{-130,42}},
+      color={0,0,127}));
   connect(TSetLea.y, conFan.u_s)
-    annotation (Line(points={{-139,-110},{-102,-110}},
-                                                    color={0,0,127}));
-  connect(weaDat.weaBus, indDryEvaCoo.weaBus) annotation (Line(
-      points={{-160,-40},{-8,-40},{-8,5},{-7,5}},
-      color={255,204,51},
+    annotation (Line(points={{-139,-110},{-102,-110}}, color={0,0,127}));
+  connect(weaDat.weaBus, indDryEvaCoo.weaBus)
+    annotation (Line(points={{-160,-40},{-7,-40},{-7,5}}, color={255,204,51},
       thickness=0.5));
-  connect(conFan.y, indDryEvaCoo.uFan) annotation (Line(points={{-79,-110},{-40,
-          -110},{-40,4},{-22,4}},  color={0,0,127}));
+  connect(conFan.y, indDryEvaCoo.uFan)
+    annotation (Line(points={{-79,-110},{-40,-110},{-40,4},{-22,4}},
+      color={0,0,127}));
   connect(indDryEvaCoo.port_b, TLvg.port_a)
-    annotation (Line(points={{0,10},{20,10}},
-                                            color={0,127,255}));
-  connect(TLvg.port_b, exp.ports[1]) annotation (Line(points={{40,10},{120,10}},
-                         color={0,127,255}));
-  connect(TLvg.port_b, vol.ports[2]) annotation (Line(points={{40,10},{50,10},{
-          50,60},{51,60}},
-                        color={0,127,255}));
-  connect(TLvg.T, conFan.u_m) annotation (Line(points={{30,21},{30,40},{80,40},
-          {80,-140},{-90,-140},{-90,-122}},
-                                         color={0,0,127}));
-annotation (
-  Diagram(coordinateSystem(extent={{-200,-180},{180,180}})),
-  Icon(coordinateSystem(extent={{-100,-100},{100,100}})),
-  experiment(
+    annotation (Line(points={{0,10},{20,10}}, color={0,127,255}));
+  connect(TLvg.port_b, exp.ports[1])
+    annotation (Line(points={{40,10},{120,10}}, color={0,127,255}));
+  connect(TLvg.port_b, vol.ports[2])
+    annotation (Line(points={{40,10},{50,10},{50,60},{51,60}}, color={0,127,255}));
+  connect(TLvg.T, conFan.u_m)
+    annotation (Line(points={{30,21},{30,40},{80,40},{80,-140},{-90,-140},
+      {-90,-122}}, color={0,0,127}));
+
+  annotation (Diagram(coordinateSystem(extent={{-200,-180},{180,180}})),
+    Icon(coordinateSystem(extent={{-100,-100},{100,100}})),
+    experiment(
       StartTime=15206400,
       StopTime=15292800,
       Interval=60,
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
-  __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/Validation/IndirectDry.mos"
-      "Simulate and plot"),
-  Documentation(info="<html>
+    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/Validation/IndirectDry.mos" "Simulate and plot"),
+    Documentation(info="<html>
 <p>
 This model validates
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry\">
@@ -167,7 +176,8 @@ for the leaving water temperature.
 <p>
 The outdoor air conditions are obtained from the Denver TMY3 weather file.
 </p>
-</html>", revisions="<html>
+</html>",
+      revisions="<html>
 <ul>
 <li>
 December 18, 2026, by Weiping Huang:<br/>

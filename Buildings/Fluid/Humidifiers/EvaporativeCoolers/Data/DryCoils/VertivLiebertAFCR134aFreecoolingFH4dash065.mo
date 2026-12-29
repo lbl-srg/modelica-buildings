@@ -1,7 +1,7 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils;
 record VertivLiebertAFCR134aFreecoolingFH4dash065
   "Data record for the finned dry coil from Vertiv_Liebert_AFC_R134a_Freecooling_FH4_065"
-  extends Generic(
+  extends Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.Generic(
     T_a1_nominal=298.70,
     T_a2_nominal=283.25,
     m1_flow_nominal=30.91,
@@ -9,10 +9,9 @@ record VertivLiebertAFCR134aFreecoolingFH4dash065
     Q_flow_nominal=669000,
     dp2_nominal=360);
 
-  annotation (
-  defaultComponentPrefixes = "parameter",
-  defaultComponentName = "per",
-  Documentation(revisions="<html>
+  annotation (defaultComponentPrefixes="parameter",
+    defaultComponentName="per",
+    Documentation(revisions="<html>
 <ul>
 <li>
 December 14, 2026, by Weiping Huang:<br/>
@@ -23,7 +22,8 @@ December 14, 2026, by Weiping Huang:<br/>
 First implementation.
 </li>
 </ul>
-</html>", info="<html>
+</html>",
+      info="<html>
 <p>
 Record containing nominal parameters for the finned dry coil of the
 Vertiv&trade; Liebert&reg; AFC R134a Screw Freecooling Version FH4
@@ -36,12 +36,12 @@ performance data of the Vertiv&trade; Liebert&reg; AFC in the product brochure.
 </p>
 <ul>
 <li>
-<i>Q_flow_nominal = 669000 W</i>:
+<code>Q_flow_nominal = 669000 W</code>:
 The product brochure states a cooling capacity of <i>669 kW</i> for
 model 065.
 </li>
 <li>
-<i>m1_flow_nominal = 30.91 kg/s</i>:
+<code>m1_flow_nominal = 30.91 kg/s</code>:
 The product brochure states a fluid flow of <i>107 m<sup>3</sup>/h</i>, and
 the process fluid is ethylene glycol 30%. Using the density of ethylene glycol
 30% at <i>25&deg;C</i>, which is about <i>1040 kg/m<sup>3</sup></i>, this
@@ -49,7 +49,7 @@ corresponds to a nominal process fluid mass flow rate of
 <i>m&#775;<sub>1</sub> = 107/3600 &times; 1040 = 30.91 kg/s</i>.
 </li>
 <li>
-<i>T_a1_nominal = 298.70 K (25.55&deg;C)</i>:
+<code>T_a1_nominal = 298.70 K (25.55&deg;C)</code>:
 The product brochure states a fluid outlet temperature of <i>20&deg;C</i>.
 Using <i>Q = m&#775; c<sub>p</sub> &Delta;T</i> with the cooling capacity
 <i>Q = 669 kW</i>, the nominal process fluid mass flow rate
@@ -58,13 +58,13 @@ ethylene glycol 30%, which is about <i>3900 J/(kg &middot; K)</i>, the fluid
 inlet temperature is calculated to be <i>25.55&deg;C</i>.
 </li>
 <li>
-<i>T_a2_nominal = 283.25 K (10.10&deg;C)</i>:
+<code>T_a2_nominal = 283.25 K (10.10&deg;C)</code>:
 The product brochure states that when the pad is not used, the nominal
 entering air dry-bulb temperature (the outside air temperature at which full
 free cooling is achieved) is <i>10.10&deg;C</i>.
 </li>
 <li>
-<i>m2_flow_nominal = 48.5 kg/s</i>:
+<code>m2_flow_nominal = 48.5 kg/s</code>:
 The product brochure does not directly provide the nominal air mass flow rate
 for model 065. Assuming that models 065 and 075 have the same finned coil heat
 exchanger (thus the same <i>UA</i>) and the same air flow rate, combining the
@@ -72,14 +72,14 @@ rating data of both models yields an estimated nominal air mass flow rate of
 <i>48.5 kg/s</i>, which is taken for both models 065 and 075.
 </li>
 <li>
-<i>dp2_nominal = 360 Pa</i>:
+<code>dp2_nominal = 360 Pa</code>:
 This value comes from a back-calculation of matching the fan curve to a known
 value of the fan power. A Vertiv replacement-part listing for an EC axial fan
 identifies ebm-papst as the manufacturer and gives a power of <i>3.5 kW</i>.
 Matching the
 full fan curve of the ebm-papst axial fans used on this unit to this fan power
 yields an approximate finned coil heat exchanger air-side pressure drop of about
-<i>360 Pa</i> at the nominal air flow rate <i>m2_flow_nominal = 48.5 kg/s</i>.
+<i>360 Pa</i> at the nominal air flow rate <code>m2_flow_nominal = 48.5 kg/s</code>.
 </li>
 </ul>
 <h4>Typical use</h4>

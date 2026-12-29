@@ -1,7 +1,7 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters;
 record CELdek7090dash15slash150mm
   "Data for CELdek 7090-15/150mm rigid media pad"
-  extends Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic (
+  extends Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Generic(
     final efficiency(
       v={0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,10},
       eta={0.926,0.908,0.881,0.854,0.828,0.808,0.788,0.766,0.752,0.731,0.719,0.547}),
@@ -9,13 +9,12 @@ record CELdek7090dash15slash150mm
     final v_nominal=3.5,
     final n=1.9259);
 
-  annotation (
-defaultComponentPrefixes="parameter",
-defaultComponentName="per",
-Documentation(info="<html>
+  annotation (defaultComponentPrefixes="parameter",
+    defaultComponentName="per",
+    Documentation(info="<html>
 <p>
 This data record contains performance data for a CELdek 7090-15/150mm evaporative
-pad from Munters. 
+pad from Munters.
 </p>
 <p>
 The data points are digitized from the Munters CELdek 7090-15 Evaporative Pad
@@ -27,11 +26,11 @@ fitted into the pressure drop data points:
 <i>dp = a v<sup>n</sup></i>
 </p>
 <p>
-We found <i>a = 14.3956</i> and <i>n = 1.9259</i>. By setting the nominal air
-velocity <i>v_nominal = 3.5 m/s</i> and plug this into the fitted equation, the
-nominal pressure drop <i>dp_nominal = 160.71 Pa</i>. Only <i>dp_nominal</i>,
-<i>v_nominal</i>, and the flow exponent for pressure drop <i>n</i> are included in
-this data record.
+We found <i>a = 14.3956</i> and <code>n = 1.9259</code>. By setting the nominal air
+velocity <code>v_nominal = 3.5 m/s</code> and plug this into the fitted equation, the
+nominal pressure drop <code>dp_nominal = 160.71 Pa</code>. Only
+<code>dp_nominal</code>, <code>v_nominal</code>, and the flow exponent for pressure
+drop <code>n</code> are included in this data record.
 </p>
 <p>
 Data points for saturation efficiency were extracted from the graph for air
@@ -52,7 +51,8 @@ original set of saturation efficiency data points in this data record.
 <a href=\"https://munters.sies.si/images/pdf/celdek7090.pdf\">Munters CELdek 7090-15
 Evaporative Pad Specification Sheet</a>, July 26, 2026.
 </p>
-</html>", revisions="<html>
+</html>",
+      revisions="<html>
 <ul>
 <li>
 July 08, 2026, by Weiping Huang:<br/>

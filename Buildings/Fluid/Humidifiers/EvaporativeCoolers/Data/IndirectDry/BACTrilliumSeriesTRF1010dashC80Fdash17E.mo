@@ -1,7 +1,7 @@
 within Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry;
 record BACTrilliumSeriesTRF1010dashC80Fdash17E
   "Data record for the indirect dry evaporative cooler BAC TrilliumSeries TRF 1010-C80F-17E"
-  extends Generic(
+  extends Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.IndirectDry.Generic(
     padAre=14.74,
     mRecLoo_flow_nominal=1.261,
     dpRecLoo_nominal=63200,
@@ -12,23 +12,14 @@ record BACTrilliumSeriesTRF1010dashC80Fdash17E
     basBasAre=1.5,
     basHei=0.5,
     mMakUpWat_flow_nominal=0.5,
-    redeclare parameter
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.BACTrilliumSeriesTRF1010dashC80Fdash17E
-      perDryCoiHex,
-    redeclare parameter
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03
-      perFan,
-    redeclare parameter
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELdek7090dash15slash150mm
-      perPad,
-    redeclare parameter
-      Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabFeka300
-      perRecPum);
+    redeclare parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.BACTrilliumSeriesTRF1010dashC80Fdash17E perDryCoiHex,
+    redeclare parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03 perFan,
+    redeclare parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELdek7090dash15slash150mm perPad,
+    redeclare parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Pumps.DabFeka300 perRecPum);
 
-  annotation (
-  defaultComponentPrefixes = "parameter",
-  defaultComponentName = "perIndDryEvaCoo",
-  Documentation(revisions="<html>
+  annotation (defaultComponentPrefixes="parameter",
+    defaultComponentName="perIndDryEvaCoo",
+    Documentation(revisions="<html>
 <ul>
 <li>
 December 17, 2026, by Weiping Huang:<br/>
@@ -40,7 +31,8 @@ December 15, 2026, by Weiping Huang:<br/>
 First implementation.
 </li>
 </ul>
-</html>", info="<html>
+</html>",
+      info="<html>
 <p>
 Record containing the design parameters of the Baltimore Aircoil Company (BAC)
 TrilliumSeries&reg; Adiabatic Cooler TRF 1010-C80F-17E indirect dry evaporative
@@ -104,25 +96,25 @@ data are available, this equipment record therefore uses the Munters CELdek
 not confirmation of the original pad supplier.
 </li>
 <li>
-<code>perRecPum</code>, <code>mRecLoo_flow_nominal=1.261</code>, and <code>dpRecLoo_nominal = 63200 Pa</code>:
-BAC does not state the nominal flow rate of its two recirculation pumps. Empirical
-experience gives each recirculation pump  a nominal flow rate of <i>38 L/min</i>;
-thus, two recirculation pumps together have a nominal flow rate of <i>76 L/min</i>,
-or <i>1.261 kg/s</i> if water density is assumed to be <i>995.586 kg/m3</i>.
-BAC states only that each recirculation pump has an output of <i>1/3 hp</i>, without
-identifying its manufacturer. Separate research found the DAB FEKA 300 as a
-recirculation-suitable pump with an electric input power of <i>440 W</i> and a
-mechanical output of <i>1/3 hp</i>. It should therefore represent the pump
-power of this cooler with good accuracy. The default recirculation-loop
-pressure drop is selected to match the DAB FEKA 300 pressure-rise data in
-<code>DabFeka300</code>; it is not a pressure drop published by BAC.
+<code>perRecPum</code>, <code>mRecLoo_flow_nominal=1.261</code>, and
+<code>dpRecLoo_nominal = 63200 Pa</code>: BAC does not state the nominal flow rate of
+its two recirculation pumps. Empirical experience gives each recirculation pump a
+nominal flow rate of <i>38 L/min</i>; thus, two recirculation pumps together have a
+nominal flow rate of <i>76 L/min</i>, or <i>1.261 kg/s</i> if water density is
+assumed to be <i>995.586 kg/m3</i>. BAC states only that each recirculation pump has
+an output of <i>1/3 hp</i>, without identifying its manufacturer. Separate research
+found the DAB FEKA 300 as a recirculation-suitable pump with an electric input power
+of <i>440 W</i> and a mechanical output of <i>1/3 hp</i>. It should therefore
+represent the pump power of this cooler with good accuracy. The default
+recirculation-loop pressure drop is selected to match the DAB FEKA 300 pressure-rise
+data in <code>DabFeka300</code>; it is not a pressure drop published by BAC.
 </li>
 <li>
 <code>basBasAre = 1.5 m<sup>2</sup></code>,
-<code>basHei = 0.5 m</code>, and <code>mMakUpWat_flow_nominal=0.5 kg/s</code>: These values
-are based on empirical experience, not on technical documents for this specific
-cooler. They are expected to have minimal impact on the accuracy of the calculated
-water consumption and electric power consumption. They can be replaced if
+<code>basHei = 0.5 m</code>, and <code>mMakUpWat_flow_nominal=0.5 kg/s</code>: These
+values are based on empirical experience, not on technical documents for this
+specific cooler. They are expected to have minimal impact on the accuracy of the
+calculated water consumption and electric power consumption. They can be replaced if
 equipment-specific data become available.
 </li>
 </ul>
@@ -198,6 +190,5 @@ Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data.Munters.CELde
 DAB Pumps, NOVA-FEKA Submersible Pumps data sheet</a>.
 Source of the FEKA 300 electrical and pressure-rise data.
 </p>
-
 </html>"));
 end BACTrilliumSeriesTRF1010dashC80Fdash17E;

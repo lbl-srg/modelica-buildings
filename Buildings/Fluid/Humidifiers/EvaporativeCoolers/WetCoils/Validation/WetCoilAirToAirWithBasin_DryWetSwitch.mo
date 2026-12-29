@@ -3,8 +3,8 @@ model WetCoilAirToAirWithBasin_DryWetSwitch
   "Validation model for the secondary outlet air of the wet coil in wet and dry mode"
   extends Modelica.Icons.Example;
 
-  final package MediumA = Buildings.Media.Air "Moist air medium";
-
+  final package MediumA = Buildings.Media.Air
+    "Moist air medium";
   parameter Modelica.Units.SI.MassFlowRate m1_flow_nominal=2.45
     "Primary nominal mass flow rate";
   parameter Modelica.Units.SI.MassFlowRate m2_flow_nominal=2.45
@@ -21,10 +21,10 @@ model WetCoilAirToAirWithBasin_DryWetSwitch
     basBasAre=2,
     mMakUpWat_flow_nominal=0.5,
     mRecLoo_flow_nominal=1.261,
-    dpRecLoo_nominal(displayUnit="Pa") = 40000,
+    dpRecLoo_nominal(displayUnit="Pa")=40000,
     cycCon=4,
-    redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8
-      perRecPum) "Air-to-air wet coil with basin"
+    redeclare Buildings.Fluid.Movers.Data.Pumps.Wilo.Stratos30slash1to8 perRecPum)
+    "Air-to-air wet coil with basin"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Buildings.Fluid.Sources.MassFlowSource_T souPri(
     redeclare final package Medium = MediumA,
@@ -85,7 +85,6 @@ model WetCoilAirToAirWithBasin_DryWetSwitch
     offset=0.6*m2_flow_nominal)
     "Secondary air mass flow rate"
     annotation (Placement(transformation(extent={{-120,-20},{-100,0}})));
-
   Modelica.Units.SI.TemperatureDifference dTSecOut=
     senTemSecOut.T - wetCoiAirToAirWitBas.TDryBulSecOut
     "Difference between temperature at port_b2 and calculated outlet temperature";
@@ -110,37 +109,41 @@ equation
   assert(abs(dmWat_flow) < 1e-6,
     "The water added to the secondary air must be equal to mEvaWat_flow.");
   assert(abs(dH_flow) < 1,
-    "Energy must be conserved between the two air streams and the evaporated water.");
+    "Energy must be conserved between the two air streams and the evaporated " +
+    "water.");
 
-  connect(wetMod.y, wetCoiAirToAirWitBas.wetMod) annotation (Line(points={{-98,70},
-          {-20,70},{-20,0},{-12,0}}, color={255,0,255}));
-  connect(mSec_flow.y, souSec.m_flow_in) annotation (Line(points={{-99,-10},{-80,
-          -10},{-80,-32},{-62,-32}}, color={0,0,127}));
-  connect(TSecIn.y, souSec.T_in) annotation (Line(points={{-99,-50},{-80,-50},{-80,
-          -36},{-62,-36}}, color={0,0,127}));
-  connect(souPri.ports[1], wetCoiAirToAirWitBas.port_a1) annotation (Line(
-        points={{-40,30},{-30,30},{-30,6},{-10,6}}, color={0,127,255}));
-  connect(souSec.ports[1], wetCoiAirToAirWitBas.port_a2) annotation (Line(
-        points={{-40,-40},{-30,-40},{-30,-6},{-10,-6}}, color={0,127,255}));
-  connect(wetCoiAirToAirWitBas.port_b1, senTemPriOut.port_a) annotation (Line(
-        points={{10,6},{20,6},{20,30},{30,30}}, color={0,127,255}));
-  connect(wetCoiAirToAirWitBas.port_b2, senTemSecOut.port_a) annotation (Line(
-        points={{10,-6},{20,-6},{20,-40},{30,-40}}, color={0,127,255}));
+  connect(wetMod.y, wetCoiAirToAirWitBas.wetMod)
+    annotation (Line(points={{-98,70},{-20,70},{-20,0},{-12,0}}, color={255,0,255}));
+  connect(mSec_flow.y, souSec.m_flow_in)
+    annotation (Line(points={{-99,-10},{-80,-10},{-80,-32},{-62,-32}},
+      color={0,0,127}));
+  connect(TSecIn.y, souSec.T_in)
+    annotation (Line(points={{-99,-50},{-80,-50},{-80,-36},{-62,-36}},
+      color={0,0,127}));
+  connect(souPri.ports[1], wetCoiAirToAirWitBas.port_a1)
+    annotation (Line(points={{-40,30},{-30,30},{-30,6},{-10,6}}, color={0,127,255}));
+  connect(souSec.ports[1], wetCoiAirToAirWitBas.port_a2)
+    annotation (Line(points={{-40,-40},{-30,-40},{-30,-6},{-10,-6}},
+      color={0,127,255}));
+  connect(wetCoiAirToAirWitBas.port_b1, senTemPriOut.port_a)
+    annotation (Line(points={{10,6},{20,6},{20,30},{30,30}}, color={0,127,255}));
+  connect(wetCoiAirToAirWitBas.port_b2, senTemSecOut.port_a)
+    annotation (Line(points={{10,-6},{20,-6},{20,-40},{30,-40}}, color={0,127,255}));
   connect(senTemSecOut.port_b, senMasFraSecOut.port_a)
     annotation (Line(points={{50,-40},{70,-40}}, color={0,127,255}));
-  connect(senTemPriOut.port_b, sin.ports[1]) annotation (Line(points={{50,30},{100,
-          30},{100,-1},{110,-1}}, color={0,127,255}));
-  connect(senMasFraSecOut.port_b, sin.ports[2]) annotation (Line(points={{90,-40},
-          {100,-40},{100,1},{110,1}}, color={0,127,255}));
+  connect(senTemPriOut.port_b, sin.ports[1])
+    annotation (Line(points={{50,30},{100,30},{100,-1},{110,-1}},
+      color={0,127,255}));
+  connect(senMasFraSecOut.port_b, sin.ports[2])
+    annotation (Line(points={{90,-40},{100,-40},{100,1},{110,1}},
+      color={0,127,255}));
 
-annotation (
-  Diagram(coordinateSystem(extent={{-140,-100},{140,100}})),
-  experiment(
+  annotation (Diagram(coordinateSystem(extent={{-140,-100},{140,100}})),
+    experiment(
       StopTime=3600,
       Tolerance=1e-06),
-  __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoils/Validation/WetCoilAirToAirWithBasin_DryWetSwitch.mos"
-        "Simulate and plot"),
-  Documentation(info="<html>
+    __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoils/Validation/WetCoilAirToAirWithBasin_DryWetSwitch.mos" "Simulate and plot"),
+    Documentation(info="<html>
 <p>
 This model validates the secondary outlet air of
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin\">
@@ -154,16 +157,19 @@ pressure is below the standard atmospheric pressure. Assertions verify that
 </p>
 <ul>
 <li>
-the temperature at <code>port_b2</code> is equal to the output <code>TDryBulSecOut</code>,
+the temperature at <code>port_b2</code> is equal to the output
+<code>TDryBulSecOut</code>,
 </li>
 <li>
-the water added to the secondary air is equal to the output <code>mEvaWat_flow</code>, and
+the water added to the secondary air is equal to the output
+<code>mEvaWat_flow</code>, and
 </li>
 <li>
 energy is conserved between the two air streams and the evaporated water.
 </li>
 </ul>
-</html>", revisions="<html>
+</html>",
+      revisions="<html>
 <ul>
 <li>
 December 22, 2026 by Weiping Huang:<br/>
