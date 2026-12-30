@@ -15,24 +15,21 @@ record Generic
     "Heat exchanger configuration in dry mode";
   parameter Boolean use_Q_flow_nominal=true
     "Set to true to specify Q_flow_nominal and temperatures, or to false to specify effectiveness";
-  parameter Modelica.Units.SI.VolumeFlowRate VPri_flow_nominal=
-    m1_flow_nominal/Buildings.Media.Air.dStp
-    "Nominal primary air volume flow rate for the dry coil";
-  parameter Modelica.Units.SI.VolumeFlowRate VSec_flow_nominal=
-    m2_flow_nominal/Buildings.Media.Air.dStp
-    "Nominal secondary air volume flow rate for the dry coil";
-  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal(fixed=use_Q_flow_nominal)=176000
-    "Nominal dry-coil heat flow rate (positive from primary to secondary air)";
-  parameter Modelica.Units.SI.Temperature T_a1_nominal(fixed=use_Q_flow_nominal)=308.15
-    "Nominal primary inlet air temperature for the dry coil";
-  parameter Modelica.Units.SI.Temperature T_a2_nominal(fixed=use_Q_flow_nominal)=298.15
-    "Nominal secondary inlet air temperature for the dry coil";
+  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal=176000
+    "Nominal dry-coil heat flow rate (positive from primary to secondary air)"
+    annotation (Dialog(enable=use_Q_flow_nominal));
+  parameter Modelica.Units.SI.Temperature T_a1_nominal=308.15
+    "Nominal primary inlet air temperature for the dry coil"
+    annotation (Dialog(enable=use_Q_flow_nominal));
+  parameter Modelica.Units.SI.Temperature T_a2_nominal=298.15
+    "Nominal secondary inlet air temperature for the dry coil"
+    annotation (Dialog(enable=use_Q_flow_nominal));
   parameter Real eps_nominal(
     unit="1",
     min=0,
-    max=1,
-    fixed=not use_Q_flow_nominal)
-    "Nominal dry heat exchanger effectiveness";
+    max=1)=0.65
+    "Nominal dry heat exchanger effectiveness"
+    annotation (Dialog(enable=not use_Q_flow_nominal));
   parameter Real nPri(unit="1", min=1e-6, max=1)=0.8
     "Primary air exponent for dry-coil convective conductance";
   parameter Real nSec(unit="1", min=1e-6, max=1)=0.8
@@ -45,8 +42,6 @@ record Generic
     "Secondary outlet relative humidity in wet mode";
   parameter Modelica.Units.SI.Temperature TWatSpray=293.15
     "Temperature of liquid water sprayed onto the coil";
-  parameter Modelica.Units.SI.Time tau=30
-    "Time constant at nominal flow rate, used to size the primary air volume";
   parameter Integer numFan(min=1)=4
     "Number of fans in the fan group";
   parameter Integer numRecPum(min=1)=1
@@ -88,16 +83,13 @@ Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir</a>.
 The parameters specify the nominal primary and secondary air flow rates and
 pressure drops, the wet-mode empirical coefficients, the dry-coil configuration and
 nominal effectiveness-NTU performance data, the secondary outlet relative humidity,
-spray-water temperature, primary air time constant, number
-of fans, basin geometry, target basin water level, makeup-water flow, and
-recirculation-loop operation.
+spray-water temperature, number of fans, basin geometry, target basin water level,
+makeup-water flow, and recirculation-loop operation.
 By default, <code>use_Q_flow_nominal=true</code>, and dry-mode performance is
 specified using <code>Q_flow_nominal</code>, <code>T_a1_nominal</code> and
-<code>T_a2_nominal</code>. The nominal effectiveness <code>eps_nominal</code> is then
-calculated by the model and must not be assigned.
-To specify the effectiveness instead, set <code>use_Q_flow_nominal=false</code>,
-assign <code>eps_nominal</code>, and remove the default values of the other three
-parameters using, for example, <code>Q_flow_nominal=break</code>.
+<code>T_a2_nominal</code>. To specify the effectiveness <code>eps_nominal</code>
+instead, set <code>use_Q_flow_nominal=false</code>. The parameters that are not used for
+the selected option are disabled in the parameter dialog, and their values are ignored.
 The target basin water level <code>levTar</code> is by default half of the basin
 height <code>basHei</code>.
 </p>
@@ -125,8 +117,8 @@ The makeup-water flow <code>mMakUpWat_flow_nominal=1 kg/s</code> is about twice 
 peak sum of evaporation and blowdown in
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.Validation.IndirectWetAirToAir\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.Validation.IndirectWetAirToAir</a>.
-If <code>numFan</code> is changed, <code>m2_flow_nominal</code> should be scaled
-accordingly.
+If <code>perFan</code> or <code>numFan</code> is changed, <code>m2_flow_nominal</code>
+should be adjusted accordingly. The cooler model issues a warning if they do not match.
 </p>
 <p>
 The dry-coil values <code>T_a1_nominal=308.15 K</code> (<i>35</i>&deg;C) and
@@ -143,37 +135,52 @@ The dry-coil performance and basin parameters must be calibrated
 when equipment-specific information becomes available.
 </p>
 <h4>Typical use</h4>
+<p>
+This record may be used to assign the design parameters of an indirect wet air-to-air
+evaporative cooler using a declaration such as:
+</p>
 <pre>
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir indWetEvaCoo(
     perIndWetAirToAirEvaCoo(
       m1_flow_nominal=27,
       m2_flow_nominal=30,
-      Q_flow_nominal=176000,
       dp1_nominal=200,
       dp2_nominal=150,
+      configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.CrossFlowUnmixed,
+      use_Q_flow_nominal=true,
+      Q_flow_nominal=176000,
+      T_a1_nominal=308.15,
+      T_a2_nominal=298.15,
+      nPri=0.8,
+      nSec=0.8,
       maxEffWet=0.8,
-      numFan=4));
+      effRedCof=0.16,
+      phiSecOut=1,
+      TWatSpray=293.15,
+      numFan=4,
+      numRecPum=1,
+      mRecLoo_flow_nominal=1.261,
+      dpRecLoo_nominal=30000,
+      cycCon=4,
+      basBasAre=2,
+      basHei=0.5,
+      levTar=0.25,
+      mMakUpWat_flow_nominal=1));
 </pre>
+<p>
+To specify the dry-coil effectiveness instead of the nominal heat flow rate and inlet
+temperatures, set <code>use_Q_flow_nominal=false</code> and assign
+<code>eps_nominal</code>.
+</p>
 </html>",
       revisions="<html>
 <ul>
 <li>
-December 29, 2026, by Weiping Huang:<br/>
-Added the target basin water level <code>levTar</code>, which was previously a
-parameter of
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectWetAirToAir</a>.<br/>
-Changed the default values of <code>m1_flow_nominal</code>,
-<code>m2_flow_nominal</code>, <code>cycCon</code>, <code>numFan</code>,
-<code>dpRecLoo_nominal</code>, <code>mMakUpWat_flow_nominal</code> and <code>use_Q_flow_nominal</code>, added default
-values for <code>Q_flow_nominal</code>, <code>T_a1_nominal</code> and
-<code>T_a2_nominal</code>, and removed the default value of <code>eps_nominal</code>.
-</li>
-<li>
 December 22, 2026, by Weiping Huang:<br/>
-Replaced <code>maxEffDry</code> with the nominal dry-coil effectiveness-NTU
-parameters used by <code>DryCoilAirToAirCalculation</code>, and removed
-<code>XPriIn</code>.
+Replaced <code>maxEffDry</code> with nominal dry-coil effectiveness-NTU parameters,
+selectable using <code>use_Q_flow_nominal</code>. Added <code>levTar</code>, updated
+default values, and removed <code>XPriIn</code>, <code>tau</code> and the nominal volume
+flow rates.
 </li>
 <li>
 December 20, 2026, by Weiping Huang:<br/>

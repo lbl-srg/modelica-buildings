@@ -27,20 +27,19 @@ partial model WetCoilAirToAir
     m2_flow_nominal/Buildings.Media.Air.dStp
     "Nominal secondary air volume flow rate for the dry coil"
     annotation (Dialog(group="Dry coil"));
-  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal(fixed=use_Q_flow_nominal)
+  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal=0
     "Nominal dry-coil heat flow rate (positive from primary to secondary air)"
     annotation (Dialog(group="Dry coil", enable=use_Q_flow_nominal));
-  parameter Modelica.Units.SI.Temperature T_a1_nominal(fixed=use_Q_flow_nominal)
+  parameter Modelica.Units.SI.Temperature T_a1_nominal=308.15
     "Nominal primary inlet air temperature for the dry coil"
     annotation (Dialog(group="Dry coil", enable=use_Q_flow_nominal));
-  parameter Modelica.Units.SI.Temperature T_a2_nominal(fixed=use_Q_flow_nominal)
+  parameter Modelica.Units.SI.Temperature T_a2_nominal=298.15
     "Nominal secondary inlet air temperature for the dry coil"
     annotation (Dialog(group="Dry coil", enable=use_Q_flow_nominal));
   parameter Real eps_nominal(
     min=0,
     max=1,
-    unit="1",
-    fixed=not use_Q_flow_nominal)=0.65
+    unit="1")=0.65
     "Nominal dry heat exchanger effectiveness"
     annotation (Dialog(group="Dry coil", enable=not use_Q_flow_nominal));
   parameter Real nPri(min=1e-6, max=1, unit="1")=0.8
@@ -126,10 +125,10 @@ protected
     final use_Q_flow_nominal=use_Q_flow_nominal,
     final VPri_flow_nominal=VPri_flow_nominal,
     final VSec_flow_nominal=VSec_flow_nominal,
-    final Q_flow_nominal(fixed=true)=Q_flow_nominal,
-    final T_a1_nominal(fixed=true)=T_a1_nominal,
-    final T_a2_nominal(fixed=true)=T_a2_nominal,
-    final eps_nominal(fixed=true)=eps_nominal,
+    final Q_flow_nominal=Q_flow_nominal,
+    final T_a1_nominal=T_a1_nominal,
+    final T_a2_nominal=T_a2_nominal,
+    final eps_nominal=eps_nominal,
     final nPri=nPri,
     final nSec=nSec,
     final maxEffWet=maxEffWet,
@@ -407,9 +406,9 @@ The secondary outlet conditions depend on the assumed relative humidity
 <ul>
 <li>
 December 22, 2026 by Weiping Huang:<br/>
-Added wet-mode input <code>wetMod</code> and dry-mode performance parameters. Imposed
-the calculated secondary outlet state on the secondary air stream, and replaced
-dry-bulb temperature sensors with inlet states.
+Added input <code>wetMod</code> and dry-mode parameters that can be toggled using
+<code>use_Q_flow_nominal</code>. Imposed the calculated secondary outlet state on the air
+stream, and replaced dry-bulb temperature sensors with inlet states.
 </li>
 <li>
 September 29, 2023 by Karthikeya Devaprasad:<br/>

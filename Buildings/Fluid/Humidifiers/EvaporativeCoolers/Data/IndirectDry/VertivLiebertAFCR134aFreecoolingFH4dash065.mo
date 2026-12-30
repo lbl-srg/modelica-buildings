@@ -22,13 +22,10 @@ record VertivLiebertAFCR134aFreecoolingFH4dash065
     Documentation(revisions="<html>
 <ul>
 <li>
-December 29, 2026, by Weiping Huang:<br/>
-Documented the default target basin water level <code>levTar</code>.
-</li>
-<li>
 December 17, 2026, by Weiping Huang:<br/>
 Added equipment-specific default values, component performance records, and
-documentation of their sources and assumptions.
+documentation of their sources and assumptions, including the default target basin
+water level <code>levTar</code>.
 </li>
 <li>
 December 15, 2026, by Weiping Huang:<br/>

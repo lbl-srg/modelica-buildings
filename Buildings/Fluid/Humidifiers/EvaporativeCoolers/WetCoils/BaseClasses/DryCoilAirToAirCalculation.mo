@@ -12,19 +12,19 @@ block DryCoilAirToAirCalculation
     "Nominal primary air volume flow rate";
   parameter Modelica.Units.SI.VolumeFlowRate VSec_flow_nominal(min=0)
     "Nominal secondary air volume flow rate";
-  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal(fixed=use_Q_flow_nominal)
+  parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal=0
     "Nominal heat flow rate (positive from primary to secondary air)"
     annotation (Dialog(group="Nominal thermal performance",
       enable=use_Q_flow_nominal));
-  parameter Modelica.Units.SI.Temperature T_a1_nominal(fixed=use_Q_flow_nominal)
+  parameter Modelica.Units.SI.Temperature T_a1_nominal=308.15
     "Nominal primary inlet air temperature"
     annotation (Dialog(group="Nominal thermal performance",
       enable=use_Q_flow_nominal));
-  parameter Modelica.Units.SI.Temperature T_a2_nominal(fixed=use_Q_flow_nominal)
+  parameter Modelica.Units.SI.Temperature T_a2_nominal=298.15
     "Nominal secondary inlet air temperature"
     annotation (Dialog(group="Nominal thermal performance",
       enable=use_Q_flow_nominal));
-  parameter Real eps_nominal(fixed=not use_Q_flow_nominal)
+  parameter Real eps_nominal=0
     "Nominal heat exchanger effectiveness"
     annotation (Dialog(group="Nominal thermal performance",
       enable=not use_Q_flow_nominal));
@@ -150,10 +150,11 @@ protected
   parameter Real Z_nominal(min=0, max=1, unit="1")=
     CMin_flow_nominal/CMax_flow_nominal
     "Nominal capacity flow ratio";
-  parameter Modelica.Units.SI.Temperature T_b1_nominal(fixed=false)
-    "Nominal primary outlet air temperature";
-  parameter Modelica.Units.SI.Temperature T_b2_nominal(fixed=false)
-    "Nominal secondary outlet air temperature";
+  final parameter Real epsUse_nominal(unit="1")=
+    if use_Q_flow_nominal then
+      abs(Q_flow_nominal/((T_a1_nominal - T_a2_nominal)*CMin_flow_nominal))
+    else eps_nominal
+    "Nominal effectiveness used by this block";
   Modelica.Units.SI.ThermalConductance CPriNonZer(min=Modelica.Constants.eps)=
     Buildings.Utilities.Math.Functions.smoothMax(
       x1=CPri,
@@ -175,32 +176,22 @@ initial equation
   assert(configuration <> Buildings.Fluid.Types.HeatExchangerConfiguration.ConstantTemperaturePhaseChange,
     "In " + getInstanceName() +
     ": ConstantTemperaturePhaseChange is not supported.");
-  // Heat transferred from primary to secondary air at the nominal condition
-  Q_flow_nominal = CPri_flow_nominal*(T_a1_nominal - T_b1_nominal);
   if use_Q_flow_nominal then
-    Q_flow_nominal = -CSec_flow_nominal*(T_a2_nominal - T_b2_nominal);
-    eps_nominal = abs(
-      Q_flow_nominal/((T_a1_nominal - T_a2_nominal)*CMin_flow_nominal));
-    assert(Q_flow_nominal/(T_a1_nominal - T_a2_nominal) >= 0,
+    assert(Q_flow_nominal*(T_a1_nominal - T_a2_nominal) >= 0,
       "In " + getInstanceName() +
       ": Q_flow_nominal has the wrong sign. Positive nominal heat transfer is " +
       "from primary to secondary air.",
       level=AssertionLevel.warning);
-  else
-    T_a1_nominal = Buildings.Media.Air.T_default;
-    T_a2_nominal = Buildings.Media.Air.T_default;
-    T_b1_nominal = Buildings.Media.Air.T_default;
-    T_b2_nominal = Buildings.Media.Air.T_default;
   end if;
-  assert(eps_nominal > 0 and eps_nominal < 1,
+  assert(epsUse_nominal > 0 and epsUse_nominal < 1,
     "In " + getInstanceName() +
-    ": eps_nominal must be strictly between zero and one.");
-  // The test on eps_nominal avoids an error in ntu_epsilonZ for invalid input
+    ": The nominal effectiveness must be strictly between zero and one.");
+  // The test on epsUse_nominal avoids an error in ntu_epsilonZ for invalid input
   // arguments
   NTU_nominal =
-    if (eps_nominal > 0 and eps_nominal < 1) then
+    if (epsUse_nominal > 0 and epsUse_nominal < 1) then
       Buildings.Fluid.HeatExchangers.BaseClasses.ntu_epsilonZ(
-        eps=eps_nominal,
+        eps=epsUse_nominal,
         Z=Z_nominal,
         flowRegime=Integer(flowRegime))
     else 0;
@@ -258,6 +249,11 @@ If <code>use_Q_flow_nominal=false</code>, specify the nominal effectiveness
 <code>eps_nominal</code>.
 </li>
 </ul>
+<p>
+The parameters that are not used for the selected option are ignored. Hence, they can
+keep their values if <code>use_Q_flow_nominal</code> is changed. The nominal
+effectiveness used by this block, for either option, is <code>epsUse_nominal</code>.
+</p>
 <p>
 The nominal conductance <i>UA<sub>0</sub></i> follows from the nominal effectiveness,
 the nominal volume flow rates and the heat exchanger configuration, as in
@@ -336,9 +332,9 @@ Lawrence Berkeley National Laboratory, Berkeley, CA, 1999.
 <ul>
 <li>
 December 23, 2026, by Weiping Huang:<br/>
-Regularized the capacity flow rates to avoid a division by zero at negligible flow
-when using the CVode solver. Revised the documentation and added the source of the
-default exponents.
+Regularized capacity flow rates to avoid division by zero at negligible flow. Introduced
+<code>epsUse_nominal</code> so that <code>use_Q_flow_nominal</code> can be toggled without
+removing unused parameter values. Revised the documentation.
 </li>
 <li>
 December 21, 2026, by Weiping Huang:<br/>

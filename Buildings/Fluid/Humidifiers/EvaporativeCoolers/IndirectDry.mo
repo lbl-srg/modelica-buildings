@@ -73,6 +73,23 @@ model IndirectDry
       iconTransformation(extent={{100,-110},{140,-70}})));
 
 protected
+  constant Real facChe[2]={0.8, 1.2}
+    "Fractions of the nominal secondary air mass flow rate used to check the fans";
+  final parameter Modelica.Units.SI.MassFlowRate m2Che_flow[2]=
+    facChe*perIndDryEvaCoo.perDryCoiHex.m2_flow_nominal
+    "Secondary air mass flow rates used to check the fans";
+  final parameter Modelica.Units.SI.PressureDifference dpSysChe[2]=
+    {(perIndDryEvaCoo.perDryCoiHex.dp2_nominal + perIndDryEvaCoo.dpAirMis_nominal)*facChe[i]^2
+      + perIndDryEvaCoo.perPad.dp_nominal*(m2Che_flow[i]/(perIndDryEvaCoo.perPad.v_nominal
+      *perIndDryEvaCoo.padAre*Buildings.Media.Air.dStp))^perIndDryEvaCoo.perPad.n for i in 1:2}
+    "Secondary air pressure drops at m2Che_flow";
+  final parameter Modelica.Units.SI.PressureDifference dpFanChe[2]=
+    {Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FanPressureRise(
+      V_flow=m2Che_flow[i]/(perIndDryEvaCoo.numFan*Buildings.Media.Air.dStp),
+      V_flow_data=perIndDryEvaCoo.perFan.pressure.V_flow,
+      dp_data=perIndDryEvaCoo.perFan.pressure.dp) for i in 1:2}
+    "Fan pressure rises at full speed and m2Che_flow";
+
   Buildings.Fluid.Sources.Outside sou(
     redeclare final package Medium = MediumA,
     nPorts=1)
@@ -129,6 +146,24 @@ protected
     "Heat exchanger for heat transfer between primary and secondary air"
     annotation (Placement(transformation(origin={70,80},
       extent={{-10,-10},{10,10}})));
+
+initial equation
+  // Check that the fans at full speed match the nominal secondary air mass flow rate.
+  // This only uses parameters and is independent of the control signal uFan.
+  assert(dpFanChe[1] > dpSysChe[1],
+    "In " + getInstanceName() + ": The fans are too small for the nominal secondary " +
+    "air mass flow rate. At " + String(100*facChe[1]) + "% of perDryCoiHex.m2_flow_nominal, " +
+    "the fans provide " + String(max(0, dpFanChe[1])) + " Pa at full speed, but the " +
+    "secondary air pressure drop is " + String(dpSysChe[1]) + " Pa. " +
+    "Check perFan, numFan, perDryCoiHex.m2_flow_nominal and the nominal pressure drops in perIndDryEvaCoo.",
+    level=AssertionLevel.warning);
+  assert(dpFanChe[2] < dpSysChe[2],
+    "In " + getInstanceName() + ": The fans are too large for the nominal secondary " +
+    "air mass flow rate. At " + String(100*facChe[2]) + "% of perDryCoiHex.m2_flow_nominal, " +
+    "the fans provide " + String(dpFanChe[2]) + " Pa at full speed, but the " +
+    "secondary air pressure drop is " + String(dpSysChe[2]) + " Pa. " +
+    "Check perFan, numFan, perDryCoiHex.m2_flow_nominal and the nominal pressure drops in perIndDryEvaCoo.",
+    level=AssertionLevel.warning);
 
 equation
   connect(padWitBas.mEvaWat_flow, mEvaWat_flow)
@@ -232,6 +267,19 @@ replaceable data records for the finned dry coil heat exchanger
 <code>perDryCoiHex</code>, the fans <code>perFan</code>, the rigid media pads
 <code>perPad</code>, and the recirculation pumps <code>perRecPum</code>.
 </p>
+<h4>Check of the fan selection</h4>
+<p>
+The secondary air mass flow rate is the result of the fan curve and the pressure drop of
+the secondary air. Hence, the fans need to be selected to match the nominal secondary air
+mass flow rate <code>perDryCoiHex.m2_flow_nominal</code>. At the start of the simulation,
+the model compares, for full fan speed, the pressure rise of the fans with the
+pressure drop of the coil, the rigid media pad and the miscellaneous components.
+A warning is issued if the fans provide less pressure at <i>80%</i> of the nominal mass
+flow rate, in which case they are too small, or more pressure at <i>120%</i>, in which
+case they are too large.
+The check only uses parameters. Therefore, it is not affected by the fan speed during the
+simulation, and the warning can be ignored if the fans are oversized intentionally.
+</p>
 <p>
 <i>Note:</i> The model works correctly only when <code>port_a</code> is used
 as the inlet port and <code>port_b</code> is used as the outlet port for the
@@ -247,16 +295,10 @@ A diagram for this model is shown below:
       revisions="<html>
 <ul>
 <li>
-December 29, 2026, by Weiping Huang:<br/>
-Moved the target basin water level <code>levTar</code> to the performance data
-record <code>perIndDryEvaCoo</code>.
-</li>
-<li>
 December 18, 2026, by Weiping Huang:<br/>
-Updated the documentation to describe the current implementation with the
-effectiveness-NTU dry coil, rigid media pad, water basin, fan group, and
-performance data record <code>perIndDryEvaCoo</code>, replacing the outdated
-constant effectiveness description.
+Updated the documentation for the current implementation, moved <code>levTar</code> to
+the performance data record <code>perIndDryEvaCoo</code>, and added a warning if the fans
+do not match the nominal secondary air mass flow rate.
 </li>
 <li>
 July 21, 2026, by Weiping Huang:<br/>

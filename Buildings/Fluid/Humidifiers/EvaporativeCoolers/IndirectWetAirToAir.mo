@@ -63,6 +63,21 @@ model IndirectWetAirToAir
       iconTransformation(extent={{100,-110},{140,-70}})));
 
 protected
+  constant Real facChe[2]={0.8, 1.2}
+    "Fractions of the nominal secondary air mass flow rate used to check the fans";
+  final parameter Modelica.Units.SI.MassFlowRate m2Che_flow[2]=
+    facChe*perIndWetAirToAirEvaCoo.m2_flow_nominal
+    "Secondary air mass flow rates used to check the fans";
+  final parameter Modelica.Units.SI.PressureDifference dpSysChe[2]=
+    {perIndWetAirToAirEvaCoo.dp2_nominal*facChe[i]^2 for i in 1:2}
+    "Secondary air pressure drops at m2Che_flow";
+  final parameter Modelica.Units.SI.PressureDifference dpFanChe[2]=
+    {Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FanPressureRise(
+      V_flow=m2Che_flow[i]/(perIndWetAirToAirEvaCoo.numFan*Buildings.Media.Air.dStp),
+      V_flow_data=perIndWetAirToAirEvaCoo.perFan.pressure.V_flow,
+      dp_data=perIndWetAirToAirEvaCoo.perFan.pressure.dp) for i in 1:2}
+    "Fan pressure rises at full speed and m2Che_flow";
+
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin wetCoiWitBas(
     final m1_flow_nominal=perIndWetAirToAirEvaCoo.m1_flow_nominal,
     final m2_flow_nominal=perIndWetAirToAirEvaCoo.m2_flow_nominal,
@@ -70,19 +85,16 @@ protected
     final dp2_nominal=perIndWetAirToAirEvaCoo.dp2_nominal,
     final configuration=perIndWetAirToAirEvaCoo.configuration,
     final use_Q_flow_nominal=perIndWetAirToAirEvaCoo.use_Q_flow_nominal,
-    final VPri_flow_nominal=perIndWetAirToAirEvaCoo.VPri_flow_nominal,
-    final VSec_flow_nominal=perIndWetAirToAirEvaCoo.VSec_flow_nominal,
-    final Q_flow_nominal(fixed=true)=perIndWetAirToAirEvaCoo.Q_flow_nominal,
-    final T_a1_nominal(fixed=true)=perIndWetAirToAirEvaCoo.T_a1_nominal,
-    final T_a2_nominal(fixed=true)=perIndWetAirToAirEvaCoo.T_a2_nominal,
-    final eps_nominal(fixed=true)=perIndWetAirToAirEvaCoo.eps_nominal,
+    final Q_flow_nominal=perIndWetAirToAirEvaCoo.Q_flow_nominal,
+    final T_a1_nominal=perIndWetAirToAirEvaCoo.T_a1_nominal,
+    final T_a2_nominal=perIndWetAirToAirEvaCoo.T_a2_nominal,
+    final eps_nominal=perIndWetAirToAirEvaCoo.eps_nominal,
     final nPri=perIndWetAirToAirEvaCoo.nPri,
     final nSec=perIndWetAirToAirEvaCoo.nSec,
     final maxEffWet=perIndWetAirToAirEvaCoo.maxEffWet,
     final effRedCof=perIndWetAirToAirEvaCoo.effRedCof,
     final phiSecOut=perIndWetAirToAirEvaCoo.phiSecOut,
     final TWatSpray=perIndWetAirToAirEvaCoo.TWatSpray,
-    final tau=perIndWetAirToAirEvaCoo.tau,
     final basHei=perIndWetAirToAirEvaCoo.basHei,
     final basBasAre=perIndWetAirToAirEvaCoo.basBasAre,
     final levTar=perIndWetAirToAirEvaCoo.levTar,
@@ -114,6 +126,24 @@ protected
     "Outdoor sink for secondary air"
     annotation (Placement(transformation(origin={50,-60},
       extent={{10,-10},{-10,10}})));
+
+initial equation
+  // Check that the fans at full speed match the nominal secondary air mass flow rate.
+  // This only uses parameters and is independent of the control signal uFan.
+  assert(dpFanChe[1] > dpSysChe[1],
+    "In " + getInstanceName() + ": The fans are too small for the nominal secondary " +
+    "air mass flow rate. At " + String(100*facChe[1]) + "% of m2_flow_nominal, " +
+    "the fans provide " + String(max(0, dpFanChe[1])) + " Pa at full speed, but the " +
+    "secondary air pressure drop is " + String(dpSysChe[1]) + " Pa. " +
+    "Check perFan, numFan, m2_flow_nominal and the nominal pressure drops in perIndWetAirToAirEvaCoo.",
+    level=AssertionLevel.warning);
+  assert(dpFanChe[2] < dpSysChe[2],
+    "In " + getInstanceName() + ": The fans are too large for the nominal secondary " +
+    "air mass flow rate. At " + String(100*facChe[2]) + "% of m2_flow_nominal, " +
+    "the fans provide " + String(dpFanChe[2]) + " Pa at full speed, but the " +
+    "secondary air pressure drop is " + String(dpSysChe[2]) + " Pa. " +
+    "Check perFan, numFan, m2_flow_nominal and the nominal pressure drops in perIndWetAirToAirEvaCoo.",
+    level=AssertionLevel.warning);
 
 equation
   connect(port_a, wetCoiWitBas.port_a1)
@@ -292,6 +322,19 @@ records. The record parameter <code>levTar</code> sets the target water level in
 the basin. Both air streams use <code>Buildings.Media.Air</code>; the recirculation
 water medium can be selected with <code>MediumRecWat</code>.
 </p>
+<h4>Check of the fan selection</h4>
+<p>
+The secondary air mass flow rate is the result of the fan curve and the pressure drop of
+the secondary air. Hence, the fans need to be selected to match the nominal secondary air
+mass flow rate <code>m2_flow_nominal</code>. At the start of the simulation,
+the model compares, for full fan speed, the pressure rise of the fans with the
+pressure drop of the wet coil.
+A warning is issued if the fans provide less pressure at <i>80%</i> of the nominal mass
+flow rate, in which case they are too small, or more pressure at <i>120%</i>, in which
+case they are too large.
+The check only uses parameters. Therefore, it is not affected by the fan speed during the
+simulation, and the warning can be ignored if the fans are oversized intentionally.
+</p>
 <h4>Outputs and limitations</h4>
 <p>
 The model exposes the calculated secondary outlet dry-bulb temperature,
@@ -319,15 +362,10 @@ src=\"modelica://Buildings/Resources/Images/Fluid/Humidifiers/EvaporativeCoolers
       revisions="<html>
 <ul>
 <li>
-December 29, 2026, by Weiping Huang:<br/>
-Moved the target basin water level <code>levTar</code> to the performance data
-record <code>perIndWetAirToAirEvaCoo</code>.
-</li>
-<li>
 December 22, 2026, by Weiping Huang:<br/>
-Forwarded the dry-coil effectiveness-NTU parameters from the performance record,
-removed <code>XPriIn</code>, and updated the documentation because the secondary
-outlet state is now imposed on the secondary air stream.
+Forwarded dry-coil effectiveness-NTU parameters and <code>levTar</code> from the
+performance record, removed <code>XPriIn</code>, imposed the secondary outlet state on the
+air stream, and added a warning for fans mismatching the nominal air flow.
 </li>
 <li>
 December 20, 2026, by Weiping Huang:<br/>

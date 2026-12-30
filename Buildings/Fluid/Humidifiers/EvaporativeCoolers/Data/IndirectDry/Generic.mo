@@ -49,15 +49,8 @@ record Generic
     Documentation(revisions="<html>
 <ul>
 <li>
-December 29, 2026, by Weiping Huang:<br/>
-Added the target basin water level <code>levTar</code>, which was previously a
-parameter of
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.IndirectDry</a>.
-</li>
-<li>
 December 15, 2026, by Weiping Huang:<br/>
-First implementation.
+First implementation, including the target basin water level <code>levTar</code>.
 </li>
 </ul>
 </html>",
@@ -102,6 +95,11 @@ Buildings.Fluid.Movers.Data.Fans.Greenheck</a>,
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Data</a>, and
 <a href=\"modelica://Buildings.Fluid.Movers.Data.Pumps.Wilo\">
 Buildings.Fluid.Movers.Data.Pumps.Wilo</a>, respectively.
+</p>
+<p>
+The fans <code>perFan</code> and their number <code>numFan</code> should match the nominal
+air mass flow rate <code>perDryCoiHex.m2_flow_nominal</code>. The cooler model issues a
+warning if they do not match.
 </p>
 </html>"));
 end Generic;
