@@ -14,6 +14,7 @@ record GoogleProjectDeschutes_2MW
     medRac=Buildings.Fluid.DataCenters.CDUs.Types.Media.PropyleneGlycol,
     phiGlyRac=0.25,
     dpPumpExt_nominal=586000,
+    nPum_nominal=2,
     pumpExtHead(
       V_flow=mRac_flow_nominal/rhoRac_default*{0.00, 0.25, 0.50, 0.75, 1.00, 1.30},
       dp={852000, 850000, 845500, 842000, 838200, 817400}
@@ -130,6 +131,11 @@ CDU Information WP</a>. March 24, 2026.
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 30, 2026, by Nauman Rafique:<br/>
+Set <code>nPum_nominal</code> to the number of pumps of the pump curve.<br/>
+This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4932\">Buildings, #4932</a>.
+</li>
 <li>
 November 24, 2026, by Michael Wetter:<br/>
 Updated nominal mass flow rates, primary and secondary heat exchanger and filter

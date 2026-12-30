@@ -1,0 +1,16 @@
+compareVars :=
+  {
+    "u1Ava.y[1]",
+    "u1Ava.y[2]",
+    "u1Ava.y[3]",
+    "u1Ava.y[4]",
+    "pumFai.y1[1]",
+    "pumFai.y1[2]",
+    "pumFai.y1[3]",
+    "pumFai.y1[4]",
+    "pumFai.u",
+    "pumFai.y[1]",
+    "pumFai.y[2]",
+    "pumFai.y[3]",
+    "pumFai.y[4]"
+  };
