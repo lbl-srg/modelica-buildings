@@ -181,6 +181,9 @@ record Generic_epsNTU
   parameter Buildings.Fluid.Movers.BaseClasses.Characteristics.flowParameters pumpExtHead
     "Pump head available for flow network that is connected to the CDU on the rack side"
     annotation(Dialog(group="Pump"));
+  parameter Integer nPum_nominal(min=1)=1
+    "Number of running pumps for which pumpExtHead and pumpEfficiency are specified"
+    annotation(Dialog(group="Pump"));
 
 
 
@@ -397,6 +400,12 @@ The data record is structured as follows.
                 <td><code>V_flow = mRac_flow_nominal/rhoRac_default*{1}, eta = {0.7}</code></td>
             </tr>
             <tr>
+                <td><code>nPum_nominal</code></td>
+                <td>Number of running pumps for which <code>pumpExtHead</code> and <code>pumpEfficiency</code> are specified. Both use the total flow rate of these pumps.</td>
+                <td><code>[1]</code></td>
+                <td><code>1</code></td>
+            </tr>
+            <tr>
                 <td><code>pumpHead</code></td>
                 <td>Actual head of the pump, composed of external pump head, and head used for heat exchanger and filter.</td>
                 <td><code>flowParameters</code></td>
@@ -563,6 +572,11 @@ Buildings.Fluid.DataCenters.CDUs.LiquidToLiquid.Data.GoogleProjectDeschutes_2MW<
 
 </html>", revisions="<html>
 <ul>
+<li>
+December 30, 2026, by Nauman Rafique:<br/>
+Added parameter <code>nPum_nominal</code>.<br/>
+This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4932\">Buildings, #4932</a>.
+</li>
 <li>
 November 13, 2026, by Michael Wetter:<br/>
 Evaluated plant-side fluid properties at <code>TPlaIn_nominal</code> instead of

@@ -1,0 +1,16 @@
+compareVars :=
+  {
+    "uti.y",
+    "cdu.pumFai.y1[1]",
+    "cdu.pumFai.y1[2]",
+    "cdu.pumFai.y1[3]",
+    "senTRac_a.T",
+    "senTRac_b.T",
+    "rac.casTem.TCas",
+    "cdu.pum[1].m_flow",
+    "cdu.pum[2].m_flow",
+    "cdu.pum[3].m_flow",
+    "rac.port_a.m_flow",
+    "cdu.senRelPre.p_rel",
+    "cdu.P"
+  };

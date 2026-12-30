@@ -15,9 +15,10 @@ record VertivLiebertXDU1350
     medRac=Buildings.Fluid.DataCenters.CDUs.Types.Media.PropyleneGlycol,
     phiGlyRac=0.2,
     dpPumpExt_nominal=353200,
+    nPum_nominal=3,
     pumpExtHead(
       V_flow=mRac_flow_nominal/rhoRac_default*{0.000, 0.250, 0.500, 0.750, 1.000, 1.250, 1.500},
-      dp={497600, 481700, 456400, 417100, 353200, 256800, 198000}),
+      dp={497600, 481700, 456400, 417100, 353200, 256800, 129900}),
     pumpEfficiency(
       V_flow=mRac_flow_nominal/rhoRac_default*{1},
       eta={0.413}),
@@ -112,6 +113,12 @@ Liebert XDU1350 Coolant Distribution Unit Application and Planning Guide, SL-706
 </ul>
 </html>", revisions="<html>
 <ul>
+<li>
+December 30, 2026, by Nauman Rafique:<br/>
+Corrected the last point of <code>pumpExtHead</code>, which was for operation without
+filtration, and set <code>nPum_nominal</code> to the number of pumps of the pump curve.<br/>
+This is for <a href=\"https://github.com/lbl-srg/modelica-buildings/issues/4932\">Buildings, #4932</a>.
+</li>
 <li>
 November 24, 2026, by Michael Wetter:<br/>
 Updated nominal temperatures, mass flow rates, primary and secondary pressure drops,
