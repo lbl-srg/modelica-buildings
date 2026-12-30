@@ -146,7 +146,7 @@ equation
     experiment(
       StopTime=1,
       Tolerance=1e-08,
-      __Dymola_Algorithm="Dassl"),
+      __Dymola_Algorithm="CVode"),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/BaseClasses/Validation/MoverGroup_SpeedControlled_y.mos" "Simulate and plot"),
     Documentation(info="<html>
 <p>

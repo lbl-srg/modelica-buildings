@@ -33,7 +33,8 @@ equation
   annotation (experiment(
       StopTime=86400,
       Interval=60,
-      __Dymola_Algorithm="Dassl"),
+      Tolerance=1e-06,
+      __Dymola_Algorithm="CVode"),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/BaseClasses/Validation/WaterBasin.mos" "Simulate and plot"),
     Documentation(info="<html>
 <p>

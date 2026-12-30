@@ -11,7 +11,7 @@ model RigidMediaPadCalculation
     "Nominal supply air drybulb temperature";
   parameter Modelica.Units.SI.ThermodynamicTemperature TWetBulSup_nominal=289.3
     "Nominal supply air wetbulb temperature";
-  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=1000
+  parameter Modelica.Units.SI.MassFlowRate m_flow_nominal=1
     "Nominal supply mass flowrate";
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.BaseClasses.RigidMediaPadCalculation rigMedPadCal1(
@@ -185,7 +185,8 @@ Switching between the wet mode and the dry mode with constant inlet air conditio
 <ul>
 <li>
 December 20, 2026, by Weiping Huang:<br/>
-Added validation of the wet and dry operating modes.
+Added validation of the wet and dry operating modes, and corrected the nominal air
+mass flow rate.
 </li>
 <li>
 September 14, 2023 by Cerrina Mouchref, Karthikeya Devaprasad, Lingzhe Wang:<br/>

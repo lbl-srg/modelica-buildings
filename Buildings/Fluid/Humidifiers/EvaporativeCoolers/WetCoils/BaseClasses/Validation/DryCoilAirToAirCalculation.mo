@@ -250,7 +250,7 @@ First implementation.
     experiment(
       StopTime=3600,
       Tolerance=1e-06,
-      __Dymola_Algorithm="Dassl"),
+      __Dymola_Algorithm="CVode"),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoils/BaseClasses/Validation/DryCoilAirToAirCalculation.mos" "Simulate and plot"),
     Diagram(coordinateSystem(extent={{-100,-140},{100,140}})),
     Icon(coordinateSystem(extent={{-100,-100},{100,100}})));

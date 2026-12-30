@@ -93,7 +93,7 @@ equation
       StopTime=15292800,
       Interval=60,
       Tolerance=1e-6,
-      __Dymola_Algorithm="Cvode"),
+      __Dymola_Algorithm="CVode"),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/Validation/IndirectWetAirToAir.mos" "Simulate and plot"),
     Documentation(info="<html>
 <p>

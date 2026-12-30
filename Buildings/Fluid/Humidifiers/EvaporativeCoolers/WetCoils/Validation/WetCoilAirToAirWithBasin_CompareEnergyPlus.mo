@@ -172,7 +172,7 @@ equation
       StartTime=350000,
       StopTime=604800,
       Tolerance=1e-06,
-      __Dymola_Algorithm="Dassl"),
+      __Dymola_Algorithm="CVode"),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/WetCoils/Validation/WetCoilAirToAirWithBasin_CompareEnergyPlus.mos" "Simulate and plot"),
     Documentation(info="<html>
 <p>

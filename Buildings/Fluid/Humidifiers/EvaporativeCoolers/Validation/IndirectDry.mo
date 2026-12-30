@@ -155,7 +155,7 @@ equation
       StopTime=15292800,
       Interval=60,
       Tolerance=1e-06,
-      __Dymola_Algorithm="Dassl"),
+      __Dymola_Algorithm="CVode"),
     __Dymola_Commands(file="modelica://Buildings/Resources/Scripts/Dymola/Fluid/Humidifiers/EvaporativeCoolers/Validation/IndirectDry.mos" "Simulate and plot"),
     Documentation(info="<html>
 <p>
