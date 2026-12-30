@@ -5,7 +5,7 @@ model RigidMediaPadCalculation
 
   parameter Modelica.Units.SI.Area padAre=0.6
     "Area of the rigid media pad";
-  parameter Modelica.Units.SI.Length pAtm=101325
+  parameter Modelica.Units.SI.AbsolutePressure pAtm=101325
     "Atmospheric pressure";
   parameter Modelica.Units.SI.ThermodynamicTemperature TDryBulSup_nominal=296.15
     "Nominal supply air drybulb temperature";

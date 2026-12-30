@@ -1,0 +1,10 @@
+compareVars :=
+  {
+    "senTemSecOut.T",
+    "wetCoiAirToAirWitBas.TDryBulSecOut",
+    "senTemPriOut.T",
+    "TSecIn.y",
+    "senMasFraSecOut.X",
+    "wetCoiAirToAirWitBas.mEvaWat_flow",
+    "mSec_flow.y"
+  };

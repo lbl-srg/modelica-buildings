@@ -1,8 +1,9 @@
 compareVars :=
   {
-    "souPri.m_flow_in",
-    "TOut_mean.y",
-    "combiTimeTable.y[7]",
-    "XOut_mean.y",
-    "toTotAirPriOut.XiTotalAir"
+    "TEnt.T",
+    "TLvg.T",
+    "pum.m_flow_in",
+    "conFan.y",
+    "indDryEvaCoo.mEvaWat_flow",
+    "indDryEvaCoo.mMakUpWat_flow"
   };

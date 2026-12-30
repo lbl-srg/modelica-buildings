@@ -1,0 +1,11 @@
+compareVars :=
+  {
+    "pumGro.dpMachine",
+    "pum1.dpMachine",
+    "pum2.dpMachine",
+    "pum3.dpMachine",
+    "pumGro.P",
+    "PElePar",
+    "pumGro.m_flow",
+    "mFloPar"
+  };
