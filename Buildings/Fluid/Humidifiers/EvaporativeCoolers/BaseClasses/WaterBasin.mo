@@ -8,6 +8,8 @@ model WaterBasin
     "Basin base area";
   parameter Modelica.Units.SI.Height levTar(min=0, max=basHei)=0.5*basHei
     "Target water level in the water basin";
+  parameter Modelica.Units.SI.Height levHys(min=0)=0.1*basHei
+    "Water level hysteresis, applied both above and below the basin level target";
   parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal
     "Make up water mass flow nominal";
   parameter Modelica.Units.SI.Pressure dpRecLoo_nominal
@@ -127,8 +129,8 @@ model WaterBasin
     "Convert make-up water enable signal to real"
     annotation (Placement(transformation(extent={{0,-100},{20,-80}})));
   Buildings.Controls.OBC.CDL.Reals.Hysteresis hys(
-    uLow=levTar - 0.05,
-    uHigh=levTar + 0.05,
+    uLow=levTar - levHys,
+    uHigh=levTar + levHys,
     pre_y_start=true)
     "Hysteresis for the water level control"
     annotation (Placement(transformation(extent={{-60,-100},{-40,-80}})));
@@ -331,10 +333,10 @@ mass flow sources at the temperature of the water in the recirculation loop.
 <h4>Make-up water control</h4>
 <p>
 The water level of the tank is controlled with a hysteresis:
-When the level falls below <code>levTar - 0.05</code> m,
+When the level falls below <code>levTar - levHys</code>,
 the make-up water flow is enabled and water is supplied at
 <code>mMakUpWat_flow_nominal</code>. When the level rises above
-<code>levTar + 0.05</code> m, the make-up water flow is
+<code>levTar + levHys</code>, the make-up water flow is
 disabled. The output <code>mMakUpWat_flow</code> returns the actual
 make-up water mass flow rate.
 </p>
@@ -346,10 +348,6 @@ The medium of the recirculation water is liquid water.
 <li>
 The tank is initialized at the water level <code>levTar</code>
 using fixed initial conditions for the energy and mass balances.
-</li>
-<li>
-The hysteresis band of the water level control is fixed to
-<i>&plusmn;0.05</i> m around <code>levTar</code>.
 </li>
 </ul>
 <p>

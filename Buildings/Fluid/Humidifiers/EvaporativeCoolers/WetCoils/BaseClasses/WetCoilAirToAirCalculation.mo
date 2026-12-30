@@ -10,7 +10,7 @@ block WetCoilAirToAirCalculation
     "Heat exchanger configuration in dry mode"
     annotation (Evaluate=true, Dialog(group="Dry coil"));
   parameter Boolean use_Q_flow_nominal=true
-    "Set to true to specify Q_flow_nominal and temperatures, or to false to specify effectiveness"
+    "Set to true to specify nominal heat flow rate and temperatures, or to false to specify effectiveness"
     annotation (Evaluate=true, Dialog(group="Dry coil"));
   parameter Modelica.Units.SI.VolumeFlowRate VPri_flow_nominal(min=0)
     "Nominal primary air volume flow rate for the dry coil"
@@ -150,14 +150,14 @@ block WetCoilAirToAirCalculation
     final eps_nominal=eps_nominal,
     final nPri=nPri,
     final nSec=nSec)
-    "Dry-coil calculation used when wetMod=false"
+    "Dry-coil calculation used in the dry mode"
     annotation (Placement(transformation(extent={{-40,-40},{-20,-20}})));
   Real eff(unit="1")
     "Actual efficiency of component";
 
 protected
   Modelica.Units.SI.MassFlowRate mSec_flow
-    "Secondary air mass flow rate, using the air density at the pressure pSec";
+    "Secondary air mass flow rate, using the air density at the secondary air pressure";
   Real mSecInv_flow(unit="s/kg")
     "Regularized inverse of the secondary air mass flow rate";
   Modelica.Units.SI.MassFraction XSecOut(

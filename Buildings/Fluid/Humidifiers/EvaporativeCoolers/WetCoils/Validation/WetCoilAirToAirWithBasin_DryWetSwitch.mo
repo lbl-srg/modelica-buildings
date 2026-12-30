@@ -87,7 +87,7 @@ model WetCoilAirToAirWithBasin_DryWetSwitch
     annotation (Placement(transformation(extent={{-120,-20},{-100,0}})));
   Modelica.Units.SI.TemperatureDifference dTSecOut=
     senTemSecOut.T - wetCoiAirToAirWitBas.TDryBulSecOut
-    "Difference between temperature at port_b2 and calculated outlet temperature";
+    "Difference between the secondary outlet port temperature and calculated outlet temperature";
   Modelica.Units.SI.MassFlowRate dmWat_flow=
     souSec.m_flow_in*(senMasFraSecOut.X - souSec.X[1])
     - wetCoiAirToAirWitBas.mEvaWat_flow

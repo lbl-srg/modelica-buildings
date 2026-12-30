@@ -9,6 +9,8 @@ model PadWithBasin
     "Basin base area";
   parameter Modelica.Units.SI.Height levTar(min=0, max=basHei)=0.5*basHei
     "Target water level in the water basin";
+  parameter Modelica.Units.SI.Height levHys(min=0)=0.1*basHei
+    "Water level hysteresis, applied both above and below the basin level target";
   parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal
     "Make up water mass flow nominal";
   parameter Modelica.Units.SI.MassFlowRate mRecLoo_flow_nominal
@@ -55,6 +57,7 @@ model PadWithBasin
     basHei=basHei,
     basBasAre=basBasAre,
     levTar=levTar,
+    levHys=levHys,
     mMakUpWat_flow_nominal=mMakUpWat_flow_nominal,
     dpRecLoo_nominal=dpRecLoo_nominal,
     mRecLoo_flow_nominal=mRecLoo_flow_nominal,
@@ -210,7 +213,7 @@ the output <code>mMakUpWat_flow</code>.
 <p>
 The geometry of the basin tank is set by <code>basHei</code> and
 <code>basBasAre</code>, and the water level control targets the level
-<code>levTar</code> with a hysteresis band of <i>&plusmn;0.05</i> m.
+<code>levTar</code> with a hysteresis of <code>levHys</code> above and below this level.
 The nominal make-up water mass flow rate is set by
 <code>mMakUpWat_flow_nominal</code>, and the blowdown water flow is determined by the
 cycle of concentration <code>cycCon</code>. The area of the rigid media pad is set by
@@ -224,15 +227,6 @@ The recirculation pump group is parameterized by the performance record
 <p>
 Note that this model works correctly only when the air flows from
 <code>port_a</code> to <code>port_b</code>.
-</p>
-<p>
-See
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Validation.PadWithBasin_CompareEnergyPlus\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Validation.PadWithBasin_CompareEnergyPlus</a>
-and
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Validation.PadWithBasin_DryWetSwitch\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.Validation.PadWithBasin_DryWetSwitch</a>
-for validation models.
 </p>
 </html>",
       revisions="<html>

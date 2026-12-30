@@ -17,7 +17,7 @@ partial model WetCoilAirToAir
     "Heat exchanger configuration in dry mode"
     annotation (Evaluate=true, Dialog(group="Dry coil"));
   parameter Boolean use_Q_flow_nominal=false
-    "Set to true to specify Q_flow_nominal and temperatures, or to false to specify effectiveness"
+    "Set to true to specify nominal heat flow rate and temperatures, or to false to specify effectiveness"
     annotation (Evaluate=true, Dialog(group="Dry coil"));
   parameter Modelica.Units.SI.VolumeFlowRate VPri_flow_nominal=
     m1_flow_nominal/Buildings.Media.Air.dStp
@@ -64,7 +64,7 @@ partial model WetCoilAirToAir
     "Small secondary air mass flow rate for regularization of zero flow"
     annotation (Dialog(tab="Advanced"));
   parameter Modelica.Units.SI.Time tau=30
-    "Time constant at nominal flow rate (if energyDynamics <> SteadyState)"
+    "Time constant at nominal flow rate, used if the energy balance is dynamic"
     annotation (Dialog(tab="Dynamics", group="Nominal condition"));
 
   Buildings.Controls.OBC.CDL.Interfaces.BooleanInput wetMod

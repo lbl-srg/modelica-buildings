@@ -70,13 +70,13 @@ protected
     "Secondary air mass flow rates used to check the fans";
   final parameter Modelica.Units.SI.PressureDifference dpSysChe[2]=
     {perIndWetAirToAirEvaCoo.dp2_nominal*facChe[i]^2 for i in 1:2}
-    "Secondary air pressure drops at m2Che_flow";
+    "Secondary air pressure drops at the mass flow rates used to check the fans";
   final parameter Modelica.Units.SI.PressureDifference dpFanChe[2]=
     {Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FanPressureRise(
       V_flow=m2Che_flow[i]/(perIndWetAirToAirEvaCoo.numFan*Buildings.Media.Air.dStp),
       V_flow_data=perIndWetAirToAirEvaCoo.perFan.pressure.V_flow,
       dp_data=perIndWetAirToAirEvaCoo.perFan.pressure.dp) for i in 1:2}
-    "Fan pressure rises at full speed and m2Che_flow";
+    "Fan pressure rises at full speed and the mass flow rates used to check the fans";
 
   Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin wetCoiWitBas(
     final m1_flow_nominal=perIndWetAirToAirEvaCoo.m1_flow_nominal,
@@ -98,6 +98,7 @@ protected
     final basHei=perIndWetAirToAirEvaCoo.basHei,
     final basBasAre=perIndWetAirToAirEvaCoo.basBasAre,
     final levTar=perIndWetAirToAirEvaCoo.levTar,
+    final levHys=perIndWetAirToAirEvaCoo.levHys,
     final mMakUpWat_flow_nominal=perIndWetAirToAirEvaCoo.mMakUpWat_flow_nominal,
     final mRecLoo_flow_nominal=perIndWetAirToAirEvaCoo.mRecLoo_flow_nominal,
     final dpRecLoo_nominal=perIndWetAirToAirEvaCoo.dpRecLoo_nominal,
@@ -291,8 +292,7 @@ without adding moisture to it.
 The model contains an unfinned wet coil with a water basin,
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAirWithBasin</a>,
-and a group of speed-controlled fans. It does not contain a rigid media pad or a
-separate finned dry-coil heat exchanger. Evaporation and heat exchange between
+and a group of speed-controlled fans. Evaporation and heat exchange between
 the separate air streams are both represented by the wet-coil component.
 </p>
 <p>
@@ -308,10 +308,9 @@ separate.
 The Boolean input <code>wetMod</code> controls both the wet coil and its basin.
 In wet mode, the recirculation pumps operate and water evaporates into the
 secondary air. In dry mode, the pumps are off, evaporation and blowdown are zero,
-and the nested dry-coil block calculates effectiveness using the effectiveness-NTU
-method and the nominal dry-coil data in the performance record. The normalized fan
-speed is set by <code>uFan</code>. All fans in the group operate at the same speed
-and are arranged in parallel.
+and the effectiveness-NTU method and the nominal dry-coil data in the performance
+record calculate effectiveness. The normalized fan speed is set by <code>uFan</code>.
+All fans in the group operate at the same speed and are arranged in parallel.
 </p>
 <p>
 The replaceable record <code>perIndWetAirToAirEvaCoo</code> of type
@@ -322,31 +321,11 @@ records. The record parameter <code>levTar</code> sets the target water level in
 the basin. Both air streams use <code>Buildings.Media.Air</code>; the recirculation
 water medium can be selected with <code>MediumRecWat</code>.
 </p>
-<h4>Check of the fan selection</h4>
-<p>
-The secondary air mass flow rate is the result of the fan curve and the pressure drop of
-the secondary air. Hence, the fans need to be selected to match the nominal secondary air
-mass flow rate <code>m2_flow_nominal</code>. At the start of the simulation,
-the model compares, for full fan speed, the pressure rise of the fans with the
-pressure drop of the wet coil.
-A warning is issued if the fans provide less pressure at <i>80%</i> of the nominal mass
-flow rate, in which case they are too small, or more pressure at <i>120%</i>, in which
-case they are too large.
-The check only uses parameters. Therefore, it is not affected by the fan speed during the
-simulation, and the warning can be ignored if the fans are oversized intentionally.
-</p>
-<h4>Outputs and limitations</h4>
-<p>
-The model exposes the calculated secondary outlet dry-bulb temperature,
-evaporated-water flow, blowdown flow, makeup-water flow, recirculation-pump-group
-power, and fan-group power. The basin uses the evaporation rate calculated by
-the wet coil as its water-removal input.
-</p>
+<h4>Limitations</h4>
 <p>
 The model works correctly only when <code>port_a</code> is the primary inlet and
-<code>port_b</code> is the primary outlet. As documented for the wet-coil
-component, the calculated secondary outlet conditions are imposed on the secondary
-air stream that enters the fan group. They depend on the assumed relative humidity
+<code>port_b</code> is the primary outlet. Also, the calculated secondary outlet
+conditions depend on the assumed secondary outlet relative humidity
 <code>phiSecOut</code> and have not been validated against equipment data. The
 generic data are engineering defaults and should be calibrated when
 equipment-specific data are available.

@@ -25,6 +25,8 @@ record Generic
     "Basin height";
   parameter Modelica.Units.SI.Height levTar(min=0, max=basHei)=0.5*basHei
     "Target water level in the water basin";
+  parameter Modelica.Units.SI.Height levHys(min=0)=0.1*basHei
+    "Water level hysteresis, applied both above and below the basin level target";
   parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal=0.5
     "Make up water mass flow nominal";
   replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.DryCoils.BACTrilliumSeriesTRF1010dashC80Fdash17E perDryCoiHex
@@ -79,6 +81,7 @@ evaporative cooler using a declaration such as:
       basBasAre=1.5,
       basHei=0.5,
       levTar=0.25,
+      levHys=0.05,
       mMakUpWat_flow_nominal=0.5));
 </pre>
 <p>

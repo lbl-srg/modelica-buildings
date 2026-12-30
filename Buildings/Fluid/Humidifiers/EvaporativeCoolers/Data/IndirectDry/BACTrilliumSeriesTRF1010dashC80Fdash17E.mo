@@ -112,7 +112,8 @@ data in <code>DabFeka300</code>; it is not a pressure drop published by BAC.
 </li>
 <li>
 <code>basBasAre = 1.5 m<sup>2</sup></code>,
-<code>basHei = 0.5 m</code>, <code>levTar = 0.5*basHei</code>, and
+<code>basHei = 0.5 m</code>, <code>levTar = 0.5*basHei</code>,
+<code>levHys = 0.1*basHei</code>, and
 <code>mMakUpWat_flow_nominal=0.5 kg/s</code>: These
 values are based on empirical experience, not on technical documents for this
 specific cooler. They are expected to have minimal impact on the accuracy of the

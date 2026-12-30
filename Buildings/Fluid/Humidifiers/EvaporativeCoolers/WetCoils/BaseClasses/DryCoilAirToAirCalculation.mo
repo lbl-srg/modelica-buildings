@@ -6,7 +6,7 @@ block DryCoilAirToAirCalculation
     "Heat exchanger configuration"
     annotation (Evaluate=true);
   parameter Boolean use_Q_flow_nominal=true
-    "Set to true to specify Q_flow_nominal and temperatures, or to false to specify effectiveness"
+    "Set to true to specify nominal heat flow rate and temperatures, or to false to specify effectiveness"
     annotation (Evaluate=true, Dialog(group="Nominal thermal performance"));
   parameter Modelica.Units.SI.VolumeFlowRate VPri_flow_nominal(min=0)
     "Nominal primary air volume flow rate";

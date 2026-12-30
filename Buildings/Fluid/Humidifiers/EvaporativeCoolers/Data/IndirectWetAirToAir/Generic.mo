@@ -14,7 +14,7 @@ record Generic
   parameter Buildings.Fluid.Types.HeatExchangerConfiguration configuration=Buildings.Fluid.Types.HeatExchangerConfiguration.CrossFlowUnmixed
     "Heat exchanger configuration in dry mode";
   parameter Boolean use_Q_flow_nominal=true
-    "Set to true to specify Q_flow_nominal and temperatures, or to false to specify effectiveness";
+    "Set to true to specify nominal heat flow rate and temperatures, or to false to specify effectiveness";
   parameter Modelica.Units.SI.HeatFlowRate Q_flow_nominal=176000
     "Nominal dry-coil heat flow rate (positive from primary to secondary air)"
     annotation (Dialog(enable=use_Q_flow_nominal));
@@ -58,6 +58,8 @@ record Generic
     "Basin height";
   parameter Modelica.Units.SI.Height levTar(min=0, max=basHei)=0.5*basHei
     "Target water level in the water basin";
+  parameter Modelica.Units.SI.Height levHys(min=0)=0.1*basHei
+    "Water level hysteresis, applied both above and below the basin level target";
   parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal=1
     "Nominal makeup-water mass flow rate";
   replaceable parameter Buildings.Fluid.Humidifiers.EvaporativeCoolers.Data.Fans.EbmPapstAxibladeW3G710dashNU31dash03 perFan
@@ -91,7 +93,8 @@ specified using <code>Q_flow_nominal</code>, <code>T_a1_nominal</code> and
 instead, set <code>use_Q_flow_nominal=false</code>. The parameters that are not used for
 the selected option are disabled in the parameter dialog, and their values are ignored.
 The target basin water level <code>levTar</code> is by default half of the basin
-height <code>basHei</code>.
+height <code>basHei</code>, and the water level hysteresis <code>levHys</code> is by
+default <i>10%</i> of <code>basHei</code>.
 </p>
 <p>
 The replaceable records <code>perFan</code> and <code>perRecPum</code> contain
@@ -165,6 +168,7 @@ evaporative cooler using a declaration such as:
       basBasAre=2,
       basHei=0.5,
       levTar=0.25,
+      levHys=0.05,
       mMakUpWat_flow_nominal=1));
 </pre>
 <p>

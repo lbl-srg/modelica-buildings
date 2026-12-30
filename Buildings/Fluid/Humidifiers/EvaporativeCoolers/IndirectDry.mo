@@ -82,13 +82,13 @@ protected
     {(perIndDryEvaCoo.perDryCoiHex.dp2_nominal + perIndDryEvaCoo.dpAirMis_nominal)*facChe[i]^2
       + perIndDryEvaCoo.perPad.dp_nominal*(m2Che_flow[i]/(perIndDryEvaCoo.perPad.v_nominal
       *perIndDryEvaCoo.padAre*Buildings.Media.Air.dStp))^perIndDryEvaCoo.perPad.n for i in 1:2}
-    "Secondary air pressure drops at m2Che_flow";
+    "Secondary air pressure drops at the mass flow rates used to check the fans";
   final parameter Modelica.Units.SI.PressureDifference dpFanChe[2]=
     {Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.FanPressureRise(
       V_flow=m2Che_flow[i]/(perIndDryEvaCoo.numFan*Buildings.Media.Air.dStp),
       V_flow_data=perIndDryEvaCoo.perFan.pressure.V_flow,
       dp_data=perIndDryEvaCoo.perFan.pressure.dp) for i in 1:2}
-    "Fan pressure rises at full speed and m2Che_flow";
+    "Fan pressure rises at full speed and the mass flow rates used to check the fans";
 
   Buildings.Fluid.Sources.Outside sou(
     redeclare final package Medium = MediumA,
@@ -122,6 +122,7 @@ protected
     basHei=perIndDryEvaCoo.basHei,
     basBasAre=perIndDryEvaCoo.basBasAre,
     levTar=perIndDryEvaCoo.levTar,
+    levHys=perIndDryEvaCoo.levHys,
     mMakUpWat_flow_nominal=perIndDryEvaCoo.mMakUpWat_flow_nominal,
     mRecLoo_flow_nominal=perIndDryEvaCoo.mRecLoo_flow_nominal,
     dpRecLoo_nominal=perIndDryEvaCoo.dpRecLoo_nominal,
@@ -223,8 +224,7 @@ the tubes of the dry coil, which is implemented using the
 effectiveness-NTU model
 <a href=\"modelica://Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU\">
 Buildings.Fluid.HeatExchangers.DryCoilEffectivenessNTU</a> with an unmixed
-cross flow configuration. The effectiveness varies with the flow rates of the
-primary fluid and the secondary air.
+cross flow configuration.
 </p>
 <p>
 In the secondary air loop, ambient air is drawn through the rigid media pad
@@ -249,13 +249,6 @@ active; when <code>wetMod = false</code>, no water is evaporated and the
 secondary air is not evaporatively cooled.
 The real input signal <code>uFan</code> is the control signal for the fan group.
 </p>
-<p>
-The model outputs the evaporated water flow rate <code>mEvaWat_flow</code>,
-the blowdown water flow rate <code>mBloDowWat_flow</code>, the makeup water
-flow rate <code>mMakUpWat_flow</code>, the total electrical power of the
-recirculation pump group <code>PRecPumGro</code>, and the total electrical
-power of the fan group <code>PFanGro</code>.
-</p>
 <h4>Configuration</h4>
 <p>
 All design parameters of the evaporative cooler are set through the
@@ -266,19 +259,6 @@ This record contains the design parameters of the evaporative cooler, and the
 replaceable data records for the finned dry coil heat exchanger
 <code>perDryCoiHex</code>, the fans <code>perFan</code>, the rigid media pads
 <code>perPad</code>, and the recirculation pumps <code>perRecPum</code>.
-</p>
-<h4>Check of the fan selection</h4>
-<p>
-The secondary air mass flow rate is the result of the fan curve and the pressure drop of
-the secondary air. Hence, the fans need to be selected to match the nominal secondary air
-mass flow rate <code>perDryCoiHex.m2_flow_nominal</code>. At the start of the simulation,
-the model compares, for full fan speed, the pressure rise of the fans with the
-pressure drop of the coil, the rigid media pad and the miscellaneous components.
-A warning is issued if the fans provide less pressure at <i>80%</i> of the nominal mass
-flow rate, in which case they are too small, or more pressure at <i>120%</i>, in which
-case they are too large.
-The check only uses parameters. Therefore, it is not affected by the fan speed during the
-simulation, and the warning can be ignored if the fans are oversized intentionally.
 </p>
 <p>
 <i>Note:</i> The model works correctly only when <code>port_a</code> is used

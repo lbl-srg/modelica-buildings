@@ -71,7 +71,7 @@ pad.
 </p>
 <p>
 Data point pairs of saturation efficiency <i>&eta;</i> vs. air velocity <i>v</i> are
-digitized from the above equation set, where the pad depth <i>d</i> remains a
+digitized from the above equation set, where the pad depth <code>d</code> remains a
 parameter that users can modify. Data point pairs include air velocity values between
 <i>0 - 5 m/s</i>.
 </p>

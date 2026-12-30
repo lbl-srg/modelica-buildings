@@ -9,6 +9,8 @@ model WetCoilAirToAirWithBasin
     "Basin base area";
   parameter Modelica.Units.SI.Height levTar(min=0, max=basHei)=0.5*basHei
     "Target water level in the water basin";
+  parameter Modelica.Units.SI.Height levHys(min=0)=0.1*basHei
+    "Water level hysteresis, applied both above and below the basin level target";
   parameter Modelica.Units.SI.MassFlowRate mMakUpWat_flow_nominal
     "Make up water mass flow nominal";
   parameter Modelica.Units.SI.MassFlowRate mRecLoo_flow_nominal
@@ -57,6 +59,7 @@ model WetCoilAirToAirWithBasin
     basHei=basHei,
     basBasAre=basBasAre,
     levTar=levTar,
+    levHys=levHys,
     mMakUpWat_flow_nominal=mMakUpWat_flow_nominal,
     dpRecLoo_nominal=dpRecLoo_nominal,
     mRecLoo_flow_nominal=mRecLoo_flow_nominal,
@@ -228,8 +231,8 @@ be selected using <code>MediumRecWat</code>, which defaults to
 A hysteresis controller maintains the basin water level near
 <code>levTar</code>. Make-up water is supplied at
 <code>mMakUpWat_flow_nominal</code> when the level falls below
-<code>levTar - 0.05</code> m, and is stopped when the level rises above
-<code>levTar + 0.05</code> m. Blowdown removes dissolved solids from the
+<code>levTar - levHys</code>, and is stopped when the level rises above
+<code>levTar + levHys</code>. Blowdown removes dissolved solids from the
 recirculation loop. In wet mode, its mass flow rate is calculated as
 </p>
 <p align=\"center\">
