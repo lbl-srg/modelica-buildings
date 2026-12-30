@@ -186,43 +186,22 @@ Model of a rigid media pad with a water basin.
 <p>
 This model extends
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.RigidMediaPad\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.RigidMediaPad</a>
-and adds a water basin below the rigid media pad, which is implemented by
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.RigidMediaPad</a>,
+which cools and humidifies the airstream by evaporating water from the pad, and
+calculates the air pressure drop.
+</p>
+<p>
+This model also uses
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin</a>.
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin</a>,
+which recirculates water with a pump group, removes blowdown water, and adds make-up
+water to control the basin water level. Refer to these two models for more detail.
 </p>
 <p>
-The boolean input <code>wetMod</code> switches the model between the wet and
-the dry mode. In the wet mode (<code>wetMod = true</code>), water from the basin
-is recirculated by a pump and distributed over the rigid media pad, where a part
-of it evaporates into the airstream. This reduces the dry bulb temperature and
-increases the humidity mass fraction of the air. The evaporated water leaves the
-recirculation loop, and to limit the accumulation of dissolved solids in the
-recirculating water, a blowdown water flow is removed from the loop. Make-up
-water is added to the basin to maintain the water level near the target level
-<code>levTar</code>. In the dry mode (<code>wetMod = false</code>), the
-recirculation pump is off, no water evaporates, and no water vapor is added to
-the air, and thus <code>mEvaWat_flow = 0</code>.
-</p>
-<p>
-The water vapor mass flow rate added to the air is reported by the output
-<code>mEvaWat_flow</code>, and the make-up water mass flow rate is reported by
-the output <code>mMakUpWat_flow</code>.
-</p>
-<h4>Typical use and important parameters</h4>
-<p>
-The geometry of the basin tank is set by <code>basHei</code> and
-<code>basBasAre</code>, and the water level control targets the level
-<code>levTar</code> with a hysteresis of <code>levHys</code> above and below this level.
-The nominal make-up water mass flow rate is set by
-<code>mMakUpWat_flow_nominal</code>, and the blowdown water flow is determined by the
-cycle of concentration <code>cycCon</code>. The area of the rigid media pad is set by
-<code>padAre</code> and its performance data by the record <code>perPad</code>, both
-declared in
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.RigidMediaPad\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.RigidMediaPads.RigidMediaPad</a>.
-The recirculation pump group is parameterized by the performance record
-<code>perRecPum</code>.
+The boolean input <code>wetMod</code> switches both the pad and the basin between the
+wet mode (<code>wetMod = true</code>) and the dry mode (<code>wetMod = false</code>).
+The water that evaporates from the pad is removed from the recirculation loop of the
+basin.
 </p>
 <p>
 Note that this model works correctly only when the air flows from

@@ -239,11 +239,10 @@ below.
 If <code>wetMod=false</code>, the block
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.DryCoilAirToAirCalculation\">
 Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.BaseClasses.DryCoilAirToAirCalculation</a>
-calculates the dry coil performance with the effectiveness-NTU method.
-See its documentation for the equations, the nominal performance parameters and the
-treatment of negligible flow. This block uses its effectiveness and primary outlet
-temperature. No water evaporates, and hence <code>mEvaWat_flow=0</code>. The
-secondary outlet temperature follows from the energy balance below.
+calculates the effectiveness and the primary outlet temperature with the
+effectiveness-NTU method. Refer to that block for more detail. No water evaporates,
+and hence <code>mEvaWat_flow=0</code>. The secondary outlet temperature follows from
+the energy balance below.
 </p>
 <h4>Wet mode: effectiveness and primary outlet temperature</h4>
 <p>
@@ -318,7 +317,7 @@ a steady-state instance of this volume, then its outlet temperature is equal to
 mass flow rate were taken into account.
 </p>
 <p>
-<i>The parameter <code>phiSecOut</code> is a modeling assumption.</i> It is not
+The parameter <code>phiSecOut</code> is a modeling assumption. It is not
 derived from a rigorous heat transfer, mass transfer or psychrometric analysis. The
 default value of <i>1</i> assumes that the secondary air leaves saturated. The
 secondary outlet temperature and the evaporated water flow rate depend on this

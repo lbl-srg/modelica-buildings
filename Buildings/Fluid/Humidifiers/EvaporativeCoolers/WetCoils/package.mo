@@ -3,7 +3,7 @@ package WetCoils "WetCoil"
   extends Modelica.Icons.VariantsPackage;
   annotation (Documentation(info="<html>
 <p>
-This package contains a component model for the wet coil.
+This package contains component models for wet coils.
 </p>
 </html>"));
 end WetCoils;

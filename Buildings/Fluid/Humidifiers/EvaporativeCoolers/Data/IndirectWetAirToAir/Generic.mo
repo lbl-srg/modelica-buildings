@@ -108,9 +108,8 @@ Buildings.Fluid.Movers.Data.Generic</a>.
 </p>
 <h4>Engineering assumptions</h4>
 <p>
-No manufacturer data for a complete indirect wet air-to-air evaporative cooler
-were available. Consequently, the scalar values are reasonable engineering
-defaults, not measured or certified equipment data. In particular,
+The parameter values used in this indirect wet air-to-air evaporative cooler model are
+reasonable engineering defaults, not measured or certified equipment data. In particular,
 <code>m2_flow_nominal=30 kg/s</code> and <code>dp2_nominal=150 Pa</code> correspond
 approximately to <code>numFan=4</code> fans that each operate at the fan-curve point of
 6.3208 m<sup>3</sup>/s at 150 Pa, using an air density of 1.2 kg/m<sup>3</sup>.

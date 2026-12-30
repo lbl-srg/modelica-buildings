@@ -240,6 +240,14 @@ and a pressure drop component represents the pressure drop of
 miscellaneous air-side components, such as inlet filters and moisture eliminators.
 The ambient air conditions are obtained from the weather bus <code>weaBus</code>.
 </p>
+<p>
+The water basin has one recirculation loop with a group of recirculation pumps in
+parallel. Many existing indirect dry evaporative coolers instead have two
+recirculation loops, one on each side of the unit, each with its own pump. For
+simplicity, this model represents them as one combined loop with two identical pumps
+in parallel, and thus <code>mRecLoo_flow_nominal</code> is the total nominal flow
+rate of both loops.
+</p>
 <h4>Controls</h4>
 <p>
 The Boolean input signal <code>wetMod</code> determines whether the rigid

@@ -183,103 +183,33 @@ First implementation.
 </html>",
       info="<html>
 <p>
-Model of an unfinned air-to-air wet-coil heat exchanger with a recirculation water
-basin. This model extends
+Model of an unfinned air-to-air wet-coil heat exchanger with a water basin.
+</p>
+<p>
+This model extends
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAir\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAir</a>
-and adds an instance of
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.WetCoilAirToAir</a>,
+which cools the primary air indirectly by evaporating water into the secondary air, or
+by dry heat exchange if no water is sprayed.
+</p>
+<p>
+This model also uses
 <a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin</a>.
-</p>
-<h4>Operating modes and air-side calculations</h4>
-<p>
-The Boolean input <code>wetMod</code> controls both the wet coil and its basin.
-In wet mode (<code>wetMod=true</code>), the recirculation pump operates and the
-coil uses <code>maxEffWet</code>. Water sprayed onto the secondary side of the
-heat exchanger evaporates into the secondary air, indirectly cooling the primary
-air without adding moisture to the primary air stream. The secondary outlet
-relative humidity used by the evaporation calculation is set by
-<code>phiSecOut</code>. In dry mode (<code>wetMod=false</code>), the
-recirculation pump is off, the coil uses the nested
-<code>DryCoilAirToAirCalculation</code> block and its effectiveness-NTU relations,
-and the evaporation and blowdown mass flow rates are zero.
+Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin</a>,
+which recirculates water with a pump group, removes blowdown water, and adds make-up
+water to control the basin water level. Refer to these two models for more detail.
 </p>
 <p>
-The inherited air-side model imposes the calculated dry-bulb temperature at the
-primary outlet. It also calculates the secondary outlet dry-bulb temperature and
-the liquid-water mass flow rate evaporated into the secondary air, and adds this
-water and the heat removed from the primary air to the secondary air stream. The
-temperature at <code>port_b2</code> is therefore equal to <code>TDryBulSecOut</code>.
-The evaporated water mass flow rate is also sent to <code>watBas.mEvaWat_flow</code>,
-so the water basin removes the same amount of water from its recirculation loop. This
-coupling is by input and output signals: the basin does not modify either air stream,
-and the inherited parameter <code>TWatSpray</code>, rather than the tank temperature,
-determines the liquid spray-water enthalpy.
-</p>
-<h4>Water basin and recirculation loop</h4>
-<p>
-The basin is represented by an open tank with height <code>basHei</code>, base
-area <code>basBasAre</code>, and initial water level <code>levTar</code>. Water
-is recirculated by a group of <code>numRecPum</code> pumps, whose performance is
-specified by <code>perRecPum</code>. The nominal recirculation mass flow rate and
-pressure drop are set by <code>mRecLoo_flow_nominal</code> and
-<code>dpRecLoo_nominal</code>, respectively. The recirculation water medium can
-be selected using <code>MediumRecWat</code>, which defaults to
-<a href=\"modelica://Buildings.Media.Water\">Buildings.Media.Water</a>.
+The boolean input <code>wetMod</code> switches both the coil and the basin between the
+wet mode (<code>wetMod = true</code>) and the dry mode (<code>wetMod = false</code>).
+The water that evaporates from the coil is removed from the recirculation loop of the
+basin. The spray water temperature is set by the parameter <code>TWatSpray</code> and
+does not depend on the water temperature in the basin.
 </p>
 <p>
-A hysteresis controller maintains the basin water level near
-<code>levTar</code>. Make-up water is supplied at
-<code>mMakUpWat_flow_nominal</code> when the level falls below
-<code>levTar - levHys</code>, and is stopped when the level rises above
-<code>levTar + levHys</code>. Blowdown removes dissolved solids from the
-recirculation loop. In wet mode, its mass flow rate is calculated as
-</p>
-<p align=\"center\">
-<i>m&#775;<sub>bloDow</sub> =
-m&#775;<sub>eva</sub> / (</i><code>cycCon</code><i> - 1),</i>
-</p>
-<p>
-where <code>cycCon</code> is the cycle of concentration. See the
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.BaseClasses.WaterBasin\">
-WaterBasin</a> documentation for details of the hydraulic and control models.
-</p>
-<h4>Outputs</h4>
-<ul>
-<li>
-<code>TDryBulSecOut</code>: calculated secondary outlet air dry-bulb temperature.
-</li>
-<li>
-<code>mEvaWat_flow</code>: liquid-water mass flow rate evaporated into the secondary
-air.
-</li>
-<li>
-<code>mMakUpWat_flow</code>: actual make-up water mass flow rate.
-</li>
-<li>
-<code>mBloDowWat_flow</code>: blowdown water mass flow rate.
-</li>
-<li>
-<code>PRecPumGro</code>: total electrical power of the recirculation pump group.
-</li>
-</ul>
-<p>
-The model works correctly only when <code>port_a1</code> and
-<code>port_a2</code> are the primary and secondary inlets, and
-<code>port_b1</code> and <code>port_b2</code> are the corresponding outlets.
-The secondary outlet conditions depend on the assumed relative humidity
-<code>phiSecOut</code> and have not been validated against equipment data.
-</p>
-<p>
-See
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin_CompareEnergyPlus\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin_CompareEnergyPlus</a>
-for a validation model that compares the primary-air outlet conditions with
-EnergyPlus results, and
-<a href=\"modelica://Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin_DryWetSwitch\">
-Buildings.Fluid.Humidifiers.EvaporativeCoolers.WetCoils.Validation.WetCoilAirToAirWithBasin_DryWetSwitch</a>
-for a validation model that verifies the secondary-air outlet conditions in wet and
-dry mode.
+Note that this model works correctly only when <code>port_a1</code> and
+<code>port_a2</code> are the inlets, and <code>port_b1</code> and
+<code>port_b2</code> are the outlets.
 </p>
 </html>"));
 end WetCoilAirToAirWithBasin;
