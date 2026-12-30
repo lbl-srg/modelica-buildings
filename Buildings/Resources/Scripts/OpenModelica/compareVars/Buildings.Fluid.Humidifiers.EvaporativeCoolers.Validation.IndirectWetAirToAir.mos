@@ -1,0 +1,16 @@
+compareVars :=
+  {
+    "senTemIn.T",
+    "senTemOut.T",
+    "indWetEvaCoo.TDryBulSecOut",
+    "weaDat.weaBus.TDryBul",
+    "weaDat.weaBus.TWetBul",
+    "senMasFra.X",
+    "senMasFlo.m_flow",
+    "uFan.y",
+    "indWetEvaCoo.mEvaWat_flow",
+    "indWetEvaCoo.mMakUpWat_flow",
+    "indWetEvaCoo.mBloDowWat_flow",
+    "indWetEvaCoo.PFanGro",
+    "indWetEvaCoo.PRecPumGro"
+  };

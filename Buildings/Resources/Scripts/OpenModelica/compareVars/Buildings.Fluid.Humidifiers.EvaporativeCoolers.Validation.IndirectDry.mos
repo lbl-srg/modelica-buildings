@@ -1,0 +1,9 @@
+compareVars :=
+  {
+    "TEnt.T",
+    "TLvg.T",
+    "pum.m_flow_in",
+    "conFan.y",
+    "indDryEvaCoo.mEvaWat_flow",
+    "indDryEvaCoo.mMakUpWat_flow"
+  };

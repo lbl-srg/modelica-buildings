@@ -1,0 +1,10 @@
+compareVars :=
+  {
+    "senTemIn.T",
+    "senTemOut.T",
+    "senMasFraIn.X",
+    "senMasFraOut.X",
+    "wetMod.y",
+    "padWitBas.port_a.p",
+    "padWitBas.port_b.p"
+  };

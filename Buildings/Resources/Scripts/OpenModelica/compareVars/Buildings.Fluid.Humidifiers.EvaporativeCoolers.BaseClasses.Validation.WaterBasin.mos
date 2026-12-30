@@ -1,0 +1,8 @@
+compareVars :=
+  {
+    "watBas.tan.level",
+    "watBas.mEvaWat_flow",
+    "watBas.mMakUpWat_flow",
+    "watBas.pumGro.m_flow",
+    "watBas.tan.ports[1].m_flow"
+  };
